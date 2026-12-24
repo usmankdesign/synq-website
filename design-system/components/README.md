@@ -1,0 +1,78 @@
+# Components
+
+Each component lives in one file under `css/components/`. Variants are modifier classes on the base class; they change one decision (colour, size, context) and never redefine layout. Page files under `css/pages/` may refine a component for that page only.
+
+| Component | File | Base class | Variants | Pages |
+|---|---|---|---|---|
+| [Top bar](#top-bar) | `topbar.css` | `.tb` | none | all |
+| [Header and navigation](#header-and-navigation) | `header.css` | `.hdr`, `.nav`, `.mb`, `.mnav` | states `.sc`, `.hide`, `.on` | all |
+| [Button](#button) | `button.css` | `.btn` | `.ink`, `.wh`, `.sm` | all |
+| [Eyebrow](#eyebrow) | `eyebrow.css` | `.eb` | `.dk`, `.full` | all |
+| [Text styles](#text-styles) | `typography.css` | `.h2`, `.k` | none | all |
+| [Trust strip](#trust-strip) | `trust.css` | `.trust` | none | home, intro, contact, work |
+| [Project card](#project-card) | `project-card.css` | `.wl` grid, `.wc` card | `.stretch` | work, case study |
+| [CTA section](#cta-section) | `cta.css` | `.cta` | none | home, work, case study |
+| [Footer](#footer) | `footer.css` | `.fbig` | none | all |
+
+---
+
+## Top bar
+Black announcement bar above the header (`--topbar-bg`, `--topbar-height` 40px). Text `.tt`, tag `.tg`, separator `.ts`. One message at a time; the link inherits the text hover rule.
+
+## Header and navigation
+- `.hdr`: sticky translucent header (`--header-bg`, `--header-blur`, `--header-height` 76px).
+- `.hdr.sc`: scrolled state, `--header-height-scrolled` 64px, `--header-bg-scrolled`.
+- `.hdr.hide`: hidden while scrolling down.
+- `.nav`: pill group (`--nav-bg`, `--nav-radius`) with a sliding `.ind` indicator and items at `--nav-item-radius`. `data-spy` on `#nav` turns on scroll spy (homepage).
+- `.mb` / `.mnav`: mobile menu button and sheet below 900px (`--z-mobile-nav`).
+- Header button uses the compact size (`--button-height-compact`, `--button-radius-compact`).
+
+Items: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
+
+## Button
+Anatomy: optional `.dot` (8px status dot, scales on hover), label.
+
+| Class | Look | Hover | Use |
+|---|---|---|---|
+| `.btn` | Outline: transparent, black text, 12% border | Border goes black | Secondary actions |
+| `.btn.ink` | Solid black, white text | Dark Gold background | Primary action |
+| `.btn.wh` | White, black text | Page-defined (per section) | Primary on dark surfaces |
+| `.btn.sm` | 42px high, 14.5px text, 14px radius | as above | Compact contexts (live-site button) |
+
+Tokens: `--button-height` 50px, `--button-padding-x`, `--button-gap`, `--button-radius` 18px, `--text-button-size`.
+
+Rules: one `.ink` per view; label says exactly what happens ("Book a call", "See live website"); never append arrows to labels.
+
+## Eyebrow
+Plain-text label above a section heading with a small square marker `<i>`. Sentence case, `--text-label-size`, gap to heading locked at `--space-eyebrow-gap` (18px max).
+- `.eb.dk`: on dark surfaces.
+- `.eb.full`: spans the full grid row.
+
+## Text styles
+- `.h2`: section heading, `--text-heading-2-size`.
+- `.k`: caption and meta text, `--text-caption-size`, tertiary colour.
+
+## Trust strip
+Row of client logos with a marquee (`.mq`, `.lg`) and a label `.t`, separated from the hero by a hairline. Logos are greyscale; no colour logos.
+
+## Project card
+`.wl` is the grid; `.wc` is one card: image `.im`/`.ph`, title `.tt`, tags `.tg`, meta `.mt`, results `.rs`, link `.go`. `.stretch` makes the whole card clickable. Card surface `--card-surface` (Mist), radius `--card-radius`, inner image radius `--card-radius-inner`.
+
+## CTA section
+Full-bleed dark section (`--color-surface-inverse`) with a masked background image (`#ctaimg`, parallax in `site.js`), headline and `.btns` row of a `.btn.wh` and an outline button. Minimum height `min(96svh, 960px)`.
+
+## Footer
+Black footer (`--footer-bg`, `--footer-text`, `--space-section-footer`):
+- top: logo, positioning line, "Ask AI about SynqDesign" icon row (`.ask`);
+- three link columns (`.cl1`–`.cl3`) with service deep links (`data-svc` opens the matching homepage service row);
+- location clocks (`.loc`, live via `site.js`);
+- bottom row: "© 2026 Synq Design. All rights reserved." on the left, social icons on the right.
+
+---
+
+## Adding a component
+1. Check this list first; most needs are a variant of an existing component.
+2. Create `css/components/{name}.css`, using component tokens prefixed `--{name}-` added to the component layer of `tokens.css`.
+3. Add it to the load order on the pages that use it, before the page file.
+4. Document it here with anatomy, variants, states and rules.
+5. Get Usman's approval for any new visual pattern before it ships.
