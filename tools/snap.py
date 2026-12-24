@@ -1,0 +1,33 @@
+"""Deterministic full-page screenshots for visual regression.
+usage: python3 tools/snap.py <site_dir> <out_dir> [widths]"""
+import sys,os
+from playwright.sync_api import sync_playwright
+site,out=sys.argv[1],sys.argv[2]
+W=[int(x) for x in (sys.argv[3] if len(sys.argv)>3 else '1440,1024,768,390,320').split(',')]
+PAGES=['index','intro','contact','work','case-compound']
+FREEZE="""
+(()=>{const T=new Date('2026-12-24T15:00:00Z').getTime();const D=Date;class FD extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};window.Date=FD;})();
+"""
+CSS="*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}"
+os.makedirs(out,exist_ok=True)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    for pgname in PAGES:
+        for w in W:
+            ctx=b.new_context(viewport={'width':w,'height':900},timezone_id='Asia/Karachi',reduced_motion='reduce')
+            ctx.add_init_script(FREEZE)
+            ctx.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
+            pg=ctx.new_page();errs=[]
+            pg.on('pageerror',lambda e:errs.append(str(e)))
+            pg.goto(f'file://{os.path.abspath(site)}/{pgname}.html');pg.wait_for_timeout(300)
+            pg.add_style_tag(content=CSS)
+            pg.evaluate("""()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('img').forEach(i=>{i.loading='eager'});
+              const h=document.getElementById('hdr');if(h){h.style.position='relative';h.classList.remove('hide','sc')}
+              document.querySelectorAll('[style*="transform"]').forEach(e=>{if(e.id==='covimg'||e.id==='ctaimg')e.style.transform='none'})}""")
+            pg.evaluate("Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))")
+            pg.wait_for_timeout(250)
+            pg.screenshot(path=f'{out}/{pgname}_{w}.png',full_page=True)
+            if errs: print('ERR',pgname,w,errs[:2])
+            ctx.close()
+    b.close()
+print('done',out)
