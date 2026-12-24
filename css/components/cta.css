@@ -8,7 +8,3 @@
 .cta .btns{display:flex;gap:var(--space-8);flex-wrap:wrap}
 .cta .btn:not(.wh){border-color:var(--color-white-a400);color:var(--color-text-inverse)}
 .cta .btn:not(.wh):hover{border-color:var(--color-border-inverse)}
-.cta .ai{display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:center;margin-top:var(--space-19-32);padding-top:var(--space-14-20);border-top:var(--border-width-thin) solid var(--color-white-a220);font-size:var(--font-size-13-14);color:var(--color-white-a750)}
-.cta .ai a{padding:var(--space-7) var(--space-9-13);border-radius:var(--radius-pill);border:var(--border-width-thin) solid var(--color-white-a280);text-decoration:none;color:var(--color-text-inverse)}
-.cta .ai a:hover{background:var(--color-surface-raised);color:var(--color-text-primary)}
-.cta .sample{right:var(--layout-gutter);top:var(--offset-20);bottom:auto}
