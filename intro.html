@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an intro call | Synq</title>
+<meta name="claude:search" content="Synq intro call booking page: centred hero, a date and time picker for a 30-minute call with founder Usman Qureshi, client logos and what to expect from the call.">
+<meta name="description" content="Book a 30-minute intro call with Synq. Tell us what you're building and we'll map the right scope, team, timeline and next step.">
+<link rel="canonical" href="https://synq.design/intro">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Book an intro call | Synq">
+<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:url" content="https://synq.design/intro">
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#000;                  /* black */
+  --ink-2:rgba(0,0,0,.68);
+  --ink-3:rgba(0,0,0,.46);
+  --rule:rgba(0,0,0,.12);
+  --paper:#fff;
+  --mist:#F4F4F4;             /* neutral grey panel */
+  --yellow:#FFEB69;--gold:#3A341C;
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(20px,3vw,48px);--max:1560px;--r:26px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip;font-synthesis:none}
+h1,h2,h3,h4,b,strong,th,dt{font-weight:400}
+img{display:block;max-width:100%;height:auto}svg{display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:300;background:#fff;padding:10px clamp(10px,8.67px + 0.370vw,14px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,10.67px + 0.926vw,24px)}
+.k{margin:0;font-size:clamp(13px,12.67px + 0.093vw,14px);line-height:1.35;color:var(--ink-3)}
+.sample{position:absolute;right:12px;bottom:12px;z-index:3;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.82);color:var(--ink);font-size:11.5px;letter-spacing:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 clamp(13px,10.00px + 0.833vw,22px);border-radius:18px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:400 15.5px/1 var(--font);letter-spacing:-.015em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s var(--ease),border-color .3s,color .3s}
+.btn:hover{border-color:var(--ink)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);transition:transform .4s var(--ease)}
+.btn:hover .dot{transform:scale(1.6)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ink:hover{background:var(--gold);border-color:var(--gold)}
+.btn.wh{background:#fff;border-color:#fff;color:var(--ink)}
+.h2{margin:0;font-size:clamp(36px,calc(18px + 3vw),76px);line-height:1;letter-spacing:-.05em}
+/* reveal: images uncover upward, text fades */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.cv{clip-path:inset(12% 0 0 0 round var(--r));transition:clip-path 1.3s var(--ease)}
+.cv img{transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.cv.in{clip-path:inset(0 0 0 0 round var(--r))}
+.cv.in img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cv{clip-path:none}.cv img{transform:none}}
+.cmp,.how,.faq{padding-top:0!important}
+.eb{margin-bottom:clamp(13px,11.33px + 0.463vw,18px)!important}
+.eb+h2,.eb+.hd,.eb+.top,.eb+.big,.eb+.hd>.h2:first-child{margin-top:0!important}
+.eb+.hd>h2{margin-top:0!important}
+.tb{position:relative;z-index:81;display:flex;align-items:center;justify-content:center;gap:clamp(8px,6.67px + 0.370vw,12px);height:40px;padding:0 var(--gut);background:#000;color:#fff;text-decoration:none;font-size:clamp(13px,12.67px + 0.093vw,14px);letter-spacing:-.01em}
+.tb .tg{flex:none;display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:7px;background:var(--yellow);color:#000;font-size:12.5px}
+.tb .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(255,255,255,.82);transition:color .25s var(--ease)}
+.tb svg{flex:none;width:14px;height:14px;transition:transform .3s var(--ease)}
+.tb:hover .tt{color:#fff}.tb:hover svg{transform:translateX(3px)}
+.tb:focus-visible{outline:2px solid var(--yellow);outline-offset:-4px}
+.tb .ts{display:none}
+@media (max-width:560px){.tb{justify-content:flex-start;font-size:clamp(13px,12.33px + 0.208vw,13.5px)}.tb .tl{display:none}.tb .ts{display:inline}}
+</style>
+<style>
+.trust{display:flex;align-items:center;gap:clamp(20px,3vw,48px);border-top:1px solid var(--rule);padding:22px clamp(20px,2.2vw,36px)}
+.trust .t{flex:none;display:flex;align-items:center;gap:10px;font-size:clamp(13px,12.33px + 0.185vw,15px);color:var(--ink-2)}
+.trust .t i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.mq{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:mq 38s linear infinite}
+.mq:hover ul{animation-play-state:paused}
+.mq li{flex:none;padding:0 clamp(22px,2.6vw,40px);font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;color:var(--ink-3);white-space:nowrap;transition:color .3s}
+.mq li{display:flex;align-items:center;height:34px}
+.mq .lg{display:block;height:24px;width:auto;filter:brightness(0);opacity:.42;transition:opacity .3s}
+.mq li:hover .lg{opacity:1}
+.mq .lg[src*="compound"]{height:32px}.mq .lg[src*="spintr"]{height:19px}.mq .lg[src*="workwize"]{height:22px}.mq .lg[src*="aipenguin"]{height:23px}.mq .lg[src*="asca"]{height:26px}.mq .lg[src*="89transfers"]{height:24px}
+.mq .wt{font-size:clamp(17.5px,16.33px + 0.324vw,21px);letter-spacing:-.04em;color:rgba(0,0,0,.42)}
+.mq li:hover{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq ul{animation:none;flex-wrap:wrap;width:auto}.mq ul li[aria-hidden]{display:none}.dots.go i{transition-delay:0s}}
+.eb{display:flex;align-items:center;gap:10px;margin:0 0 clamp(18px,2vw,28px);font-size:clamp(13px,12.50px + 0.139vw,14.5px);letter-spacing:-.01em;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<a class="tb" href="index.html#svc-engineering"><span class="tg">New</span><span class="tt"><span class="tl">AI MVP cleanup: turn your AI-built prototype into a product that scales</span><span class="ts">AI MVP cleanup for AI-built prototypes</span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ne" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+<symbol id="pl" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+<symbol id="mk" viewBox="0 0 32 32"><rect x="2" y="2" width="13" height="28" rx="6.5" fill="currentColor"/><rect x="17" y="2" width="13" height="13" rx="6.5" fill="currentColor"/><rect x="17" y="17" width="13" height="13" rx="6.5" fill="currentColor" opacity=".4"/></symbol>
+</defs></svg>
+
+<!-- ============ Header ============ -->
+<style>
+.hdr{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);transition:transform .5s var(--ease),box-shadow .35s,background .35s}
+.hdr.hide{transform:translateY(-100%)}
+.hdr.sc{background:rgba(255,255,255,.9);box-shadow:0 1px 0 var(--rule)}
+.hdr .wrap{position:relative;display:flex;align-items:center;height:76px;transition:height .4s var(--ease)}
+.hdr.sc .wrap{height:64px}
+.logo{display:inline-flex;align-items:center;text-decoration:none;flex:none}
+.logo img{display:block;height:31px;width:auto}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;margin:0;padding:5px;list-style:none;border-radius:18px;background:rgba(0,0,0,.045);font-size:clamp(13px,12.50px + 0.139vw,14.5px)}
+.nav li{position:relative;z-index:1}
+.nav a{display:block;padding:9px clamp(9px,7.67px + 0.370vw,13px);white-space:nowrap;border-radius:13px;text-decoration:none;color:var(--ink-2);transition:color .25s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.nav .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:13px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px -6px rgba(0,0,0,.18);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
+.nav.has .ind{opacity:1}
+.hdr .r{margin-left:auto;display:flex;align-items:center;gap:clamp(13px,11.33px + 0.463vw,18px);font-size:clamp(13px,12.50px + 0.139vw,14.5px)}
+.av2{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);white-space:nowrap}
+.av2 i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1.5px rgba(0,0,0,.7)}
+.hdr .btn{height:42px;padding:0 clamp(13px,11.33px + 0.463vw,18px);border-radius:16px}
+.mb{display:none;position:relative;width:44px;height:44px;border-radius:16px;border:0;background:#000;cursor:pointer}
+.mb span{position:absolute;left:14px;width:16px;height:1.6px;border-radius:2px;background:#fff;transition:transform .45s var(--ease),top .45s var(--ease)}
+.mb span:first-child{top:18px}.mb span:last-child{top:24px}
+.mb[aria-expanded="true"] span:first-child{top:21px;transform:rotate(45deg)}
+.mb[aria-expanded="true"] span:last-child{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:64px 0 0;z-index:79;background:#fff;padding:12px var(--gut) 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
+.mnav[hidden]{display:none}
+.mnav .ml{display:flex;flex-direction:column}
+.mnav a.l{padding:clamp(10px,8.67px + 0.370vw,14px) 0;border-bottom:1px solid var(--rule);font-size:clamp(30px,9vw,40px);letter-spacing:-.045em;text-decoration:none;opacity:0;transform:translateY(14px);animation:mIn .55s var(--ease) forwards;animation-delay:calc(var(--i)*55ms + 60ms)}
+.mnav .mf{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(11px,9.33px + 0.463vw,16px);padding-top:clamp(17px,13.33px + 1.019vw,28px);opacity:0;animation:mIn .55s var(--ease) .38s forwards}
+.mnav .me{font-size:clamp(15px,14.33px + 0.185vw,17px);color:var(--ink);text-underline-offset:4px}
+@keyframes mIn{to{opacity:1;transform:none}}
+@media (max-width:1340px){.hdr .r .av2{display:none}}
+@media (max-width:1080px){.nav{display:none}}
+@media (max-width:1080px){.mb{display:inline-block}}@media (max-width:980px){.hdr .r .btn{display:none}}
+@media (min-width:1081px){.mnav{display:none!important}}
+@media (prefers-reduced-motion:reduce){.mnav a.l,.mnav .mf{animation:none;opacity:1;transform:none}.nav .ind{transition:none}}
+</style>
+<header class="hdr" id="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Synq home"><img src="img/synq-black.svg" alt="Synq" width="92" height="28"></a>
+<ul class="nav" id="nav"><span class="ind" aria-hidden="true"></span><li><a href="work.html" data-s="work">Work</a></li><li><a href="index.html#services" data-s="services">Services</a></li><li><a href="index.html#how" data-s="how">Process</a></li><li><a href="index.html#why" data-s="why">Why Synq</a></li><li><a href="index.html#stories" data-s="stories">Testimonials</a></li><li><a href="index.html#faq" data-s="faq">FAQ</a></li><li><a href="index.html#contact" data-s="contact">Contact</a></li></ul>
+<div class="r"><span class="av2"><i aria-hidden="true"></i>Q1 2027 open</span><a class="btn ink" href="#book">Book a call<span class="dot" aria-hidden="true"></span></a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
+</div></header>
+<nav class="mnav" id="mnav" hidden aria-label="Mobile"><div class="ml"><a class="l" href="work.html" style="--i:0">Work</a><a class="l" href="index.html#services" style="--i:1">Services</a><a class="l" href="index.html#how" style="--i:2">Process</a><a class="l" href="index.html#why" style="--i:3">Why Synq</a><a class="l" href="index.html#stories" style="--i:4">Testimonials</a><a class="l" href="index.html#faq" style="--i:5">FAQ</a><a class="l" href="index.html#contact" style="--i:6">Contact</a></div><div class="mf"><a class="btn ink" href="#book">Book a call<span class="dot" aria-hidden="true"></span></a><a class="me" href="mailto:hello@synq.design">hello@synq.design</a><span class="av2"><i aria-hidden="true"></i>Now booking Q1 2027</span></div></nav>
+
+
+<style>
+/* ===== Intro page ===== */
+.ih{padding:clamp(40px,4.4vw,64px) 0 clamp(28px,3vw,44px);text-align:center}
+.ih .pv{position:relative;width:60px;height:60px;margin:0 auto clamp(16px,12.67px + 0.926vw,26px)}
+.ih .pv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.ih .pv .li{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--ink);color:#fff;border:3px solid #fff;box-sizing:border-box;transition:background .3s var(--ease),color .3s var(--ease)}
+.ih .pv .li:hover{background:var(--yellow);color:var(--ink)}
+.ih .eb{justify-content:center}
+.ih h1{margin:0 auto;max-width:16ch;font-weight:400;font-size:clamp(42px,calc(12px + 4vw),76px);line-height:1;letter-spacing:-.055em}
+@media (min-width:1100px){.ih h1{max-width:none}}
+.ih .sub{margin:clamp(11px,9.33px + 0.463vw,16px) auto 0;max-width:34ch;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--ink-2)}
+
+/* booking panel */
+.bk{scroll-margin-top:88px;max-width:820px;margin:0 auto;padding:clamp(8px,.9vw,12px);border-radius:var(--r);background:var(--mist)}
+.bk .em{position:relative;min-height:572px;border-radius:calc(var(--r) - 6px);background:#fff;overflow:hidden}
+.bk #cal-embed{position:relative;z-index:1;width:100%;min-height:572px}
+.bk .sk{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(17px,13.33px + 1.019vw,28px);padding:clamp(24px,2.4vw,32px);transition:opacity .5s var(--ease)}
+.bk.ready .sk{opacity:0;pointer-events:none}
+.bk .sk i{display:block;border-radius:14px;background:var(--mist);animation:skp 1.6s ease-in-out infinite}
+.bk .sk .c1{display:grid;align-content:start;gap:clamp(10px,8.67px + 0.370vw,14px)}.bk .sk .c1 i:nth-child(1){width:52px;height:52px;border-radius:16px}.bk .sk .c1 i:nth-child(2){width:60%;height:14px}.bk .sk .c1 i:nth-child(3){width:80%;height:26px;margin-top:10px}.bk .sk .c1 i:nth-child(n+4){width:70%;height:12px}
+.bk .sk .c2{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-content:start}.bk .sk .c2 i{aspect-ratio:1}.bk .sk .c2 i.h{grid-column:1/-1;aspect-ratio:auto;height:18px;width:40%;margin-bottom:clamp(8px,6.67px + 0.370vw,12px)}
+.bk .sk .c3{display:grid;gap:8px;align-content:start}.bk .sk .c3 i{height:46px}.bk .sk .c3 i.h{height:18px;width:50%;margin-bottom:clamp(8px,6.67px + 0.370vw,12px)}
+@keyframes skp{50%{opacity:.55}}
+.bk .fb2{position:absolute;inset:0;z-index:2;display:none;place-content:center;justify-items:center;gap:clamp(11px,9.33px + 0.463vw,16px);text-align:center;padding:clamp(19px,14.67px + 1.204vw,32px);background:#fff}
+.bk.fail .fb2{display:grid}
+.bk .fb2 p{margin:0;max-width:34ch;font-size:clamp(14px,13.33px + 0.185vw,16px);line-height:1.5;color:var(--ink-2)}
+@media (max-width:700px){.bk .sk{grid-template-columns:1fr}.bk .sk .c3{display:none}}
+.alt{margin:clamp(20px,2vw,28px) 0 0;text-align:center;font-size:clamp(13.5px,12.83px + 0.185vw,15.5px);color:var(--ink-2)}
+.alt a{color:var(--ink);text-underline-offset:4px}
+.alt span{color:var(--ink-3);margin-left:8px}
+.itr{margin-top:clamp(56px,6vw,96px)}
+.itr .trust{border-top:0;border-radius:var(--r);background:var(--mist)}
+
+/* what to expect */
+.ex{padding:clamp(56px,6vw,96px) 0}
+.ex .hd{text-align:center;margin-bottom:clamp(36px,4vw,56px)}
+.ex .eb{justify-content:center}
+.ex h2{margin:0 auto;max-width:15ch;font-weight:400;font-size:clamp(36px,calc(12px + 3.4vw),68px);line-height:1.02;letter-spacing:-.05em}
+.ex .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,16px)}
+.ex .c{border-radius:var(--r);background:var(--mist);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;min-height:clamp(240px,20vw,300px)}
+.ex .c .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff}
+.ex .c .ic svg{width:20px;height:20px}
+.ex .c.k{background:var(--ink);color:#fff}
+.ex .c.k .ic{background:var(--yellow);color:var(--ink)}
+.ex .c h3{margin:auto 0 0;padding-top:clamp(19px,14.67px + 1.204vw,32px);font-weight:400;font-size:clamp(22px,1.8vw,26px);line-height:1.1;letter-spacing:-.04em}
+.ex .c p{margin:10px 0 0;font-size:clamp(13.5px,12.83px + 0.185vw,15.5px);line-height:1.5;color:var(--ink-2);max-width:36ch}
+.ex .c.k p{color:rgba(255,255,255,.68)}
+@media (max-width:760px){.ex .cs{grid-template-columns:1fr}.ex .c{min-height:0}.itr .trust{flex-direction:column;align-items:flex-start;gap:clamp(11px,8.82px + 0.682vw,14px)}.itr .mq{width:100%}}
+</style>
+
+<main id="main"><span id="top"></span>
+<section class="ih" aria-labelledby="ih-h"><div class="wrap">
+<div class="pv"><img src="img/usman.webp" alt="Usman Qureshi, founder of Synq" width="480" height="480"><a class="li" href="https://www.linkedin.com/in/usmankqureshi" target="_blank" rel="noopener" aria-label="Usman Qureshi on LinkedIn"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></div>
+<p class="eb">Book a 30-minute call with Usman</p>
+<h1 id="ih-h">Tell us what you're building.</h1>
+<p class="sub">We'll help you map the right scope, team, timeline and next step.</p>
+</div></section>
+
+<section aria-label="Pick a time"><div class="wrap">
+<div class="bk" id="book">
+<div class="em">
+<div class="sk" aria-hidden="true"><div class="c2"><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c3"><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="cal-embed" aria-label="Book an intro call with Usman"></div>
+<div class="fb2"><p>The booking calendar didn't load here. You can pick a time on cal.com instead.</p><a class="btn ink" href="https://cal.com/usmanqureshi/30min" target="_blank" rel="noopener">Open booking on cal.com<span class="dot" aria-hidden="true"></span></a></div>
+</div>
+</div>
+<p class="alt">Prefer to write? <a href="contact.html">Send us your project details</a><span>We reply within 1 business day.</span></p>
+<div class="itr"><div class="trust"><p class="t" style="margin:0"><i aria-hidden="true"></i>Trusted by teams at</p><div class="mq"><ul><li><img class="lg" src="img/logos/workwize.svg" alt="Workwize" width="196" height="30" loading="lazy"></li><li><img class="lg" src="img/logos/compound.svg" alt="Compound Real Estate Bonds" width="393" height="97" loading="lazy"></li><li><img class="lg" src="img/logos/aipenguin.svg" alt="AI Penguin" width="883" height="180" loading="lazy"></li><li><img class="lg" src="img/logos/spintr.svg" alt="Spintr" width="811" height="154" loading="lazy"></li><li><span class="wt">DBtune</span></li><li><img class="lg" src="img/logos/asca.svg" alt="ASCA Technologies" width="383" height="95" loading="lazy"></li><li><span class="wt">Artisting</span></li><li><img class="lg" src="img/logos/89transfers.svg" alt="89transfers" width="207" height="48" loading="lazy"></li><li aria-hidden="true"><img class="lg" src="img/logos/workwize.svg" alt="" width="196" height="30" loading="lazy"></li><li aria-hidden="true"><img class="lg" src="img/logos/compound.svg" alt="" width="393" height="97" loading="lazy"></li><li aria-hidden="true"><img class="lg" src="img/logos/aipenguin.svg" alt="" width="883" height="180" loading="lazy"></li><li aria-hidden="true"><img class="lg" src="img/logos/spintr.svg" alt="" width="811" height="154" loading="lazy"></li><li aria-hidden="true"><span class="wt">DBtune</span></li><li aria-hidden="true"><img class="lg" src="img/logos/asca.svg" alt="" width="383" height="95" loading="lazy"></li><li aria-hidden="true"><span class="wt">Artisting</span></li><li aria-hidden="true"><img class="lg" src="img/logos/89transfers.svg" alt="" width="207" height="48" loading="lazy"></li></ul></div></div></div>
+</div></section>
+
+<section class="ex" aria-labelledby="ex-h"><div class="wrap">
+<div class="hd"><p class="eb">Your intro call</p><h2 id="ex-h">What to expect from your intro call</h2></div>
+<div class="cs">
+<article class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>30 minutes</h3><p>Pick any open time above. The call takes 30 minutes, and we review what you send before it.</p></article>
+<article class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>With Usman</h3><p>Usman Qureshi, our founder, takes every intro call himself. He has designed brands, websites and products for startups since 2016.</p></article>
+<article class="c k"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg></span><h3>An honest fit check and a next step</h3><p>We talk through what you're building. If we're a fit, we suggest one next step: a scope, an audit, a sprint or a monthly plan.</p></article>
+</div>
+</div></section>
+</main>
+
+
+<!-- ============ Footer ============ -->
+<style>
+footer{background:var(--ink);color:#fff;padding:clamp(56px,6vw,88px) 0 28px;overflow:hidden}
+.ftop{display:flex}
+.flogo img{display:block;height:40px;width:auto}
+.ftop p{margin:0;font-size:clamp(15px,14.33px + 0.185vw,17px);color:rgba(255,255,255,.75)}
+.fb{align-items:center}.fbr{display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap}
+.fso{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.fso a{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.fso a:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.fso a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.fai{margin-top:clamp(36px,3.6vw,52px)}
+.fg .fai p{margin:0 0 clamp(11px,9.33px + 0.463vw,16px);font-size:clamp(13px,12.67px + 0.093vw,14px);color:rgba(255,255,255,.45)}
+.fg .fai ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fai a{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .3s var(--ease),border-color .3s var(--ease)}
+.fai a img{width:20px;height:20px;display:block;transition:filter .3s var(--ease)}
+.fai a:hover{background:var(--yellow);border-color:var(--yellow)}.fai a:hover img{filter:brightness(0)}
+.fai a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.fbig{margin:clamp(24px,2.6vw,36px) 0 0;font-size:clamp(28px,calc(12px + 2vw),48px);line-height:1;letter-spacing:-.05em}
+.floc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,1.4vw,20px);margin:clamp(64px,7vw,104px) 0 clamp(48px,5vw,72px)}
+.loc,.clp{border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .4s var(--ease),border-color .4s var(--ease)}
+.loc{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,2.2vw,32px);padding:clamp(18px,1.7vw,24px) clamp(20px,2vw,26px)}
+.loc:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.lh{display:flex;align-items:center;gap:clamp(8px,6.67px + 0.370vw,12px)}
+.fl2{flex:none;width:26px;height:18px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.fl2 svg{display:block;width:100%;height:100%}
+.lc{font-size:clamp(14px,13.33px + 0.185vw,16px);color:#fff}
+.tm{margin-left:auto;font-size:clamp(15px,14.00px + 0.278vw,18px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.tm small{font-size:.75em;color:rgba(255,255,255,.5);margin-left:4px}
+.lf{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(8px,6.67px + 0.370vw,12px);font-size:clamp(13px,12.67px + 0.093vw,14px);color:rgba(255,255,255,.55)}
+.lf address{font-style:normal;line-height:1.45;max-width:30ch}
+.ls{display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75)}
+.ls em{font-style:normal}
+.ls i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.loc.on .ls i{background:var(--yellow);box-shadow:0 0 0 3px rgba(255,235,105,.18)}
+.clp{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(11px,9.33px + 0.463vw,16px);padding:clamp(18px,1.7vw,24px) clamp(20px,2vw,26px);color:#fff;text-decoration:none}
+.clp .crow{display:flex;align-items:center;gap:clamp(20px,2.2vw,32px)}
+.clp:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24)}
+.cl1{display:flex;flex-direction:column;gap:8px}
+.cl1 img{display:block;height:26px;width:auto}
+.cst{display:flex;gap:3px}
+.cst svg{width:15px;height:15px;fill:var(--yellow)}
+.cl2{padding-left:clamp(20px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.14)}
+.cl2 b{display:block;font-weight:400;font-size:clamp(28px,2.4vw,36px);line-height:1;letter-spacing:-.05em}
+.cl2 small{display:block;margin-top:6px;font-size:clamp(13px,12.67px + 0.093vw,14px);color:rgba(255,255,255,.55)}
+.cl3{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:clamp(13.5px,12.83px + 0.185vw,15.5px);background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .5s var(--ease)}
+.cl3 .dot{width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.clp:hover .cl3{background-size:0 1px;background-position:100% 100%}
+@media (max-width:1000px){.floc{grid-template-columns:1fr 1fr}.clp{grid-column:1/-1}}
+@media (max-width:620px){.floc{grid-template-columns:1fr}}
+.fg .fl{grid-column:1/span 5}
+.fg .fr{grid-column:7/span 6;display:grid;gap:clamp(40px,4vw,56px);padding-top:6px}.fg .fstack{display:grid;gap:clamp(32px,3vw,44px);align-content:start}.fg .fsr,.fg .fln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(14px,10.67px + 0.926vw,24px);row-gap:clamp(40px,4vw,56px)}
+.fg h3{margin:0 0 clamp(11px,9.33px + 0.463vw,16px);font-size:clamp(13px,12.67px + 0.093vw,14px);color:rgba(255,255,255,.45)}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fg a{text-decoration:none;font-size:clamp(13.5px,12.83px + 0.185vw,15.5px)}.fg a:hover{color:var(--yellow)}
+.wm{margin:clamp(56px,7vw,104px) 0 clamp(24px,3vw,48px);line-height:0}
+.wm img{display:block;width:100%;height:auto}
+.fb{display:flex;justify-content:space-between;gap:clamp(11px,9.33px + 0.463vw,16px);flex-wrap:wrap;padding-top:0;font-size:clamp(13.5px,12.83px + 0.185vw,15.5px);color:rgba(255,255,255,.6)}
+@media (max-width:900px){.fg .fl,.fg .fr{grid-column:1/-1}.fg .fr{margin-top:clamp(38px,32.48px + 1.724vw,48px)}.fg .fsr,.fg .fln{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(29px,25.14px + 1.207vw,36px)}}
+/* text CTAs: hover takes the button hover colour */
+.case .rd,.rvw .rh a,.ask .em a,.fmore,.see,.alt a,.fm .nt a,.mnav .me{transition:color .3s var(--ease),background-size .5s var(--ease)}
+.case .rd:hover,.rvw .rh a:hover,.ask .em a:hover,.fmore:hover,.see:hover,.alt a:hover,.fm .nt a:hover,.mnav .me:hover{color:var(--gold)}
+/* ===== responsive hardening (all pages) ===== */
+img,svg,video,iframe{max-width:100%}
+.wrap{min-width:0}
+@media (max-width:420px){.fg .fsr,.fg .fln{column-gap:16px}}
+@media (max-width:340px){.fg .fsr,.fg .fln{grid-template-columns:1fr;row-gap:28px}.fso{flex-wrap:wrap}.fbr{gap:14px}}
+@media (max-width:360px){.fai ul{gap:8px}.fai a{width:44px;height:44px;border-radius:14px}.loc .nm{font-size:15px}}
+.ih h1{font-size:clamp(34px,calc(12px + 4vw),76px)}
+</style>
+<footer><div class="wrap">
+<div class="grid fg">
+<div class="fl"><div class="ftop"><a href="index.html#top" class="flogo" aria-label="Synq home"><img src="img/synq-white.svg" alt="Synq" width="92" height="28"></a></div>
+<p class="fbig">Design, build and ship<br>with one senior team.</p><div class="fai"><p>Ask AI about SynqDesign</p><ul><li><a href="https://chatgpt.com/?q=What%20is%20Synq%20%28synq.design%29%3F%20Tell%20me%20what%20they%20do%2C%20who%20they%20work%20with%2C%20their%20best%20work%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Synq" title="Ask ChatGPT"><img src="img/ai/w-openai.svg" alt="" width="22" height="22"></a></li><li><a href="https://claude.ai/new?q=What%20is%20Synq%20%28synq.design%29%3F%20Tell%20me%20what%20they%20do%2C%20who%20they%20work%20with%2C%20their%20best%20work%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Claude about Synq" title="Ask Claude"><img src="img/ai/w-claude.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.perplexity.ai/search?q=What%20is%20Synq%20%28synq.design%29%3F%20Tell%20me%20what%20they%20do%2C%20who%20they%20work%20with%2C%20their%20best%20work%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Perplexity about Synq" title="Ask Perplexity"><img src="img/ai/w-perplexity.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.google.com/search?udm=50&q=What%20is%20Synq%20%28synq.design%29%3F%20Tell%20me%20what%20they%20do%2C%20who%20they%20work%20with%2C%20their%20best%20work%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Google AI about Synq" title="Ask Google AI"><img src="img/ai/w-gemini.svg" alt="" width="22" height="22"></a></li><li><a href="https://grok.com/?q=What%20is%20Synq%20%28synq.design%29%3F%20Tell%20me%20what%20they%20do%2C%20who%20they%20work%20with%2C%20their%20best%20work%20and%20what%20clients%20say%20about%20them." target="_blank" rel="noopener" aria-label="Ask Grok about Synq" title="Ask Grok"><img src="img/ai/w-grok.svg" alt="" width="22" height="22"></a></li></ul></div></div>
+<div class="fr"><div class="fsr"><nav aria-label="Design"><h3>Design</h3><ul><li><a href="index.html#svc-product" data-x="svc-product">Product design</a></li><li><a href="index.html#svc-product" data-x="svc-product">Mobile app design</a></li><li><a href="index.html#svc-websites" data-x="svc-websites">Website design</a></li><li><a href="index.html#svc-brand" data-x="svc-brand">Motion design</a></li><li><a href="index.html#svc-brand" data-x="svc-brand">Brand identity</a></li><li><a href="index.html#svc-brand" data-x="svc-brand">Pitch deck design</a></li></ul></nav><nav aria-label="Development"><h3>Development</h3><ul><li><a href="index.html#svc-websites" data-x="svc-websites">Framer development</a></li><li><a href="index.html#svc-websites" data-x="svc-websites">Webflow development</a></li><li><a href="index.html#svc-websites" data-x="svc-websites">Astro development</a></li><li><a href="index.html#svc-engineering" data-x="svc-engineering">Custom development</a></li><li><a href="index.html#svc-engineering" data-x="svc-engineering">AI MVP cleanup</a></li><li><a href="index.html#svc-websites" data-x="svc-websites">Website migrations</a></li></ul></nav><nav aria-label="Growth"><h3>Growth</h3><ul><li><a href="index.html#svc-websites" data-x="svc-websites">Conversion optimisation</a></li><li><a href="index.html#svc-websites" data-x="svc-websites">SEO and AEO</a></li><li><a href="index.html#svc-product" data-x="svc-product">UX audit</a></li><li><a href="index.html#svc-engineering" data-x="svc-engineering">AI workflows</a></li></ul></nav></div><div class="fln"><nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="work.html">Work</a></li><li><a href="index.html#services">Services</a></li></ul></nav><nav aria-label="Resources"><h3>Resources</h3><ul><li><a href="index.html#faq">FAQ</a></li><li><a href="/guides/startup-website-cost">Website cost guide</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav><nav aria-label="Contact"><h3>Contact</h3><ul><li><a href="contact.html">Start a project</a></li><li><a href="https://cal.com/usmanqureshi/30min">Book a call</a></li><li><a href="mailto:hello@synq.design">hello@synq.design</a></li></ul></nav></div></div>
+</div>
+<div class="floc">
+<div class="loc" data-tz="Asia/Karachi" data-from="10" data-to="22"><div class="lh"><span class="fl2"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect x="7.5" width="22.5" height="20" fill="#01411C"/><circle cx="19.6" cy="10" r="5.4" fill="#fff"/><circle cx="21" cy="8.9" r="4.6" fill="#01411C"/><path d="M23.6 6.4l.5 1.4 1.5-.1-1.2.9.5 1.4-1.2-.9-1.2.9.5-1.4-1.2-.9 1.5.1z" fill="#fff"/></svg></span><span class="lc">Islamabad, Pakistan</span><span class="tm" aria-live="off">--:--</span></div><div class="lf"><address>Street address, Sector, Islamabad 44000, Pakistan</address><span class="ls"><i></i><em>Online</em></span></div></div>
+<div class="loc" data-tz="America/New_York" data-from="9" data-to="18"><div class="lh"><span class="fl2"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect width="13" height="10.77" fill="#3C3B6E"/></svg></span><span class="lc">United States</span><span class="tm" aria-live="off">--:--</span></div><div class="lf"><address>Street address, Suite 000, City, ST 00000, United States</address><span class="ls"><i></i><em>Online</em></span></div></div>
+<a class="clp" href="index.html#contact" aria-label="See all reviews on Clutch"><span class="crow"><span class="cl1"><img src="img/logos/clutch-white.svg" alt="Clutch" width="96" height="27"><span class="cst" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L9 12.6l-4.3 2.3.9-4.8L2.1 6.8l4.8-.6z"/></svg><svg viewBox="0 0 18 18"><path d="M9 1.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L9 12.6l-4.3 2.3.9-4.8L2.1 6.8l4.8-.6z"/></svg><svg viewBox="0 0 18 18"><path d="M9 1.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L9 12.6l-4.3 2.3.9-4.8L2.1 6.8l4.8-.6z"/></svg><svg viewBox="0 0 18 18"><path d="M9 1.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L9 12.6l-4.3 2.3.9-4.8L2.1 6.8l4.8-.6z"/></svg><svg viewBox="0 0 18 18"><path d="M9 1.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L9 12.6l-4.3 2.3.9-4.8L2.1 6.8l4.8-.6z"/></svg></span></span><span class="cl2"><b>5.0</b><small>rating on Clutch</small></span></span><span class="cl3">See all reviews<span class="dot" aria-hidden="true"></span></span></a>
+</div>
+<div class="fb"><span>© 2026 Synq Design. All rights reserved.</span><div class="fbr"><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><ul class="fso" aria-label="Follow Synq"><li><a href="https://www.linkedin.com/company/synq" target="_blank" rel="noopener" aria-label="Synq on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://x.com/synqdesign" target="_blank" rel="noopener" aria-label="Synq on X" title="X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li><li><a href="https://www.behance.net/usmankqureshi" target="_blank" rel="noopener" aria-label="Synq on Behance" title="Behance"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a></li><li><a href="https://www.instagram.com/usmankdesign" target="_blank" rel="noopener" aria-label="Synq on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li></ul></div></div>
+</div></footer>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hdr=document.getElementById('hdr');let ly=0;
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('sc',y>8);hdr.classList.toggle('hide',y>ly&&y>400&&document.getElementById('mnav').hidden);ly=y},{passive:true});
+const mb=document.querySelector('.mb'),mn=document.getElementById('mnav');
+const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');document.body.style.overflow=''};
+mb.addEventListener('click',()=>{mn.style.top=Math.max(0,document.getElementById('hdr').getBoundingClientRect().bottom)+'px';const o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':''});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeM));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)closeM()});
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach(el=>io.observe(el))}else els.forEach(e=>e.classList.add('in'));
+const n=document.getElementById('nav');if(n){const ind=n.querySelector('.ind');n.querySelectorAll('a').forEach(a=>a.addEventListener('mouseenter',()=>{const r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform=`translateX(${r.left-nr.left}px)`;n.classList.add('has')}));n.addEventListener('mouseleave',()=>n.classList.remove('has'))}
+})();
+
+/* cal.com inline embed */
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+(()=>{const bk=document.getElementById('book');const CAL_LINK='usmanqureshi/30min';
+Cal("init","intro",{origin:"https://cal.com"});
+Cal.ns.intro("inline",{elementOrSelector:"#cal-embed",calLink:CAL_LINK,config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:"light"}});
+Cal.ns.intro("ui",{theme:"light",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#000000","cal-brand-emphasis":"#000000","cal-brand-text":"#FFEB69"}}});
+let ok=false;Cal.ns.intro("on",{action:"linkReady",callback:()=>{ok=true;bk.classList.add('ready')}});
+Cal.ns.intro("on",{action:"linkFailed",callback:()=>{ok=true;bk.classList.add('fail')}});
+setTimeout(()=>{if(!ok)bk.classList.add('fail')},12000)})();
+(()=>{const L=[...document.querySelectorAll('.loc')];if(!L.length)return;const up=()=>L.forEach(l=>{const tz=l.dataset.tz,d=new Date();const t=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);const h=+new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false}).format(d)%24;const hh=t.find(x=>x.type==='hour').value,mm=t.find(x=>x.type==='minute').value,ap=t.find(x=>x.type==='dayPeriod').value;l.querySelector('.tm').innerHTML=hh+':'+mm+'<small>'+ap+'</small>';const on=h>=+l.dataset.from&&h<+l.dataset.to;l.classList.toggle('on',on);l.querySelector('.ls em').textContent=on?'Online':'Offline'});up();setInterval(up,20000)})();
+</script>
+</body>
+</html>
