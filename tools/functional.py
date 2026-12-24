@@ -1,0 +1,48 @@
+"""Behaviour checks: runs the same interaction script against two builds and compares results.
+usage: python3 tools/functional.py <site_a> [site_b]"""
+import sys,os,json
+from playwright.sync_api import sync_playwright
+def run(site):
+    R={};errs=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch()
+        def page(name,w=1440):
+            c=b.new_context(viewport={'width':w,'height':900});c.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
+            pg=c.new_page();pg.on('pageerror',lambda e:errs.append(name+': '+str(e)));pg.goto(f'file://{site}/{name}.html');pg.wait_for_timeout(500);return c,pg
+        for name in ['index','intro','contact','work','case-compound']:
+            c,pg=page(name)
+            pg.mouse.wheel(0,1200);pg.wait_for_timeout(500)
+            R[name+':header.sc']=pg.evaluate("document.getElementById('hdr').classList.contains('sc')")
+            R[name+':header.hide']=pg.evaluate("document.getElementById('hdr').classList.contains('hide')")
+            R[name+':reveal.in']=pg.evaluate("document.querySelectorAll('.rv.in').length>0||document.querySelectorAll('.rv').length==0")
+            R[name+':clock']=pg.evaluate("[...document.querySelectorAll('.loc .tm')].every(t=>/\\d:\\d\\d/.test(t.textContent))")
+            pg.hover('#nav a >> nth=1');pg.wait_for_timeout(200)
+            R[name+':nav.has']=pg.evaluate("document.getElementById('nav').classList.contains('has')")
+            c.close()
+            c,pg=page(name,390);pg.click('.mb');pg.wait_for_timeout(200)
+            R[name+':mnav.open']=pg.evaluate("!document.getElementById('mnav').hidden")
+            pg.keyboard.press('Escape');R[name+':mnav.esc']=pg.evaluate("document.getElementById('mnav').hidden");c.close()
+        c,pg=page('index')
+        pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('faq').scrollIntoView()");pg.wait_for_timeout(600)
+        R['index:spy']=pg.evaluate("[...document.querySelectorAll('#nav a.on')].map(a=>a.dataset.s).join()")
+        pg.click('.qa button >> nth=0');R['index:faq.open']=pg.evaluate("document.querySelector('.qa').classList.contains('open')")
+        pg.click('a[data-svc] >> nth=0');pg.wait_for_timeout(900)
+        R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open').length")
+        c.close()
+        c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
+        R['work:filter']=pg.evaluate("[...document.querySelectorAll('.wc')].filter(c=>!c.hidden).length");c.close()
+        c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad').length")
+        pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
+        R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")
+        pg.click('#qn');R['contact:quote']=pg.evaluate("[...document.querySelectorAll('#qv figure')].findIndex(f=>f.classList.contains('on'))");c.close()
+        c,pg=page('case-compound');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('built').scrollIntoView()");pg.wait_for_timeout(400)
+        R['case:toc']=pg.evaluate("document.querySelector('#toc a.on')&&document.querySelector('#toc a.on').getAttribute('href')");c.close()
+        b.close()
+    R['errors']=errs;return R
+A=run(os.path.abspath(sys.argv[1]))
+if len(sys.argv)>2:
+    B=run(os.path.abspath(sys.argv[2]))
+    bad=[k for k in A if A[k]!=B.get(k)]
+    for k in A: print(('OK  ' if A[k]==B.get(k) else 'DIFF'),k,A[k],B.get(k))
+    print('mismatches:',len(bad))
+else: print(json.dumps(A,indent=1))
