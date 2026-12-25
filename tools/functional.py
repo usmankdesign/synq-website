@@ -11,7 +11,7 @@ def run(site):
             pg=c.new_page();pg.on('pageerror',lambda e:errs.append(name+': '+str(e)));pg.goto(f'file://{site}/{name}.html');pg.wait_for_timeout(500);return c,pg
         for name in ['index','intro','contact','work','case-compound']:
             c,pg=page(name)
-            pg.mouse.wheel(0,1200);pg.wait_for_timeout(500)
+            pg.mouse.wheel(0,1200);pg.wait_for_timeout(1200);pg.mouse.wheel(0,400);pg.wait_for_timeout(800)
             R[name+':header.sc']=pg.evaluate("document.getElementById('hdr').classList.contains('sc')")
             R[name+':header.hide']=pg.evaluate("document.getElementById('hdr').classList.contains('hide')")
             R[name+':reveal.in']=pg.evaluate("document.querySelectorAll('.rv.in').length>0||document.querySelectorAll('.rv').length==0")
