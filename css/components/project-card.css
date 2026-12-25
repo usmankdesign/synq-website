@@ -1,4 +1,3 @@
-/* Project card grid used on Work and case-study pages. */
 .wl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12-16);list-style:none;margin:0;padding:0}
 .wc{display:flex;flex-direction:column;border-radius:var(--card-radius);background:var(--color-surface-muted);padding:var(--space-8-10);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
 .wc[hidden]{display:none}
@@ -12,8 +11,6 @@
 .wc .bd{display:flex;flex-direction:column;flex:1;padding:var(--space-16-20) var(--space-12-16) var(--space-12-16)}
 .wc .mt{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap;padding-bottom:var(--space-14-18);border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--font-size-3)}
 .wc .mt b{font-weight:var(--font-weight-regular);color:var(--color-text-primary)}
-.wc .mt .tg{display:inline-flex;align-items:center;height:var(--size-26);padding:0 var(--space-10);border-radius:var(--radius-8);background:var(--color-surface-raised);font-size:var(--font-size-1);color:var(--color-text-secondary)}
-.wc .mt .tg.y{background:var(--color-accent);color:var(--color-text-primary)}
 .wc .mt time{margin-left:auto;font-size:var(--font-size-1);color:var(--color-text-tertiary)}
 .wc .tt{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-16);padding-top:var(--space-14-18);flex:1}
 .wc h2{margin:0;font-weight:var(--font-weight-regular);font-size:var(--font-size-8);line-height:var(--line-height-1p2);letter-spacing:var(--letter-spacing-n0p04)}

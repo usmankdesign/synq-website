@@ -1,6 +1,4 @@
-/* Announcement bar above the header. */
 .tb{position:relative;z-index:var(--z-topbar);display:flex;align-items:center;justify-content:center;gap:var(--space-8-12);height:var(--topbar-height);padding:0 var(--layout-gutter);background:var(--topbar-bg);color:var(--color-text-inverse);text-decoration:none;font-size:var(--text-caption-size);letter-spacing:var(--letter-spacing-n0p01)}
-.tb .tg{flex:none;display:inline-grid;place-items:center;height:var(--size-22);padding:0 var(--space-8);border-radius:var(--radius-8);background:var(--color-accent);color:var(--color-text-primary);font-size:var(--font-size-1)}
 .tb .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-inverse-secondary);transition:color var(--motion-fast) var(--motion-ease)}
 .tb svg{flex:none;width:var(--size-14);height:var(--size-14);transition:transform var(--motion-base) var(--motion-ease)}
 .tb:hover .tt{color:var(--color-text-inverse)}

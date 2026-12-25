@@ -563,6 +563,27 @@
   --button-radius:var(--radius-18);
   --button-radius-compact:var(--radius-16);
 
+  /* Tag */
+  --tag-bg:var(--color-surface-raised);
+  --tag-color:var(--color-text-secondary);
+  --tag-dot-size:var(--size-6);
+  --tag-font-size:var(--text-micro-size);
+  --tag-gap:var(--space-6);
+  --tag-height:var(--size-30);
+  --tag-height-lg:var(--size-36);
+  --tag-height-sm:var(--size-26);
+  --tag-list-gap:var(--space-6);
+  --tag-padding-x:var(--space-8-12);
+  --tag-padding-x-lg:var(--space-14);
+  --tag-padding-x-sm:var(--space-10);
+  --tag-radius:var(--radius-chip);
+
+  /* Badge */
+  --badge-bg:var(--color-accent);
+  --badge-height:var(--size-22);
+  --badge-padding-x:var(--space-8);
+  --badge-radius:var(--radius-badge);
+
   /* Card */
   --card-radius:var(--radius-card);
   --card-radius-inner:calc(var(--card-radius) - 8px);
