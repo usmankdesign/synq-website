@@ -1,0 +1,8 @@
+/* Page layout only. Every value from css/tokens.css. */
+.pg{padding:var(--space-section) 0}
+.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12-16)}
+.pg-grid .card{display:flex;flex-direction:column;gap:var(--space-10)}
+@media (max-width:900px){.pg-grid{grid-template-columns:1fr}}
+.pg-grid .tag-list{margin-bottom:var(--space-14-24)}
+.pg-grid .card--inverse p{color:var(--color-text-inverse-secondary)}
+.pg-grid .card .link{align-self:flex-start}

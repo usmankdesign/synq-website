@@ -13,13 +13,14 @@ def fix(html): return re.sub(r'(src|href)="(img/[^"]+)"', lambda m: f'{m.group(1
 W = open(ROOT + '/work.html').read(); I = open(ROOT + '/index.html').read(); C = open(ROOT + '/contact.html').read(); K = open(ROOT + '/case-compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
-def preview(group, height, body, style='', script='', bg='var(--color-bg-page)'):
-    return (f'<!-- @dsCard group="{group}" height={height} -->\n{FONT}\n'
+WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
+def preview(group, height, body, style='', script='', bg='var(--color-bg-page)', width=None):
+    return (f'<!-- @dsCard group="{group}" height={height}' + (f' width={width}' if width else '') + f' -->\n{FONT}\n'
             f'<style>html,body{{margin:0;background:{bg}}}body{{padding:24px;font-family:var(--font-family-sans)}}{style}</style>\n'
             f'<div class="ds-root">{body}</div>\n' + (f'<script>{script}</script>\n' if script else ''))
 COMPS = {}
 def comp(name, group, height, readme, body, style='', script='', bg='var(--color-bg-page)'):
-    COMPS[name] = (readme.strip() + '\n', preview(group, height, body, style, script, bg))
+    COMPS[name] = (readme.strip() + '\n', preview(group, height, body, style, script, bg, 1440 if name in WIDE else None))
 
 TOGGLE_JS = "document.querySelectorAll('.accordion').forEach(i=>{const b=i.querySelector('.accordion-trigger');b.addEventListener('click',()=>{const o=i.classList.toggle('open');b.setAttribute('aria-expanded',String(o))})});document.querySelectorAll('.demo-row').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')))"
 
@@ -242,6 +243,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 """, grab(W, r'<footer.*?</footer>'), style='body{padding:0}', bg='var(--color-surface-inverse)')
 
 for name, (readme, prev) in COMPS.items():
+    prev = re.sub(r'href="(?:[a-z-]+\.html|/[a-z]+)(#[^"]*)?"', 'href="#"', prev).replace(' loading="lazy"', '')
     os.makedirs(f'{OUT}/{name}', exist_ok=True)
     open(f'{OUT}/{name}/README.md', 'w').write(readme)
     assert '</script' not in prev.split('<script>')[0] or True
