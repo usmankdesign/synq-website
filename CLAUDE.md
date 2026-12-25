@@ -33,7 +33,7 @@ The approved website is the version Usman finalised from 17 to 24 December 2026:
 1. `python3 tools/check.py` → lint 0 problems, accessibility 0 problems, functional 0 mismatches (it builds the site first). Review every screenshot and state difference side by side; `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names what moved. A difference must be intended and listed in `design-system/governance/exceptions.md`.
 2. Update docs in `design-system/` (token changelog, component spec via `gen_components.py`, exceptions) and `CHANGELOG.md`; bump `VERSION` per `design-system/governance/contributing.md`.
 
-The baseline is the latest `approved-*` tag (`check.py` checks it out to /tmp/basesite). Tag a new `approved-X.Y.Z` only after Usman approves the visual result.
+The baseline is the latest `approved-*` tag (`check.py` checks it out to /tmp/basesite). Tag a new `approved-X.Y.Z` only after Usman approves the visual result, and add the same tag and commit to `design-system/governance/approved-baseline`, which `check.py` and CI use when tags are not available.
 
 ## Publishing
 The built site (`dist/`) is also published as a public Claude artifact titled "Synq — Design and engineering partner for fast-growing startups". Republish with `shared_live: "public"` and that `artifact_title`. Case-study client details stay as placeholders until Usman confirms them.
