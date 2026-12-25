@@ -41,7 +41,7 @@ with sync_playwright() as p:
             ctx.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
             pg = ctx.new_page(); pg.goto(f'file://{os.path.abspath(site)}/{page}.html'); pg.wait_for_timeout(400)
             pg.add_style_tag(content='*{transition:none!important;animation:none!important}')
-            pg.evaluate("()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))")
+            pg.evaluate("()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'))")
             pg.add_script_tag(content=AXE)
             res = pg.evaluate("""async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']});
               return r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({t:n.target.join(' '),s:n.failureSummary.split('\\n').slice(1,2).join('')}))}))}""")

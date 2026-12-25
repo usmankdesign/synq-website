@@ -11,13 +11,13 @@ def collect(site):
             c=b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce');c.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
             pg=c.new_page();pg.goto(f'file://{site}/{name}.html');pg.wait_for_timeout(400)
             pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')
-            pg.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.getElementById('hdr').style.position='relative'")
-            n=pg.evaluate("document.querySelectorAll('a,button,.wc,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea').length")
+            pg.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'));document.getElementById('hdr').style.position='relative'")
+            n=pg.evaluate("document.querySelectorAll('a,button,.wc,.project-card,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea').length")
             for i in range(min(n,140)):
-                h=pg.evaluate("""([i,P])=>{const e=[...document.querySelectorAll('a,button,.wc,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea')][i];const r=e.getBoundingClientRect();if(r.width<2||r.height<2||getComputedStyle(e).visibility=='hidden')return null;e.scrollIntoView({block:'center'});const r2=e.getBoundingClientRect();return [r2.x+r2.width/2,r2.y+r2.height/2]}""",[i,PROPS])
+                h=pg.evaluate("""([i,P])=>{const e=[...document.querySelectorAll('a,button,.wc,.project-card,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea')][i];const r=e.getBoundingClientRect();if(r.width<2||r.height<2||getComputedStyle(e).visibility=='hidden')return null;e.scrollIntoView({block:'center'});const r2=e.getBoundingClientRect();return [r2.x+r2.width/2,r2.y+r2.height/2]}""",[i,PROPS])
                 if not h: continue
                 pg.mouse.move(h[0],h[1]);pg.wait_for_timeout(30)
-                st=pg.evaluate("""([i,P])=>{const e=[...document.querySelectorAll('a,button,.wc,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea')][i];const g=x=>{const c=getComputedStyle(x);return P.map(p=>c.getPropertyValue(p)).join('|')};return [e.outerHTML.slice(0,60),[e,...[...e.querySelectorAll('*')].slice(0,6)].map(g).join(' ## ')]}""",[i,PROPS])
+                st=pg.evaluate("""([i,P])=>{const e=[...document.querySelectorAll('a,button,.wc,.project-card,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea')][i];const g=x=>{const c=getComputedStyle(x);return P.map(p=>c.getPropertyValue(p)).join('|')};return [e.outerHTML.slice(0,60),[e,...[...e.querySelectorAll('*')].slice(0,6)].map(g).join(' ## ')]}""",[i,PROPS])
                 res[f'{name}:hover:{i}']=st
             pg.mouse.move(1,1)
             for t in range(45):
@@ -28,6 +28,7 @@ def collect(site):
         b.close()
     return res
 A=collect(os.path.abspath(sys.argv[1]));B=collect(os.path.abspath(sys.argv[2]))
-bad=[k for k in A if A[k]!=B.get(k)]
+S=lambda v:v[1] if isinstance(v,list) else v
+bad=[k for k in A if S(A[k])!=S(B.get(k))]
 print('checked',len(A),'states; mismatches',len(bad))
 for k in bad[:20]: print(k,'\n  A',A[k],'\n  B',B.get(k))

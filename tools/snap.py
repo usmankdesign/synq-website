@@ -21,8 +21,8 @@ with sync_playwright() as p:
             pg.on('pageerror',lambda e:errs.append(str(e)))
             pg.goto(f'file://{os.path.abspath(site)}/{pgname}.html');pg.wait_for_timeout(300)
             pg.add_style_tag(content=CSS)
-            pg.evaluate("""()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('img').forEach(i=>{i.loading='eager'});
-              const h=document.getElementById('hdr');if(h){h.style.position='relative';h.classList.remove('hide','sc')}
+            pg.evaluate("""()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'));document.querySelectorAll('img').forEach(i=>{i.loading='eager'});
+              const h=document.getElementById('hdr');if(h){h.style.position='relative';h.classList.remove('hide','sc','is-hidden','is-scrolled')}
               document.querySelectorAll('[style*="transform"]').forEach(e=>{if(e.id==='covimg'||e.id==='ctaimg')e.style.transform='none'})}""")
             pg.evaluate("Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))")
             pg.wait_for_timeout(250)

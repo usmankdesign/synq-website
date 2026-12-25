@@ -1,6 +1,6 @@
-.eb{margin-bottom:var(--space-eyebrow-gap)!important}
-.eb{display:flex;align-items:center;gap:var(--space-10);margin:0 0 var(--space-18-28);font-size:var(--text-label-size);letter-spacing:var(--letter-spacing-n0p01);color:var(--color-text-secondary)}
-.eb i{display:none}
-.eb.dk{color:var(--color-text-inverse-secondary)}
-.eb.dk i{box-shadow:none}
-.eb.full{grid-column:1/-1}
+.eyebrow{margin-bottom:var(--space-eyebrow-gap)!important}
+.eyebrow{display:flex;align-items:center;gap:var(--space-10);margin:0 0 var(--space-18-28);font-size:var(--text-label-size);letter-spacing:var(--letter-spacing-n0p01);color:var(--color-text-secondary)}
+.eyebrow i{display:none}
+.eyebrow.eyebrow--inverse{color:var(--color-text-inverse-secondary)}
+.eyebrow.eyebrow--inverse i{box-shadow:none}
+.eyebrow.eyebrow--full{grid-column:1/-1}

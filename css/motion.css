@@ -1,5 +1,5 @@
-.rv{opacity:var(--opacity-0);transform:translateY(var(--motion-distance-lg));transition:opacity var(--duration-1000) var(--motion-ease),transform var(--duration-1000) var(--motion-ease)}
-.rv.in{opacity:var(--opacity-1);transform:none}
-.cv.in{clip-path:inset(0 0 0 0 round var(--radius-card))}
-.cv.in img{transform:scale(1)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:var(--opacity-1);transform:none}}
+.reveal{opacity:var(--opacity-0);transform:translateY(var(--motion-distance-lg));transition:opacity var(--duration-1000) var(--motion-ease),transform var(--duration-1000) var(--motion-ease)}
+.reveal.is-visible{opacity:var(--opacity-1);transform:none}
+.reveal-clip.is-visible{clip-path:inset(0 0 0 0 round var(--radius-card))}
+.reveal-clip.is-visible img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:var(--opacity-1);transform:none}}

@@ -1,6 +1,6 @@
-.k{margin:0;font-size:var(--text-caption-size);line-height:var(--line-height-1p35);color:var(--color-text-tertiary)}
-.h2{margin:0;font-size:var(--text-heading-2-size);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p05)}
-.h2 span,.text-display span,.text-heading-1 span,.text-heading-2 span{display:block;color:var(--color-text-disabled)}
+.card--highlight{margin:0;font-size:var(--text-caption-size);line-height:var(--line-height-1p35);color:var(--color-text-tertiary)}
+.section-title{margin:0;font-size:var(--text-heading-2-size);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p05)}
+.section-title span,.text-display span,.text-heading-1 span,.text-heading-2 span{display:block;color:var(--color-text-disabled)}
 /* Text styles: one class per typography role, for new pages and components.
    Each sets size, line height, tracking and weight from the --text-<role>-* tokens. */
 .text-display-xl,.text-display,.text-display-sm,.text-heading-1,.text-heading-2,.text-heading-3,.text-heading-4,.text-heading-5,.text-lead,.text-body-lg,.text-body,.text-body-sm,.text-label,.text-caption,.text-micro{margin:0}
