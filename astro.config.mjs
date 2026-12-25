@@ -82,14 +82,14 @@ const synq = () => ({
       const names = pages.map(f => f.replace(/\.html$/, ''));
       for (const f of pages) {
         let html = readFileSync(join(out, f), 'utf8');
-        if (ARTIFACT) html = html.replace(/(["(])\/_astro\//g, '$1_astro/');
+        if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/');
         else html = html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
           names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
         writeFileSync(join(out, f), html);
       }
-      if (ARTIFACT) for (const c of readdirSync(join(out, '_astro')).filter(f => f.endsWith('.css'))) {
-        const p = join(out, '_astro', c);
-        writeFileSync(p, readFileSync(p, 'utf8').replace(/\/_astro\//g, ''));
+      if (ARTIFACT) for (const c of readdirSync(join(out, 'assets')).filter(f => f.endsWith('.css'))) {
+        const p = join(out, 'assets', c);
+        writeFileSync(p, readFileSync(p, 'utf8').replace(/\/assets\//g, ''));
       }
       logger.info(`photos: ${enriched} tags, ${variants.size} sources; sitemap: ${urls.length} URLs; target: ${ARTIFACT ? 'artifact' : 'production'}`);
     },
@@ -100,7 +100,7 @@ export default defineConfig({
   output: 'static',
   site: SITE,
   compressHTML: false,          // whitespace between inline elements is part of the approved layout
-  build: { format: 'file', inlineStylesheets: 'never' },
+  build: { format: 'file', inlineStylesheets: 'never', assets: 'assets' },   // bundled files in /assets (the artifact host reserves _ names)
   devToolbar: { enabled: false },
   integrations: [synq()],
   vite: { server: { fs: { allow: ['.'] } } },
