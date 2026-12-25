@@ -2,6 +2,16 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 6.0.0 · 2026-12-25
+
+**Colour curated** (`tools/curate_color.py`): 40 colour primitives to 26, 49 roles to 44.
+
+**Removed, primitive:** `--color-black-a000`, `-a025`, `-a050`, `-a100`, `-a150`, `-a250`, `-a450`, `-a500`, `-a600`; `--color-white-a200`, `-a400`, `-a600`; `--color-yellow-300-a000`, `-a600`; `--color-gray-200`, `--color-gray-975`. **Added:** `--color-black-a030`, `--color-black-a060`. **Changed:** `--color-gray-100` to `#ebebeb`.
+
+**Removed, semantic:** `--color-ornament-subtle` (use `--color-ornament`), `--color-surface-glass-strong` (use `--color-surface-glass`), `--color-surface-code` (use `--color-surface-media`), `--color-border-inverse-subtle` (use `--color-border-inverse-default`), `--color-surface-overlay` (unused).
+
+**Lint:** a new palette spacing rule fails on near-duplicate tints or greys.
+
 ## 5.0.0 · 2026-12-25
 
 **Changed:** `--color-text-tertiary` to `--color-black-a550` (was `-a450`); `--color-text-inverse-tertiary` to `--color-white-a500` (was `-a450`). Fluid space pairs 54 to 42 (`tools/curate_space.py`): `6-8`, `8-10`, `10-12`, `12-14`, `12-20`, `14-16`, `16-20`, `16-28`, `16-36`, `20-44`, `36-48`, `36-56`, `44-72`, `44-80` merged (`8-10` and `16-20` stay for the project card).

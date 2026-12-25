@@ -42,6 +42,16 @@ The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration c
 | Quote dots (Contact) | 24px buttons with negative margins, the dot drawn inside | None |
 | Stray closing tags | Unmatched `</div>` and `</section>` after the Work trust strip and in the Contact form removed | None: browsers ignored them |
 
+## Standardised in 6.0.0: colour
+
+| Item | Change | Visible effect |
+|---|---|---|
+| Black tints | 15 steps to 8 (3, 6, 12, 20, 30, 55, 70, 90%): 2.5 to 3, 5 to 6, 10 and 15 to 12, 25 to 20, 45, 50 and 60 to 55 | At most 5% on any pixel (14 of 255 levels): borders, dots, scrims and shadows |
+| White tints | 10 steps to 7 (8, 15, 35, 50, 70, 80, 90%): 20 to 15, 40 to 35, 60 to 80 | Borders on black and the chip hover on Mist, barely visible |
+| Yellow tints | 5 to 3 (20, 55, 70%): 60 to 55; 0 became `transparent` | None visible |
+| Greys | 5 to 3: `#eeeeee` and `#e9e9e9` to `#ebebeb`; `#0d0d0d` to `#111` | None visible |
+| Roles | 49 to 44: two glass levels, two dark-border levels, two dot colours and the code and media surfaces merged; the unused header overlay role removed | As above |
+
 ## Accessibility exceptions
 
 | Where | Rule | Why it stays |

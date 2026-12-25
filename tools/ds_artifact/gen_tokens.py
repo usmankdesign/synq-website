@@ -38,12 +38,12 @@ NOTES = {
  'color-gold-900': 'Dark Gold. Hover of black buttons and of text links; text on yellow.',
  'color-red-600': 'Error red. Form errors only.',
  'color-text-primary': 'Body copy and headings on color-bg-page, color-surface-muted and color-surface-raised (21:1 on white).',
- 'color-text-secondary': 'Supporting copy and ledes on white and Mist (black at 68%, about 6.6:1 on white).',
- 'color-text-tertiary': 'Meta lines, captions and labels on white and Mist (black at 46%, 3.4:1: large or non-essential text only).',
- 'color-text-disabled': 'The grey second line of two-line headlines ("Run it yourself, with AI.") and disabled text; display sizes only (2.6:1).',
+ 'color-text-secondary': 'Supporting copy and ledes on white and Mist (black at 70%, about 7:1 on white).',
+ 'color-text-tertiary': 'Meta lines, captions, counts and labels on white and Mist (black at 55%, 4.7:1: passes WCAG AA).',
+ 'color-text-disabled': 'The grey second line of two-line headlines ("Run it yourself, with AI.") and disabled controls (black at 30%). An accepted contrast exception: decorative continuation of large text.',
  'color-text-inverse': 'Text on color-surface-inverse (the footer, the top bar, dark cards).',
  'color-text-inverse-secondary': 'Supporting copy on black (white at 70%).',
- 'color-text-inverse-tertiary': 'Meta and labels on black (white at 45%); large text only.',
+ 'color-text-inverse-tertiary': 'Meta and labels on black (white at 50%, 5.3:1).',
  'color-text-accent-on-dark': 'Yellow highlight words inside dark-section headlines and stats.',
  'color-text-on-accent': 'Text on a yellow fill (badges, accent tags): black.',
  'color-text-accent-strong': 'Dark Gold text on a soft-yellow tag.',
@@ -56,15 +56,13 @@ NOTES = {
  'color-surface-muted-hover': 'Hover of a Mist panel (accordion items, the booking pill).',
  'color-surface-raised': 'White cards and controls sitting on a Mist section.',
  'color-surface-inverse': 'Black sections, the footer, the top bar, dark cards.',
- 'color-surface-inverse-raised': 'Raised controls and tiles on black (white at 7%).',
- 'color-surface-overlay': 'The translucent header bar over content.',
+ 'color-surface-inverse-raised': 'Raised controls and tiles on black (white at 8%).',
  'color-border-default': 'Hairlines between rows and around outlined controls (black at 12%).',
- 'color-border-subtle': 'Faint inner borders and rings.',
+ 'color-border-subtle': 'Faint inner borders and rings (black at 6%).',
  'color-border-hover': 'Border of an outlined control on hover.',
  'color-border-strong': 'Selected and focused borders: black.',
  'color-border-inverse': 'Borders on black: white.',
- 'color-border-inverse-subtle': 'Hairlines and tile borders on black (white at 14%).',
- 'color-border-inverse-default': 'Stronger hairlines on black (white at 20%).',
+ 'color-border-inverse-default': 'Hairlines, dividers and tile borders on black (white at 15%).',
  'color-accent': 'The accent fill: status dots, the yellow chip, highlight marks.',
  'color-accent-strong': 'The accent pressed or hovered: Dark Gold.',
  'color-accent-soft': 'Soft yellow fill for highlighted tags (with color-text-accent-strong).',
@@ -75,6 +73,10 @@ def hexify(v):
     if re.fullmatch(r'#[0-9a-fA-F]{3,8}', v): return v.lower()
     if re.fullmatch(r'rgba?\([\d.,\s%]+\)', v): return v.replace(' ', '')
     return None
+USE = {}
+exec(re.search(r'USE = \{.*?\n\}', open(ROOT + '/tools/foundation_docs.py').read(), re.S).group(0))
+STEP_JOB = {}
+exec(re.search(r'STEP_JOB = \{.*?\n\}', open(ROOT + '/tools/foundation_docs.py').read(), re.S).group(0))
 colors = []
 for k, v in D.items():
     if not k.startswith('color-'): continue
@@ -83,7 +85,7 @@ for k, v in D.items():
     else:
         val = hexify(v)
         if not val: continue
-    note = NOTES.get(k)
+    note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
     if not note:
         a = re.match(r'color-(black|white|yellow-300|gold-900|gray)-?a?(\d+)?', k)
         if re.match(r'color-(black|white)-a\d+', k): note = f'{k.split("-")[1].capitalize()} at {int(k.split("-a")[1]) / 10:g}% opacity. A primitive tint for overlays, masks and illustration details; use a role token where one fits.'
@@ -92,7 +94,14 @@ for k, v in D.items():
         elif k.startswith('color-gray-'): note = 'Neutral grey used inside product mockups and image placeholders on the homepage, never for UI chrome (UI greys come from Mist and black alpha).'
         else: note = 'Primitive.'
     colors.append({'name': k, 'value': val, 'usage': note})
-order = lambda c: (0 if '{' not in c['value'] else 1, c['name'])
+BRAND = ['color-black', 'color-white', 'color-gray-50', 'color-yellow-300', 'color-gold-900', 'color-red-600']
+ROLE_ORDER = ['text', 'link', 'bg', 'surface', 'border', 'icon', 'ornament', 'mask', 'accent', 'focus']
+def order(c):
+    n = c['name']
+    if n in BRAND: return (0, BRAND.index(n), n)
+    stem = n.split('-')[1]
+    if '{' in c['value'] and stem in ROLE_ORDER: return (1, ROLE_ORDER.index(stem), n)
+    return (2, 0, n)   # tints last: the scales the roles are built from
 colors.sort(key=order)
 
 # ------------------------------------------------------------------ type

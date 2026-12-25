@@ -31,7 +31,7 @@ References only point down a layer (component → semantic → primitive), and a
 
 `--{category}-{role or step}[-{variant}]`.
 - Scales use the value: `--space-24`, `--size-120`, `--radius-18`, `--duration-300`. Fluid pairs give both ends: `--space-24-32` is 24px at 390px and 32px from 1440px.
-- Transparency uses per-mille opacity: `--color-black-a150` is black at 15%.
+- Transparency uses per-mille opacity: `--color-black-a120` is black at 12%.
 - In numbers `p` is a decimal point and a leading `n` a minus sign: `--letter-spacing-n0p05` is -0.05em.
 - Roles say what, not how: `--color-text-secondary`, `--color-surface-placeholder`, `--measure-sm`, `--grid-split-7-4`.
 - Component tokens are `--{component}-{part}-{property}`: `--page-header-title-weight`.

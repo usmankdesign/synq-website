@@ -52,7 +52,7 @@ One convention for every component: `block` (`.project-card`), `block-element` (
 
 ## Writing CSS
 
-- Use tokens for every value: component tokens inside components, semantic tokens on pages, primitives only when no role fits. A literal colour, size, space, radius, shadow, duration, easing, line length or grid template in `css/` is a bug, and so is a palette colour (`--color-black-a150`) outside `tokens.css`: use a role (`--color-ornament`). `tools/lint_tokens.py` catches both.
+- Use tokens for every value: component tokens inside components, semantic tokens on pages, primitives only when no role fits. A literal colour, size, space, radius, shadow, duration, easing, line length or grid template in `css/` is a bug, and so is a palette colour (`--color-black-a120`) outside `tokens.css`: use a role (`--color-ornament`). `tools/lint_tokens.py` catches both.
 - Pick the highest layer that fits: component token, then semantic, then primitive.
 - Keep selectors shallow: one class, or a class plus a child. Avoid IDs for styling (the only ID hooks are for scripts).
 - Use `!important` only where listed in `governance/exceptions.md` (reduced motion, section rhythm and eyebrow locks, mobile nav, a card hover). Do not add new ones.

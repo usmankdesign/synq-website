@@ -10,6 +10,8 @@ Checks every stylesheet in css/ except tokens.css:
   4. tier     - media queries use only the 9 width tiers (max-width) or tier+1 (min-width).
   5. layer    - component tokens reference semantic or primitive tokens, never another
                 component's tokens.
+  6. palette  - no near-duplicate colours: neighbouring tints of one colour are at least
+     spacing    1.5x apart up to 30% and 10 points apart above; opaque greys at least 6 levels.
 usage: python3 tools/lint_tokens.py
 """
 import re, glob, os, sys
@@ -62,6 +64,20 @@ for name, val in re.findall(r'(--[a-z0-9-]+)\s*:([^;]+);', tok):
         other = next((c for c in comp_prefixes if v.startswith(f'--{c}-')), None)
         if own and other and other != own:
             problems.append(('css/tokens.css', 'layer', f'{name} uses {v}'))
+
+# palette spacing
+import collections
+tints = collections.defaultdict(list)
+for name, val in re.findall(r'(--color-[a-z]+(?:-\d+)?)-a\d{3}:\s*rgba\([^)]*,([\d.]+)\)', tok):
+    tints[name].append(float(val))
+for hue, vals in tints.items():
+    vals = sorted(v for v in vals if v > 0)
+    for a, b in zip(vals, vals[1:]):
+        if (b <= .3 + 1e-9 and b / a < 1.5 - 1e-9) or (b > .3 and b - a < .1 - 1e-9):
+            problems.append(('css/tokens.css', 'spacing', f'{hue} tints {a:g} and {b:g} are too close: merge them or give each a distinct job'))
+greys = sorted(int(v[1:3], 16) for v in re.findall(r'--color-gray-\d+:\s*(#[0-9a-fA-F]{6})', tok))
+for a, b in zip(greys, greys[1:]):
+    if b - a < 6: problems.append(('css/tokens.css', 'spacing', f'greys #{a:02x}.. and #{b:02x}.. are too close'))
 
 for f, kind, msg in problems:
     print(f'{kind:9} {f}: {msg}')

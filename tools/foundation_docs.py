@@ -31,37 +31,51 @@ USE = {
  '--color-link': 'Text links', '--color-link-hover': 'Link hover: Dark Gold, the same as the black button hover', '--color-link-inverse-hover': 'Link hover on black: yellow',
  '--color-bg-page': 'Page background', '--color-surface-muted': 'Mist panels and cards', '--color-surface-muted-hover': 'Mist panel hover',
  '--color-surface-raised': 'White card on a Mist panel (one grey per panel)', '--color-surface-inverse': 'Black sections, top bar, footer',
- '--color-surface-inverse-raised': 'Raised card on black', '--color-surface-overlay': 'Frosted header behind content',
- '--color-surface-placeholder': 'Image placeholder while a photo loads', '--color-surface-media': 'Behind video and dark media',
- '--color-surface-code': 'Code sample panel', '--color-surface-glass': 'Frosted control on media', '--color-surface-glass-strong': 'Larger frosted control on media',
+ '--color-surface-inverse-raised': 'Raised card on black', 
+ '--color-surface-placeholder': 'Image placeholder while a photo loads', '--color-surface-media': 'Behind video, dark media and the code sample', '--color-surface-disabled': 'Disabled field fill',
+ '--color-surface-glass': 'Frosted controls on video and photos',
  '--color-surface-hover-subtle': 'Row hover in tables', '--color-surface-translucent-hover': 'Chip hover on Mist',
  '--color-border-default': 'Dividers, card outlines', '--color-border-subtle': 'Faint dividers inside cards', '--color-border-hover': 'Outline hover',
  '--color-border-strong': 'Outline button hover, selected', '--color-border-inverse': 'Strong outline on black', '--color-border-inverse-default': 'Outline on black',
- '--color-border-inverse-subtle': 'Dividers on black', '--color-border-inverse-strong': 'Outline button on a photo',
- '--color-icon-primary': 'Icons, star outlines', '--color-ornament-subtle': 'Inactive dot indicators', '--color-ornament': 'Rules, hatching, table-of-contents ticks',
+ '--color-border-inverse-strong': 'Outline button on a photo',
+ '--color-icon-primary': 'Icons, star outlines', '--color-ornament': 'Rules, hatching, inactive dots, table-of-contents ticks',
  '--color-ornament-strong': 'Carousel dots, chip markers', '--color-ornament-separator': 'Breadcrumb slashes, meta-line dots', '--color-ornament-inverse': 'Progress bars and dots on black',
  '--color-mask-opaque': 'The opaque stop of a CSS mask', '--color-accent': 'Bright Yellow: status dots, highlights, the one accent per view',
  '--color-accent-soft': 'Soft yellow fill behind Dark Gold text', '--color-accent-strong': 'Dark Gold: hover of black buttons and links', '--color-focus-ring': 'Keyboard focus ring',
 }
 brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-50'), ('Bright Yellow', '--color-yellow-300'), ('Dark Gold', '--color-gold-900'), ('Error red', '--color-red-600')]
 neutrals = [n for n in names(r'--color-gray-\d+$') if n != '--color-gray-50']
-alpha = collections.defaultdict(list)
-for n in names(r'--color-[a-z]+(-\d+)?-a\d{3}$'):
-    hue = re.match(r'--color-([a-z]+(?:-\d+)?)-a', n).group(1); alpha[hue].append(f'{int(n[-3:]) / 10:g}%')
+STEP_JOB = {
+ '--color-black-a030': 'Hover tint on white (table rows)', '--color-black-a060': 'Faint fills and hairlines: disabled fields, the nav pill, soft shadows',
+ '--color-black-a120': 'Borders, dividers, inactive dots, rules, hatching', '--color-black-a200': 'Strong ornaments (carousel and chip dots), shadows',
+ '--color-black-a300': 'Separators, disabled text, the grey headline line, hover borders', '--color-black-a550': 'Tertiary text (4.7:1), photo scrims, rings',
+ '--color-black-a700': 'Secondary text (about 7:1), strong scrims', '--color-black-a900': 'The deepest scrim (bottom of the CTA photo)',
+ '--color-white-a080': 'Raised tiles on black', '--color-white-a150': 'Borders on black, frosted controls on media',
+ '--color-white-a350': 'Progress bars and dots on black, outlines on photos', '--color-white-a500': 'Tertiary text on black (5.3:1)',
+ '--color-white-a700': 'Secondary text on black', '--color-white-a800': 'The header glass, chip hover on Mist', '--color-white-a900': 'The header glass once scrolled',
+ '--color-yellow-300-a200': 'Soft glow around yellow dots', '--color-yellow-300-a550': 'Soft yellow tag fill, pulse rings', '--color-yellow-300-a700': 'Strings in the code sample',
+ '--color-gray-100': 'One step darker than Mist: Mist hover, image placeholders', '--color-gray-950': 'Behind video, dark media and the code sample',
+}
+tints = [n for n in names(r'--color-([a-z]+(-\d+)?-a\d{3}|gray-(100|950))$')]
 roles = [(t, rx) for t, rx in [('Text', r'--color-text-'), ('Links', r'--color-link'), ('Surfaces', r'--color-(bg|surface)-'), ('Borders', r'--color-border-'),
                                 ('Icons, ornaments and masks', r'--color-(icon|ornament|mask)'), ('Accent and focus', r'--color-(accent|focus)')]]
 c = ['# Colour\n',
      'Synq is black and white. Mist panels carry content, Bright Yellow marks the one thing that matters in a view, and Dark Gold is the hover of every black control. Pages and components use **roles** (`--color-text-secondary`), never the palette (`--color-black-a700`); `tools/lint_tokens.py` enforces it.\n',
      '## Brand palette\n', table(['Name', 'Token', 'Value'], [(n, code(t), code(T[t])) for n, t in brand]),
      '\nSupporting neutrals: ' + ', '.join(f'{code(n)} {T[n]}' for n in neutrals) + '. Use them only through roles.\n',
-     '\n## Transparency scale\n', 'Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%, `a700` = 70%). A new tint snaps to the nearest step (`tools/curate_alpha.py`).\n\n',
-     table(['Base', 'Steps in use'], [(h, ', '.join(v)) for h, v in alpha.items()])]
+     '\n## Tints: every step has a job\n',
+     'Transparent black, white and yellow carry the greys, borders and overlays, so one value works on white, on Mist and over photos. '
+     'Each scale is short, and neighbouring steps are clearly different: they roughly double at the light end (3, 6, 12, 20, 30%), where the eye is most sensitive, and move 15 points or more above that (55, 70, 90%). '
+     'Two steps that look the same in use are one step. This follows how mature systems build colour: Radix designs each of its 12 steps for a specific use, and Primer keeps base colours out of product code, using only functional roles.\n\n',
+     table(['Token', 'Value', 'Job'], [(code(n), code(T[n]), STEP_JOB.get(n, '')) for n in tints]),
+     '\nAdding a tint needs a job no step does. Check the table first; most needs are a role on an existing step.\n']
 for title, rx in roles:
     c += [f'\n## {title}\n', table(['Token', 'Value', 'Use'], [(code(n), code(res(T[n])), USE.get(n, '')) for n in sorted(names(rx))])]
 c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
+      '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a tint (`--color-black-a550`); `tools/lint_tokens.py` fails on a tint outside `tokens.css`.\n',
       '- **Contrast.** Body, secondary (70% black, about 7:1) and tertiary text (55% black, 4.7:1 on white and Mist) meet WCAG AA. Tertiary on black is 50% white (5.3:1). Disabled (30%) is for disabled controls and the grey second line of headlines, an accepted exception.\n',
       '- **Error red** appears only on form errors, always with a text message.\n']
 write('color.md', ''.join(c))

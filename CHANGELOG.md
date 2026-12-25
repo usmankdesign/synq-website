@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 6.0.0 · 2026-12-25
+
+Colour, curated the way mature systems do it: every step has a job.
+
+- **Tints:** black 15 steps to 8, white 10 to 7, yellow 5 to 3. Neighbouring steps are clearly different: about double at the light end (3, 6, 12, 20, 30%), 15 points or more above (55, 70, 90%).
+- **Greys:** 5 to 3 (Mist, one step darker, near-black).
+- **Roles:** 49 to 44; duplicates merged, the unused one removed.
+- **Guard:** `tools/lint_tokens.py` now fails on near-duplicate colours.
+- **Docs:** `foundations/color.md` explains each step's job; the Claude design system lists brand colours, then roles, then the tint scales.
+- Visual change: at most 5% on any pixel; no layout change.
+
 ## 5.0.0 · 2026-12-25
 
 The design system now ships as code components, is checked for accessibility, and enforces itself on every push.
