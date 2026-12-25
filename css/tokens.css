@@ -42,6 +42,7 @@
   --color-white-a350:rgba(255,255,255,.35);
   --color-white-a400:rgba(255,255,255,.4);
   --color-white-a450:rgba(255,255,255,.45);
+  --color-white-a500:rgba(255,255,255,.5);
   --color-white-a600:rgba(255,255,255,.6);
   --color-white-a700:rgba(255,255,255,.7);
   --color-white-a800:rgba(255,255,255,.8);
@@ -376,11 +377,11 @@
   --color-text-disabled:var(--color-black-a300);
   --color-text-inverse:var(--color-white);
   --color-text-inverse-secondary:var(--color-white-a700);
-  --color-text-inverse-tertiary:var(--color-white-a450);
+  --color-text-inverse-tertiary:var(--color-white-a500);
   --color-text-on-accent:var(--color-black);
   --color-text-primary:var(--color-black);
   --color-text-secondary:var(--color-black-a700);
-  --color-text-tertiary:var(--color-black-a450);
+  --color-text-tertiary:var(--color-black-a550);
 
   /* Colour: links */
   --color-link:var(--color-text-primary);

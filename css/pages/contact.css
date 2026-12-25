@@ -13,8 +13,11 @@
 .qt figcaption span{font-size:var(--font-size-2);color:var(--color-text-tertiary)}
 .qt .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-14-20)}
 .qt .dt{display:flex;gap:var(--space-6)}
-.qt .dt button{width:var(--size-8);height:var(--size-8);padding:0;border:0;border-radius:var(--radius-pill);background:var(--color-ornament-strong);cursor:pointer;transition:width var(--motion-base) var(--motion-ease),background var(--motion-base)}
-.qt .dt button.on{width:var(--size-24);background:var(--color-surface-inverse)}
+/* Quote dots: a 24px button (WCAG 2.5.8 target size) with negative margins, so the layout is the 8px dot drawn inside it */
+.qt .dt button{position:relative;width:var(--size-24);height:var(--size-24);margin:calc(-1 * var(--size-8));padding:0;border:0;background:transparent;cursor:pointer;transition:width var(--motion-base) var(--motion-ease)}
+.qt .dt button::before{content:"";position:absolute;left:50%;top:50%;width:var(--size-8);height:var(--size-8);transform:translate(-50%,-50%);border-radius:var(--radius-pill);background:var(--color-ornament-strong);transition:width var(--motion-base) var(--motion-ease),background var(--motion-base)}
+.qt .dt button.on{width:calc(var(--size-24) + 2 * var(--size-8))}
+.qt .dt button.on::before{width:var(--size-24);background:var(--color-surface-inverse)}
 .qt .ar{display:flex;gap:var(--space-6)}
 .ib{display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-14);border:0;background:var(--color-surface-raised);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
 .ib:hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
