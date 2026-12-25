@@ -61,7 +61,7 @@
 .rr div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:end;gap:var(--space-16-40);padding:var(--space-20-36) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default)}
 .rr dt{font-size:var(--font-size-33);line-height:var(--line-height-0p92);letter-spacing:var(--letter-spacing-n0p06)}
 .rr dd{margin:0;padding-bottom:.4em;font-size:var(--font-size-4);line-height:var(--line-height-1p45);color:var(--color-text-tertiary);max-width:36ch}
-@media (max-width:520px){.rr div{grid-template-columns:1fr;gap:var(--space-10)}.rr dd{padding-bottom:0}}
+@media (max-width:480px){.rr div{grid-template-columns:1fr;gap:var(--space-10)}.rr dd{padding-bottom:0}}
 .tq{margin:var(--space-28-40) 0 0;border-radius:var(--card-radius);background:var(--color-surface-inverse);color:var(--color-text-inverse);padding:var(--space-24-44)}
 .tq .qm{display:block;font-size:var(--font-size-30);line-height:var(--line-height-0p6);height:.42em;color:var(--color-text-accent-on-dark)}
 .tq blockquote{margin:var(--space-14-20) 0 0;font-size:var(--font-size-10);line-height:var(--line-height-1p35);letter-spacing:var(--letter-spacing-n0p03);max-width:34ch}
@@ -74,7 +74,7 @@
 .mw{padding-bottom:var(--space-section)}
 .mw .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-24-36)}
 .mw .hd h2{margin:0;font-weight:var(--font-weight-regular);font-size:var(--font-size-19);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p05)}
-@media (max-width:980px){.csh .g,.st .g{grid-template-columns:1fr}.toc{display:none}.res{grid-template-columns:1fr 1fr}.res li.k{grid-column:1/-1}}
+@media (max-width:900px){.csh .g,.st .g{grid-template-columns:1fr}.toc{display:none}.res{grid-template-columns:1fr 1fr}.res li.k{grid-column:1/-1}}
 @media (max-width:620px){.res{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.cov .f{aspect-ratio:4/3}.mw .hd{flex-direction:column;align-items:flex-start}}
-@media (max-width:440px){.sp li:not(.on) span{display:none}}
+@media (max-width:480px){.sp li:not(.on) span{display:none}}
 .cta .btn.wh:hover{background:var(--color-accent);border-color:var(--color-accent)}

@@ -5,7 +5,7 @@
 .ih .pv .li:hover{background:var(--color-accent);color:var(--color-text-primary)}
 .ih .eb{justify-content:center}
 .ih h1{margin:0 auto;max-width:16ch;font-weight:var(--font-weight-regular);font-size:var(--text-heading-1-size);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p06)}
-@media (min-width:1100px){.ih h1{max-width:none}}
+@media (min-width:1081px){.ih h1{max-width:none}}
 .ih .sub{margin:var(--space-12-16) auto 0;max-width:34ch;font-size:var(--font-size-6);line-height:var(--line-height-1p45);color:var(--color-text-secondary)}
 .bk{scroll-margin-top:var(--space-88);max-width:var(--size-820);margin:0 auto;padding:var(--space-8-12);border-radius:var(--card-radius);background:var(--color-surface-muted)}
 .bk .em{position:relative;min-height:var(--size-570);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);overflow:hidden}
@@ -23,7 +23,7 @@
 .bk .fb2{position:absolute;inset:0;z-index:2;display:none;place-content:center;justify-items:center;gap:var(--space-12-16);text-align:center;padding:var(--space-20-32);background:var(--color-surface-raised)}
 .bk.fail .fb2{display:grid}
 .bk .fb2 p{margin:0;max-width:34ch;font-size:var(--font-size-3);line-height:var(--line-height-1p45);color:var(--color-text-secondary)}
-@media (max-width:700px){.bk .sk{grid-template-columns:1fr}.bk .sk .c3{display:none}}
+@media (max-width:760px){.bk .sk{grid-template-columns:1fr}.bk .sk .c3{display:none}}
 .alt{margin:var(--space-20-28) 0 0;text-align:center;font-size:var(--font-size-2);color:var(--color-text-secondary)}
 .alt a{color:var(--color-text-primary);text-underline-offset:var(--underline-offset-4)}
 .alt span{color:var(--color-text-tertiary);margin-left:var(--space-8)}

@@ -7,4 +7,4 @@
 .tb:hover svg{transform:translateX(3px)}
 .tb:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:var(--focus-ring-offset-n4)}
 .tb .ts{display:none}
-@media (max-width:560px){.tb{justify-content:flex-start;font-size:var(--font-size-1)}.tb .tl{display:none}.tb .ts{display:inline}}
+@media (max-width:620px){.tb{justify-content:flex-start;font-size:var(--font-size-1)}.tb .tl{display:none}.tb .ts{display:inline}}

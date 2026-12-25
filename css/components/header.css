@@ -29,9 +29,9 @@
 .mnav .mf{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12-16);padding-top:var(--space-18-28);opacity:var(--opacity-0);animation:mIn var(--duration-500) var(--ease-standard) var(--duration-400) forwards}
 .mnav .me{font-size:var(--font-size-4);color:var(--color-text-primary);text-underline-offset:var(--underline-offset-4)}
 @keyframes mIn{to{opacity:var(--opacity-1);transform:none}}
-@media (max-width:1340px){.hdr .r .av2{display:none}}
+@media (max-width:1360px){.hdr .r .av2{display:none}}
 @media (max-width:1080px){.nav{display:none}}
 @media (max-width:1080px){.mb{display:inline-block}}
-@media (max-width:980px){.hdr .r .btn{display:none}}
+@media (max-width:900px){.hdr .r .btn{display:none}}
 @media (min-width:1081px){.mnav{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mnav a.l,.mnav .mf{animation:none;opacity:var(--opacity-1);transform:none}.nav .ind{transition:none}}

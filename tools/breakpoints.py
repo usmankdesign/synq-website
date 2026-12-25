@@ -1,9 +1,9 @@
 """Fold every media query onto the eight breakpoint tiers of the design system.
-max-width tiers: 1360 1200 1000 900 760 620 480 360 (px). min-width queries move to tier+1."""
+max-width tiers: 1360 1200 1080 900 760 620 480 360 (px), each query moved to the nearest tier. min-width queries move to tier+1."""
 import re,glob,os
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
-TIERS=[1360,1200,1000,900,760,620,480,360]
-def tier(x): return min([t for t in TIERS if t>=x] or [max(TIERS)])
+TIERS=[1360,1200,1080,900,760,620,480,360]
+def tier(x): return min(TIERS,key=lambda t:(abs(t-x),-t))
 n=0
 for f in glob.glob('css/**/*.css',recursive=True):
     s=open(f).read();o=s
