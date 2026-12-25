@@ -25,7 +25,16 @@ def build(root):
         return f'{root}/dist'
     return root
 
-ref = sys.argv[1] if len(sys.argv) > 1 else sorted(run('git', 'tag', '-l', 'approved-*').stdout.split(), key=lambda t: [int(x) for x in re.findall(r'\d+', t)])[-1]
+tags = sorted(run('git', 'tag', '-l', 'approved-*').stdout.split(), key=lambda t: [int(x) for x in re.findall(r'\d+', t)])
+ref = sys.argv[1] if len(sys.argv) > 1 else (tags[-1] if tags else None)
+if ref is None:
+    # no approved baseline in this clone (tags not pushed): run the checks that need none
+    print('baseline: none (no approved-* tag); comparison skipped')
+    l = run(sys.executable, 'tools/lint_tokens.py'); print('lint:', l.stdout.strip().splitlines()[-1])
+    site = build('.'); print('build: dist/')
+    a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout.strip().splitlines()[-1])
+    ok = l.returncode == 0 and a.returncode == 0
+    print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 print(f'baseline: {ref}')
 stamp = '/tmp/basesite/.ref'
 if not (os.path.exists(stamp) and open(stamp).read() == ref):
