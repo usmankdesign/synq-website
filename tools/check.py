@@ -27,6 +27,10 @@ def build(root):
 
 tags = sorted(run('git', 'tag', '-l', 'approved-*').stdout.split(), key=lambda t: [int(x) for x in re.findall(r'\d+', t)])
 ref = sys.argv[1] if len(sys.argv) > 1 else (tags[-1] if tags else None)
+if ref is None and os.path.exists('design-system/governance/approved-baseline'):
+    # tags are not always available (CI clones, pushes that drop tags): the approved commit is recorded in the repo
+    rows = [l.split() for l in open('design-system/governance/approved-baseline') if l.strip() and not l.startswith('#')]
+    if rows: ref = rows[-1][1]
 if ref is None:
     # no approved baseline in this clone (tags not pushed): run the checks that need none
     print('baseline: none (no approved-* tag); comparison skipped')
