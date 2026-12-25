@@ -1,0 +1,52 @@
+# Design system checks on every push and pull request:
+# lint (system rules), build, accessibility (axe, WCAG 2.2 AA) and the visual, DOM, behaviour and
+# state comparison against the latest approved-* baseline tag. Screenshots of the build are kept as an artifact.
+name: Design system
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # tags, for the approved baseline
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: |
+          npm ci
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Lint the design system
+        run: python tools/lint_tokens.py
+
+      - name: Build
+        run: npx astro build
+
+      - name: Accessibility
+        run: python tools/a11y.py dist
+
+      - name: Compare with the approved baseline
+        run: python tools/check.py
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: /tmp/after
+          retention-days: 14
