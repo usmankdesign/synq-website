@@ -584,6 +584,15 @@
   --badge-padding-x:var(--space-8);
   --badge-radius:var(--radius-badge);
 
+  /* Toggle */
+  --toggle-bar:var(--size-2);
+  --toggle-icon:var(--size-12);
+  --toggle-icon-lg:var(--size-14);
+  --toggle-radius:var(--radius-chip);
+  --toggle-radius-lg:var(--radius-control-sm);
+  --toggle-size:var(--size-32);
+  --toggle-size-lg:var(--size-44);
+
   /* Card */
   --card-radius:var(--radius-card);
   --card-radius-inner:calc(var(--card-radius) - 8px);

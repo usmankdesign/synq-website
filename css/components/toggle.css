@@ -1,0 +1,12 @@
+/* Toggle: outlined plus that turns into a black close (x) when its row opens.
+   Markup: <span class="toggle" aria-hidden="true"><i></i><i></i></span> inside a .toggle-host
+   (the clickable row). Rest: outline only. Host hover: white fill. Host .open: black fill, white icon,
+   rotated 45 degrees. Sizes: base 32px, .toggle--lg 44px. */
+.toggle{position:relative;display:block;flex:none;width:var(--toggle-size);height:var(--toggle-size);border-radius:var(--toggle-radius);background:transparent;box-shadow:var(--ring-control);transition:transform var(--motion-moderate) var(--motion-ease),background var(--motion-base),box-shadow var(--motion-base)}
+.toggle i{position:absolute;left:50%;top:50%;width:var(--toggle-icon);height:var(--toggle-bar);margin:calc(var(--toggle-bar) / -2) 0 0 calc(var(--toggle-icon) / -2);border-radius:var(--radius-2);background:var(--color-surface-inverse);transition:background var(--motion-base)}
+.toggle i:last-child{transform:rotate(90deg)}
+.toggle--lg{--toggle-size:var(--toggle-size-lg);--toggle-radius:var(--toggle-radius-lg);--toggle-icon:var(--toggle-icon-lg)}
+.toggle-host:hover .toggle{background:var(--color-surface-raised)}
+.toggle-host.open .toggle,.toggle-host.open:hover .toggle{transform:rotate(45deg);background:var(--color-surface-inverse);box-shadow:var(--ring-control-active)}
+.toggle-host.open .toggle i{background:var(--color-surface-raised)}
+@media (prefers-reduced-motion:reduce){.toggle,.toggle i{transition:none}}
