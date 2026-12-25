@@ -2,6 +2,14 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 8.0.0 · 2026-12-26
+
+**Colour primitives replaced by 12-step scales** (`tools/color_scales.py`): `--color-gray-1`...`12`, `--color-gray-a1`...`a12`, `--color-yellow-1`...`12`, `--color-yellow-a1`...`a12`, `--color-red-1`...`12`, `--color-red-a1`...`a12`, `--color-black-a1`...`a12`, `--color-white-a1`...`a12`.
+
+**Mapping:** `mist`→`gray-2`, `gray-925`→`gray-4`, `gray-050`→`black-a12`; `ink-975`→`gray-a2`, `ink-950`→`gray-a3`, `ink-900`→`gray-a6`, `ink-800`→`gray-a7`, `ink-750`→`gray-a8`, `ink-450`→`gray-a10`, `ink-350`→`gray-a11` (in shadows and scrims: the nearest `black-a` overlay); `chalk-075`→`white-a2`, `chalk-150`→`white-a3`, `chalk-400`→`white-a6`, `chalk-550`→`white-a7`, `chalk-750`→`white-a9`, `glass-80`→`white-a10`, `glass-90`→`white-a11`; `yellow-300`→`yellow-9`, `gold-900`→`yellow-12`, `yellow-a20`→`yellow-a3`, `yellow-a60`→`yellow-a6`, `yellow-a70`→`yellow-a7`; `red-600`→`red-11`.
+
+**Lint:** the scale rules replace the tone-grid rule. **Prune:** scale steps are kept whether used or not; a scale is always complete.
+
 ## 7.0.0 · 2026-12-26
 
 **Renamed to the tone grid** (`tools/tone_grid.py`), value nudged to the tone it names: black `a030`→`ink-975`, `a060`→`ink-950`, `a120`→`ink-900`, `a200`→`ink-800`, `a300`→`ink-750`, `a550`→`ink-450`, `a700`→`ink-350`, `a900`→`ink-100`; white `a080`→`chalk-075`, `a150`→`chalk-150`, `a350`→`chalk-400`, `a500`→`chalk-550`, `a700`→`chalk-750`, `a800`→`glass-80`, `a900`→`glass-90`; `gray-50`→`mist`, `gray-100`→`gray-925` (`#e9e9e9`), `gray-950`→`gray-050`; yellow `300-a200`→`yellow-a20`, `a550`→`yellow-a60`, `a700`→`yellow-a70`.

@@ -67,46 +67,43 @@ USE = {
  '--color-mask-opaque': 'The opaque stop of a CSS mask', '--color-accent': 'Bright Yellow: status dots, highlights, the one accent per view',
  '--color-accent-soft': 'Soft yellow fill behind Dark Gold text', '--color-accent-strong': 'Dark Gold: hover of black buttons and links', '--color-focus-ring': 'Keyboard focus ring',
 }
-brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-mist'), ('Bright Yellow', '--color-yellow-300'), ('Dark Gold', '--color-gold-900'), ('Error red', '--color-red-600')]
-neutrals = [n for n in names(r'--color-gray-\d+$') if n != '--color-mist']
-STEP_JOB = {
- '--color-ink-975': 'Hover tint on white (table rows)', '--color-ink-950': 'Faint fills and hairlines: disabled fields, the nav pill, soft shadows',
- '--color-ink-900': 'Borders, dividers, inactive dots, rules, hatching', '--color-ink-800': 'Strong ornaments (carousel and chip dots), shadows',
- '--color-ink-750': 'Separators, disabled text, the grey headline line, hover borders', '--color-ink-450': 'Tertiary text (5.4:1), photo scrims, rings',
- '--color-ink-350': 'Secondary text (7.8:1), strong scrims', '--color-ink-100': 'The deepest scrim (bottom of the CTA photo)',
- '--color-chalk-075': 'Raised tiles on black', '--color-chalk-150': 'Borders on black, frosted controls on media',
- '--color-chalk-400': 'Progress bars and dots on black, outlines on photos', '--color-chalk-550': 'Tertiary text on black (5.6:1)',
- '--color-chalk-750': 'Secondary text on black', '--color-glass-80': 'The header glass, chip hover on Mist', '--color-glass-90': 'The header glass once scrolled',
- '--color-yellow-a20': 'Soft glow around yellow dots', '--color-yellow-a60': 'Soft yellow tag fill, pulse rings', '--color-yellow-a70': 'Strings in the code sample',
- '--color-gray-925': 'One step darker than Mist: Mist hover, image placeholders', '--color-gray-050': 'Behind video, dark media and the code sample',
-}
-tints = sorted(names(r'--color-(ink|chalk|gray|glass|yellow-a)-?\d+$'), key=lambda n: (['ink', 'chalk', 'gray', 'glass', 'yellow'].index(re.match(r'--color-([a-z]+)', n).group(1)), -int(re.search(r'(\d+)$', n).group(1))))
+brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-2'), ('Bright Yellow', '--color-yellow-9'), ('Dark Gold', '--color-yellow-12'), ('Error red', '--color-red-11')]
+STEP = [  # step -> job (same for every scale) and where Synq uses it
+ (1, 'Page background', 'White page, white card on Mist'), (2, 'Subtle background', 'Mist panels and cards; hover tint on white'),
+ (3, 'UI element background', 'Nav pill, disabled field fill, hairlines inside cards'), (4, 'Hovered element', 'Mist hover, image placeholder'),
+ (5, 'Selected or pressed element', 'Reserved for pressed and selected states'), (6, 'Subtle borders', 'Dividers, card outlines, rules, inactive dots'),
+ (7, 'UI borders', 'Carousel and chip dots, strong ornaments'), (8, 'Strong borders', 'Hover outlines, separators, disabled text, the grey headline line'),
+ (9, 'Solid colour', 'Bright Yellow (the accent) on the yellow scale'), (10, 'Hovered solid; meta text on gray', 'Tertiary text (gray), yellow hover'),
+ (11, 'Low-contrast text', 'Secondary text (gray), dark yellow text'), (12, 'High-contrast text', 'Body text: black (gray), Dark Gold (yellow)')]
+def steps(sc): return [f'--color-{sc}-{i}' for i in range(1, 13)]
+STEP_JOB = {}
 roles = [(t, rx) for t, rx in [('Text', r'--color-text-'), ('Links', r'--color-link'), ('Surfaces', r'--color-(bg|surface)-'), ('Borders', r'--color-border-'),
                                 ('Icons, ornaments and masks', r'--color-(icon|ornament|mask)'), ('Accent and focus', r'--color-(accent|focus)')]]
 c = ['# Colour\n',
-     'Synq is black and white. Mist panels carry content, Bright Yellow marks the one thing that matters in a view, and Dark Gold is the hover of every black control. Pages and components use **roles** (`--color-text-secondary`), never the palette (`--color-ink-350`); `tools/lint_tokens.py` enforces it.\n',
+     'Synq is black and white. Mist panels carry content, Bright Yellow marks the one thing that matters in a view, and Dark Gold is the hover of every black control. Pages and components use **roles** (`--color-text-secondary`), never a scale step (`--color-gray-a11`); `tools/lint_tokens.py` enforces it.\n',
      '## Brand palette\n', table(['Name', 'Token', 'Value'], [(n, code(t), code(T[t])) for n, t in brand]),
-     '\nSupporting neutrals: ' + ', '.join(f'{code(n)} {T[n]}' for n in neutrals) + '. Use them only through roles.\n',
-     '\n## The tone grid\n',
-     'Colour has a grid, the way spacing has 4px. Every neutral sits on a **tone**: CIE L*, the lightness from 0 (black) to 100 (white) that Material uses in its HCT colour space, chosen because contrast follows it. '
-     'Tones are multiples of 5, with half steps (2.5) above 90 and below 10, like the 2px steps below 16px in spacing. A token is named by the tone it renders: '
-     '`ink-450` is transparent black that renders tone 45 on white; `chalk-550` is transparent white that renders tone 55 on black; `gray-925` is an opaque grey at tone 92.5. '
-     'Ink and chalk are transparent, so one token renders right on white, on Mist and over photos.\n\n'
-     '**Tone distance predicts contrast.** 55 or more between text and its background passes WCAG AA for body text (4.5:1); 40 or more passes for large text and UI parts (3:1). So a designer can tell from the names alone: `ink-450` (tone 45) on white (100) is 55 apart, and passes. `tools/lint_tokens.py` checks that every neutral renders exactly the tone its name says and sits on the grid.\n\n',
-     table(['Text role', 'Token', 'Tone', 'On white', 'On Mist', 'On black'], contrast_rows()),
-     '\nMist (`#F4F4F4`, tone 96.2) is a brand colour and stays exact. Glass (the translucent header) and yellow tints are translucency, not tone: they sit on a 10% opacity grid.\n',
-     '\n## Every step has a job\n',
-     'Steps are only added for a job no step does, and neighbouring steps stay clearly apart: this follows how mature systems build colour (Radix designs each step for a use; Primer keeps base colours out of product code).\n\n',
-     table(['Token', 'Value', 'Tone', 'Job'], [(code(n), code(T[n]), (str(int(re.search(r"(\d{3})$", n).group(1)) / 10).rstrip('0').rstrip('.') if re.search(r'-(ink|chalk|gray)-\d{3}$', n) else ''), STEP_JOB.get(n, '')) for n in tints]),
-     '\nAdding a tint needs a job no step does. Check the table first; most needs are a role on an existing step.\n']
+     '\n## Scales\n',
+     'Colour follows the structure Radix Colors and Vercel\'s Geist use: complete scales of **12 steps**, the same steps for every hue, and **each step designed for a job**. '
+     'Steps 1 and 2 are backgrounds, 3 to 5 component backgrounds, 6 to 8 borders, 9 and 10 solid colour, 11 and 12 text. Choosing a colour means choosing a job, not a percentage.\n\n'
+     '- `gray-1` to `gray-12`: the neutral scale, from the white page (1) and Mist (2) to black text (12).\n'
+     '- `gray-a1` to `gray-a12`: the same steps as transparent black. They render exactly the solid step on white and stay right on Mist and over photos. Borders, text and hovers use these.\n'
+     '- `yellow-1` to `yellow-12`: Bright Yellow is step 9, Dark Gold step 12; steps 1 to 8 are its tints. `yellow-a1` to `yellow-a12` are the alpha twins.\n'
+     '- `red-1` to `red-12`, `red-a1` to `red-a12`: feedback. The error red is step 11; the other steps follow the Radix red scale.\n'
+     '- `black-a1` to `black-a12`, `white-a1` to `white-a12`: overlays at fixed opacities (5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95%), for scrims, shadows and everything on black, exactly as in Radix.\n\n'
+     '**Contrast is built in.** Steps 11 and 12 pass 4.5:1 on steps 1 to 3 of the same scale; `tools/lint_tokens.py` checks every scale is complete, every step is a clear step from the last, every alpha twin matches its solid step, and the brand anchors stay exact.\n\n',
+     '\n## What each step is for\n',
+     table(['Step', 'Job', 'At Synq', 'gray', 'gray-a', 'yellow'], [(str(n), job, use, code(res(T[f'--color-gray-{n}'])), code(T[f'--color-gray-a{n}']), code(T[f'--color-yellow-{n}'])) for n, job, use in STEP]),
+     '\n## Text contrast\n',
+     table(['Text role', 'Token', 'L*', 'On white', 'On Mist', 'On black'], contrast_rows()),
+     '\nOn black, text uses the white overlays: secondary `white-a9` (70%), tertiary `white-a7` (50%).\n']
 for title, rx in roles:
     c += [f'\n## {title}\n', table(['Token', 'Value', 'Use'], [(code(n), code(res(T[n])), USE.get(n, '')) for n in sorted(names(rx))])]
 c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
-      '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a tint (`--color-ink-450`); `tools/lint_tokens.py` fails on a tint outside `tokens.css`.\n',
-      '- **Contrast.** Body, secondary (70% black, about 7:1) and tertiary text (55% black, 4.7:1 on white and Mist) meet WCAG AA. Tertiary on black is 50% white (5.3:1). Disabled (30%) is for disabled controls and the grey second line of headlines, an accepted exception.\n',
+      '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a scale step (`--color-gray-a10`); `tools/lint_tokens.py` fails on a step outside `tokens.css`. A new need maps to a step by its job; scales never grow past 12.\n',
+      '- **Contrast.** Body (`gray-12`), secondary (`gray-a11`) and tertiary text (`gray-a10`) meet WCAG AA on white and Mist. Tertiary on black is `white-a7` (5.3:1). Disabled (`gray-a8`) is for disabled controls and the grey second line of headlines, an accepted exception.\n',
       '- **Error red** appears only on form errors, always with a text message.\n']
 write('color.md', ''.join(c))
 

@@ -33,10 +33,10 @@ def px(x): return ('%g' % round(x, 2)) + 'px'
 NOTES = {
  'color-black': 'Pure black. Text, the footer, the top bar and primary buttons.',
  'color-white': 'Pure white. The page, raised cards on Mist, text on black.',
- 'color-mist': 'Mist. The one grey panel colour: cards, accordions, section bands.',
- 'color-yellow-300': 'Bright Yellow. The accent: status dots, highlights on black, the active marker. Never a large fill behind body text.',
- 'color-gold-900': 'Dark Gold. Hover of black buttons and of text links; text on yellow.',
- 'color-red-600': 'Error red. Form errors only.',
+ 'color-gray-2': 'Mist, gray step 2 (subtle background). The one grey panel colour: cards, accordions, section bands.',
+ 'color-yellow-9': 'Bright Yellow, yellow step 9 (solid). The accent: status dots, highlights on black, the active marker. Never a large fill behind body text.',
+ 'color-yellow-12': 'Dark Gold, yellow step 12 (high-contrast text). Hover of black buttons and of text links; text on yellow.',
+ 'color-red-11': 'Error red, red step 11 (low-contrast text). Form errors only.',
  'color-text-primary': 'Body copy and headings on color-bg-page, color-surface-muted and color-surface-raised (21:1 on white).',
  'color-text-secondary': 'Supporting copy and ledes on white and Mist (black at 70%, about 7:1 on white).',
  'color-text-tertiary': 'Meta lines, captions, counts and labels on white and Mist (black at 55%, 4.7:1: passes WCAG AA).',
@@ -76,7 +76,7 @@ def hexify(v):
 USE = {}
 exec(re.search(r'USE = \{.*?\n\}', open(ROOT + '/tools/foundation_docs.py').read(), re.S).group(0))
 STEP_JOB = {}
-exec(re.search(r'STEP_JOB = \{.*?\n\}', open(ROOT + '/tools/foundation_docs.py').read(), re.S).group(0))
+exec(re.search(r'STEP = \[.*?\]\n', open(ROOT + '/tools/foundation_docs.py').read(), re.S).group(0)); STEP_JOB = {}
 colors = []
 for k, v in D.items():
     if not k.startswith('color-'): continue
@@ -86,23 +86,25 @@ for k, v in D.items():
         val = hexify(v)
         if not val: continue
     note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
-    if not note:
-        a = re.match(r'color-(black|white|yellow-300|gold-900|gray)-?a?(\d+)?', k)
-        if re.match(r'color-(ink|chalk)-\d+', k): note = f'{"Black alpha on white" if "ink" in k else "White alpha on black"} that renders tone {int(k.split("-")[-1]) / 10:g}. A primitive step; use a role token where one fits.'
-        elif k.startswith('color-yellow-a'): note = f'Bright Yellow at {k.split("-a")[1]}% opacity: glows and pulse rings around yellow dots.'
-        elif k.startswith('color-glass-'): note = f'White at {k.split("-")[-1]}% opacity: frosted header and translucent hovers.'
-        elif k.startswith('color-gold-900-a'): note = 'Dark Gold tint for hairlines inside yellow illustrations.'
-        elif k.startswith('color-gray-'): note = 'Neutral grey used inside product mockups and image placeholders on the homepage, never for UI chrome (UI greys come from Mist and black alpha).'
-        else: note = 'Primitive.'
+    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', k)
+    if sm:
+        sc, al, n = sm.group(1), sm.group(2), int(sm.group(3))
+        job = next(j for st, j, u in STEP if st == n)
+        if sc in ('black', 'white'): note = f'{sc.capitalize()} overlay, step {n} of 12. Scrims, shadows, glass; fixed opacity as in Radix.'
+        else: note = f'{sc.capitalize()} {"alpha " if al else ""}step {n}: {job[0].lower() + job[1:]}.' + (' Renders the solid step on white.' if al else '')
+        if k in NOTES: note = NOTES[k]
+    elif not note: note = 'Primitive.'
     colors.append({'name': k, 'value': val, 'usage': note})
-BRAND = ['color-black', 'color-white', 'color-mist', 'color-yellow-300', 'color-gold-900', 'color-red-600']
+BRAND = ['color-black', 'color-white']   # Mist, Bright Yellow, Dark Gold and error red stay in their scales (steps 2, 9, 12, 11)
 ROLE_ORDER = ['text', 'link', 'bg', 'surface', 'border', 'icon', 'ornament', 'mask', 'accent', 'focus']
 def order(c):
     n = c['name']
     if n in BRAND: return (0, BRAND.index(n), n)
     stem = n.split('-')[1]
     if '{' in c['value'] and stem in ROLE_ORDER: return (1, ROLE_ORDER.index(stem), n)
-    return (2, 0, n)   # tints last: the scales the roles are built from
+    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', n)
+    if sm: return (2, ['gray', 'yellow', 'red', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
+    return (3, 0, n)   # scales last, in step order
 colors.sort(key=order)
 
 # ------------------------------------------------------------------ type

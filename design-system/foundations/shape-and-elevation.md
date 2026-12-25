@@ -27,11 +27,11 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 ## Elevation and rings
 | Token | Value |
 |---|---|
-| `--elevation-float` | `0 30px 60px -30px rgba(0,0,0,.222)` |
-| `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.112)` |
-| `--elevation-overlay` | `0 8px 24px -10px rgba(0,0,0,.276)` |
-| `--elevation-raised` | `0 1px 2px rgba(0,0,0,.057),0 4px 14px -6px rgba(0,0,0,.222)` |
-| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.112)` |
+| `--elevation-float` | `0 30px 60px -30px rgba(0,0,0,.2)` |
+| `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.125)` |
+| `--elevation-overlay` | `0 8px 24px -10px rgba(0,0,0,.3)` |
+| `--elevation-raised` | `0 1px 2px rgba(0,0,0,.05),0 4px 14px -6px rgba(0,0,0,.2)` |
+| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.1)` |
 | `--ring-control-active` | `inset 0 0 0 1px #000` |
 
 ## Focus

@@ -2,6 +2,16 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 8.0.0 · 2026-12-26
+
+Colour rebuilt the way leading systems structure it (Radix Colors, Vercel's Geist): complete 12-step scales where the step number is the job.
+
+- **Scales.** `gray`, `yellow` and `red`, each 12 steps with an alpha twin (`gray-a1`...`gray-a12`), plus `black-a` and `white-a` overlays at fixed opacities (5 to 95%). Steps 1-2 backgrounds, 3-5 component backgrounds, 6-8 borders, 9-10 solid colour, 11-12 text, in every scale.
+- **Brand anchors** stay exact: gray-1 white, gray-2 Mist, gray-12 black, yellow-9 Bright Yellow, yellow-12 Dark Gold, red-11 error red.
+- **Replaces** the 7.0 tone grid (`ink-`, `chalk-`, `glass-`, `mist`, `gray-925`, `gray-050`, `yellow-300`, `gold-900`, `red-600`). Roles are unchanged; CSS still uses roles only.
+- **Lint** checks every scale is complete (12 steps), each step is a clear step from the last (dE of 1.0 or more, the closest pair in Radix gray), alpha twins render their solid step on white, overlays keep the standard opacities, brand anchors are exact, and steps 11-12 pass 4.5:1 on steps 1 and 3.
+- Visual change: at most 8/255 on any pixel; DOM and layout unchanged.
+
 ## 7.0.0 · 2026-12-26
 
 Colour on a scale, a CSS architecture for every future page, and a site ready for production.

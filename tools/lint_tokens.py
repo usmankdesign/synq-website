@@ -19,7 +19,7 @@ import re, glob, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 
 TIERS = [1360, 1200, 1080, 1000, 900, 760, 620, 480, 360]
-PALETTE = re.compile(r'var\(--color-(black|white|ink|chalk|mist|gray|glass|yellow|gold|red)(-[a-z0-9-]*)?\)')
+PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red)(-[a-z0-9-]*)?\)')
 LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch)\b|#[0-9a-fA-F]{3,8}\b|rgba?\(|cubic-bezier\(')
 
 tok = open('css/tokens.css').read()
@@ -66,30 +66,69 @@ for name, val in re.findall(r'(--[a-z0-9-]+)\s*:([^;]+);', tok):
         if own and other and other != own:
             problems.append(('css/tokens.css', 'layer', f'{name} uses {v}'))
 
-# tone grid
+# colour scales: complete 12-step scales, alpha twins that match, brand anchors, contrast by step
 def _lin(c):
     c /= 255; return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
-def _tone(v):
-    y = _lin(v); return 116 * y ** (1 / 3) - 16 if y > .008856 else 903.3 * y
-for name, kind, num, val in re.findall(r'(--color-(ink|chalk|gray)-(\d{3})):\s*([^;]+);', tok):
-    target = int(num) / 10
-    on_grid = (target % 5 == 0) or ((target > 90 or target < 10) and (target * 2) % 5 == 0)
-    if not on_grid:
-        problems.append(('css/tokens.css', 'tone', f'{name}: tone {target:g} is off the grid (multiples of 5; 2.5 above 90 and below 10)'))
-    m = re.match(r'rgba\((\d+),(\d+),(\d+),([\d.]+)\)', val.replace(' ', ''))
-    if kind == 'gray':
-        v = int(val.strip()[1:3], 16)
-    elif m:
-        a = float(m.group(4)); v = 255 * (1 - a) if kind == 'ink' else 255 * a
-    else:
-        problems.append(('css/tokens.css', 'tone', f'{name}: {val} is not a grey')); continue
-    if abs(_tone(v) - target) > .6:
-        problems.append(('css/tokens.css', 'tone', f'{name} renders tone {_tone(v):.1f}, not {target:g}'))
-for name, val in re.findall(r'(--color-(?:glass|yellow-a)\d+):\s*rgba\([^)]*,([\d.]+)\)', tok):
-    if round(float(val) * 100) % 10:
-        problems.append(('css/tokens.css', 'tone', f'{name}: opacity {val} is off the 10% grid'))
-stray = [n for n in re.findall(r'(--color-(?:black|white)-a\d+):', tok)]
-for n in stray: problems.append(('css/tokens.css', 'tone', f'{n}: use an ink- or chalk- tone instead'))
+def _L(rgb):
+    y = .2126 * _lin(rgb[0]) + .7152 * _lin(rgb[1]) + .0722 * _lin(rgb[2])
+    return 116 * y ** (1 / 3) - 16 if y > .008856 else 903.3 * y
+def _lab(rgb):
+    r, g, b = (_lin(c) for c in rgb)
+    x = (.4124 * r + .3576 * g + .1805 * b) / .95047; y = .2126 * r + .7152 * g + .0722 * b; z = (.0193 * r + .1192 * g + .9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
+def _Y(rgb): return .2126 * _lin(rgb[0]) + .7152 * _lin(rgb[1]) + .0722 * _lin(rgb[2])
+TOK = dict(re.findall(r'(--[a-z0-9-]+)\s*:([^;]+);', tok))
+def _rgb(name, bg=(255, 255, 255), seen=0):
+    v = TOK[name].strip()
+    m = re.match(r'var\((--[a-z0-9-]+)\)$', v)
+    if m: return _rgb(m.group(1), bg, seen + 1)
+    if v.startswith('#'):
+        h = v[1:]; h = ''.join(c * 2 for c in h) if len(h) == 3 else h
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.match(r'rgba\((\d+),(\d+),(\d+),([\d.]+)\)', v.replace(' ', ''))
+    r, g, b, a = (float(x) for x in m.groups())
+    return tuple(c * a + k * (1 - a) for c, k in zip((r, g, b), bg))
+def _ratio(a, b):
+    ya, yb = _Y(a), _Y(b); return (max(ya, yb) + .05) / (min(ya, yb) + .05)
+SCALES = ['gray', 'yellow', 'red']
+for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
+    steps = [f'--color-{sc}{"" if sc.endswith("-a") else "-"}{i}' for i in range(1, 13)]
+    missing = [s for s in steps if s not in TOK]
+    if missing: problems.append(('css/tokens.css', 'scale', f'{sc}: missing {", ".join(missing)}')); continue
+    extra = [n for n in TOK if re.match(rf'--color-{re.escape(sc)}{"" if sc.endswith("-a") else "-"}\d+$', n) and n not in steps]
+    if extra: problems.append(('css/tokens.css', 'scale', f'{sc}: steps beyond 12: {extra}'))
+    if sc in ('black-a', 'white-a'):
+        ops = [float(re.search(r',([\d.]+)\)$', TOK[s].replace(' ', '')).group(1)) for s in steps]
+        if ops != [.05, .1, .15, .2, .3, .4, .5, .6, .7, .8, .9, .95]:
+            problems.append(('css/tokens.css', 'scale', f'{sc}: overlay opacities must be 5, 10, 15, 20, 30 ... 90, 95%'))
+        continue
+    labs = [_lab(_rgb(s)) for s in steps]
+    for i in range(11):
+        (l0, *_), (l1, *_) = labs[i], labs[i + 1]
+        de = sum((x - y) ** 2 for x, y in zip(labs[i], labs[i + 1])) ** .5
+        if (l1 > l0 + .1 and not (sc.startswith('yellow') and i == 8)) or de < 1.0:   # 1.0 = Radix gray's closest pair; yellow-9 is the brightest solid by design
+            problems.append(('css/tokens.css', 'scale', f'{steps[i + 1]} is not a clear step after {steps[i]} (L* {l0:.1f} to {l1:.1f}, dE {de:.1f})'))
+    if not sc.endswith('-a'):
+        for s in steps:
+            a = s.replace(f'--color-{sc}-', f'--color-{sc}-a')
+            d = max(abs(x - y) for x, y in zip(_rgb(s), _rgb(a)))
+            if d > 2.5: problems.append(('css/tokens.css', 'scale', f'{a} renders {d:.0f}/255 away from {s} on white'))
+ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xF4, 0xF4, 0xF4), '--color-gray-12': (0, 0, 0),
+          '--color-yellow-9': (0xFF, 0xEB, 0x69), '--color-yellow-12': (0x3A, 0x34, 0x1C), '--color-red-11': (0xC4, 0x32, 0x1E)}
+for n, want in ANCHOR.items():
+    if n in TOK and tuple(round(x) for x in _rgb(n)) != want:
+        problems.append(('css/tokens.css', 'anchor', f'{n} must stay the brand colour {"#%02X%02X%02X" % want}'))
+# steps 11 and 12 are text: 4.5:1 on step 3 of the same scale, and on white
+for sc in SCALES:
+    for st in (11, 12):
+        for bg in (1, 3):
+            r = _ratio(_rgb(f'--color-{sc}-{st}'), _rgb(f'--color-{sc}-{bg}'))
+            if r < 4.5: problems.append(('css/tokens.css', 'contrast', f'{sc}-{st} on {sc}-{bg} is {r:.2f}:1, under 4.5:1'))
+# only the scales above may hold colour primitives
+for n in TOK:
+    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
+        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
 
 for f, kind, msg in problems:
     print(f'{kind:9} {f}: {msg}')

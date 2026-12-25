@@ -2,7 +2,7 @@
 component, font-family and layout tokens even when unused, as documented API."""
 import re,glob,os
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
-KEEP=r'--(color-(text|bg|surface|border|accent|focus|icon|ornament|mask)|effect-|measure-|grid-|container-|page-header|text-|space-(section|grid|eyebrow)|button|card|topbar|header|nav-|footer|hero|font-family|layout)'
+KEEP=r'--(color-(gray|yellow|red|black|white)-a?\d+$|color-(text|bg|surface|border|accent|focus|icon|ornament|mask)|effect-|measure-|grid-|container-|page-header|text-|space-(section|grid|eyebrow)|button|card|topbar|header|nav-|footer|hero|font-family|layout)'
 def corpus(): return ''.join(open(f).read() for f in glob.glob('css/**/*.css',recursive=True)+glob.glob('js/**/*.js',recursive=True)+glob.glob('*.html'))
 # keep every semantic and component token: they are the documented API, used or not
 _ft=open('tools/format_tokens.py').read()

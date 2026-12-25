@@ -31,7 +31,7 @@ References only point down a layer (component → semantic → primitive), and a
 
 `--{category}-{role or step}[-{variant}]`.
 - Scales use the value: `--space-24`, `--size-120`, `--radius-18`, `--duration-300`. Fluid pairs give both ends: `--space-24-32` is 24px at 390px and 32px from 1440px.
-- Neutrals are named by the tone they render, CIE L* x10 on a grid of 5 (2.5 near black and white): `--color-ink-900` is black alpha that renders tone 90 on white, `--color-chalk-550` white alpha that renders tone 55 on black, `--color-gray-925` an opaque grey at tone 92.5. Glass and yellow tints use opacity in tens: `--color-glass-80`, `--color-yellow-a60`.
+- Colour primitives are 12-step scales: `--color-gray-6` (solid), `--color-gray-a6` (its alpha twin), `--color-yellow-9`, `--color-red-11`, and overlays `--color-black-a7` (black at a fixed 50%) and `--color-white-a9`. The step number is the job (see color.md), the same in every scale.
 - In numbers `p` is a decimal point and a leading `n` a minus sign: `--letter-spacing-n0p05` is -0.05em.
 - Roles say what, not how: `--color-text-secondary`, `--color-surface-placeholder`, `--measure-sm`, `--grid-split-7-4`.
 - Component tokens are `--{component}-{part}-{property}`: `--page-header-title-weight`.

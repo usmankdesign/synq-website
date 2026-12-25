@@ -68,6 +68,21 @@ Each neutral moved to the exact tone its name states. Largest pixel change 10/25
 | accent soft `yellow-a60` | 55% yellow | 60% |
 | placeholder `gray-925` | `#ebebeb` | `#e9e9e9` |
 
+## Standardised in 8.0.0: 12-step scales
+
+Each role moved to the nearest step of its scale. Largest pixel change 8/255; DOM and layout unchanged.
+
+| Role | 7.0 | 8.0 |
+|---|---|---|
+| hover tint on white | 2.8% black | `gray-a2` 4.3% (Mist) |
+| nav pill, disabled fill | 5.7% | `gray-a3` 6% |
+| Mist hover, placeholder | `#e9e9e9` | `gray-4` `#e9e9e9` |
+| borders, ornament | 11.2% | `gray-a6` 12.5% |
+| tertiary / secondary text | 58.3% / 67.7% | `gray-a10` 58% / `gray-a11` 68% |
+| text on black: secondary / tertiary | 72.4% / 51.6% white | `white-a9` 70% / `white-a7` 50% (5.3:1) |
+| header glass | 80% / 90% white | `white-a10` / `white-a11` (same) |
+| shadows and scrims | tone-grid alphas | nearest `black-a` overlay (5 to 95%) |
+
 ## Accessibility exceptions
 
 | Where | Rule | Why it stays |

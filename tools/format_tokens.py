@@ -15,8 +15,9 @@ def layer(n):
     if re.match(SEM_RX, n): return 'semantic'
     return 'primitive'
 GROUPS = {
- 'primitive': [('Font family', '--font-family-'), ('Colour: neutrals (tone grid)', '--color-(black|white|ink|chalk|mist|gray|glass)'), ('Colour: brand', '--color-(yellow|gold)'),
-   ('Colour: feedback', '--color-red'), ('Font size: fluid type ramp (1 smallest, 35 largest) and body', '--font-size-'), ('Font weight', '--font-weight-'),
+ 'primitive': [('Font family', '--font-family-'), ('Colour: base', '--color-(black|white)$'), ('Colour: gray scale (1 page, 2 Mist, 12 black)', '--color-gray-\\d'), ('Colour: gray alpha (renders the gray scale on white)', '--color-gray-a'),
+   ('Colour: yellow scale (9 Bright Yellow, 12 Dark Gold)', '--color-yellow-\\d'), ('Colour: yellow alpha', '--color-yellow-a'), ('Colour: red scale (feedback; 11 error red)', '--color-red-\\d'), ('Colour: red alpha', '--color-red-a'),
+   ('Colour: black overlays (5 to 95%)', '--color-black-a'), ('Colour: white overlays (5 to 95%)', '--color-white-a'), ('Font size: fluid type ramp (1 smallest, 35 largest) and body', '--font-size-'), ('Font weight', '--font-weight-'),
    ('Line height', '--line-height-'), ('Letter spacing (em)', '--letter-spacing-'), ('Space: 4px grid, fluid pairs as min-max (390 -> 1440px)', '--space-'),
    ('Size: widths and heights', '--size-'), ('Offsets: top, right, bottom, left', '--offset-'), ('Radius', '--radius-'), ('Border width', '--border-width-'),
    ('Focus and underline offsets', '--(focus-ring|underline)-offset'), ('Shadows: elevation', '--shadow-elevation'), ('Shadows: rings and outlines', '--shadow-ring'),
