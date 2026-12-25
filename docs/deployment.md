@@ -4,13 +4,15 @@
 
 ## Cloudflare Pages project
 
+Project `synq-website` (account usmankdesign@gmail.com), live preview at https://synq-website-ppk.pages.dev, connected to GitHub through the Cloudflare Workers and Pages app (repository access: synq-website, outcraft-website).
+
 | Setting | Value |
 |---|---|
-| Framework preset | Astro |
+| Framework preset | None (build command set directly) |
 | Build command | `npm run build` |
 | Output directory | `dist` |
 | Root directory | `/` |
-| Node version | 22 (`NODE_VERSION=22` env var) |
+| Node version | 22 (`NODE_VERSION=22`, set in the project) |
 | Production branch | `main` |
 | Preview deployments | every other branch and pull request |
 | Functions | `functions/` (the contact endpoint) |
