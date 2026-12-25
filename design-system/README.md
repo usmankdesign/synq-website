@@ -1,20 +1,23 @@
 # Synq Design System
 
-Version 1.0.0 · December 2026 · Source of truth: `css/tokens.css`
+Version 2.0.0 · December 2026 · Source of truth: `css/tokens.css`
 
-The Synq design system is the codified form of the approved synq.design website. It was reverse-engineered from the finished site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The approved visual design is the reference; the system adapts to it, never the other way round.
+The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." It was reverse-engineered from that site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The system adapts to the approved design, never the other way round.
+
+> Version 1.0.0 was mistakenly built on the 24 December homepage redesign ("From first pixel to production code."). That version is superseded. 2.0.0 restores the approved site and rebuilds the system on it. The old state is kept in git under the tag `superseded-dec24-homepage` for reference only.
 
 ## Principles
 
-1. **The approved site is the spec.** If the documentation and the live pages disagree, the pages win and the documentation is fixed.
-2. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration and easing in `css/` comes from a token. The only literal numbers left are structural (grid `repeat()` counts, `calc()` offsets inside token definitions, `1px` vertical-align nudges).
-3. **Three token layers.** Primitives hold raw values, semantic tokens hold intent, component tokens hold one component's decisions. Pages use the highest layer that fits.
-4. **Black and white first, yellow as signal.** The UI is black on white with Mist grey panels. Bright Yellow `#FFEB69` and Dark Gold `#3A341C` are the only accents, and they mark action, focus or emphasis, never decoration.
-5. **One family, fluid everywhere.** Geist carries all text. Type, spacing and most sizes scale fluidly with `clamp()` between 280px and 1440px viewports.
-6. **Sentence case, plain eyebrows.** No all-caps labels. Eyebrows are plain text with a small square marker.
-7. **Change is reviewed.** Visual changes need Usman's approval and a pixel-diff report (see `governance/`).
+1. **The approved site is the spec.** If the documentation and the pages disagree, the pages win and the documentation is fixed.
+2. **Standardise, don't redesign.** Small inconsistencies (a near-duplicate font size, a 1px breakpoint gap) may be unified when there is a clear system reason. Layouts, copy, imagery and visual direction never change without Usman's approval.
+3. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration and easing in `css/` comes from a token. The only literals left are structural (grid `repeat()` counts, `1px` vertical-align nudges, stripe patterns).
+4. **Three token layers.** Primitives hold raw values, semantic tokens hold intent, component tokens hold one component's decisions.
+5. **Black and white first, yellow as signal.** Black on white with Mist grey panels; Bright Yellow `#FFEB69` and Dark Gold `#3A341C` mark action, focus or emphasis only.
+6. **One family, fluid everywhere.** Geist carries all text. Type, spacing and most sizes scale with `clamp()` between 320px and 1440px; the site holds down to 280px.
+7. **Sentence case, plain eyebrows.** No all-caps labels. Eyebrows are plain text with a small square marker.
+8. **Unique layouts stay unique.** Where a section is intentionally different (the hero image pills, the comparison table, the design-to-code panel), it keeps page-specific styles rather than being forced into a shared pattern.
 
-## What is in here
+## Contents
 
 | Area | File |
 |---|---|
@@ -26,10 +29,10 @@ The Synq design system is the codified form of the approved synq.design website.
 | Layout, grid and breakpoints | [foundations/layout-and-breakpoints.md](foundations/layout-and-breakpoints.md) |
 | Radius, borders, shadows, z-index | [foundations/surfaces.md](foundations/surfaces.md) |
 | Motion | [foundations/motion.md](foundations/motion.md) |
-| Components and variants | [components/README.md](components/README.md) |
+| Components, variants and homepage sections | [components/README.md](components/README.md) |
 | Interaction patterns and accessibility | [patterns-and-accessibility.md](patterns-and-accessibility.md) |
 | Implementation guide | [implementation.md](implementation.md) |
-| Changelog, migration, exceptions, roadmap | [governance/](governance/) |
+| Changelog, migration, exceptions, contributing, roadmap | [governance/](governance/) |
 | QA report | [qa-report.md](qa-report.md) |
 | Machine-readable tokens (W3C DTCG) | [`/tokens/tokens.json`](../tokens/tokens.json) |
 
@@ -45,12 +48,14 @@ The Synq design system is the codified form of the approved synq.design website.
 <link rel="stylesheet" href="css/components/button.css">
 <link rel="stylesheet" href="css/components/eyebrow.css">
 <link rel="stylesheet" href="css/components/typography.css">
-<!-- optional components the page uses: trust, project-card, cta -->
-<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/trust.css">
+<!-- css/components/project-card.css on Work and case-study pages -->
 <link rel="stylesheet" href="css/pages/PAGE.css">
+<!-- css/components/cta.css on Home, Work and case-study pages -->
+<link rel="stylesheet" href="css/components/footer.css">
 ...
 <script src="js/site.js"></script>
 <script src="js/pages/PAGE.js"></script>
 ```
 
-Load order matters: tokens, base, layout, motion, components, then the page file. Page files may refine a component for that page; they never redefine a component globally.
+Load order matters and mirrors the approved cascade: tokens, base, layout, motion, shared components, page file, then CTA and footer.

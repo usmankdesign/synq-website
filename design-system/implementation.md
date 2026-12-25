@@ -23,7 +23,7 @@ design-system/          this documentation
 
 ## Cascade order
 
-`tokens → base → layout → motion → components → page`. Components never depend on a page file. A page file may only refine components inside that page's own sections.
+`tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card) → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. Components never depend on a page file. A page file may only refine components inside that page's own sections.
 
 ## Writing CSS
 
@@ -49,10 +49,11 @@ python3 tools/diff.py /tmp/base /tmp/after   # expect: TOTAL differing: 0 (unles
 python3 tools/functional.py /tmp/basesite .  # behaviour parity, expect 0 mismatches
 python3 tools/states.py /tmp/basesite .      # hover and focus styles, expect 0 mismatches
 python3 tools/css_usage.py                   # dead CSS report
+python3 tools/prune_tokens.py                # remove tokens nothing references
 python3 tools/format_tokens.py               # after token edits: re-sort and regenerate tokens.json
 ```
 
-Make the baseline with `git worktree add /tmp/basesite <approved commit>` and `python3 tools/snap.py /tmp/basesite /tmp/base`. Requires Python 3 and Playwright with Chromium.
+Make the baseline with `git worktree add /tmp/basesite <approved commit>` and `python3 tools/snap.py /tmp/basesite /tmp/base`. The current approved baseline is the tag `approved-2.0.0`. `snap.py` captures every animation at its end state and freezes the clock, timers and slideshow, so two runs of the same build always match. Requires Python 3 and Playwright with Chromium.
 
 ## Moving to Astro on Cloudflare
 

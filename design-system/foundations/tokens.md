@@ -6,8 +6,8 @@ All tokens are CSS custom properties on `:root` in `css/tokens.css`. `tokens/tok
 
 | Layer | Count | Holds | Example | Use it for |
 |---|---|---|---|---|
-| 1. Primitive | 468 | Raw values on a scale | `--color-gray-50: #F4F4F4` | One-off tints and values no role covers yet |
-| 2. Semantic | 30 + rhythm | Intent | `--color-surface-muted: var(--color-gray-50)` | Text, surfaces, borders, accents, type roles, section rhythm |
+| 1. Primitive | 502 | Raw values on a scale | `--color-gray-50: #F4F4F4` | One-off tints and values no role covers yet |
+| 2. Semantic | 31 | Intent | `--color-surface-muted: var(--color-gray-50)` | Text, surfaces, borders, accents, type roles, section rhythm |
 | 3. Component | 24 | One component's decisions | `--button-height: var(--size-50)` | Inside that component's stylesheet |
 
 Rule of thumb: reach for a component token inside a component, a semantic token everywhere else, and a primitive only when nothing above it describes the intent. If you use the same primitive for the same reason three times, promote it to a semantic token.
@@ -58,9 +58,10 @@ Number encoding inside names: `p` is a decimal point and a leading `n` is a minu
 | `--color-accent` | Bright Yellow | Action, focus marker, emphasis |
 | `--color-accent-strong` | Dark Gold | Hover of black buttons, gold text on yellow |
 | `--color-focus-ring` | black | Keyboard focus outline |
-| `--text-display-size` | `--font-size-44-120` | Homepage hero headline |
-| `--text-heading-1-size` | `--font-size-34-76` | Page h1 on Work and Intro |
-| `--text-heading-1-wide-size` | `--font-size-34-80` | Contact h1 |
+| `--text-display-size` | `--font-size-40-116` | Homepage hero headline |
+| `--text-heading-1-size` | `--font-size-42-76` | Intro h1 |
+| `--text-heading-1-wide-size` | `--font-size-42-80` | Contact h1 |
+| `--text-heading-1-compact-size` | `--font-size-34-76` | Work h1; Intro and Contact h1 below 900px |
 | `--text-heading-2-size` | `--font-size-36-76` | Section heading `.h2` |
 | `--text-body-size` / `-line-height` / `-letter-spacing` | 17px / 1.55 / -0.012em | Body copy |
 | `--text-label-size` | `--font-size-13-14p5` | Eyebrows |
@@ -78,4 +79,4 @@ Number encoding inside names: `p` is a decimal point and a leading `n` is a minu
 3. Run the QA suite (see [../implementation.md](../implementation.md)).
 4. Log the change in [../governance/token-changelog.md](../governance/token-changelog.md).
 
-Unused primitives are removed, not kept "just in case". 139 were removed in v1.0.0.
+Unused primitives are removed, not kept "just in case" (`python3 tools/prune_tokens.py`).

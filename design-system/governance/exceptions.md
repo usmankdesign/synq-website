@@ -1,32 +1,46 @@
 # Known exceptions and consolidation candidates
 
-These are places where the approved design does not follow the system's own rules perfectly. They were **kept on purpose**, because changing them would change pixels. Each needs Usman's approval before it is changed.
+Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
+
+## Standardised in 2.0.0
+
+| Item | Change | Visible effect |
+|---|---|---|
+| `--font-size-13-13p5-v2` → `--font-size-13-13p5` | Same min/max, slope unified | Top bar text up to 0.2px different on phones |
+| `--font-size-13-14-v3` → `--font-size-13-14` | Same | Contact meta text, sub-pixel on phones |
+| `--font-size-17-20-v2` → `--font-size-17-20` | Same | One homepage label, under 0.5px |
+| `--font-size-26-36-v2` → `--font-size-26-36` | Same | Homepage 3px shorter at 1440px |
+| `--font-size-30-40-v2` → `--font-size-30-40` | Same | None measurable |
+| `--font-size-34-76-v2` → `--font-size-34-76` | Case-study h1 now uses the same heading size as Work | Case-study h1 up to 2px larger at mid widths |
+| `--radius-99` → `--radius-pill` | One pill used 99px, the rest 999px | None |
+| `max-width:359px` → `360px` | Aligned with the other 360px queries | Only at exactly 360px wide |
+| Reduced-motion hero headline | Visible state added | Headline now shows for reduced-motion users (bug fix) |
 
 ## Consolidation candidates (need visual approval)
 
-| # | Item | Today | Proposal | Visual impact |
+| # | Item | Today | Proposal | Why not done |
 |---|---|---|---|---|
-| C1 | Near-duplicate heading sizes | `--font-size-34-76` (12px + 4vw), `--font-size-34-76-v2` (10px + 4vw), `--font-size-34-80`, `--font-size-36-76` | One `--text-heading-1-size` and one `--text-heading-2-size` | Up to 2px at mid widths on Work, Intro and Contact h1 |
-| C2 | Fluid type steps | 71 font-size primitives | About 14 role-based sizes | Small size shifts across pages |
-| C3 | Spacing steps | 117 spacing primitives | A fluid scale of about 20 steps | Small spacing shifts |
-| C4 | Breakpoints | 18 distinct `max-width` values | Four tiers: 1100, 900, 620, 420 (see layout doc) | Layouts switch at slightly different widths |
-| C5 | Radius steps | 15 radius values from 2 to 24px | 6, 10, 14, 18, 26 plus pill and round | Small corner changes |
-| C6 | Durations | 32 duration tokens | 150, 300, 500, 800ms | Timing only, no static change |
-| C7 | Near-black and near-white greys | `#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee` | Alpha black/white or Mist | Slight tone shifts in illustrations |
+| C1 | `--font-size-13-14-v2` | Used on homepage at mobile | Merge into `--font-size-13-14` | Moves the rest of the homepage by a few pixels on phones |
+| C2 | `--font-size-28-48-v2` vs `-v3` | Footer and CTA headings | One size | Changes the footer headline on every page |
+| C3 | Heading 1 sizes | Intro 42→76, Contact 42→80, Work and case study 34→76 | One h1 role | Visible size change on inner pages |
+| C4 | Fluid type steps | 70 font-size primitives | About 14 role sizes | Small shifts across pages |
+| C5 | Spacing steps | 136 spacing primitives | About 20 fluid steps | Small spacing shifts |
+| C6 | Breakpoints | 19 `max-width` values | Four tiers: 1100, 900, 620, 420 | Layouts would switch at different widths |
+| C7 | Radius steps | 2–24px in 15 values | 6, 10, 14, 18, 26, pill, round | Small corner changes |
+| C8 | Durations | 38 duration tokens | 150, 300, 500, 800ms plus the slideshow | Timing only |
+| C9 | Near-black and near-white greys | `#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee` | Alpha black/white or Mist | Tone shifts in illustrations |
 
 ## Rule exceptions kept as built
 
 | Where | Exception | Why it stays |
 |---|---|---|
-| `layout.css` | `!important` on top padding of `.cmp, .how, .faq` and on margin after eyebrows | Locks the approved section rhythm against older page rules |
-| `eyebrow.css` | `!important` on the eyebrow gap | Same lock; the 18px gap was approved explicitly |
-| `header.css` | `!important` hiding `.mnav` above 1081px | Guarantees the mobile sheet never shows on desktop |
-| `project-card.css` | `!important` on the card link hover | Overrides inline-state styles from the filter |
-| `base.css` | `!important` in reduced-motion rule | Standard pattern, intended |
-| `pages/home.css` | Homepage illustration styles (`.ui-*`, design-to-code stage) keep many primitives directly | They draw product UI mockups, not site UI; semantic roles would not describe them |
-| `pages/*.css` | Page-level refinements of `.btn.wh:hover` | Hover colour depends on the section behind the button |
-| Literal values | `repeat(24,6px)` grid tracks, `vertical-align:1px`, `calc(… - 6px)` inside tokens | Structural, not design values |
+| `layout.css` | `!important` on top padding of `.cmp, .how, .faq` and on margins after eyebrows | Locks the approved section rhythm |
+| `eyebrow.css` | `!important` on the eyebrow gap | Locks the approved 18px gap |
+| `header.css` | `!important` hiding `.mnav` above 1081px | Keeps the mobile sheet off desktop |
+| `project-card.css` | `!important` on the card link hover | Overrides filter state styles |
+| `base.css` | `!important` in the reduced-motion rule | Standard pattern |
+| `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles | Intentional one-off compositions |
+| Literal values | `repeat(24,6px)` grid tracks, `vertical-align:1px`, diagonal stripe patterns | Structural, not design values |
 
 ## Placeholder content
-
-The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial quote, name and title. They are content, not design exceptions, and are replaced when the client confirms them.
+The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.

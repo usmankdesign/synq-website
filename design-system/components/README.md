@@ -6,7 +6,7 @@ Each component lives in one file under `css/components/`. Variants are modifier 
 |---|---|---|---|---|
 | [Top bar](#top-bar) | `topbar.css` | `.tb` | none | all |
 | [Header and navigation](#header-and-navigation) | `header.css` | `.hdr`, `.nav`, `.mb`, `.mnav` | states `.sc`, `.hide`, `.on` | all |
-| [Button](#button) | `button.css` | `.btn` | `.ink`, `.wh`, `.sm` | all |
+| [Button](#button) | `button.css` | `.btn` | `.ink`, `.wh`, `.sm` | all (`.sm` on Home) |
 | [Eyebrow](#eyebrow) | `eyebrow.css` | `.eb` | `.dk`, `.full` | all |
 | [Text styles](#text-styles) | `typography.css` | `.h2`, `.k` | none | all |
 | [Trust strip](#trust-strip) | `trust.css` | `.trust` | none | home, intro, contact, work |
@@ -37,7 +37,7 @@ Anatomy: optional `.dot` (8px status dot, scales on hover), label.
 | `.btn` | Outline: transparent, black text, 12% border | Border goes black | Secondary actions |
 | `.btn.ink` | Solid black, white text | Dark Gold background | Primary action |
 | `.btn.wh` | White, black text | Page-defined (per section) | Primary on dark surfaces |
-| `.btn.sm` | 42px high, 14.5px text, 14px radius | as above | Compact contexts (live-site button) |
+| `.btn.sm` | 46px high, 13–15px text | as above | Compact buttons inside homepage sections |
 
 Tokens: `--button-height` 50px, `--button-padding-x`, `--button-gap`, `--button-radius` 18px, `--text-button-size`.
 
@@ -69,6 +69,24 @@ Black footer (`--footer-bg`, `--footer-text`, `--space-section-footer`):
 - bottom row: "© 2026 Synq Design. All rights reserved." on the left, social icons on the right.
 
 ---
+
+## Homepage sections
+
+The homepage composes the shared components with sections that are unique to it. Their styles live in `css/pages/home.css` and their behaviour in `js/pages/home.js`. They keep page-specific styles on purpose: each is a deliberate one-off composition in the approved design.
+
+| Section | Class / id | Eyebrow | What it contains | Behaviour |
+|---|---|---|---|---|
+| Hero | `.hero` | (booking pill `.avail`) | Display headline with two inline image pills (`.hp`), side copy and buttons, full-width slideshow `#reel`, proof card `.proof` with stats and the trust marquee | Slideshow with progress bars, captions, pause; headline slides up on load |
+| Statement | `.stmt` | About Synq | Large statement with inline image pills, grey continuation, award row | Reveal |
+| Selected work | `.work#work` | Case studies | Alternating case cards (`.case`) with image, tags, result stat | Custom cursor `#cur` over media |
+| Services | `.svc#services` | How we help | Rows `#sl .si` for Brand, Product, Engineering, Websites with sub-services | Accordion; footer `data-svc` links open a row |
+| Testimonials | `.fs#stories` | Testimonials | Story accordion `#acc .sty` with video-style cards, quote cards with Clutch | Hover or tap expands a story |
+| One senior team | `.crew#team` | One senior team for design and build | Team portraits and count-up stats `#cst3` | Count-up on view |
+| Why Synq | `.why#why` | Why Synq Design | Two-panel argument with rotating image swaps `.swap` | Images swap every 2s |
+| Comparison | `.cmp#compare` | Synq vs the alternatives | Synq vs freelancers, agencies and in-house table | — |
+| Process | `.how#how` | How startups work with us | Three engagement cards `#hcs .hc` | Hover enlarges a card |
+| FAQ | `.faq#faq` | Still got questions? | Question list `.qa` with a contact card | Accordion |
+| CTA | `.cta#contact` | Get started | Shared CTA component | Parallax image |
 
 ## Adding a component
 1. Check this list first; most needs are a variant of an existing component.

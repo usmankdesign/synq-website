@@ -26,6 +26,8 @@ Synq is a black and white interface. Two brand accents carry meaning; everything
 | Token | Value |
 |---|---|
 | `--color-black` | `#000` |
+| `--color-black-a000` | `rgba(0,0,0,0)` |
+| `--color-black-a025` | `rgba(0,0,0,.025)` |
 | `--color-black-a045` | `rgba(0,0,0,.045)` |
 | `--color-black-a060` | `rgba(0,0,0,.06)` |
 | `--color-black-a100` | `rgba(0,0,0,.1)` |
@@ -39,6 +41,7 @@ Synq is a black and white interface. Two brand accents carry meaning; everything
 | `--color-black-a300` | `rgba(0,0,0,.3)` |
 | `--color-black-a320` | `rgba(0,0,0,.32)` |
 | `--color-black-a420` | `rgba(0,0,0,.42)` |
+| `--color-black-a450` | `rgba(0,0,0,.45)` |
 | `--color-black-a460` | `rgba(0,0,0,.46)` |
 | `--color-black-a500` | `rgba(0,0,0,.5)` |
 | `--color-black-a550` | `rgba(0,0,0,.55)` |
@@ -65,7 +68,6 @@ Synq is a black and white interface. Two brand accents carry meaning; everything
 | `--color-white-a160` | `rgba(255,255,255,.16)` |
 | `--color-white-a180` | `rgba(255,255,255,.18)` |
 | `--color-white-a200` | `rgba(255,255,255,.2)` |
-| `--color-white-a220` | `rgba(255,255,255,.22)` |
 | `--color-white-a240` | `rgba(255,255,255,.24)` |
 | `--color-white-a350` | `rgba(255,255,255,.35)` |
 | `--color-white-a380` | `rgba(255,255,255,.38)` |
@@ -75,6 +77,7 @@ Synq is a black and white interface. Two brand accents carry meaning; everything
 | `--color-white-a500` | `rgba(255,255,255,.5)` |
 | `--color-white-a550` | `rgba(255,255,255,.55)` |
 | `--color-white-a600` | `rgba(255,255,255,.6)` |
+| `--color-white-a620` | `rgba(255,255,255,.62)` |
 | `--color-white-a650` | `rgba(255,255,255,.65)` |
 | `--color-white-a680` | `rgba(255,255,255,.68)` |
 | `--color-white-a700` | `rgba(255,255,255,.7)` |
@@ -83,6 +86,12 @@ Synq is a black and white interface. Two brand accents carry meaning; everything
 | `--color-white-a780` | `rgba(255,255,255,.78)` |
 | `--color-white-a820` | `rgba(255,255,255,.82)` |
 | `--color-white-a850` | `rgba(255,255,255,.85)` |
-| `--color-white-a880` | `rgba(255,255,255,.88)` |
 | `--color-white-a900` | `rgba(255,255,255,.9)` |
+| `--color-gold-900` | `#3A341C` |
+| `--color-yellow-300` | `#FFEB69` |
+| `--color-yellow-300-a000` | `rgba(255,235,105,0)` |
+| `--color-yellow-300-a180` | `rgba(255,235,105,.18)` |
+| `--color-yellow-300-a550` | `rgba(255,235,105,.55)` |
+| `--color-yellow-300-a600` | `rgba(255,235,105,.6)` |
+| `--color-yellow-300-a700` | `rgba(255,235,105,.7)` |
 

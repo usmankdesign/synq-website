@@ -1,17 +1,27 @@
 # Token changelog
 
-Every change to `css/tokens.css` is logged here, newest first. Format: version, date, added / changed / removed, visual impact.
+Every change to `css/tokens.css` is logged here, newest first.
 
-## 1.0.0 · 2026-12-25
+## 2.0.0 · 2026-12-25
+
+Rebuilt from the restored approved website (the 1.0.0 tokens described the superseded 24 December homepage).
+
+**Layers:** 502 primitive, 31 semantic, 24 component tokens.
+
+**Semantic typography roles (changed from 1.0.0)**
+- `--text-display-size` → `--font-size-40-116` (approved hero headline)
+- `--text-heading-1-size` → `--font-size-42-76` (Intro)
+- `--text-heading-1-wide-size` → `--font-size-42-80` (Contact)
+- `--text-heading-1-compact-size` → `--font-size-34-76` (new: Work, and Intro and Contact below 900px)
+
+**Merged (minor visual change, see QA report)**
+`--font-size-13-13p5-v2`, `--font-size-13-14-v3`, `--font-size-17-20-v2`, `--font-size-26-36-v2`, `--font-size-30-40-v2`, `--font-size-34-76-v2` into their base tokens; `--radius-99` into `--radius-pill`.
 
 **Added**
-- Primitive layer: colours (neutrals, alpha scales, yellow, gold, red), font sizes, weights, line heights, letter spacing, spacing, sizing, offsets, radius, border widths, focus and underline offsets, shadows, z-index, opacity, duration, easing, font family, layout.
-- Semantic layer: 16 colour roles, 10 typography roles, 4 rhythm roles.
-- Component layer: button (7), card (4), top bar (2), header and nav (8), footer (2), home hero (1).
-- `tokens/tokens.json` in DTCG format.
+`--card-radius-inner`, `--card-radius-inset` (nested corners).
 
 **Removed**
-- 139 primitives that no rule referenced after dead CSS removal.
-- Legacy aliases `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--paper`, `--mist`, `--yellow`, `--gold`, `--font`, `--gut`, `--max`, `--r`, `--ease`, `--ov` (no remaining references).
+All tokens with no references, and the legacy aliases (`--ink`, `--mist`, `--yellow` and others).
 
-**Visual impact:** none (0 of 25 screenshots differ from the approved baseline).
+## 1.0.0 · 2026-12-25 (superseded)
+Built on the 24 December homepage redesign by mistake. See tag `superseded-dec24-homepage`.

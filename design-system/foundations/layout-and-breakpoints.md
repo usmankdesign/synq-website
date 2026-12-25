@@ -19,23 +19,24 @@ The approved build uses the following `max-width` queries. They are documented a
 | Breakpoint | Uses | Typical change |
 |---|---|---|
 | 1340px | 1 | Homepage wide layout adjustments |
+| 1200px | 1 | Homepage comparison and process layouts |
 | 1100px | 3 (+1 `min-width:1100px`) | Navigation compacts; footer columns |
-| 1080px | 2 (+1 `min-width:1081px`) | Hero and services split |
-| 1000px | 1 | Case-study side panel |
-| 980px | 4 | Two-column sections stack |
-| **900px** | **8 (+1 `min-width:901px`)** | **Main tablet break: mobile nav, single-column grid** |
+| 1080px | 2 (+1 `min-width:1081px`) | Hero and services split; mobile nav takes over |
+| 1000px | 3 | Case-study side panel; two-column sections |
+| 980px | 3 | Two-column sections stack |
+| **900px** | **9 (+1 `min-width:901px`)** | **Main tablet break: single-column grid** |
 | 760px | 4 | Cards and stats reflow |
-| 700px | 2 | Contact form layout |
+| 700px | 5 | Contact form; testimonial layout |
 | 640px | 1 | Work filter |
 | 620px | 4 | Mobile layouts |
 | 600px | 1 | Footer bottom row |
-| 560px | 1 | Trust strip |
-| 520px | 2 | Small mobile adjustments |
+| 560px | 4 | Trust strip; proof card |
+| 520px | 4 | Small mobile adjustments |
 | 480px | 1 | Buttons go full width |
 | 440px | 3 | Small mobile |
-| 420px | 3 | Small mobile |
-| 360px | 3 | Narrow phones |
-| 340px | 1 | Fold and narrowest phones |
+| 420px | 4 | Small mobile |
+| 360px | 3 | Narrow phones (359px merged into 360px in 2.0.0) |
+| 340px | 2 | Fold and narrowest phones |
 
 ### Recommended named tiers (for new work)
 

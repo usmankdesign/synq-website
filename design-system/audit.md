@@ -1,45 +1,48 @@
 # Audit of the approved site
 
-Audited: 24 December 2026, baseline commit `ac958d2` (the approved prototype, unchanged).
+Audited: 25 December 2026. Baseline commit `9197e5c` "Restore approved website".
 
-## Scope
+## Identifying the approved version
 
-| Page | File | Purpose |
+Three homepages exist in the project history:
+
+| | Homepage | When | Status |
+|---|---|---|---|
+| A | "Design that turns attention into revenue" with Services, Work, Pricing, Compare, Guides nav | before 16 Dec | Early prototype |
+| **B** | **"Design that turns attention into revenue." with Work, Services, Testimonials, Why Synq, Process, FAQ, Contact nav** | **17–24 Dec, refined with Usman** | **Approved (confirmed by Usman)** |
+| C | "From first pixel to production code." | 24 Dec redesign | Superseded |
+
+B was recovered from the snapshot saved immediately before the 24 December redesign. That redesign changed only the homepage and the order of the navigation on the other four pages (it moved Process before Why Synq and Testimonials). The other pages' content, CSS and scripts were otherwise untouched (their inline scripts are byte-identical to the pre-redesign versions), so restoring B meant restoring the homepage and the original navigation order everywhere.
+
+## Pages
+
+| Page | File | Sections |
 |---|---|---|
-| Home | `index.html` | Positioning, services, work, testimonials, process, FAQ, CTA |
-| Intro call | `intro.html` | Booking page with cal.com embed (`usmanqureshi/30min`) |
-| Contact | `contact.html` | Two-step project enquiry form |
-| Work | `work.html` | Filterable project grid and CTA |
-| Case study | `case-compound.html` | Compound case study: overview, results, testimonial |
+| Home | `index.html` | Hero with image pills, slideshow and proof card · About Synq statement · Selected work · How we help (services) · Testimonials · One senior team · Why Synq · Synq vs the alternatives · How startups work with us · FAQ · CTA |
+| Intro call | `intro.html` | Booking hero with cal.com embed (`usmanqureshi/30min`), trust strip |
+| Contact | `contact.html` | Two-step project enquiry, client quotes, trust strip |
+| Work | `work.html` | Filterable project grid, CTA |
+| Case study | `case-compound.html` | Compound: overview, details panel, results, testimonial, CTA |
 
-Viewports audited: 1440, 1024, 768, 390 and 320px (plus the 280px fold width during the earlier fluid pass).
+Viewports audited: 1440, 1024, 768, 390 and 320px.
 
-## What we found
+## Findings
 
 ### Structure
-- All CSS lived in inline `<style>` blocks: **194,689 bytes, 2,414 rules** across five pages.
-- Header, footer, top bar, buttons and eyebrows were copied into every page, with small drifts between copies.
-- Contact-page rules had been pasted into `work.html` and `case-compound.html`; project-card rules were duplicated on the case study.
-- **460 rules were dead**, most of them in the homepage from sections removed in the December redesign (375 of 865 homepage rules matched nothing).
-- JavaScript was inline per page, with the header, mobile nav, reveal and clock logic repeated.
+- All CSS sat in inline `<style>` blocks: **177,507 bytes, 2,183 rule blocks** across five pages, with the base reset, header, footer, top bar, buttons and eyebrows copied into every page.
+- Contact-page rules had been pasted into the Work and case-study pages, and project-card rules were duplicated on the case study.
+- **186 rules matched nothing** on any page.
+- JavaScript was inline. Header, mobile nav, reveal, nav indicator, CTA parallax and location clocks were repeated on every page with small differences (the homepage revealed `.cv`/`.code` elements and used an 8% bottom margin, the other pages did not).
 
 ### Values
-- **13 distinct hex colours**, of which only five are design colours: `#000`, `#fff`, `#F4F4F4` (Mist), `#FFEB69` (Bright Yellow) and `#3A341C` (Dark Gold). The rest were near-whites and near-blacks (`#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee`) plus one error red (`#c4321e`). Most transparency came from `rgba()` of black, white and yellow.
-- **114 distinct font sizes**, mostly `clamp()` expressions from the fluid pass. Several are near-duplicates (see [governance/exceptions.md](governance/exceptions.md)).
-- **158 distinct spacing values** for padding, margin and gap.
-- **24 to 26 breakpoint values** in media queries. The most used are 900, 980, 620, 760, 1100, 360, 420 and 440px.
-- Radius: 18 values, with 26px as the card radius and 18px as the button radius.
+- **13 hex colours**, five of them brand colours (`#000`, `#fff`, Mist `#F4F4F4`, Bright Yellow `#FFEB69`, Dark Gold `#3A341C`); the rest near-whites and near-blacks used in illustrations plus one error red. Transparency came from `rgba()` of black, white and yellow.
+- **86 distinct font-size declarations**, which reduce to 77 size values. Nine are near-duplicates: same minimum and maximum, slightly different slope.
+- **237 distinct padding, margin and gap declarations.**
+- **22 breakpoint values**, from 1340px to 340px, with 900px the main break. 359px and 360px were both used.
+- 18 radius values; 26px card and 18px button radii dominate. `99px` and `999px` were both used for pills.
+
+### Bugs found
+- With **reduced motion** turned on, the hero headline stayed hidden: the reduced-motion rule stopped the headline's slide-up animation, which left each line translated below its mask. Fixed in 2.0.0.
 
 ### Behaviour
-- Header shrinks on scroll (`.sc`) and hides on scroll down (`.hide`).
-- Navigation has a sliding indicator; the homepage adds scroll spy.
-- Reveal-on-scroll (`.rv` → `.rv.in`) on most sections.
-- Live location clocks in the footer.
-- Homepage: services rows with footer deep links, FAQ accordion, work hover preview, design-to-code stage.
-- Contact: two-step form with client-side validation. Work: filter chips. Case study: table-of-contents spy and cover drift.
-
-## What was kept
-Everything visible. Each consolidation was checked against baseline screenshots of all 25 page/width combinations and kept only when the difference was zero pixels.
-
-## What was flagged but not changed
-Near-duplicate type and spacing tokens, the number of breakpoints, a `!important` eyebrow gap lock and a few page-only compositions. These are visual decisions, so they are listed as consolidation candidates for Usman to approve, not changed silently.
+Header shrinks after 8px and hides on scroll down; sliding nav indicator with scroll spy on the homepage; reveal on scroll; hero slideshow with progress bars and pause; custom cursor over case media; services rows with footer deep links (`data-svc`); testimonial accordion; count-up stats; image swaps; proof-card hover; FAQ accordion; Work filter; two-step contact form; case-study table of contents; live location clocks.

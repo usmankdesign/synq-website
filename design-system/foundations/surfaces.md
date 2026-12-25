@@ -34,9 +34,13 @@ The site is mostly flat. Shadows appear on floating previews, the cal.com panel 
 |---|---|
 | `--shadow-elevation-1` | `0 1px 0 var(--color-border-default)` |
 | `--shadow-elevation-2` | `0 1px 2px var(--color-black-a060),0 4px 14px -6px var(--color-black-a180)` |
-| `--shadow-ring-1` | `inset 0 0 0 1px var(--color-black-a160)` |
-| `--shadow-ring-2` | `0 0 0 2px var(--color-black)` |
-| `--shadow-ring-3` | `0 0 0 1.5px var(--color-black)` |
+| `--shadow-elevation-3` | `0 30px 60px -30px var(--color-black-a250)` |
+| `--shadow-elevation-4` | `0 4px 12px var(--color-black-a140)` |
+| `--shadow-elevation-5` | `0 8px 24px -10px var(--color-black-a300)` |
+| `--shadow-elevation-7` | `0 30px 60px -30px var(--color-black-a450)` |
+| `--shadow-ring-1` | `0 0 0 2px var(--color-black)` |
+| `--shadow-ring-2` | `0 0 0 1.5px var(--color-black)` |
+| `--shadow-ring-3` | `inset 0 0 0 1px var(--color-black-a160)` |
 | `--shadow-ring-4` | `0 0 0 3px var(--color-black-a060)` |
 | `--shadow-ring-5` | `inset 0 0 0 1px var(--color-black)` |
 | `--shadow-ring-6` | `0 0 0 1px var(--color-black-a600)` |
@@ -44,11 +48,11 @@ The site is mostly flat. Shadows appear on floating previews, the cal.com panel 
 | `--shadow-ring-8` | `0 0 0 1px var(--color-white-a200)` |
 | `--shadow-ring-9` | `0 0 0 3px var(--color-yellow-300-a180)` |
 | `--shadow-ring-10` | `inset 0 0 0 1px var(--color-black-a060)` |
+| `--shadow-ring-11` | `0 0 0 0 var(--color-yellow-300-a550)` |
 | `--shadow-ring-12` | `0 0 0 0 var(--color-yellow-300-a600)` |
 | `--shadow-ring-13` | `0 0 0 7px var(--color-yellow-300-a000)` |
 | `--shadow-ring-15` | `inset 0 0 0 2px var(--color-black)` |
 | `--shadow-ring-16` | `0 0 0 1px var(--color-border-default)` |
-| `--shadow-ring-17` | `0 0 0 3px var(--color-yellow-300-a350)` |
 | `--shadow-3` | `inset 0 0 0 1px transparent` |
 
 

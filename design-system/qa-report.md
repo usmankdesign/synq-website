@@ -1,32 +1,43 @@
 # QA report
 
-Date: 25 December 2026 · Design system 1.0.0 · Baseline: commit `ac958d2` (approved prototype)
+Date: 25 December 2026 · Design system 2.0.0 · Baseline: commit `9197e5c` (restored approved website)
 
 ## Result
 
-**The migrated site is visually and behaviourally identical to the approved site.**
+**Every migration step matched the approved website pixel for pixel. The final standardisation step changes nine captures by small, intended amounts.**
 
 | Check | Tool | Scope | Result |
 |---|---|---|---|
-| Screenshot determinism | `snap.py` twice on baseline | 25 captures | 0 differing |
-| Visual parity after every migration step | `snap.py` + `diff.py` (pixel threshold 8) | 5 pages × 1440, 1024, 768, 390, 320px | **0 of 25 differing** at each of 6 steps |
-| Behaviour parity | `functional.py` | 44 checks: header states, mobile nav, reveal, nav indicator and scroll spy, FAQ, services rows and footer deep links, work filter, contact form steps and validation, case-study TOC, clocks, console errors | **0 mismatches**, no console errors |
-| Hover and focus parity | `states.py` | 574 interactive states (hover and Tab focus), computed styles compared | **0 mismatches** |
-| Token coverage | grep audit | all CSS outside `tokens.css` | No literal colours; remaining literal numbers are structural only (see exceptions) |
-| Dead CSS | `css_usage.py` | all CSS | 460 rules removed; none reintroduced |
+| Capture determinism | `snap.py` twice on the baseline | 25 captures | 0 differing |
+| Visual parity, steps 2–7 | `snap.py` + `diff.py` | 5 pages × 1440, 1024, 768, 390, 320px | **0 of 25 differing** at every step |
+| Behaviour parity | `functional.py` | 44 checks: header states, mobile nav, reveal, nav indicator and scroll spy, FAQ, service rows and footer deep links, Work filter, contact steps and validation, case-study contents, clocks, console errors | **0 mismatches** |
+| Homepage interactions | ad-hoc script | Slideshow bars, slide change, captions, pause; testimonial accordion; process cards; count-up stats | **Identical** to the baseline, no errors |
+| Hover and focus | `states.py` | 589 hover and Tab-focus states, computed styles compared | **0 mismatches** |
+| Token coverage | literal-value audit | All CSS outside `tokens.css` | No literal colours or sizes; structural literals only |
 
-Screenshots are full page with a frozen clock (24 Dec 2026, Asia/Karachi), reduced motion, network blocked except local files, animations disabled and reveals forced visible, so any difference is a real rendering difference.
+## Intended changes from standardisation (step 8)
+
+| Capture | Change |
+|---|---|
+| All pages at 390px | Top bar text sub-pixel smaller (`13-13p5` slope unified) |
+| Contact at 390px | Meta text sub-pixel change |
+| Home at 1440px | Page 3px shorter (`26-36` slope unified) |
+| Case study at 1440, 1024, 768px | h1 up to 2px larger; page 8px taller (`34-76` slope unified with Work) |
+
+Nothing else differs. The reduced-motion headline fix does not show in these captures because they run with motion on; with reduced motion the headline is now visible, where before it was hidden.
+
+## How the captures work
+Full-page screenshots in Chromium with the clock frozen at 24 December 2026 15:00 UTC (Asia/Karachi), timers and the slideshow stopped, every entrance animation shown at its end state, transitions off, reveals forced visible and all network requests other than local files blocked. Any difference is a real rendering difference.
 
 ## Size
 
 | | Before | After |
 |---|---|---|
-| CSS | 194,689 bytes inline, repeated per page, 2,414 rule blocks | 119,362 bytes in 17 cacheable files, about 1,040 rule blocks |
-| Tokens | none | 522 (468 primitive, 30 semantic, 24 component) |
-| Inline JS | 5 pages of inline scripts | 0 (JSON-LD only) |
+| CSS | 177,507 bytes inline, repeated per page, 2,183 rule blocks | 129,054 bytes in 18 cacheable files, 1,110 rule blocks |
+| Tokens | 14 ad-hoc variables | 557 (502 primitive, 31 semantic, 24 component) |
+| Inline JS | inline on all five pages | none (JSON-LD only) |
 
 ## Not covered
-
-- Real cal.com embed rendering (network blocked in tests; the embed script and container are unchanged).
-- Form submission (`ENDPOINT` is empty, as in the approved prototype).
-- Browsers other than Chromium. The CSS uses no new features compared with the baseline, so cross-browser behaviour is unchanged.
+- The live cal.com embed (network blocked in tests; markup and script unchanged).
+- Form submission (`ENDPOINT` is empty, as in the approved site).
+- Browsers other than Chromium. No new CSS features were introduced.

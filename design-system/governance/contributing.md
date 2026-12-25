@@ -11,7 +11,7 @@ The design system follows semantic versioning in `VERSION` and `CHANGELOG.md`:
 - **Minor** (1.x.0): new tokens, components or variants that leave existing pages unchanged.
 - **Major** (x.0.0): any change to an approved visual (token values, component looks, breakpoints).
 
-Tag releases `ds-v1.0.0`, `ds-v1.1.0`… on `main`.
+Tag releases `ds-v2.0.0`, `ds-v2.1.0`… on `main`, and tag each approved visual baseline `approved-X.Y.Z`.
 
 ## Change process
 1. Open a branch and describe the change.
