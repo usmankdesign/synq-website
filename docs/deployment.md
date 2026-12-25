@@ -36,6 +36,8 @@ With none set, `/api/contact` answers 503 and the page shows the email fallback,
 3. In the Pages project, add the custom domains `synq.design` and `www.synq.design`; Cloudflare creates the records and certificates.
 4. Redirect `www` to the apex with a Redirect Rule (or a `_redirects` entry), and set SSL/TLS to Full (strict) with Always Use HTTPS.
 
+**Current state (26 Dec 2026):** done. Zone active on nameservers `algin.ns.cloudflare.com` and `wren.ns.cloudflare.com`; DNSSEC on (DS key tag 2371, algorithm 13, digest type 2, added at Spaceship; resolvers return validated answers); Pages custom domains `synq.design` and `www.synq.design`; Redirect Rule "www to synq.design" (301, keeps path and query); Always Use HTTPS on; SSL/TLS mode Full (automatic). No MX records yet, so mail to `@synq.design` is not received.
+
 ## Artifact build
 
 The same source also builds the Claude artifact copy: `SITE_TARGET=artifact npm run build` keeps `.html` links and relative asset paths.
