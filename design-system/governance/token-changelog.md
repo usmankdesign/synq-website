@@ -2,6 +2,20 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 4.0.0 · 2026-12-25
+
+**Changed:** transparency primitives curated onto one scale (57 to 40 tokens; renames such as `--color-black-a140` to `-a150`, `-a680` to `-a700`). See `tools/curate_alpha.py`.
+
+**Added, semantic:** colour roles `--color-icon-primary`, `--color-surface-placeholder`, `-media`, `-code`, `-glass`, `-glass-strong`, `-hover-subtle`, `-translucent-hover`, `--color-text-code-string`, `--color-border-inverse-strong`, `--color-ornament-subtle`, `-ornament`, `-strong`, `-separator`, `-inverse`, `--color-mask-opaque`; effects `--effect-mask-edge-fade`, `-sm`, `--effect-scrim-bottom-sm`, `--effect-scrim-bottom`, `-lg`, `--effect-hatch`, `--effect-blur-glass`; layout `--measure-title-xs` to `-lg`, `--measure-xs` to `-2xl`, `--container-sm`, `-md`, `-lg`, `--grid-columns`, `--grid-cols-2` to `-4`, `--grid-split-7-4`, `-4-7`, `-3-8`, `-5-6`, `-6-5-1`, `-2-1`; motion `--motion-distance-nudge`, `-sm`, `-md`, `-lg`.
+
+**Added, component:** `--page-header-*` (10), `--inline-media-*` (9), `--comparison-columns`, `-compact`, `--dots-columns`, `-md`, `-sm`, `--cta-image-mask`, `--cta-scrim`, `--cta-min-height`, `--hero-title-descender`, `--hero-side-padding-bottom`, `--quote-mark-height`, `--footer-legal-size`, `--footer-location-columns`.
+
+**Added, primitive:** `--offset-1`, `--space-relative-sm`, `--size-128-170`, `--size-300-capped`.
+
+**Restored:** `--elevation-*`, `--focus-ring-offset`, `--motion-ease-in-out`, `--radius-control`, `--radius-surface` (removed in 3.0.0 by the unused-token prune; the prune now keeps every semantic and component token).
+
+**Visual impact:** see `governance/exceptions.md`, "Standardised in 4.0.0". Page heights within 0.16% of 3.0.0.
+
 ## 3.0.0 · 2026-12-25
 
 **Changed:** the inventory of raw values became curated scales. Font sizes: 70 values to a 35-step ramp `--font-size-1` ... `-35` plus `--font-size-body`. Space: snapped to a 4px grid, fluid pairs named by both ends. Sizes, offsets, radius (`2, 4, 8, 12, 14, 16, 18, 24`, card, pill, round), line heights (9), tracking (7), durations (UI steps 100 to 1600ms; staggers and loops kept exact).

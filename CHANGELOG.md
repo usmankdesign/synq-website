@@ -2,6 +2,19 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 4.0.0 · 2026-12-25
+
+The design system now governs every value on every page, and its docs cover every foundation.
+
+- **Colour:** no page or component uses a raw palette colour any more; 16 new roles (placeholder, media, glass, ornament, mask and others). Transparency curated onto one scale.
+- **Layout:** text measures, containers and 12-column grid templates are tokens; a new **page header** component replaces four page-specific headers (Work, Intro, Contact, case study).
+- **Effects and motion:** masks, scrims, hatching and glass blur are effect tokens; motion distances are a scale.
+- **Zero literals:** every value in `css/` is a token except icon rotation angles. New `tools/lint_tokens.py` enforces this, along with roles over palette, breakpoint tiers and token layers.
+- **Docs:** new foundation docs (colour, typography, spacing and sizing, layout, responsive, shape and elevation, motion) generated from the tokens; a spec for each of the 19 components, generated from the same source as the Claude design system.
+- **Tools:** `tools/check.py` runs the whole check suite in one command; `tools/layout_diff.py` names the elements that moved between two builds.
+- **Template:** `templates/page.html` opens with the page header.
+- Visual change: within 0.16% page height of 3.0.0; every standardisation is listed in `design-system/governance/exceptions.md`.
+
 ## 3.0.0 · 2026-12-25
 
 The whole site rebuilt on one unified design system, within a few pixels of the approved design.

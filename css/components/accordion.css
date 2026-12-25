@@ -6,5 +6,5 @@
 .accordion-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--motion-ease)}
 .accordion.open .accordion-panel{grid-template-rows:1fr}
 .accordion-panel>div{overflow:hidden}
-.accordion-panel p{margin:0 0 var(--space-14-24);max-width:62ch;font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
+.accordion-panel p{margin:0 0 var(--space-14-24);max-width:var(--measure-2xl);font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
 @media (prefers-reduced-motion:reduce){.accordion,.accordion-panel{transition:none}}

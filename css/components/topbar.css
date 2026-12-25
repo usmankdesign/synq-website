@@ -2,7 +2,7 @@
 .tb .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-inverse-secondary);transition:color var(--motion-fast) var(--motion-ease)}
 .tb svg{flex:none;width:var(--size-14);height:var(--size-14);transition:transform var(--motion-base) var(--motion-ease)}
 .tb:hover .tt{color:var(--color-text-inverse)}
-.tb:hover svg{transform:translateX(3px)}
+.tb:hover svg{transform:translateX(var(--motion-distance-nudge))}
 .tb:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:var(--focus-ring-offset-n4)}
 .tb .ts{display:none}
 @media (max-width:620px){.tb{justify-content:flex-start;font-size:var(--font-size-1)}.tb .tl{display:none}.tb .ts{display:inline}}

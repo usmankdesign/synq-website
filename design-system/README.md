@@ -1,6 +1,6 @@
 # Synq Design System
 
-Version 3.0.0 · December 2026 · Source of truth: `css/tokens.css`
+Version 4.0.0 · December 2026 · Source of truth: `css/tokens.css`
 
 The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." It was reverse-engineered from that site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The system adapts to the approved design, never the other way round.
 
@@ -12,7 +12,7 @@ The Synq design system is the codified form of the **approved synq.design websit
 
 1. **The approved site is the spec.** If the documentation and the pages disagree, the pages win and the documentation is fixed.
 2. **Standardise, don't redesign.** Small inconsistencies (a near-duplicate font size, a 1px breakpoint gap) may be unified when there is a clear system reason. Layouts, copy, imagery and visual direction never change without Usman's approval.
-3. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration and easing in `css/` comes from a token. The only literals left are structural (grid `repeat()` counts, `1px` vertical-align nudges, stripe patterns).
+3. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration, easing, line length and grid template in `css/` comes from a token, and pages use colour roles, never the palette. `tools/lint_tokens.py` enforces it. The only literals left are icon rotation angles.
 4. **Three token layers.** Primitives hold raw values, semantic tokens hold intent, component tokens hold one component's decisions.
 5. **Black and white first, yellow as signal.** Black on white with Mist grey panels; Bright Yellow `#FFEB69` and Dark Gold `#3A341C` mark action, focus or emphasis only.
 6. **One family, fluid everywhere.** Geist carries all text. Type, spacing and most sizes scale with `clamp()` between 320px and 1440px; the site holds down to 280px.
@@ -24,9 +24,16 @@ The Synq design system is the codified form of the **approved synq.design websit
 | Area | File |
 |---|---|
 | Audit of the approved site | [audit.md](audit.md) |
-| Colour, type, space, breakpoints, shape, motion | [foundations/tokens.md](foundations/tokens.md) |
+| Foundations overview: layers, naming, workflow | [foundations/tokens.md](foundations/tokens.md) |
+| Colour | [foundations/color.md](foundations/color.md) |
+| Typography | [foundations/typography.md](foundations/typography.md) |
+| Spacing and sizing | [foundations/spacing-and-sizing.md](foundations/spacing-and-sizing.md) |
+| Layout: containers, grid, sections | [foundations/layout.md](foundations/layout.md) |
+| Responsive: breakpoints and fluid scaling | [foundations/responsive.md](foundations/responsive.md) |
+| Shape, borders and elevation | [foundations/shape-and-elevation.md](foundations/shape-and-elevation.md) |
+| Motion | [foundations/motion.md](foundations/motion.md) |
 | Every token, generated | [foundations/token-reference.md](foundations/token-reference.md) |
-| Components, variants and homepage sections | [components/README.md](components/README.md) |
+| Components: specs, variants, usage (19) | [components/README.md](components/README.md) |
 | Interaction patterns and accessibility | [patterns-and-accessibility.md](patterns-and-accessibility.md) |
 | Implementation guide | [implementation.md](implementation.md) |
 | Changelog, migration, exceptions, contributing, roadmap | [governance/](governance/) |
@@ -58,6 +65,7 @@ Start a new page from `templates/page.html` and `templates/PAGE.css`. The styles
 <link rel="stylesheet" href="css/components/card.css">
 <link rel="stylesheet" href="css/components/field.css">
 <link rel="stylesheet" href="css/components/choice.css">
+<link rel="stylesheet" href="css/components/page-header.css"><!-- inner pages -->
 <link rel="stylesheet" href="css/pages/PAGE.css">
 <link rel="stylesheet" href="css/components/cta.css">
 <link rel="stylesheet" href="css/components/footer.css">

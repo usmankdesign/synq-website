@@ -1,7 +1,7 @@
 .trust{display:flex;align-items:center;gap:var(--space-20-44);border-top:var(--border-width-thin) solid var(--color-border-default);padding:var(--space-20) var(--space-20-32)}
 .trust .t{flex:none;display:flex;align-items:center;gap:var(--space-10);font-size:var(--font-size-2);color:var(--color-text-secondary)}
 .trust .t i{width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--shadow-ring-4)}
-.mq{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,var(--color-black) 8%,var(--color-black) 92%,transparent);mask:linear-gradient(90deg,transparent,var(--color-black) 8%,var(--color-black) 92%,transparent)}
+.mq{flex:1;overflow:hidden;-webkit-mask:var(--effect-mask-edge-fade);mask:var(--effect-mask-edge-fade)}
 .mq ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:mq var(--duration-38000) linear infinite}
 .mq:hover ul{animation-play-state:paused}
 .mq li{flex:none;padding:0 var(--space-20-36);font-size:var(--font-size-7);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-tertiary);white-space:nowrap;transition:color var(--motion-base)}

@@ -19,64 +19,34 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-black` | `#000` |
 | `--color-black-a000` | `rgba(0,0,0,0)` |
 | `--color-black-a025` | `rgba(0,0,0,.025)` |
-| `--color-black-a045` | `rgba(0,0,0,.045)` |
-| `--color-black-a060` | `rgba(0,0,0,.06)` |
+| `--color-black-a050` | `rgba(0,0,0,.05)` |
 | `--color-black-a100` | `rgba(0,0,0,.1)` |
 | `--color-black-a120` | `rgba(0,0,0,.12)` |
-| `--color-black-a140` | `rgba(0,0,0,.14)` |
 | `--color-black-a150` | `rgba(0,0,0,.15)` |
-| `--color-black-a160` | `rgba(0,0,0,.16)` |
-| `--color-black-a180` | `rgba(0,0,0,.18)` |
-| `--color-black-a220` | `rgba(0,0,0,.22)` |
+| `--color-black-a200` | `rgba(0,0,0,.2)` |
 | `--color-black-a250` | `rgba(0,0,0,.25)` |
 | `--color-black-a300` | `rgba(0,0,0,.3)` |
-| `--color-black-a320` | `rgba(0,0,0,.32)` |
-| `--color-black-a420` | `rgba(0,0,0,.42)` |
 | `--color-black-a450` | `rgba(0,0,0,.45)` |
-| `--color-black-a460` | `rgba(0,0,0,.46)` |
 | `--color-black-a500` | `rgba(0,0,0,.5)` |
 | `--color-black-a550` | `rgba(0,0,0,.55)` |
 | `--color-black-a600` | `rgba(0,0,0,.6)` |
-| `--color-black-a680` | `rgba(0,0,0,.68)` |
 | `--color-black-a700` | `rgba(0,0,0,.7)` |
-| `--color-black-a720` | `rgba(0,0,0,.72)` |
 | `--color-black-a900` | `rgba(0,0,0,.9)` |
 | `--color-gray-50` | `#F4F4F4` |
 | `--color-gray-100` | `#eeeeee` |
-| `--color-gray-150` | `#ececec` |
 | `--color-gray-200` | `#e9e9e9` |
-| `--color-gray-250` | `#e6e6e6` |
-| `--color-gray-300` | `#ddd` |
 | `--color-gray-950` | `#111` |
 | `--color-gray-975` | `#0d0d0d` |
 | `--color-white` | `#fff` |
-| `--color-white-a050` | `rgba(255,255,255,.05)` |
-| `--color-white-a070` | `rgba(255,255,255,.07)` |
 | `--color-white-a080` | `rgba(255,255,255,.08)` |
-| `--color-white-a100` | `rgba(255,255,255,.1)` |
-| `--color-white-a120` | `rgba(255,255,255,.12)` |
-| `--color-white-a140` | `rgba(255,255,255,.14)` |
-| `--color-white-a160` | `rgba(255,255,255,.16)` |
-| `--color-white-a180` | `rgba(255,255,255,.18)` |
+| `--color-white-a150` | `rgba(255,255,255,.15)` |
 | `--color-white-a200` | `rgba(255,255,255,.2)` |
-| `--color-white-a240` | `rgba(255,255,255,.24)` |
 | `--color-white-a350` | `rgba(255,255,255,.35)` |
-| `--color-white-a380` | `rgba(255,255,255,.38)` |
 | `--color-white-a400` | `rgba(255,255,255,.4)` |
-| `--color-white-a420` | `rgba(255,255,255,.42)` |
 | `--color-white-a450` | `rgba(255,255,255,.45)` |
-| `--color-white-a500` | `rgba(255,255,255,.5)` |
-| `--color-white-a550` | `rgba(255,255,255,.55)` |
 | `--color-white-a600` | `rgba(255,255,255,.6)` |
-| `--color-white-a620` | `rgba(255,255,255,.62)` |
-| `--color-white-a650` | `rgba(255,255,255,.65)` |
-| `--color-white-a680` | `rgba(255,255,255,.68)` |
 | `--color-white-a700` | `rgba(255,255,255,.7)` |
-| `--color-white-a720` | `rgba(255,255,255,.72)` |
-| `--color-white-a750` | `rgba(255,255,255,.75)` |
-| `--color-white-a780` | `rgba(255,255,255,.78)` |
-| `--color-white-a820` | `rgba(255,255,255,.82)` |
-| `--color-white-a850` | `rgba(255,255,255,.85)` |
+| `--color-white-a800` | `rgba(255,255,255,.8)` |
 | `--color-white-a900` | `rgba(255,255,255,.9)` |
 
 ### Colour: brand
@@ -86,7 +56,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-gold-900` | `#3A341C` |
 | `--color-yellow-300` | `#FFEB69` |
 | `--color-yellow-300-a000` | `rgba(255,235,105,0)` |
-| `--color-yellow-300-a180` | `rgba(255,235,105,.18)` |
+| `--color-yellow-300-a200` | `rgba(255,235,105,.2)` |
 | `--color-yellow-300-a550` | `rgba(255,235,105,.55)` |
 | `--color-yellow-300-a600` | `rgba(255,235,105,.6)` |
 | `--color-yellow-300-a700` | `rgba(255,235,105,.7)` |
@@ -180,7 +150,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--space-n36` | `-36px` |
 | `--space-n14` | `-14px` |
 | `--space-n10` | `-10px` |
-| `--space-n6` | `-6px` |
 | `--space-n2` | `-2px` |
 | `--space-0` | `0px` |
 | `--space-2` | `2px` |
@@ -253,6 +222,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--space-64-104` | `clamp(64px,7vw,104px)` |
 | `--space-64-120` | `clamp(64px,40.00px + 5.556vw,120px)` |
 | `--space-72-112` | `clamp(72px,8vw,112px)` |
+| `--space-relative-sm` | `.4em` |
 
 ### Size: widths and heights
 
@@ -292,7 +262,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--size-340` | `340px` |
 | `--size-380` | `380px` |
 | `--size-440` | `440px` |
-| `--size-500` | `500px` |
 | `--size-520` | `520px` |
 | `--size-560` | `560px` |
 | `--size-570` | `570px` |
@@ -303,6 +272,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--size-880` | `880px` |
 | `--size-960` | `960px` |
 | `--size-96-124` | `clamp(96px,9vw,124px)` |
+| `--size-128-170` | `clamp(128px,11vw,170px)` |
 | `--size-152-188` | `clamp(152px,13vw,188px)` |
 | `--size-192-240` | `clamp(192px,17vw,240px)` |
 | `--size-220-240` | `clamp(220px,17vw,240px)` |
@@ -313,6 +283,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--size-380-550` | `clamp(380px,38vw,550px)` |
 | `--size-480-620` | `clamp(480px,44vw,620px)` |
 | `--size-520-660` | `clamp(520px,46vw,660px)` |
+| `--size-300-capped` | `min(var(--size-300),82vw)` |
 
 ### Offsets: top, right, bottom, left
 
@@ -321,6 +292,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offset-n9999` | `-9999px` |
 | `--offset-n10` | `-10px` |
 | `--offset-n8` | `-8px` |
+| `--offset-1` | `1px` |
 | `--offset-2` | `2px` |
 | `--offset-4` | `4px` |
 | `--offset-6` | `6px` |
@@ -366,7 +338,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--focus-ring-offset-n4` | `-4px` |
 | `--focus-ring-offset-2` | `2px` |
 | `--focus-ring-offset-3` | `3px` |
-| `--underline-offset-3` | `3px` |
 | `--underline-offset-4` | `4px` |
 
 ### Shadows: elevation
@@ -374,9 +345,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--shadow-elevation-1` | `0 1px 0 var(--color-border-default)` |
-| `--shadow-elevation-2` | `0 1px 2px var(--color-black-a060),0 4px 14px -6px var(--color-black-a180)` |
+| `--shadow-elevation-2` | `0 1px 2px var(--color-black-a050),0 4px 14px -6px var(--color-black-a200)` |
 | `--shadow-elevation-3` | `0 30px 60px -30px var(--color-black-a250)` |
-| `--shadow-elevation-4` | `0 4px 12px var(--color-black-a140)` |
+| `--shadow-elevation-4` | `0 4px 12px var(--color-black-a150)` |
 | `--shadow-elevation-5` | `0 8px 24px -10px var(--color-black-a300)` |
 | `--shadow-elevation-7` | `0 30px 60px -30px var(--color-black-a450)` |
 
@@ -386,14 +357,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--shadow-ring-1` | `0 0 0 2px var(--color-black)` |
 | `--shadow-ring-2` | `0 0 0 1.5px var(--color-black)` |
-| `--shadow-ring-3` | `inset 0 0 0 1px var(--color-black-a160)` |
-| `--shadow-ring-4` | `0 0 0 3px var(--color-black-a060)` |
+| `--shadow-ring-3` | `inset 0 0 0 1px var(--color-black-a150)` |
+| `--shadow-ring-4` | `0 0 0 3px var(--color-black-a050)` |
 | `--shadow-ring-5` | `inset 0 0 0 1px var(--color-black)` |
 | `--shadow-ring-6` | `0 0 0 1px var(--color-black-a600)` |
 | `--shadow-ring-7` | `0 0 0 1.5px var(--color-black-a700)` |
 | `--shadow-ring-8` | `0 0 0 1px var(--color-white-a200)` |
-| `--shadow-ring-9` | `0 0 0 3px var(--color-yellow-300-a180)` |
-| `--shadow-ring-10` | `inset 0 0 0 1px var(--color-black-a060)` |
+| `--shadow-ring-9` | `0 0 0 3px var(--color-yellow-300-a200)` |
+| `--shadow-ring-10` | `inset 0 0 0 1px var(--color-black-a050)` |
 | `--shadow-ring-11` | `0 0 0 0 var(--color-yellow-300-a550)` |
 | `--shadow-ring-12` | `0 0 0 0 var(--color-yellow-300-a600)` |
 | `--shadow-ring-13` | `0 0 0 7px var(--color-yellow-300-a000)` |
@@ -460,15 +431,16 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--color-text-accent-on-dark` | `var(--color-yellow-300)` |
 | `--color-text-accent-strong` | `var(--color-gold-900)` |
+| `--color-text-code-string` | `var(--color-yellow-300-a700)` |
 | `--color-text-danger` | `var(--color-red-600)` |
-| `--color-text-disabled` | `var(--color-black-a320)` |
+| `--color-text-disabled` | `var(--color-black-a300)` |
 | `--color-text-inverse` | `var(--color-white)` |
 | `--color-text-inverse-secondary` | `var(--color-white-a700)` |
 | `--color-text-inverse-tertiary` | `var(--color-white-a450)` |
 | `--color-text-on-accent` | `var(--color-black)` |
 | `--color-text-primary` | `var(--color-black)` |
-| `--color-text-secondary` | `var(--color-black-a680)` |
-| `--color-text-tertiary` | `var(--color-black-a460)` |
+| `--color-text-secondary` | `var(--color-black-a700)` |
+| `--color-text-tertiary` | `var(--color-black-a450)` |
 
 ### Colour: links
 
@@ -483,12 +455,19 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--color-bg-page` | `var(--color-white)` |
+| `--color-surface-code` | `var(--color-gray-975)` |
+| `--color-surface-glass` | `var(--color-white-a150)` |
+| `--color-surface-glass-strong` | `var(--color-white-a200)` |
+| `--color-surface-hover-subtle` | `var(--color-black-a025)` |
 | `--color-surface-inverse` | `var(--color-black)` |
-| `--color-surface-inverse-raised` | `var(--color-white-a070)` |
+| `--color-surface-inverse-raised` | `var(--color-white-a080)` |
+| `--color-surface-media` | `var(--color-gray-950)` |
 | `--color-surface-muted` | `var(--color-gray-50)` |
 | `--color-surface-muted-hover` | `var(--color-gray-100)` |
-| `--color-surface-overlay` | `var(--color-white-a780)` |
+| `--color-surface-overlay` | `var(--color-white-a800)` |
+| `--color-surface-placeholder` | `var(--color-gray-200)` |
 | `--color-surface-raised` | `var(--color-white)` |
+| `--color-surface-translucent-hover` | `var(--color-white-a600)` |
 
 ### Colour: borders
 
@@ -498,9 +477,22 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-border-hover` | `var(--color-black-a300)` |
 | `--color-border-inverse` | `var(--color-white)` |
 | `--color-border-inverse-default` | `var(--color-white-a200)` |
-| `--color-border-inverse-subtle` | `var(--color-white-a140)` |
+| `--color-border-inverse-strong` | `var(--color-white-a400)` |
+| `--color-border-inverse-subtle` | `var(--color-white-a150)` |
 | `--color-border-strong` | `var(--color-black)` |
-| `--color-border-subtle` | `var(--color-black-a060)` |
+| `--color-border-subtle` | `var(--color-black-a050)` |
+
+### Colour: icons, ornaments and masks
+
+| Token | Value |
+|---|---|
+| `--color-icon-primary` | `var(--color-black)` |
+| `--color-mask-opaque` | `var(--color-black)` |
+| `--color-ornament` | `var(--color-black-a150)` |
+| `--color-ornament-inverse` | `var(--color-white-a350)` |
+| `--color-ornament-separator` | `var(--color-black-a300)` |
+| `--color-ornament-strong` | `var(--color-black-a200)` |
+| `--color-ornament-subtle` | `var(--color-black-a100)` |
 
 ### Colour: accent and focus
 
@@ -510,6 +502,18 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-accent-soft` | `var(--color-yellow-300-a550)` |
 | `--color-accent-strong` | `var(--color-gold-900)` |
 | `--color-focus-ring` | `var(--color-black)` |
+
+### Effects: masks, scrims, textures
+
+| Token | Value |
+|---|---|
+| `--effect-blur-glass` | `blur(10px)` |
+| `--effect-hatch` | `repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) 7px)` |
+| `--effect-mask-edge-fade` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)` |
+| `--effect-mask-edge-fade-sm` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)` |
+| `--effect-scrim-bottom` | `linear-gradient(180deg,transparent 50%,var(--color-black-a550))` |
+| `--effect-scrim-bottom-lg` | `linear-gradient(180deg,transparent 45%,var(--color-black-a700))` |
+| `--effect-scrim-bottom-sm` | `linear-gradient(180deg,var(--color-black-a000) 55%,var(--color-black-a450))` |
 
 ### Typography roles: size, line height, tracking, weight
 
@@ -579,12 +583,35 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--text-micro-size` | `var(--font-size-1)` |
 | `--text-micro-weight` | `var(--font-weight-regular)` |
 
-### Layout
+### Layout: page, containers, measures, grid
 
 | Token | Value |
 |---|---|
+| `--container-lg` | `var(--size-880)` |
+| `--container-md` | `var(--size-820)` |
+| `--container-sm` | `var(--size-520)` |
+| `--grid-cols-2` | `repeat(2,minmax(0,1fr))` |
+| `--grid-cols-3` | `repeat(3,minmax(0,1fr))` |
+| `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |
+| `--grid-columns` | `12` |
+| `--grid-split-2-1` | `minmax(0,2fr) minmax(0,1fr)` |
+| `--grid-split-3-8` | `minmax(0,3fr) minmax(0,8fr)` |
+| `--grid-split-4-7` | `minmax(0,4fr) minmax(0,7fr)` |
+| `--grid-split-5-6` | `minmax(0,5fr) minmax(0,6fr)` |
+| `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
+| `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 | `--layout-gutter` | `clamp(20px,3vw,48px)` |
 | `--layout-max-width` | `1560px` |
+| `--measure-2xl` | `62ch` |
+| `--measure-lg` | `46ch` |
+| `--measure-md` | `40ch` |
+| `--measure-sm` | `36ch` |
+| `--measure-title-lg` | `22ch` |
+| `--measure-title-md` | `18ch` |
+| `--measure-title-sm` | `15ch` |
+| `--measure-title-xs` | `11ch` |
+| `--measure-xl` | `52ch` |
+| `--measure-xs` | `30ch` |
 
 ### Rhythm
 
@@ -630,6 +657,10 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--motion-base` | `var(--duration-300)` |
+| `--motion-distance-lg` | `24px` |
+| `--motion-distance-md` | `14px` |
+| `--motion-distance-nudge` | `3px` |
+| `--motion-distance-sm` | `10px` |
 | `--motion-ease` | `var(--ease-standard)` |
 | `--motion-ease-in-out` | `var(--ease-custom-0)` |
 | `--motion-entrance` | `var(--duration-1200)` |
@@ -714,6 +745,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--card-radius-inset` | `calc(var(--card-radius) - 6px)` |
 | `--card-surface` | `var(--color-surface-muted)` |
 
+### Quote
+
+| Token | Value |
+|---|---|
+| `--quote-mark-height` | `.42em` |
+
 ### Accordion
 
 | Token | Value |
@@ -745,7 +782,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--header-bg` | `var(--color-white-a780)` |
+| `--header-bg` | `var(--color-white-a800)` |
 | `--header-bg-scrolled` | `var(--color-white-a900)` |
 | `--header-blur` | `saturate(1.8) blur(18px)` |
 | `--header-height` | `var(--size-76)` |
@@ -755,7 +792,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--nav-bg` | `var(--color-black-a045)` |
+| `--nav-bg` | `var(--color-black-a050)` |
 | `--nav-item-radius` | `var(--radius-12)` |
 | `--nav-radius` | `var(--radius-18)` |
 
@@ -764,6 +801,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--footer-bg` | `var(--color-surface-inverse)` |
+| `--footer-legal-size` | `.75em` |
+| `--footer-location-columns` | `minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)` |
 | `--footer-text` | `var(--color-text-inverse)` |
 
 ### Hero
@@ -771,3 +810,57 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--hero-proof-overlap` | `clamp(64px,8.9vw,128px)` |
+| `--hero-side-padding-bottom` | `.6vw` |
+| `--hero-title-descender` | `.06em` |
+
+### Cta
+
+| Token | Value |
+|---|---|
+| `--cta-image-mask` | `linear-gradient(180deg,var(--color-black) 0%,var(--color-black) 48%,var(--color-black-a550) 72%,var(--color-black-a150) 88%,transparent 100%)` |
+| `--cta-min-height` | `min(96svh,var(--size-960))` |
+| `--cta-scrim` | `linear-gradient(180deg,var(--color-black-a250) 0%,var(--color-black-a300) 30%,var(--color-black-a500) 52%,var(--color-black-a700) 68%,var(--color-black-a900) 82%,var(--color-black) 96%)` |
+
+### Page header
+
+| Token | Value |
+|---|---|
+| `--page-header-lede-color` | `var(--color-text-secondary)` |
+| `--page-header-lede-gap` | `var(--space-14-20)` |
+| `--page-header-lede-line-height` | `var(--line-height-1p45)` |
+| `--page-header-lede-size` | `var(--font-size-6)` |
+| `--page-header-lede-width` | `var(--measure-sm)` |
+| `--page-header-padding-bottom` | `var(--space-28-44)` |
+| `--page-header-padding-top` | `var(--space-40-64)` |
+| `--page-header-title-letter-spacing` | `var(--letter-spacing-n0p06)` |
+| `--page-header-title-line-height` | `var(--line-height-1)` |
+| `--page-header-title-weight` | `var(--font-weight-regular)` |
+
+### Inline media
+
+| Token | Value |
+|---|---|
+| `--inline-media-hero-gap` | `.04em` |
+| `--inline-media-hero-height` | `.74em` |
+| `--inline-media-hero-offset` | `-.04em` |
+| `--inline-media-hero-width` | `1.62em` |
+| `--inline-media-hero-width-compact` | `1.35em` |
+| `--inline-media-statement-gap` | `.08em` |
+| `--inline-media-statement-height` | `.92em` |
+| `--inline-media-statement-offset` | `-.06em` |
+| `--inline-media-statement-width` | `1.9em` |
+
+### Comparison
+
+| Token | Value |
+|---|---|
+| `--comparison-columns` | `minmax(200px,1.25fr) repeat(4,minmax(150px,1fr))` |
+| `--comparison-columns-compact` | `minmax(128px,1.1fr) repeat(4,minmax(124px,1fr))` |
+
+### Dots
+
+| Token | Value |
+|---|---|
+| `--dots-columns` | `repeat(24,var(--size-6))` |
+| `--dots-columns-md` | `repeat(16,var(--size-6))` |
+| `--dots-columns-sm` | `repeat(10,5px)` |

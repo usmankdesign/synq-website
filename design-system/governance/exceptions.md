@@ -19,11 +19,24 @@ Places where the approved design does not follow the system's own rules perfectl
 ## Done in 3.0.0
 The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration consolidation) were carried out in 3.0.0 within a few pixels of the approved design.
 
+## Standardised in 4.0.0
+
+| Item | Change | Visible effect |
+|---|---|---|
+| Transparency | 57 alpha steps snapped to one scale (40 steps): .045/.06 to .05, .14/.16 to .15, .18/.22 to .2, .32 to .3, .46 to .45, .68/.72 to .7, .78/.82 to .8 and similar | At most 0.04 opacity, on small dots and rules. Secondary text 68% to 70% black, tertiary 46% to 45%, header overlay 78% to 80% |
+| Image placeholders | `#e6e6e6` (project cards) and `#ddd` (story avatars) to `--color-surface-placeholder` (`#e9e9e9`) | Only visible while a photo loads |
+| Breadcrumb separators | 25% to 30% black, the same as meta-line dots | Barely visible |
+| Text measures | 16 widths to 4 title and 6 body measures: 16ch to 15ch, 28ch to 30ch, 34ch to 36ch, 44ch and 48ch to 46ch, 60ch to 62ch | Lines a few characters wider or narrower. One paragraph re-wraps: the team section at 768px, 4 lines to 3 (page 24px shorter) |
+| Quote card width (Contact) | 500px to `--container-sm` (520px) | Quote text 20px wider at desktop, no re-wrap |
+| Page header | Work, Intro, Contact and the case study share `.page-header`: title type, lede type and the gap under the title (12 to 16, 14 to 20 and 16 to 20px became 14 to 20px); the case study header's top padding 32 to 48px became 40 to 64px like the others | Case study header 8 to 16px lower; ledes move up to 2px |
+| Motion distances | 2px and 3px nudges to 3px; 8px and 10px entrances to 10px | Hover nudges 1px longer; some entrances start 2px lower |
+| Glass blur | 8px (reel pause button) to 10px | None visible |
+
 ## Still open
 | Item | Why not done |
 |---|---|
-| Space has 77 fluid pairs | Each section keeps its own rhythm; fewer pairs would visibly change section spacing |
-| Near-black and near-white greys in homepage mockups (`#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee`) | They draw product UI inside illustrations, not site UI |
+| Space has many fluid pairs | Each section keeps its own rhythm; fewer pairs would visibly change section spacing. New work should reuse an existing pair |
+| Near-black greys (`#111` media, `#0d0d0d` code panel) | Kept as roles (`--color-surface-media`, `--color-surface-code`): they sit behind imagery and code, not site UI |
 | Stat, quote and avatar patterns (proof card, review cards, case results) | Each has one deliberate layout; they stay page compositions until a second use appears |
 
 ## Rule exceptions kept as built
@@ -35,8 +48,9 @@ The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration c
 | `header.css` | `!important` hiding `.mnav` above 1081px | Keeps the mobile sheet off desktop |
 | `project-card.css` | `!important` on the card link hover | Overrides filter state styles |
 | `base.css` | `!important` in the reduced-motion rule | Standard pattern |
-| `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles | Intentional one-off compositions |
-| Literal values | `repeat(24,6px)` grid tracks, `vertical-align:1px`, diagonal stripe patterns | Structural, not design values |
+| `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles (on tokens) | Intentional one-off compositions |
+| Grid proportions on Home | Case card 1.12 : 1, team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
+| Literal values | Rotation angles (45°, 90°, 180° for the plus, close and arrow icons; 7° to 20° for the tilted avatar stack) | Icon geometry, not values on a scale. Everything else is a token (`tools/lint_tokens.py`) |
 
 ## Placeholder content
 The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.

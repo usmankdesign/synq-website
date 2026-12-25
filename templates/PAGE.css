@@ -1,6 +1,7 @@
-/* Page layout only. Every value from css/tokens.css. */
+/* Page layout only. Every value is a token from css/tokens.css; run tools/lint_tokens.py. */
+.pg-head .page-header-title{max-width:var(--measure-title-md)}
 .pg{padding:var(--space-section) 0}
-.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12-16)}
+.pg-grid{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
 .pg-grid .card{display:flex;flex-direction:column;gap:var(--space-10)}
 @media (max-width:900px){.pg-grid{grid-template-columns:1fr}}
 .pg-grid .tag-list{margin-bottom:var(--space-14-24)}

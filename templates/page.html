@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="css/components/card.css">
 <link rel="stylesheet" href="css/components/field.css">
 <link rel="stylesheet" href="css/components/choice.css">
+<link rel="stylesheet" href="css/components/page-header.css">
 <link rel="stylesheet" href="css/pages/PAGE.css">
 <link rel="stylesheet" href="css/components/cta.css">
 <link rel="stylesheet" href="css/components/footer.css">
@@ -68,9 +69,16 @@
 <main id="main">
 <!-- Page content: open each section with a section head, put content on cards, use components as they are.
      Page-specific layout goes in css/pages/PAGE.css, using tokens only. -->
-<section class="pg" aria-labelledby="pg-h">
+<!-- 1. Page header: every inner page opens with it. Set the title size with a heading role and its width with a --measure-title-* token in PAGE.css. -->
+<section class="page-header page-header--center pg-head" aria-labelledby="pg-h"><div class="wrap">
+<p class="eb">Eyebrow in sentence case</p>
+<h1 class="page-header-title text-heading-1" id="pg-h">Page title in sentence case.</h1>
+<p class="page-header-lede">One or two sentences that say what this page gives the reader.</p>
+</div></section>
+<!-- 2. Sections: a section head, then content on cards laid out with a grid token. -->
+<section class="pg" aria-labelledby="pg-s1">
 <div class="wrap">
-<div class="section-head section-head--between"><div><p class="eb"><i aria-hidden="true"></i>Eyebrow in sentence case</p><h1 class="text-heading-1" id="pg-h">Page heading.<span>Its consequence in grey.</span></h1></div><p>One or two sentences that say what this page gives the reader.</p></div>
+<div class="section-head section-head--between"><div><p class="eb"><i aria-hidden="true"></i>Section eyebrow</p><h2 class="h2" id="pg-s1">Section heading.<span>Its consequence in grey.</span></h2></div><p>One or two sentences that frame the section.</p></div>
 <div class="pg-grid">
 <article class="card"><div class="tag-list"><span class="tag tag--soft">Category</span><span class="tag">Detail</span></div><h3 class="text-heading-5">Card title</h3><p class="text-body-sm text-secondary">Card description in one or two lines.</p><a class="link" href="#">Read more</a></article>
 <article class="card card--inverse"><h3 class="text-heading-5">Card on black</h3><p class="text-body-sm">Use one inverse card per row at most.</p></article>

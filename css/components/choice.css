@@ -4,8 +4,8 @@
 .choice-group label{position:relative}
 .choice-group input{position:absolute;opacity:var(--opacity-0);width:var(--size-1);height:var(--size-1)}
 .choice-group span{display:inline-flex;align-items:center;gap:var(--space-8);height:var(--size-40);padding:0 var(--space-12-16);border-radius:var(--radius-14);background:var(--color-surface-raised);font-size:var(--font-size-2);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast);user-select:none}
-.choice-group span::before{content:"";width:var(--size-6);height:var(--size-6);border-radius:var(--radius-round);background:var(--color-black-a220);transition:background var(--motion-fast)}
-.choice-group span:hover{background:var(--color-white-a600)}
+.choice-group span::before{content:"";width:var(--size-6);height:var(--size-6);border-radius:var(--radius-round);background:var(--color-ornament-strong);transition:background var(--motion-fast)}
+.choice-group span:hover{background:var(--color-surface-translucent-hover)}
 .choice-group input:checked+span{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .choice-group input:checked+span::before{background:var(--color-accent)}
 .choice-group input:focus-visible+span{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}

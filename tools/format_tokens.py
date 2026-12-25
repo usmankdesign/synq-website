@@ -7,8 +7,8 @@ D = {}
 for m in re.finditer(r'(--[a-z0-9-]+)\s*:\s*((?:[^;"]|"[^"]*")+);', src): D.setdefault(m.group(1), m.group(2).strip())
 
 COMPONENTS = ['button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'avatar', 'accordion', 'link', 'section-head',
-              'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card']
-SEM_RX = r'--(color-(text|bg|surface|border|accent|focus|link)|text-|space-(section|grid|eyebrow)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
+              'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
+SEM_RX = r'--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
 COMP_RX = r'--(' + '|'.join(re.escape(c) for c in COMPONENTS) + r')-'
 def layer(n):
     if re.match(COMP_RX, n): return 'component'
@@ -22,7 +22,7 @@ GROUPS = {
    ('Focus and underline offsets', '--(focus-ring|underline)-offset'), ('Shadows: elevation', '--shadow-elevation'), ('Shadows: rings and outlines', '--shadow-ring'),
    ('Shadows: other', '--shadow-'), ('Opacity', '--opacity-'), ('Duration', '--duration-'), ('Easing', '--ease-')],
  'semantic': [('Colour: text', '--color-text-'), ('Colour: links', '--color-link'), ('Colour: surfaces', '--color-(surface|bg)-'), ('Colour: borders', '--color-border-'),
-   ('Colour: accent and focus', '--color-(accent|focus)'), ('Typography roles: size, line height, tracking, weight', '--text-'), ('Layout', '--(layout|container)-'),
+   ('Colour: icons, ornaments and masks', '--color-(icon|ornament|mask)'), ('Colour: accent and focus', '--color-(accent|focus)'), ('Effects: masks, scrims, textures', '--effect-'), ('Typography roles: size, line height, tracking, weight', '--text-'), ('Layout: page, containers, measures, grid', '--(layout|container|measure|grid)-'),
    ('Rhythm', '--space-'), ('Radius roles', '--radius-'), ('Elevation and rings', '--(elevation|ring)-'), ('Focus', '--focus-ring-'), ('Motion', '--motion-'), ('Layering', '--z-')],
  'component': [(c.replace('-', ' ').capitalize(), f'--{c}-') for c in COMPONENTS],
 }
@@ -49,6 +49,8 @@ out.append('}')
 open('css/tokens.css', 'w').write('\n'.join(out) + '\n')
 
 def ttype(n):
+    if n.startswith('--effect-'): return 'gradient'
+    if n.startswith('--grid-') or n.endswith('-columns'): return 'string'
     if n.startswith(('--color', '--link')): return 'color'
     if n.startswith('--font-family'): return 'fontFamily'
     if 'weight' in n: return 'fontWeight'
