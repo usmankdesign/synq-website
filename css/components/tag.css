@@ -1,6 +1,3 @@
-/* Tag: short non-interactive label for categories, stages and features.
-   Base (30px, raised) + sizes .tag--sm (26px) .tag--lg (36px), tones .tag--muted .tag--accent .tag--soft,
-   shape .tag--pill, marker .tag--dot (.tag--dot-accent for the highlighted one). Group with .tag-list. */
 .tag-list{display:flex;flex-wrap:wrap;gap:var(--tag-list-gap);margin:0;padding:0;list-style:none}
 .tag{display:inline-flex;align-items:center;gap:var(--tag-gap);height:var(--tag-height);padding:0 var(--tag-padding-x);border-radius:var(--tag-radius);background:var(--tag-bg);color:var(--tag-color);font-size:var(--tag-font-size);line-height:1;white-space:nowrap}
 .tag--sm{height:var(--tag-height-sm);padding:0 var(--tag-padding-x-sm);border-radius:var(--radius-badge)}

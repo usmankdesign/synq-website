@@ -56,8 +56,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:var(--space-
 .fg a:hover{color:var(--color-text-accent-on-dark)}
 .fb{display:flex;justify-content:space-between;gap:var(--space-12-16);flex-wrap:wrap;padding-top:0;font-size:var(--font-size-2);color:var(--color-text-inverse-secondary)}
 @media (max-width:900px){.fg .fl,.fg .fr{grid-column:1/-1}.fg .fr{margin-top:var(--space-40-48)}.fg .fsr,.fg .fln{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-28-36)}}
-.case .rd,.rvw .rh a,.ask .em a,.fmore,.see,.alt a,.fm .nt a,.mnav .me{transition:color var(--motion-base) var(--motion-ease),background-size var(--motion-slow) var(--motion-ease)}
-.case .rd:hover,.rvw .rh a:hover,.ask .em a:hover,.fmore:hover,.see:hover,.alt a:hover,.fm .nt a:hover,.mnav .me:hover{color:var(--color-text-accent-strong)}
 img,svg,video,iframe{max-width:100%}
 .wrap{min-width:0}
 @media (max-width:480px){.fg .fsr,.fg .fln{column-gap:var(--space-16)}}

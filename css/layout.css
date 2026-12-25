@@ -1,4 +1,3 @@
-/* Page container, 12-column grid and vertical rhythm rules. */
 .wrap{max-width:var(--layout-max-width);margin:0 auto;padding:0 var(--layout-gutter)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap)}
 .cmp,.how,.faq{padding-top:0!important}
