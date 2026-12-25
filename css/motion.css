@@ -1,0 +1,6 @@
+/* Scroll reveal and reduced-motion handling. */
+.rv{opacity:var(--opacity-0);transform:translateY(24px);transition:opacity var(--duration-1000) var(--ease-standard),transform var(--duration-1000) var(--ease-standard)}
+.rv.in{opacity:var(--opacity-1);transform:none}
+.cv.in{clip-path:inset(0 0 0 0 round var(--radius-card))}
+.cv.in img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:var(--opacity-1);transform:none}}
