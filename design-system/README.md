@@ -1,6 +1,6 @@
 # Synq Design System
 
-Version 4.0.0 · December 2026 · Source of truth: `css/tokens.css`
+Version 5.0.0 · December 2026 · Source of truth: `css/tokens.css`
 
 The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." It was reverse-engineered from that site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The system adapts to the approved design, never the other way round.
 
@@ -17,7 +17,9 @@ The Synq design system is the codified form of the **approved synq.design websit
 5. **Black and white first, yellow as signal.** Black on white with Mist grey panels; Bright Yellow `#FFEB69` and Dark Gold `#3A341C` mark action, focus or emphasis only.
 6. **One family, fluid everywhere.** Geist carries all text. Type, spacing and most sizes scale with `clamp()` between 320px and 1440px; the site holds down to 280px.
 7. **Sentence case, plain eyebrows.** No all-caps labels. Eyebrows are plain text with a small square marker.
-8. **Unique layouts stay unique.** Where a section is intentionally different (the hero image pills, the comparison table, the design-to-code panel), it keeps page-specific styles rather than being forced into a shared pattern.
+8. **Components are code.** Shared pieces are Astro components (`src/components/`) styled by their stylesheet in `css/components/`; a page composes them and never copies their markup.
+9. **Accessible by default.** WCAG 2.2 AA, checked on every push.
+10. **Unique layouts stay unique.** Where a section is intentionally different (the hero image pills, the comparison table, the design-to-code panel), it keeps page-specific styles rather than being forced into a shared pattern.
 
 ## Contents
 
@@ -42,34 +44,26 @@ The Synq design system is the codified form of the **approved synq.design websit
 
 ## Quick start
 
-Start a new page from `templates/page.html` and `templates/PAGE.css`. The stylesheet order is fixed:
+Start a new page from `templates/page.astro` (copy it to `src/pages/<name>.astro`) and `templates/PAGE.css`. The layout `src/layouts/Page.astro` writes the head, the stylesheets in their fixed cascade order, the top bar, header, mobile nav, footer and scripts:
 
-```html
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/motion.css">
-<link rel="stylesheet" href="css/components/topbar.css">
-<link rel="stylesheet" href="css/components/header.css">
-<link rel="stylesheet" href="css/components/button.css">
-<link rel="stylesheet" href="css/components/eyebrow.css">
-<link rel="stylesheet" href="css/components/typography.css">
-<link rel="stylesheet" href="css/components/trust.css">
-<link rel="stylesheet" href="css/components/project-card.css"><!-- when the page lists projects -->
-<link rel="stylesheet" href="css/components/badge.css">
-<link rel="stylesheet" href="css/components/tag.css">
-<link rel="stylesheet" href="css/components/toggle.css">
-<link rel="stylesheet" href="css/components/accordion.css">
-<link rel="stylesheet" href="css/components/link.css">
-<link rel="stylesheet" href="css/components/section-head.css">
-<link rel="stylesheet" href="css/components/card.css">
-<link rel="stylesheet" href="css/components/field.css">
-<link rel="stylesheet" href="css/components/choice.css">
-<link rel="stylesheet" href="css/components/page-header.css"><!-- inner pages -->
-<link rel="stylesheet" href="css/pages/PAGE.css">
-<link rel="stylesheet" href="css/components/cta.css">
-<link rel="stylesheet" href="css/components/footer.css">
-...
-<script src="js/site.js"></script>
-<script src="js/pages/PAGE.js"></script><!-- only if the page has its own behaviour -->
+```astro
+---
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+---
+<Page css="pages/services" current="services" pageHeader>
+  <Fragment slot="head"><title>Services | Synq</title>...</Fragment>
+  <PageHeader variant="center" labelledby="pg-h">...</PageHeader>
+  <section class="pg" aria-labelledby="s1"><div class="container">
+    <SectionHead id="s1" eyebrow="What we do" title="Services." titleGrey="One senior team." />
+    <Card>...<Button href="intro.html" variant="primary" dot>Book a call</Button></Card>
+  </div></section>
+  <Cta />
+</Page>
 ```
+
+Then `npm run build` and `python3 tools/check.py`. Full steps: [implementation.md](implementation.md).

@@ -30,7 +30,7 @@ comp('Button', 'Actions', 120, """
 # Button
 Pill-shaped action in four forms: outline (default), solid black, white on dark and compact.
 
-**Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.wh` for the primary action on a black section, `.button.sm` inside dense homepage cards.
+**Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.button--inverse` for the primary action on a black section, `.button.button--sm` inside dense homepage cards.
 
 **Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
 
@@ -171,7 +171,7 @@ comp('Eyebrow', 'Content', 90, """
 # Eyebrow
 Plain-text label above a section heading with a small square marker.
 
-**Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.dk` on black sections.
+**Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
 **Rules** sentence case, never capitals; 13 to 14.5px (`--text-label-size`); 18px to the heading (`--space-eyebrow-gap`, locked).
 """, '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-card);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
@@ -210,7 +210,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.lg`); a client without a mark is set as text (`.wt`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
@@ -219,7 +219,7 @@ comp('ProjectCard', 'Content', 520, """
 # ProjectCard
 Card for one case study in the Work grid and under "More work".
 
-**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.im` (image with a white logo chip `.lg`), `.bd` (meta row `.mt` with a `.tag--sm`, title `.tt` with the round arrow button `.go`, result `.rs`).
+**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (image with a white logo chip `.project-card-logo`), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
 
 **Behaviour** hover lifts the image and turns the arrow button black; `data-c` holds the filter keys the Work page filter reads.
 

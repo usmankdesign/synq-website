@@ -18,7 +18,7 @@ Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%,
 | Base | Steps in use |
 |---|---|
 | black | 0%, 2.5%, 5%, 10%, 12%, 15%, 20%, 25%, 30%, 45%, 50%, 55%, 60%, 70%, 90% |
-| white | 8%, 15%, 20%, 35%, 40%, 45%, 50%, 60%, 70%, 80%, 90% |
+| white | 8%, 15%, 20%, 35%, 40%, 50%, 60%, 70%, 80%, 90% |
 | yellow-300 | 0%, 20%, 55%, 60%, 70% |
 
 ## Text
@@ -49,6 +49,7 @@ Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%,
 |---|---|---|
 | `--color-bg-page` | `#fff` | Page background |
 | `--color-surface-code` | `#0d0d0d` | Code sample panel |
+| `--color-surface-disabled` | `rgba(0,0,0,.05)` |  |
 | `--color-surface-glass` | `rgba(255,255,255,.15)` | Frosted control on media |
 | `--color-surface-glass-strong` | `rgba(255,255,255,.2)` | Larger frosted control on media |
 | `--color-surface-hover-subtle` | `rgba(0,0,0,.025)` | Row hover in tables |
@@ -97,7 +98,7 @@ Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%,
 - **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).
 - **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.
 - **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.
-- **Contrast.** Body and secondary text meet WCAG AA on white and Mist (secondary 70% black is about 7:1 on white). Tertiary (45%) is for meta text of 13px and up only. Disabled (30%) is decorative.
+- **Contrast.** Body, secondary (70% black, about 7:1) and tertiary text (55% black, 4.7:1 on white and Mist) meet WCAG AA. Tertiary on black is 50% white (5.3:1). Disabled (30%) is for disabled controls and the grey second line of headlines, an accepted exception.
 - **Error red** appears only on form errors, always with a text message.
 
 ---

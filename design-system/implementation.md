@@ -3,38 +3,52 @@
 ## File structure
 
 ```
-index.html  intro.html  contact.html  work.html  case-compound.html
+src/
+  layouts/Page.astro    the page shell: head and stylesheets, skip link, top bar, header,
+                        mobile nav, <main>, footer, scripts
+  components/           Astro components: TopBar, SiteHeader, MobileNav, SiteFooter, PageHeader,
+                        Cta, TrustStrip, ProjectCard, Button, TextLink, Eyebrow, SectionHead,
+                        Card, Tag, Icon
+  pages/                index, work, intro, contact, case-compound (.astro)
+  icons/                the icon set: one SVG per icon, rendered by <Icon name="...">
+  data/projects.json    the case studies shown on Work and under "More work"
 css/
   tokens.css            all design tokens (source of truth)
-  base.css              reset, body, headings, focus, skip link, reduced motion
-  layout.css            .wrap container, .grid, section rhythm locks
-  motion.css            reveal (.rv)
-  components/           topbar, header, page-header, button, link, toggle, eyebrow,
-                        typography, section-head, card, tag, badge, accordion, field,
-                        choice, trust, project-card, cta, footer
-  pages/                home, intro, contact, work, case-study
+  base.css              reset, body, headings, focus, skip link, .sr-only, reduced motion
+  layout.css            .container, .grid, section rhythm locks
+  motion.css            reveal (.reveal, .is-visible)
+  components/           one stylesheet per component
+  pages/                home, intro, contact, work, case-study: layout only
 js/
   site.js               shared: header states, mobile nav, reveal, nav indicator
-                        and scroll spy (data-spy), CTA parallax, location clocks
+                        and scroll spy (data-spy), CTA parallax, location clocks, accordion
   pages/                home, intro, contact, work, case-study
+dist/                   the built site (npm run build); never edit
 tokens/tokens.json      DTCG export (generated)
-templates/              page.html and PAGE.css: the starting point for a new page
-tools/                  lint, QA, docs generators, migration scripts
+templates/              page.astro and PAGE.css: the starting point for a new page
+tools/                  lint, accessibility, QA, docs generators, migration scripts
 design-system/          this documentation
+.github/workflows/      CI: the checks on every push
 ```
+
+`npm run build` writes the static site to `dist/` (flat files: `work.html`) and copies `css/`, `js/`, `img/` and `llms.txt` into it. `npm run preview` serves it.
 
 ## Cascade order
 
-`tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card), badge, tag, toggle, accordion, link, section-head, card, field, choice, page-header → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. Components never depend on a page file. A page file may only refine components inside that page's own sections.
+`tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card), badge, tag, toggle, accordion, link, section-head, card, field, choice, page-header → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. `src/layouts/Page.astro` writes the links in this order; a page passes its stylesheet (`css`) and switches (`projectCard`, `pageHeader`, `cta`). Components never depend on a page file. A page file may only refine components inside that page's own sections.
 
 ## Building a new page
 
-1. Copy `templates/page.html` to `<name>.html` and `templates/PAGE.css` to `css/pages/<name>.css`; fix the stylesheet link, title, meta and canonical URL.
-2. Keep the top bar, header (seven nav items, `.is-active` on the current one), CTA and footer exactly as they are.
-3. Open `<main>` with the page header (`.page-header`, `--center` for a standalone header, `--tall` when content follows inside it). Set the title size with a heading role and its width with `--measure-title-*`.
-4. Compose the rest from components only: `.section-head` + `.eyebrow` to open each section, `.card` surfaces, `.button`, `.link`, `.tag`, `.accordion`, `.field`, `.choice-group`, text-style classes. Copy the markup from the component specs (`components/*.md`) or the Claude design system.
-5. Page CSS may only lay things out, with tokens: grid templates (`--grid-cols-*`, `--grid-split-*`), containers (`--container-*`), measures (`--measure-*`), gaps (`--space-*`). A pattern needed twice becomes a component in `css/components/` with component tokens, a spec and a Claude design system card.
-6. Add the page to `PAGES` in `tools/snap.py` (and to `functional.py` and `states.py` if it has behaviour), then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
+1. Copy `templates/page.astro` to `src/pages/<name>.astro` and `templates/PAGE.css` to `css/pages/<name>.css`. Set `css="pages/<name>"`, the title, description and canonical URL in the head slot, and `current` if the page belongs to a nav item.
+2. The layout supplies the top bar, header, mobile nav and footer; never copy them. End with `<Cta />` unless the page is itself the call to action.
+3. Open with `<PageHeader>` (`variant="center"` for a standalone header, `"tall"` when content follows inside it). Set the title size with a heading role and its width with `--measure-title-*`.
+4. Compose the rest from components: `<SectionHead>` to open each section, `<Card>`, `<Button>`, `<TextLink>`, `<Tag>`, `<Eyebrow>`, `<Icon>`, `<ProjectCard>`, and the class-based components (accordion, field, choice group, text styles) as in their specs.
+5. Page CSS may only lay things out, with tokens: grid templates (`--grid-cols-*`, `--grid-split-*`), containers (`--container-*`), measures (`--measure-*`), gaps (`--space-*`). A pattern needed twice becomes a component: an Astro component in `src/components/`, its stylesheet in `css/components/` with component tokens, a spec and a Claude design system card.
+6. Add the page to `PAGES` in `tools/snap.py` and `tools/a11y.py` (and to `functional.py` and `states.py` if it has behaviour), then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
+
+## Class names
+
+One convention for every component: `block` (`.project-card`), `block-element` (`.project-card-title`), `block--modifier` (`.button--primary`) and `is-state` for states that scripts or interactions set (`.is-active`, `.is-open`, `.is-visible`, `.is-scrolled`, `.is-invalid`). Page compositions inside `css/pages/` keep short, page-scoped names; when one becomes a component it takes a full name.
 
 ## Writing CSS
 
@@ -58,19 +72,12 @@ One command runs everything against the latest approved baseline:
 python3 tools/check.py            # or: python3 tools/check.py approved-3.0.0
 ```
 
-It runs, in order: `lint_tokens.py` (system rules), `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `functional.py` (44 behaviour checks) and `states.py` (589 hover and focus states). It passes when the lint is clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
+It runs, in order: `lint_tokens.py` (system rules), the Astro build, `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `dom_compare.py` (the DOM the browser builds), `functional.py` (44 behaviour checks), `states.py` (589 hover and focus states) and `a11y.py` (axe, WCAG 2.2 AA, plus keyboard focus on every control). The same checks run on GitHub on every push (`.github/workflows/design-system.yml`). It passes when the lint and accessibility are clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
 
 `snap.py` captures every animation at its end state and freezes the clock, timers and slideshow, so two runs of the same build match. Requires Python 3 and Playwright with Chromium.
 
 After token edits also run `prune_tokens.py`, `format_tokens.py`, `foundation_docs.py` and `token_reference.py` (see [foundations/tokens.md](foundations/tokens.md)).
 
-## Moving to Astro on Cloudflare
+## Deploying to Cloudflare
 
-The planned production build maps one to one:
-- `css/tokens.css`, `base.css`, `layout.css`, `motion.css` → global styles imported in the base layout.
-- Each `css/components/*.css` → the `<style>` of an Astro component (`Header.astro`, `Button.astro`, `Footer.astro`…) or a global import.
-- Each page HTML → `src/pages/*.astro`; shared markup (top bar, header, CTA, footer) becomes components.
-- `js/site.js` modules → small client scripts on their components.
-- `tokens/tokens.json` can feed Figma variables or Style Dictionary.
-
-Re-run the screenshot suite against the Astro build before switching domains.
+The site is a static Astro build. On Cloudflare Pages (or Workers static assets): build command `npm run build`, output directory `dist`. Flat files (`work.html`) keep the current URLs; add redirects from `/work` to `/work.html` or switch `build.format` to `directory` and update internal links in one place (`src/components/SiteHeader.astro`, `MobileNav.astro`, `SiteFooter.astro`). Re-run `python3 tools/check.py` against the deployed build before switching domains.

@@ -1,7 +1,7 @@
 # Eyebrow
 Plain-text label above a section heading with a small square marker.
 
-**Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.dk` on black sections.
+**Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
 **Rules** sentence case, never capitals; 13 to 14.5px (`--text-label-size`); 18px to the heading (`--space-eyebrow-gap`, locked).
 

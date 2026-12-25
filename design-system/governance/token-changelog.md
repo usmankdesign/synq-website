@@ -2,6 +2,12 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 5.0.0 · 2026-12-25
+
+**Changed:** `--color-text-tertiary` to `--color-black-a550` (was `-a450`); `--color-text-inverse-tertiary` to `--color-white-a500` (was `-a450`). Fluid space pairs 54 to 42 (`tools/curate_space.py`): `6-8`, `8-10`, `10-12`, `12-14`, `12-20`, `14-16`, `16-20`, `16-28`, `16-36`, `20-44`, `36-48`, `36-56`, `44-72`, `44-80` merged (`8-10` and `16-20` stay for the project card).
+
+**Added, semantic:** `--opacity-disabled`, `--color-surface-disabled`, `--motion-spin`, `--motion-ease-linear`. **Component:** `--button-spinner-size`, `--button-spinner-color`, `--field-hint-color`, `--field-success-color`, `--field-disabled-bg`.
+
 ## 4.0.0 · 2026-12-25
 
 **Changed:** transparency primitives curated onto one scale (57 to 40 tokens; renames such as `--color-black-a140` to `-a150`, `-a680` to `-a700`). See `tools/curate_alpha.py`.

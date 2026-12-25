@@ -1,7 +1,7 @@
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.lg`); a client without a mark is set as text (`.wt`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 

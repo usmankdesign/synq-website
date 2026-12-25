@@ -2,6 +2,18 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 5.0.0 · 2026-12-25
+
+The design system now ships as code components, is checked for accessibility, and enforces itself on every push.
+
+- **Astro components.** The site is built with Astro from `src/`: a page layout, 15 components (TopBar, SiteHeader, MobileNav, SiteFooter, PageHeader, Cta, TrustStrip, ProjectCard, Button, TextLink, Eyebrow, SectionHead, Card, Tag, Icon), an icon set of 14 SVGs and project data. The header, footer, top bar, CTA, trust strip and project cards exist once. The build is identical to the hand-written pages in DOM and pixels; those pages are removed.
+- **One naming convention.** Legacy shorthand classes (`.tb`, `.hdr`, `.wc`, `.eb`, `.btn.ink`, `.on`...) renamed to `block`, `block-element`, `block--modifier` and `is-state` names. No visual change.
+- **Accessibility.** WCAG 2.2 AA: tertiary text 55% black (4.7:1) and 50% white on black; table, icon and region roles; the Clutch link's name; 24px quote-dot targets; `.sr-only`. `tools/a11y.py` (axe plus keyboard focus checks) reports 0 problems; every component spec has an accessibility section.
+- **States.** Button disabled and loading, field hint, valid and disabled, choice and link disabled.
+- **Spacing.** 54 fluid pairs to 42.
+- **CI.** A GitHub Action runs the lint, build, accessibility scan and the baseline comparison on every push and pull request.
+- **Template.** `templates/page.astro` builds a page from the layout and components.
+
 ## 4.0.0 · 2026-12-25
 
 The design system now governs every value on every page, and its docs cover every foundation.

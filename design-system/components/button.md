@@ -1,7 +1,7 @@
 # Button
 Pill-shaped action in four forms: outline (default), solid black, white on dark and compact.
 
-**Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.wh` for the primary action on a black section, `.button.sm` inside dense homepage cards.
+**Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.button--inverse` for the primary action on a black section, `.button.button--sm` inside dense homepage cards.
 
 **Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
 

@@ -10,7 +10,7 @@ Use these first: they hold the decisions that repeat across pages.
 | `--space-section-footer` | `clamp(56px,6vw,88px)` | Top padding of the footer |
 | `--space-grid-column-gap` | `clamp(14px,10.67px + 0.926vw,24px)` | Gap between grid columns |
 | `--space-eyebrow-gap` | `clamp(14px,11.33px + 0.463vw,18px)` | Eyebrow to heading |
-| `--section-head-gap` | `clamp(36px,4vw,56px)` | Section head to content |
+| `--section-head-gap` | `clamp(40px,4vw,56px)` | Section head to content |
 | `--page-header-padding-top` | `clamp(40px,4.4vw,64px)` | Above an inner page header |
 | `--page-header-padding-bottom` | `clamp(28px,3vw,44px)` | Below an inner page header |
 | `--layout-gutter` | `clamp(20px,3vw,48px)` | Page side padding |
@@ -18,10 +18,10 @@ Use these first: they hold the decisions that repeat across pages.
 ## Grid steps
 `--space-n44` -44px, `--space-n36` -36px, `--space-n14` -14px, `--space-n10` -10px, `--space-n2` -2px, `--space-0` 0px, `--space-2` 2px, `--space-4` 4px, `--space-6` 6px, `--space-8` 8px, `--space-10` 10px, `--space-12` 12px, `--space-14` 14px, `--space-16` 16px, `--space-18` 18px, `--space-20` 20px, `--space-24` 24px, `--space-28` 28px, `--space-32` 32px, `--space-80` 80px, `--space-88` 88px, `--space-96` 96px.
 
-## Fluid pairs (54)
+## Fluid pairs (42)
 Name: `--space-<at 390px>-<from 1440px>`. Prefer a pair already in use; add one only on the grid.
 
-`--space-4-8`, `--space-6-8`, `--space-8-10`, `--space-8-12`, `--space-10-12`, `--space-10-14`, `--space-12-14`, `--space-12-16`, `--space-12-20`, `--space-14-16`, `--space-14-18`, `--space-14-20`, `--space-14-24`, `--space-16-20`, `--space-16-24`, `--space-16-28`, `--space-16-36`, `--space-16-40`, `--space-18-24`, `--space-18-28`, `--space-20-24`, `--space-20-28`, `--space-20-32`, `--space-20-36`, `--space-20-44`, `--space-20-56`, `--space-24-28`, `--space-24-32`, `--space-24-36`, `--space-24-40`, `--space-24-44`, `--space-28-32`, `--space-28-36`, `--space-28-40`, `--space-28-44`, `--space-32-48`, `--space-32-56`, `--space-32-72`, `--space-32-88`, `--space-36-48`, `--space-36-56`, `--space-40-48`, `--space-40-56`, `--space-40-64`, `--space-40-72`, `--space-44-72`, `--space-44-80`, `--space-48-72`, `--space-48-80`, `--space-48-88`, `--space-56-88`, `--space-64-104`, `--space-64-120`, `--space-72-112`.
+`--space-4-8`, `--space-8-10`, `--space-8-12`, `--space-10-14`, `--space-12-16`, `--space-14-18`, `--space-14-20`, `--space-14-24`, `--space-16-20`, `--space-16-24`, `--space-16-40`, `--space-18-24`, `--space-18-28`, `--space-20-24`, `--space-20-28`, `--space-20-32`, `--space-20-36`, `--space-20-56`, `--space-24-28`, `--space-24-32`, `--space-24-36`, `--space-24-40`, `--space-24-44`, `--space-28-32`, `--space-28-36`, `--space-28-40`, `--space-28-44`, `--space-32-48`, `--space-32-56`, `--space-32-72`, `--space-32-88`, `--space-40-48`, `--space-40-56`, `--space-40-64`, `--space-40-72`, `--space-48-72`, `--space-48-80`, `--space-48-88`, `--space-56-88`, `--space-64-104`, `--space-64-120`, `--space-72-112`.
 
 ## Sizes (43)
 Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. The 4px grid to 64px, 4px steps to 200px, then 10px steps. Fluid sizes follow the pair pattern (`--size-320-460`).

@@ -32,10 +32,27 @@ The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration c
 | Motion distances | 2px and 3px nudges to 3px; 8px and 10px entrances to 10px | Hover nudges 1px longer; some entrances start 2px lower |
 | Glass blur | 8px (reel pause button) to 10px | None visible |
 
+## Standardised in 5.0.0
+
+| Item | Change | Visible effect |
+|---|---|---|
+| Tertiary text (meta lines, counts, captions) | 45% to 55% black, for WCAG AA (3.4:1 to 4.7:1) | Meta text slightly darker (approved by Usman) |
+| Tertiary text on black (footer column labels) | 45% to 50% white (4.4:1 to 5.3:1) | Footer labels slightly lighter |
+| Spacing | 54 fluid pairs to 42: one-off near-duplicates merged into the nearest used pair (at most 4px at one end); the project card keeps its own gaps | Page heights within 0.18% |
+| Quote dots (Contact) | 24px buttons with negative margins, the dot drawn inside | None |
+| Stray closing tags | Unmatched `</div>` and `</section>` after the Work trust strip and in the Contact form removed | None: browsers ignored them |
+
+## Accessibility exceptions
+
+| Where | Rule | Why it stays |
+|---|---|---|
+| Grey second line of headlines (`--color-text-disabled`, 30% black) | WCAG 1.4.3 contrast (2.1:1) | The approved signature device: large text continuing the heading's sentence. Changing it changes the look of every section; needs Usman's decision |
+| Contact quote dots | WCAG 2.5.8 target spacing (24px targets 14px apart) | Covered by the "equivalent" exception: the previous and next buttons beside them do the same thing |
+
 ## Still open
 | Item | Why not done |
 |---|---|
-| Space has many fluid pairs | Each section keeps its own rhythm; fewer pairs would visibly change section spacing. New work should reuse an existing pair |
+| Space has 42 fluid pairs | The rest each carry a section's rhythm; merging more would visibly change spacing. New work reuses an existing pair |
 | Near-black greys (`#111` media, `#0d0d0d` code panel) | Kept as roles (`--color-surface-media`, `--color-surface-code`): they sit behind imagery and code, not site UI |
 | Stat, quote and avatar patterns (proof card, review cards, case results) | Each has one deliberate layout; they stay page compositions until a second use appears |
 

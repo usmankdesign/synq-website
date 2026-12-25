@@ -62,7 +62,7 @@ c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
-      '- **Contrast.** Body and secondary text meet WCAG AA on white and Mist (secondary 70% black is about 7:1 on white). Tertiary (45%) is for meta text of 13px and up only. Disabled (30%) is decorative.\n',
+      '- **Contrast.** Body, secondary (70% black, about 7:1) and tertiary text (55% black, 4.7:1 on white and Mist) meet WCAG AA. Tertiary on black is 50% white (5.3:1). Disabled (30%) is for disabled controls and the grey second line of headlines, an accepted exception.\n',
       '- **Error red** appears only on form errors, always with a text message.\n']
 write('color.md', ''.join(c))
 
@@ -193,7 +193,7 @@ mo = ['# Motion\n',
       '\n## Distances\n', table(['Token', 'Value', 'Use'], [(code(n), T[n], u) for n, u in [('--motion-distance-nudge', 'Icon nudge on hover'), ('--motion-distance-sm', 'Small entrances (cards, captions)'),
             ('--motion-distance-md', 'Menu items entering'), ('--motion-distance-lg', 'Section reveal on scroll (`.reveal`)')]]),
       '\n## Durations\n', ', '.join(f'{code(n)} {T[n]}' for n in names(r'--duration-')) + '. Staggers and loops keep their exact timings.\n',
-      '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `js/site.js` adds `.in` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
+      '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `js/site.js` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
       '\n## Reduced motion\n', 'Under `prefers-reduced-motion: reduce` every animation and transition sits at its end state and nothing is hidden waiting for one. Slideshows stop advancing. Test it: content must be complete with motion off.\n']
 write('motion.md', ''.join(mo))
 print('foundation docs written:', ', '.join(sorted(os.listdir(OUT))))
