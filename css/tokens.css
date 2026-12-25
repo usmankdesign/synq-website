@@ -594,6 +594,9 @@
   --toggle-size-lg:var(--size-44);
 
   /* Card */
+  --card-padding:var(--space-24-32);
+  --card-padding-lg:var(--space-24-36);
+  --card-padding-sm:var(--space-20-28);
   --card-radius:var(--radius-card);
   --card-radius-inner:calc(var(--card-radius) - 8px);
   --card-radius-inset:calc(var(--card-radius) - 6px);

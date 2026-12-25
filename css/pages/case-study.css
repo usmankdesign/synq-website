@@ -20,7 +20,7 @@
 .cov .f{position:relative;aspect-ratio:16/8;border-radius:var(--card-radius);overflow:hidden;background:var(--color-gray-200)}
 .cov img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;will-change:transform}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12-16);margin:0 0 var(--space-section);padding:0;list-style:none}
-.res li{border-radius:var(--card-radius);background:var(--color-surface-muted);padding:var(--space-20-32);display:flex;flex-direction:column;min-height:var(--size-152-188)}
+.res li{display:flex;flex-direction:column;min-height:var(--size-152-188)}
 .res li.k{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .res strong{font-weight:var(--font-weight-regular);font-size:var(--font-size-27);line-height:var(--line-height-0p96);letter-spacing:var(--letter-spacing-n0p06)}
 .res span{margin-top:auto;padding-top:var(--space-20);font-size:var(--font-size-3);line-height:var(--line-height-1p45);color:var(--color-text-secondary);max-width:28ch}
@@ -61,7 +61,7 @@
 .rr dt{font-size:var(--font-size-33);line-height:var(--line-height-0p92);letter-spacing:var(--letter-spacing-n0p06)}
 .rr dd{margin:0;padding-bottom:.4em;font-size:var(--font-size-4);line-height:var(--line-height-1p45);color:var(--color-text-tertiary);max-width:36ch}
 @media (max-width:480px){.rr div{grid-template-columns:1fr;gap:var(--space-10)}.rr dd{padding-bottom:0}}
-.tq{margin:var(--space-28-40) 0 0;border-radius:var(--card-radius);background:var(--color-surface-inverse);color:var(--color-text-inverse);padding:var(--space-24-44)}
+.tq{margin:var(--space-28-40) 0 0;padding:var(--space-24-44)}
 .tq .qm{display:block;font-size:var(--font-size-30);line-height:var(--line-height-0p6);height:.42em;color:var(--color-text-accent-on-dark)}
 .tq blockquote{margin:var(--space-14-20) 0 0;font-size:var(--font-size-10);line-height:var(--line-height-1p35);letter-spacing:var(--letter-spacing-n0p03);max-width:34ch}
 .tq figcaption{display:flex;align-items:center;gap:var(--space-14);margin-top:var(--space-24-36);padding-top:var(--space-18-24);border-top:var(--border-width-thin) solid var(--color-border-inverse-subtle)}
