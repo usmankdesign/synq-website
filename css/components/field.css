@@ -12,6 +12,6 @@
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;background-color:var(--color-surface-raised);border-color:var(--color-border-strong)}
 .field.is-invalid input,.field.is-invalid select{border-color:var(--color-text-danger);background-color:var(--color-surface-raised)}
 .field .field-error{display:none;font-size:var(--font-size-1);color:var(--color-text-danger)}
-.field.is-invalid .er{display:block}
+.field.is-invalid .field-error{display:block}
 fieldset.field{border:0;margin:0 0 var(--space-14-18);padding:0}
 fieldset.field legend{margin-bottom:var(--space-10);padding:0}
