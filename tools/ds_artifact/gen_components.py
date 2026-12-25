@@ -12,7 +12,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', html)
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/case-compound.html').read()
+W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/case-compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
@@ -181,6 +181,32 @@ Long-form text set from the type scale: policies, guides and articles. One measu
 """, '<div class="prose"><h2>What we collect</h2><h3>When you send an enquiry</h3><p>The project form asks for your name, email address and, optionally, your website. <a href="#">Read the policy</a>.</p><ul><li>No cookies of our own</li><li>No analytics or advertising trackers</li></ul>'
  '<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Reply to your enquiry</td><td>Legitimate interest</td></tr></tbody></table></div>')
 
+comp('ContactCard', 'Content', 330, """
+# Contact card
+The founder's photo with a LinkedIn badge, a short question, Book a call and the email address. It closes a set of answers: the homepage FAQ, the FAQ page and the services page.
+
+**Markup** `<ContactCard />` (title "Can't find your answer?", text "Book a call and let's talk."); `title`, `text` and `headingLevel` (default 3) can change. It renders a `.card.card--sm.contact-card` with `.contact-card-avatar`, `.contact-card-social`, `.contact-card-title`, `.contact-card-text`, `.contact-card-actions` and `.contact-card-email`.
+
+**Use** on a white section, beside or above a list of answers. One per page. The page sets the space above it.
+
+**States** the LinkedIn badge turns yellow on hover and shows the black focus ring; the email link turns Dark Gold on hover, like every text link.
+
+**Tokens** `--contact-card-avatar-size`, `--contact-card-avatar-radius`, `--contact-card-social-*`, `--contact-card-title-*`, `--contact-card-text-*`, `--contact-card-actions-*`.
+""", '<div style="max-width:440px">' + grab(I, r'<div class="card card--sm contact-card">.*?</p></div></div>') + '</div>')
+
+comp('Service', 'Content', 420, """
+# Service
+One service as a row: name, summary and stack tags on the left; deliverables, price or timing and the call to action on the right. Rows sit in `.service-list`, divided by hairlines, the same language as the homepage services list when a row is open.
+
+**Markup** `<div class="service-list"><Service service={...} /></div>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); footer service links point at it.
+
+**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline.
+
+**Layout** two columns (`--service-columns`) down to 900px, then one; deliverables in two columns down to 480px.
+
+**Tokens** `--service-columns`, `--service-padding-y`, `--service-name-size`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-border`.
+""", '<div class="service-list">' + grab(S, r'<article class="service" id="webflow-development".*?</article>') + '</div>')
+
 comp('Card', 'Layout', 200, """
 # Card
 The rounded surface everything sits on: Mist by default, 26px corners.
@@ -332,6 +358,8 @@ A11Y = {
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
+ 'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
+ 'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',

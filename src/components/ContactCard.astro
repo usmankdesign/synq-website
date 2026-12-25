@@ -1,0 +1,16 @@
+---
+// Contact card: founder photo with LinkedIn, a question, Book a call and the email. See design-system/components/contact-card.md.
+// headingLevel: the title's heading level in the page outline (default 3).
+import Card from './Card.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import '../../css/components/contact-card.css';
+interface Props { title?: string; text?: string; headingLevel?: 2 | 3 | 4; class?: string }
+const { title = "Can't find your answer?", text = "Book a call and let's talk.", headingLevel = 3, class: extra } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<Card as="div" size="sm" class={['contact-card', extra].filter(Boolean).join(' ')}>
+<div class="contact-card-avatar"><img src="img/usman.webp" alt="Usman Qureshi, founder of Synq" width="480" height="480" loading="lazy"><a class="contact-card-social" href="https://www.linkedin.com/in/usmankqureshi" target="_blank" rel="noopener" aria-label="Usman Qureshi on LinkedIn" title="Usman on LinkedIn"><Icon name="linkedin" /></a></div>
+<H class="contact-card-title">{title}</H><p class="contact-card-text">{text}</p>
+<div class="contact-card-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><p class="contact-card-email">Or email <a class="link" href="mailto:hello@synq.design">hello@synq.design</a></p></div>
+</Card>

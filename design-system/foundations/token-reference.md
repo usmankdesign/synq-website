@@ -811,6 +811,62 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--prose-space` | `var(--space-14-18)` |
 | `--prose-width` | `var(--measure-2xl)` |
 
+### Contact card
+
+| Token | Value |
+|---|---|
+| `--contact-card-actions-gap-x` | `var(--space-14-20)` |
+| `--contact-card-actions-gap-y` | `var(--space-8-12)` |
+| `--contact-card-actions-space` | `var(--space-14-20)` |
+| `--contact-card-avatar-radius` | `var(--radius-16)` |
+| `--contact-card-avatar-size` | `var(--size-56)` |
+| `--contact-card-social-bg` | `var(--color-surface-inverse)` |
+| `--contact-card-social-border` | `var(--color-surface-muted)` |
+| `--contact-card-social-color` | `var(--color-text-inverse)` |
+| `--contact-card-social-hover-bg` | `var(--color-accent)` |
+| `--contact-card-social-hover-color` | `var(--color-text-primary)` |
+| `--contact-card-social-offset` | `var(--offset-n8)` |
+| `--contact-card-social-radius` | `var(--radius-8)` |
+| `--contact-card-social-size` | `var(--size-26)` |
+| `--contact-card-text-color` | `var(--color-text-secondary)` |
+| `--contact-card-text-line-height` | `var(--line-height-1p45)` |
+| `--contact-card-text-size` | `var(--font-size-2)` |
+| `--contact-card-text-space` | `var(--space-14-20)` |
+| `--contact-card-text-width` | `var(--measure-sm)` |
+| `--contact-card-title-letter-spacing` | `var(--letter-spacing-n0p04)` |
+| `--contact-card-title-line-height` | `var(--line-height-1p1)` |
+| `--contact-card-title-size` | `var(--font-size-10)` |
+| `--contact-card-title-space` | `var(--space-14-24)` |
+
+### Service
+
+| Token | Value |
+|---|---|
+| `--service-border` | `var(--color-border-default)` |
+| `--service-column-gap` | `var(--space-24-44)` |
+| `--service-columns` | `var(--grid-split-5-6)` |
+| `--service-deliverable-color` | `var(--color-text-primary)` |
+| `--service-deliverable-gap` | `var(--space-8-12)` |
+| `--service-deliverable-line-height` | `var(--line-height-1p35)` |
+| `--service-deliverable-padding` | `var(--space-12-16)` |
+| `--service-deliverable-size` | `var(--font-size-2)` |
+| `--service-deliverables-column-gap` | `var(--space-20-32)` |
+| `--service-dot-color` | `var(--color-surface-inverse)` |
+| `--service-dot-lead-color` | `var(--color-accent)` |
+| `--service-dot-lead-ring` | `var(--shadow-ring-2)` |
+| `--service-dot-size` | `var(--size-6)` |
+| `--service-meta-color` | `var(--color-text-tertiary)` |
+| `--service-meta-size` | `var(--text-body-sm-size)` |
+| `--service-name-letter-spacing` | `var(--text-heading-3-letter-spacing)` |
+| `--service-name-line-height` | `var(--text-heading-3-line-height)` |
+| `--service-name-size` | `var(--text-heading-3-size)` |
+| `--service-padding-y` | `var(--space-28-40)` |
+| `--service-row-gap` | `var(--space-20-28)` |
+| `--service-space` | `var(--space-12-16)` |
+| `--service-summary-color` | `var(--color-text-secondary)` |
+| `--service-summary-size` | `var(--text-body-size)` |
+| `--service-summary-width` | `var(--measure-md)` |
+
 ### Button
 
 | Token | Value |

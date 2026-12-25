@@ -114,5 +114,17 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Grid proportions on Home | Case card 1.12 : 1, team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
 | Literal values | Rotation angles (45°, 90°, 180° for the plus, close and arrow icons; 7° to 20° for the tilted avatar stack) | Icon geometry, not values on a scale. Everything else is a token (`tools/lint_tokens.py`) |
 
+## 9.2.0 standardisations
+| Change | System reason | Screenshot diff |
+|---|---|---|
+| Homepage FAQ email link turns Dark Gold on hover (was black) | "Text link hover colour matches the button hover background": a page rule (`.faq .l a`) overrode the link component | Hover state only; 0 pixel differences at rest from 9.1.0 at five widths |
+| Footer service links point to `/services#<service>` instead of the nearest homepage row | Each footer item now has its own destination; the labels were already the service names | No visible change |
+
+## Consolidation candidates
+| Pattern | Where | Plan |
+|---|---|---|
+| Homepage open service row (`.sxc .bl` deliverables) | `pages/home.css` | Same look as the Service component's deliverables. Move the homepage list onto `.service-deliverables` the next time that section changes, with a screenshot diff |
+| Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
+
 ## Placeholder content
 The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.

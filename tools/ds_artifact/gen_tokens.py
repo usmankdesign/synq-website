@@ -180,7 +180,7 @@ open(OUT + '/tokens.css', 'w').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ bundle.css: remaining tokens + base + components
 rest = [f'  --{k}:{v};' for k, v in D.items() if k not in inj]
-order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'footer']] + ['utilities']
+order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'contact-card', 'service', 'footer']] + ['utilities']
 B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/), in the site\'s cascade layers. Tokens that tokens.json does not hold are declared first. */',
      '@layer tokens, base, composition, components, pages, utilities;',
      ':root{', *rest, '}']

@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.2.0 · 2026-12-26
+
+**Added, component:** `--contact-card-*` (22 tokens: avatar, LinkedIn badge, title, text and actions) and `--service-*` (25 tokens: columns, row spacing, name, summary, deliverables, dots, meta, border). All alias existing semantic and primitive tokens; no new primitives.
+
 ## 8.0.0 · 2026-12-26
 
 **Colour primitives replaced by 12-step scales** (`tools/color_scales.py`): `--color-gray-1`...`12`, `--color-gray-a1`...`a12`, `--color-yellow-1`...`12`, `--color-yellow-a1`...`a12`, `--color-red-1`...`12`, `--color-red-a1`...`a12`, `--color-black-a1`...`a12`, `--color-white-a1`...`a12`.

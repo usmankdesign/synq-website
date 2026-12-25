@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.2.0 · 2026-12-26
+
+Synq now offers design, build and growth services. A services page, built from the design system.
+
+- **Services** (`/services`): 16 services in three practices, Design, Development and Growth. The names and order are the ones in the approved footer. Each row has a summary, tags, deliverables, a real price or timeline where one exists, and a call to action. The page also has the three engagements (Launch Sprint, Website Build, Partner), the four-step process, three case studies, six FAQ answers and the contact card. Content comes from `src/data/services.json`, and the FAQ answers come from `src/data/faq.json`. WebPage, BreadcrumbList and OfferCatalog (Service) JSON-LD are generated from the same data.
+- **Footer:** each service link goes to its row on the services page (`/services#webflow-development`), and Studio > Services goes to `/services`. Before, they opened the nearest homepage service row. `#svc-*` deep links on the homepage still open a row.
+- **Components:** Contact card (`<ContactCard>`, `css/components/contact-card.css`) is extracted from the homepage FAQ. It is now on the homepage, the FAQ page (under Topics) and the services page. Service (`<Service>`, `css/components/service.css`) is the row language of the homepage services list, made static. There is also a `linkedin` icon. Specs and Claude design system cards for each.
+- **Fix:** `<SectionHead>` now renders the structure its CSS expects: the eyebrow above `.section-head`, with the title and lede as direct children. Before, its split layout could not place the title. It was unused until now.
+- **Fix:** on the homepage FAQ, the email link turns Dark Gold on hover, like every other text link. A page rule had kept it black.
+- Approved pages: no pixel differences from 9.1.0 at five widths.
+
 ## 9.1.0 · 2026-12-26
 
 New pages, built entirely from the design system.

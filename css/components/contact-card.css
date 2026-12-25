@@ -1,0 +1,20 @@
+/* Contact card: the founder's photo with a LinkedIn link, a short question, Book a call and the email address.
+   Ends a set of answers ("Can't find your answer?") on the homepage FAQ, the FAQ page and the services page.
+   <div class="card card--sm contact-card">
+     <div class="contact-card-avatar"><img ...><a class="contact-card-social" href aria-label>icon</a></div>
+     <h3 class="contact-card-title">Title</h3><p class="contact-card-text">Text</p>
+     <div class="contact-card-actions"><a class="button button--primary">Book a call</a><p class="contact-card-email">Or email <a class="link">...</a></p></div>
+   </div>
+   Sits on a white section (Mist card); the badge border matches the card so it reads as a cut-out. */
+@layer components {
+.contact-card-avatar{position:relative;width:var(--contact-card-avatar-size);height:var(--contact-card-avatar-size)}
+.contact-card-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--contact-card-avatar-radius)}
+.contact-card-social{position:absolute;left:50%;bottom:var(--contact-card-social-offset);transform:translateX(-50%);display:grid;place-items:center;width:var(--contact-card-social-size);height:var(--contact-card-social-size);border-radius:var(--contact-card-social-radius);background:var(--contact-card-social-bg);color:var(--contact-card-social-color);border:var(--border-width-heavy) solid var(--contact-card-social-border);box-sizing:border-box;transition:background var(--motion-base) var(--motion-ease),color var(--motion-base) var(--motion-ease)}
+.contact-card-social:hover{background:var(--contact-card-social-hover-bg);color:var(--contact-card-social-hover-color)}
+.contact-card-social:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+.contact-card-title{margin:var(--contact-card-title-space) 0 0;font-size:var(--contact-card-title-size);line-height:var(--contact-card-title-line-height);letter-spacing:var(--contact-card-title-letter-spacing)}
+.contact-card-text{margin:var(--contact-card-text-space) 0 0;font-size:var(--contact-card-text-size);line-height:var(--contact-card-text-line-height);color:var(--contact-card-text-color);max-width:var(--contact-card-text-width)}
+.contact-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--contact-card-actions-gap-y) var(--contact-card-actions-gap-x);margin-top:var(--contact-card-actions-space)}
+.contact-card-email{margin:0;font-size:var(--contact-card-text-size);color:var(--contact-card-text-color)}
+@media (prefers-reduced-motion:reduce){.contact-card-social{transition:none}}
+}

@@ -1,0 +1,24 @@
+/* Service: one service as a row: name, summary and stack tags on the left; deliverables, price or timing and
+   the call to action on the right. Rows sit in .service-list, divided by hairlines (the homepage services language).
+   <div class="service-list"><article class="service" id="brand-identity">
+     <div class="service-intro"><h3 class="service-name">Brand identity</h3><p class="service-summary">...</p><ul class="tag-list">...</ul></div>
+     <div class="service-detail"><ul class="service-deliverables"><li>...</li></ul>
+       <div class="service-footer"><p class="service-meta">From $24,000</p><a class="link">Plan your website</a></div></div>
+   </article></div>
+   The first deliverable carries the yellow dot: it is the lead outcome. */
+@layer components {
+.service-list{border-top:var(--border-width-thin) solid var(--service-border)}
+.service{display:grid;grid-template-columns:var(--service-columns);gap:var(--service-row-gap) var(--service-column-gap);padding:var(--service-padding-y) 0;border-bottom:var(--border-width-thin) solid var(--service-border);scroll-margin-top:var(--offset-96)}
+.service-intro{display:flex;flex-direction:column;gap:var(--service-space);align-items:flex-start}
+.service-name{margin:0;font-size:var(--service-name-size);line-height:var(--service-name-line-height);letter-spacing:var(--service-name-letter-spacing)}
+.service-summary{margin:0;max-width:var(--service-summary-width);font-size:var(--service-summary-size);color:var(--service-summary-color)}
+.service-detail{display:flex;flex-direction:column;gap:var(--service-row-gap)}
+.service-deliverables{display:grid;grid-template-columns:var(--grid-cols-2);column-gap:var(--service-deliverables-column-gap);margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--service-border)}
+.service-deliverables li{display:flex;align-items:center;gap:var(--service-deliverable-gap);padding:var(--service-deliverable-padding) 0;border-bottom:var(--border-width-thin) solid var(--service-border);font-size:var(--service-deliverable-size);line-height:var(--service-deliverable-line-height);color:var(--service-deliverable-color)}
+.service-deliverables li::before{content:"";flex:none;width:var(--service-dot-size);height:var(--service-dot-size);border-radius:var(--radius-round);background:var(--service-dot-color)}
+.service-deliverables li:first-child::before{background:var(--service-dot-lead-color);box-shadow:var(--service-dot-lead-ring)}
+.service-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--service-space)}
+.service-meta{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
+@media (max-width:900px){.service{grid-template-columns:1fr}}
+@media (max-width:480px){.service-deliverables{grid-template-columns:1fr}}
+}

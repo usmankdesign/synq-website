@@ -1,15 +1,15 @@
-/* FAQ page: topics beside the questions; topics stick on wide screens. Everything else is components. */
+/* FAQ page: topics and the contact card beside the questions; both stick on wide screens.
+   Below 900px they stack above the questions, as on the homepage FAQ. Everything else is components. */
 @layer pages {
 .faq-layout{display:grid;grid-template-columns:var(--grid-split-3-8);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
-.faq-nav{position:sticky;top:var(--offset-96)}
+.faq-aside{position:sticky;top:var(--offset-96);display:flex;flex-direction:column;gap:var(--space-28-40)}
 .faq-nav-title{margin:0;font-size:var(--text-body-sm-size);font-weight:var(--font-weight-regular);color:var(--color-text-tertiary)}
 .faq-nav-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
-.faq-nav-ask{padding-top:var(--space-12-16)}
 .faq-section{scroll-margin-top:var(--offset-96)}
 .faq-section h2{margin:0}
 @media (max-width:900px){
   .faq-layout{grid-template-columns:1fr}
-  .faq-nav{position:static}
+  .faq-aside{position:static}
   .faq-nav-list{flex-direction:row;flex-wrap:wrap;column-gap:var(--space-16-24)}
 }
 }

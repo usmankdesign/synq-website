@@ -8,12 +8,12 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 |---|---|---|
 | 1360px | Header drops the second avatar | header (1) |
 | 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | home (2) |
-| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), intro (1), project-card (1) |
+| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), intro (1), project-card (1), services (1) |
 | 1000px | Dense rows reflow | case-study (4), contact (3), footer (2), header (1), home (7) |
-| 900px | Two-column grids stack; section heads stack | faq (3), footer (3), home (31), section-head (2) |
+| 900px | Two-column grids stack; section heads stack | faq (3), footer (3), home (31), section-head (2), service (1), services (2) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | home (22), intro (6), section-head (1) |
-| 620px | Large phone: stacked actions, smaller media | case-study (3), contact (5), footer (1), home (9), project-card (1), topbar (3), work (5) |
-| 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (13), work (1) |
+| 620px | Large phone: stacked actions, smaller media | case-study (3), contact (5), footer (1), home (9), project-card (1), services (1), topbar (3), work (5) |
+| 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (13), service (1), work (1) |
 | 360px | Small phone: last tightening | contact (3), footer (6), home (5) |
 
 ## Fluid tokens

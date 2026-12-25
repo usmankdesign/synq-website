@@ -1,0 +1,22 @@
+---
+// Service: one service row (name, summary, tags, deliverables, price or timing, call to action). See design-system/components/service.md.
+// Wrap rows in <div class="service-list">. Data: src/data/services.json. headingLevel: the name's level (default 3).
+import Tag from './Tag.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/service.css';
+interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; meta?: string; cta: string; href?: string }
+interface Props { service: Item; headingLevel?: 2 | 3 | 4 }
+const { service: s, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<article class="service" id={s.id} aria-labelledby={`${s.id}-h`}>
+<div class="service-intro">
+<H class="service-name" id={`${s.id}-h`}>{s.name}</H>
+<p class="service-summary">{s.summary}</p>
+{s.tags && s.tags.length > 0 && <ul class="tag-list" aria-label="Tools and focus">{s.tags.map(t => <li><Tag pill tone="muted">{t}</Tag></li>)}</ul>}
+</div>
+<div class="service-detail">
+<ul class="service-deliverables" aria-label={`What you get with ${s.name.toLowerCase()}`}>{s.deliverables.map(d => <li>{d}</li>)}</ul>
+<div class="service-footer">{s.meta ? <p class="service-meta">{s.meta}</p> : <span></span>}<TextLink href={s.href ?? 'intro.html'}>{s.cta}</TextLink></div>
+</div>
+</article>

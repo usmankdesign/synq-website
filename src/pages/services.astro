@@ -1,0 +1,153 @@
+---
+// Services: design, build and growth from one senior team. Every service, engagement and step comes from
+// src/data/services.json; FAQ answers come from src/data/faq.json. JSON-LD (WebPage, BreadcrumbList and an
+// OfferCatalog of Service items) is generated from the same data, so markup and visible text never drift apart.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import Service from '../components/Service.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import QaList from '../components/QaList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/services.json';
+import faq from '../data/faq.json';
+import projects from '../data/projects.json';
+import '../../css/pages/services.css';
+
+const URL = 'https://synq.design/services';
+const ORG = { '@id': 'https://synq.design/#org' };
+const qa = data.faq.map(id => faq.sections.flatMap(s => s.items).find(i => i.id === id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
+const work = ['Compound Real Estate Bonds', 'Workwize', 'AI Penguin'].map(n => projects.find(p => p.name === n)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const count = (n: number) => `${n} ${n === 1 ? 'service' : 'services'}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Services | Synq', inLanguage: 'en', dateModified: data.updated,
+      isPartOf: { '@id': 'https://synq.design/#site' }, about: ORG, mainEntity: { '@id': URL + '#catalog' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: URL } ] },
+    { '@type': 'OfferCatalog', '@id': URL + '#catalog', name: 'Synq services', provider: ORG,
+      itemListElement: data.practices.map(p => ({ '@type': 'OfferCatalog', name: p.name, description: p.index,
+        itemListElement: p.services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${URL}#${s.id}`, name: s.name,
+          description: s.summary, serviceType: p.name, url: `${URL}#${s.id}`, provider: ORG } })) })) },
+  ],
+};
+---
+<Page current="services">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services: brand, websites, product and growth | Synq</title>
+<meta name="description" content="Design, build and growth from one senior team: brand identity, pitch decks, product design, Astro, Next.js and Webflow websites, front-end engineering, SEO and AI search, and conversion work for startups.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Services: design, build and growth | Synq">
+<meta property="og:description" content="Brand, product, websites and front-end engineering from one senior team, shipped in production code and improved after launch.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader labelledby="services-h">
+<Eyebrow marker={false}>Services</Eyebrow>
+<h1 class="page-header-title text-heading-1 services-title" id="services-h">Design, build and growth for fast-growing startups.</h1>
+<p class="page-header-lede">One senior team for brand, product, websites and front-end engineering. We design it, ship it in production code and keep improving it after launch, for venture-backed startups from seed to Series B.</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><Button href="work.html">See the work</Button></Cluster>
+</PageHeader>
+
+<Section space="flush-top" labelledby="services-index-h">
+<h2 class="sr-only" id="services-index-h">All services</h2>
+<div class="services-index">
+{data.practices.map(p => (
+  <Card size="lg" class="services-index-card">
+    <Stack gap="lg">
+      <Stack gap="sm">
+        <p class="text-body-sm text-tertiary">{count(p.services.length)}</p>
+        <h3 class="text-heading-3">{p.name}</h3>
+        <p class="text-body text-secondary">{p.index}</p>
+      </Stack>
+      <ul class="services-index-list">{p.services.map(s => <li><a class="link" href={`#${s.id}`}>{s.name}</a></li>)}</ul>
+    </Stack>
+  </Card>
+))}
+</div>
+</Section>
+
+{data.practices.map(p => (
+  <Section id={p.id} labelledby={`${p.id}-h`} class="services-practice">
+    <SectionHead eyebrow={p.eyebrow} title={p.title} titleGrey={p.titleGrey} lede={p.lede} id={`${p.id}-h`} layout="split" />
+    <div class="service-list">{p.services.map(s => <Service service={s} />)}</div>
+  </Section>
+))}
+
+<Section id="engagements" labelledby="engagements-h">
+<SectionHead eyebrow="Ways to work" title="Fixed scope, fixed price." titleGrey="Or a senior team by the month." lede="Sprints and builds are agreed in writing before work starts. You get a written scope and quote within 48 hours of the first call." id="engagements-h" layout="split" />
+<div class="services-engagements">
+{data.engagements.map(e => (
+  <Card size="lg" class="services-engagement">
+    <Stack gap="lg">
+      <Stack gap="sm">
+        <h3 class="text-heading-4">{e.name}</h3>
+        <p class="text-body-sm text-tertiary">{e.term}</p>
+      </Stack>
+      <p class="text-heading-2 services-price">{e.price}</p>
+      <p class="text-body text-secondary">{e.summary}</p>
+      <div><Button href="intro.html" variant={e.id === 'website-build' ? 'primary' : 'default'} dot={e.id === 'website-build'}>Book a call</Button></div>
+    </Stack>
+  </Card>
+))}
+</div>
+</Section>
+
+<Section id="process" labelledby="process-h">
+<SectionHead eyebrow="Process" title="Two days to a fixed quote." titleGrey="Ten working days to a live preview." id="process-h" layout="split" />
+<ol class="services-steps">
+{data.steps.map((st, i) => (
+  <li class="services-step">
+    <Card class="services-step-card">
+      <Stack gap="sm">
+        <p class="text-body-sm text-tertiary">Step {i + 1}</p>
+        <h3 class="text-heading-5">{st.name}</h3>
+        <p class="text-body-sm text-secondary">{st.text}</p>
+      </Stack>
+    </Card>
+  </li>
+))}
+</ol>
+</Section>
+
+<Section id="work" labelledby="work-h">
+<SectionHead eyebrow="Work" title="What we've shipped." titleGrey="And what it changed." id="work-h" layout="between"><TextLink href="work.html">See all work</TextLink></SectionHead>
+<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<div class="services-faq">
+<div class="services-faq-aside">
+<SectionHead eyebrow="FAQ" title="Before you book." titleGrey="Straight answers." id="questions-h" />
+<ContactCard />
+</div>
+<Stack gap="lg">
+<QaList items={qa} />
+<TextLink href="faq.html">Read all FAQs</TextLink>
+</Stack>
+</div>
+</Section>
+
+<Cta />
+</Page>

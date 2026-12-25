@@ -35,7 +35,7 @@ The Synq design system is the codified form of the **approved synq.design websit
 | Shape, borders and elevation | [foundations/shape-and-elevation.md](foundations/shape-and-elevation.md) |
 | Motion | [foundations/motion.md](foundations/motion.md) |
 | Every token, generated | [foundations/token-reference.md](foundations/token-reference.md) |
-| Components: specs, variants, usage (19) | [components/README.md](components/README.md) |
+| Components: specs, variants, usage (24) | [components/README.md](components/README.md) |
 | Interaction patterns and accessibility | [patterns-and-accessibility.md](patterns-and-accessibility.md) |
 | Implementation guide | [implementation.md](implementation.md) |
 | Changelog, migration, exceptions, contributing, roadmap | [governance/](governance/) |

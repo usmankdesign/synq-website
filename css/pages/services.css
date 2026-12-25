@@ -1,0 +1,19 @@
+/* Services page: index cards, practice sections of Service rows, engagements, process steps, work and FAQ.
+   Page CSS only lays out components; the rows, cards, Q&A and contact card come from the system. */
+@layer pages {
+.services-title{max-width:var(--measure-title-lg);text-wrap:balance}
+.services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
+.services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
+.services-practice{scroll-margin-top:var(--offset-96)}
+.services-engagements{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
+.services-steps{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16);margin:0;padding:0;list-style:none}
+.services-step-card{height:100%;box-sizing:border-box}
+.services-faq{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
+.services-faq-aside{position:sticky;top:var(--offset-96)}
+@media (max-width:1080px){.services-steps{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:900px){
+  .services-index,.services-engagements,.services-faq{grid-template-columns:1fr}
+  .services-faq-aside{position:static}
+}
+@media (max-width:620px){.services-steps{grid-template-columns:1fr}}
+}

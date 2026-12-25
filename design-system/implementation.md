@@ -60,12 +60,12 @@ The primitives are tokenised and tuned by custom property, not by new classes: `
 
 ## Building a new page
 
-1. Copy `templates/page.astro` to `src/pages/<name>.astro`. Set the title, description and canonical URL in the head slot, and `current` if the page belongs to a nav item. Add the URL to `public/sitemap.xml`.
+1. Copy `templates/page.astro` to `src/pages/<name>.astro`. Set the title, description and canonical URL in the head slot, and `current` if the page belongs to a nav item. The sitemap is generated from the built pages.
 2. The layout supplies the top bar, header, mobile nav and footer; never copy them. End with `<Cta />` unless the page is itself the call to action.
 3. Open with `<PageHeader>` (`variant="center"` for a standalone header, `"tall"` when content follows inside it). Set the title size with a heading role and its width with `--measure-title-*`.
-4. Compose every section with `<Section>` and the layout primitives (`<Stack>`, `<Cluster>`, `<AutoGrid>`, `<Switcher>`, `.grid` with `--grid-cols-*`), and fill them with components: `<SectionHead>`, `<Card>`, `<Button>`, `<TextLink>`, `<Tag>`, `<Eyebrow>`, `<Icon>`, `<ProjectCard>`, and the class-based components (accordion, field, choice group, text styles) as in their specs.
-5. Most pages need no page CSS. Only when the composition needs something the primitives cannot express, copy `templates/PAGE.css` to `css/pages/<name>.css`, add `css="pages/<name>"` to `<Page>` and lay things out there with tokens. A pattern needed twice becomes a primitive or a component: an Astro component in `src/components/`, its stylesheet in `css/components/` with component tokens, a spec and a Claude design system card.
-6. Add the page to `PAGES` in `tools/snap.py` and `tools/a11y.py` (and to `functional.py` and `states.py` if it has behaviour), then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
+4. Compose every section with `<Section>` and the layout primitives (`<Stack>`, `<Cluster>`, `<AutoGrid>`, `<Switcher>`, `.grid` with `--grid-cols-*`), and fill them with components: `<SectionHead>`, `<Card>`, `<Button>`, `<TextLink>`, `<Tag>`, `<Eyebrow>`, `<Icon>`, `<ProjectCard>`, `<QaList>`, `<Prose>`, `<Service>`, `<ContactCard>`, and the class-based components (accordion, field, choice group, text styles) as in their specs.
+5. Most pages need no page CSS. Only when the composition needs something the primitives cannot express, copy `templates/PAGE.css` to `css/pages/<name>.css`, import it from the page (`import '../../css/pages/<name>.css';`), run `python3 tools/apply_layers.py`, and lay things out there with tokens. A pattern needed twice becomes a primitive or a component: an Astro component in `src/components/`, its stylesheet in `css/components/` with component tokens, a spec and a Claude design system card.
+6. Add the page to `PAGES` in `tools/a11y.py`, `tools/sweep.py`, `tools/perf.py` and `tools/image_plan.py` (and `tools/snap.py` once Usman approves it; `functional.py` and `states.py` if it has behaviour). Heading ids end in `-h`, then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
 
 ## Class names
 

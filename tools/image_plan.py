@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
-PAGES = ['index', 'work', 'intro', 'contact', 'case-compound', 'faq', 'privacy', 'terms']
+PAGES = ['index', 'work', 'intro', 'contact', 'case-compound', 'faq', 'services', 'privacy', 'terms']
 WIDTHS = [320, 390, 768, 1024, 1440, 1920]
 JS = """() => [...document.querySelectorAll('img')].filter(i => /(^|\\/)img\\/[^"]+\\.webp$/.test(i.getAttribute('src') || ''))
   .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), w: Math.round(r.width), top: Math.round(r.top + scrollY), area: r.width * r.height }; })"""

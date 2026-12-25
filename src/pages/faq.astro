@@ -7,7 +7,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
 import Stack from '../components/Stack.astro';
 import QaList from '../components/QaList.astro';
-import Button from '../components/Button.astro';
+import ContactCard from '../components/ContactCard.astro';
 import Cta from '../components/Cta.astro';
 import faq from '../data/faq.json';
 import '../../css/pages/faq.css';
@@ -59,13 +59,15 @@ const ld = {
 
 <Section space="flush-top" labelledby="faq-topics">
 <div class="faq-layout">
+<div class="faq-aside">
 <nav class="faq-nav" aria-labelledby="faq-topics">
 <Stack gap="sm">
 <h2 class="faq-nav-title" id="faq-topics">Topics</h2>
 <ul class="faq-nav-list">{faq.sections.map(s => <li><a class="link" href={`#${s.id}`}>{s.title}</a></li>)}</ul>
-<div class="faq-nav-ask"><Button href="/intro" variant="primary" dot>Book a call</Button></div>
 </Stack>
 </nav>
+<ContactCard class="faq-ask" headingLevel={2} />
+</div>
 <div class="faq-sections">
 <Stack gap="xl">
 {faq.sections.map(s => (

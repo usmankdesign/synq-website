@@ -6,7 +6,7 @@
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
  *   counts   count-up stats (#cst3)
- *   services expandable service rows, with footer data-svc deep links (#sl)
+ *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
@@ -187,7 +187,6 @@ if (!RM) {
       });
       history.replaceState(null, '', '#' + id);
     };
-    $$('a[data-svc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.svc ?? ''); }));
     if (/^#svc-/.test(location.hash)) setTimeout(() => go(location.hash.slice(1)), 300);
   }
 }
