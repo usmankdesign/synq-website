@@ -4,9 +4,10 @@ import re,os,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
 SEM_TYPE='''
   /* Typography roles */
-  --text-display-size:var(--font-size-44-120);          /* home hero */
-  --text-heading-1-size:var(--font-size-34-76);         /* inner page hero h1 (intro, work) */
-  --text-heading-1-wide-size:var(--font-size-34-80);    /* contact hero h1 */
+  --text-display-size:var(--font-size-40-116);          /* home hero h1 */
+  --text-heading-1-size:var(--font-size-42-76);         /* inner page h1 (intro) */
+  --text-heading-1-wide-size:var(--font-size-42-80);    /* contact h1 */
+  --text-heading-1-compact-size:var(--font-size-34-76); /* work h1; intro and contact h1 below 900px */
   --text-heading-2-size:var(--font-size-36-76);         /* .h2 section heading */
   --text-body-size:var(--font-size-17);
   --text-body-line-height:1.55;
@@ -81,9 +82,15 @@ for a,c in [('background:var(--color-white-a780);-webkit-backdrop-filter:saturat
     assert a in h,a;h=h.replace(a,c)
 h=h.replace('.btn{height:var(--size-42);padding:0 var(--space-13-18);border-radius:var(--radius-16)}','.btn{height:var(--button-height-compact);padding:0 var(--space-13-18);border-radius:var(--button-radius-compact)}')
 open('css/components/header.css','w').write(h)
-for f,a in [('css/pages/home.css','.nh h1{margin:0;font-weight:var(--font-weight-regular);font-size:var(--font-size-44-120)'),('css/pages/work.css','font-size:var(--font-size-34-76)'),('css/pages/intro.css','.ih h1{font-size:var(--font-size-34-76)}'),('css/pages/contact.css','.ct h1{font-size:var(--font-size-34-80)}')]:
+for f,a,tok in [('css/pages/home.css','.hero h1{grid-column:1/span 9;margin:0;font-size:var(--font-size-40-116)','display'),
+ ('css/pages/intro.css','.ih h1{margin:0 auto;max-width:16ch;font-weight:var(--font-weight-regular);font-size:var(--font-size-42-76)','heading-1'),
+ ('css/pages/contact.css','.ct h1{margin:0;font-weight:var(--font-weight-regular);font-size:var(--font-size-42-80)','heading-1-wide'),
+ ('css/pages/work.css','.wkh h1{margin:0 auto;max-width:18ch;font-weight:var(--font-weight-regular);font-size:var(--font-size-34-76)','heading-1-compact'),
+ ('css/pages/intro.css','.ih h1{font-size:var(--font-size-34-76)}','heading-1-compact'),
+ ('css/pages/contact.css','.ct h1{font-size:var(--font-size-34-80)}',None)]:
     s=open(f).read();assert a in s,(f,a)
-    s=s.replace(a,a.replace('var(--font-size-44-120)','var(--text-display-size)').replace('var(--font-size-34-76)','var(--text-heading-1-size)').replace('var(--font-size-34-80)','var(--text-heading-1-wide-size)'),1);open(f,'w').write(s)
+    if tok: s=s.replace(a,re.sub(r'var\(--font-size-[0-9-]+\)(?!.*var\(--font-size)',f'var(--text-{tok}-size)',a),1)
+    open(f,'w').write(s)
 # card radius alias on card-like surfaces
 for f in glob.glob('css/**/*.css',recursive=True):
     if f.endswith('tokens.css'): continue

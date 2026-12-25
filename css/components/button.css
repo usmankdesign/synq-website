@@ -1,5 +1,5 @@
-/* Button: base + variants ink, wh (white), ol (outline on dark), sm. */
-.btn{display:inline-flex;align-items:center;gap:var(--space-10);height:var(--size-50);padding:0 var(--space-13-22);border-radius:var(--radius-18);border:var(--border-width-thin) solid var(--color-border-default);background:transparent;color:var(--color-text-primary);font:var(--font-weight-regular) var(--font-size-15p5)/1 var(--font-family-sans);letter-spacing:var(--letter-spacing-n0p015);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--duration-300) var(--ease-standard),border-color var(--duration-300),color var(--duration-300)}
+/* Button: base (outline) + variants .ink (solid black), .wh (white), .sm (compact, homepage). .dot = status dot child. */
+.btn{display:inline-flex;align-items:center;gap:var(--button-gap);height:var(--button-height);padding:0 var(--button-padding-x);border-radius:var(--button-radius);border:var(--border-width-thin) solid var(--color-border-default);background:transparent;color:var(--color-text-primary);font:var(--font-weight-regular) var(--text-button-size)/1 var(--font-family-sans);letter-spacing:var(--letter-spacing-n0p015);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--duration-300) var(--ease-standard),border-color var(--duration-300),color var(--duration-300)}
 .btn:hover{border-color:var(--color-border-strong)}
 .btn:hover .dot{transform:scale(1.6)}
 .btn.ink{background:var(--color-surface-inverse);border-color:var(--color-border-strong);color:var(--color-text-inverse)}

@@ -1,6 +1,6 @@
 /* Eyebrow label above section headings. Variants: dk (on dark). */
-.eb{margin-bottom:var(--space-13-18)!important}
-.eb{display:flex;align-items:center;gap:var(--space-10);margin:0 0 var(--space-18-28);font-size:var(--font-size-13-14p5);letter-spacing:var(--letter-spacing-n0p01);color:var(--color-text-secondary)}
+.eb{margin-bottom:var(--space-eyebrow-gap)!important}
+.eb{display:flex;align-items:center;gap:var(--space-10);margin:0 0 var(--space-18-28);font-size:var(--text-label-size);letter-spacing:var(--letter-spacing-n0p01);color:var(--color-text-secondary)}
 .eb i{display:none}
 .eb.dk{color:var(--color-white-a650)}
 .eb.dk i{box-shadow:none}

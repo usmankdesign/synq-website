@@ -1,4 +1,4 @@
-footer{background:var(--color-surface-inverse);color:var(--color-text-inverse);padding:var(--space-56-88) 0 var(--space-28);overflow:hidden}
+footer{background:var(--footer-bg);color:var(--footer-text);padding:var(--space-section-footer) 0 var(--space-28);overflow:hidden}
 .ftop{display:flex}
 .flogo img{display:block;height:var(--size-40);width:auto}
 .fb{align-items:center}
@@ -17,7 +17,7 @@ footer{background:var(--color-surface-inverse);color:var(--color-text-inverse);p
 .fai a:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:var(--focus-ring-offset-3)}
 .fbig{margin:var(--space-24-36) 0 0;font-size:var(--font-size-28-48-v3);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p05)}
 .floc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:var(--space-12-20);margin:var(--space-64-104) 0 var(--space-48-72)}
-.loc,.clp{border-radius:var(--radius-card);background:var(--color-white-a050);border:var(--border-width-thin) solid var(--color-white-a100);transition:background var(--duration-400) var(--ease-standard),border-color var(--duration-400) var(--ease-standard)}
+.loc,.clp{border-radius:var(--card-radius);background:var(--color-white-a050);border:var(--border-width-thin) solid var(--color-white-a100);transition:background var(--duration-400) var(--ease-standard),border-color var(--duration-400) var(--ease-standard)}
 .loc{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-22-32);padding:var(--space-18-24-v2) var(--space-20-26)}
 .loc:hover{background:var(--color-white-a080);border-color:var(--color-white-a200)}
 .lh{display:flex;align-items:center;gap:var(--space-8-12)}
