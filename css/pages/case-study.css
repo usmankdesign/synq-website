@@ -71,9 +71,8 @@
 .tq figcaption img{margin-left:auto;height:var(--size-20);width:auto;opacity:var(--opacity-0p9)}
 @media (max-width:480px){.tq figcaption{flex-wrap:wrap}.tq figcaption img{margin-left:0;flex-basis:100%;max-width:var(--size-120)}}
 .mw{padding-bottom:var(--space-section)}
-.mw .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-24-36)}
 .mw .hd h2{margin:0;font-weight:var(--font-weight-regular);font-size:var(--font-size-19);line-height:var(--line-height-1);letter-spacing:var(--letter-spacing-n0p05)}
 @media (max-width:1000px){.csh .g,.st .g{grid-template-columns:1fr}.toc{display:none}.res{grid-template-columns:1fr 1fr}.res li.k{grid-column:1/-1}}
-@media (max-width:620px){.res{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.cov .f{aspect-ratio:4/3}.mw .hd{flex-direction:column;align-items:flex-start}}
+@media (max-width:620px){.res{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.cov .f{aspect-ratio:4/3}}
 @media (max-width:480px){.sp li:not(.on) span{display:none}}
 .cta .btn.wh:hover{background:var(--color-accent);border-color:var(--color-accent)}
