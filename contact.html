@@ -38,6 +38,8 @@
 <link rel="stylesheet" href="css/components/link.css">
 <link rel="stylesheet" href="css/components/section-head.css">
 <link rel="stylesheet" href="css/components/card.css">
+<link rel="stylesheet" href="css/components/field.css">
+<link rel="stylesheet" href="css/components/choice.css">
 <link rel="stylesheet" href="css/pages/contact.css">
 <link rel="stylesheet" href="css/components/footer.css">
 </head>
@@ -81,10 +83,10 @@
 <div class="st st1">
 <h2 id="fm-h">Your details</h2>
 <div class="row">
-<div class="fd"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><span class="er">Add your name.</span></div>
-<div class="fd"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="er">Add a valid email.</span></div>
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><span class="field-error">Add your name.</span></div>
+<div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="field-error">Add a valid email.</span></div>
 </div>
-<div class="fd"><label for="f-site">Website <span class="op">(optional)</span></label><input id="f-site" name="website" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></div>
+<div class="field"><label for="f-site">Website <span class="field-optional">(optional)</span></label><input id="f-site" name="website" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></div>
 <div class="hp" aria-hidden="true"><label for="f-fax">Leave this empty</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>
 <button class="btn ink go" type="button" id="next">Continue<span class="dot" aria-hidden="true"></span></button>
 <p class="nt">We keep these details so we can reply, even if you stop here. <a class="link-inline" href="/privacy">Privacy policy</a></p>
@@ -92,13 +94,13 @@
 
 <div class="st st2">
 <h2>Your project</h2>
-<fieldset class="fd" id="svcf"><legend>What do you need?</legend><div class="chips"><label><input type="checkbox" name="services" value="Branding"><span>Branding</span></label><label><input type="checkbox" name="services" value="Website"><span>Website</span></label><label><input type="checkbox" name="services" value="Product design"><span>Product design</span></label><label><input type="checkbox" name="services" value="Custom development"><span>Custom development</span></label><label><input type="checkbox" name="services" value="Framer or Webflow"><span>Framer or Webflow</span></label><label><input type="checkbox" name="services" value="Motion and launch videos"><span>Motion and launch videos</span></label><label><input type="checkbox" name="services" value="Growth, SEO and AEO"><span>Growth, SEO and AEO</span></label></div><span class="er">Pick at least one.</span></fieldset>
+<fieldset class="field" id="svcf"><legend>What do you need?</legend><div class="choice-group"><label><input type="checkbox" name="services" value="Branding"><span>Branding</span></label><label><input type="checkbox" name="services" value="Website"><span>Website</span></label><label><input type="checkbox" name="services" value="Product design"><span>Product design</span></label><label><input type="checkbox" name="services" value="Custom development"><span>Custom development</span></label><label><input type="checkbox" name="services" value="Framer or Webflow"><span>Framer or Webflow</span></label><label><input type="checkbox" name="services" value="Motion and launch videos"><span>Motion and launch videos</span></label><label><input type="checkbox" name="services" value="Growth, SEO and AEO"><span>Growth, SEO and AEO</span></label></div><span class="field-error">Pick at least one.</span></fieldset>
 <div class="row">
-<div class="fd"><label for="f-budget">Budget</label><select id="f-budget" name="budget" required><option value="">Choose one</option><option value="Under $10k">Under $10k</option><option value="$10k to $25k">$10k to $25k</option><option value="$25k to $50k">$25k to $50k</option><option value="$50k+">$50k+</option><option value="Monthly plan">Monthly plan</option><option value="Not sure yet">Not sure yet</option></select><span class="er">Choose an option.</span></div>
-<div class="fd"><label for="f-timeline">When do you want to start? <span class=op>(optional)</span></label><select id="f-timeline" name="timeline"><option value="">Choose one</option><option value="As soon as possible">As soon as possible</option><option value="Within a month">Within a month</option><option value="In 1 to 3 months">In 1 to 3 months</option><option value="Just exploring">Just exploring</option></select><span class="er">Choose an option.</span></div>
+<div class="field"><label for="f-budget">Budget</label><select id="f-budget" name="budget" required><option value="">Choose one</option><option value="Under $10k">Under $10k</option><option value="$10k to $25k">$10k to $25k</option><option value="$25k to $50k">$25k to $50k</option><option value="$50k+">$50k+</option><option value="Monthly plan">Monthly plan</option><option value="Not sure yet">Not sure yet</option></select><span class="field-error">Choose an option.</span></div>
+<div class="field"><label for="f-timeline">When do you want to start? <span class=op>(optional)</span></label><select id="f-timeline" name="timeline"><option value="">Choose one</option><option value="As soon as possible">As soon as possible</option><option value="Within a month">Within a month</option><option value="In 1 to 3 months">In 1 to 3 months</option><option value="Just exploring">Just exploring</option></select><span class="field-error">Choose an option.</span></div>
 </div>
-<div class="fd"><label for="f-msg">What are you building? <span class="op">(optional)</span></label><textarea id="f-msg" name="message" rows="4" placeholder="A few lines on the product, the goal and any links."></textarea></div>
-<div class="fd"><label for="f-heard">How did you hear about us? <span class=op>(optional)</span></label><select id="f-heard" name="heard"><option value="">Choose one</option><option value="Google or another search engine">Google or another search engine</option><option value="ChatGPT, Claude or another AI assistant">ChatGPT, Claude or another AI assistant</option><option value="LinkedIn">LinkedIn</option><option value="X">X</option><option value="Clutch">Clutch</option><option value="A referral or somewhere else">A referral or somewhere else</option></select><span class="er">Choose an option.</span></div>
+<div class="field"><label for="f-msg">What are you building? <span class="field-optional">(optional)</span></label><textarea id="f-msg" name="message" rows="4" placeholder="A few lines on the product, the goal and any links."></textarea></div>
+<div class="field"><label for="f-heard">How did you hear about us? <span class=op>(optional)</span></label><select id="f-heard" name="heard"><option value="">Choose one</option><option value="Google or another search engine">Google or another search engine</option><option value="ChatGPT, Claude or another AI assistant">ChatGPT, Claude or another AI assistant</option><option value="LinkedIn">LinkedIn</option><option value="X">X</option><option value="Clutch">Clutch</option><option value="A referral or somewhere else">A referral or somewhere else</option></select><span class="field-error">Choose an option.</span></div>
 <div class="nv"><button class="btn" type="button" id="back">Back</button><button class="btn ink go" type="submit" id="send">Send project details<span class="dot" aria-hidden="true"></span></button></div>
 <p class="nt">We reply within 1 business day.</p>
 </div>

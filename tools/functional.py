@@ -31,7 +31,7 @@ def run(site):
         c.close()
         c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
         R['work:filter']=pg.evaluate("[...document.querySelectorAll('.wc')].filter(c=>!c.hidden).length");c.close()
-        c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad').length")
+        c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")
         pg.click('#qn');R['contact:quote']=pg.evaluate("[...document.querySelectorAll('#qv figure')].findIndex(f=>f.classList.contains('on'))");c.close()
