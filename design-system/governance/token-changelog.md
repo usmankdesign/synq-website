@@ -2,6 +2,14 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 7.0.0 · 2026-12-26
+
+**Renamed to the tone grid** (`tools/tone_grid.py`), value nudged to the tone it names: black `a030`→`ink-975`, `a060`→`ink-950`, `a120`→`ink-900`, `a200`→`ink-800`, `a300`→`ink-750`, `a550`→`ink-450`, `a700`→`ink-350`, `a900`→`ink-100`; white `a080`→`chalk-075`, `a150`→`chalk-150`, `a350`→`chalk-400`, `a500`→`chalk-550`, `a700`→`chalk-750`, `a800`→`glass-80`, `a900`→`glass-90`; `gray-50`→`mist`, `gray-100`→`gray-925` (`#e9e9e9`), `gray-950`→`gray-050`; yellow `300-a200`→`yellow-a20`, `a550`→`yellow-a60`, `a700`→`yellow-a70`.
+
+**Added, semantic (composition):** `--stack-gap`, `-sm`, `-lg`, `-xl`, `--cluster-gap`, `-lg`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space`, `-compact`. **Component:** `--page-header-actions-gap`.
+
+**Lint:** the tone-grid rule replaces the palette spacing rule.
+
 ## 6.0.0 · 2026-12-25
 
 **Colour curated** (`tools/curate_color.py`): 40 colour primitives to 26, 49 roles to 44.

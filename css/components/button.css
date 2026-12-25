@@ -1,3 +1,4 @@
+@layer components {
 .button{display:inline-flex;align-items:center;gap:var(--button-gap);height:var(--button-height);padding:0 var(--button-padding-x);border-radius:var(--button-radius);border:var(--border-width-thin) solid var(--color-border-default);background:transparent;color:var(--color-text-primary);font:var(--font-weight-regular) var(--text-button-size)/1 var(--font-family-sans);letter-spacing:var(--letter-spacing-n0p02);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--motion-base) var(--motion-ease),border-color var(--motion-base),color var(--motion-base)}
 .button:hover{border-color:var(--color-border-strong)}
 .button:hover .status-dot{transform:scale(1.6)}
@@ -13,3 +14,4 @@
 .button.is-loading::after{content:"";position:absolute;left:50%;top:50%;width:var(--button-spinner-size);height:var(--button-spinner-size);margin:calc(-.5 * var(--button-spinner-size)) 0 0 calc(-.5 * var(--button-spinner-size));box-sizing:border-box;border:var(--border-width-thick) solid var(--button-spinner-color);border-right-color:transparent;border-radius:var(--radius-round);animation:button-spin var(--motion-spin) var(--motion-ease-linear) infinite}
 @keyframes button-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.button.is-loading::after{animation-duration:calc(var(--motion-spin) * 3)}}
+}

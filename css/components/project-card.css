@@ -1,3 +1,4 @@
+@layer components {
 .project-list{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16);list-style:none;margin:0;padding:0}
 .project-card{display:flex;flex-direction:column;border-radius:var(--card-radius);background:var(--color-surface-muted);padding:var(--space-8-10);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
 .project-card[hidden]{display:none}
@@ -29,3 +30,4 @@
 @media (max-width:1080px){.project-list{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:620px){.project-list{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.project-card,.project-card .project-card-media img.project-card-image{transition:none}}
+}

@@ -1,6 +1,7 @@
 /* Field: label, control and error message for forms. Markup: <div class="field"><label for=id>Label <span class="field-optional">(optional)</span></label>
    <input id=id> <span class="field-error">Message</span></div>. Add .is-invalid to the field to show the error.
    Group related options in <fieldset class="field"> with a <legend>. Controls: input, select, textarea. */
+@layer components {
 .field{display:grid;gap:var(--space-8);margin-bottom:var(--space-12-16)}
 .field label,.field legend{font-size:var(--font-size-2);color:var(--color-text-primary)}
 .field .field-optional{color:var(--color-text-tertiary)}
@@ -24,3 +25,4 @@ fieldset.field legend{margin-bottom:var(--space-10);padding:0}
 .field.is-valid input,.field.is-valid select,.field.is-valid textarea{border-color:var(--color-border-strong)}
 .field input:disabled,.field select:disabled,.field textarea:disabled{background-color:var(--field-disabled-bg);border-color:transparent;color:var(--color-text-disabled);cursor:not-allowed}
 .field.is-disabled label,.field.is-disabled legend{color:var(--color-text-tertiary)}
+}

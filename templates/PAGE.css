@@ -1,9 +1,5 @@
-/* Page layout only. Every value is a token from css/tokens.css; run tools/lint_tokens.py. */
-.pg-head .page-header-title{max-width:var(--measure-title-md)}
-.pg{padding:var(--space-section) 0}
-.pg-grid{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
-.pg-grid .card{display:flex;flex-direction:column;gap:var(--space-10)}
-@media (max-width:900px){.pg-grid{grid-template-columns:1fr}}
-.pg-grid .tag-list{margin-bottom:var(--space-14-24)}
-.pg-grid .card--inverse p{color:var(--color-text-inverse-secondary)}
-.pg-grid .card .link{align-self:flex-start}
+/* Optional page CSS: only what composition primitives cannot express. Lives in @layer pages.
+   Every value is a token from css/tokens.css; run tools/lint_tokens.py.
+   Tune a primitive by its custom property instead of new rules, e.g. .pg-cards{--grid-auto-min:var(--size-240)} */
+@layer pages {
+}

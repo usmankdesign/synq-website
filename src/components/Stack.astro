@@ -1,0 +1,7 @@
+---
+// Stack: children in a column with one even gap. gap: sm | md | lg | xl. See design-system/components/composition.md.
+interface Props { as?: string; gap?: 'sm' | 'md' | 'lg' | 'xl'; class?: string }
+const { as: Tag = 'div', gap = 'md', class: extra } = Astro.props;
+const cls = ['stack', gap !== 'md' && `stack--${gap}`, extra].filter(Boolean).join(' ');
+---
+<Tag class={cls}><slot /></Tag>

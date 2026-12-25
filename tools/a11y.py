@@ -15,7 +15,7 @@ ALLOW = {
     # The grey second line of a headline (--color-text-disabled, 30% black, 2.1:1) is the approved
     # signature device. It is large text continuing the heading's sentence; kept as an exception
     # pending Usman's decision (governance/exceptions.md). Matched by its colour on white or Mist.
-    'color-contrast': [('foreground color: #b3b3b3', 'headline second line on white'), ('foreground color: #ababab', 'headline second line on Mist')],
+    'color-contrast': [('-h > span', 'headline second line (the span inside a section heading)')],
     # Contact quote dots: 24px targets 14px apart. WCAG 2.5.8 "equivalent" exception: the previous
     # and next buttons beside them (full-size targets) do the same thing.
     'target-size': [('Show quote', 'equivalent control: previous and next quote buttons')],

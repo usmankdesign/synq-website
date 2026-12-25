@@ -1,3 +1,4 @@
+@layer components {
 .toggle{position:relative;display:block;flex:none;width:var(--toggle-size);height:var(--toggle-size);border-radius:var(--toggle-radius);background:transparent;box-shadow:var(--ring-control);transition:transform var(--motion-moderate) var(--motion-ease),background var(--motion-base),box-shadow var(--motion-base)}
 .toggle i{position:absolute;left:50%;top:50%;width:var(--toggle-icon);height:var(--toggle-bar);margin:calc(var(--toggle-bar) / -2) 0 0 calc(var(--toggle-icon) / -2);border-radius:var(--radius-2);background:var(--color-surface-inverse);transition:background var(--motion-base)}
 .toggle i:last-child{transform:rotate(90deg)}
@@ -6,3 +7,4 @@
 .toggle-host.is-open .toggle,.toggle-host.is-open:hover .toggle{transform:rotate(45deg);background:var(--color-surface-inverse);box-shadow:var(--ring-control-active)}
 .toggle-host.is-open .toggle i{background:var(--color-surface-raised)}
 @media (prefers-reduced-motion:reduce){.toggle,.toggle i{transition:none}}
+}

@@ -126,6 +126,34 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 """, '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:44px">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
  '<div class="section-head section-head--center" style="margin-bottom:0"><p class="eyebrow"><i aria-hidden="true"></i>Testimonials</p><h2 class="section-title" style="font-size:36px">Founder success stories</h2><p>What founders raised, launched and grew after working with Synq.</p></div>')
 
+comp('Composition', 'Layout', 470, """
+# Composition
+Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
+
+**Primitives**
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--inverse` (black).
+- `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
+- `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
+- `.row`: one row, vertically centred, no wrap (an icon and its label).
+- `.grid-auto` (`<AutoGrid>`): equal columns that fill the row, each at least `--grid-auto-min` (300px); collapses without media queries.
+- `.switcher` (`<Switcher>`): a row of equal parts that becomes a column when its container is narrower than `--switcher-threshold` (640px).
+- `.flow`: vertical rhythm for running text.
+- `.container` and `.grid` (12 columns) for page width and the column grid.
+
+**Tokens** `--stack-gap*`, `--cluster-gap*`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space*`.
+
+**Tune, don't add** `.case-list{--grid-auto-min:var(--size-240)}` or `<Stack style="--stack-gap:var(--space-24)">`. A layout needed on two pages becomes a primitive or a component, never copied page CSS.
+
+**Cascade** primitives live in `@layer composition`: below components and pages, so a component's own layout always wins. See implementation.md, "How the CSS is built".
+
+""", '<div class="stack stack--lg">'
+ '<div class="cluster"><span class="tag tag--soft">Brand</span><span class="tag">Webflow</span><span class="tag">Fintech</span><a class="button button--primary button--sm" href="#">Book a call</a></div>'
+ '<div class="grid-auto" style="--grid-auto-min:200px"><article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">Stack in a card</h3><p class="text-body-sm text-secondary">One even gap between children.</p></div></article>'
+ '<article class="card card--inverse"><div class="stack stack--sm"><h3 class="text-heading-5">Auto grid</h3><p class="text-body-sm">Columns fill the row and collapse by themselves.</p></div></article>'
+ '<article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">No media queries</h3><p class="text-body-sm text-secondary">Narrow the frame to see it wrap.</p></div></article></div>'
+ '<div class="switcher" style="--switcher-threshold:520px"><div class="card card--sm">Switcher part one</div><div class="card card--sm">Part two</div></div>'
+ '</div>')
+
 comp('Card', 'Layout', 200, """
 # Card
 The rounded surface everything sits on: Mist by default, 26px corners.
@@ -275,6 +303,7 @@ A11Y = {
  'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
  'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
+ 'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',
  'Footer': 'Link columns are `<nav>` landmarks with `aria-label`s. The live clocks use `aria-live="off"` so they do not announce every minute. Social and AI links have names ("Synq on LinkedIn", "Ask Claude about Synq").',

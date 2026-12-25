@@ -52,6 +52,22 @@ The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration c
 | Greys | 5 to 3: `#eeeeee` and `#e9e9e9` to `#ebebeb`; `#0d0d0d` to `#111` | None visible |
 | Roles | 49 to 44: two glass levels, two dark-border levels, two dot colours and the code and media surfaces merged; the unused header overlay role removed | As above |
 
+## Standardised in 7.0.0: tone grid
+
+Each neutral moved to the exact tone its name states. Largest pixel change 10/255; no size changed on any page or width.
+
+| Token | Was | Now |
+|---|---|---|
+| tertiary text `ink-450` | 55% black | 58.3% |
+| secondary text `ink-350` | 70% | 67.7% |
+| grey headline line, disabled `ink-750` | 30% | 27.6% |
+| borders, ornament `ink-900` | 12% | 11.2% |
+| dots, strong ornament `ink-800` | 20% | 22.2% |
+| inverse strong border `chalk-400` | 35% white | 37% |
+| inverse tertiary `chalk-550` | 50% white | 51.6% |
+| accent soft `yellow-a60` | 55% yellow | 60% |
+| placeholder `gray-925` | `#ebebeb` | `#e9e9e9` |
+
 ## Accessibility exceptions
 
 | Where | Rule | Why it stays |

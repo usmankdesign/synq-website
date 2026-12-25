@@ -1,3 +1,4 @@
+@layer components {
 .trust{display:flex;align-items:center;gap:var(--space-24-44);border-top:var(--border-width-thin) solid var(--color-border-default);padding:var(--space-20) var(--space-20-32)}
 .trust .trust-label{flex:none;display:flex;align-items:center;gap:var(--space-10);font-size:var(--font-size-2);color:var(--color-text-secondary)}
 .trust .trust-label i{width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--shadow-ring-4)}
@@ -19,3 +20,4 @@
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.trust-marquee ul{animation:none;flex-wrap:wrap;width:auto}.trust-marquee ul li[aria-hidden]{display:none}}
 @keyframes mq{to{transform:translateX(-50%)}}
+}

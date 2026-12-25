@@ -1,5 +1,6 @@
 /* Choice group: selectable chips for multi-choice questions. Markup: <div class="choice-group"><label>
    <input type="checkbox" name=n value=v><span>Label</span></label>...</div>. Checked: black chip with a yellow dot. */
+@layer components {
 .choice-group{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .choice-group label{position:relative}
 .choice-group input{position:absolute;opacity:var(--opacity-0);width:var(--size-1);height:var(--size-1)}
@@ -12,3 +13,4 @@
 /* Disabled: the disabled attribute on the input. */
 .choice-group input:disabled+span{opacity:var(--opacity-disabled);cursor:not-allowed}
 .choice-group input:disabled+span:hover{background:var(--color-surface-raised)}
+}

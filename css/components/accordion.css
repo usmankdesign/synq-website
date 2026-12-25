@@ -1,3 +1,4 @@
+@layer components {
 .accordion-list{display:flex;flex-direction:column;gap:var(--accordion-gap)}
 .accordion{border-radius:var(--accordion-radius);background:var(--accordion-bg);padding:0 var(--accordion-padding-x);transition:background var(--motion-base)}
 .accordion:hover{background:var(--color-surface-muted-hover)}
@@ -8,3 +9,4 @@
 .accordion-panel>div{overflow:hidden}
 .accordion-panel p{margin:0 0 var(--space-14-24);max-width:var(--measure-2xl);font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
 @media (prefers-reduced-motion:reduce){.accordion,.accordion-panel{transition:none}}
+}

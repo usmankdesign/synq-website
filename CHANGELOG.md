@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 7.0.0 · 2026-12-26
+
+Colour on a scale, a CSS architecture for every future page, and a site ready for production.
+
+- **Tone grid for colour.** Neutrals now sit on a grid like 4px spacing: each step is named by the tone it renders (CIE L*, 0 black to 100 white) in steps of 5. `ink-NNN` is black alpha on white, `chalk-NNN` white alpha on black, `gray-NNN` opaque grey; glass and yellow tints use opacity in tens. Contrast is readable from the names: a tone distance of 55 passes AA text, 40 passes large text and UI. `--color-gray-50` is now `--color-mist`. The lint fails on any step off the grid.
+- **Cascade layers.** Every stylesheet sits in `@layer tokens, base, composition, components, pages, utilities` (CUBE CSS). Later layers win whatever the specificity.
+- **Composition primitives.** `.section`, `.stack`, `.cluster`, `.row`, `.grid-auto`, `.switcher`, `.flow` with tokens, and Astro components `<Section>`, `<Stack>`, `<Cluster>`, `<AutoGrid>`, `<Switcher>`. New pages are composed from these and need no page CSS; the template and 404 page are built that way.
+- **Utilities layer** for `.sr-only` and text colour helpers.
+- **Production.** 404 page, favicon, touch icon, Open Graph image, `robots.txt`, `sitemap.xml`, security and cache headers (`_headers`), redirects. The case-study canonical URL now matches the served file (`/case-compound`).
+- Visual change on existing pages: at most 4% on any pixel (10/255); no layout change.
+
 ## 6.0.0 · 2026-12-25
 
 Colour, curated the way mature systems do it: every step has a job.

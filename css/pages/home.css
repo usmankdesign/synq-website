@@ -1,3 +1,4 @@
+@layer pages {
 .hero{padding:var(--space-48-80) 0 0}
 .hero .top{align-items:end}
 .hero h1{grid-column:1/span 9;margin:0;font-size:var(--text-display-size);line-height:var(--line-height-0p92);letter-spacing:var(--letter-spacing-n0p06)}
@@ -398,3 +399,4 @@
 @media (max-width:620px){.ct{grid-template-columns:var(--comparison-columns-compact);min-width:var(--size-640)!important}.ctw::after{content:"Swipe to compare";display:block;padding-top:var(--space-14);font-size:var(--font-size-1);color:var(--color-text-tertiary)}}
 @media (prefers-reduced-motion:reduce){.hero h1 span i{transform:none}}
 @media (max-width:760px){.more{flex-direction:column;align-items:flex-start}}
+}

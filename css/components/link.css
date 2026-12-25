@@ -1,6 +1,7 @@
 /* Links. .link: standalone call-to-action text with a 1px underline that retracts on hover
    ("Read the case study"). .link-inline: a link inside a sentence, native underline.
    Both turn Dark Gold on hover (the button hover colour); add .link--inverse on dark surfaces (yellow). */
+@layer components {
 .link{color:var(--color-link);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% var(--border-width-thin) no-repeat;padding-bottom:var(--space-2);transition:color var(--motion-base) var(--motion-ease),background-size var(--motion-slow) var(--motion-ease)}
 .link:hover{color:var(--color-link-hover);background-size:0 var(--border-width-thin);background-position:100% 100%}
 .link-inline{color:var(--color-link);text-underline-offset:var(--underline-offset-4);transition:color var(--motion-base) var(--motion-ease)}
@@ -10,3 +11,4 @@
 /* Disabled: aria-disabled="true" and no href, for a link whose destination is not available yet. */
 .link[aria-disabled="true"],.link-inline[aria-disabled="true"]{color:var(--color-text-disabled);pointer-events:none;cursor:default}
 .link[aria-disabled="true"]{background-size:0 var(--border-width-thin)}
+}

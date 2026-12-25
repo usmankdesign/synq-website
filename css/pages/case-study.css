@@ -1,3 +1,4 @@
+@layer pages {
 .crumb{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-28-44);padding:0;list-style:none;font-size:var(--font-size-3);color:var(--color-text-tertiary)}
 .crumb a{color:var(--color-text-secondary);text-decoration:none;transition:color var(--motion-fast)}
 .crumb a:hover{color:var(--color-text-accent-strong)}
@@ -75,3 +76,4 @@
 @media (max-width:620px){.res{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.cov .f{aspect-ratio:4/3}}
 @media (max-width:480px){.sp li:not(.is-active) span{display:none}}
 .cta .button.button--inverse:hover{background:var(--color-accent);border-color:var(--color-accent)}
+}

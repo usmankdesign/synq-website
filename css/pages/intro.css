@@ -1,3 +1,4 @@
+@layer pages {
 .ih .pv{position:relative;width:var(--size-60);height:var(--size-60);margin:0 auto var(--space-16-24)}
 .ih .pv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-18)}
 .ih .pv .li{position:absolute;left:50%;bottom:var(--offset-n10);transform:translateX(-50%);display:grid;place-items:center;width:var(--size-28);height:var(--size-28);border-radius:var(--radius-12);background:var(--color-surface-inverse);color:var(--color-text-inverse);border:var(--border-width-heavy) solid var(--color-border-inverse);box-sizing:border-box;transition:background var(--motion-base) var(--motion-ease),color var(--motion-base) var(--motion-ease)}
@@ -37,3 +38,4 @@
 .ex .c.card--highlight p{color:var(--color-text-inverse-secondary)}
 @media (max-width:760px){.ex .cs{grid-template-columns:1fr}.ex .c{min-height:0}.itr .trust{flex-direction:column;align-items:flex-start;gap:var(--space-12-16)}.itr .trust-marquee{width:100%}}
 .ih h1{font-size:var(--text-heading-1-compact-size)}
+}

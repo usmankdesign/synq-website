@@ -1,16 +1,22 @@
 ---
-// New page template. Copy to src/pages/<name>.astro and templates/PAGE.css to css/pages/<name>.css,
-// then follow "Building a new page" in design-system/implementation.md.
+// New page template. Copy to src/pages/<name>.astro. Most pages need no page CSS:
+// they are composed from Section, Stack, Cluster, AutoGrid and Switcher plus components.
+// Only if the composition needs something these cannot express, copy templates/PAGE.css to css/pages/<name>.css
+// and add css="pages/<name>" to <Page>. Follow "Building a new page" in design-system/implementation.md.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AutoGrid from '../components/AutoGrid.astro';
 import Card from '../components/Card.astro';
 import Tag from '../components/Tag.astro';
 import TextLink from '../components/TextLink.astro';
 import Cta from '../components/Cta.astro';
 ---
-<Page css="pages/PAGE" pageHeader>
+<Page pageHeader>
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -24,19 +30,21 @@ import Cta from '../components/Cta.astro';
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 </Fragment>
 
-<PageHeader class="pg-head" variant="center" labelledby="pg-h">
+<PageHeader variant="center" labelledby="pg-h">
 <Eyebrow marker={false}>Eyebrow in sentence case</Eyebrow>
 <h1 class="page-header-title text-heading-1" id="pg-h">Page title in sentence case.</h1>
 <p class="page-header-lede">One or two sentences that say what this page gives the reader.</p>
 </PageHeader>
 
-<section class="pg" aria-labelledby="pg-s1"><div class="container">
+<Section labelledby="pg-s1">
+<Stack gap="xl">
 <SectionHead layout="between" eyebrow="Section eyebrow" title="Section heading." titleGrey="Its consequence in grey." lede="One or two sentences that frame the section." id="pg-s1" />
-<div class="pg-grid">
-<Card><div class="tag-list"><Tag tone="soft">Category</Tag><Tag>Detail</Tag></div><h3 class="text-heading-5">Card title</h3><p class="text-body-sm text-secondary">Card description in one or two lines.</p><TextLink href="#">Read more</TextLink></Card>
-<Card tone="inverse"><h3 class="text-heading-5">Card on black</h3><p class="text-body-sm">Use one inverse card per row at most.</p></Card>
-<Card><h3 class="text-heading-5">Third card</h3><p class="text-body-sm text-secondary">Cards sit on a 12-column grid.</p></Card>
-</div>
-</div></section>
+<AutoGrid>
+<Card><Stack gap="sm"><Cluster><Tag tone="soft">Category</Tag><Tag>Detail</Tag></Cluster><h3 class="text-heading-5">Card title</h3><p class="text-body-sm text-secondary">Card description in one or two lines.</p><div><TextLink href="#">Read more</TextLink></div></Stack></Card>
+<Card tone="inverse"><Stack gap="sm"><h3 class="text-heading-5">Card on black</h3><p class="text-body-sm">Use one inverse card per row at most.</p></Stack></Card>
+<Card><Stack gap="sm"><h3 class="text-heading-5">Third card</h3><p class="text-body-sm text-secondary">Columns collapse by themselves when cards no longer fit.</p></Stack></Card>
+</AutoGrid>
+</Stack>
+</Section>
 <Cta />
 </Page>

@@ -1,0 +1,41 @@
+/* Composition: layout primitives. They arrange components; they never style them.
+   Every page is composed from these plus components, so page CSS is rarely needed.
+   Spacing is set by a custom property, so a context can tune it without a new class:
+     <div class="stack" style="--stack-gap:var(--space-24)">  (in markup)  or  .x{--stack-gap:...}  (in page CSS)
+
+   .section     one page band: vertical rhythm. --compact, --flush-top, --flush-bottom, --inverse (black)
+   .stack       children in a column with even gaps.  --sm, --lg, --xl
+   .cluster     children in a wrapping row (tags, buttons, meta).  --lg, --between, --center, --end, --start (top-aligned)
+   .row         children in one row, vertically centred, no wrap (an icon and its label)
+   .grid-auto   equal columns that fill the row, each at least --grid-auto-min (cards)
+   .switcher    a row that becomes a column below --switcher-threshold, with no media query
+   .flow        vertical rhythm for running text (margins between siblings)
+   .container and .grid (the 12-column grid) live in layout.css. */
+@layer composition {
+.section{padding-block:var(--section-space)}
+.section--compact{padding-block:var(--section-space-compact)}
+.section--flush-top{padding-top:0}
+.section--flush-bottom{padding-bottom:0}
+.section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+
+.stack{display:flex;flex-direction:column;gap:var(--stack-gap)}
+.stack--sm{--stack-gap:var(--stack-gap-sm)}
+.stack--lg{--stack-gap:var(--stack-gap-lg)}
+.stack--xl{--stack-gap:var(--stack-gap-xl)}
+
+.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap)}
+.cluster--lg{--cluster-gap:var(--cluster-gap-lg)}
+.cluster--between{justify-content:space-between}
+.cluster--start{align-items:flex-start}
+.cluster--center{justify-content:center}
+.cluster--end{justify-content:flex-end}
+
+.row{display:flex;align-items:center;gap:var(--row-gap)}
+
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--grid-auto-min),100%),1fr));gap:var(--grid-auto-gap)}
+
+.switcher{display:flex;flex-wrap:wrap;gap:var(--switcher-gap)}
+.switcher>*{flex-grow:1;flex-basis:calc((var(--switcher-threshold) - 100%) * 999)}
+
+.flow>*+*{margin-block-start:var(--flow-space)}
+}

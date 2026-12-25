@@ -37,13 +37,34 @@ design-system/          this documentation
 
 `tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card), badge, tag, toggle, accordion, link, section-head, card, field, choice, page-header → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. `src/layouts/Page.astro` writes the links in this order; a page passes its stylesheet (`css`) and switches (`projectCard`, `pageHeader`, `cta`). Components never depend on a page file. A page file may only refine components inside that page's own sections.
 
+## How the CSS is built
+
+The site follows CUBE CSS (Composition, Utility, Block, Exception) in native cascade layers, declared once at the top of `css/tokens.css`:
+
+```css
+@layer tokens, base, composition, components, pages, utilities;
+```
+
+| Layer | Files | Holds |
+|---|---|---|
+| `tokens` | `tokens.css` | custom properties only |
+| `base` | `base.css`, `motion.css` | reset, elements, focus, reduced motion |
+| `composition` | `layout.css`, `composition.css` | `.container`, `.grid`, `.section`, `.stack`, `.cluster`, `.row`, `.grid-auto`, `.switcher`, `.flow` |
+| `components` | `components/*.css` | every block (`.button`, `.card`, `.project-card`...) |
+| `pages` | `pages/*.css` | page compositions that the primitives cannot express |
+| `utilities` | `utilities.css` | single-purpose helpers (`.sr-only`, `.text-secondary`) |
+
+A later layer always wins over an earlier one whatever the selector's specificity, so a page can place a component and a utility can override both without specificity tricks. Exceptions (one state or variant of a block) are `block--modifier` and `is-state` classes inside the block's own file. Every stylesheet is wrapped by `tools/apply_layers.py`; a new file gets its layer from its folder. Inside layers `!important` reverses (an earlier layer's `!important` wins), which is one more reason not to add any.
+
+The primitives are tokenised and tuned by custom property, not by new classes: `.case-list{--grid-auto-min:var(--size-240)}`. Spec: [components/composition.md](components/composition.md).
+
 ## Building a new page
 
-1. Copy `templates/page.astro` to `src/pages/<name>.astro` and `templates/PAGE.css` to `css/pages/<name>.css`. Set `css="pages/<name>"`, the title, description and canonical URL in the head slot, and `current` if the page belongs to a nav item.
+1. Copy `templates/page.astro` to `src/pages/<name>.astro`. Set the title, description and canonical URL in the head slot, and `current` if the page belongs to a nav item. Add the URL to `public/sitemap.xml`.
 2. The layout supplies the top bar, header, mobile nav and footer; never copy them. End with `<Cta />` unless the page is itself the call to action.
 3. Open with `<PageHeader>` (`variant="center"` for a standalone header, `"tall"` when content follows inside it). Set the title size with a heading role and its width with `--measure-title-*`.
-4. Compose the rest from components: `<SectionHead>` to open each section, `<Card>`, `<Button>`, `<TextLink>`, `<Tag>`, `<Eyebrow>`, `<Icon>`, `<ProjectCard>`, and the class-based components (accordion, field, choice group, text styles) as in their specs.
-5. Page CSS may only lay things out, with tokens: grid templates (`--grid-cols-*`, `--grid-split-*`), containers (`--container-*`), measures (`--measure-*`), gaps (`--space-*`). A pattern needed twice becomes a component: an Astro component in `src/components/`, its stylesheet in `css/components/` with component tokens, a spec and a Claude design system card.
+4. Compose every section with `<Section>` and the layout primitives (`<Stack>`, `<Cluster>`, `<AutoGrid>`, `<Switcher>`, `.grid` with `--grid-cols-*`), and fill them with components: `<SectionHead>`, `<Card>`, `<Button>`, `<TextLink>`, `<Tag>`, `<Eyebrow>`, `<Icon>`, `<ProjectCard>`, and the class-based components (accordion, field, choice group, text styles) as in their specs.
+5. Most pages need no page CSS. Only when the composition needs something the primitives cannot express, copy `templates/PAGE.css` to `css/pages/<name>.css`, add `css="pages/<name>"` to `<Page>` and lay things out there with tokens. A pattern needed twice becomes a primitive or a component: an Astro component in `src/components/`, its stylesheet in `css/components/` with component tokens, a spec and a Claude design system card.
 6. Add the page to `PAGES` in `tools/snap.py` and `tools/a11y.py` (and to `functional.py` and `states.py` if it has behaviour), then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
 
 ## Class names
@@ -52,7 +73,7 @@ One convention for every component: `block` (`.project-card`), `block-element` (
 
 ## Writing CSS
 
-- Use tokens for every value: component tokens inside components, semantic tokens on pages, primitives only when no role fits. A literal colour, size, space, radius, shadow, duration, easing, line length or grid template in `css/` is a bug, and so is a palette colour (`--color-black-a120`) outside `tokens.css`: use a role (`--color-ornament`). `tools/lint_tokens.py` catches both.
+- Use tokens for every value: component tokens inside components, semantic tokens on pages, primitives only when no role fits. A literal colour, size, space, radius, shadow, duration, easing, line length or grid template in `css/` is a bug, and so is a palette colour (`--color-ink-900`) outside `tokens.css`: use a role (`--color-ornament`). `tools/lint_tokens.py` catches both.
 - Pick the highest layer that fits: component token, then semantic, then primitive.
 - Keep selectors shallow: one class, or a class plus a child. Avoid IDs for styling (the only ID hooks are for scripts).
 - Use `!important` only where listed in `governance/exceptions.md` (reduced motion, section rhythm and eyebrow locks, mobile nav, a card hover). Do not add new ones.

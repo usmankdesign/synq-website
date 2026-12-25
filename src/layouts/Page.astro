@@ -18,8 +18,8 @@ interface Props {
   cta?: boolean;               // the page ends with the CTA section (default true)
 }
 const { css, js, home = false, current, currentAria = true, bookHref = 'intro.html', projectCard = false, pageHeader = false, cta = true } = Astro.props;
-const order = ["tokens", "base", "layout", "motion", "components/topbar", "components/header", "components/button", "components/eyebrow", "components/typography", "components/trust", "?components/project-card", "components/badge", "components/tag", "components/toggle", "components/accordion", "components/link", "components/section-head", "components/card", "components/field", "components/choice", "?components/page-header", "@page", "?components/cta", "components/footer"];
-const sheets = order.flatMap(s => s === '@page' ? [css] : s === '?components/project-card' ? (projectCard ? ['components/project-card'] : [])
+const order = ["tokens", "base", "layout", "composition", "motion", "components/topbar", "components/header", "components/button", "components/eyebrow", "components/typography", "components/trust", "?components/project-card", "components/badge", "components/tag", "components/toggle", "components/accordion", "components/link", "components/section-head", "components/card", "components/field", "components/choice", "?components/page-header", "@page", "?components/cta", "components/footer", "utilities"];
+const sheets = order.flatMap(s => s === '@page' ? (css ? [css] : []) : s === '?components/project-card' ? (projectCard ? ['components/project-card'] : [])
   : s === '?components/page-header' ? (pageHeader ? ['components/page-header'] : [])
   : s === '?components/cta' ? (cta ? ['components/cta'] : []) : [s]);
 const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<symbol id=\"ne\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M6 4.5h5.5V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"pl\" viewBox=\"0 0 16 16\"><path d=\"M8 3v10M3 8h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"mk\" viewBox=\"0 0 32 32\"><rect x=\"2\" y=\"2\" width=\"13\" height=\"28\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"2\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"17\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\" opacity=\".4\"/></symbol>\n</defs></svg>";
@@ -28,6 +28,8 @@ const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-h
 <html lang="en">
 <head>
 <slot name="head" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {sheets.map(s => <link rel="stylesheet" href={`css/${s}.css`}>)}
 </head>
 <body>

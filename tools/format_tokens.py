@@ -8,21 +8,21 @@ for m in re.finditer(r'(--[a-z0-9-]+)\s*:\s*((?:[^;"]|"[^"]*")+);', src): D.setd
 
 COMPONENTS = ['button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'avatar', 'accordion', 'link', 'section-head',
               'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
-SEM_RX = r'--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
+SEM_RX = r'--(stack|cluster|row|switcher|flow|section-space)(-|$)|--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
 COMP_RX = r'--(' + '|'.join(re.escape(c) for c in COMPONENTS) + r')-'
 def layer(n):
     if re.match(COMP_RX, n): return 'component'
     if re.match(SEM_RX, n): return 'semantic'
     return 'primitive'
 GROUPS = {
- 'primitive': [('Font family', '--font-family-'), ('Colour: neutrals', '--color-(black|white|gray)'), ('Colour: brand', '--color-(yellow|gold)'),
+ 'primitive': [('Font family', '--font-family-'), ('Colour: neutrals (tone grid)', '--color-(black|white|ink|chalk|mist|gray|glass)'), ('Colour: brand', '--color-(yellow|gold)'),
    ('Colour: feedback', '--color-red'), ('Font size: fluid type ramp (1 smallest, 35 largest) and body', '--font-size-'), ('Font weight', '--font-weight-'),
    ('Line height', '--line-height-'), ('Letter spacing (em)', '--letter-spacing-'), ('Space: 4px grid, fluid pairs as min-max (390 -> 1440px)', '--space-'),
    ('Size: widths and heights', '--size-'), ('Offsets: top, right, bottom, left', '--offset-'), ('Radius', '--radius-'), ('Border width', '--border-width-'),
    ('Focus and underline offsets', '--(focus-ring|underline)-offset'), ('Shadows: elevation', '--shadow-elevation'), ('Shadows: rings and outlines', '--shadow-ring'),
    ('Shadows: other', '--shadow-'), ('Opacity', '--opacity-'), ('Duration', '--duration-'), ('Easing', '--ease-')],
  'semantic': [('Colour: text', '--color-text-'), ('Colour: links', '--color-link'), ('Colour: surfaces', '--color-(surface|bg)-'), ('Colour: borders', '--color-border-'),
-   ('Colour: icons, ornaments and masks', '--color-(icon|ornament|mask)'), ('Colour: accent and focus', '--color-(accent|focus)'), ('Effects: masks, scrims, textures', '--effect-'), ('Typography roles: size, line height, tracking, weight', '--text-'), ('Layout: page, containers, measures, grid', '--(layout|container|measure|grid)-'),
+   ('Colour: icons, ornaments and masks', '--color-(icon|ornament|mask)'), ('Colour: accent and focus', '--color-(accent|focus)'), ('Effects: masks, scrims, textures', '--effect-'), ('Typography roles: size, line height, tracking, weight', '--text-'), ('Layout: page, containers, measures, grid', '--(layout|container|measure|grid)-'), ('Composition: stack, cluster, row, switcher, flow, section', '--(stack|cluster|row|switcher|flow|section-space)(-|$)'),
    ('Rhythm', '--space-'), ('Radius roles', '--radius-'), ('Elevation and rings', '--(elevation|ring)-'), ('Focus', '--focus-ring-'), ('Motion', '--motion-'), ('Layering', '--z-')],
  'component': [(c.replace('-', ' ').capitalize(), f'--{c}-') for c in COMPONENTS],
 }

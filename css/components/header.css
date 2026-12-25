@@ -1,3 +1,4 @@
+@layer components {
 .site-header{position:sticky;top:0;z-index:var(--z-header);background:var(--header-bg);-webkit-backdrop-filter:var(--header-blur);backdrop-filter:var(--header-blur);transition:transform var(--motion-slow) var(--motion-ease),box-shadow var(--motion-base),background var(--motion-base)}
 .site-header.is-hidden{transform:translateY(-100%)}
 .site-header.is-scrolled{background:var(--header-bg-scrolled);box-shadow:var(--shadow-elevation-1)}
@@ -35,3 +36,4 @@
 @media (max-width:1000px){.site-header .site-header-actions .button{display:none}}
 @media (min-width:1081px){.mobile-nav{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mobile-nav a.mobile-nav-link,.mobile-nav .mobile-nav-footer{animation:none;opacity:var(--opacity-1);transform:none}.site-nav .site-nav-indicator{transition:none}}
+}

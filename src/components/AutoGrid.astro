@@ -1,0 +1,6 @@
+---
+// AutoGrid: as many equal columns as fit, each at least --grid-auto-min wide. Collapses without media queries.
+interface Props { as?: string; class?: string }
+const { as: Tag = 'div', class: extra } = Astro.props;
+---
+<Tag class={['grid-auto', extra].filter(Boolean).join(' ')}><slot /></Tag>

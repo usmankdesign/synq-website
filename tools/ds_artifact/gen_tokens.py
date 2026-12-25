@@ -33,7 +33,7 @@ def px(x): return ('%g' % round(x, 2)) + 'px'
 NOTES = {
  'color-black': 'Pure black. Text, the footer, the top bar and primary buttons.',
  'color-white': 'Pure white. The page, raised cards on Mist, text on black.',
- 'color-gray-50': 'Mist. The one grey panel colour: cards, accordions, section bands.',
+ 'color-mist': 'Mist. The one grey panel colour: cards, accordions, section bands.',
  'color-yellow-300': 'Bright Yellow. The accent: status dots, highlights on black, the active marker. Never a large fill behind body text.',
  'color-gold-900': 'Dark Gold. Hover of black buttons and of text links; text on yellow.',
  'color-red-600': 'Error red. Form errors only.',
@@ -88,13 +88,14 @@ for k, v in D.items():
     note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
     if not note:
         a = re.match(r'color-(black|white|yellow-300|gold-900|gray)-?a?(\d+)?', k)
-        if re.match(r'color-(black|white)-a\d+', k): note = f'{k.split("-")[1].capitalize()} at {int(k.split("-a")[1]) / 10:g}% opacity. A primitive tint for overlays, masks and illustration details; use a role token where one fits.'
-        elif k.startswith('color-yellow-300-a'): note = f'Bright Yellow at {int(k.split("-a")[1]) / 10:g}% opacity: glows and pulse rings around yellow dots.'
+        if re.match(r'color-(ink|chalk)-\d+', k): note = f'{"Black alpha on white" if "ink" in k else "White alpha on black"} that renders tone {int(k.split("-")[-1]) / 10:g}. A primitive step; use a role token where one fits.'
+        elif k.startswith('color-yellow-a'): note = f'Bright Yellow at {k.split("-a")[1]}% opacity: glows and pulse rings around yellow dots.'
+        elif k.startswith('color-glass-'): note = f'White at {k.split("-")[-1]}% opacity: frosted header and translucent hovers.'
         elif k.startswith('color-gold-900-a'): note = 'Dark Gold tint for hairlines inside yellow illustrations.'
         elif k.startswith('color-gray-'): note = 'Neutral grey used inside product mockups and image placeholders on the homepage, never for UI chrome (UI greys come from Mist and black alpha).'
         else: note = 'Primitive.'
     colors.append({'name': k, 'value': val, 'usage': note})
-BRAND = ['color-black', 'color-white', 'color-gray-50', 'color-yellow-300', 'color-gold-900', 'color-red-600']
+BRAND = ['color-black', 'color-white', 'color-mist', 'color-yellow-300', 'color-gold-900', 'color-red-600']
 ROLE_ORDER = ['text', 'link', 'bg', 'surface', 'border', 'icon', 'ornament', 'mask', 'accent', 'focus']
 def order(c):
     n = c['name']
@@ -160,7 +161,7 @@ tokens = {'name': 'Synq', 'version': 3, 'color': {'themes': [{'id': 'light', 'na
           'spacing': {'note': 'A 4px grid. Layouts use fluid pairs between grid steps (--space-24-32), defined in the code tokens; static steps are listed here.', 'tokens': space[:60]},
           'radius': {'tokens': radius}, 'shadow': {'tokens': shadow[:60]}, 'borderWidth': {'tokens': borders}, 'zIndex': {'tokens': zindex}, 'opacity': {'tokens': opacity},
           'meta': {'source': 'github', 'repo': 'usmankdesign/synq-website', 'ref': os.popen(f'git -C {ROOT} rev-parse --abbrev-ref HEAD').read().strip() + '@' + os.popen(f'git -C {ROOT} rev-parse --short HEAD').read().strip(),
-                   'paths': {'tokens': ['css/tokens.css'], 'components': ['css/components/'], 'assets': ['img/']}, 'synced': '2026-12-25'}}
+                   'paths': {'tokens': ['css/tokens.css'], 'components': ['css/components/'], 'assets': ['img/']}, 'synced': '2026-12-26'}}
 json.dump(tokens, open(OUT + '/tokens.json', 'w'), indent=1, ensure_ascii=False)
 
 # ------------------------------------------------------------------ tokens.css (compiled layout)
@@ -177,8 +178,9 @@ open(OUT + '/tokens.css', 'w').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ bundle.css: remaining tokens + base + components
 rest = [f'  --{k}:{v};' for k, v in D.items() if k not in inj]
-order = ['base', 'layout', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'cta', 'footer']]
-B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/). Tokens that tokens.json does not hold are declared first. */',
+order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'footer']] + ['utilities']
+B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/), in the site\'s cascade layers. Tokens that tokens.json does not hold are declared first. */',
+     '@layer tokens, base, composition, components, pages, utilities;',
      ':root{', *rest, '}']
 for f in order: B.append(f'/* ---- css/{f}.css ---- */\n' + open(f'{ROOT}/css/{f}.css').read())
 css = '\n'.join(B)

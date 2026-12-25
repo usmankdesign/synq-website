@@ -1,5 +1,7 @@
+@layer composition {
 .container{max-width:var(--layout-max-width);margin:0 auto;padding:0 var(--layout-gutter)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap)}
 .cmp,.how,.faq{padding-top:0!important}
 .eyebrow+h2,.eyebrow+.hd,.eyebrow+.top,.eyebrow+.big,.eyebrow+.hd>.section-title:first-child{margin-top:0!important}
 .eyebrow+.hd>h2{margin-top:0!important}
+}

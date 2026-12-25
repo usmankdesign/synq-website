@@ -3,14 +3,18 @@
      <p class="eyebrow">Eyebrow</p>
      <h1 class="page-header-title">Title</h1>
      <p class="page-header-lede">One or two sentences.</p>
+     <div class="cluster page-header-actions">buttons</div>  (optional)
    </div></section>
    --center  centred text, for headers that stand alone (Work, Intro).
    --tall    a full section's bottom padding, for headers that carry content below them (Contact).
    The page sets the title size and width with a text style and a --measure-title-* token. */
+@layer components {
 .page-header{padding:var(--page-header-padding-top) 0 var(--page-header-padding-bottom)}
 .page-header--tall{padding-bottom:var(--space-section)}
 .page-header-title{margin:0;font-weight:var(--page-header-title-weight);line-height:var(--page-header-title-line-height);letter-spacing:var(--page-header-title-letter-spacing)}
 .page-header-lede{margin:var(--page-header-lede-gap) 0 0;max-width:var(--page-header-lede-width);font-size:var(--page-header-lede-size);line-height:var(--page-header-lede-line-height);color:var(--page-header-lede-color)}
+.page-header-actions{margin-top:var(--page-header-actions-gap)}
 .page-header--center{text-align:center}
-.page-header--center .eyebrow{justify-content:center}
+.page-header--center .eyebrow,.page-header--center .page-header-actions{justify-content:center}
 .page-header--center .page-header-title,.page-header--center .page-header-lede{margin-inline:auto}
+}

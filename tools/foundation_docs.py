@@ -21,6 +21,30 @@ def ends(v):
     return (m.group(1), m.group(2)) if m else (v, v)
 def write(name, text): open(f'{OUT}/{name}', 'w').write(text.rstrip() + '\n' + FOOT)
 
+
+def _lin(c):
+    c /= 255; return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+def _rgb(v):
+    v = v.strip()
+    m = re.match(r'rgba\((\d+),(\d+),(\d+),([\d.]+)\)', v.replace(' ', ''))
+    if m: return [int(m.group(k)) for k in (1, 2, 3)], float(m.group(4))
+    h = v[1:]; h = ''.join(c * 2 for c in h) if len(h) == 3 else h
+    return [int(h[k:k + 2], 16) for k in (0, 2, 4)], 1.0
+def _over(fg, bg):
+    c, a = _rgb(fg); b, _ = _rgb(bg); return [c[k] * a + b[k] * (1 - a) for k in range(3)]
+def _Y(c): return .2126 * _lin(c[0]) + .7152 * _lin(c[1]) + .0722 * _lin(c[2])
+def _ratio(fg, bg):
+    y1, y2 = _Y(_over(fg, bg)), _Y(_rgb(bg)[0]); hi, lo = max(y1, y2), min(y1, y2); return f'{(hi + .05) / (lo + .05):.1f}:1'
+def _tone(c):
+    y = _Y(c); return 116 * y ** (1 / 3) - 16 if y > .008856 else 903.3 * y
+def contrast_rows():
+    rows = []
+    for r in ['--color-text-primary', '--color-text-secondary', '--color-text-tertiary', '--color-text-disabled']:
+        v = res(T[r]); rows.append((code(r), code(re.search(r'var\((--[\w-]+)\)', T[r]).group(1)) if 'var(' in T[r] else '', f'{_tone(_over(v, "#fff")):.0f}', _ratio(v, '#fff'), _ratio(v, '#F4F4F4'), ''))
+    for r in ['--color-text-inverse', '--color-text-inverse-secondary', '--color-text-inverse-tertiary']:
+        v = res(T[r]); rows.append((code(r), code(re.search(r'var\((--[\w-]+)\)', T[r]).group(1)), f'{_tone(_over(v, "#000")):.0f}', '', '', _ratio(v, '#000')))
+    return rows
+
 # ---------------------------------------------------------------- colour
 USE = {
  '--color-text-primary': 'Headlines, body, icons', '--color-text-secondary': 'Ledes, descriptions, secondary copy',
@@ -43,31 +67,37 @@ USE = {
  '--color-mask-opaque': 'The opaque stop of a CSS mask', '--color-accent': 'Bright Yellow: status dots, highlights, the one accent per view',
  '--color-accent-soft': 'Soft yellow fill behind Dark Gold text', '--color-accent-strong': 'Dark Gold: hover of black buttons and links', '--color-focus-ring': 'Keyboard focus ring',
 }
-brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-50'), ('Bright Yellow', '--color-yellow-300'), ('Dark Gold', '--color-gold-900'), ('Error red', '--color-red-600')]
-neutrals = [n for n in names(r'--color-gray-\d+$') if n != '--color-gray-50']
+brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-mist'), ('Bright Yellow', '--color-yellow-300'), ('Dark Gold', '--color-gold-900'), ('Error red', '--color-red-600')]
+neutrals = [n for n in names(r'--color-gray-\d+$') if n != '--color-mist']
 STEP_JOB = {
- '--color-black-a030': 'Hover tint on white (table rows)', '--color-black-a060': 'Faint fills and hairlines: disabled fields, the nav pill, soft shadows',
- '--color-black-a120': 'Borders, dividers, inactive dots, rules, hatching', '--color-black-a200': 'Strong ornaments (carousel and chip dots), shadows',
- '--color-black-a300': 'Separators, disabled text, the grey headline line, hover borders', '--color-black-a550': 'Tertiary text (4.7:1), photo scrims, rings',
- '--color-black-a700': 'Secondary text (about 7:1), strong scrims', '--color-black-a900': 'The deepest scrim (bottom of the CTA photo)',
- '--color-white-a080': 'Raised tiles on black', '--color-white-a150': 'Borders on black, frosted controls on media',
- '--color-white-a350': 'Progress bars and dots on black, outlines on photos', '--color-white-a500': 'Tertiary text on black (5.3:1)',
- '--color-white-a700': 'Secondary text on black', '--color-white-a800': 'The header glass, chip hover on Mist', '--color-white-a900': 'The header glass once scrolled',
- '--color-yellow-300-a200': 'Soft glow around yellow dots', '--color-yellow-300-a550': 'Soft yellow tag fill, pulse rings', '--color-yellow-300-a700': 'Strings in the code sample',
- '--color-gray-100': 'One step darker than Mist: Mist hover, image placeholders', '--color-gray-950': 'Behind video, dark media and the code sample',
+ '--color-ink-975': 'Hover tint on white (table rows)', '--color-ink-950': 'Faint fills and hairlines: disabled fields, the nav pill, soft shadows',
+ '--color-ink-900': 'Borders, dividers, inactive dots, rules, hatching', '--color-ink-800': 'Strong ornaments (carousel and chip dots), shadows',
+ '--color-ink-750': 'Separators, disabled text, the grey headline line, hover borders', '--color-ink-450': 'Tertiary text (5.4:1), photo scrims, rings',
+ '--color-ink-350': 'Secondary text (7.8:1), strong scrims', '--color-ink-100': 'The deepest scrim (bottom of the CTA photo)',
+ '--color-chalk-075': 'Raised tiles on black', '--color-chalk-150': 'Borders on black, frosted controls on media',
+ '--color-chalk-400': 'Progress bars and dots on black, outlines on photos', '--color-chalk-550': 'Tertiary text on black (5.6:1)',
+ '--color-chalk-750': 'Secondary text on black', '--color-glass-80': 'The header glass, chip hover on Mist', '--color-glass-90': 'The header glass once scrolled',
+ '--color-yellow-a20': 'Soft glow around yellow dots', '--color-yellow-a60': 'Soft yellow tag fill, pulse rings', '--color-yellow-a70': 'Strings in the code sample',
+ '--color-gray-925': 'One step darker than Mist: Mist hover, image placeholders', '--color-gray-050': 'Behind video, dark media and the code sample',
 }
-tints = [n for n in names(r'--color-([a-z]+(-\d+)?-a\d{3}|gray-(100|950))$')]
+tints = sorted(names(r'--color-(ink|chalk|gray|glass|yellow-a)-?\d+$'), key=lambda n: (['ink', 'chalk', 'gray', 'glass', 'yellow'].index(re.match(r'--color-([a-z]+)', n).group(1)), -int(re.search(r'(\d+)$', n).group(1))))
 roles = [(t, rx) for t, rx in [('Text', r'--color-text-'), ('Links', r'--color-link'), ('Surfaces', r'--color-(bg|surface)-'), ('Borders', r'--color-border-'),
                                 ('Icons, ornaments and masks', r'--color-(icon|ornament|mask)'), ('Accent and focus', r'--color-(accent|focus)')]]
 c = ['# Colour\n',
-     'Synq is black and white. Mist panels carry content, Bright Yellow marks the one thing that matters in a view, and Dark Gold is the hover of every black control. Pages and components use **roles** (`--color-text-secondary`), never the palette (`--color-black-a700`); `tools/lint_tokens.py` enforces it.\n',
+     'Synq is black and white. Mist panels carry content, Bright Yellow marks the one thing that matters in a view, and Dark Gold is the hover of every black control. Pages and components use **roles** (`--color-text-secondary`), never the palette (`--color-ink-350`); `tools/lint_tokens.py` enforces it.\n',
      '## Brand palette\n', table(['Name', 'Token', 'Value'], [(n, code(t), code(T[t])) for n, t in brand]),
      '\nSupporting neutrals: ' + ', '.join(f'{code(n)} {T[n]}' for n in neutrals) + '. Use them only through roles.\n',
-     '\n## Tints: every step has a job\n',
-     'Transparent black, white and yellow carry the greys, borders and overlays, so one value works on white, on Mist and over photos. '
-     'Each scale is short, and neighbouring steps are clearly different: they roughly double at the light end (3, 6, 12, 20, 30%), where the eye is most sensitive, and move 15 points or more above that (55, 70, 90%). '
-     'Two steps that look the same in use are one step. This follows how mature systems build colour: Radix designs each of its 12 steps for a specific use, and Primer keeps base colours out of product code, using only functional roles.\n\n',
-     table(['Token', 'Value', 'Job'], [(code(n), code(T[n]), STEP_JOB.get(n, '')) for n in tints]),
+     '\n## The tone grid\n',
+     'Colour has a grid, the way spacing has 4px. Every neutral sits on a **tone**: CIE L*, the lightness from 0 (black) to 100 (white) that Material uses in its HCT colour space, chosen because contrast follows it. '
+     'Tones are multiples of 5, with half steps (2.5) above 90 and below 10, like the 2px steps below 16px in spacing. A token is named by the tone it renders: '
+     '`ink-450` is transparent black that renders tone 45 on white; `chalk-550` is transparent white that renders tone 55 on black; `gray-925` is an opaque grey at tone 92.5. '
+     'Ink and chalk are transparent, so one token renders right on white, on Mist and over photos.\n\n'
+     '**Tone distance predicts contrast.** 55 or more between text and its background passes WCAG AA for body text (4.5:1); 40 or more passes for large text and UI parts (3:1). So a designer can tell from the names alone: `ink-450` (tone 45) on white (100) is 55 apart, and passes. `tools/lint_tokens.py` checks that every neutral renders exactly the tone its name says and sits on the grid.\n\n',
+     table(['Text role', 'Token', 'Tone', 'On white', 'On Mist', 'On black'], contrast_rows()),
+     '\nMist (`#F4F4F4`, tone 96.2) is a brand colour and stays exact. Glass (the translucent header) and yellow tints are translucency, not tone: they sit on a 10% opacity grid.\n',
+     '\n## Every step has a job\n',
+     'Steps are only added for a job no step does, and neighbouring steps stay clearly apart: this follows how mature systems build colour (Radix designs each step for a use; Primer keeps base colours out of product code).\n\n',
+     table(['Token', 'Value', 'Tone', 'Job'], [(code(n), code(T[n]), (str(int(re.search(r"(\d{3})$", n).group(1)) / 10).rstrip('0').rstrip('.') if re.search(r'-(ink|chalk|gray)-\d{3}$', n) else ''), STEP_JOB.get(n, '')) for n in tints]),
      '\nAdding a tint needs a job no step does. Check the table first; most needs are a role on an existing step.\n']
 for title, rx in roles:
     c += [f'\n## {title}\n', table(['Token', 'Value', 'Use'], [(code(n), code(res(T[n])), USE.get(n, '')) for n in sorted(names(rx))])]
@@ -75,7 +105,7 @@ c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
-      '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a tint (`--color-black-a550`); `tools/lint_tokens.py` fails on a tint outside `tokens.css`.\n',
+      '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a tint (`--color-ink-450`); `tools/lint_tokens.py` fails on a tint outside `tokens.css`.\n',
       '- **Contrast.** Body, secondary (70% black, about 7:1) and tertiary text (55% black, 4.7:1 on white and Mist) meet WCAG AA. Tertiary on black is 50% white (5.3:1). Disabled (30%) is for disabled controls and the grey second line of headlines, an accepted exception.\n',
       '- **Error red** appears only on form errors, always with a text message.\n']
 write('color.md', ''.join(c))

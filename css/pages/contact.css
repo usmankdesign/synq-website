@@ -1,3 +1,4 @@
+@layer pages {
 .ct .g{display:grid;grid-template-columns:var(--grid-split-5-6);gap:var(--space-32-72);align-items:start}
 .ct h1{font-size:var(--text-heading-1-wide-size);max-width:var(--measure-title-xs)}
 .ct .tk{margin:var(--space-28-40) 0 var(--space-12);font-size:var(--font-size-2);color:var(--color-text-tertiary)}
@@ -82,3 +83,4 @@
 .ct .g>*{min-width:0}
 @media (max-width:480px){.sp li:not(.is-active) span{display:none}.sp{gap:var(--space-10)}.sp .ln{min-width:var(--size-16)}}
 @media (max-width:360px){.fm .nv{flex-direction:column-reverse}.fm .nv .button{width:100%;justify-content:center}.cl{flex-wrap:wrap}}
+}

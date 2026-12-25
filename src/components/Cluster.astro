@@ -1,0 +1,7 @@
+---
+// Cluster: children in a wrapping row (tags, buttons, meta). gap: md | lg. justify: start | between | center | end.
+interface Props { as?: string; gap?: 'md' | 'lg'; justify?: 'start' | 'between' | 'center' | 'end'; class?: string; label?: string }
+const { as: Tag = 'div', gap = 'md', justify = 'start', class: extra, label } = Astro.props;
+const cls = ['cluster', gap !== 'md' && `cluster--${gap}`, justify !== 'start' && `cluster--${justify}`, extra].filter(Boolean).join(' ');
+---
+<Tag class={cls} aria-label={label}><slot /></Tag>

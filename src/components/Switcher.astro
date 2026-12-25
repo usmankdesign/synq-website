@@ -1,0 +1,6 @@
+---
+// Switcher: a row of equal parts that becomes a column when the container is narrower than --switcher-threshold.
+interface Props { as?: string; class?: string }
+const { as: Tag = 'div', class: extra } = Astro.props;
+---
+<Tag class={['switcher', extra].filter(Boolean).join(' ')}><slot /></Tag>
