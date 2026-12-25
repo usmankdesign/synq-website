@@ -12,7 +12,7 @@ a component and a utility can override both without specificity tricks or !impor
 import glob, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 ORDER = '@layer tokens, base, composition, components, pages, utilities;'
-LAYER = {'css/tokens.css': 'tokens', 'css/base.css': 'base', 'css/motion.css': 'base', 'css/layout.css': 'composition',
+LAYER = {'css/tokens.css': 'tokens', 'css/base.css': 'base', 'css/fonts.css': 'base', 'css/motion.css': 'base', 'css/layout.css': 'composition',
          'css/composition.css': 'composition', 'css/utilities.css': 'utilities'}
 
 def layer_of(f):

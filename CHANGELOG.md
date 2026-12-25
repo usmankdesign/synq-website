@@ -2,6 +2,16 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.1.0 · 2026-12-26
+
+New pages, built entirely from the design system.
+
+- **FAQ** (`/faq`): 24 answer-first questions in six topics (about, pricing, timelines, websites and AI search, ownership, AI MVP cleanup), from `src/data/faq.json`, with WebPage, BreadcrumbList and FAQPage JSON-LD generated from the same data and a visible "updated" date. Facts come from the approved site; outside figures link their sources.
+- **Privacy policy** (`/privacy`) and **Terms of use** (`/terms`), written from how the site actually works (no cookies or trackers of our own, the two-step form, Cal.com booking, Cloudflare hosting).
+- **Components:** Q&A list (`<QaList>`, `css/components/qa.css`), Prose (`<Prose>`, `css/components/prose.css`), the `<LegalPage>` shell, and the `.center` composition primitive. Specs and Claude design system cards for each.
+- Footer links to `/faq`, `/privacy` and `/terms` now resolve; `/guides/startup-website-cost` redirects to the FAQ answer on startup website cost. `llms.txt` lists the new pages.
+- Existing pages unchanged.
+
 ## 9.0.0 · 2026-12-26
 
 Production engineering. The approved design is unchanged: zero layout difference at five widths; photos differ only in resampling.

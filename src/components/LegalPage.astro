@@ -1,0 +1,39 @@
+---
+// LegalPage: the shared shell for policy pages (privacy, terms): page header with the effective date, then prose.
+import Page from '../layouts/Page.astro';
+import PageHeader from './PageHeader.astro';
+import Eyebrow from './Eyebrow.astro';
+import Section from './Section.astro';
+import Prose from './Prose.astro';
+interface Props { title: string; description: string; path: string; heading: string; lede: string; effective: string }
+const { title, description, path, heading, lede, effective } = Astro.props;
+const url = `https://synq.design/${path}`;
+const label = new Date(effective + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', url, name: title, inLanguage: 'en', dateModified: effective,
+  isPartOf: { '@id': 'https://synq.design/#site' }, publisher: { '@id': 'https://synq.design/#org' } };
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://synq.design/og.png">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+<PageHeader variant="center" labelledby="legal-h">
+<Eyebrow marker={false}>Effective <time datetime={effective}>{label}</time></Eyebrow>
+<h1 class="page-header-title text-heading-1" id="legal-h">{heading}</h1>
+<p class="page-header-lede">{lede}</p>
+</PageHeader>
+<Section space="flush-top"><div class="center"><Prose><slot /></Prose></div></Section>
+</Page>

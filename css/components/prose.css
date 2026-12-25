@@ -1,0 +1,20 @@
+/* Prose: long-form text (policies, guides, articles) set from the type scale. Wrap rendered HTML in .prose.
+   h2 sections, h3 subsections, paragraphs, lists, links and a small table, all at one measure. */
+@layer components {
+.prose{max-width:var(--prose-width);font-size:var(--prose-size);line-height:var(--prose-line-height);color:var(--prose-color)}
+.prose>*{margin:0}
+.prose>*+*{margin-top:var(--prose-space)}
+.prose h2,.prose h3{color:var(--prose-heading-color);font-weight:var(--font-weight-regular);letter-spacing:var(--letter-spacing-n0p03);line-height:var(--line-height-1p2)}
+.prose h2{font-size:var(--prose-h2-size);margin-top:var(--prose-heading-space)}
+.prose h3{font-size:var(--prose-h3-size);margin-top:var(--prose-heading-space)}
+.prose h2+h3{margin-top:var(--prose-space)}
+.prose>:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:var(--prose-list-indent)}
+.prose li+li{margin-top:var(--space-8)}
+.prose a{color:var(--prose-heading-color);text-decoration:underline;text-underline-offset:var(--space-2);transition:color var(--motion-fast)}
+.prose a:hover{color:var(--color-link-hover)}
+.prose strong{color:var(--prose-heading-color);font-weight:var(--font-weight-regular)}
+.prose table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--text-body-sm-size)}
+.prose th,.prose td{overflow-wrap:anywhere;hyphens:auto;text-align:left;vertical-align:top;padding:var(--space-10) var(--space-12) var(--space-10) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default)}
+.prose th{color:var(--prose-heading-color);font-weight:var(--font-weight-regular)}
+}

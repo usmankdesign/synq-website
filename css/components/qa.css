@@ -1,0 +1,15 @@
+/* Q&A list: questions with their answers always visible, for FAQ pages people and answer engines read.
+   Same surface and type as the accordion, without hiding the answer.
+   <div class="qa-list"><article class="qa" id="q-cost"><h3 class="qa-question">Question?</h3><div class="qa-answer"><p>Answer.</p></div></article></div> */
+@layer components {
+.qa-list{display:flex;flex-direction:column;gap:var(--qa-gap);margin:0;padding:0;list-style:none}
+.qa{background:var(--qa-bg);border-radius:var(--qa-radius);padding:var(--qa-padding-y) var(--qa-padding-x);scroll-margin-top:var(--offset-96)}
+.qa-question{margin:0;font-weight:var(--font-weight-regular);font-size:var(--qa-question-size);letter-spacing:var(--qa-question-letter-spacing);line-height:var(--qa-question-line-height);color:var(--color-text-primary)}
+.qa-answer{margin-top:var(--qa-answer-gap);max-width:var(--qa-answer-width);font-size:var(--qa-answer-size);color:var(--qa-answer-color)}
+.qa-answer>*{margin:0}
+.qa-answer>*+*{margin-top:var(--qa-answer-gap)}
+.qa-answer ul{padding-left:var(--qa-list-indent)}
+.qa-answer a{color:var(--qa-link-color);text-decoration:underline;text-underline-offset:var(--space-2);transition:color var(--motion-fast)}
+.qa-answer a:hover{color:var(--color-link-hover)}
+.qa-answer strong{color:var(--color-text-primary);font-weight:var(--font-weight-regular)}
+}

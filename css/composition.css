@@ -10,6 +10,7 @@
    .grid-auto   equal columns that fill the row, each at least --grid-auto-min (cards)
    .switcher    a row that becomes a column below --switcher-threshold, with no media query
    .flow        vertical rhythm for running text (margins between siblings)
+   .center      a centred column no wider than --center-max (a reading measure)
    .container and .grid (the 12-column grid) live in layout.css. */
 @layer composition {
 .section{padding-block:var(--section-space)}
@@ -38,4 +39,6 @@
 .switcher>*{flex-grow:1;flex-basis:calc((var(--switcher-threshold) - 100%) * 999)}
 
 .flow>*+*{margin-block-start:var(--flow-space)}
+
+.center{box-sizing:content-box;max-inline-size:var(--center-max);margin-inline:auto}
 }

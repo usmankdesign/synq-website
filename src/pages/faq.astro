@@ -1,0 +1,84 @@
+---
+// FAQ: every buyer question in one scannable page, answer-first, with FAQPage, WebPage and BreadcrumbList JSON-LD
+// generated from the same data (src/data/faq.json), so markup and visible text never drift apart.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import Stack from '../components/Stack.astro';
+import QaList from '../components/QaList.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import faq from '../data/faq.json';
+import '../../css/pages/faq.css';
+
+const URL = 'https://synq.design/faq';
+const text = (html: string) => html.replace(/<li>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const updated = new Date(faq.updated + 'T00:00:00Z');
+const updatedLabel = updated.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Frequently asked questions | Synq', inLanguage: 'en', dateModified: faq.updated,
+      isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'FAQ', item: URL } ] },
+    { '@type': 'FAQPage', '@id': URL + '#faq', url: URL, dateModified: faq.updated, isPartOf: { '@id': URL + '#page' },
+      mainEntity: faq.sections.flatMap(s => s.items.map(i => ({ '@type': 'Question', '@id': `${URL}#${i.id}`, name: i.q,
+        acceptedAnswer: { '@type': 'Answer', text: text(i.a) } }))) },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: cost, timelines, stack and ownership | Synq</title>
+<meta name="description" content="Straight answers from Synq: website and sprint pricing, how fast we start and ship, the Astro, Next.js and Webflow stack, SEO and AI search, and who owns the code.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="FAQ: cost, timelines, stack and ownership | Synq">
+<meta property="og:description" content="Pricing from $9,500, scope in 48 hours, websites in four to six weeks, and you own everything from day one.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="center" labelledby="faq-h">
+<Eyebrow marker={false}>FAQ</Eyebrow>
+<h1 class="page-header-title text-heading-1" id="faq-h">Questions founders ask before hiring Synq.</h1>
+<p class="page-header-lede">Cost, timelines, stack, ownership and how we work with startups from seed to Series B. Updated <time datetime={faq.updated}>{updatedLabel}</time>.</p>
+</PageHeader>
+
+<Section space="flush-top" labelledby="faq-topics">
+<div class="faq-layout">
+<nav class="faq-nav" aria-labelledby="faq-topics">
+<Stack gap="sm">
+<h2 class="faq-nav-title" id="faq-topics">Topics</h2>
+<ul class="faq-nav-list">{faq.sections.map(s => <li><a class="link" href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+<div class="faq-nav-ask"><Button href="/intro" variant="primary" dot>Book a call</Button></div>
+</Stack>
+</nav>
+<div class="faq-sections">
+<Stack gap="xl">
+{faq.sections.map(s => (
+  <section class="faq-section" id={s.id} aria-labelledby={`${s.id}-h`}>
+    <Stack gap="lg">
+      <h2 class="text-heading-4" id={`${s.id}-h`}>{s.title}</h2>
+      <QaList items={s.items} />
+    </Stack>
+  </section>
+))}
+</Stack>
+</div>
+</div>
+</Section>
+<Cta />
+</Page>

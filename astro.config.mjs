@@ -82,7 +82,8 @@ const synq = () => ({
       const names = pages.map(f => f.replace(/\.html$/, ''));
       for (const f of pages) {
         let html = readFileSync(join(out, f), 'utf8');
-        if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/');
+        if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/')
+          .replace(/href="\/([a-z0-9-]*)(#[^"]*)?"/g, (all, n, hash = '') => (n === '' || names.includes(n)) ? `href="${n || 'index'}.html${hash}"` : all);
         else html = html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
           names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
         writeFileSync(join(out, f), html);

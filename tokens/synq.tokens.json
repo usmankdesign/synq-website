@@ -6061,6 +6061,18 @@
    }
   }
  },
+ "center": {
+  "max": {
+   "$value": "{measure.2xl}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--measure-2xl)",
+     "name": "--center-max"
+    }
+   }
+  }
+ },
  "cluster": {
   "gap": {
    "$value": "{space.8}",
@@ -6510,6 +6522,262 @@
      "layer": "semantic",
      "css": "81",
      "name": "--z-topbar"
+    }
+   }
+  }
+ },
+ "qa": {
+  "answer-color": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--qa-answer-color"
+    }
+   }
+  },
+  "answer-gap": {
+   "$value": "{space.10-14}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-10-14)",
+     "name": "--qa-answer-gap"
+    }
+   }
+  },
+  "answer-size": {
+   "$value": "{font-size.4}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-4)",
+     "name": "--qa-answer-size"
+    }
+   }
+  },
+  "answer-width": {
+   "$value": "{measure.2xl}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-2xl)",
+     "name": "--qa-answer-width"
+    }
+   }
+  },
+  "bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--qa-bg"
+    }
+   }
+  },
+  "gap": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-8)",
+     "name": "--qa-gap"
+    }
+   }
+  },
+  "link-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--qa-link-color"
+    }
+   }
+  },
+  "list-indent": {
+   "$value": "{space.20-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-20-24)",
+     "name": "--qa-list-indent"
+    }
+   }
+  },
+  "padding-x": {
+   "$value": "{space.18-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-18-24)",
+     "name": "--qa-padding-x"
+    }
+   }
+  },
+  "padding-y": {
+   "$value": "{space.18-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-18-24)",
+     "name": "--qa-padding-y"
+    }
+   }
+  },
+  "question-letter-spacing": {
+   "$value": "{letter-spacing.n0p03}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--letter-spacing-n0p03)",
+     "name": "--qa-question-letter-spacing"
+    }
+   }
+  },
+  "question-line-height": {
+   "$value": "{line-height.1p35}",
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--line-height-1p35)",
+     "name": "--qa-question-line-height"
+    }
+   }
+  },
+  "question-size": {
+   "$value": "{text.lead-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-lead-size)",
+     "name": "--qa-question-size"
+    }
+   }
+  },
+  "radius": {
+   "$value": "{radius.surface-sm}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-surface-sm)",
+     "name": "--qa-radius"
+    }
+   }
+  }
+ },
+ "prose": {
+  "color": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--prose-color"
+    }
+   }
+  },
+  "h2-size": {
+   "$value": "{text.heading-5-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-5-size)",
+     "name": "--prose-h2-size"
+    }
+   }
+  },
+  "h3-size": {
+   "$value": "{text.lead-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-lead-size)",
+     "name": "--prose-h3-size"
+    }
+   }
+  },
+  "heading-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--prose-heading-color"
+    }
+   }
+  },
+  "heading-space": {
+   "$value": "{space.40-56}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-40-56)",
+     "name": "--prose-heading-space"
+    }
+   }
+  },
+  "line-height": {
+   "$value": "{line-height.1p55}",
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--line-height-1p55)",
+     "name": "--prose-line-height"
+    }
+   }
+  },
+  "list-indent": {
+   "$value": "{space.20-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-20-24)",
+     "name": "--prose-list-indent"
+    }
+   }
+  },
+  "size": {
+   "$value": "{text.body-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-body-size)",
+     "name": "--prose-size"
+    }
+   }
+  },
+  "space": {
+   "$value": "{space.14-18}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-14-18)",
+     "name": "--prose-space"
+    }
+   }
+  },
+  "width": {
+   "$value": "{measure.2xl}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-2xl)",
+     "name": "--prose-width"
     }
    }
   }

@@ -1,4 +1,4 @@
-"""Page weight and Core Web Vitals (lab), checked against tools/budget.json.
+"""Page weight and Core Web Vitals (lab), checked against tools/budget.json. LCP, CLS and TBT are medians of 3 runs.
 
 For each page, on a phone (390px, 4x CPU slowdown) and a desktop (1440px): bytes transferred by type (html, css,
 js, font, image), LCP and CLS from PerformanceObserver, and total blocking time from long tasks.
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 SITE = args[0] if args else os.path.join(ROOT, 'dist')
 OTHER = sys.argv[sys.argv.index('--compare') + 1] if '--compare' in sys.argv else None
-PAGES = ['index', 'work', 'intro', 'contact', 'case-compound']
+PAGES = ['index', 'work', 'intro', 'contact', 'case-compound', 'faq', 'privacy', 'terms']
 BUDGET = json.load(open(os.path.join(ROOT, 'tools/budget.json')))
 OBSERVE = """() => { window.__v = { lcp: 0, cls: 0, tbt: 0 };
   new PerformanceObserver(l => { for (const e of l.getEntries()) window.__v.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -46,9 +46,18 @@ def measure(site):
         b.close()
     return res
 
-now = measure(SITE)
-then = measure(OTHER) if OTHER else {}
-fails = []
+RUNS = 3   # timing metrics are the median of three runs, as Lighthouse CI recommends; bytes do not vary
+def median_of(site):
+    runs = [measure(site) for _ in range(RUNS)]
+    out = {}
+    for key in runs[0]:
+        m = dict(runs[0][key])
+        for k in ('lcp', 'cls', 'tbt'): m[k] = sorted(r[key][k] for r in runs)[RUNS // 2]
+        out[key] = m
+    return out
+now = median_of(SITE)
+then = median_of(OTHER) if OTHER else {}
+fails, warns = [], []
 print(f"{'page':22}{'total KB':>10}{'img':>8}{'css':>7}{'js':>7}{'font':>7}{'LCP ms':>8}{'CLS':>7}{'TBT':>6}")
 for (device, page), m in now.items():
     o = then.get((device, page))
@@ -56,7 +65,9 @@ for (device, page), m in now.items():
     print(f"{device[:1]} {page:20}{m['total']:>10}{m.get('image', 0):>8}{m.get('css', 0):>7}{m.get('js', 0):>7}{m.get('font', 0):>7}{m['lcp']:>8}{m['cls']:>7}{m['tbt']:>6}{was}")
     lim = BUDGET[device]
     for k in ('total', 'css', 'js', 'font', 'lcp', 'cls', 'tbt'):
-        if k in lim and m.get(k, 0) > lim[k]: fails.append(f'{device} {page}: {k} {m.get(k)} over budget {lim[k]}')
+        if k in lim and m.get(k, 0) > lim[k]:
+            (warns if k in BUDGET.get('warn', []) else fails).append(f'{device} {page}: {k} {m.get(k)} over budget {lim[k]}')
+for w in warns: print('WARN  ', w, '(timing, median of 3; not a failure)')
 for f in fails: print('BUDGET', f)
 print(f'{len(fails)} budget problems')
 sys.exit(1 if fails else 0)

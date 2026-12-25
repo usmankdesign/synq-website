@@ -1,0 +1,18 @@
+---
+// QaList: questions with visible answers (FAQ pages). See design-system/components/qa.md.
+// items: [{ id, q, a }] where a is trusted HTML from src/data (paragraphs, lists, links).
+// headingLevel: the question heading level inside its section (default 3).
+import '../../css/components/qa.css';
+interface Item { id: string; q: string; a: string }
+interface Props { items: Item[]; headingLevel?: 2 | 3 | 4; class?: string }
+const { items, headingLevel = 3, class: extra } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<div class={['qa-list', extra].filter(Boolean).join(' ')}>
+  {items.map(it => (
+    <article class="qa" id={it.id} aria-labelledby={`${it.id}-q`}>
+      <H class="qa-question" id={`${it.id}-q`}>{it.q}</H>
+      <div class="qa-answer" set:html={it.a} />
+    </article>
+  ))}
+</div>

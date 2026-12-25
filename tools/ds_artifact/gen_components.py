@@ -138,9 +138,10 @@ Layout primitives that arrange components without styling them. A new page is co
 - `.grid-auto` (`<AutoGrid>`): equal columns that fill the row, each at least `--grid-auto-min` (300px); collapses without media queries.
 - `.switcher` (`<Switcher>`): a row of equal parts that becomes a column when its container is narrower than `--switcher-threshold` (640px).
 - `.flow`: vertical rhythm for running text.
+- `.center`: a centred column no wider than `--center-max` (62ch), for reading pages.
 - `.container` and `.grid` (12 columns) for page width and the column grid.
 
-**Tokens** `--stack-gap*`, `--cluster-gap*`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space*`.
+**Tokens** `--stack-gap*`, `--cluster-gap*`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space*`, `--center-max`.
 
 **Tune, don't add** `.case-list{--grid-auto-min:var(--size-240)}` or `<Stack style="--stack-gap:var(--space-24)">`. A layout needed on two pages becomes a primitive or a component, never copied page CSS.
 
@@ -153,6 +154,32 @@ Layout primitives that arrange components without styling them. A new page is co
  '<article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">No media queries</h3><p class="text-body-sm text-secondary">Narrow the frame to see it wrap.</p></div></article></div>'
  '<div class="switcher" style="--switcher-threshold:520px"><div class="card card--sm">Switcher part one</div><div class="card card--sm">Part two</div></div>'
  '</div>')
+
+comp('QaList', 'Content', 380, """
+# Q&A list
+Questions with their answers always visible, for FAQ pages that people scan and answer engines quote. Same Mist surface and type as the accordion, without hiding the answer.
+
+**Use** on a dedicated FAQ page (`/faq`), grouped by topic under an h2 per topic. Keep the accordion for short FAQ sections inside a page.
+
+**Markup** `<QaList items={[{ id, q, a }]} />` renders `<article class="qa" id>` with an `h3.qa-question` and a `div.qa-answer` holding the answer HTML (paragraphs, lists, links). Data lives in `src/data/faq.json`; the page builds FAQPage JSON-LD from the same data, so markup and visible text match.
+
+**Writing** lead with a one-sentence direct answer that names Synq and the specific number (price, weeks, hours), then the detail. Write the question the way a founder would ask it. Link sources for outside facts.
+
+**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-link-color`, `--qa-list-indent`.
+""", '<div class="qa-list"><article class="qa" id="d-cost"><h3 class="qa-question">How much does Synq cost?</h3><div class="qa-answer"><p>Launch Sprints start at $9,500 for two weeks of fixed scope. Website Builds start at $24,000 and take four to six weeks.</p></div></article>'
+ '<article class="qa"><h3 class="qa-question">Do we own the code and design files?</h3><div class="qa-answer"><p>Yes. The repository, Figma files, design system and documentation are yours from day one. <a href="#">See the FAQ</a>.</p></div></article></div>')
+
+comp('Prose', 'Content', 420, """
+# Prose
+Long-form text set from the type scale: policies, guides and articles. One measure (`--prose-width`, 62 characters), h2 sections, h3 subsections, paragraphs, lists, links and a simple table.
+
+**Markup** `<Prose>` around plain HTML. Policy pages use `<LegalPage>` (page header with the effective date, then prose in a centred column).
+
+**Rules** headings in sentence case; one idea per paragraph; tables only for real comparisons (purpose, data, legal basis).
+
+**Tokens** `--prose-width`, `--prose-size`, `--prose-line-height`, `--prose-color`, `--prose-heading-color`, `--prose-h2-size`, `--prose-h3-size`, `--prose-space`, `--prose-heading-space`, `--prose-list-indent`.
+""", '<div class="prose"><h2>What we collect</h2><h3>When you send an enquiry</h3><p>The project form asks for your name, email address and, optionally, your website. <a href="#">Read the policy</a>.</p><ul><li>No cookies of our own</li><li>No analytics or advertising trackers</li></ul>'
+ '<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Reply to your enquiry</td><td>Legitimate interest</td></tr></tbody></table></div>')
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -304,6 +331,8 @@ A11Y = {
  'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
+ 'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
+ 'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',
  'Footer': 'Link columns are `<nav>` landmarks with `aria-label`s. The live clocks use `aria-live="off"` so they do not announce every minute. Social and AI links have names ("Synq on LinkedIn", "Ask Claude about Synq").',

@@ -1,0 +1,7 @@
+---
+// Prose: long-form text set from the type scale (policies, guides, articles). See design-system/components/prose.md.
+import '../../css/components/prose.css';
+interface Props { as?: string; class?: string }
+const { as: Tag = 'div', class: extra } = Astro.props;
+---
+<Tag class={['prose', extra].filter(Boolean).join(' ')}><slot /></Tag>

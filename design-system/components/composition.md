@@ -9,9 +9,10 @@ Layout primitives that arrange components without styling them. A new page is co
 - `.grid-auto` (`<AutoGrid>`): equal columns that fill the row, each at least `--grid-auto-min` (300px); collapses without media queries.
 - `.switcher` (`<Switcher>`): a row of equal parts that becomes a column when its container is narrower than `--switcher-threshold` (640px).
 - `.flow`: vertical rhythm for running text.
+- `.center`: a centred column no wider than `--center-max` (62ch), for reading pages.
 - `.container` and `.grid` (12 columns) for page width and the column grid.
 
-**Tokens** `--stack-gap*`, `--cluster-gap*`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space*`.
+**Tokens** `--stack-gap*`, `--cluster-gap*`, `--row-gap`, `--grid-auto-min`, `--grid-auto-gap`, `--switcher-threshold`, `--switcher-gap`, `--flow-space`, `--section-space*`, `--center-max`.
 
 **Tune, don't add** `.case-list{--grid-auto-min:var(--size-240)}` or `<Stack style="--stack-gap:var(--space-24)">`. A layout needed on two pages becomes a primitive or a component, never copied page CSS.
 

@@ -692,6 +692,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--center-max` | `var(--measure-2xl)` |
 | `--cluster-gap` | `var(--space-8)` |
 | `--cluster-gap-lg` | `var(--space-12-16)` |
 | `--flow-space` | `var(--space-16)` |
@@ -775,6 +776,40 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 ## 3. Component
 
+
+### Qa
+
+| Token | Value |
+|---|---|
+| `--qa-answer-color` | `var(--color-text-secondary)` |
+| `--qa-answer-gap` | `var(--space-10-14)` |
+| `--qa-answer-size` | `var(--font-size-4)` |
+| `--qa-answer-width` | `var(--measure-2xl)` |
+| `--qa-bg` | `var(--color-surface-muted)` |
+| `--qa-gap` | `var(--space-8)` |
+| `--qa-link-color` | `var(--color-text-primary)` |
+| `--qa-list-indent` | `var(--space-20-24)` |
+| `--qa-padding-x` | `var(--space-18-24)` |
+| `--qa-padding-y` | `var(--space-18-24)` |
+| `--qa-question-letter-spacing` | `var(--letter-spacing-n0p03)` |
+| `--qa-question-line-height` | `var(--line-height-1p35)` |
+| `--qa-question-size` | `var(--text-lead-size)` |
+| `--qa-radius` | `var(--radius-surface-sm)` |
+
+### Prose
+
+| Token | Value |
+|---|---|
+| `--prose-color` | `var(--color-text-secondary)` |
+| `--prose-h2-size` | `var(--text-heading-5-size)` |
+| `--prose-h3-size` | `var(--text-lead-size)` |
+| `--prose-heading-color` | `var(--color-text-primary)` |
+| `--prose-heading-space` | `var(--space-40-56)` |
+| `--prose-line-height` | `var(--line-height-1p55)` |
+| `--prose-list-indent` | `var(--space-20-24)` |
+| `--prose-size` | `var(--text-body-size)` |
+| `--prose-space` | `var(--space-14-18)` |
+| `--prose-width` | `var(--measure-2xl)` |
 
 ### Button
 

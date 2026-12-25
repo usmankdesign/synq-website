@@ -25,7 +25,7 @@ Motion explains what changed: a card opens, a row expands, a slide advances. One
 `--duration-0` 0ms, `--duration-22` 22ms, `--duration-55` 55ms, `--duration-60` 60ms, `--duration-70` 70ms, `--duration-90` 90ms, `--duration-100` 100ms, `--duration-200` 200ms, `--duration-300` 300ms, `--duration-400` 400ms, `--duration-500` 500ms, `--duration-600` 600ms, `--duration-800` 800ms, `--duration-1000` 1000ms, `--duration-1200` 1200ms, `--duration-1400` 1400ms, `--duration-1600` 1600ms, `--duration-2400` 2400ms, `--duration-7000` 7000ms, `--duration-38000` 38000ms, `--duration-60000` 60000ms, `--duration-70000` 70000ms. Staggers and loops keep their exact timings.
 
 ## Patterns
-- **Reveal on scroll**: add `.reveal`; `js/site.js` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).
+- **Reveal on scroll**: add `.reveal`; `src/scripts/site.ts` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).
 - **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.
 - **Hover**: colour and nudges only, `--motion-base`.
 
