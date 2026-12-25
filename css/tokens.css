@@ -1,21 +1,17 @@
 /* =========================================================================
  * Synq design tokens  ·  source of truth for every design value on the site
- * Layers:  1 primitives (raw scales)  →  2 semantic (intent)  →  3 component
- * Rule: components and pages use semantic/component tokens first; primitives
- * only for one-off tints. Never hardcode a value in a stylesheet.
+ * Layers:  1 primitives (raw scales)  ->  2 semantic (intent)  ->  3 component
+ * Rule: components use component tokens, pages use semantic tokens; reach for
+ * a primitive only when no role describes the intent. Never hardcode a value.
  * Docs: design-system/foundations/tokens.md   JSON: tokens/tokens.json
  * ========================================================================= */
 :root{
   color-scheme:light;
 
-  /* ======== 1. PRIMITIVES ======== */
+  /* ======== 1. PRIMITIVE ======== */
 
   /* Font family */
   --font-family-sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-
-  /* Layout */
-  --layout-gutter:clamp(20px,3vw,48px);
-  --layout-max-width:1560px;
 
   /* Colour: neutrals */
   --color-black:#000;
@@ -93,7 +89,7 @@
   /* Colour: feedback */
   --color-red-600:#c4321e;
 
-  /* Font size scale (static px and fluid clamp, named min-max) */
+  /* Font size: fluid type ramp (1 smallest, 35 largest) and body */
   --font-size-1:clamp(13px,12.83px + 0.046vw,13.5px);
   --font-size-2:clamp(13px,12.33px + 0.185vw,15px);
   --font-size-3:clamp(14px,13.33px + 0.185vw,16px);
@@ -129,6 +125,7 @@
   --font-size-33:clamp(52px,calc(14px + 5vw),104px);
   --font-size-34:clamp(40px,calc(12px + 5.2vw),116px);
   --font-size-35:clamp(46px,calc(14px + 6vw),140px);
+  --font-size-body:17px;
 
   /* Font weight */
   --font-weight-light:300;
@@ -155,7 +152,7 @@
   --letter-spacing-n0p01:-0.01em;
   --letter-spacing-0:0;
 
-  /* Spacing scale (padding, margin, gap) */
+  /* Space: 4px grid, fluid pairs as min-max (390 -> 1440px) */
   --space-n44:-44px;
   --space-n36:-36px;
   --space-n14:-14px;
@@ -234,7 +231,7 @@
   --space-64-120:clamp(64px,40.00px + 5.556vw,120px);
   --space-72-112:clamp(72px,8vw,112px);
 
-  /* Sizing scale (width, height) */
+  /* Size: widths and heights */
   --size-1:1px;
   --size-2:2px;
   --size-4:4px;
@@ -291,7 +288,7 @@
   --size-480-620:clamp(480px,44vw,620px);
   --size-520-660:clamp(520px,46vw,660px);
 
-  /* Offsets (top, right, bottom, left) */
+  /* Offsets: top, right, bottom, left */
   --offset-n9999:-9999px;
   --offset-n10:-10px;
   --offset-n8:-8px;
@@ -362,13 +359,6 @@
   /* Shadows: other */
   --shadow-3:inset 0 0 0 1px transparent;
 
-  /* Z-index */
-  --z-header:80;
-  --z-mobile-nav:79;
-  --z-overlay:90;
-  --z-skip-link:300;
-  --z-topbar:81;
-
   /* Opacity */
   --opacity-0:0;
   --opacity-0p42:.42;
@@ -407,42 +397,160 @@
 
   /* ======== 2. SEMANTIC ======== */
 
-  /* Colour roles */
-  --color-accent:var(--color-yellow-300);
-  --color-accent-strong:var(--color-gold-900);
-  --color-bg-page:var(--color-white);
-  --color-border-default:var(--color-black-a120);
-  --color-border-inverse:var(--color-white);
-  --color-border-strong:var(--color-black);
-  --color-focus-ring:var(--color-black);
-  --color-surface-inverse:var(--color-black);
-  --color-surface-muted:var(--color-gray-50);
-  --color-surface-raised:var(--color-white);
+  /* Colour: text */
   --color-text-accent-on-dark:var(--color-yellow-300);
+  --color-text-accent-strong:var(--color-gold-900);
   --color-text-danger:var(--color-red-600);
+  --color-text-disabled:var(--color-black-a320);
   --color-text-inverse:var(--color-white);
+  --color-text-inverse-secondary:var(--color-white-a700);
+  --color-text-inverse-tertiary:var(--color-white-a450);
+  --color-text-on-accent:var(--color-black);
   --color-text-primary:var(--color-black);
   --color-text-secondary:var(--color-black-a680);
   --color-text-tertiary:var(--color-black-a460);
 
-  /* Typography roles */
+  /* Colour: links */
+  --color-link:var(--color-text-primary);
+  --color-link-hover:var(--color-accent-strong);
+  --color-link-inverse-hover:var(--color-accent);
+
+  /* Colour: surfaces */
+  --color-bg-page:var(--color-white);
+  --color-surface-inverse:var(--color-black);
+  --color-surface-inverse-raised:var(--color-white-a070);
+  --color-surface-muted:var(--color-gray-50);
+  --color-surface-muted-hover:var(--color-gray-100);
+  --color-surface-overlay:var(--color-white-a780);
+  --color-surface-raised:var(--color-white);
+
+  /* Colour: borders */
+  --color-border-default:var(--color-black-a120);
+  --color-border-hover:var(--color-black-a300);
+  --color-border-inverse:var(--color-white);
+  --color-border-inverse-default:var(--color-white-a200);
+  --color-border-inverse-subtle:var(--color-white-a140);
+  --color-border-strong:var(--color-black);
+  --color-border-subtle:var(--color-black-a060);
+
+  /* Colour: accent and focus */
+  --color-accent:var(--color-yellow-300);
+  --color-accent-soft:var(--color-yellow-300-a550);
+  --color-accent-strong:var(--color-gold-900);
+  --color-focus-ring:var(--color-black);
+
+  /* Typography roles: size, line height, tracking, weight */
   --text-body-letter-spacing:var(--letter-spacing-n0p01);
-  --text-body-line-height:1.55;
-  --text-body-size:var(--font-size-6);
+  --text-body-lg-letter-spacing:var(--letter-spacing-n0p01);
+  --text-body-lg-line-height:var(--line-height-1p55);
+  --text-body-lg-size:var(--font-size-6);
+  --text-body-lg-weight:var(--font-weight-regular);
+  --text-body-line-height:var(--line-height-1p55);
+  --text-body-size:var(--font-size-body);
+  --text-body-sm-letter-spacing:var(--letter-spacing-n0p01);
+  --text-body-sm-line-height:var(--line-height-1p45);
+  --text-body-sm-size:var(--font-size-3);
+  --text-body-sm-weight:var(--font-weight-regular);
+  --text-body-weight:var(--font-weight-regular);
   --text-button-size:var(--font-size-3);
+  --text-caption-letter-spacing:var(--letter-spacing-n0p01);
+  --text-caption-line-height:var(--line-height-1p35);
   --text-caption-size:var(--font-size-2);
+  --text-caption-weight:var(--font-weight-regular);
+  --text-display-letter-spacing:var(--letter-spacing-n0p06);
+  --text-display-line-height:var(--line-height-0p92);
   --text-display-size:var(--font-size-34);
+  --text-display-sm-letter-spacing:var(--letter-spacing-n0p06);
+  --text-display-sm-line-height:var(--line-height-0p96);
+  --text-display-sm-size:var(--font-size-33);
+  --text-display-sm-weight:var(--font-weight-regular);
+  --text-display-weight:var(--font-weight-regular);
+  --text-display-xl-letter-spacing:var(--letter-spacing-n0p06);
+  --text-display-xl-line-height:var(--line-height-0p92);
+  --text-display-xl-size:var(--font-size-35);
+  --text-display-xl-weight:var(--font-weight-regular);
   --text-heading-1-compact-size:var(--font-size-28);
+  --text-heading-1-letter-spacing:var(--letter-spacing-n0p05);
+  --text-heading-2-letter-spacing:var(--letter-spacing-n0p05);
+  --text-heading-3-letter-spacing:var(--letter-spacing-n0p04);
+  --text-heading-4-letter-spacing:var(--letter-spacing-n0p03);
+  --text-heading-5-letter-spacing:var(--letter-spacing-n0p03);
+  --text-heading-1-line-height:var(--line-height-1);
+  --text-heading-2-line-height:var(--line-height-1);
+  --text-heading-3-line-height:var(--line-height-1);
+  --text-heading-4-line-height:var(--line-height-1p1);
+  --text-heading-5-line-height:var(--line-height-1p1);
   --text-heading-1-size:var(--font-size-29);
   --text-heading-2-size:var(--font-size-25);
+  --text-heading-3-size:var(--font-size-18);
+  --text-heading-4-size:var(--font-size-12);
+  --text-heading-5-size:var(--font-size-9);
+  --text-heading-1-weight:var(--font-weight-regular);
+  --text-heading-2-weight:var(--font-weight-regular);
+  --text-heading-3-weight:var(--font-weight-regular);
+  --text-heading-4-weight:var(--font-weight-regular);
+  --text-heading-5-weight:var(--font-weight-regular);
   --text-heading-1-wide-size:var(--font-size-29);
+  --text-label-letter-spacing:var(--letter-spacing-n0p01);
+  --text-label-line-height:var(--line-height-1p35);
   --text-label-size:var(--font-size-2);
+  --text-label-weight:var(--font-weight-regular);
+  --text-lead-letter-spacing:var(--letter-spacing-n0p02);
+  --text-lead-line-height:var(--line-height-1p45);
+  --text-lead-size:var(--font-size-7);
+  --text-lead-weight:var(--font-weight-regular);
+  --text-micro-letter-spacing:var(--letter-spacing-0);
+  --text-micro-line-height:var(--line-height-1p35);
+  --text-micro-size:var(--font-size-1);
+  --text-micro-weight:var(--font-weight-regular);
 
-  /* Layout rhythm */
+  /* Layout */
+  --layout-gutter:clamp(20px,3vw,48px);
+  --layout-max-width:1560px;
+
+  /* Rhythm */
   --space-eyebrow-gap:var(--space-14-18);
   --space-grid-column-gap:var(--space-14-24);
   --space-section:var(--space-56-88);
   --space-section-footer:var(--space-56-88);
+
+  /* Radius roles */
+  --radius-badge:var(--radius-8);
+  --radius-chip:var(--radius-12);
+  --radius-control:var(--radius-18);
+  --radius-control-sm:var(--radius-14);
+  --radius-surface:var(--radius-card);
+  --radius-surface-sm:var(--radius-18);
+
+  /* Elevation and rings */
+  --elevation-float:var(--shadow-elevation-3);
+  --elevation-hairline:var(--shadow-elevation-1);
+  --elevation-overlay:var(--shadow-elevation-5);
+  --elevation-raised:var(--shadow-elevation-2);
+  --ring-control:var(--shadow-ring-3);
+  --ring-control-active:var(--shadow-ring-5);
+
+  /* Focus */
+  --focus-ring-color:var(--color-focus-ring);
+  --focus-ring-offset:var(--focus-ring-offset-3);
+  --focus-ring-width:var(--border-width-thick);
+
+  /* Motion */
+  --motion-base:var(--duration-300);
+  --motion-ease:var(--ease-standard);
+  --motion-ease-in-out:var(--ease-custom-0);
+  --motion-entrance:var(--duration-1200);
+  --motion-fast:var(--duration-200);
+  --motion-moderate:var(--duration-400);
+  --motion-slow:var(--duration-500);
+  --motion-slower:var(--duration-800);
+
+  /* Layering */
+  --z-header:80;
+  --z-mobile-nav:79;
+  --z-overlay:90;
+  --z-skip-link:300;
+  --z-topbar:81;
 
   /* ======== 3. COMPONENT ======== */
 
@@ -465,12 +573,14 @@
   --topbar-bg:var(--color-surface-inverse);
   --topbar-height:var(--size-40);
 
-  /* Header and nav */
+  /* Header */
   --header-bg:var(--color-white-a780);
   --header-bg-scrolled:var(--color-white-a900);
   --header-blur:saturate(1.8) blur(18px);
   --header-height:var(--size-76);
   --header-height-scrolled:var(--size-64);
+
+  /* Nav */
   --nav-bg:var(--color-black-a045);
   --nav-item-radius:var(--radius-12);
   --nav-radius:var(--radius-18);
@@ -479,6 +589,6 @@
   --footer-bg:var(--color-surface-inverse);
   --footer-text:var(--color-text-inverse);
 
-  /* Home hero */
+  /* Hero */
   --hero-proof-overlap:clamp(64px,8.9vw,128px);
 }
