@@ -22,7 +22,7 @@ LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch
 tok = open('css/tokens.css').read()
 defined = set(re.findall(r'(--[a-z0-9-]+)\s*:', tok))
 # runtime properties set from markup (style="--i:2") or scripts (setProperty('--p', ...))
-runtime = ''.join(open(x).read() for x in glob.glob('*.html') + glob.glob('templates/*') + glob.glob('js/**/*.js', recursive=True))
+runtime = ''.join(open(x).read() for x in glob.glob('src/**/*.astro', recursive=True) + glob.glob('templates/*') + glob.glob('js/**/*.js', recursive=True))
 defined |= set(re.findall(r"(--[a-z][a-z0-9-]*)\s*:", runtime)) | set(re.findall(r"setProperty\(\s*['\"](--[a-z0-9-]+)", runtime))
 problems = []
 

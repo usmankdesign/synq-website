@@ -1,0 +1,11 @@
+---
+// Project card for the Work grid and "More work". Data: src/data/projects.json. See design-system/components/project-card.md.
+import Icon from './Icon.astro';
+interface Props { project: { categories: string; href: string; label: string; image: string; logo: { src: string; alt: string } | null;
+  wordmark: string | null; name: string; tag: string; tagClass: string; year: string; title: string; result: { value: string; label: string } | null } }
+const { project: p } = Astro.props;
+---
+<li class="project-card" data-c={p.categories}><a class="project-card-link" href={p.href} aria-label={p.label}></a>
+<div class="project-card-media"><img class="project-card-image" src={p.image} alt="" loading="lazy"><span class="project-card-logo">{p.logo ? <img src={p.logo.src} alt={p.logo.alt} loading="lazy"> : <span class="project-card-wordmark">{p.wordmark}</span>}</span></div>
+<div class="project-card-body"><div class="project-card-meta"><b>{p.name}</b><span class={p.tagClass}>{p.tag}</span><time>{p.year}</time></div>
+<div class="project-card-title"><h2>{p.title}</h2><a class="project-card-action" href={p.href} aria-label={p.label} tabindex="-1"><Icon name="arrow-right" /></a></div>{p.result && <div class="project-card-result"><strong>{p.result.value}</strong><span>{p.result.label}</span></div>}</div></li>

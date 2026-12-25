@@ -1,0 +1,9 @@
+---
+// Page header: the opening block of an inner page. See design-system/components/page-header.md.
+// The section and its container come from here; the eyebrow, title, lede and anything below go in the slot.
+// variant: center | tall (or none). class: extra classes for the page's own layout hooks.
+interface Props { variant?: 'center' | 'tall'; class?: string; labelledby: string }
+const { variant, class: extra, labelledby } = Astro.props;
+const cls = [extra, 'page-header', variant && `page-header--${variant}`].filter(Boolean).join(' ');
+---
+<section class={cls} aria-labelledby={labelledby}><div class="container"><slot /></div></section>

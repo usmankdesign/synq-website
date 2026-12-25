@@ -1,0 +1,11 @@
+---
+// Closing call to action with the parallax photo. See design-system/components/cta.md.
+interface Props { id?: string }
+const { id } = Astro.props;
+import Button from './Button.astro';
+---
+<section class="cta" id={id} aria-labelledby="ct-h">
+<img src="img/team.webp" alt="" width="1024" height="1024" loading="lazy" id="ctaimg">
+<div class="container"><p class="eyebrow eyebrow--inverse"><i aria-hidden="true"></i>Get started</p><h2 id="ct-h">Tell us what you're<br> shipping next quarter.</h2>
+<div class="cta-row"><p>Twenty minutes, no deck needed. You'll get a scope, a timeline and a fixed price within 48 hours.</p><div class="cta-actions"><Button href="intro.html" variant="inverse" dot>Book a call</Button><Button href="mailto:hello@synq.design">hello@synq.design</Button></div></div>
+</div></section>

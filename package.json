@@ -6,5 +6,16 @@
   "description": "synq.design website and the Synq design system",
   "devDependencies": {
     "axe-core": "^4.14.1"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "python3 tools/lint_tokens.py",
+    "a11y": "python3 tools/a11y.py",
+    "check": "python3 tools/check.py"
   }
 }

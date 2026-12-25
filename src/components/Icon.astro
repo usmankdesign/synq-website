@@ -1,0 +1,10 @@
+---
+// One icon from src/icons, rendered inline exactly as drawn (currentColor where the icon uses it).
+// <Icon name="arrow-right" />. Add an icon: save its SVG as src/icons/<name>.svg.
+interface Props { name: string }
+const all = import.meta.glob('../icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const { name } = Astro.props;
+const svg = all[`../icons/${name}.svg`];
+if (!svg) throw new Error(`Unknown icon: ${name}`);
+---
+<Fragment set:html={svg} />

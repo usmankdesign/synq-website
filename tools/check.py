@@ -1,18 +1,29 @@
 """Run the whole design-system check suite against a baseline build.
 
   1. lint_tokens.py      system rules (no literals, roles not palette, tiers, layers)
-  2. snap.py + diff.py   screenshots of every page at 5 widths, compared to the baseline
-  3. functional.py       44 behaviour checks
-  4. states.py           589 hover and focus states
+  2. astro build         the site from src/ into dist/
+  3. snap.py + diff.py   screenshots of every page at 5 widths, compared with the baseline
+  4. dom_compare.py      the DOM the browser builds, compared with the baseline
+  5. functional.py       44 behaviour checks
+  6. states.py           589 hover and focus states
+  7. a11y.py             axe (WCAG 2.2 AA) and focus checks
 
 usage: python3 tools/check.py [baseline_ref]   (default: the latest approved-* tag)
-The baseline is checked out to /tmp/basesite and captured to /tmp/base once per ref.
-Exit code 0 only when lint passes and functional has 0 mismatches; screenshot and
-state differences are reported for review, because an approved change will have some.
+The baseline is checked out to /tmp/basesite (built too when it is an Astro project) and
+captured to /tmp/base once per ref. Exit 0 only when lint and accessibility pass and
+behaviour is unchanged; screenshot, DOM and state differences are reported for review,
+because an approved change will have some.
 """
 import subprocess, sys, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 def run(*a, **k): return subprocess.run(a, text=True, capture_output=True, **k)
+def build(root):
+    if os.path.exists(f'{root}/astro.config.mjs'):
+        if not os.path.exists(f'{root}/node_modules'): os.symlink(os.path.abspath('node_modules'), f'{root}/node_modules')
+        r = run('npx', 'astro', 'build', cwd=root)
+        if r.returncode: sys.exit(r.stdout + r.stderr)
+        return f'{root}/dist'
+    return root
 
 ref = sys.argv[1] if len(sys.argv) > 1 else sorted(run('git', 'tag', '-l', 'approved-*').stdout.split(), key=lambda t: [int(x) for x in re.findall(r'\d+', t)])[-1]
 print(f'baseline: {ref}')
@@ -21,15 +32,21 @@ if not (os.path.exists(stamp) and open(stamp).read() == ref):
     run('git', 'worktree', 'remove', '--force', '/tmp/basesite')
     r = run('git', 'worktree', 'add', '-f', '/tmp/basesite', ref)
     if r.returncode: sys.exit(r.stderr)
-    subprocess.run([sys.executable, 'tools/snap.py', '/tmp/basesite', '/tmp/base'], check=True)
-    open(stamp, 'w').write(ref)
+    base = build('/tmp/basesite')
+    subprocess.run([sys.executable, 'tools/snap.py', base, '/tmp/base'], check=True, capture_output=True)
+    open(stamp, 'w').write(ref); open('/tmp/basesite/.site', 'w').write(base)
+base = open('/tmp/basesite/.site').read()
 
 ok = True
 lint = run(sys.executable, 'tools/lint_tokens.py'); print('lint:', lint.stdout.strip().splitlines()[-1]); ok &= lint.returncode == 0
 if lint.returncode: print(lint.stdout)
-subprocess.run([sys.executable, 'tools/snap.py', '.', '/tmp/after'], check=True, capture_output=True)
+site = build('.'); print('build: dist/')
+subprocess.run([sys.executable, 'tools/snap.py', site, '/tmp/after'], check=True, capture_output=True)
 d = run(sys.executable, 'tools/diff.py', '/tmp/base', '/tmp/after'); print('screenshots:', d.stdout.strip().splitlines()[-1])
-f = run(sys.executable, 'tools/functional.py', '/tmp/basesite', '.'); fl = f.stdout.strip().splitlines()[-1]; print('functional:', fl); ok &= fl.endswith(' 0')
-s = run(sys.executable, 'tools/states.py', '/tmp/basesite', '.'); print('states:', [l for l in s.stdout.splitlines() if l.startswith('checked')][-1])
+dc = run(sys.executable, 'tools/dom_compare.py', base, site); print('dom:', ' '.join(l.split()[0] + ':' + l.split()[1] for l in dc.stdout.splitlines() if l[:4] in ('SAME', 'DIFF')))
+f = run(sys.executable, 'tools/functional.py', base, site); fl = f.stdout.strip().splitlines()[-1]; print('functional:', fl); ok &= fl.endswith(' 0')
+s = run(sys.executable, 'tools/states.py', base, site); print('states:', [l for l in s.stdout.splitlines() if l.startswith('checked')][-1])
+a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout.strip().splitlines()[-1]); ok &= a.returncode == 0
+if a.returncode: print(a.stdout)
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)

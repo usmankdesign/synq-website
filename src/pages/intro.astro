@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+---
+<Page css="pages/intro" js="pages/intro" bookHref="#book" pageHeader cta={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an intro call | Synq</title>
+<meta name="claude:search" content="Synq intro call booking page: centred hero, a date and time picker for a 30-minute call with founder Usman Qureshi, client logos and what to expect from the call.">
+<meta name="description" content="Book a 30-minute intro call with Synq. Tell us what you're building and we'll map the right scope, team, timeline and next step.">
+<link rel="canonical" href="https://synq.design/intro">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Book an intro call | Synq">
+<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:url" content="https://synq.design/intro">
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+</Fragment>
+<PageHeader class="ih" variant="center" labelledby="ih-h">
+<div class="pv"><img src="img/usman.webp" alt="Usman Qureshi, founder of Synq" width="480" height="480"><a class="li" href="https://www.linkedin.com/in/usmankqureshi" target="_blank" rel="noopener" aria-label="Usman Qureshi on LinkedIn"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></div>
+<p class="eyebrow">Book a 30-minute call with Usman</p>
+<h1 class="page-header-title" id="ih-h">Tell us what you're building.</h1>
+<p class="sub page-header-lede">We'll help you map the right scope, team, timeline and next step.</p>
+</PageHeader>
+
+<section aria-label="Pick a time"><div class="container">
+<div class="bk" id="book">
+<div class="em">
+<div class="sk" aria-hidden="true"><div class="c2"><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c3"><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="cal-embed" role="region" aria-label="Book an intro call with Usman"></div>
+<div class="fb2"><p>The booking calendar didn't load here. You can pick a time on cal.com instead.</p><a class="button button--primary" href="https://cal.com/usmanqureshi/30min" target="_blank" rel="noopener">Open booking on cal.com<span class="status-dot" aria-hidden="true"></span></a></div>
+</div>
+</div>
+<p class="alt">Prefer to write? <a class="link-inline" href="contact.html">Send us your project details</a><span>We reply within 1 business day.</span></p>
+<div class="itr"><TrustStrip /></div>
+</div></section>
+
+<section class="ex" aria-labelledby="ex-h"><div class="container">
+<div class="hd section-head section-head--center"><p class="eyebrow">Your intro call</p><h2 id="ex-h">What to expect from your intro call</h2></div>
+<div class="cs">
+<article class="c card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>30 minutes</h3><p>Pick any open time above. The call takes 30 minutes, and we review what you send before it.</p></article>
+<article class="c card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>With Usman</h3><p>Usman Qureshi, our founder, takes every intro call himself. He has designed brands, websites and products for startups since 2016.</p></article>
+<article class="c card card--inverse card--highlight"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg></span><h3>An honest fit check and a next step</h3><p>We talk through what you're building. If we're a fit, we suggest one next step: a scope, an audit, a sprint or a monthly plan.</p></article>
+</div>
+</div></section>
+</Page>

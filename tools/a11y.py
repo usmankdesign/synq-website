@@ -5,7 +5,7 @@ usage: python3 tools/a11y.py [site_dir]      exit 1 when any violation is found
 Known exceptions (approved design decisions) are listed in ALLOW with their reason."""
 import sys, os, json
 from playwright.sync_api import sync_playwright
-site = sys.argv[1] if len(sys.argv) > 1 else '.'
+site = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/..'
 AXE = open(ROOT + '/node_modules/axe-core/axe.min.js').read()
 PAGES = ['index', 'intro', 'contact', 'work', 'case-compound']

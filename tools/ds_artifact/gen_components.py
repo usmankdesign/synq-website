@@ -10,7 +10,9 @@ def blob(path):
     grp = 'Logos' if name.startswith('synq-') else 'Client logos' if '/logos/' in path else 'Ask AI icons' if '/ai/' in path else 'Imagery'
     return '/_blob/' + B[grp][name][0]
 def fix(html): return re.sub(r'(src|href)="(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', html)
-W = open(ROOT + '/work.html').read(); I = open(ROOT + '/index.html').read(); C = open(ROOT + '/contact.html').read(); K = open(ROOT + '/case-compound.html').read()
+# markup comes from the built site (npm run build), so previews show exactly what the components render
+D = ROOT + '/dist'
+W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/case-compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}

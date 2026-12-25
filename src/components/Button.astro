@@ -1,0 +1,9 @@
+---
+// Button: <a> when href is set, otherwise <button>. See design-system/components/button.md.
+// variant: default (outline) | primary (black) | inverse (white on black). size: md | sm. dot: the yellow status dot.
+interface Props { href?: string; variant?: 'default' | 'primary' | 'inverse'; size?: 'md' | 'sm'; dot?: boolean; type?: 'button' | 'submit'; class?: string; [key: string]: any }
+const { href, variant = 'default', size = 'md', dot = false, type = 'button', class: extra, ...rest } = Astro.props;
+const cls = ['button', variant !== 'default' && `button--${variant}`, size === 'sm' && 'button--sm', extra].filter(Boolean).join(' ');
+---
+{href ? <a class={cls} href={href} {...rest}><slot />{dot && <span class="status-dot" aria-hidden="true"></span>}</a>
+      : <button class={cls} type={type} {...rest}><slot />{dot && <span class="status-dot" aria-hidden="true"></span>}</button>}

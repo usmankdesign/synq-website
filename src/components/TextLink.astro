@@ -1,0 +1,7 @@
+---
+// Link: .link for a standalone call to action, .link-inline inside a sentence. See design-system/components/link.md.
+interface Props { href?: string; inline?: boolean; inverse?: boolean; [key: string]: any }
+const { href, inline = false, inverse = false, ...rest } = Astro.props;
+const cls = [inline ? 'link-inline' : 'link', inverse && 'link--inverse'].filter(Boolean).join(' ');
+---
+{href ? <a class={cls} href={href} {...rest}><slot /></a> : <a class={cls} aria-disabled="true" {...rest}><slot /></a>}

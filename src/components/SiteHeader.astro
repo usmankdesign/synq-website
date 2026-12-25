@@ -1,0 +1,21 @@
+---
+// Site header: logo, primary navigation with the sliding indicator, availability, the main call to action and the
+// mobile menu button. See design-system/components/header.md.
+// current: the nav item for this page; currentAria: false on sub-pages of that item (the case study under Work).
+interface Props { home?: boolean; current?: string; currentAria?: boolean; bookHref?: string }
+const { home = false } = Astro.props;
+// On the homepage, links to its own sections are in-page (#services); elsewhere they go to index.html#services.
+const sec = (id: string) => (home ? `#${id}` : `index.html#${id}`);
+// Service links open the matching service row: the homepage reads data-svc, other pages pass it on with data-x.
+const svc = (id: string) => (home ? { 'data-svc': id } : { 'data-x': id });
+const { current, currentAria = true, bookHref = 'intro.html' } = Astro.props;
+import Button from './Button.astro';
+const nav = [["work", "Work"], ["services", "Services"], ["stories", "Testimonials"], ["why", "Why Synq"], ["how", "Process"], ["faq", "FAQ"], ["contact", "Contact"]];
+const page = (id: string) => (id === 'work' ? (home ? '#work' : 'work.html') : sec(id));
+---
+<header class="site-header" id="hdr"><div class="container">
+<a class="site-header-logo" href={home ? '#top' : 'index.html'} aria-label="Synq home"><img src="img/synq-black.svg" alt="Synq" width="92" height="28"></a>
+<ul class="site-nav" id="nav" {...(home ? { 'data-spy': '' } : {})}><span class="site-nav-indicator" aria-hidden="true"></span>{nav.map(([id, label]) => <li><a href={page(id)} data-s={id} class={current === id ? 'is-active' : undefined} aria-current={current === id && currentAria ? 'page' : undefined}>{label}</a></li>)}</ul>
+<div class="site-header-actions"><span class="availability"><i aria-hidden="true"></i>Q1 2027 open</span><Button href={bookHref} variant="primary" dot>Book a call</Button>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
+</div></header>

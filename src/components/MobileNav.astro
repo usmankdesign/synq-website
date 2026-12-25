@@ -1,0 +1,14 @@
+---
+// Mobile navigation sheet, opened by the header's menu button below the 1080 tier. See design-system/components/header.md.
+interface Props { home?: boolean; bookHref?: string }
+const { home = false } = Astro.props;
+// On the homepage, links to its own sections are in-page (#services); elsewhere they go to index.html#services.
+const sec = (id: string) => (home ? `#${id}` : `index.html#${id}`);
+// Service links open the matching service row: the homepage reads data-svc, other pages pass it on with data-x.
+const svc = (id: string) => (home ? { 'data-svc': id } : { 'data-x': id });
+const { bookHref = 'intro.html' } = Astro.props;
+import Button from './Button.astro';
+const nav = [["work", "Work"], ["services", "Services"], ["stories", "Testimonials"], ["why", "Why Synq"], ["how", "Process"], ["faq", "FAQ"], ["contact", "Contact"]];
+const page = (id: string) => (id === 'work' ? (home ? '#work' : 'work.html') : sec(id));
+---
+<nav class="mobile-nav" id="mnav" hidden aria-label="Mobile"><div class="mobile-nav-links">{nav.map(([id, label], i) => <a class="mobile-nav-link" href={page(id)} style={`--i:${i}`}>{label}</a>)}</div><div class="mobile-nav-footer"><Button href={bookHref} variant="primary" dot>Book a call</Button><a class="mobile-nav-email link-inline" href="mailto:hello@synq.design">hello@synq.design</a><span class="availability"><i aria-hidden="true"></i>Now booking Q1 2027</span></div></nav>

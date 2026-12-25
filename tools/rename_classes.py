@@ -1,3 +1,4 @@
+# HISTORICAL: ran once during the 5.0 migration, against the static pages that src/ replaced.
 """5.0: rename the legacy shorthand classes to one convention (block, block-element,
 block--modifier, is-state) across HTML, CSS, JS and templates.
 

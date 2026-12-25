@@ -1,0 +1,7 @@
+---
+// Tag: a short, non-interactive label. See design-system/components/tag.md.
+interface Props { size?: 'sm' | 'md' | 'lg'; tone?: 'default' | 'muted' | 'accent' | 'soft'; pill?: boolean; dot?: boolean | 'accent' }
+const { size = 'md', tone = 'default', pill = false, dot = false } = Astro.props;
+const cls = ['tag', size !== 'md' && `tag--${size}`, tone !== 'default' && `tag--${tone}`, pill && 'tag--pill', dot && 'tag--dot', dot === 'accent' && 'tag--dot-accent'].filter(Boolean).join(' ');
+---
+<span class={cls}><slot /></span>

@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import Cta from '../components/Cta.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import projects from '../data/projects.json';
+---
+<Page css="pages/work" js="pages/work" current="work" projectCard pageHeader>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and case studies | Synq</title>
+<meta name="claude:search" content="Synq work page: case studies for funded fintech, AI and SaaS startups, filterable by industry, with results and a call to start a project.">
+<meta name="description" content="Case studies from Synq: brand, product, websites and code for funded fintech, AI and SaaS startups, from seed to Series B.">
+<link rel="canonical" href="https://synq.design/work">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Work and case studies | Synq">
+<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:url" content="https://synq.design/work">
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+</Fragment>
+<PageHeader class="wkh" variant="center" labelledby="wh-h">
+<p class="eyebrow">Case studies</p>
+<h1 class="page-header-title" id="wh-h">Work for funded fintech, AI and SaaS teams.</h1>
+<p class="sub page-header-lede">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p>
+<div class="flt" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span>8</span></button><button type="button" data-f="fintech" aria-pressed="false">Fintech<span>2</span></button><button type="button" data-f="ai" aria-pressed="false">AI<span>3</span></button><button type="button" data-f="saas" aria-pressed="false">SaaS<span>3</span></button><button type="button" data-f="brand" aria-pressed="false">Brand<span>7</span></button><button type="button" data-f="websites" aria-pressed="false">Websites<span>6</span></button><button type="button" data-f="product" aria-pressed="false">Product<span>1</span></button></div>
+</PageHeader>
+<section class="wg" aria-label="Projects"><div class="container">
+<ul class="project-list" id="wl"><ProjectCard project={projects[0]} /><ProjectCard project={projects[1]} /><ProjectCard project={projects[2]} /><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /><ProjectCard project={projects[7]} /></ul>
+<p class="wn" id="wn" aria-live="polite">Full case studies are shared on request.</p>
+</div></section>
+<section class="wtr" aria-label="Clients"><div class="container"><TrustStrip /></div></section>
+<Cta />
+</Page>

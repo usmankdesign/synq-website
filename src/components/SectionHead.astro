@@ -1,0 +1,9 @@
+---
+// Section head: eyebrow, section title with an optional grey second line, optional lede. See design-system/components/section-head.md.
+// layout: split | between | center. level: the heading element (h2 by default).
+import Eyebrow from './Eyebrow.astro';
+interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: string; id: string; layout?: 'split' | 'between' | 'center'; level?: 'h1' | 'h2' }
+const { eyebrow, title, titleGrey, lede, id, layout, level = 'h2' } = Astro.props;
+const H = level;
+---
+<div class={['section-head', layout && `section-head--${layout}`].filter(Boolean).join(' ')}><div>{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}<H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H></div>{lede && <p>{lede}</p>}<slot /></div>

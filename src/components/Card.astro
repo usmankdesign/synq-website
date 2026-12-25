@@ -1,0 +1,8 @@
+---
+// Card: a Mist surface for grouped content. See design-system/components/card.md.
+// size: sm | md | lg. tone: default | raised (white, on a Mist section) | inverse (black). flush: no padding.
+interface Props { as?: string; size?: 'sm' | 'md' | 'lg'; tone?: 'default' | 'raised' | 'inverse'; flush?: boolean; class?: string }
+const { as: Tag = 'article', size = 'md', tone = 'default', flush = false, class: extra } = Astro.props;
+const cls = ['card', size !== 'md' && `card--${size}`, tone !== 'default' && `card--${tone}`, flush && 'card--flush', extra].filter(Boolean).join(' ');
+---
+<Tag class={cls}><slot /></Tag>

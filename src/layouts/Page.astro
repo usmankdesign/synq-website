@@ -1,0 +1,50 @@
+---
+// The page shell every page uses: document head (stylesheets in the fixed cascade order), skip link, top bar,
+// header, mobile nav, <main> and footer, then the scripts. See design-system/implementation.md.
+// The page's own <head> tags (title, meta, canonical, JSON-LD) go in <Fragment slot="head">.
+import TopBar from '../components/TopBar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import MobileNav from '../components/MobileNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+interface Props {
+  css: string;                 // the page stylesheet, e.g. 'pages/work'
+  js?: string;                 // the page script, e.g. 'pages/work'
+  home?: boolean;              // the homepage: in-page section links and scroll spy
+  current?: string;            // nav item to mark as current
+  currentAria?: boolean;       // false on a sub-page of that item
+  bookHref?: string;           // where "Book a call" goes (Intro books on the page itself)
+  projectCard?: boolean;       // the page lists projects
+  pageHeader?: boolean;        // the page opens with the page header
+  cta?: boolean;               // the page ends with the CTA section (default true)
+}
+const { css, js, home = false, current, currentAria = true, bookHref = 'intro.html', projectCard = false, pageHeader = false, cta = true } = Astro.props;
+const order = ["tokens", "base", "layout", "motion", "components/topbar", "components/header", "components/button", "components/eyebrow", "components/typography", "components/trust", "?components/project-card", "components/badge", "components/tag", "components/toggle", "components/accordion", "components/link", "components/section-head", "components/card", "components/field", "components/choice", "?components/page-header", "@page", "?components/cta", "components/footer"];
+const sheets = order.flatMap(s => s === '@page' ? [css] : s === '?components/project-card' ? (projectCard ? ['components/project-card'] : [])
+  : s === '?components/page-header' ? (pageHeader ? ['components/page-header'] : [])
+  : s === '?components/cta' ? (cta ? ['components/cta'] : []) : [s]);
+const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<symbol id=\"ne\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M6 4.5h5.5V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"pl\" viewBox=\"0 0 16 16\"><path d=\"M8 3v10M3 8h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"mk\" viewBox=\"0 0 32 32\"><rect x=\"2\" y=\"2\" width=\"13\" height=\"28\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"2\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"17\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\" opacity=\".4\"/></symbol>\n</defs></svg>";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<slot name="head" />
+{sheets.map(s => <link rel="stylesheet" href={`css/${s}.css`}>)}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<TopBar home={home} />
+<Fragment set:html={sprite} />
+
+<SiteHeader home={home} current={current} currentAria={currentAria} bookHref={bookHref} />
+<MobileNav home={home} bookHref={bookHref} />
+
+<main id="main"><span id="top"></span>
+<slot />
+</main>
+
+<SiteFooter home={home} />
+
+<script src="js/site.js" is:inline></script>
+{js && <script src={`js/${js}.js`} is:inline></script>}
+</body>
+</html>

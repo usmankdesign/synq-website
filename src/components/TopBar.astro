@@ -1,0 +1,11 @@
+---
+// Top bar: one announcement linking to a service. See design-system/components/top-bar.md.
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+// On the homepage, links to its own sections are in-page (#services); elsewhere they go to index.html#services.
+const sec = (id: string) => (home ? `#${id}` : `index.html#${id}`);
+// Service links open the matching service row: the homepage reads data-svc, other pages pass it on with data-x.
+const svc = (id: string) => (home ? { 'data-svc': id } : { 'data-x': id });
+import Icon from './Icon.astro';
+---
+<a class="topbar" href={sec('svc-engineering')} {...(home ? { 'data-svc': 'svc-engineering' } : {})}><span class="badge">New</span><span class="topbar-text"><span class="topbar-label">AI MVP cleanup: turn your AI-built prototype into a product that scales</span><span class="topbar-label-short">AI MVP cleanup for AI-built prototypes</span></span><Icon name="arrow-right-thin" /></a>

@@ -1,0 +1,7 @@
+---
+// Eyebrow: the plain-text label above a heading. See design-system/components/eyebrow.md.
+// inverse: on black. marker: the small square (default on).
+interface Props { inverse?: boolean; marker?: boolean; class?: string }
+const { inverse = false, marker = true, class: extra } = Astro.props;
+---
+<p class={['eyebrow', inverse && 'eyebrow--inverse', extra].filter(Boolean).join(' ')}>{marker && <i aria-hidden="true"></i>}<slot /></p>
