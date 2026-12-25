@@ -4,7 +4,8 @@ os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
 P={'index':'home','intro':'intro','contact':'contact','work':'work','case-compound':'case-study'}
 B={p:re.findall(r'<style>(.*?)</style>',open(p+'.html').read(),re.S) for p in P}
 FOOT_CORE=B['contact'][4][:6635]; FOOT_CORE=FOOT_CORE[:FOOT_CORE.rindex(chr(10))+1]
-assert B['index'][13].startswith(FOOT_CORE) and B['intro'][4].startswith(FOOT_CORE)
+FI=len(B['index'])-1
+assert B['index'][FI].startswith(FOOT_CORE) and B['intro'][4].startswith(FOOT_CORE)
 base=B['intro'][0]; assert B['index'][0].replace('--ov:clamp(64px,8.9vw,128px);','',1)==base
 w={}
 w['css/base.css']=base
@@ -14,7 +15,7 @@ w['css/components/cta.css']=B['index'][11]
 w['css/components/footer.css']=FOOT_CORE
 order={}
 # index
-home=':root{--ov:clamp(64px,8.9vw,128px)}\n'+'\n'.join(B['index'][i] for i in range(2,11))+'\n'+B['index'][12]+'\n/* late overrides (were after footer) */\n'+B['index'][13][len(FOOT_CORE):]
+home=':root{--ov:clamp(64px,8.9vw,128px)}\n'+'\n'.join(B['index'][i] for i in range(2,11))+'\n'+''.join(B['index'][12:FI])+'\n/* late overrides (were after footer) */\n'+B['index'][FI][len(FOOT_CORE):]
 w['css/pages/home.css']=home
 order['index']=['base','components/header','pages/home','components/cta','components/footer']
 for p in ['intro','contact']:
