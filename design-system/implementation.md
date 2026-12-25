@@ -23,11 +23,19 @@ design-system/          this documentation
 
 ## Cascade order
 
-`tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card) → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. Components never depend on a page file. A page file may only refine components inside that page's own sections.
+`tokens → base → layout → motion → topbar, header, button, eyebrow, typography, trust (+ project-card), badge, tag, toggle, accordion, link, section-head, card, field, choice → page → cta → footer`. This mirrors the approved cascade, where the CTA and footer styles came after page styles. Components never depend on a page file. A page file may only refine components inside that page's own sections.
+
+## Building a new page
+
+1. Copy `templates/page.html` to `<name>.html` and `templates/PAGE.css` to `css/pages/<name>.css`; fix the stylesheet link, title, meta and canonical URL.
+2. Keep the top bar, header (seven nav items, `.on` on the current one), CTA and footer exactly as they are.
+3. Compose `<main>` from components only: `.section-head` + `.eb` to open each section, `.card` surfaces, `.btn`, `.link`, `.tag`, `.accordion`, `.field`, `.choice-group`, text-style classes. Copy the markup from the component docs or the Claude design system.
+4. Page CSS may only lay things out (grid columns, order, gaps, widths) and must use tokens. A pattern needed twice becomes a component in `css/components/` with component tokens, documented here and in the Claude design system.
+5. Check 1440, 1024, 768, 390 and 320px, keyboard focus and reduced motion; add the page to `tools/snap.py`, `functional.py` and `states.py`.
 
 ## Writing CSS
 
-- Use tokens for every value. A literal colour, size, space, radius, shadow, duration or easing in `css/` is a bug.
+- Use tokens for every value: component tokens inside components, semantic tokens on pages, primitives only when no role fits. A literal colour, size, space, radius, shadow, duration or easing in `css/` is a bug.
 - Pick the highest layer that fits: component token, then semantic, then primitive.
 - Keep selectors shallow: one class, or a class plus a child. Avoid IDs for styling (the only ID hooks are for scripts).
 - Use `!important` only where listed in `governance/exceptions.md` (reduced motion, section rhythm and eyebrow locks, mobile nav, a card hover). Do not add new ones.

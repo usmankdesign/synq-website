@@ -2,8 +2,30 @@
 
 Each component lives in one file under `css/components/`. Variants are modifier classes on the base class; they change one decision (colour, size, context) and never redefine layout. Page files under `css/pages/` may refine a component for that page only.
 
-| Component | File | Base class | Variants | Pages |
+| Component | File | Classes | Variants and states | Pages |
 |---|---|---|---|---|
+| Top bar | `topbar.css` | `.tb` | one message, `.badge` | all |
+| Header and navigation | `header.css` | `.hdr`, `.nav`, `.mb`, `.mnav` | `.sc`, `.hide`, `.on`, `data-spy` | all |
+| Button | `button.css` | `.btn` | `.ink`, `.wh`, `.sm`, `.dot` | all |
+| Badge | `badge.css` | `.badge` | `.badge--inverse` | all |
+| Tag | `tag.css` | `.tag`, `.tag-list` | `--sm`, `--lg`, `--muted`, `--accent`, `--soft`, `--pill`, `--dot`, `--dot-accent` | Home, Work, case study |
+| Toggle | `toggle.css` | `.toggle` in a `.toggle-host` | `--lg`; host hover and `.open` | Home |
+| Accordion | `accordion.css` | `.accordion-list`, `.accordion`, `.accordion-trigger`, `.accordion-panel` | `.open` | Home |
+| Link | `link.css` | `.link`, `.link-inline` | `.link--inverse` | all |
+| Section head | `section-head.css` | `.section-head` | `--split`, `--between`, `--center` | Home, Intro, case study |
+| Card | `card.css` | `.card` | `--sm`, `--lg`, `--flush`, `--raised`, `--inverse` | all |
+| Field | `field.css` | `.field`, `.field-optional`, `.field-error` | `.is-invalid` | Contact |
+| Choice group | `choice.css` | `.choice-group` | checked, focus | Contact |
+| Eyebrow | `eyebrow.css` | `.eb` | `.dk`, `.full` | all |
+| Text styles | `typography.css` | `.h2`, `.k`, `.text-<role>` | 15 roles, `.text-secondary`, `.text-tertiary`, `.text-muted` | all |
+| Trust strip | `trust.css` | `.trust`, `.mq` | marquee | all but case study |
+| Project card | `project-card.css` | `.wl`, `.wc` | `.stretch` | Work, case study |
+| CTA | `cta.css` | `.cta` | parallax `#ctaimg` | Home, Work, case study |
+| Footer | `footer.css` | `footer`, `.loc` | live clocks, `data-svc` | all |
+
+Each component's guidelines, markup and live preview are also in the Claude design system: https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm
+
+---|---|---|---|---|
 | [Top bar](#top-bar) | `topbar.css` | `.tb` | none | all |
 | [Header and navigation](#header-and-navigation) | `header.css` | `.hdr`, `.nav`, `.mb`, `.mnav` | states `.sc`, `.hide`, `.on` | all |
 | [Button](#button) | `button.css` | `.btn` | `.ink`, `.wh`, `.sm` | all (`.sm` on Home) |

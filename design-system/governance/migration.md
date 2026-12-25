@@ -2,7 +2,26 @@
 
 How the approved website became a token-based system. Each step is one commit on `main`, checked against screenshots of the approved baseline.
 
-## 2.0.0 (current)
+## 3.0.0 (current): the site rebuilt on the unified system
+
+| Step | Commit (short) | What changed |
+|---|---|---|
+| 1 | Curated scales | 380 raw primitives mapped onto a 35-step fluid type ramp, a 4px space grid with fluid pairs, size, radius, line-height, tracking and duration scales |
+| 2 | Breakpoints | 22 media-query values folded onto 9 tiers |
+| 3 | Semantic layer | 91 roles (text, links, surfaces, borders, accent, radius, elevation, focus, motion, 15 typography roles); page CSS routed through them |
+| 4 | Tag and badge | Every label on every page moved onto `.tag` / `.badge` |
+| 5 | Toggle | Service rows and FAQ share one plus-to-close toggle |
+| 6 | Accordion | FAQ on `.accordion`, behaviour in `js/site.js` |
+| 7 | Link | Every text call to action on `.link` / `.link-inline` |
+| 8 | Section head and text styles | Section openings on `.section-head`; `.text-<role>` classes |
+| 9 | Card | Every surface panel on `.card` |
+| 10 | Field and choice | The contact form on `.field` / `.choice-group` |
+| 11 | Page template | `templates/page.html` and `templates/PAGE.css` |
+| 12 | Claude design system | Tokens, 18 components with live previews, assets, brand book |
+
+Each step was checked with full-page screenshots against the approved site (largest page-height change 1.9%), the 44 behaviour checks (0 mismatches) and a visual review.
+
+## 2.0.0
 
 | Step | Commit (short) | What changed | Check |
 |---|---|---|---|

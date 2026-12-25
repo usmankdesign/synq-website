@@ -1,8 +1,10 @@
 # Synq Design System
 
-Version 2.0.0 · December 2026 · Source of truth: `css/tokens.css`
+Version 3.0.0 · December 2026 · Source of truth: `css/tokens.css`
 
 The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." It was reverse-engineered from that site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The system adapts to the approved design, never the other way round.
+
+> **Claude design system:** the same system, browsable with live component previews, guidelines and assets: https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm (generated from this repository by `tools/ds_artifact/`).
 
 > Version 1.0.0 was mistakenly built on the 24 December homepage redesign ("From first pixel to production code."). That version is superseded. 2.0.0 restores the approved site and rebuilds the system on it. The old state is kept in git under the tag `superseded-dec24-homepage` for reference only.
 
@@ -22,13 +24,8 @@ The Synq design system is the codified form of the **approved synq.design websit
 | Area | File |
 |---|---|
 | Audit of the approved site | [audit.md](audit.md) |
-| Token architecture and naming | [foundations/tokens.md](foundations/tokens.md) |
-| Colour | [foundations/color.md](foundations/color.md) |
-| Typography | [foundations/typography.md](foundations/typography.md) |
-| Spacing and sizing | [foundations/spacing.md](foundations/spacing.md) |
-| Layout, grid and breakpoints | [foundations/layout-and-breakpoints.md](foundations/layout-and-breakpoints.md) |
-| Radius, borders, shadows, z-index | [foundations/surfaces.md](foundations/surfaces.md) |
-| Motion | [foundations/motion.md](foundations/motion.md) |
+| Colour, type, space, breakpoints, shape, motion | [foundations/tokens.md](foundations/tokens.md) |
+| Every token, generated | [foundations/token-reference.md](foundations/token-reference.md) |
 | Components, variants and homepage sections | [components/README.md](components/README.md) |
 | Interaction patterns and accessibility | [patterns-and-accessibility.md](patterns-and-accessibility.md) |
 | Implementation guide | [implementation.md](implementation.md) |
@@ -37,6 +34,8 @@ The Synq design system is the codified form of the **approved synq.design websit
 | Machine-readable tokens (W3C DTCG) | [`/tokens/tokens.json`](../tokens/tokens.json) |
 
 ## Quick start
+
+Start a new page from `templates/page.html` and `templates/PAGE.css`. The stylesheet order is fixed:
 
 ```html
 <link rel="stylesheet" href="css/tokens.css">
@@ -49,13 +48,20 @@ The Synq design system is the codified form of the **approved synq.design websit
 <link rel="stylesheet" href="css/components/eyebrow.css">
 <link rel="stylesheet" href="css/components/typography.css">
 <link rel="stylesheet" href="css/components/trust.css">
-<!-- css/components/project-card.css on Work and case-study pages -->
+<link rel="stylesheet" href="css/components/project-card.css"><!-- when the page lists projects -->
+<link rel="stylesheet" href="css/components/badge.css">
+<link rel="stylesheet" href="css/components/tag.css">
+<link rel="stylesheet" href="css/components/toggle.css">
+<link rel="stylesheet" href="css/components/accordion.css">
+<link rel="stylesheet" href="css/components/link.css">
+<link rel="stylesheet" href="css/components/section-head.css">
+<link rel="stylesheet" href="css/components/card.css">
+<link rel="stylesheet" href="css/components/field.css">
+<link rel="stylesheet" href="css/components/choice.css">
 <link rel="stylesheet" href="css/pages/PAGE.css">
-<!-- css/components/cta.css on Home, Work and case-study pages -->
+<link rel="stylesheet" href="css/components/cta.css">
 <link rel="stylesheet" href="css/components/footer.css">
 ...
 <script src="js/site.js"></script>
-<script src="js/pages/PAGE.js"></script>
+<script src="js/pages/PAGE.js"></script><!-- only if the page has its own behaviour -->
 ```
-
-Load order matters and mirrors the approved cascade: tokens, base, layout, motion, shared components, page file, then CTA and footer.

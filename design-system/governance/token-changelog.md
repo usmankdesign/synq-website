@@ -2,6 +2,14 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 3.0.0 · 2026-12-25
+
+**Changed:** the inventory of raw values became curated scales. Font sizes: 70 values to a 35-step ramp `--font-size-1` ... `-35` plus `--font-size-body`. Space: snapped to a 4px grid, fluid pairs named by both ends. Sizes, offsets, radius (`2, 4, 8, 12, 14, 16, 18, 24`, card, pill, round), line heights (9), tracking (7), durations (UI steps 100 to 1600ms; staggers and loops kept exact).
+
+**Added:** 91 semantic roles and 37 component tokens (tag, badge, toggle, accordion, card, section head).
+
+**Visual impact:** small. Values moved by at most a few pixels; page heights changed by 0.1 to 1.9%. Before and after screenshots are in the QA report.
+
 ## 2.0.0 · 2026-12-25
 
 Rebuilt from the restored approved website (the 1.0.0 tokens described the superseded 24 December homepage).

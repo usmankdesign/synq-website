@@ -16,19 +16,15 @@ Places where the approved design does not follow the system's own rules perfectl
 | `max-width:359px` → `360px` | Aligned with the other 360px queries | Only at exactly 360px wide |
 | Reduced-motion hero headline | Visible state added | Headline now shows for reduced-motion users (bug fix) |
 
-## Consolidation candidates (need visual approval)
+## Done in 3.0.0
+The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration consolidation) were carried out in 3.0.0 within a few pixels of the approved design.
 
-| # | Item | Today | Proposal | Why not done |
-|---|---|---|---|---|
-| C1 | `--font-size-13-14-v2` | Used on homepage at mobile | Merge into `--font-size-13-14` | Moves the rest of the homepage by a few pixels on phones |
-| C2 | `--font-size-28-48-v2` vs `-v3` | Footer and CTA headings | One size | Changes the footer headline on every page |
-| C3 | Heading 1 sizes | Intro 42→76, Contact 42→80, Work and case study 34→76 | One h1 role | Visible size change on inner pages |
-| C4 | Fluid type steps | 70 font-size primitives | About 14 role sizes | Small shifts across pages |
-| C5 | Spacing steps | 136 spacing primitives | About 20 fluid steps | Small spacing shifts |
-| C6 | Breakpoints | 19 `max-width` values | Four tiers: 1100, 900, 620, 420 | Layouts would switch at different widths |
-| C7 | Radius steps | 2–24px in 15 values | 6, 10, 14, 18, 26, pill, round | Small corner changes |
-| C8 | Durations | 38 duration tokens | 150, 300, 500, 800ms plus the slideshow | Timing only |
-| C9 | Near-black and near-white greys | `#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee` | Alpha black/white or Mist | Tone shifts in illustrations |
+## Still open
+| Item | Why not done |
+|---|---|
+| Space has 77 fluid pairs | Each section keeps its own rhythm; fewer pairs would visibly change section spacing |
+| Near-black and near-white greys in homepage mockups (`#0d0d0d`, `#111`, `#ddd`, `#e6e6e6`, `#e9e9e9`, `#ececec`, `#eee`) | They draw product UI inside illustrations, not site UI |
+| Stat, quote and avatar patterns (proof card, review cards, case results) | Each has one deliberate layout; they stay page compositions until a second use appears |
 
 ## Rule exceptions kept as built
 

@@ -1,82 +1,74 @@
-# Token architecture
+# Foundations and tokens
 
-All tokens are CSS custom properties on `:root` in `css/tokens.css`. `tokens/tokens.json` is generated from that file in W3C Design Tokens (DTCG) format by `tools/format_tokens.py`.
+All design values live in `css/tokens.css` (the source of truth). `tokens/tokens.json` (W3C DTCG) and the Claude design system's `tokens.json` are generated from it. The full list is in [token-reference.md](token-reference.md).
 
-## Layers
+## Three layers
 
-| Layer | Count | Holds | Example | Use it for |
-|---|---|---|---|---|
-| 1. Primitive | 502 | Raw values on a scale | `--color-gray-50: #F4F4F4` | One-off tints and values no role covers yet |
-| 2. Semantic | 31 | Intent | `--color-surface-muted: var(--color-gray-50)` | Text, surfaces, borders, accents, type roles, section rhythm |
-| 3. Component | 24 | One component's decisions | `--button-height: var(--size-50)` | Inside that component's stylesheet |
+| Layer | Count | What it holds | Who uses it |
+|---|---|---|---|
+| 1. Primitive | 345 | Raw scales: colours, the type ramp, the 4px space grid, sizes, radii, shadows, durations | Semantic and component tokens; page CSS only when no role fits |
+| 2. Semantic | 129 | Intent: text, link, surface, border and accent colours, 15 typography roles, layout and rhythm, radius roles, elevation, focus, motion, layering | Pages and components |
+| 3. Component | 61 | One component's decisions (`--button-height`, `--tag-radius`, `--accordion-bg`...) | Inside that component's stylesheet |
 
-Rule of thumb: reach for a component token inside a component, a semantic token everywhere else, and a primitive only when nothing above it describes the intent. If you use the same primitive for the same reason three times, promote it to a semantic token.
+## Colour
+Brand: black `#000`, white `#fff`, Mist `#F4F4F4` (`--color-gray-50`), Bright Yellow `#FFEB69` (`--color-yellow-300`), Dark Gold `#3A341C` (`--color-gold-900`), error red `#C4321E`. Transparency comes from alpha primitives named by per-mille opacity (`--color-black-a120` = black at 12%).
+
+| Role | Token |
+|---|---|
+| Text | `--color-text-primary`, `-secondary` (68%), `-tertiary` (46%), `-disabled` (32%, the grey second line of headlines), `-inverse`, `-inverse-secondary`, `-inverse-tertiary`, `-accent-on-dark`, `-on-accent`, `-accent-strong`, `-danger` |
+| Links | `--color-link`, `--color-link-hover` (Dark Gold, same as the black button hover), `--color-link-inverse-hover` (yellow) |
+| Surfaces | `--color-bg-page`, `--color-surface-muted` (Mist), `-muted-hover`, `-raised` (white on Mist), `-inverse` (black), `-inverse-raised`, `-overlay` |
+| Borders | `--color-border-default`, `-subtle`, `-hover`, `-strong`, `-inverse`, `-inverse-subtle`, `-inverse-default` |
+| Accent | `--color-accent`, `--color-accent-strong`, `--color-accent-soft`, `--color-focus-ring` |
+
+Rules: one grey per panel (never Mist on Mist; use raised white); yellow is a signal, never a large fill; error red only on form errors.
+
+## Typography
+Geist only, weights 300, 400 and 500.
+
+- **Type ramp** `--font-size-1` (13 to 13.5px) ... `--font-size-35` (46 to 140px), plus `--font-size-body` (17px). Each step is fluid: its minimum on phones, its maximum by 1440px. The ramp came from clustering the 70 sizes the approved site used (within 10% for text, 4.5% for display sizes).
+- **Roles** (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`), with a class `.text-<role>` each:
+
+| Role | Step | Use |
+|---|---|---|
+| display-xl | 35 | Wordmark-scale line, one per page at most |
+| display | 34 | Homepage hero |
+| display-sm | 33 | Big statements on dark |
+| heading-1 | 29 | Inner page h1 (compact: step 28) |
+| heading-2 | 25 | Section headings (`.h2`); a `<span>` sets the grey second line |
+| heading-3 | 18 | Sub-sections, statement copy |
+| heading-4 | 12 | Card and block titles |
+| heading-5 | 9 | Small card titles |
+| lead | 7 | Ledes, FAQ questions |
+| body-lg | 6 | Long-form reading |
+| body | body | Default text, 17px |
+| body-sm | 3 | Card descriptions |
+| label | 2 | Eyebrows, nav, form labels |
+| caption | 2 | Meta lines |
+| micro | 1 | Tags, badges |
+
+Line heights: 0.6, 0.92, 0.96, 1, 1.1, 1.2, 1.35, 1.45, 1.55. Tracking: -0.06em to 0 in 0.01em steps.
+
+## Space and size
+- **Grid** 4px steps: `--space-0` ... `--space-96` (2px below 16).
+- **Fluid pairs** `--space-<phone>-<desktop>`, both ends on the grid: `--space-24-32` is 24px at 390px and 32px at 1440px.
+- **Rhythm roles** `--space-section` (56 to 96px), `--space-section-footer`, `--space-grid-column-gap`, `--space-eyebrow-gap` (locked 18px).
+- **Sizes** `--size-*`: the same grid to 64px, then 4px steps to 200px and 10px steps above.
+- **Layout** `--layout-max-width` 1560px, `--layout-gutter` 20 to 48px, 12-column `.grid`.
+
+## Breakpoints
+Nine tiers, `max-width`: **1360, 1200, 1080** (navigation collapses), **1000, 900** (grids stack), **760, 620, 480, 360**. Media queries only change layout; sizes come from fluid tokens. CSS custom properties cannot be used in media queries, so the tiers are a rule: never write another value.
+
+## Shape and depth
+- Radius roles: `--radius-surface` (26px cards), `--radius-surface-sm` (18px), `--radius-control` (18px buttons, nav), `--radius-control-sm` (14px), `--radius-chip` (12px), `--radius-badge` (8px), plus `--radius-pill` and `--radius-round`. Nested corners: `--card-radius-inner` (card minus 8px), `--card-radius-inset` (minus 6px).
+- Elevation: `--elevation-hairline`, `-raised`, `-overlay`, `-float`; outlined controls use `--ring-control` / `--ring-control-active` (inset rings that never shift layout). The site is flat: shadows only on floating things.
+- Focus: `--focus-ring-width` 2px, `--focus-ring-color` black (yellow on black), `--focus-ring-offset` 3px.
+
+## Motion
+`--motion-ease` cubic-bezier(.16,1,.3,1) everywhere. `--motion-fast` 200ms, `--motion-base` 300ms (hovers), `--motion-moderate` 400ms, `--motion-slow` 500ms (accordions), `--motion-slower` 800ms (layout changes), `--motion-entrance` 1200ms. Under reduced motion everything sits at its end state.
 
 ## Naming
+`--{category}-{step or role}[-{variant}]`. In numbers `p` is a decimal point and a leading `n` a minus sign (`--letter-spacing-n0p05` = -0.05em). Component tokens are `--{component}-{property}`.
 
-```
---{category}-{scale step or role}[-{variant}]
-```
-
-| Category | Pattern | Examples |
-|---|---|---|
-| Colour primitive | `--color-{hue}-{step}` | `--color-black`, `--color-gray-50`, `--color-yellow-300`, `--color-gold-900` |
-| Colour alpha | `--color-{hue}-a{per-mille}` | `--color-black-a120` = black at 12% |
-| Font size | `--font-size-{px}` static, `--font-size-{min}-{max}` fluid | `--font-size-17`, `--font-size-44-120` |
-| Space | `--space-{px}` or `--space-{min}-{max}` | `--space-16`, `--space-56-96` |
-| Size | `--size-{px}` or `--size-{min}-{max}` | `--size-50` |
-| Offset | `--offset-{px}` | positional `top/left/right/bottom` values |
-| Radius | `--radius-{px}`, `-card`, `-pill`, `-round` | `--radius-18`, `--radius-card` |
-| Line height / tracking | `--line-height-{value}`, `--letter-spacing-{value}` | `--letter-spacing-n0p012` |
-| Shadow | `--shadow-elevation-N`, `--shadow-ring-N`, `--shadow-N` | |
-| Motion | `--duration-{ms}`, `--ease-{name}` | `--duration-300`, `--ease-standard` |
-| Layering | `--z-{role}` | `--z-header`, `--z-skip-link` |
-| Semantic colour | `--color-{text|bg|surface|border|accent|focus}-{role}` | `--color-text-secondary` |
-| Semantic type | `--text-{role}-{property}` | `--text-display-size`, `--text-body-line-height` |
-| Rhythm | `--space-{role}` | `--space-section` |
-| Component | `--{component}-{property}[-{state}]` | `--header-height-scrolled` |
-
-Number encoding inside names: `p` is a decimal point and a leading `n` is a minus sign, so `--letter-spacing-n0p012` is `-0.012em` and `--font-size-14p5` is `14.5px`. When two fluid values share the same min and max but scale differently, the later one carries `-v2` or `-v3`.
-
-## Semantic tokens
-
-| Token | Resolves to | Role |
-|---|---|---|
-| `--color-text-primary` | black | Body and headings |
-| `--color-text-secondary` | black 68% | Supporting copy |
-| `--color-text-tertiary` | black 46% | Meta, captions |
-| `--color-text-inverse` | white | Text on black |
-| `--color-text-accent-on-dark` | yellow | Highlights on black |
-| `--color-text-danger` | red 600 | Form errors |
-| `--color-bg-page` | white | Page background |
-| `--color-surface-muted` | Mist `#F4F4F4` | Grey panels and cards |
-| `--color-surface-inverse` | black | Footer, top bar, dark sections |
-| `--color-surface-raised` | white | Cards on Mist, white buttons |
-| `--color-border-default` | black 12% | Hairlines, outlined controls |
-| `--color-border-strong` | black | Hover and selected borders |
-| `--color-border-inverse` | white | Borders on dark |
-| `--color-accent` | Bright Yellow | Action, focus marker, emphasis |
-| `--color-accent-strong` | Dark Gold | Hover of black buttons, gold text on yellow |
-| `--color-focus-ring` | black | Keyboard focus outline |
-| `--text-display-size` | `--font-size-40-116` | Homepage hero headline |
-| `--text-heading-1-size` | `--font-size-42-76` | Intro h1 |
-| `--text-heading-1-wide-size` | `--font-size-42-80` | Contact h1 |
-| `--text-heading-1-compact-size` | `--font-size-34-76` | Work h1; Intro and Contact h1 below 900px |
-| `--text-heading-2-size` | `--font-size-36-76` | Section heading `.h2` |
-| `--text-body-size` / `-line-height` / `-letter-spacing` | 17px / 1.55 / -0.012em | Body copy |
-| `--text-label-size` | `--font-size-13-14p5` | Eyebrows |
-| `--text-caption-size` | `--font-size-13-14` | `.k` captions |
-| `--text-button-size` | 15.5px | Buttons |
-| `--space-section` | 56→96px | Section top and bottom padding |
-| `--space-section-footer` | 56→88px | Footer padding |
-| `--space-grid-column-gap` | 14→24px | 12-column grid gap |
-| `--space-eyebrow-gap` | 13→18px | Eyebrow to heading |
-
-## Updating tokens
-
-1. Edit `css/tokens.css` (never `tokens.json` by hand).
-2. Run `python3 tools/format_tokens.py` to re-sort the file and regenerate `tokens/tokens.json`.
-3. Run the QA suite (see [../implementation.md](../implementation.md)).
-4. Log the change in [../governance/token-changelog.md](../governance/token-changelog.md).
-
-Unused primitives are removed, not kept "just in case" (`python3 tools/prune_tokens.py`).
+## Changing tokens
+1. Edit `css/tokens.css`. 2. `python3 tools/prune_tokens.py`, `python3 tools/format_tokens.py`, `python3 tools/token_reference.py`. 3. Run the QA suite. 4. Log it in `governance/token-changelog.md`. 5. Re-sync the Claude design system (`tools/ds_artifact/`).

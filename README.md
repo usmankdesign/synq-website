@@ -20,8 +20,10 @@ The approved site is the 17–24 December 2026 version (homepage "Design that tu
 
 - Black and white UI, Mist `#F4F4F4` panels, accents Bright Yellow `#FFEB69` and Dark Gold `#3A341C`
 - Geist, sentence case, fluid from 1440px to 280px
-- Three token layers: primitive → semantic → component (557 tokens)
-- Nine components: top bar, header, button, eyebrow, text styles, trust strip, project card, CTA, footer
+- Three token layers: primitive → semantic → component (535 tokens)
+- 18 components: top bar, header, button, badge, tag, toggle, accordion, link, section head, card, field, choice group, eyebrow, text styles, trust strip, project card, CTA, footer
+- Browsable with live previews in the Claude design system: https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm
+- New pages start from `templates/page.html`
 
 ## Structure
 
