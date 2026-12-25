@@ -1,7 +1,6 @@
 /* Homepage behaviour (index.html). Shared behaviour lives in js/site.js.
  *   reel     hero slideshow with progress bars, captions and play/pause (#reel)
  *   cursor   custom cursor over case-study media (#cur)
- *   faq      .qa accordion
  *   code     staggered line timing in the design-to-code panel (.code .ln)
  *   dots, swap, acc (testimonials), cst3 (count-up stats), sl (services rows + footer data-svc deep links), hcs (hero proof cards)
  */
@@ -28,7 +27,6 @@
   else document.querySelectorAll('.case .media').forEach(c=>c.style.cursor='pointer');
 
   // FAQ
-  document.querySelectorAll('.qa').forEach(q=>{const b=q.querySelector('button');b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.setAttribute('aria-expanded',String(o))})});
 })();
 
 (()=>{const d=document.getElementById('dots');if(!d)return;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){d.classList.add('go');io.disconnect()}},{threshold:.6});io.observe(d)})();

@@ -25,7 +25,7 @@ def run(site):
         c,pg=page('index')
         pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('faq').scrollIntoView()");pg.wait_for_timeout(600)
         R['index:spy']=pg.evaluate("[...document.querySelectorAll('#nav a.on')].map(a=>a.dataset.s).join()")
-        pg.click('.qa button >> nth=0');R['index:faq.open']=pg.evaluate("document.querySelector('.qa').classList.contains('open')")
+        pg.click(':is(.qa,.accordion)>button >> nth=0');R['index:faq.open']=pg.evaluate("document.querySelector('.qa,.accordion').classList.contains('open')")
         pg.click('a[data-svc] >> nth=0');pg.wait_for_timeout(900)
         R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open').length")
         c.close()

@@ -1,0 +1,16 @@
+/* Accordion: a stack of question/answer items on a Mist surface. Each item is a .toggle-host so its
+   .toggle follows the hover and open states. Markup:
+   <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question
+   <span class="toggle" aria-hidden="true"><i></i><i></i></span></button>
+   <div class="accordion-panel"><div><p>Answer</p></div></div></div>
+   Behaviour: js/site.js toggles .open and aria-expanded. Group items in .accordion-list. */
+.accordion-list{display:flex;flex-direction:column;gap:var(--accordion-gap)}
+.accordion{border-radius:var(--accordion-radius);background:var(--accordion-bg);padding:0 var(--accordion-padding-x);transition:background var(--motion-base)}
+.accordion:hover{background:var(--color-surface-muted-hover)}
+.accordion-trigger{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--space-14-24);padding:var(--accordion-padding-y) 0;font-size:var(--accordion-font-size);letter-spacing:var(--accordion-letter-spacing);line-height:var(--line-height-1p35)}
+.accordion-trigger:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+.accordion-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--motion-ease)}
+.accordion.open .accordion-panel{grid-template-rows:1fr}
+.accordion-panel>div{overflow:hidden}
+.accordion-panel p{margin:0 0 var(--space-14-24);max-width:62ch;font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
+@media (prefers-reduced-motion:reduce){.accordion,.accordion-panel{transition:none}}

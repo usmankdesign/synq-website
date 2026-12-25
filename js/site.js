@@ -5,6 +5,7 @@
  *   reveal      .rv, .cv and .code elements get .in once 15% is in view (8% above the fold edge)
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
+ *   accordion   .accordion items open and close from their .accordion-trigger
  *   clocks      .loc cards show local time and Online/Offline from data-tz/from/to
  */
 (() => {
@@ -83,6 +84,13 @@
       ci.style.transform = `translateY(${p * -6}%)`;
     }, { passive: true });
   }
+
+  // accordion
+  document.querySelectorAll('.accordion').forEach(item => {
+    const b = item.querySelector('.accordion-trigger');
+    if (!b) return;
+    b.addEventListener('click', () => { const o = item.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  });
 
   // location clocks
   const L = [...document.querySelectorAll('.loc')];

@@ -599,6 +599,16 @@
   --card-radius-inset:calc(var(--card-radius) - 6px);
   --card-surface:var(--color-surface-muted);
 
+  /* Accordion */
+  --accordion-answer-size:var(--font-size-4);
+  --accordion-bg:var(--color-surface-muted);
+  --accordion-font-size:var(--text-lead-size);
+  --accordion-gap:var(--space-8);
+  --accordion-letter-spacing:var(--letter-spacing-n0p03);
+  --accordion-padding-x:var(--space-18-24);
+  --accordion-padding-y:var(--space-14-20);
+  --accordion-radius:var(--radius-surface-sm);
+
   /* Topbar */
   --topbar-bg:var(--color-surface-inverse);
   --topbar-height:var(--size-40);
