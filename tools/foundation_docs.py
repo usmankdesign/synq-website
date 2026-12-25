@@ -69,7 +69,7 @@ write('color.md', ''.join(c))
 # ---------------------------------------------------------------- typography
 ramp = sorted(names(r'--font-size-(\d+|body)$'), key=lambda n: (n.endswith('body'), int(re.sub(r'\D', '', n) or 0)))
 ROLE_USE = {'display-xl': 'Wordmark-scale line, one per page at most', 'display': 'Homepage hero', 'display-sm': 'Big statements on black',
-            'heading-1': 'Inner page h1 (`-compact` Work and Intro, `-wide` Contact)', 'heading-2': 'Section headings (`.h2`); a `<span>` sets the grey second line',
+            'heading-1': 'Inner page h1 (`-compact` Work and Intro, `-wide` Contact)', 'heading-2': 'Section headings (`.section-title`); a `<span>` sets the grey second line',
             'heading-3': 'Sub-sections, statement copy', 'heading-4': 'Card and block titles', 'heading-5': 'Small card titles', 'lead': 'Ledes, FAQ questions',
             'body-lg': 'Long-form reading', 'body': 'Default text', 'body-sm': 'Card descriptions', 'label': 'Eyebrows, navigation, form labels',
             'caption': 'Meta lines', 'micro': 'Tags, badges'}
@@ -94,7 +94,7 @@ ty = ['# Typography\n',
       table(['Token', 'Value', 'Typical use'], [(code(n), T[n], u) for n, u in [('--measure-title-xs', 'Contact h1'), ('--measure-title-sm', 'Case study and Intro h1, block headings'),
             ('--measure-title-md', 'Work h1'), ('--measure-title-lg', 'Card and section headings'), ('--measure-xs', 'Short captions, addresses'), ('--measure-sm', 'Ledes, quotes, short card copy'),
             ('--measure-md', 'Lead paragraphs'), ('--measure-lg', 'Card descriptions, page ledes'), ('--measure-xl', 'Centred section ledes'), ('--measure-2xl', 'Long-form paragraphs, FAQ answers')]]),
-      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.h2` or a heading role.\n- Body text is never below 13px (`--font-size-1`).\n']
+      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.\n- Body text is never below 13px (`--font-size-1`).\n']
 write('typography.md', ''.join(ty))
 
 # ---------------------------------------------------------------- spacing and sizing
@@ -119,11 +119,11 @@ write('spacing-and-sizing.md', ''.join(sp))
 # ---------------------------------------------------------------- layout
 splits = names(r'--grid-(cols|split)-')
 la = ['# Layout\n',
-      'Every page is a stack of full-width sections. Each section holds one `.wrap` (the page container), and inside it a section head and content laid out on the 12-column grid.\n',
+      'Every page is a stack of full-width sections. Each section holds one `.container` (the page container), and inside it a section head and content laid out on the 12-column grid.\n',
       '\n## Page container\n', table(['Token', 'Value', 'Use'], [(code('--layout-max-width'), T['--layout-max-width'], 'Widest content line'), (code('--layout-gutter'), T['--layout-gutter'], 'Side padding, fluid'),
                                                                (code('--grid-columns'), T['--grid-columns'], 'Columns of `.grid`'), (code('--space-grid-column-gap'), res(T['--space-grid-column-gap']), 'Column gap')]),
       '\n```html\n<section class="..."><div class="wrap">\n  <div class="section-head">...</div>\n  <div class="grid">...</div>\n</div></section>\n```\n',
-      '\n## Containers\n', 'Narrow blocks inside `.wrap`, for content that should not span the page.\n\n',
+      '\n## Containers\n', 'Narrow blocks inside `.container`, for content that should not span the page.\n\n',
       table(['Token', 'Value', 'Use'], [(code('--container-sm'), res(T['--container-sm']), 'Quote cards, the hero side column'), (code('--container-md'), res(T['--container-md']), 'The booking block on Intro'),
                                         (code('--container-lg'), res(T['--container-lg']), 'Centred section heads')]),
       '\n## Grid templates\n', 'Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split on the 12-column grid (7 + 4 leaves one column of air).\n\n',
@@ -131,7 +131,7 @@ la = ['# Layout\n',
       '\nGrids stack to one column at the 900 tier (see [responsive.md](responsive.md)).\n',
       '\n## Section anatomy\n',
       '1. **Section**: full width, `padding: var(--space-section) 0`. Black sections use `--color-surface-inverse`; Mist panels sit inside the wrap as cards.\n',
-      '2. **Section head** (`.section-head`, `--split`, `--between`, `--center`): eyebrow, `.h2`, optional lede; `--section-head-gap` below it.\n',
+      '2. **Section head** (`.section-head`, `--split`, `--between`, `--center`): eyebrow, `.section-title`, optional lede; `--section-head-gap` below it.\n',
       '3. **Content**: cards, lists or a grid template.\n',
       '\nInner pages open with the **page header** component (`.page-header`, `--center`, `--tall`) instead of the homepage hero. See [components/page-header.md](../components/page-header.md).\n',
       '\n## Layering\n', table(['Token', 'Value'], [(code(n), T[n]) for n in names(r'--z-')]),
@@ -191,9 +191,9 @@ mo = ['# Motion\n',
             ('--motion-moderate', 'Small movements'), ('--motion-slow', 'Accordions, panels'), ('--motion-slower', 'Layout changes (story cards)'), ('--motion-entrance', 'The hero headline reveal'),
             ('--motion-ease', 'Every transition'), ('--motion-ease-in-out', 'Looping and symmetric movement')] if n in T]),
       '\n## Distances\n', table(['Token', 'Value', 'Use'], [(code(n), T[n], u) for n, u in [('--motion-distance-nudge', 'Icon nudge on hover'), ('--motion-distance-sm', 'Small entrances (cards, captions)'),
-            ('--motion-distance-md', 'Menu items entering'), ('--motion-distance-lg', 'Section reveal on scroll (`.rv`)')]]),
+            ('--motion-distance-md', 'Menu items entering'), ('--motion-distance-lg', 'Section reveal on scroll (`.reveal`)')]]),
       '\n## Durations\n', ', '.join(f'{code(n)} {T[n]}' for n in names(r'--duration-')) + '. Staggers and loops keep their exact timings.\n',
-      '\n## Patterns\n', '- **Reveal on scroll**: add `.rv`; `js/site.js` adds `.in` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
+      '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `js/site.js` adds `.in` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
       '\n## Reduced motion\n', 'Under `prefers-reduced-motion: reduce` every animation and transition sits at its end state and nothing is hidden waiting for one. Slideshows stop advancing. Test it: content must be complete with motion off.\n']
 write('motion.md', ''.join(mo))
 print('foundation docs written:', ', '.join(sorted(os.listdir(OUT))))

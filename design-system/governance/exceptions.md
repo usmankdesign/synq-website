@@ -45,7 +45,7 @@ The 2.0.0 candidates C1 to C8 (type, spacing, breakpoints, radius and duration c
 |---|---|---|
 | `layout.css` | `!important` on top padding of `.cmp, .how, .faq` and on margins after eyebrows | Locks the approved section rhythm |
 | `eyebrow.css` | `!important` on the eyebrow gap | Locks the approved 18px gap |
-| `header.css` | `!important` hiding `.mnav` above 1081px | Keeps the mobile sheet off desktop |
+| `header.css` | `!important` hiding `.mobile-nav` above 1081px | Keeps the mobile sheet off desktop |
 | `project-card.css` | `!important` on the card link hover | Overrides filter state styles |
 | `base.css` | `!important` in the reduced-motion rule | Standard pattern |
 | `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles (on tokens) | Intentional one-off compositions |

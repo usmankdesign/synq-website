@@ -9,3 +9,6 @@
 .choice-group input:checked+span{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .choice-group input:checked+span::before{background:var(--color-accent)}
 .choice-group input:focus-visible+span{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+/* Disabled: the disabled attribute on the input. */
+.choice-group input:disabled+span{opacity:var(--opacity-disabled);cursor:not-allowed}
+.choice-group input:disabled+span:hover{background:var(--color-surface-raised)}

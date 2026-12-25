@@ -18,7 +18,7 @@ Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%,
 | Base | Steps in use |
 |---|---|
 | black | 0%, 2.5%, 5%, 10%, 12%, 15%, 20%, 25%, 30%, 45%, 50%, 55%, 60%, 70%, 90% |
-| white | 8%, 15%, 20%, 35%, 40%, 45%, 60%, 70%, 80%, 90% |
+| white | 8%, 15%, 20%, 35%, 40%, 45%, 50%, 60%, 70%, 80%, 90% |
 | yellow-300 | 0%, 20%, 55%, 60%, 70% |
 
 ## Text
@@ -31,11 +31,11 @@ Tints of black, white and yellow sit on one scale of opacity steps (`a050` = 5%,
 | `--color-text-disabled` | `rgba(0,0,0,.3)` | The grey second line of a headline; disabled text |
 | `--color-text-inverse` | `#fff` | Text on black |
 | `--color-text-inverse-secondary` | `rgba(255,255,255,.7)` | Secondary text on black |
-| `--color-text-inverse-tertiary` | `rgba(255,255,255,.45)` | Meta text on black |
+| `--color-text-inverse-tertiary` | `rgba(255,255,255,.5)` | Meta text on black |
 | `--color-text-on-accent` | `#000` | Text on a yellow fill |
 | `--color-text-primary` | `#000` | Headlines, body, icons |
 | `--color-text-secondary` | `rgba(0,0,0,.7)` | Ledes, descriptions, secondary copy |
-| `--color-text-tertiary` | `rgba(0,0,0,.45)` | Meta lines, counts, timestamps |
+| `--color-text-tertiary` | `rgba(0,0,0,.55)` | Meta lines, counts, timestamps |
 
 ## Links
 | Token | Value | Use |

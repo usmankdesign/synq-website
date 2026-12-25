@@ -5,7 +5,7 @@
 | Pattern | Rule |
 |---|---|
 | Text link hover | Colour shifts to the button hover background (Dark Gold on light, Yellow on dark); underline offset from `--underline-offset-*` |
-| Button hover | `.btn` border goes black; `.btn.ink` turns Dark Gold; the `.dot` scales 1.6× |
+| Button hover | `.button` border goes black; `.button.button--primary` turns Dark Gold; the `.status-dot` scales 1.6× |
 | Plus/minus toggle | Outline only at rest, white fill on row hover, black fill with white icon when open |
 | Accordion (FAQ, services) | One row open at a time, height animates with `--ease-standard` |
 | Filter chips (Work) | Single select, selected chip black; grid filters without page reload |
@@ -17,8 +17,8 @@
 ## Accessibility baseline
 
 - **Focus:** every interactive element shows `:focus-visible` with a 2px black outline offset 3px (`base.css`). Never remove it without a replacement of equal visibility.
-- **Skip link:** `.skip` jumps to main content and sits above everything (`--z-skip-link`).
-- **Screen-reader text:** `.sr` hides text visually but keeps it readable.
+- **Skip link:** `.skip-link` jumps to main content and sits above everything (`--z-skip-link`).
+- **Screen-reader text:** `.sr-only` hides text visually but keeps it readable.
 - **Contrast:** see [foundations/color.md](foundations/color.md). Primary and secondary text meet WCAG AA on every surface used.
 - **Motion:** `prefers-reduced-motion` turns off smooth scroll, reveals and parallax.
 - **Touch targets:** buttons are 42–50px high; toggles and icon links are at least 40px.

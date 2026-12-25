@@ -18,7 +18,7 @@ Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-l
 | `.text-display` | 40 to 116px | 0.92 | -0.06em | 400 | Homepage hero |
 | `.text-display-sm` | 52 to 104px | 0.96 | -0.06em | 400 | Big statements on black |
 | `.text-heading-1` | 42 to 76px | 1 | -0.05em | 400 | Inner page h1 (`-compact` Work and Intro, `-wide` Contact) |
-| `.text-heading-2` | 36 to 68px | 1 | -0.05em | 400 | Section headings (`.h2`); a `<span>` sets the grey second line |
+| `.text-heading-2` | 36 to 68px | 1 | -0.05em | 400 | Section headings (`.section-title`); a `<span>` sets the grey second line |
 | `.text-heading-3` | 36 to 52px | 1 | -0.04em | 400 | Sub-sections, statement copy |
 | `.text-heading-4` | 26 to 36px | 1.1 | -0.03em | 400 | Card and block titles |
 | `.text-heading-5` | 20 to 26px | 1.1 | -0.03em | 400 | Small card titles |
@@ -98,7 +98,7 @@ Line length is a token too, so copy wraps the same way on every page. Titles: `-
 ## Rules
 - No all-caps labels and no letter-spaced eyebrows.
 - No arrows appended to button or link labels.
-- A headline's second line can be grey: wrap it in `<span>` inside `.h2` or a heading role.
+- A headline's second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.
 - Body text is never below 13px (`--font-size-1`).
 
 ---

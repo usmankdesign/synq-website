@@ -1,5 +1,5 @@
 # Layout
-Every page is a stack of full-width sections. Each section holds one `.wrap` (the page container), and inside it a section head and content laid out on the 12-column grid.
+Every page is a stack of full-width sections. Each section holds one `.container` (the page container), and inside it a section head and content laid out on the 12-column grid.
 
 ## Page container
 | Token | Value | Use |
@@ -17,7 +17,7 @@ Every page is a stack of full-width sections. Each section holds one `.wrap` (th
 ```
 
 ## Containers
-Narrow blocks inside `.wrap`, for content that should not span the page.
+Narrow blocks inside `.container`, for content that should not span the page.
 
 | Token | Value | Use |
 |---|---|---|
@@ -44,7 +44,7 @@ Grids stack to one column at the 900 tier (see [responsive.md](responsive.md)).
 
 ## Section anatomy
 1. **Section**: full width, `padding: var(--space-section) 0`. Black sections use `--color-surface-inverse`; Mist panels sit inside the wrap as cards.
-2. **Section head** (`.section-head`, `--split`, `--between`, `--center`): eyebrow, `.h2`, optional lede; `--section-head-gap` below it.
+2. **Section head** (`.section-head`, `--split`, `--between`, `--center`): eyebrow, `.section-title`, optional lede; `--section-head-gap` below it.
 3. **Content**: cards, lists or a grid template.
 
 Inner pages open with the **page header** component (`.page-header`, `--center`, `--tall`) instead of the homepage hero. See [components/page-header.md](../components/page-header.md).

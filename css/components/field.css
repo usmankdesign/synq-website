@@ -15,3 +15,12 @@
 .field.is-invalid .field-error{display:block}
 fieldset.field{border:0;margin:0 0 var(--space-14-18);padding:0}
 fieldset.field legend{margin-bottom:var(--space-10);padding:0}
+/* States. Hint: <span class="field-hint" id=h> linked with aria-describedby. Valid: add .is-valid to the field to confirm
+   it, with an optional <span class="field-success">. Disabled: the disabled attribute on the control; add .is-disabled
+   to the field to dim its label. */
+.field .field-hint{font-size:var(--font-size-1);color:var(--field-hint-color)}
+.field .field-success{display:none;font-size:var(--font-size-1);color:var(--field-success-color)}
+.field.is-valid .field-success{display:block}
+.field.is-valid input,.field.is-valid select,.field.is-valid textarea{border-color:var(--color-border-strong)}
+.field input:disabled,.field select:disabled,.field textarea:disabled{background-color:var(--field-disabled-bg);border-color:transparent;color:var(--color-text-disabled);cursor:not-allowed}
+.field.is-disabled label,.field.is-disabled legend{color:var(--color-text-tertiary)}

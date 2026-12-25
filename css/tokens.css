@@ -41,7 +41,6 @@
   --color-white-a200:rgba(255,255,255,.2);
   --color-white-a350:rgba(255,255,255,.35);
   --color-white-a400:rgba(255,255,255,.4);
-  --color-white-a450:rgba(255,255,255,.45);
   --color-white-a500:rgba(255,255,255,.5);
   --color-white-a600:rgba(255,255,255,.6);
   --color-white-a700:rgba(255,255,255,.7);
@@ -338,6 +337,7 @@
   --opacity-0p85:.85;
   --opacity-0p9:.9;
   --opacity-1:1;
+  --opacity-disabled:var(--opacity-0p42);
 
   /* Duration */
   --duration-0:0ms;
@@ -391,6 +391,7 @@
   /* Colour: surfaces */
   --color-bg-page:var(--color-white);
   --color-surface-code:var(--color-gray-975);
+  --color-surface-disabled:var(--color-black-a050);
   --color-surface-glass:var(--color-white-a150);
   --color-surface-glass-strong:var(--color-white-a200);
   --color-surface-hover-subtle:var(--color-black-a025);
@@ -565,11 +566,13 @@
   --motion-distance-sm:10px;
   --motion-ease:var(--ease-standard);
   --motion-ease-in-out:var(--ease-custom-0);
+  --motion-ease-linear:linear;
   --motion-entrance:var(--duration-1200);
   --motion-fast:var(--duration-200);
   --motion-moderate:var(--duration-400);
   --motion-slow:var(--duration-500);
   --motion-slower:var(--duration-800);
+  --motion-spin:var(--duration-800);
 
   /* Layering */
   --z-header:80;
@@ -588,6 +591,8 @@
   --button-padding-x:var(--space-14-20);
   --button-radius:var(--radius-18);
   --button-radius-compact:var(--radius-16);
+  --button-spinner-color:var(--color-text-primary);
+  --button-spinner-size:var(--size-14);
 
   /* Tag */
   --tag-bg:var(--color-surface-raised);
@@ -627,6 +632,11 @@
   --card-radius-inner:calc(var(--card-radius) - 8px);
   --card-radius-inset:calc(var(--card-radius) - 6px);
   --card-surface:var(--color-surface-muted);
+
+  /* Field */
+  --field-disabled-bg:var(--color-surface-disabled);
+  --field-hint-color:var(--color-text-secondary);
+  --field-success-color:var(--color-text-primary);
 
   /* Quote */
   --quote-mark-height:.42em;

@@ -28,17 +28,17 @@ comp('Button', 'Actions', 120, """
 # Button
 Pill-shaped action in four forms: outline (default), solid black, white on dark and compact.
 
-**Use** `.btn.ink` for the one primary action in a view ("Book a call"), `.btn` (outline) for secondary actions, `.btn.wh` for the primary action on a black section, `.btn.sm` inside dense homepage cards.
+**Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.wh` for the primary action on a black section, `.button.sm` inside dense homepage cards.
 
-**Markup** `<a class="btn ink" href="intro.html">Book a call<span class="dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.dot` status mark (it grows on hover).
+**Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
 
 **Tokens** `--button-height` (50px), `--button-padding-x`, `--button-gap`, `--button-radius` (18px), `--text-button-size`; compact: `--button-height-compact`, `--button-radius-compact`.
 
 **States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Gold (`--color-accent-strong`); every button shows the black focus ring.
 
-**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** append arrows to the label, put two `.ink` buttons side by side, or use yellow as a button fill.
-""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn ink" href="#">Book a call<span class="dot" aria-hidden="true"></span></a><a class="btn" href="#">See the work</a><a class="btn ink sm" href="#">Compact</a></div>'
- '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-card);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="btn wh" href="#">Book a call<span class="dot" aria-hidden="true"></span></a><a class="btn" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
+**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
+""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
+ '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-card);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
 
 comp('Tag', 'Content', 150, """
 # Tag
@@ -70,7 +70,7 @@ comp('Toggle', 'Actions', 110, """
 # Toggle
 Outlined plus that opens a row and turns into a black close (x) while the row is open.
 
-**Behaviour** the toggle never acts alone: put it inside a `.toggle-host` (the clickable row, which carries `.open` and `aria-expanded`). At rest: outline only (`--ring-control`). Host hover: white fill. Host open: black fill, white icon, rotated 45 degrees.
+**Behaviour** the toggle never acts alone: put it inside a `.toggle-host` (the clickable row, which carries `.is-open` and `aria-expanded`). At rest: outline only (`--ring-control`). Host hover: white fill. Host open: black fill, white icon, rotated 45 degrees.
 
 **Markup** `<span class="toggle" aria-hidden="true"><i></i><i></i></span>`; `.toggle--lg` (44px) for service rows, base (32px) for accordions.
 
@@ -79,7 +79,7 @@ Outlined plus that opens a row and turns into a black close (x) while the row is
 **Don't** fill the toggle at rest or colour it yellow.
 """, '<div style="display:flex;gap:24px;align-items:center">'
  '<div class="toggle-host demo-row" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--color-surface-muted)"><span>Click me</span><span class="toggle" aria-hidden="true"><i></i><i></i></span></div>'
- '<div class="toggle-host demo-row open" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--color-surface-muted)"><span>Open</span><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span></div></div>',
+ '<div class="toggle-host demo-row is-open" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--color-surface-muted)"><span>Open</span><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span></div></div>',
  script=TOGGLE_JS)
 
 comp('Accordion', 'Content', 320, """
@@ -88,14 +88,14 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Markup** `<div class="accordion-list">` holding items: `<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Answer</p></div></div></div>`.
 
-**Behaviour** `js/site.js` toggles `.open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
+**Behaviour** `js/site.js` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
 
 **Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
 
 **Do** phrase each trigger as the visitor's question. **Don't** nest accordions or put links in the trigger.
 """, '<div class="accordion-list">'
  '<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">What is a design and engineering partner?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>One external team that both designs and builds your product surfaces, so brand, website and product UI ship in production code without a handoff.</p></div></div></div>'
- '<div class="accordion toggle-host open"><button type="button" class="accordion-trigger" aria-expanded="true">How much does Synq cost?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Every engagement has a fixed price you see before work starts.</p></div></div></div>'
+ '<div class="accordion toggle-host is-open"><button type="button" class="accordion-trigger" aria-expanded="true">How much does Synq cost?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Every engagement has a fixed price you see before work starts.</p></div></div></div>'
  '<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">How fast can you start and ship?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Most teams start within two weeks.</p></div></div></div></div>',
  script=TOGGLE_JS)
 
@@ -116,13 +116,13 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 
 **Layouts** `.section-head--split` (heading over 7 columns left, lede over 4 columns right; stacks under 900px), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
 
-**Markup** `<div class="section-head section-head--split"><h2 class="h2">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.h2` sets the second line in `--color-text-disabled`.
+**Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
 **Tokens** `--section-head-gap` (space below, 36 to 56px), `--section-head-lede-width`, `--text-heading-2-*`.
 
 **Do** keep the first line a claim and the grey second line its consequence. **Don't** add a third line or put the lede above the heading.
-""", '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="h2" style="font-size:44px">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
- '<div class="section-head section-head--center" style="margin-bottom:0"><p class="eb"><i aria-hidden="true"></i>Testimonials</p><h2 class="h2" style="font-size:36px">Founder success stories</h2><p>What founders raised, launched and grew after working with Synq.</p></div>')
+""", '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:44px">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
+ '<div class="section-head section-head--center" style="margin-bottom:0"><p class="eyebrow"><i aria-hidden="true"></i>Testimonials</p><h2 class="section-title" style="font-size:36px">Founder success stories</h2><p>What founders raised, launched and grew after working with Synq.</p></div>')
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -169,10 +169,10 @@ comp('Eyebrow', 'Content', 90, """
 # Eyebrow
 Plain-text label above a section heading with a small square marker.
 
-**Markup** `<p class="eb"><i aria-hidden="true"></i>How we help</p>`; `.eb.dk` on black sections.
+**Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.dk` on black sections.
 
 **Rules** sentence case, never capitals; 13 to 14.5px (`--text-label-size`); 18px to the heading (`--space-eyebrow-gap`, locked).
-""", '<p class="eb"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-card);background:var(--color-surface-inverse)"><p class="eb dk" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
+""", '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-card);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """
 # TextStyles
@@ -187,16 +187,16 @@ comp('TopBar', 'Navigation', 70, """
 # TopBar
 Black announcement bar above the header: one badge, one message, one link.
 
-**Markup** `<a class="tb" href="..."><span class="badge">New</span><span class="tt"><span class="tl">Long message</span><span class="ts">Short message for phones</span></span>(arrow svg)</a>`.
+**Markup** `<a class="topbar" href="..."><span class="badge">New</span><span class="topbar-text"><span class="topbar-label">Long message</span><span class="topbar-label-short">Short message for phones</span></span>(arrow svg)</a>`.
 
 **Tokens** `--topbar-height` (40px), `--topbar-bg`. One message at a time.
-""", grab(W, r'<a class="tb".*?</a>'), style='body{padding:0}')
+""", grab(W, r'<a class="topbar".*?</a>'), style='body{padding:0}')
 
 comp('Header', 'Navigation', 150, """
 # Header
 Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`js/site.js`) gains `.sc` after 8px of scroll (76 to 64px, more opaque) and `.hide` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mnav` sheet.
+**Behaviour** (`js/site.js`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
 **Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
 
@@ -208,7 +208,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="t"><i aria-hidden="true"></i>Trusted by teams at</p><div class="mq"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.lg`); a client without a mark is set as text (`.wt`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.lg`); a client without a mark is set as text (`.wt`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
@@ -217,12 +217,12 @@ comp('ProjectCard', 'Content', 520, """
 # ProjectCard
 Card for one case study in the Work grid and under "More work".
 
-**Markup** `<ul class="wl"><li class="wc" data-c="fintech brand">` with `.stretch` (whole-card link), `.im` (image with a white logo chip `.lg`), `.bd` (meta row `.mt` with a `.tag--sm`, title `.tt` with the round arrow button `.go`, result `.rs`).
+**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.im` (image with a white logo chip `.lg`), `.bd` (meta row `.mt` with a `.tag--sm`, title `.tt` with the round arrow button `.go`, result `.rs`).
 
 **Behaviour** hover lifts the image and turns the arrow button black; `data-c` holds the filter keys the Work page filter reads.
 
 **The consumer supplies** the image, client logo, category tag, years, title and one result.
-""", '<ul class="wl" style="grid-template-columns:minmax(0,420px)">' + grab(W, r'<li class="wc".*?</li>') + '</ul>')
+""", '<ul class="project-list" style="grid-template-columns:minmax(0,420px)">' + grab(W, r'<li class="project-card".*?</li>') + '</ul>')
 
 comp('PageHeader', 'Layout', 300, """
 # Page header
@@ -230,18 +230,18 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 
 **Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
-**Markup** `<section class="page-header page-header--center"><div class="wrap"><p class="eb">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
+**Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (28 to 44px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
-""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="wrap"><p class="eb">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-1-compact-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-lg)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
+""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-1-compact-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-lg)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
 
 comp('CTA', 'Layout', 420, """
 # CTA
 Full-bleed black closing section with a photo, the closing headline and two actions.
 
-**Markup** `<section class="cta"><img id="ctaimg" src="..."><div class="wrap"><p class="eb dk">Get started</p><h2>Tell us what you're shipping next quarter.</h2><div class="row"><p>...</p><div class="btns"><a class="btn wh">Book a call</a><a class="btn">hello@synq.design</a></div></div></div></section>`.
+**Markup** `<section class="cta"><img id="ctaimg" src="..."><div class="container"><p class="eyebrow eyebrow--inverse">Get started</p><h2>Tell us what you're shipping next quarter.</h2><div class="cta-row"><p>...</p><div class="cta-actions"><a class="button button--inverse">Book a call</a><a class="button">hello@synq.design</a></div></div></div></section>`.
 
 **Behaviour** the photo drifts with scroll (`#ctaimg`, `js/site.js`). Used on Home, Work and case studies; the copy stays the same everywhere.
 """, grab(W, r'<section class="cta.*?</section>'), style='body{padding:0}.cta{min-height:420px}')
@@ -254,6 +254,48 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 **Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover yellow on black.
 """, grab(W, r'<footer.*?</footer>'), style='body{padding:0}', bg='var(--color-surface-inverse)')
+
+# ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
+A11Y = {
+ 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; the `.status-dot` is `aria-hidden`. 48px high (44px compact): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
+ 'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
+ 'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',
+ 'Toggle': 'Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.',
+ 'Accordion': 'Each trigger is a `<button aria-expanded aria-controls>`; the panel has the matching `id`. Enter and Space toggle it (native button). Do not nest interactive content in the trigger.',
+ 'Link': 'The text says where it goes ("Read the case study", not "Click here"). Links that open a new tab carry `rel="noopener"` and say so in their name if it matters. Underlines stay visible at rest, so links are not identified by colour alone.',
+ 'SectionHead': 'The heading level follows the page outline: one `h1` per page, `h2` for sections. The grey second line is part of the same heading element, so it is read as one sentence.',
+ 'Card': 'A card is a container, not a control. A whole-card link uses one real link (the title or `.project-card-link`) rather than a click handler on the card.',
+ 'Field': 'Every control has a visible `<label for>`; a placeholder is never the label. Errors are linked with `aria-describedby` and set `aria-invalid="true"`; hints use `.field-hint`, also linked with `aria-describedby`. Focus shows a black border on white.',
+ 'ChoiceGroup': 'Real checkbox or radio inputs, visually hidden, inside a `<fieldset>` with a `<legend>`. Arrow keys and Space work natively; focus shows a black ring on the chip.',
+ 'Eyebrow': 'Plain text, read before the heading. The square marker is decorative (`aria-hidden`).',
+ 'TextStyles': 'Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 13px; secondary and tertiary text meet WCAG AA contrast on white and Mist.',
+ 'TopBar': 'One link with one message. The short label replaces the long one on phones; both are the same sentence, so screen readers get the full one.',
+ 'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
+ 'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',
+ 'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
+ 'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
+ 'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',
+ 'Footer': 'Link columns are `<nav>` landmarks with `aria-label`s. The live clocks use `aria-live="off"` so they do not announce every minute. Social and AI links have names ("Synq on LinkedIn", "Ask Claude about Synq").',
+}
+STATES = {
+ 'Button': ('**States** disabled (`disabled`, 42% opacity, no hover) and loading (`.is-loading` with `aria-busy="true"`: the label hides, a spinner in the label colour turns; slower under reduced motion).',
+            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="button button--primary" disabled>Book a call<span class="status-dot" aria-hidden="true"></span></button><button class="button" disabled>Disabled</button><button class="button button--primary is-loading" aria-busy="true">Sending</button><button class="button is-loading" aria-busy="true">Saving</button></div>'),
+ 'Field': ('**More states** `.field-hint` (helper text), `.is-valid` with `.field-success` (black border and a confirmation line), `disabled` on the control with `.is-disabled` on the field (dimmed label, tinted control).',
+           '<div class="card" style="max-width:460px;margin-top:16px"><div class="field is-valid"><label for="d-co">Company</label><input id="d-co" value="Compound" aria-describedby="d-co-ok"><span class="field-success" id="d-co-ok">Looks good.</span></div><div class="field"><label for="d-site">Website</label><input id="d-site" aria-describedby="d-site-h" placeholder="yourcompany.com"><span class="field-hint" id="d-site-h">We review it before the call.</span></div><div class="field is-disabled"><label for="d-b">Budget</label><input id="d-b" disabled value="Set after the call"></div></div>'),
+ 'ChoiceGroup': ('**Disabled** the `disabled` attribute on the input: the chip dims and does not respond.',
+                 '<div class="card" style="margin-top:16px"><div class="choice-group"><label><input type="checkbox" checked><span>Brand</span></label><label><input type="checkbox"><span>Website</span></label><label><input type="checkbox" disabled><span>Unavailable</span></label></div></div>'),
+ 'Link': ('**Disabled** `aria-disabled="true"` with no `href`: grey, not clickable. Use it only for a destination that is coming soon.',
+          '<p class="text-body" style="margin-top:12px"><a class="link" aria-disabled="true">Case study coming soon</a></p>'),
+}
+for name, (readme, prev) in list(COMPS.items()):
+    extra_text, extra_body = STATES.get(name, ('', ''))
+    readme = readme.rstrip() + ('\n\n' + extra_text if extra_text else '') + ('\n\n**Accessibility** ' + A11Y[name] if name in A11Y else '') + '\n'
+    if extra_body:
+        k = prev.rfind('</div>\n')
+        prev = prev[:k] + extra_body + prev[k:]
+    COMPS[name] = (readme, prev)
+missing = [n for n in COMPS if n not in A11Y]
+assert not missing, missing
 
 for name, (readme, prev) in COMPS.items():
     prev = re.sub(r'href="(?:[a-z-]+\.html|/[a-z]+)(#[^"]*)?"', 'href="#"', prev).replace(' loading="lazy"', '')

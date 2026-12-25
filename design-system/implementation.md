@@ -30,9 +30,9 @@ design-system/          this documentation
 ## Building a new page
 
 1. Copy `templates/page.html` to `<name>.html` and `templates/PAGE.css` to `css/pages/<name>.css`; fix the stylesheet link, title, meta and canonical URL.
-2. Keep the top bar, header (seven nav items, `.on` on the current one), CTA and footer exactly as they are.
+2. Keep the top bar, header (seven nav items, `.is-active` on the current one), CTA and footer exactly as they are.
 3. Open `<main>` with the page header (`.page-header`, `--center` for a standalone header, `--tall` when content follows inside it). Set the title size with a heading role and its width with `--measure-title-*`.
-4. Compose the rest from components only: `.section-head` + `.eb` to open each section, `.card` surfaces, `.btn`, `.link`, `.tag`, `.accordion`, `.field`, `.choice-group`, text-style classes. Copy the markup from the component specs (`components/*.md`) or the Claude design system.
+4. Compose the rest from components only: `.section-head` + `.eyebrow` to open each section, `.card` surfaces, `.button`, `.link`, `.tag`, `.accordion`, `.field`, `.choice-group`, text-style classes. Copy the markup from the component specs (`components/*.md`) or the Claude design system.
 5. Page CSS may only lay things out, with tokens: grid templates (`--grid-cols-*`, `--grid-split-*`), containers (`--container-*`), measures (`--measure-*`), gaps (`--space-*`). A pattern needed twice becomes a component in `css/components/` with component tokens, a spec and a Claude design system card.
 6. Add the page to `PAGES` in `tools/snap.py` (and to `functional.py` and `states.py` if it has behaviour), then run `python3 tools/check.py`. Check 280px, keyboard focus and reduced motion by hand.
 

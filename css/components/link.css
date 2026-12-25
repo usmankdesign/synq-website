@@ -7,3 +7,6 @@
 .link-inline:hover{color:var(--color-link-hover)}
 .link--inverse:hover,.link-inline.link--inverse:hover{color:var(--color-link-inverse-hover)}
 @media (prefers-reduced-motion:reduce){.link,.link-inline{transition:none}}
+/* Disabled: aria-disabled="true" and no href, for a link whose destination is not available yet. */
+.link[aria-disabled="true"],.link-inline[aria-disabled="true"]{color:var(--color-text-disabled);pointer-events:none;cursor:default}
+.link[aria-disabled="true"]{background-size:0 var(--border-width-thin)}
