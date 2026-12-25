@@ -3,6 +3,7 @@
 interface Props { id?: string }
 const { id } = Astro.props;
 import Button from './Button.astro';
+import '../../css/components/cta.css';
 ---
 <section class="cta" id={id} aria-labelledby="ct-h">
 <img src="img/team.webp" alt="" width="1024" height="1024" loading="lazy" id="ctaimg">

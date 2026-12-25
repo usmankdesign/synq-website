@@ -3,7 +3,7 @@ Full-bleed black closing section with a photo, the closing headline and two acti
 
 **Markup** `<section class="cta"><img id="ctaimg" src="..."><div class="container"><p class="eyebrow eyebrow--inverse">Get started</p><h2>Tell us what you're shipping next quarter.</h2><div class="cta-row"><p>...</p><div class="cta-actions"><a class="button button--inverse">Book a call</a><a class="button">hello@synq.design</a></div></div></div></section>`.
 
-**Behaviour** the photo drifts with scroll (`#ctaimg`, `js/site.js`). Used on Home, Work and case studies; the copy stays the same everywhere.
+**Behaviour** the photo drifts with scroll (`#ctaimg`, `src/scripts/site.ts`). Used on Home, Work and case studies; the copy stays the same everywhere.
 
 **Accessibility** The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.
 

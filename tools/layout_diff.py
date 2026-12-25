@@ -4,6 +4,8 @@ the ones whose height or width moved by more than a threshold, deepest first, so
 re-wrapped paragraph shows up as itself rather than as every parent above it.
 usage: python3 tools/layout_diff.py <before_site> <after_site> <page> <width> [min_px=4]"""
 import sys, os
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url, local_only
 from playwright.sync_api import sync_playwright
 
 a, b, page, width = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
@@ -16,8 +18,8 @@ JS = """()=>[...document.body.querySelectorAll('*')].map(e=>{const r=e.getBoundi
 def grab(site):
     with sync_playwright() as p:
         br = p.chromium.launch(); ctx = br.new_context(viewport={'width': width, 'height': 900})
-        ctx.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
-        pg = ctx.new_page(); pg.goto(f'file://{os.path.abspath(site)}/{page}.html'); pg.wait_for_timeout(300)
+        ctx.route('**/*', local_only)
+        pg = ctx.new_page(); pg.goto(url(site, f'{page}.html')); pg.wait_for_timeout(300)
         pg.add_style_tag(content='*{transition:none!important;animation:none!important}')
         out = pg.evaluate(JS); br.close(); return out
 

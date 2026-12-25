@@ -3,8 +3,9 @@ import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
 import TrustStrip from '../components/TrustStrip.astro';
+import '../../css/pages/home.css';
 ---
-<Page css="pages/home" js="pages/home" home>
+<Page home>
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -23,9 +24,6 @@ import TrustStrip from '../components/TrustStrip.astro';
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/portrait-exec.webp">
 <script type="application/ld+json" is:inline>
 {
@@ -246,4 +244,5 @@ import TrustStrip from '../components/TrustStrip.astro';
 
 <!-- ============ CTA: full-bleed image ============ -->
 <Cta id="contact" />
+<script>import '../scripts/pages/home.ts';</script>
 </Page>

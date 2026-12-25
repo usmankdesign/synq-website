@@ -1,47 +1,51 @@
 # synq.design
 
-Website and design system for **Synq**, the design and engineering partner for fast-growing startups.
+Website and design system for **Synq**, the design and engineering partner for fast-growing startups. Astro + strict TypeScript, static output, deployed on Cloudflare Pages.
+
+## Quick start
+
+```bash
+npm ci                   # Node 22+
+npm run dev              # local dev server
+npm run build            # production build in dist/ (clean URLs)
+npm run build:artifact   # build for the Claude artifact (.html links, relative assets)
+npm run check            # every quality gate (needs Python 3 with Playwright and Pillow)
+```
 
 ## Pages
 
-| Page | Source | Built file |
-|---|---|---|
-| Home | `src/pages/index.astro` | `index.html` |
-| Intro call (cal.com booking) | `src/pages/intro.astro` | `intro.html` |
-| Contact (two-step enquiry) | `src/pages/contact.astro` | `contact.html` |
-| Work | `src/pages/work.astro` | `work.html` |
-| Case study: Compound | `src/pages/case-compound.astro` | `case-compound.html` |
+| URL | Source |
+|---|---|
+| `/` | `src/pages/index.astro` |
+| `/work` | `src/pages/work.astro` |
+| `/case-compound` | `src/pages/case-compound.astro` |
+| `/intro` (cal.com booking) | `src/pages/intro.astro` |
+| `/contact` (two-step enquiry, posts to `/api/contact`) | `src/pages/contact.astro`, `functions/api/contact.ts` |
+| 404 | `src/pages/404.astro` |
 
-## Build
+A new page starts from [`templates/page.astro`](templates/page.astro); see "Building a new page" in [design-system/implementation.md](design-system/implementation.md).
 
-```bash
-npm ci
-npm run build      # static site in dist/
-npm run preview    # serve dist/
-```
+## Documentation
 
-Astro, plain CSS and vanilla JS. Deploys to Cloudflare as static files (build command `npm run build`, output `dist`).
+- [Architecture](docs/architecture.md): stack decision, structure, CSS, responsive, scripts, images, SEO, security, quality gates
+- [Deployment](docs/deployment.md): Cloudflare Pages settings, environment variables, domain, rollback
+- [Design system](design-system/README.md): tokens, colour scales, type, space, components, governance
+- [Content and voice](design-system/content.md)
+- Browsable design system with live previews: the Claude design system "Synq"
 
-## Design system
+## Commands
 
-The approved site is the 17–24 December 2026 version (homepage "Design that turns attention into revenue."). Everything visual is driven by tokens in [`css/tokens.css`](css/tokens.css) and documented in [`design-system/`](design-system/README.md).
+| Command | Does |
+|---|---|
+| `npm run typecheck` | strict TypeScript check |
+| `npm run lint` | design system rules (tokens, colour scales, layers, breakpoints) |
+| `npm run a11y` | axe WCAG 2.2 AA and keyboard focus on every page |
+| `npm run sweep` | no sideways scroll or overflow at any width from 280 to 1920px |
+| `npm run perf` | page weight and lab Core Web Vitals within `tools/budget.json` |
+| `npm run images` | re-measure photo widths after a layout change (`src/data/image-plan.json`) |
+| `npm run tokens:export` | write `tokens/synq.tokens.json` (W3C Design Tokens format) |
+| `npm run check` | all of the above plus visual, DOM, behaviour and state regression against the approved baseline |
 
-- Black and white UI, Mist `#F4F4F4` panels, accents Bright Yellow `#FFEB69` and Dark Gold `#3A341C`
-- Geist, sentence case, fluid from 1440px to 280px
-- Three token layers: primitive → semantic → component
-- 19 components, written once in `css/components/` and, for the shared ones, as Astro components in `src/components/`
-- WCAG 2.2 AA, checked by `tools/a11y.py`
-- Browsable with live previews in the Claude design system: https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm
-- New pages start from `templates/page.astro`
+## Rules
 
-## Checks
-
-Python 3 + Playwright (Chromium):
-
-```bash
-python3 tools/check.py     # lint, build, screenshots, DOM, behaviour, states, accessibility vs the approved baseline
-```
-
-The same checks run on GitHub on every push. See [`design-system/governance/contributing.md`](design-system/governance/contributing.md) for branches, versioning and the change process.
-
-Design system version: see [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md).
+The approved design (17–24 December 2026, "Design that turns attention into revenue.") is final. Every change goes through the design system: tokens in `css/tokens.css`, components in `src/components/` and `css/components/`, documented in `design-system/`. Details in [CLAUDE.md](CLAUDE.md).

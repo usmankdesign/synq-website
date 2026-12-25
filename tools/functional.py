@@ -1,14 +1,16 @@
 """Behaviour checks: runs the same interaction script against two builds and compares results.
 usage: python3 tools/functional.py <site_a> [site_b]"""
 import sys,os,json
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url, local_only
 from playwright.sync_api import sync_playwright
 def run(site):
     R={};errs=[]
     with sync_playwright() as p:
         b=p.chromium.launch()
         def page(name,w=1440):
-            c=b.new_context(viewport={'width':w,'height':900});c.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
-            pg=c.new_page();pg.on('pageerror',lambda e:errs.append(name+': '+str(e)));pg.goto(f'file://{site}/{name}.html');pg.wait_for_timeout(500);return c,pg
+            c=b.new_context(viewport={'width':w,'height':900});c.route('**/*',local_only)
+            pg=c.new_page();pg.on('pageerror',lambda e:errs.append(name+': '+str(e)));pg.goto(url(site, f'{name}.html'));pg.wait_for_timeout(500);return c,pg
         for name in ['index','intro','contact','work','case-compound']:
             c,pg=page(name)
             pg.mouse.wheel(0,1200);pg.wait_for_timeout(1200);pg.mouse.wheel(0,400);pg.wait_for_timeout(800)

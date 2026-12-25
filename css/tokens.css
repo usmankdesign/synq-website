@@ -5,7 +5,6 @@
  * a primitive only when no role describes the intent. Never hardcode a value.
  * Docs: design-system/foundations/tokens.md   JSON: tokens/tokens.json
  * ========================================================================= */
-@layer tokens, base, composition, components, pages, utilities;
 @layer tokens {
 :root{
   color-scheme:light;

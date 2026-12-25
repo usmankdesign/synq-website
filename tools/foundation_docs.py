@@ -234,7 +234,7 @@ mo = ['# Motion\n',
       '\n## Distances\n', table(['Token', 'Value', 'Use'], [(code(n), T[n], u) for n, u in [('--motion-distance-nudge', 'Icon nudge on hover'), ('--motion-distance-sm', 'Small entrances (cards, captions)'),
             ('--motion-distance-md', 'Menu items entering'), ('--motion-distance-lg', 'Section reveal on scroll (`.reveal`)')]]),
       '\n## Durations\n', ', '.join(f'{code(n)} {T[n]}' for n in names(r'--duration-')) + '. Staggers and loops keep their exact timings.\n',
-      '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `js/site.js` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
+      '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `src/scripts/site.ts` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
       '\n## Reduced motion\n', 'Under `prefers-reduced-motion: reduce` every animation and transition sits at its end state and nothing is hidden waiting for one. Slideshows stop advancing. Test it: content must be complete with motion off.\n']
 write('motion.md', ''.join(mo))
 print('foundation docs written:', ', '.join(sorted(os.listdir(OUT))))

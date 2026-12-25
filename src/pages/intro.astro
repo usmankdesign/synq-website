@@ -2,8 +2,9 @@
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import TrustStrip from '../components/TrustStrip.astro';
+import '../../css/pages/intro.css';
 ---
-<Page css="pages/intro" js="pages/intro" bookHref="#book" pageHeader cta={false}>
+<Page bookHref="#book">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -22,9 +23,6 @@ import TrustStrip from '../components/TrustStrip.astro';
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 </Fragment>
 <PageHeader class="ih" variant="center" labelledby="ih-h">
 <div class="pv"><img src="img/usman.webp" alt="Usman Qureshi, founder of Synq" width="480" height="480"><a class="li" href="https://www.linkedin.com/in/usmankqureshi" target="_blank" rel="noopener" aria-label="Usman Qureshi on LinkedIn"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></div>
@@ -53,4 +51,5 @@ import TrustStrip from '../components/TrustStrip.astro';
 <article class="c card card--inverse card--highlight"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg></span><h3>An honest fit check and a next step</h3><p>We talk through what you're building. If we're a fit, we suggest one next step: a scope, an audit, a sprint or a monthly plan.</p></article>
 </div>
 </div></section>
+<script>import '../scripts/pages/intro.ts';</script>
 </Page>

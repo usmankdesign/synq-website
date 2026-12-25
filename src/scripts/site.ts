@@ -1,3 +1,4 @@
+import { $, $$, byId } from './lib/dom';
 /* Synq site runtime — shared behaviour for every page.
  * Modules run only when their markup is present, so every page can load this file.
  *   header      sticky header: .sc after 8px, hides on scroll down past 400px
@@ -10,8 +11,8 @@
  */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hdr = document.getElementById('hdr');
-  const mn = document.getElementById('mnav');
+  const hdr = byId('hdr');
+  const mn = byId('mnav');
 
   // header
   if (hdr) {
@@ -19,13 +20,13 @@
     addEventListener('scroll', () => {
       const y = scrollY;
       hdr.classList.toggle('is-scrolled', y > 8);
-      hdr.classList.toggle('is-hidden', y > ly && y > 400 && (!mn || mn.hidden));
+      hdr.classList.toggle('is-hidden', y > ly && y > 400 && (!mn || mn.hidden === true));
       ly = y;
     }, { passive: true });
   }
 
   // mobile nav
-  const mb = document.querySelector('.menu-button');
+  const mb = $('.menu-button');
   if (mb && mn) {
     const close = () => { mn.hidden = true; mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
     mb.addEventListener('click', () => {
@@ -35,23 +36,24 @@
       mb.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
     });
-    mn.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    $$('a', mn).forEach(a => a.addEventListener('click', close));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) close(); });
   }
 
   // reveal
-  const els = document.querySelectorAll('.reveal,.reveal-clip,.code');
+  const els = $$('.reveal,.reveal-clip,.code');
   if ('IntersectionObserver' in window && !RM) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
   } else els.forEach(e => e.classList.add('is-visible'));
 
   // nav indicator + optional scroll spy
-  const n = document.getElementById('nav');
+  const n = byId('nav');
   if (n) {
-    const ind = n.querySelector('.site-nav-indicator'), as = [...n.querySelectorAll('a')];
-    let cur = null;
-    const mv = a => {
+    const ind = $('.site-nav-indicator', n), as = $$('a', n);
+    let cur: HTMLElement | null = null;
+    const mv = (a: HTMLElement | null) => {
+      if (!ind) return;
       if (!a) { n.classList.remove('is-hovered'); return; }
       const r = a.getBoundingClientRect(), nr = n.getBoundingClientRect();
       ind.style.width = r.width + 'px';
@@ -61,11 +63,11 @@
     as.forEach(a => a.addEventListener('mouseenter', () => mv(a)));
     n.addEventListener('mouseleave', () => mv(cur));
     if (n.hasAttribute('data-spy')) {
-      const secs = as.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
+      const secs = as.map(a => byId(a.dataset.s ?? '')).filter((x): x is HTMLElement => x !== null);
       const spy = () => {
-        const y = innerHeight * .35; let act = null;
+        const y = innerHeight * .35; let act: string | null = null;
         secs.forEach(sec => { const r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) act = sec.id; });
-        const a = act ? n.querySelector(`a[data-s="${act}"]`) : null;
+        const a: HTMLElement | null = act ? $(`a[data-s="${act}"]`, n) : null;
         if (a !== cur) { as.forEach(x => x.classList.toggle('is-active', x === a)); cur = a; if (!n.matches(':hover')) mv(cur); }
       };
       addEventListener('scroll', spy, { passive: true });
@@ -75,10 +77,12 @@
   }
 
   // CTA parallax
-  const ci = document.getElementById('ctaimg');
+  const ci = byId('ctaimg');
   if (ci && !RM) {
     addEventListener('scroll', () => {
-      const r = ci.parentElement.getBoundingClientRect();
+      const box = ci.parentElement;
+      if (!box) return;
+      const r = box.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
       ci.style.transform = `translateY(${p * -6}%)`;
@@ -86,24 +90,25 @@
   }
 
   // accordion
-  document.querySelectorAll('.accordion').forEach(item => {
-    const b = item.querySelector('.accordion-trigger');
+  $$('.accordion').forEach(item => {
+    const b = $('.accordion-trigger', item);
     if (!b) return;
     b.addEventListener('click', () => { const o = item.classList.toggle('is-open'); b.setAttribute('aria-expanded', String(o)); });
   });
 
   // location clocks
-  const L = [...document.querySelectorAll('.location-card')];
+  const L = $$('.location-card');
   if (L.length) {
     const up = () => L.forEach(l => {
       const tz = l.dataset.tz, d = new Date();
       const t = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d);
       const h = +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }).format(d) % 24;
-      const hh = t.find(x => x.type === 'hour').value, mm = t.find(x => x.type === 'minute').value, ap = t.find(x => x.type === 'dayPeriod').value;
-      l.querySelector('.location-card-time').innerHTML = hh + ':' + mm + '<small>' + ap + '</small>';
-      const on = h >= +l.dataset.from && h < +l.dataset.to;
+      const part = (k: Intl.DateTimeFormatPartTypes) => t.find(x => x.type === k)?.value ?? '';
+      const time = $('.location-card-time', l), status = $('.location-card-status em', l);
+      if (time) time.innerHTML = part('hour') + ':' + part('minute') + '<small>' + part('dayPeriod') + '</small>';
+      const on = h >= Number(l.dataset.from) && h < Number(l.dataset.to);
       l.classList.toggle('is-active', on);
-      l.querySelector('.location-card-status em').textContent = on ? 'Online' : 'Offline';
+      if (status) status.textContent = on ? 'Online' : 'Offline';
     });
     up(); setInterval(up, 20000);
   }

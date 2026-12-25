@@ -5,8 +5,9 @@ import PageHeader from '../components/PageHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import projects from '../data/projects.json';
+import '../../css/pages/work.css';
 ---
-<Page css="pages/work" js="pages/work" current="work" projectCard pageHeader>
+<Page current="work">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -25,9 +26,6 @@ import projects from '../data/projects.json';
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 </Fragment>
 <PageHeader class="wkh" variant="center" labelledby="wh-h">
 <p class="eyebrow">Case studies</p>
@@ -41,4 +39,5 @@ import projects from '../data/projects.json';
 </div></section>
 <section class="wtr" aria-label="Clients"><div class="container"><TrustStrip /></div></section>
 <Cta />
+<script>import '../scripts/pages/work.ts';</script>
 </Page>

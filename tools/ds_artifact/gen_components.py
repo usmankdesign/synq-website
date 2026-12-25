@@ -90,7 +90,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Markup** `<div class="accordion-list">` holding items: `<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Answer</p></div></div></div>`.
 
-**Behaviour** `js/site.js` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
+**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
 
 **Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
 
@@ -226,7 +226,7 @@ comp('Header', 'Navigation', 150, """
 # Header
 Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`js/site.js`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
 **Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
 
@@ -273,14 +273,14 @@ Full-bleed black closing section with a photo, the closing headline and two acti
 
 **Markup** `<section class="cta"><img id="ctaimg" src="..."><div class="container"><p class="eyebrow eyebrow--inverse">Get started</p><h2>Tell us what you're shipping next quarter.</h2><div class="cta-row"><p>...</p><div class="cta-actions"><a class="button button--inverse">Book a call</a><a class="button">hello@synq.design</a></div></div></div></section>`.
 
-**Behaviour** the photo drifts with scroll (`#ctaimg`, `js/site.js`). Used on Home, Work and case studies; the copy stays the same everywhere.
+**Behaviour** the photo drifts with scroll (`#ctaimg`, `src/scripts/site.ts`). Used on Home, Work and case studies; the copy stays the same everywhere.
 """, grab(W, r'<section class="cta.*?</section>'), style='body{padding:0}.cta{min-height:420px}')
 
 comp('Footer', 'Navigation', 720, """
 # Footer
 Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row.
 
-**Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`js/site.js`); service links carry `data-svc` and open the matching service row on the homepage.
+**Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
 **Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover yellow on black.
 """, grab(W, r'<footer.*?</footer>'), style='body{padding:0}', bg='var(--color-surface-inverse)')

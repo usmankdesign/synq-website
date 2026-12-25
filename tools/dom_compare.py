@@ -1,6 +1,8 @@
 """Compare two builds by the DOM the browser builds, not by source text: whitespace-only text,
 comments and attribute order are ignored. usage: dom_compare.py <site_a> <site_b> [pages...]"""
 import sys, os
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url
 from playwright.sync_api import sync_playwright
 a, b = sys.argv[1], sys.argv[2]
 pages = sys.argv[3:] or ['index', 'work', 'intro', 'contact', 'case-compound']
@@ -13,7 +15,7 @@ with sync_playwright() as p:
     br = p.chromium.launch()
     def dom(site, page):
         ctx = br.new_context(java_script_enabled=False); pg = ctx.new_page()
-        pg.goto(f'file://{os.path.abspath(site)}/{page}.html'); d = pg.evaluate(JS); ctx.close(); return d
+        pg.goto(url(site, f'{page}.html')); d = pg.evaluate(JS); ctx.close(); return d
     for page in pages:
         x, y = dom(a, page), dom(b, page)
         if x == y: print('SAME', page)

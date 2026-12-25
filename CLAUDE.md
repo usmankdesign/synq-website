@@ -6,7 +6,7 @@ The approved website is the version Usman finalised from 17 to 24 December 2026:
 
 ## The design system is the only way to build
 - Every page, section and component is built from the Synq design system: `css/tokens.css`, `css/components/` and the docs in `design-system/`. The browsable version with live previews is the Claude design system "Synq": https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm. Read its README before designing.
-- The site is built with Astro: pages in `src/pages/*.astro` on the layout `src/layouts/Page.astro`, shared markup in `src/components/`, icons in `src/icons/`, project data in `src/data/projects.json`. `dist/` is generated (`npm run build`); never edit it. CSS and JS stay in `css/` and `js/`.
+- The site is built with Astro: pages in `src/pages/*.astro` on the layout `src/layouts/Page.astro`, shared markup in `src/components/`, icons in `src/icons/`, project data in `src/data/projects.json`. `dist/` is generated (`npm run build`; `SITE_TARGET=artifact` for the Claude artifact); never edit it. CSS stays in `css/`, scripts in `src/scripts/`, the contact endpoint in `functions/api/contact.ts`.
 - A new page starts from `templates/page.astro` and `templates/PAGE.css` and follows "Building a new page" in `design-system/implementation.md`.
 - Use existing components as they are (`<Button>`, `<Card>`, `<SectionHead>`, `<PageHeader>`, `<Icon>`...). Never copy the header, footer, top bar, CTA, trust strip or project card markup into a page. If a page needs something the system lacks, add it to the system first (styles in `css/components/` with component tokens, an Astro component if pages share its markup, its spec, and a card in the Claude design system), then use it. Never solve it with one-off page CSS.
 - Class names: `block`, `block-element`, `block--modifier`, `is-state` (see `design-system/implementation.md`).
@@ -22,7 +22,9 @@ The approved website is the version Usman finalised from 17 to 24 December 2026:
 - CSS architecture: CUBE CSS in cascade layers `tokens, base, composition, components, pages, utilities` (`design-system/implementation.md`). Lay pages out with the composition primitives (`<Section>`, `<Stack>`, `<Cluster>`, `<AutoGrid>`, `<Switcher>`, `.grid`); add page CSS only for what they cannot express. New stylesheets are wrapped by `python3 tools/apply_layers.py`.
 - Layer order: component token → semantic token → primitive. Add new tokens to the right layer with the naming in `design-system/foundations/tokens.md`, then run `python3 tools/format_tokens.py`.
 - Components live once in `css/components/`. Never copy component CSS into a page file.
-- Shared JS goes in `js/site.js`; page JS in `js/pages/`. No inline scripts except JSON-LD.
+- Scripts are strict TypeScript: shared behaviour in `src/scripts/site.ts`, page behaviour in `src/scripts/pages/<page>.ts` (imported by the page in a `<script>` that Astro bundles), DOM helpers in `src/scripts/lib/dom.ts`. `npx tsc --noEmit` must pass. No inline scripts except JSON-LD and the cascade-layer statement.
+- Styles are imported, not linked: global and component CSS by `src/layouts/Page.astro` (in cascade order), a component's own CSS by its `.astro` file, a page's CSS by the page. Fonts are self-hosted (`css/fonts.css`). Photos get `srcset`, `sizes` and loading from `src/data/image-plan.json`: rerun `python3 tools/image_plan.py` after a layout change.
+- Production quality gates: `python3 tools/perf.py` (page weight and Core Web Vitals within `tools/budget.json`) and `python3 tools/sweep.py` (no sideways scroll or overflow at any width from 280 to 1920px) must pass.
 - Brand: black and white, Mist `#F4F4F4` panels (one grey per panel), accents only Bright Yellow `#FFEB69` and Dark Gold `#3A341C`. Geist only. Sentence case; no all-caps labels; eyebrows are plain text. No arrows appended to button or link labels.
 - Text link hover colour matches the button hover background.
 - Everything scales fluidly from 1440px to 280px; use `clamp()` tokens, media queries only for layout.
@@ -37,6 +39,7 @@ The baseline is the latest `approved-*` tag (`check.py` checks it out to /tmp/ba
 The built site (`dist/`) is also published as a public Claude artifact titled "Synq — Design and engineering partner for fast-growing startups". Republish with `shared_live: "public"` and that `artifact_title`. Case-study client details stay as placeholders until Usman confirms them.
 
 ## Where things are
-- Tokens: `css/tokens.css` (source), `tokens/tokens.json` (generated)
+- Tokens: `css/tokens.css` (source), `tokens/tokens.json` and `tokens/synq.tokens.json` (W3C DTCG export, `python3 tools/dtcg.py`)
+- Engineering: `docs/architecture.md`, `docs/deployment.md`
 - Docs: `design-system/README.md`
 - Known exceptions and consolidation candidates: `design-system/governance/exceptions.md`

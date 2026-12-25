@@ -1,7 +1,7 @@
 # Footer
 Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row.
 
-**Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`js/site.js`); service links carry `data-svc` and open the matching service row on the homepage.
+**Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
 **Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover yellow on black.
 

@@ -57,5 +57,11 @@ f = run(sys.executable, 'tools/functional.py', base, site); fl = f.stdout.strip(
 s = run(sys.executable, 'tools/states.py', base, site); print('states:', [l for l in s.stdout.splitlines() if l.startswith('checked')][-1])
 a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout.strip().splitlines()[-1]); ok &= a.returncode == 0
 if a.returncode: print(a.stdout)
+t = run('npx', 'tsc', '--noEmit', '-p', 'tsconfig.json'); print('types:', 'clean' if t.returncode == 0 else 'errors'); ok &= t.returncode == 0
+if t.returncode: print(t.stdout[-3000:])
+sw = run(sys.executable, 'tools/sweep.py', site, '20'); print('responsive:', sw.stdout.strip().splitlines()[-1]); ok &= sw.returncode == 0
+if sw.returncode: print(sw.stdout[-3000:])
+pf = run(sys.executable, 'tools/perf.py', site); print('performance:', pf.stdout.strip().splitlines()[-1]); ok &= pf.returncode == 0
+if pf.returncode: print(pf.stdout[-3000:])
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)

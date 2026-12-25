@@ -1,11 +1,15 @@
 {
   "name": "synq-website",
   "private": true,
-  "version": "8.0.0",
+  "version": "9.0.0",
   "type": "module",
   "description": "synq.design website and the Synq design system",
   "devDependencies": {
-    "axe-core": "^4.14.1"
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/geist": "^6.0.0",
+    "axe-core": "^4.14.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "astro": "^7.5.3"
@@ -13,9 +17,18 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:artifact": "SITE_TARGET=artifact astro build",
     "preview": "astro preview",
+    "typecheck": "tsc --noEmit",
     "lint": "python3 tools/lint_tokens.py",
-    "a11y": "python3 tools/a11y.py",
+    "a11y": "python3 tools/a11y.py dist",
+    "sweep": "python3 tools/sweep.py dist",
+    "perf": "python3 tools/perf.py dist",
+    "images": "python3 tools/image_plan.py",
+    "tokens:export": "python3 tools/dtcg.py",
     "check": "python3 tools/check.py"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

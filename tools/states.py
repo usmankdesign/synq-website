@@ -1,5 +1,7 @@
 """Hover and keyboard-focus state equivalence between two builds."""
 import sys,os
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url, local_only
 from playwright.sync_api import sync_playwright
 PROPS=['color','background-color','border-color','box-shadow','outline-style','outline-color','outline-offset','transform','opacity','text-decoration-line','background-size','width','filter']
 SNAP="""(sel)=>{const out=[];const els=[...document.querySelectorAll(sel)].slice(0,40);return els.length}"""
@@ -8,8 +10,8 @@ def collect(site):
     with sync_playwright() as p:
         b=p.chromium.launch()
         for name in ['index','intro','contact','work','case-compound']:
-            c=b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce');c.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
-            pg=c.new_page();pg.goto(f'file://{site}/{name}.html');pg.wait_for_timeout(400)
+            c=b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce');c.route('**/*',local_only)
+            pg=c.new_page();pg.goto(url(site, f'{name}.html'));pg.wait_for_timeout(400)
             pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')
             pg.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'));document.getElementById('hdr').style.position='relative'")
             n=pg.evaluate("document.querySelectorAll('a,button,.wc,.project-card,.si,.qa,.accordion,.chips label,.choice-group label,input,select,textarea').length")

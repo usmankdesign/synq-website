@@ -79,11 +79,14 @@ One convention for every component: `block` (`.project-card`), `block-element` (
 - Use `!important` only where listed in `governance/exceptions.md` (reduced motion, section rhythm and eyebrow locks, mobile nav, a card hover). Do not add new ones.
 - Scale with `clamp()` tokens; use media queries only to change layout.
 
-## Writing JS
+## Writing scripts
 
-- Shared behaviour goes in `js/site.js` as a self-contained module that checks for its element before running.
-- Page behaviour goes in `js/pages/{page}.js`.
-- No inline scripts except JSON-LD structured data.
+- Strict TypeScript (`tsconfig.json` extends `astro/tsconfigs/strict`); `npx tsc --noEmit` must pass.
+- Shared behaviour goes in `src/scripts/site.ts` as a self-contained block that checks for its markup before running; page behaviour in `src/scripts/pages/<page>.ts`, imported at the end of the page: `<script>import '../scripts/pages/work.ts';</script>`. Astro bundles each into a deferred module.
+- Query the DOM with `$`, `$$` and `byId` from `src/scripts/lib/dom.ts`; read motion preferences with `reducedMotion()` and `finePointer()`.
+- States are classes (`is-open`, `is-active`, `is-visible`) plus the matching ARIA attribute; never inline styles for state.
+- Third-party snippets go in `src/scripts/vendor/` verbatim, typed through `src/env.d.ts`.
+- No inline scripts except JSON-LD and the cascade-layer statement in the layout head.
 
 ## Quality checks
 
@@ -93,7 +96,7 @@ One command runs everything against the latest approved baseline:
 python3 tools/check.py            # or: python3 tools/check.py approved-3.0.0
 ```
 
-It runs, in order: `lint_tokens.py` (system rules), the Astro build, `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `dom_compare.py` (the DOM the browser builds), `functional.py` (44 behaviour checks), `states.py` (589 hover and focus states) and `a11y.py` (axe, WCAG 2.2 AA, plus keyboard focus on every control). The same checks run on GitHub on every push (`.github/workflows/design-system.yml`). It passes when the lint and accessibility are clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
+It runs, in order: `lint_tokens.py` (system rules), the Astro build, `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `dom_compare.py` (the DOM the browser builds), `functional.py` (44 behaviour checks), `states.py` (589 hover and focus states) `a11y.py` (axe, WCAG 2.2 AA, plus keyboard focus on every control), `tsc` (strict types), `sweep.py` (no overflow at any width from 280 to 1920px) and `perf.py` (page weight and lab Core Web Vitals within `tools/budget.json`). The same checks run on GitHub on every push (`.github/workflows/design-system.yml`). It passes when the lint and accessibility are clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
 
 `snap.py` captures every animation at its end state and freezes the clock, timers and slideshow, so two runs of the same build match. Requires Python 3 and Playwright with Chromium.
 

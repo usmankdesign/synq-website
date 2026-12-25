@@ -3,7 +3,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Markup** `<div class="accordion-list">` holding items: `<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Answer</p></div></div></div>`.
 
-**Behaviour** `js/site.js` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
+**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
 
 **Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
 

@@ -2,6 +2,22 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.0.0 · 2026-12-26
+
+Production engineering. The approved design is unchanged: zero layout difference at five widths; photos differ only in resampling.
+
+- **TypeScript.** All behaviour moved from `js/*.js` to strict TypeScript in `src/scripts/`, bundled by Astro as deferred modules, with typed DOM helpers (`src/scripts/lib/dom.ts`) and the cal.com loader isolated in `src/scripts/vendor/`.
+- **CSS delivery.** Stylesheets are imported instead of linked: one shared hashed stylesheet for every page (22 KB gzipped, cached site-wide) plus one page stylesheet, instead of 24 requests. The cascade-layer order is declared inline first in the head. Components import their own CSS.
+- **Fonts.** Geist self-hosted (two variable woff2 subsets, preloaded, `font-display: swap`); no Google Fonts request.
+- **Images.** Resized WebP variants with `srcset`, measured `sizes`, intrinsic dimensions, lazy loading below the first screen and `fetchpriority="high"` on the likely LCP image (`tools/image_plan.py`).
+- **Contact form works.** `functions/api/contact.ts` validates, filters bots, and delivers each lead by email (Resend) and/or HubSpot; the page posts to it.
+- **Production build.** Clean URLs (`/work`), generated `sitemap.xml`, Content Security Policy and security headers, long-lived caching for hashed assets. `SITE_TARGET=artifact` builds the Claude artifact copy.
+- **Quality gates.** Strict type check, responsive sweep (every page at every width from 280 to 1920px), performance budget (`tools/budget.json`), all in `tools/check.py` and CI. Test tools now serve the site over HTTP with the production headers.
+- **Tokens** exported in the W3C Design Tokens format (`tokens/synq.tokens.json`, `tools/dtcg.py`).
+- **Docs.** `docs/architecture.md`, `docs/deployment.md`, `design-system/content.md` (voice, labels, errors, do and don't), deprecation policy.
+- **Naming.** Intro booking states renamed to `is-ready` and `is-failed`.
+- Measured (lab, gzip): mobile contact 274 KB to 99 KB, work 472 KB to 428 KB; mobile LCP better on every page (home 640 ms to 364 ms).
+
 ## 8.0.0 · 2026-12-26
 
 Colour rebuilt the way leading systems structure it (Radix Colors, Vercel's Geist): complete 12-step scales where the step number is the job.

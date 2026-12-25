@@ -6,7 +6,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Cluster from '../components/Cluster.astro';
 import Button from '../components/Button.astro';
 ---
-<Page pageHeader cta={false}>
+<Page>
 <Fragment slot="head">
 <meta charset="utf-8">
 <base href="/">
@@ -15,9 +15,6 @@ import Button from '../components/Button.astro';
 <title>Page not found | Synq</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 </Fragment>
 <PageHeader variant="center" labelledby="nf-h">
 <Eyebrow marker={false}>Error 404</Eyebrow>

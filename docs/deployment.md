@@ -1,0 +1,43 @@
+# Deployment
+
+**Pipeline:** local development → GitHub (`usmankdesign/synq-website`) → Cloudflare Pages build → synq.design.
+
+## Cloudflare Pages project
+
+| Setting | Value |
+|---|---|
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Root directory | `/` |
+| Node version | 22 (`NODE_VERSION=22` env var) |
+| Production branch | `main` |
+| Preview deployments | every other branch and pull request |
+| Functions | `functions/` (the contact endpoint) |
+
+## Environment variables (Pages > Settings > Variables and Secrets)
+
+Set as **secrets** in Production (and Preview if previews should deliver too). Never commit them.
+
+| Name | For |
+|---|---|
+| `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | email delivery of form leads through Resend (`CONTACT_TO` takes a comma-separated list) |
+| `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID` | a HubSpot form submission per lead |
+| `TURNSTILE_SECRET` | optional bot check with Cloudflare Turnstile |
+
+With none set, `/api/contact` answers 503 and the page shows the email fallback, so no lead is silently lost.
+
+## Domain
+
+1. Add `synq.design` to Cloudflare (Free plan); Cloudflare lists the DNS records it found and gives two nameservers.
+2. At Spaceship, turn off DNSSEC, then replace Spaceship's nameservers with Cloudflare's. Once Cloudflare shows the zone as active, turn DNSSEC on in Cloudflare and add its DS record at Spaceship.
+3. In the Pages project, add the custom domains `synq.design` and `www.synq.design`; Cloudflare creates the records and certificates.
+4. Redirect `www` to the apex with a Redirect Rule (or a `_redirects` entry), and set SSL/TLS to Full (strict) with Always Use HTTPS.
+
+## Artifact build
+
+The same source also builds the Claude artifact copy: `SITE_TARGET=artifact npm run build` keeps `.html` links and relative asset paths.
+
+## Rollback
+
+Every deployment stays in Pages > Deployments; "Rollback to this deployment" restores any earlier build instantly.

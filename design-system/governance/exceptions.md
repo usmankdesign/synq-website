@@ -83,6 +83,10 @@ Each role moved to the nearest step of its scale. Largest pixel change 8/255; DO
 | header glass | 80% / 90% white | `white-a10` / `white-a11` (same) |
 | shadows and scrims | tone-grid alphas | nearest `black-a` overlay (5 to 95%) |
 
+## Changed in 9.0.0: delivery only
+
+No element changed size on any page at any of the five snapshot widths. Remaining pixel differences (under 0.08% of pixels) are photos drawn from a resized `srcset` candidate instead of the full file. DOM differences are the bundled `<link>` and `<script>` tags, `srcset`/`sizes`/`loading` attributes, and clean URLs in links.
+
 ## Accessibility exceptions
 
 | Where | Rule | Why it stays |

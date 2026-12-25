@@ -4,6 +4,8 @@ control and a visible focus indicator on each.
 usage: python3 tools/a11y.py [site_dir]      exit 1 when any violation is found
 Known exceptions (approved design decisions) are listed in ALLOW with their reason."""
 import sys, os, json
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url, local_only
 from playwright.sync_api import sync_playwright
 site = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/..'
@@ -37,9 +39,9 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for page in PAGES:
         for w in WIDTHS:
-            ctx = b.new_context(viewport={'width': w, 'height': 900})
-            ctx.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
-            pg = ctx.new_page(); pg.goto(f'file://{os.path.abspath(site)}/{page}.html'); pg.wait_for_timeout(400)
+            ctx = b.new_context(bypass_csp=True, viewport={'width': w, 'height': 900})
+            ctx.route('**/*', local_only)
+            pg = ctx.new_page(); pg.goto(url(site, f'{page}.html')); pg.wait_for_timeout(400)
             pg.add_style_tag(content='*{transition:none!important;animation:none!important}')
             pg.evaluate("()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'))")
             pg.add_script_tag(content=AXE)

@@ -1,6 +1,8 @@
 """Deterministic full-page screenshots for visual regression.
 usage: python3 tools/snap.py <site_dir> <out_dir> [widths]"""
 import sys,os
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from serve import url, local_only
 from playwright.sync_api import sync_playwright
 site,out=sys.argv[1],sys.argv[2]
 W=[int(x) for x in (sys.argv[3] if len(sys.argv)>3 else '1440,1024,768,390,320').split(',')]
@@ -16,10 +18,10 @@ with sync_playwright() as p:
         for w in W:
             ctx=b.new_context(viewport={'width':w,'height':900},timezone_id='Asia/Karachi')
             ctx.add_init_script(FREEZE)
-            ctx.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
+            ctx.route('**/*',local_only)
             pg=ctx.new_page();errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
-            pg.goto(f'file://{os.path.abspath(site)}/{pgname}.html');pg.wait_for_timeout(300)
+            pg.goto(url(site, f'{pgname}.html'));pg.wait_for_timeout(300)
             pg.add_style_tag(content=CSS)
             pg.evaluate("""()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'));document.querySelectorAll('img').forEach(i=>{i.loading='eager'});
               const h=document.getElementById('hdr');if(h){h.style.position='relative';h.classList.remove('hide','sc','is-hidden','is-scrolled')}

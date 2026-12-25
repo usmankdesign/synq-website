@@ -5,5 +5,6 @@
 interface Props { variant?: 'center' | 'tall'; class?: string; labelledby: string }
 const { variant, class: extra, labelledby } = Astro.props;
 const cls = [extra, 'page-header', variant && `page-header--${variant}`].filter(Boolean).join(' ');
+import '../../css/components/page-header.css';
 ---
 <section class={cls} aria-labelledby={labelledby}><div class="container"><slot /></div></section>

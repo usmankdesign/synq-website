@@ -1,23 +1,107 @@
-// synq.design: static Astro build. Pages are flat files (work.html) so links and the Claude artifact work unchanged.
-// css/, js/, img/ and llms.txt stay at the repo root (the design system lives in css/) and are copied into dist/.
+// synq.design: static Astro build (TypeScript scripts and CSS bundled by Vite, one file per page in dist/).
+// After the build, the synq integration:
+//   1. copies img/ and llms.txt, and writes resized photos with srcset, sizes, lazy loading and fetch priority
+//      from src/data/image-plan.json (measured by tools/image_plan.py);
+//   2. writes sitemap.xml from the built pages;
+//   3. production (default): rewrites internal links to clean URLs (/work, /#faq), as Cloudflare serves them;
+//      SITE_TARGET=artifact: keeps work.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
-import { cpSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
 
-const assets = () => ({
-  name: 'synq-assets',
+const SITE = 'https://synq.design';
+const ARTIFACT = process.env.SITE_TARGET === 'artifact';
+const STEPS = [160, 320, 480, 640, 800, 1024, 1280, 1600];      // srcset candidates below each photo's own width
+const TIERS = [[390, 390], [768, 768], [1024, 1024], [1440, 1440]];
+
+const synq = () => ({
+  name: 'synq',
   hooks: {
-    'astro:build:done': ({ dir }) => {
-      for (const p of ['css', 'js', 'img', 'llms.txt']) cpSync(new URL(`./${p}`, import.meta.url), new URL(p, dir), { recursive: true });
+    'astro:build:done': async ({ dir, logger }) => {
+      const out = dir.pathname;
+      const root = new URL('.', import.meta.url).pathname;
+      for (const p of ['img', 'llms.txt']) cpSync(join(root, p), join(out, p), { recursive: true });
+      const pages = readdirSync(out).filter(f => f.endsWith('.html'));
+
+      // 1. responsive photos
+      const plan = JSON.parse(readFileSync(join(root, 'src/data/image-plan.json'), 'utf8'));
+      const variants = new Map();     // src -> { w, h, srcset }
+      const variantsFor = async src => {
+        if (variants.has(src)) return variants.get(src);
+        const file = join(out, src);
+        const { width: w, height: h } = await sharp(file).metadata();
+        const name = src.replace(/^img\//, '').replace(/\.webp$/, '');
+        mkdirSync(join(out, 'img/w'), { recursive: true });
+        const set = [];
+        for (const s of STEPS.filter(s => s < w * .9)) {
+          const v = `img/w/${name}-${s}.webp`;
+          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 78 }).toFile(join(out, v));
+          set.push(`${v} ${s}w`);
+        }
+        set.push(`${src} ${w}w`);
+        const r = { w, h, srcset: set.join(', ') };
+        variants.set(src, r);
+        return r;
+      };
+      const sizesFor = width => {
+        const parts = TIERS.map(([bp, vw]) => `(max-width: ${bp}px) ${Math.max(1, Math.round((width[vw] || 0) / vw * 100))}vw`);
+        return [...parts, `${width[1920] || width[1440] || 100}px`].join(', ');
+      };
+      let enriched = 0;
+      for (const f of pages) {
+        const rows = plan[f.replace(/\.html$/, '')];
+        if (!rows) continue;
+        let html = readFileSync(join(out, f), 'utf8'), k = 0;
+        const tags = [...html.matchAll(/<img\b[^>]*\bsrc="(img\/[^"]+\.webp)"[^>]*>/g)];
+        let result = '', last = 0;
+        for (const m of tags) {
+          const row = rows[k++];
+          let tag = m[0];
+          if (row && row.src === m[1] && !/\ssrcset=/.test(tag)) {
+            const v = await variantsFor(m[1]);
+            const add = [`srcset="${v.srcset}"`, `sizes="${sizesFor(row.width)}"`];
+            if (!/\swidth=/.test(tag)) add.push(`width="${v.w}" height="${v.h}"`);
+            if (row.priority) add.push('fetchpriority="high"');
+            else if (!row.fold && !/\sloading=/.test(tag)) add.push('loading="lazy" decoding="async"');
+            tag = tag.replace(/<img\b/, `<img ${add.join(' ')}`);
+            enriched++;
+          }
+          result += html.slice(last, m.index) + tag; last = m.index + m[0].length;
+        }
+        writeFileSync(join(out, f), result + html.slice(last));
+      }
+
+      // 2. sitemap
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = pages.filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''));
+      writeFileSync(join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+
+      // 3. links and asset paths
+      const names = pages.map(f => f.replace(/\.html$/, ''));
+      for (const f of pages) {
+        let html = readFileSync(join(out, f), 'utf8');
+        if (ARTIFACT) html = html.replace(/(["(])\/_astro\//g, '$1_astro/');
+        else html = html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
+          names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
+        writeFileSync(join(out, f), html);
+      }
+      if (ARTIFACT) for (const c of readdirSync(join(out, '_astro')).filter(f => f.endsWith('.css'))) {
+        const p = join(out, '_astro', c);
+        writeFileSync(p, readFileSync(p, 'utf8').replace(/\/_astro\//g, ''));
+      }
+      logger.info(`photos: ${enriched} tags, ${variants.size} sources; sitemap: ${urls.length} URLs; target: ${ARTIFACT ? 'artifact' : 'production'}`);
     },
   },
 });
 
 export default defineConfig({
   output: 'static',
-  site: 'https://synq.design',
-  compressHTML: false,
-  build: { format: 'file' },
+  site: SITE,
+  compressHTML: false,          // whitespace between inline elements is part of the approved layout
+  build: { format: 'file', inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
-  integrations: [assets()],
+  integrations: [synq()],
   vite: { server: { fs: { allow: ['.'] } } },
 });

@@ -29,3 +29,8 @@ Tag releases `ds-v2.0.0`, `ds-v2.1.0`… on `main`, and tag each approved visual
 - [ ] Hover, focus and behaviour checks pass
 - [ ] Reduced motion and keyboard focus still work
 - [ ] Docs, changelog and version updated
+
+## Deprecation
+1. Mark it: add `/* deprecated X.Y: use --new-token */` beside a token, or a "Deprecated" line at the top of a component spec, and log it in `token-changelog.md` or `CHANGELOG.md`.
+2. Keep it working for one minor version, with nothing new using it (`lint_tokens.py` and review).
+3. Remove it in the next major version, with the migration in `CHANGELOG.md`.

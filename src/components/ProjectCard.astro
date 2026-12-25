@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 interface Props { project: { categories: string; href: string; label: string; image: string; logo: { src: string; alt: string } | null;
   wordmark: string | null; name: string; tag: string; tagClass: string; year: string; title: string; result: { value: string; label: string } | null } }
 const { project: p } = Astro.props;
+import '../../css/components/project-card.css';
 ---
 <li class="project-card" data-c={p.categories}><a class="project-card-link" href={p.href} aria-label={p.label}></a>
 <div class="project-card-media"><img class="project-card-image" src={p.image} alt="" loading="lazy"><span class="project-card-logo">{p.logo ? <img src={p.logo.src} alt={p.logo.alt} loading="lazy"> : <span class="project-card-wordmark">{p.wordmark}</span>}</span></div>

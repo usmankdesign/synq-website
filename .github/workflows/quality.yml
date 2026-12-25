@@ -1,7 +1,7 @@
-# Design system checks on every push and pull request:
-# lint (system rules), build, accessibility (axe, WCAG 2.2 AA) and the visual, DOM, behaviour and
-# state comparison against the latest approved-* baseline tag. Screenshots of the build are kept as an artifact.
-name: Design system
+# Quality gates on every push and pull request: design system lint, strict types, build, accessibility
+# (axe, WCAG 2.2 AA), responsive sweep (280-1920px), performance budget, and the visual, DOM, behaviour and
+# state comparison against the latest approved-* baseline tag. Cloudflare Pages builds and deploys separately.
+name: Quality
 
 on:
   push:
@@ -34,13 +34,16 @@ jobs:
       - name: Lint the design system
         run: python tools/lint_tokens.py
 
+      - name: Types
+        run: npx tsc --noEmit
+
       - name: Build
         run: npx astro build
 
       - name: Accessibility
         run: python tools/a11y.py dist
 
-      - name: Compare with the approved baseline
+      - name: All gates and the approved baseline
         run: python tools/check.py
 
       - name: Keep the screenshots
