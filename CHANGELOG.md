@@ -2,11 +2,19 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.5.0 · 2026-12-26
+
+- **Services showcase:** each practice is now an accordion list beside a sticky image stage. The list is a white card of numbered rows (number, name, plus toggle). An open row shows the summary, tags, "What we deliver", the price or timing, a "Plan your…" button and "Syncs with" links, and the stage shows that service's image and name. One row is open per practice (the first by default). Deep links and in-page links open their row instantly and scroll to it. On phones the stage hides and each open row shows its own image.
+- **FAQs use the homepage layout and accordion** on the FAQ page and the services page. The aside (topics or heading, then the contact card) takes columns 1 to 4 and sticks; the questions take columns 6 to 12. Measured: the columns match the homepage exactly on both pages. Answers stay in the page for search; FAQPage JSON-LD is unchanged.
+- **Hero heading:** "and AI. All in sync." sits on the second line (text-style variant `.headline-inline`).
+- **System:** `<AccordionList>` (the accordion from data, with ids, `aria-controls`, labelled regions and list and link styles in answers). The `.aside-split` / `<AsideSplit>` composition primitive. `<ServiceShowcase>` with `<Service>` rows. `.headline-inline`. Closed accordion panels are now `inert`, and `#id` links open their accordion item on every page.
+- Approved pages: pixel-identical to 9.1.0 at five widths.
+
 ## 9.4.0 · 2026-12-26
 
 - **Services index:** back to three cards (Design, Development, Growth); the AI card is removed.
 - **Practice sections rebuilt** on the homepage services language. Each practice is a Mist band: the headline, then expandable rows. Collapsed, a row shows the name, summary and tags. Open, it shows a three-image mosaic beside the deliverables, a real price or timeline, "Syncs with" links and a "Plan your…" button. A raised proof strip closes each practice with a real result.
-- **Hero:** the heading breaks after "growth" ("and AI." on the second line, then "All in sync."). The sub text breaks before "so every launch" (two lines from 620px up).
+- **Hero:** the heading breaks after "growth"; the sub text breaks before "so every launch". The sub text breaks before "so every launch" (two lines from 620px up).
 - **Component:** Service is now an expandable row: a heading button with `aria-expanded`, an inert closed panel, one open row per list, `#id` deep links, and every row open without scripts. Its previous split and stacked layouts are replaced. Section gains `tone="muted"` (Mist).
 - Approved pages unchanged.
 

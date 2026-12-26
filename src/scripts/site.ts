@@ -7,7 +7,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
  *   accordion   .accordion items open and close from their .accordion-trigger
- *   services    .service rows in a .service-list: one open at a time; #id links and deep links open their row
+ *   services    .service-showcase: one open row (first by default), the stage follows it; #id links open their row
  *   clocks      .loc cards show local time and Online/Offline from data-tz/from/to
  */
 (() => {
@@ -91,48 +91,83 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
   }
 
   // accordion
-  $$('.accordion').forEach(item => {
+  // closed panels are inert (skipped by keyboard and screen readers, still in the page for search); #id links open their item
+  const accordions = $$('.accordion');
+  const setAccordion = (item: HTMLElement, open: boolean) => {
+    item.classList.toggle('is-open', open);
+    $('.accordion-trigger', item)?.setAttribute('aria-expanded', String(open));
+    const panel = $('.accordion-panel', item);
+    if (panel) panel.inert = !open;
+  };
+  accordions.forEach(item => {
     const b = $('.accordion-trigger', item);
     if (!b) return;
-    b.addEventListener('click', () => { const o = item.classList.toggle('is-open'); b.setAttribute('aria-expanded', String(o)); });
+    setAccordion(item, item.classList.contains('is-open'));
+    b.addEventListener('click', () => setAccordion(item, !item.classList.contains('is-open')));
   });
+  const openAccordionFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = id ? document.getElementById(id) : null;
+    if (!item || !item.classList.contains('accordion')) return;
+    setAccordion(item, true);
+    setTimeout(() => item.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }), 50);
+  };
+  if (accordions.length) {
+    addEventListener('hashchange', openAccordionFromHash);
+    if (location.hash) openAccordionFromHash();
+  }
 
-  // service rows: collapse once ready (without scripts all rows stay open), one open per list, closed panels inert
-  const serviceLists = $$('.service-list');
-  if (serviceLists.length) {
+  // service showcases: collapse once ready (without scripts every row stays open), one open row per showcase,
+  // the first open by default; the stage shows the open row's image; #id links open their row
+  const showcases = $$('.service-showcase');
+  if (showcases.length) {
     const setRow = (row: HTMLElement, open: boolean) => {
       row.classList.toggle('is-open', open);
       $('.service-trigger', row)?.setAttribute('aria-expanded', String(open));
       const panel = $('.service-panel', row);
       if (panel) panel.inert = !open;
     };
-    serviceLists.forEach(list => {
-      const rows = $$('.service', list);
+    const show = (showcase: HTMLElement, row: HTMLElement) => {
+      $$('.service', showcase).forEach(other => setRow(other, other === row));
+      $$('.service-stage-item', showcase).forEach(f => f.classList.toggle('is-active', f.dataset.index === row.dataset.index));
+    };
+    const instantly = (showcase: HTMLElement, change: () => void) => {
+      const els = $$('.service-panel, .service-body', showcase);
+      els.forEach(el => { el.style.transition = 'none'; });
+      change();
+      void showcase.offsetHeight;
+      requestAnimationFrame(() => els.forEach(el => { el.style.transition = ''; }));
+    };
+    const target = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; return el?.classList.contains('service') ? el : null; };
+    showcases.forEach(showcase => {
+      const rows = $$('.service', showcase);
+      const hashed = target();
+      const first = hashed && showcase.contains(hashed) ? hashed : rows[0];
       rows.forEach(row => {
-        setRow(row, false);
+        setRow(row, row === first);
         $('.service-trigger', row)?.addEventListener('click', () => {
-          const open = !row.classList.contains('is-open');
-          rows.forEach(other => { if (other !== row) setRow(other, false); });
-          setRow(row, open);
+          if (row.classList.contains('is-open')) setRow(row, false); else show(showcase, row);
         });
       });
-      list.classList.add('is-ready');
+      if (first) show(showcase, first);
+      // collapse instantly on load; only opening and closing by click animates
+      instantly(showcase, () => showcase.classList.add('is-ready'));
     });
-    const openFromHash = (scroll: boolean) => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      const row = id ? document.getElementById(id) : null;
-      const list = row?.closest<HTMLElement>('.service-list');
-      if (!row || !list || !row.classList.contains('service')) return;
-      $$('.service', list).forEach(other => setRow(other, other === row));
-      if (scroll) setTimeout(() => row.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }), 50);
+    const openFromHash = (smooth = true) => {
+      const row = target();
+      const showcase = row?.closest<HTMLElement>('.service-showcase');
+      if (!row || !showcase) return;
+      // a link opens its row instantly, so the page does not move under the scroll
+      instantly(showcase, () => show(showcase, row));
+      row.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'auto', block: 'start' });
     };
-    addEventListener('hashchange', () => openFromHash(true));
+    addEventListener('hashchange', () => openFromHash());
     // a link to the row already in the address bar does not fire hashchange
     document.addEventListener('click', e => {
       const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
-      if (a && a.getAttribute('href') === location.hash) openFromHash(true);
+      if (a && a.getAttribute('href') === location.hash) openFromHash();
     });
-    if (location.hash) openFromHash(true);
+    if (target()) openFromHash(false);
   }
 
   // location clocks

@@ -1,20 +1,19 @@
-/* Services page: hero, the three-practice index, one Mist section per practice (expandable Service rows, then a
-   proof strip with a real result), FAQ. Page CSS only lays out components. */
+/* Services page: hero, the three-practice index, one Mist section per practice (a ServiceShowcase, then a proof strip
+   with a real result), FAQ in the homepage layout (AsideSplit + AccordionList). Page CSS only lays out components. */
 @layer pages {
 .services-header{--page-header-lede-width:var(--measure-2xl)}
-.services-title span{color:var(--color-text-disabled)}
 .services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
 .services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
 .services-practice{scroll-margin-top:var(--offset-96)}
+.services-faq-lede{margin:var(--space-14-20) 0 0}
+.services-faq-card{margin-top:var(--space-28-40)}
+.services-faq-more{margin:var(--space-24-36) 0 0}
 .services-proof{display:grid;grid-template-columns:var(--grid-split-4-7);align-items:center;column-gap:var(--space-grid-column-gap);row-gap:var(--space-8);margin-top:var(--space-24-36)}
 .services-proof>:first-child{grid-column:1/-1}
 .services-proof>:last-child{grid-column:2;justify-self:start}
-.services-faq{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
-.services-faq-aside{position:sticky;top:var(--offset-96)}
 @media (max-width:900px){
-  .services-index,.services-faq,.services-proof{grid-template-columns:1fr}
+  .services-index,.services-proof{grid-template-columns:1fr}
   .services-proof>:last-child{grid-column:1}
-  .services-faq-aside{position:static}
 }
 @media (max-width:620px){.services-break{display:none}}
 }

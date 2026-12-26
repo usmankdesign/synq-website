@@ -7,6 +7,13 @@
 .accordion-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--motion-ease)}
 .accordion.is-open .accordion-panel{grid-template-rows:1fr}
 .accordion-panel>div{overflow:hidden}
+.accordion-heading{margin:0;font:inherit}
+.accordion{scroll-margin-top:var(--offset-96)}
+.accordion-panel ul,.accordion-panel ol{margin:0 0 var(--space-14-24);padding-left:var(--space-20-24);max-width:var(--measure-2xl);font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
+.accordion-panel li+li{margin-top:var(--space-4)}
+.accordion-panel a{color:var(--color-text-primary);text-decoration:underline;text-underline-offset:var(--space-2);transition:color var(--motion-fast)}
+.accordion-panel a:hover{color:var(--color-link-hover)}
+.accordion-panel strong{color:var(--color-text-primary);font-weight:var(--font-weight-regular)}
 .accordion-panel p{margin:0 0 var(--space-14-24);max-width:var(--measure-2xl);font-size:var(--accordion-answer-size);color:var(--color-text-secondary)}
 @media (prefers-reduced-motion:reduce){.accordion,.accordion-panel{transition:none}}
 }

@@ -1,60 +1,61 @@
-/* Service: one expandable service row, the homepage services list as a system component. Sits on a Mist section.
-   <div class="service-list">
-     <article class="service toggle-host" id="brand-identity">
-       <div class="service-header">
-         <h3 class="service-name"><button class="service-trigger" aria-expanded aria-controls="brand-identity-panel">Brand identity</button></h3>
-         <div class="service-intro"><p class="service-summary">...</p><ul class="tag-list">...</ul></div>
-         <span class="toggle toggle--lg service-toggle" aria-hidden="true"><i></i><i></i></span>
-       </div>
-       <div class="service-panel" id="brand-identity-panel" role="region"><div class="service-panel-inner"><div class="service-body">
-         <div class="service-media">3 images</div>
-         <div class="service-detail"><ul class="service-deliverables">...</ul><div class="service-footer">syncs, button</div></div>
-       </div></div></div>
-     </article>
+/* Service showcase: a practice's services as an accordion list (white card, hairline rows) beside a sticky image stage.
+   <div class="service-showcase">
+     <div class="service-list">
+       <article class="service toggle-host" id="brand-identity">
+         <h3 class="service-heading"><button class="service-trigger" aria-expanded aria-controls>
+           <span class="service-number">01</span><span class="service-name">Brand identity</span><span class="toggle service-toggle"></span></button></h3>
+         <div class="service-panel" role="region"><div class="service-panel-inner"><div class="service-body">
+           summary, tags, image (phones), .service-deliver (label + .service-deliverables), meta, .service-footer (button, syncs)
+         </div></div></div>
+       </article>
+     </div>
+     <div class="service-stage"><figure class="service-stage-item is-active"><img><figcaption>Brand identity</figcaption></figure>...</div>
    </div>
-   The trigger's ::after covers the header, so the whole row opens it; the focus ring is the standard one, on the name. Rows collapse only once the script marks the
-   list .is-ready (without scripts everything is visible); closed panels are inert. The first deliverable carries the
-   yellow dot: it is the lead outcome. */
+   Rows collapse only once the script marks the showcase .is-ready; closed panels are inert. The first deliverable
+   carries the yellow dot: it is the lead outcome. */
 @layer components {
-.service-list{border-top:var(--border-width-thin) solid var(--service-list-border)}
-.service{border-bottom:var(--border-width-thin) solid var(--service-border);scroll-margin-top:var(--offset-96)}
-.service-header{position:relative;display:grid;grid-template-columns:var(--service-columns);gap:var(--service-gap);align-items:center;padding:var(--service-padding-y) 0}
-.service-name{margin:0;font-size:var(--service-name-size);line-height:var(--service-name-line-height);letter-spacing:var(--service-name-letter-spacing);transition:color var(--motion-base)}
-.service-trigger{all:unset;cursor:pointer}
-.service-trigger::after{content:"";position:absolute;inset:0}
-.service-trigger:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2);border-radius:var(--service-focus-radius)}
-.service-header:hover .service-name{color:var(--color-text-tertiary)}
-.service.is-open .service-name,.service.is-open .service-header:hover .service-name{color:var(--color-text-primary)}
-.service-intro{display:flex;flex-direction:column;gap:var(--service-space);align-items:flex-start}
-.service-summary{margin:0;max-width:var(--service-summary-width);font-size:var(--service-summary-size);color:var(--service-summary-color)}
-.service-toggle{justify-self:end}
+.service-showcase{display:grid;grid-template-columns:var(--service-showcase-columns);column-gap:var(--space-grid-column-gap);align-items:start}
+.service-list{background:var(--service-list-bg);border-radius:var(--service-list-radius);overflow:hidden}
+.service{scroll-margin-top:var(--offset-96)}
+.service+.service{border-top:var(--border-width-thin) solid var(--service-border)}
+.service-heading{margin:0;font:inherit}
+.service-trigger{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:var(--service-trigger-gap);padding:var(--service-padding-y) var(--service-padding-x)}
+.service-trigger:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:calc(var(--focus-ring-width) * -2);border-radius:var(--service-list-radius)}
+.service-number{flex:none;min-width:var(--service-number-width);font-size:var(--service-number-size);color:var(--service-number-color);font-variant-numeric:tabular-nums}
+.service-name{flex:1;font-size:var(--service-name-size);line-height:var(--service-name-line-height);letter-spacing:var(--service-name-letter-spacing);transition:color var(--motion-base)}
+.service-trigger:hover .service-name{color:var(--color-text-tertiary)}
+.service.is-open .service-name,.service.is-open .service-trigger:hover .service-name{color:var(--color-text-primary)}
+.service-toggle{flex:none}
+.service-trigger:hover .toggle{background:var(--service-toggle-hover-bg)}
 .service-panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--motion-slower) var(--ease-custom-0)}
-.service-list.is-ready .service:not(.is-open) .service-panel{grid-template-rows:0fr}
+.service-showcase.is-ready .service:not(.is-open) .service-panel{grid-template-rows:0fr}
 .service-panel-inner{min-height:0;overflow:hidden}
-.service-body{display:grid;grid-template-columns:var(--service-columns);gap:var(--service-gap);padding:var(--space-4-8) 0 var(--service-padding-y)}
-.service-media{grid-column:1;margin-right:var(--service-media-gap);display:grid;grid-template-columns:var(--service-media-columns);grid-template-rows:var(--service-media-rows);gap:var(--space-8);height:var(--service-media-height);transition:opacity var(--duration-600) var(--motion-ease) var(--duration-100)}
-.service-media img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--service-media-radius);transition:transform var(--duration-1000) var(--motion-ease)}
-.service-media img:first-child{grid-row:1/-1}
-.service-detail{grid-column:2/-1;display:flex;flex-direction:column;justify-content:space-between;gap:var(--service-row-gap);transition:opacity var(--duration-600) var(--motion-ease),transform var(--motion-slower) var(--motion-ease)}
-.service-list.is-ready .service:not(.is-open) .service-media,.service-list.is-ready .service:not(.is-open) .service-detail{opacity:var(--opacity-0);transition:opacity var(--motion-fast),transform var(--motion-fast)}
-.service-list.is-ready .service:not(.is-open) .service-media img{transform:scale(1.05)}
-.service-list.is-ready .service:not(.is-open) .service-detail{transform:translateY(var(--motion-distance-sm))}
+.service-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--service-space);padding:0 var(--service-padding-x) var(--service-padding-y) calc(var(--service-padding-x) + var(--service-number-width) + var(--service-trigger-gap));transition:opacity var(--duration-600) var(--motion-ease)}
+.service-showcase.is-ready .service:not(.is-open) .service-body{opacity:var(--opacity-0);transition:opacity var(--motion-fast)}
+.service-summary{margin:0;max-width:var(--service-summary-width);font-size:var(--service-summary-size);color:var(--service-summary-color)}
+.service-image{display:none}
+.service-deliver{align-self:stretch;display:flex;flex-direction:column;gap:var(--service-label-gap);margin-top:var(--service-space)}
+.service-label{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
 .service-deliverables{display:grid;grid-template-columns:var(--grid-cols-2);column-gap:var(--service-deliverables-column-gap);margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--service-border)}
 .service-deliverables li{display:flex;align-items:center;gap:var(--service-deliverable-gap);padding:var(--service-deliverable-padding) 0;border-bottom:var(--border-width-thin) solid var(--service-border);font-size:var(--service-deliverable-size);line-height:var(--service-deliverable-line-height);color:var(--service-deliverable-color)}
 .service-deliverables li::before{content:"";flex:none;width:var(--service-dot-size);height:var(--service-dot-size);border-radius:var(--radius-round);background:var(--service-dot-color)}
 .service-deliverables li:first-child::before{background:var(--service-dot-lead-color);box-shadow:var(--service-dot-lead-ring)}
-.service-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--service-space)}
 .service-meta{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
+.service-footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--service-space) var(--service-trigger-gap);margin-top:var(--service-space)}
 .service-syncs{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
-.service-syncs a{position:relative;z-index:1;color:var(--service-syncs-link-color)}
+.service-syncs a{color:var(--service-syncs-link-color)}
 .service-syncs a:hover{color:var(--color-link-hover)}
+.service-stage{position:sticky;top:var(--offset-96);display:grid}
+.service-stage-item{grid-area:1/1;margin:0;display:flex;flex-direction:column;gap:var(--service-label-gap);opacity:var(--opacity-0);visibility:hidden;transition:opacity var(--duration-600) var(--motion-ease),visibility var(--duration-0) linear var(--duration-600)}
+.service-stage-item.is-active{opacity:var(--opacity-1);visibility:visible;transition:opacity var(--duration-600) var(--motion-ease)}
+.service-stage-item img{display:block;width:100%;height:var(--service-stage-height);object-fit:cover;border-radius:var(--service-stage-radius)}
+.service-stage-item figcaption{font-size:var(--service-meta-size);color:var(--service-meta-color)}
 @media (max-width:900px){
-  .service-header{grid-template-columns:1fr;gap:var(--space-10-14);padding-right:var(--service-toggle-clearance)}
-  .service-toggle{position:absolute;right:0;top:var(--service-padding-y)}
-  .service-body{grid-template-columns:1fr}
-  .service-media{margin-right:0;height:var(--service-media-height-compact)}
-  .service-detail{grid-column:1}
+  .service-showcase{grid-template-columns:1fr}
+  .service-stage{display:none}
+  .service-body{padding-left:var(--service-padding-x)}
+  .service-image{display:block;width:100%;height:var(--service-image-height);object-fit:cover;border-radius:var(--service-image-radius)}
 }
 @media (max-width:480px){.service-deliverables{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.service-name,.service-panel,.service-media,.service-media img,.service-detail{transition:none}}
+@media (prefers-reduced-motion:reduce){.service-name,.service-panel,.service-body,.service-stage-item{transition:none}}
 }

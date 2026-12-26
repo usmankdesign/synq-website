@@ -90,7 +90,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Markup** `<div class="accordion-list">` holding items: `<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Answer</p></div></div></div>`.
 
-**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
+**From data** `<AccordionList items={[{ id, q, a }]} />` renders the same markup with an `id` per item, `aria-controls` and a labelled `region` panel; answers may hold paragraphs, lists and links. Used for every FAQ (homepage, FAQ page, services page). Answers stay in the page while closed, so search and AI crawlers read them.\n\n**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item and makes closed panels `inert`; a link to an item's `id` (`/faq#cost`) opens it. The panel height animates with `--motion-slow`. Several items may be open at once.
 
 **Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
 
@@ -131,7 +131,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--inverse` (black).
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -194,21 +194,21 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 **Tokens** `--contact-card-avatar-size`, `--contact-card-avatar-radius`, `--contact-card-social-*`, `--contact-card-title-*`, `--contact-card-text-*`, `--contact-card-actions-*`.
 """, '<div style="max-width:440px">' + grab(I, r'<div class="card card--sm contact-card">.*?</p></div></div>') + '</div>')
 
-comp('Service', 'Content', 520, """
-# Service
-One expandable service row: the homepage services list, as a component. Collapsed, a row shows the name, summary, tags and the plus toggle; the whole row opens it. Open, it shows a three-image mosaic beside the deliverables, a real price or timeline, "Syncs with" links to related services and the call to action.
+comp('Service', 'Content', 640, """
+# Service showcase
+A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><div class="service-list"><Service service={...} syncs={[{ id, name }]} /></div></Section>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
-**Behaviour** (`src/scripts/site.ts`) one open row per list; a link or deep link to a row's `id` opens it and scrolls to it. Without scripts every row is open, so all text is in the page for readers and search.
+**Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 
-**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline. "Syncs with" names two services that share this one's system.
+**Responsive** two columns (`--service-showcase-columns`) down to 900px; below that the stage hides and each open row shows its own image. Deliverables are two columns down to 480px.
 
-**Responsive** header and body are three columns (`--service-columns`) down to 900px, then one, with the toggle top right; deliverables are two columns down to 480px.
+**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-columns`, `--service-gap`, `--service-padding-y`, `--service-name-*`, `--service-summary-*`, `--service-media-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-syncs-link-color`, `--service-focus-radius`, `--service-border`, `--service-list-border`.
-""", '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-card)"><div class="service-list">' + grab(S, r'<article class="service toggle-host is-open" id="webflow-development".*?</article>').replace('aria-expanded="true"','aria-expanded="true"') + grab(S, r'<article class="service toggle-host is-open" id="astro-development".*?</article>').replace(' is-open"', '"').replace('aria-expanded="true"','aria-expanded="false"') + '</div></div>',
- script="document.querySelectorAll('.service-list').forEach(l=>{l.classList.add('is-ready');const rows=[...l.querySelectorAll('.service')];rows.forEach(r=>r.querySelector('.service-trigger').addEventListener('click',()=>{const o=!r.classList.contains('is-open');rows.forEach(x=>{x.classList.remove('is-open');x.querySelector('.service-trigger').setAttribute('aria-expanded','false')});r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))}))})")
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+""", '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-card)">' + grab(S, r'<div class="service-showcase">.*?</figure></div>\s*</div>') + '</div>',
+ script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
 comp('Card', 'Layout', 200, """
 # Card

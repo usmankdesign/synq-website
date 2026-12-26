@@ -720,7 +720,12 @@
   --service-dot-size:var(--size-6);
   --service-focus-radius:var(--radius-8);
   --service-gap:var(--space-14-24);
+  --service-image-height:var(--size-240);
+  --service-image-radius:var(--radius-18);
+  --service-label-gap:var(--space-10);
+  --service-list-bg:var(--color-surface-raised);
   --service-list-border:var(--color-border-strong);
+  --service-list-radius:var(--radius-surface);
   --service-media-columns:minmax(0,1.3fr) minmax(0,1fr);
   --service-media-gap:var(--space-32-72);
   --service-media-height:var(--size-280-350);
@@ -729,17 +734,26 @@
   --service-media-rows:minmax(0,1fr) minmax(0,1fr);
   --service-meta-color:var(--color-text-tertiary);
   --service-meta-size:var(--text-body-sm-size);
-  --service-name-letter-spacing:var(--letter-spacing-n0p06);
-  --service-name-line-height:var(--line-height-1);
-  --service-name-size:var(--font-size-23);
-  --service-padding-y:var(--space-24-36);
+  --service-name-letter-spacing:var(--text-heading-4-letter-spacing);
+  --service-name-line-height:var(--text-heading-4-line-height);
+  --service-name-size:var(--text-heading-4-size);
+  --service-number-color:var(--color-text-tertiary);
+  --service-number-size:var(--text-body-sm-size);
+  --service-number-width:var(--size-28);
+  --service-padding-x:var(--space-20-32);
+  --service-padding-y:var(--space-20-28);
   --service-row-gap:var(--space-18-28);
-  --service-space:var(--space-10);
+  --service-showcase-columns:var(--grid-cols-2);
+  --service-space:var(--space-14-18);
+  --service-stage-height:var(--size-480-620);
+  --service-stage-radius:var(--radius-surface);
   --service-summary-color:var(--color-text-secondary);
-  --service-summary-size:var(--font-size-3);
+  --service-summary-size:var(--text-body-size);
   --service-summary-width:var(--measure-lg);
   --service-syncs-link-color:var(--color-text-secondary);
   --service-toggle-clearance:var(--size-56);
+  --service-toggle-hover-bg:var(--color-surface-muted);
+  --service-trigger-gap:var(--space-14-20);
 
   /* Button */
   --button-dot-size:var(--size-8);

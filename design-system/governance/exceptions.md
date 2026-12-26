@@ -124,6 +124,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Pattern | Where | Plan |
 |---|---|---|
 | Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
+| Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content

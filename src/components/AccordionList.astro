@@ -1,0 +1,17 @@
+---
+// AccordionList: questions and answers as the homepage FAQ accordion, from data. See design-system/components/accordion.md.
+// items: [{ id, q, a }] where a is trusted HTML (paragraphs, lists, links). The answer stays in the page while closed,
+// so readers, search and AI crawlers get the full text; behaviour is the shared accordion script in site.ts.
+interface Item { id: string; q: string; a: string }
+interface Props { items: Item[]; headingLevel?: 2 | 3 | 4; class?: string }
+const { items, headingLevel = 3, class: extra } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<div class={['accordion-list', extra].filter(Boolean).join(' ')}>
+  {items.map(it => (
+    <div class="accordion toggle-host" id={it.id}>
+      <H class="accordion-heading"><button type="button" class="accordion-trigger" aria-expanded="false" aria-controls={`${it.id}-a`} id={`${it.id}-q`}>{it.q}<span class="toggle" aria-hidden="true"><i></i><i></i></span></button></H>
+      <div class="accordion-panel" id={`${it.id}-a`} role="region" aria-labelledby={`${it.id}-q`}><div set:html={it.a} /></div>
+    </div>
+  ))}
+</div>

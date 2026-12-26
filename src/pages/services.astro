@@ -12,8 +12,9 @@ import Cluster from '../components/Cluster.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
-import Service from '../components/Service.astro';
-import QaList from '../components/QaList.astro';
+import ServiceShowcase from '../components/ServiceShowcase.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import AccordionList from '../components/AccordionList.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Cta from '../components/Cta.astro';
 import data from '../data/services.json';
@@ -66,7 +67,7 @@ const ld = {
 
 <PageHeader labelledby="services-h" class="services-header">
 <Eyebrow marker={false}>Services</Eyebrow>
-<h1 class="page-header-title text-heading-1 services-title" id="services-h">{data.hero.title[0]}<br> {data.hero.title[1]} <span>{data.hero.titleGrey}</span></h1>
+<h1 class="page-header-title text-heading-1 headline-inline services-title" id="services-h">{data.hero.title[0]}<br> {data.hero.title[1]} <span>{data.hero.titleGrey}</span></h1>
 <p class="page-header-lede">{data.hero.lede[0]}<br class="services-break"> {data.hero.lede[1]}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><Button href="work.html">See the work</Button></Cluster>
 </PageHeader>
@@ -92,7 +93,7 @@ const ld = {
 {data.practices.map((p, n) => { const r = proof(p.proof); return (
   <Section id={p.id} labelledby={`${p.id}-h`} tone="muted" space={n === 0 ? 'default' : 'flush-top'} class="services-practice">
     <SectionHead eyebrow={p.eyebrow} title={p.title} titleGrey={p.titleGrey} lede={p.lede} id={`${p.id}-h`} layout="split" />
-    <div class="service-list">{p.services.map(sv => <Service service={sv} syncs={sv.syncs.map(named)} />)}</div>
+    <ServiceShowcase services={p.services} syncs={sv => (sv as typeof p.services[number]).syncs.map(named)} label={`${p.name} services`} />
     <Card tone="raised" size="sm" class="services-proof">
       <p class="text-body-sm text-tertiary">Proof from {r.name}</p>
       <p class="text-heading-3 services-proof-value">{r.result!.value}</p>
@@ -103,16 +104,16 @@ const ld = {
 ); })}
 
 <Section id="questions" labelledby="questions-h">
-<div class="services-faq">
-<div class="services-faq-aside">
-<SectionHead eyebrow="FAQ" title="Before you book." titleGrey="Straight answers." id="questions-h" />
-<ContactCard />
-</div>
-<Stack gap="lg">
-<QaList items={qa} />
-<TextLink href="faq.html">Read all FAQs</TextLink>
-</Stack>
-</div>
+<AsideSplit>
+<Fragment slot="aside">
+<Eyebrow marker={false}>Still got questions?</Eyebrow>
+<h2 class="section-title" id="questions-h">Before you book.</h2>
+<p class="services-faq-lede text-secondary">Straight answers on cost, speed, stack and ownership.</p>
+<ContactCard class="services-faq-card" />
+</Fragment>
+<AccordionList items={qa} />
+<p class="services-faq-more"><TextLink href="faq.html">Read more questions</TextLink></p>
+</AsideSplit>
 </Section>
 
 <Cta />

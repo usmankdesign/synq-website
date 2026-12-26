@@ -11,6 +11,8 @@
    .switcher    a row that becomes a column below --switcher-threshold, with no media query
    .flow        vertical rhythm for running text (margins between siblings)
    .center      a centred column no wider than --center-max (a reading measure)
+   .aside-split the homepage FAQ layout on the 12-column grid: .aside-split-aside in columns 1-4 (sticky from 901px),
+                .aside-split-main in columns 6-12; one column below 900px. <AsideSplit> in code.
    .container and .grid (the 12-column grid) live in layout.css. */
 @layer composition {
 .section{padding-block:var(--section-space)}
@@ -42,4 +44,9 @@
 .flow>*+*{margin-block-start:var(--flow-space)}
 
 .center{box-sizing:content-box;max-inline-size:var(--center-max);margin-inline:auto}
+.aside-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:start}
+.aside-split-aside{grid-column:1/span 4}
+.aside-split-main{grid-column:6/span 7}
+@media (min-width:901px){.aside-split-aside{position:sticky;top:var(--offset-96)}}
+@media (max-width:900px){.aside-split-aside,.aside-split-main{grid-column:1/-1}.aside-split-main{margin-top:var(--space-28-32)}}
 }

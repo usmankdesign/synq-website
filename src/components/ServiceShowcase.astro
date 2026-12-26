@@ -1,0 +1,21 @@
+---
+// ServiceShowcase: a practice's services as an accordion list beside a sticky image stage that follows the open row.
+// See design-system/components/service.md. Sits on a Mist section: the list is a white card, the stage a rounded image.
+// Behaviour (src/scripts/site.ts): one open row per showcase, the first open by default, #id links open their row.
+// Without scripts every row is open and the stage shows the first image. Below 900px the stage hides and each open
+// row shows its own image.
+import Service from './Service.astro';
+import '../../css/components/service.css';
+interface Related { id: string; name: string }
+interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; images?: string[]; meta?: string; cta: string; href?: string }
+interface Props { services: Item[]; syncs?: (s: Item) => Related[]; label: string }
+const { services, syncs = () => [], label } = Astro.props;
+---
+<div class="service-showcase">
+<div class="service-list" aria-label={label}>{services.map((s, i) => <Service service={s} index={i} syncs={syncs(s)} />)}</div>
+<div class="service-stage" aria-hidden="true">
+{services.map((s, i) => s.images && s.images[0] && (
+  <figure class={['service-stage-item', i === 0 && 'is-active'].filter(Boolean).join(' ')} data-index={i}><img src={s.images[0]} alt="" loading={i === 0 ? 'lazy' : 'lazy'}><figcaption>{s.name}</figcaption></figure>
+))}
+</div>
+</div>

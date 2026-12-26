@@ -1,0 +1,7 @@
+---
+// AsideSplit: the homepage FAQ layout. A sticky aside in columns 1-4 (slot "aside") and the main content in columns 6-12.
+// One column below 900px, aside first. See design-system/components/composition.md.
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+---
+<div class={['aside-split', extra].filter(Boolean).join(' ')}><div class="aside-split-aside"><slot name="aside" /></div><div class="aside-split-main"><slot /></div></div>
