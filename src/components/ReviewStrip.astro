@@ -1,0 +1,12 @@
+---
+// Review strip: client reviews in a marquee on a Mist panel. See design-system/components/review-strip.md.
+// Data: src/data/reviews.json (placeholders until real reviews are confirmed). href: the "Read reviews on Clutch" link.
+// The cards repeat once with aria-hidden so the loop is seamless; screen readers hear each review once.
+import data from '../data/reviews.json';
+import '../../css/components/review-strip.css';
+interface Props { href?: string; class?: string }
+const { href = 'contact.html', class: extra } = Astro.props;
+const cards = [...data.reviews.map(r => ({ r, hidden: false })), ...data.reviews.map(r => ({ r, hidden: true }))];
+---
+<div class={['review-strip', extra].filter(Boolean).join(' ')}><div class="review-strip-head"><p class="review-strip-title">{data.heading}</p><a class="link" href={href}>Read reviews on <img src="img/logos/clutch.svg" alt="Clutch"></a></div>
+<div class="review-strip-track">{cards.map(({ r, hidden }) => <article class="review-card card card--raised" aria-hidden={hidden ? 'true' : undefined}><div class="review-card-person"><img class="review-card-photo" src={r.image} alt="" loading="lazy"><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role} at <span class="review-card-company"><Fragment set:html={r.logo} />{r.company}</span></small></div></div><p class="review-card-quote">{r.quote}</p><div class="review-card-tags tag-list">{r.tags.map(t => <span class="tag tag--muted">{t}</span>)}</div></article>)}</div></div>

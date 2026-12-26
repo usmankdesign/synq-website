@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.6.0 · 2026-12-26
+
+**Added, component:** `--review-strip-*` (10) and `--review-card-*` (5), carrying the homepage values exactly.
+
 ## 9.5.0 · 2026-12-26
 
 **Service tokens reworked for the showcase:** added `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-trigger-gap`, `--service-number-color`, `--service-number-size`, `--service-number-width`, `--service-stage-height`, `--service-stage-radius`, `--service-image-height`, `--service-image-radius`, `--service-label-gap`, `--service-toggle-hover-bg`. Removed the row-layout tokens (`--service-columns`, `--service-gap`, `--service-list-border`, `--service-focus-radius`, `--service-media-*`, `--service-row-gap`, `--service-toggle-clearance`). `--service-name-*` now follows `text-heading-4`.

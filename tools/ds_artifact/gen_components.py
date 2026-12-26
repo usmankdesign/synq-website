@@ -210,6 +210,17 @@ A practice's services as an accordion list beside a sticky image stage that foll
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-card)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
+comp('ReviewStrip', 'Content', 420, """
+# Review strip
+Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has a round photo, the name, the role and company with its mark, the quote and two muted tags. It is the homepage testimonials strip, now also on the services page.
+
+**Markup** `<ReviewStrip href="#contact" />` on a white section. Data: `src/data/reviews.json` (`name`, `role`, `company`, `logo` SVG, `image`, `quote`, `tags`). The reviews are placeholders until real client reviews are confirmed.
+
+**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
+
+**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, photo, name and quote sizes).
+""", '<div style="max-width:100%;overflow:hidden">' + grab(I, r'<div class="review-strip rvw reveal">.*?</article></div></div>').replace(' rvw reveal','') + '</div>')
+
 comp('Card', 'Layout', 200, """
 # Card
 The rounded surface everything sits on: Mist by default, 26px corners.
@@ -362,6 +373,7 @@ A11Y = {
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
+ 'ReviewStrip': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each review is read once. Photos are decorative (empty `alt`); the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',

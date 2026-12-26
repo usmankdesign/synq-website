@@ -755,6 +755,24 @@
   --service-toggle-hover-bg:var(--color-surface-muted);
   --service-trigger-gap:var(--space-14-20);
 
+  /* Review strip */
+  --review-strip-bg:var(--color-surface-muted);
+  --review-strip-duration:var(--duration-60000);
+  --review-strip-gap:var(--space-10-14);
+  --review-strip-head-space:var(--space-20-28);
+  --review-strip-padding-bottom:var(--space-28-40);
+  --review-strip-padding-top:var(--space-24-36);
+  --review-strip-padding-x:var(--space-24-36);
+  --review-strip-radius:var(--radius-card);
+  --review-strip-title-size:var(--font-size-7);
+
+  /* Review card */
+  --review-card-name-size:var(--font-size-8);
+  --review-card-photo-size:var(--size-56);
+  --review-card-quote-size:var(--font-size-6);
+  --review-card-width:var(--size-320-460);
+  --review-card-width-compact:var(--size-300-capped);
+
   /* Button */
   --button-dot-size:var(--size-8);
   --button-gap:var(--space-10);

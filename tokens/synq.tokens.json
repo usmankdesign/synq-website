@@ -7524,6 +7524,160 @@
    }
   }
  },
+ "review": {
+  "strip-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--review-strip-bg"
+    }
+   }
+  },
+  "strip-duration": {
+   "$value": "{duration.60000}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--duration-60000)",
+     "name": "--review-strip-duration"
+    }
+   }
+  },
+  "strip-gap": {
+   "$value": "{space.10-14}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-10-14)",
+     "name": "--review-strip-gap"
+    }
+   }
+  },
+  "strip-head-space": {
+   "$value": "{space.20-28}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-20-28)",
+     "name": "--review-strip-head-space"
+    }
+   }
+  },
+  "strip-padding-bottom": {
+   "$value": "{space.28-40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-28-40)",
+     "name": "--review-strip-padding-bottom"
+    }
+   }
+  },
+  "strip-padding-top": {
+   "$value": "{space.24-36}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-36)",
+     "name": "--review-strip-padding-top"
+    }
+   }
+  },
+  "strip-padding-x": {
+   "$value": "{space.24-36}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-36)",
+     "name": "--review-strip-padding-x"
+    }
+   }
+  },
+  "strip-radius": {
+   "$value": "{radius.card}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-card)",
+     "name": "--review-strip-radius"
+    }
+   }
+  },
+  "strip-title-size": {
+   "$value": "{font-size.7}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-7)",
+     "name": "--review-strip-title-size"
+    }
+   }
+  },
+  "card-name-size": {
+   "$value": "{font-size.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-8)",
+     "name": "--review-card-name-size"
+    }
+   }
+  },
+  "card-photo-size": {
+   "$value": "{size.56}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-56)",
+     "name": "--review-card-photo-size"
+    }
+   }
+  },
+  "card-quote-size": {
+   "$value": "{font-size.6}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-6)",
+     "name": "--review-card-quote-size"
+    }
+   }
+  },
+  "card-width": {
+   "$value": "{size.320-460}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-320-460)",
+     "name": "--review-card-width"
+    }
+   }
+  },
+  "card-width-compact": {
+   "$value": "{size.300-capped}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-300-capped)",
+     "name": "--review-card-width-compact"
+    }
+   }
+  }
+ },
  "button": {
   "dot-size": {
    "$value": "{size.8}",

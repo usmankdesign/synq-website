@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.6.0 · 2026-12-26
+
+- **Services:** the proof strips are removed from all three practices. The homepage testimonial cards ("More from the teams we work with", with the Clutch link) now follow the service sections.
+- **Component:** the Review strip (`<ReviewStrip>`, `css/components/review-strip.css`, `--review-strip-*` and `--review-card-*` tokens) is extracted from the homepage, with data in `src/data/reviews.json`. The homepage now uses it too, and its old `.rvw`, `.rq` and `.rc` page rules are gone. The homepage is pixel-identical at five widths.
+
 ## 9.5.0 · 2026-12-26
 
 - **Services showcase:** each practice is now an accordion list beside a sticky image stage. The list is a white card of numbered rows (number, name, plus toggle). An open row shows the summary, tags, "What we deliver", the price or timing, a "Plan your…" button and "Syncs with" links, and the stage shows that service's image and name. One row is open per practice (the first by default). Deep links and in-page links open their row instantly and scroll to it. On phones the stage hides and each open row shows its own image.

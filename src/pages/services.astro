@@ -16,10 +16,10 @@ import ServiceShowcase from '../components/ServiceShowcase.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import AccordionList from '../components/AccordionList.astro';
 import ContactCard from '../components/ContactCard.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
 import Cta from '../components/Cta.astro';
 import data from '../data/services.json';
 import faq from '../data/faq.json';
-import projects from '../data/projects.json';
 import '../../css/pages/services.css';
 
 const URL = 'https://synq.design/services';
@@ -27,7 +27,6 @@ const ORG = { '@id': 'https://synq.design/#org' };
 const qa = data.faq.map(id => faq.sections.flatMap(s => s.items).find(i => i.id === id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
 const all = data.practices.flatMap(p => p.services);
 const named = (id: string) => { const f = all.find(x => x.id === id); if (!f) throw new Error(`Unknown service: ${id}`); return { id, name: f.name }; };
-const proof = (name: string) => { const f = projects.find(x => x.name === name); if (!f || !f.result) throw new Error(`No result for ${name}`); return f; };
 const count = (n: number) => `${n} ${n === 1 ? 'service' : 'services'}`;
 const ld = {
   '@context': 'https://schema.org',
@@ -90,18 +89,16 @@ const ld = {
 </div>
 </Section>
 
-{data.practices.map((p, n) => { const r = proof(p.proof); return (
+{data.practices.map((p, n) => (
   <Section id={p.id} labelledby={`${p.id}-h`} tone="muted" space={n === 0 ? 'default' : 'flush-top'} class="services-practice">
     <SectionHead eyebrow={p.eyebrow} title={p.title} titleGrey={p.titleGrey} lede={p.lede} id={`${p.id}-h`} layout="split" />
     <ServiceShowcase services={p.services} syncs={sv => (sv as typeof p.services[number]).syncs.map(named)} label={`${p.name} services`} />
-    <Card tone="raised" size="sm" class="services-proof">
-      <p class="text-body-sm text-tertiary">Proof from {r.name}</p>
-      <p class="text-heading-3 services-proof-value">{r.result!.value}</p>
-      <p class="text-body-sm text-secondary">{r.title}</p>
-      <TextLink href={r.href}>{r.href.startsWith('case-') ? 'Read the case study' : 'Request the case study'}</TextLink>
-    </Card>
   </Section>
-); })}
+))}
+
+<Section id="reviews">
+<ReviewStrip />
+</Section>
 
 <Section id="questions" labelledby="questions-h">
 <AsideSplit>
