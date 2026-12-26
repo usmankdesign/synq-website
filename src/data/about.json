@@ -1,73 +1,157 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "hero": {
-    "title": "One senior team.",
-    "titleGrey": "Design, engineering, growth and AI in sync.",
-    "lede": ["Synq is the design and engineering partner for startups from seed to Series B.", "We design brands, products and websites, ship them in code and keep improving them."]
+    "eyebrow": "About Synq",
+    "title": "The team behind what startups ship next.",
+    "lede": "One senior team behind the brand, the product and the launch, with design, engineering, growth and AI in sync.",
+    "photos": [
+      "img/portrait-beanie.webp",
+      "img/usman.webp",
+      "img/team.webp",
+      "img/portrait-exec.webp",
+      "img/backpack.webp",
+      "img/headphones.webp"
+    ]
   },
-  "stats": [
-    { "value": "10 yrs", "label": "designing for startups since 2016" },
-    { "value": "8+", "label": "startups shipped, seed to Series B" },
-    { "value": "$500M+", "label": "raised by our clients" },
-    { "value": "5.0", "label": "rating on Clutch" }
-  ],
-  "intro": {
-    "eyebrow": "Who we are",
-    "title": "Design that holds up in production.",
-    "titleGrey": "And keeps paying off after launch.",
-    "lede": "Most founders come to us when the company has outgrown its brand, its website or its product UI. We fix the story, the look and the build together, so the next stage starts with one system instead of three vendors."
+  "stats": {
+    "eyebrow": "The team behind the work",
+    "items": [
+      {
+        "value": "10 yrs",
+        "label": "Designing for startups since 2016"
+      },
+      {
+        "value": "8+",
+        "label": "Startups shipped, seed to Series B"
+      },
+      {
+        "value": "$500M+",
+        "label": "Raised by our clients"
+      },
+      {
+        "value": "5.0",
+        "label": "Rating on Clutch"
+      }
+    ],
+    "statement": "Looking good is only the start. The work has to explain the company, ship in production and keep paying off after launch."
   },
-  "founder": {
-    "name": "Usman Qureshi",
-    "role": "Founder and creative director",
-    "image": "img/usman.webp",
-    "paragraphs": [
-      "Usman has designed for startups since 2016. He is a two-time LogoLounge Award winner (2024 and 2025), was featured in Gardner Design's Iconic Branding (2026), has two projects in Behance curated galleries and was named one of Connected Pakistan's 100 Tech Heroes of Pakistan 2026.",
-      "He leads every Synq programme, including the Compound Real Estate Bonds brand and Webflow build, after which the client reported 58% more investors, and the identity, website and investor story behind Workwize's $13M Series A. He also founded Outcraft, a brand and product design agency."
-    ],
-    "links": [
-      { "label": "Usman on LinkedIn", "href": "https://www.linkedin.com/in/usmankqureshi" },
-      { "label": "Work on Behance", "href": "https://www.behance.net/usmankqureshi" }
-    ],
-    "awards": ["LogoLounge Award 2024", "LogoLounge Award 2025", "Gardner Design Iconic Branding 2026", "Behance curated galleries", "100 Tech Heroes of Pakistan 2026"]
+  "location": {
+    "title": "Based in Islamabad,",
+    "titleGrey": "working with startups worldwide.",
+    "text": "Our team works from Islamabad, with a company in the United States and clients across the US, UK and Europe. Calls, reviews and Slack run on US working hours, with overlap for UK and EU teams."
   },
   "principles": {
     "eyebrow": "How we work",
     "title": "Four rules we don't bend.",
-    "titleGrey": "They are why founders stay.",
     "items": [
-      { "name": "One senior team, no handoffs", "text": "The people on your first call are the people who design and build. No juniors and no account managers between you and the work." },
-      { "name": "Production code, not mockups", "text": "We ship to a live preview URL inside your repository, in Astro, Next.js or Webflow, so you review real pages every week." },
-      { "name": "Fixed scope, fixed price", "text": "A written scope, timeline and price within 48 hours of the first call. Sprints and builds are agreed before work starts." },
-      { "name": "You own everything", "text": "The repository, Figma files, design system and documentation are yours from day one and live in your accounts." }
+      {
+        "name": "One senior team, no handoffs",
+        "text": "The people on your first call are the people who design and build. No juniors and no account managers between you and the work."
+      },
+      {
+        "name": "Production code, not mockups",
+        "text": "We ship to a live preview URL inside your repository, in Astro, Next.js or Webflow, so you review real pages every week."
+      },
+      {
+        "name": "Fixed scope, fixed price",
+        "text": "A written scope, timeline and price within 48 hours of the first call. Sprints and builds are agreed before work starts."
+      },
+      {
+        "name": "You own everything",
+        "text": "The repository, Figma files, design system and documentation are yours from day one and live in your accounts."
+      }
     ]
   },
   "ai": {
-    "eyebrow": "AI at Synq",
-    "title": "Everyone has the same AI.",
-    "titleGrey": "Not the same taste.",
-    "lede": "AI made drafts cheap. We use it from research to code and QA, and a senior person makes every call that ships.",
-    "items": [
-      { "name": "What AI does", "text": "Research, first drafts, options and code, at a speed no team could match by hand.", "tags": ["Claude", "Claude Code", "Figma"] },
-      { "name": "What stays human", "text": "Positioning, taste, judgement, quality and owning the outcome. That is what you hire us for.", "tags": ["Taste", "Judgement", "Craft"] },
-      { "name": "What you keep", "text": "Sites your team can run and edit in Claude, agent workflows you approve, and pages built to be cited in AI answers.", "tags": ["Editable in Claude", "AEO"] }
+    "eyebrow": "Working with AI",
+    "title": "A team that builds with AI.",
+    "lede": "AI is part of the everyday work here, from research to code and QA. The final call on everything that ships still comes from a senior person.",
+    "human": [
+      "Taste",
+      "Judgement",
+      "Craft"
+    ],
+    "photos": [
+      "img/portrait-exec.webp",
+      "img/team.webp",
+      "img/portrait-beanie.webp",
+      "img/usman.webp",
+      "img/headphones.webp",
+      "img/backpack.webp"
+    ],
+    "cards": [
+      {
+        "name": "The tools we use",
+        "text": "Mostly Claude and Claude Code for research, writing, code and QA, with Figma for design. Tools change; the review step does not."
+      },
+      {
+        "name": "Agents for your team",
+        "text": "Astro and Next.js sites are set up so your team can run and edit them in Claude, with agent workflows you approve."
+      },
+      {
+        "name": "Our own site",
+        "text": "This website is built in Astro, edited with Claude and checked for accessibility, speed and layout before every release."
+      },
+      {
+        "name": "People sign off",
+        "text": "AI drafts. A senior person reviews every change, fixes what the AI gets wrong and approves it before it goes live."
+      }
     ]
   },
-  "team": {
-    "eyebrow": "The team",
-    "title": "A small, senior team.",
-    "titleGrey": "Designers and design engineers.",
-    "lede": "Brand, product, motion and engineering in one team, working US hours with overlap for UK and EU teams."
-  },
-  "working": {
-    "eyebrow": "Working with Synq",
-    "title": "Close, fast and calm.",
-    "titleGrey": "From the first call to the next stage.",
+  "culture": {
+    "eyebrow": "What it is like to work with us",
+    "title": "Team culture",
     "items": [
-      { "name": "A direct line", "text": "Calls, reviews and Slack with the people doing the work, on US working hours." },
-      { "name": "Weekly releases", "text": "An async update and a Friday preview link every week, so feedback lands on real pages." },
-      { "name": "A setup that fits", "text": "A two-week Launch Sprint, a four to six week Website Build, or a Partner team by the month." },
-      { "name": "In it for the long run", "text": "Partner work is month to month, and we keep improving what we ship long after launch." }
+      {
+        "name": "Senior by default",
+        "text": "Every person on a Synq project is senior. Nobody learns on your budget, and nobody hands your work to someone you have not met."
+      },
+      {
+        "name": "Async first, live when it matters",
+        "text": "A written update and a Friday preview link every week, and calls when a decision needs a conversation."
+      },
+      {
+        "name": "Keep upgrading",
+        "text": "Design, engineering, AI and motion move fast. We try new tools on our own site first, then bring what works to clients."
+      },
+      {
+        "name": "High standards, low ego",
+        "text": "Every change is reviewed before it ships, and the best idea wins, whoever it comes from."
+      }
     ]
+  },
+  "people": {
+    "eyebrow": "The people behind Synq",
+    "title": "Designers and design engineers working as one team, from idea to launch.",
+    "text": "You are not hiring a solo freelancer or a loose network. You get a senior team across brand, product, web, motion and engineering, put together around the work your company needs."
+  },
+  "motion": {
+    "eyebrow": "How the team works together",
+    "title": "Work in motion",
+    "intro": "We work like an embedded product team, not a traditional agency. We stay close to the same problems, so strategy, design and code don't drift apart.",
+    "items": [
+      {
+        "name": "Direct collaboration",
+        "text": "We work with founders, marketers and engineers inside the Slack, Figma and GitHub you already use."
+      },
+      {
+        "name": "Fast feedback loops",
+        "text": "Weekly releases to a live preview URL, so feedback lands on real pages rather than static mockups."
+      },
+      {
+        "name": "A setup that fits",
+        "text": "A two-week Launch Sprint, a four to six week Website Build, or a Partner team by the month."
+      },
+      {
+        "name": "Long-term thinking",
+        "text": "Partner work is month to month, and we keep improving what we ship long after launch."
+      }
+    ]
+  },
+  "statement": {
+    "title": "Done means live.",
+    "titleGrey": "Not a Figma file.",
+    "image": "img/report.webp",
+    "cta": "Let's build together"
   }
 }

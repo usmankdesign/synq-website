@@ -1,28 +1,41 @@
-/* About page: stats row, the founder (photo beside the story), principle and AI cards, the team reel on black,
-   the working-with-us list and reviews. Page CSS only lays out components. */
+/* About page (designme.agency/about-us structure, Synq language): hero photo scatter, stats band and statement,
+   location, principles and culture row lists, working with AI (photo scatter and cards), the people (AsideSplit and
+   team list), work in motion (numbered row list on Mist), statement on black. Page CSS only lays out components. */
 @layer pages {
-.about-header{--page-header-lede-width:var(--measure-2xl)}
-.about-stats{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16);margin:0}
-.about-stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-8-12)}
+.about-hero-title{max-width:var(--measure-title-lg);text-wrap:balance}
+.about-hero-actions{justify-content:center}
+.about-stats-band .eyebrow{padding-bottom:var(--space-24-36);border-bottom:var(--border-width-thin) solid var(--color-border-default)}
+.about-stats{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-24-36);margin:var(--space-40-56) 0 0}
+.about-stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-10)}
 .about-stat dd{margin:0}
-.about-founder{display:grid;grid-template-columns:var(--grid-split-5-6);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:center}
-.about-founder-photo{margin:0}
-.about-founder-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-card)}
-.about-founder-body .section-title{margin:0}
-.about-founder-text{margin-top:var(--space-24-36);max-width:var(--measure-lg)}
-.about-founder-text p{margin:0}
-.about-founder-awards{margin-top:var(--space-24-36)}
-.about-founder-links{margin-top:var(--space-24-36)}
-.about-grid{display:grid;gap:var(--space-12-16)}
-.about-grid--2{grid-template-columns:var(--grid-cols-2)}
-.about-grid--3{grid-template-columns:var(--grid-cols-3)}
-.about-card{height:100%;box-sizing:border-box}
-.about-team .section-head{margin-bottom:var(--space-56-88)}
-.about-working{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-24-36);margin:0;padding:var(--space-24-36) 0 0;list-style:none;border-top:var(--border-width-thin) solid var(--color-border-default)}
-.about-working-item h3{margin:0}
-.about-working-item p{margin:var(--space-10) 0 0}
-@media (max-width:1080px){.about-stats,.about-working{grid-template-columns:var(--grid-cols-2)}.about-grid--3{grid-template-columns:1fr}}
-@media (max-width:900px){.about-founder,.about-grid--2{grid-template-columns:1fr}}
-@media (max-width:620px){.about-break{display:none}}
-@media (max-width:480px){.about-stats,.about-working{grid-template-columns:1fr}}
+.about-statement{max-width:var(--measure-xl);margin:var(--space-64-104) auto 0;text-wrap:balance}
+.about-location-title{max-width:var(--measure-title-lg);margin:0}
+.about-location-text{max-width:var(--measure-xl);margin:var(--space-24-36) 0 0}
+.about-ai-scatter{margin-bottom:var(--space-40-56)}
+.about-ai-scatter .section-title{margin:0}
+.about-ai-human{margin:var(--space-10) 0 0}
+.about-ai-tags{justify-content:center}
+.about-ai-cards{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16)}
+.about-ai-card{height:100%;box-sizing:border-box}
+.about-people-text{margin:var(--space-18-28) 0 0;max-width:var(--measure-xl)}
+.about-people-list{margin-top:var(--space-40-56)}
+.about-motion-head,.about-motion{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
+.about-motion-head{padding-bottom:var(--space-24-36);border-bottom:var(--border-width-thin) solid var(--color-border-default)}
+.about-motion-head .eyebrow{grid-column:1/span 5;margin:0}
+.about-motion-title{grid-column:6/span 7;margin:0}
+.about-motion{align-items:start}
+.about-motion-intro{grid-column:1/span 4;margin:var(--space-32-48) 0 0}
+.about-motion-list{grid-column:6/span 7;border-top:0}
+.about-statement-inner{display:grid;grid-template-columns:var(--grid-split-3-8);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:center}
+.about-statement-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-card)}
+.about-statement-title{margin:0}
+.about-statement-title span{display:block;color:var(--color-text-inverse-tertiary)}
+.about-statement-cta{margin-top:var(--space-32-48)}
+@media (max-width:1080px){.about-stats,.about-ai-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:900px){
+  .about-motion-head .eyebrow,.about-motion-title,.about-motion-intro,.about-motion-list{grid-column:1/-1}
+  .about-statement-inner{grid-template-columns:1fr}
+  .about-statement-image{max-width:var(--size-240)}
+}
+@media (max-width:480px){.about-stats,.about-ai-cards{grid-template-columns:1fr}}
 }

@@ -1,0 +1,13 @@
+---
+// Row list: named points as hairline rows, name left and text right. See design-system/components/row-list.md.
+// numbered: show 01, 02... (renders an ordered list). headingLevel: the names' level (default 3).
+import '../../css/components/row-list.css';
+interface Item { name: string; text: string }
+interface Props { items: Item[]; numbered?: boolean; headingLevel?: 2 | 3 | 4; class?: string }
+const { items, numbered = false, headingLevel = 3, class: extra } = Astro.props;
+const L = numbered ? 'ol' : 'ul';
+const H = `h${headingLevel}`;
+---
+<L class={['row-list', numbered && 'row-list--numbered', extra].filter(Boolean).join(' ')}>
+{items.map((it, i) => <li class="row-list-item">{numbered && <span class="row-list-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}<H class="row-list-name">{it.name}</H><p class="row-list-text">{it.text}</p></li>)}
+</L>

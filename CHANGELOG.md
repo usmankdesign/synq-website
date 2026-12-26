@@ -2,6 +2,21 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.8.0 · 2026-12-27
+
+- **About page rebuilt** on the designme.agency/about-us structure, in Synq's language:
+  - the hero with tilted team photos around a centred headline;
+  - the stats band and a large statement;
+  - "Based in Islamabad, working with startups worldwide.";
+  - How we work and Team culture as hairline rows;
+  - "A team that builds with AI", with photos, "What stays human" tags and four cards (tools, agents for your team, our own site, people sign off);
+  - the people behind Synq as a roster;
+  - Work in motion as numbered rows on Mist;
+  - a statement on black;
+  - the closing call to action.
+  Office photos from the reference are left out: Synq has no real studio photos yet.
+- **System:** Photo scatter (`<PhotoScatter>`), Row list (`<RowList>`) and Team list (`<TeamList>`), with component tokens, specs and Claude design system cards. Team data gains `href` for profile links.
+
 ## 9.7.0 · 2026-12-26
 
 - **About page** (`/about`), modelled on designme.agency's About page in Synq's language:

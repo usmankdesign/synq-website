@@ -1,0 +1,16 @@
+/* Row list: named points as hairline rows, the name on the left and the text on the right on the 12-column grid.
+   Optional numbers (01, 02...) for a sequence or a set the page counts through.
+   <ol|ul class="row-list [row-list--numbered]">
+     <li class="row-list-item"><span class="row-list-number">01</span><h3 class="row-list-name">Name</h3><p class="row-list-text">Text</p></li>
+   </ol|ul>
+   One column below 900px. */
+@layer components {
+.row-list{margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--row-list-border)}
+.row-list-item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);row-gap:var(--space-10);padding:var(--row-list-padding-y) 0;border-bottom:var(--border-width-thin) solid var(--row-list-border)}
+.row-list-name{grid-column:1/span 6;margin:0;font-size:var(--row-list-name-size);line-height:var(--row-list-name-line-height);letter-spacing:var(--row-list-name-letter-spacing)}
+.row-list-text{grid-column:7/span 6;margin:0;max-width:var(--measure-lg);font-size:var(--row-list-text-size);line-height:var(--line-height-1p55);color:var(--color-text-secondary)}
+.row-list-number{display:none}
+.row-list--numbered .row-list-number{display:block;grid-column:1/span 1;font-size:var(--text-body-sm-size);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;padding-top:var(--space-4)}
+.row-list--numbered .row-list-name{grid-column:2/span 5}
+@media (max-width:900px){.row-list-name,.row-list-text,.row-list--numbered .row-list-name{grid-column:1/-1}.row-list--numbered .row-list-number{grid-column:1/-1}}
+}

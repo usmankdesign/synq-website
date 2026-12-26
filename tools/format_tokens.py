@@ -6,7 +6,7 @@ src = open('css/tokens.css').read()
 D = {}
 for m in re.finditer(r'(--[a-z0-9-]+)\s*:\s*((?:[^;"]|"[^"]*")+);', src): D.setdefault(m.group(1), m.group(2).strip())
 
-COMPONENTS = ['qa', 'prose', 'contact-card', 'service', 'review-strip', 'review-card', 'team-reel', 'team-card', 'button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'avatar', 'accordion', 'link', 'section-head',
+COMPONENTS = ['qa', 'prose', 'contact-card', 'service', 'review-strip', 'review-card', 'team-reel', 'team-card', 'photo-scatter', 'row-list', 'team-list', 'button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'avatar', 'accordion', 'link', 'section-head',
               'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
 SEM_RX = r'--(stack|cluster|row|switcher|flow|section-space|center)(-|$)|--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
 COMP_RX = r'--(' + '|'.join(re.escape(c) for c in COMPONENTS) + r')-'

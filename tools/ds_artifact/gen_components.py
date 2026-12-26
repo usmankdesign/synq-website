@@ -12,7 +12,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', html)
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/case-compound.html').read()
+W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/case-compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
@@ -232,6 +232,35 @@ The team as tall portrait cards in a slow marquee on a black section: photo, nam
 **Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
 """, '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-card);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
 
+comp('PhotoScatter', 'Content', 560, """
+# Photo scatter
+Up to six photos tilted around a centred block: an eyebrow, a heading, text and actions. It opens the About page and frames its AI section, like a team wall.
+
+**Markup** `<PhotoScatter photos={[...]}>eyebrow, heading, text, actions</PhotoScatter>`. The photos are decorative (`aria-hidden`); the content carries the meaning.
+
+**Layout** six slots, each with a position and a tilt token (`--photo-scatter-slot-N-x`, `-y`, `-tilt`). The content starts below the two top-centre photos (`--photo-scatter-content-offset`). Below 900px the photos become one centred row of three above the content.
+
+**Tokens** `--photo-scatter-size`, `--photo-scatter-size-compact`, `--photo-scatter-radius`, `--photo-scatter-shadow`, `--photo-scatter-min-height`, `--photo-scatter-padding-y`, `--photo-scatter-content-offset`, `--photo-scatter-content-width`, `--photo-scatter-slot-*`.
+""", grab(AB, r'<div class="photo-scatter">.*?</div>\s*</div>'))
+
+comp('RowList', 'Content', 420, """
+# Row list
+Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
+
+**Markup** `<RowList items={[{ name, text }]} numbered? />`.
+
+**Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
+""", grab(AB, r'<ol class="row-list row-list--numbered about-motion-list">.*?</ol>').replace(' about-motion-list',''))
+
+comp('TeamList', 'Content', 420, """
+# Team list
+The team as a roster in a Mist panel: round photo, name (a link when the member has a profile) and role. Data: `src/data/team.json`, shared with the Team reel.
+
+**Markup** `<TeamList />`.
+
+**Tokens** `--team-list-bg`, `--team-list-radius`, `--team-list-padding-x`, `--team-list-padding-y`, `--team-list-photo-size`, `--team-list-name-size`.
+""", grab(AB, r'<ul class="team-list about-people-list".*?</ul>').replace(' about-people-list',''))
+
 comp('Card', 'Layout', 200, """
 # Card
 The rounded surface everything sits on: Mist by default, 26px corners.
@@ -384,6 +413,9 @@ A11Y = {
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
+ 'PhotoScatter': 'The photos are decorative and hidden from screen readers; the centred content holds the heading and actions in reading order. Nothing moves.',
+ 'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
+ 'TeamList': 'A labelled list ("The Synq team"); photos have empty `alt` because the name follows; a profile link opens a new tab with `rel="noopener"`.',
  'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'ReviewStrip': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each review is read once. Photos are decorative (empty `alt`); the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',

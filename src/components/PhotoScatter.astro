@@ -1,0 +1,11 @@
+---
+// Photo scatter: up to six tilted photos around a centred block. See design-system/components/photo-scatter.md.
+// photos: image paths (decorative). The default slot is the centred content (eyebrow, heading, text, actions).
+import '../../css/components/photo-scatter.css';
+interface Props { photos: string[]; class?: string }
+const { photos, class: extra } = Astro.props;
+---
+<div class={['photo-scatter', extra].filter(Boolean).join(' ')}>
+<div class="photo-scatter-photos" aria-hidden="true">{photos.slice(0, 6).map(src => <img class="photo-scatter-photo" src={src} alt="" loading="lazy">)}</div>
+<div class="photo-scatter-content"><slot /></div>
+</div>

@@ -6121,6 +6121,67 @@
      "name": "--row-gap"
     }
    }
+  },
+  "list-border": {
+   "$value": "{color.border-default}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-border-default)",
+     "name": "--row-list-border"
+    }
+   }
+  },
+  "list-name-letter-spacing": {
+   "$value": "{text.heading-4-letter-spacing}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-4-letter-spacing)",
+     "name": "--row-list-name-letter-spacing"
+    }
+   }
+  },
+  "list-name-line-height": {
+   "$value": "{text.heading-4-line-height}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-4-line-height)",
+     "name": "--row-list-name-line-height"
+    }
+   }
+  },
+  "list-name-size": {
+   "$value": "{text.heading-4-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-4-size)",
+     "name": "--row-list-name-size"
+    }
+   }
+  },
+  "list-padding-y": {
+   "$value": "{space.32-48}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-32-48)",
+     "name": "--row-list-padding-y"
+    }
+   }
+  },
+  "list-text-size": {
+   "$value": "{text.lead-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-lead-size)",
+     "name": "--row-list-text-size"
+    }
+   }
   }
  },
  "section": {
@@ -7742,6 +7803,339 @@
      "layer": "component",
      "css": "var(--size-260-370)",
      "name": "--team-card-width"
+    }
+   }
+  },
+  "list-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--team-list-bg"
+    }
+   }
+  },
+  "list-name-size": {
+   "$value": "{font-size.3}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-3)",
+     "name": "--team-list-name-size"
+    }
+   }
+  },
+  "list-padding-x": {
+   "$value": "{space.20-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-20-24)",
+     "name": "--team-list-padding-x"
+    }
+   }
+  },
+  "list-padding-y": {
+   "$value": "{space.14-18}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-14-18)",
+     "name": "--team-list-padding-y"
+    }
+   }
+  },
+  "list-photo-size": {
+   "$value": "{size.48}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-48)",
+     "name": "--team-list-photo-size"
+    }
+   }
+  },
+  "list-radius": {
+   "$value": "{radius.card}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-card)",
+     "name": "--team-list-radius"
+    }
+   }
+  }
+ },
+ "photo": {
+  "scatter-content-offset": {
+   "$value": "{size.240}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-240)",
+     "name": "--photo-scatter-content-offset"
+    }
+   }
+  },
+  "scatter-content-width": {
+   "$value": "{measure.xl}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-xl)",
+     "name": "--photo-scatter-content-width"
+    }
+   }
+  },
+  "scatter-min-height": {
+   "$value": "{size.640}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-640)",
+     "name": "--photo-scatter-min-height"
+    }
+   }
+  },
+  "scatter-padding-y": {
+   "$value": "{space.56-88}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-56-88)",
+     "name": "--photo-scatter-padding-y"
+    }
+   }
+  },
+  "scatter-radius": {
+   "$value": "{radius.18}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-18)",
+     "name": "--photo-scatter-radius"
+    }
+   }
+  },
+  "scatter-shadow": {
+   "$value": "{shadow.elevation-2}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--shadow-elevation-2)",
+     "name": "--photo-scatter-shadow"
+    }
+   }
+  },
+  "scatter-size": {
+   "$value": "{size.128-170}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-128-170)",
+     "name": "--photo-scatter-size"
+    }
+   }
+  },
+  "scatter-size-compact": {
+   "$value": "{size.92}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-92)",
+     "name": "--photo-scatter-size-compact"
+    }
+   }
+  },
+  "scatter-slot-1-tilt": {
+   "$value": "-8deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "-8deg",
+     "name": "--photo-scatter-slot-1-tilt"
+    }
+   }
+  },
+  "scatter-slot-2-tilt": {
+   "$value": "3deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "3deg",
+     "name": "--photo-scatter-slot-2-tilt"
+    }
+   }
+  },
+  "scatter-slot-3-tilt": {
+   "$value": "9deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "9deg",
+     "name": "--photo-scatter-slot-3-tilt"
+    }
+   }
+  },
+  "scatter-slot-4-tilt": {
+   "$value": "-4deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "-4deg",
+     "name": "--photo-scatter-slot-4-tilt"
+    }
+   }
+  },
+  "scatter-slot-5-tilt": {
+   "$value": "6deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "6deg",
+     "name": "--photo-scatter-slot-5-tilt"
+    }
+   }
+  },
+  "scatter-slot-6-tilt": {
+   "$value": "-7deg",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "-7deg",
+     "name": "--photo-scatter-slot-6-tilt"
+    }
+   }
+  },
+  "scatter-slot-1-x": {
+   "$value": "6%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "6%",
+     "name": "--photo-scatter-slot-1-x"
+    }
+   }
+  },
+  "scatter-slot-2-x": {
+   "$value": "30%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "30%",
+     "name": "--photo-scatter-slot-2-x"
+    }
+   }
+  },
+  "scatter-slot-3-x": {
+   "$value": "58%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "58%",
+     "name": "--photo-scatter-slot-3-x"
+    }
+   }
+  },
+  "scatter-slot-4-x": {
+   "$value": "84%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "84%",
+     "name": "--photo-scatter-slot-4-x"
+    }
+   }
+  },
+  "scatter-slot-5-x": {
+   "$value": "3%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "3%",
+     "name": "--photo-scatter-slot-5-x"
+    }
+   }
+  },
+  "scatter-slot-6-x": {
+   "$value": "86%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "86%",
+     "name": "--photo-scatter-slot-6-x"
+    }
+   }
+  },
+  "scatter-slot-1-y": {
+   "$value": "20%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "20%",
+     "name": "--photo-scatter-slot-1-y"
+    }
+   }
+  },
+  "scatter-slot-2-y": {
+   "$value": "0%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "0%",
+     "name": "--photo-scatter-slot-2-y"
+    }
+   }
+  },
+  "scatter-slot-3-y": {
+   "$value": "1%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "1%",
+     "name": "--photo-scatter-slot-3-y"
+    }
+   }
+  },
+  "scatter-slot-4-y": {
+   "$value": "26%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "26%",
+     "name": "--photo-scatter-slot-4-y"
+    }
+   }
+  },
+  "scatter-slot-5-y": {
+   "$value": "62%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "62%",
+     "name": "--photo-scatter-slot-5-y"
+    }
+   }
+  },
+  "scatter-slot-6-y": {
+   "$value": "64%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "64%",
+     "name": "--photo-scatter-slot-6-y"
     }
    }
   }

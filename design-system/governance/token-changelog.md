@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.8.0 · 2026-12-27
+
+**Added, component:** `--photo-scatter-*` (26, including six slot positions and tilts), `--row-list-*` (6), `--team-list-*` (6).
+
 ## 9.7.0 · 2026-12-26
 
 **Changed, component:** `--service-name-size`, `--service-name-line-height` and `--service-name-letter-spacing` now alias `text-heading-5` (was `text-heading-4`).
