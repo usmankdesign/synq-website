@@ -1,7 +1,7 @@
 # Team reel
 The team as tall portrait cards in a slow marquee on a black section: photo, name, role and a short note. It is the homepage team strip, now also on the About page.
 
-**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). Team members other than Usman are placeholders until confirmed.
+**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). A member without a confirmed name shows the role as the title and no note.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
 

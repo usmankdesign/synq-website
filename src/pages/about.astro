@@ -15,6 +15,7 @@ import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
 import SyncTrack from '../components/SyncTrack.astro';
 import StatList from '../components/StatList.astro';
+import LineList from '../components/LineList.astro';
 import RowList from '../components/RowList.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import Cta from '../components/Cta.astro';
@@ -107,7 +108,7 @@ const ld = {
 <Section id="ai" labelledby="ai-h">
 <SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="split" />
 <div class="about-ai">
-{data.ai.cards.map((c, i) => <Card size="lg" tone={i === 1 ? 'inverse' : 'default'} class="about-ai-card"><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><ul class="about-ai-list">{c.items.map(t => <li>{t}</li>)}</ul></Stack></Card>)}
+{data.ai.cards.map((c, i) => <Card size="lg" tone={i === 1 ? 'inverse' : 'default'} class="about-ai-card"><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
 </div>
 </Section>
 

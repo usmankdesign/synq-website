@@ -1,0 +1,117 @@
+---
+// Webflow to Astro: the service page for moving a marketing site. All copy is in src/data/webflow-to-astro.json,
+// with its sources; JSON-LD (Service, BreadcrumbList) is generated from the same data.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import Card from '../components/Card.astro';
+import LineList from '../components/LineList.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import StatList from '../components/StatList.astro';
+import RowList from '../components/RowList.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/webflow-to-astro.json';
+import '../../css/pages/webflow-to-astro.css';
+
+const URL = 'https://synq.design/webflow-to-astro';
+const ORG = { '@id': 'https://synq.design/#org' };
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Webflow to Astro migration | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: 'Webflow to Astro migration', serviceType: 'Website migration', description: data.hero.lede,
+      url: URL, provider: ORG, areaServed: 'Worldwide',
+      offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 24000, priceCurrency: 'USD' } } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://synq.design/services' },
+      { '@type': 'ListItem', position: 3, name: 'Webflow to Astro migration', item: URL } ] },
+  ],
+};
+---
+<Page current="services" currentAria={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webflow to Astro migration for startups | Synq</title>
+<meta name="description" content="What moving a marketing site from Webflow to Astro involves, what it costs, how to protect your search traffic, and when to stay on Webflow.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Move your site from Webflow to Astro | Synq">
+<meta property="og:description" content="A marketing site in code your team can run with AI, with your URLs kept and the repository in your name. From $24,000, in four to six weeks.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader labelledby="wta-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<h1 class="page-header-title text-heading-1 migration-title" id="wta-h">{data.hero.title}</h1>
+<p class="page-header-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><Button href="#fit">See if it fits</Button></Cluster>
+</PageHeader>
+
+<Section space="flush-top" labelledby="facts-h">
+<h2 class="sr-only" id="facts-h">Price and timeline</h2>
+<StatList items={data.facts} />
+</Section>
+
+<Section tone="muted" id="fit" labelledby="fit-h">
+<Stack gap="xl">
+<div><SectionHead eyebrow={data.fit.eyebrow} title={data.fit.title} titleGrey={data.fit.titleGrey} lede={data.fit.lede} id="fit-h" layout="split" /></div>
+<div class="migration-fit">
+{data.fit.cards.map((c, i) => <Card size="lg" tone={i === 0 ? 'inverse' : 'raised'}><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
+</div>
+</Stack>
+</Section>
+
+<Section id="moves" labelledby="moves-h">
+<Stack gap="xl">
+<div><Eyebrow>{data.moves.eyebrow}</Eyebrow>
+<div class="section-head section-head--split"><h2 class="section-title" id="moves-h">{data.moves.title}<span>{data.moves.titleGrey}</span></h2><p set:html={data.moves.lede} /></div></div>
+<RowList items={data.moves.items} />
+</Stack>
+</Section>
+
+<Section tone="muted" id="process" labelledby="process-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.process.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="process-h">{data.process.title}</h2><p class="text-lead text-secondary">{data.process.intro}</p></Stack></Fragment>
+<RowList items={data.process.items} numbered html />
+</AsideSplit>
+</Section>
+
+<Section id="proof" labelledby="proof-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.proof.eyebrow}</Eyebrow><h2 class="section-title" id="proof-h">{data.proof.title}</h2></Fragment>
+<Stack gap="xl">
+<Stack gap="md">{data.proof.text.map(t => <p class="text-lead text-secondary">{t}</p>)}</Stack>
+<StatList items={data.proof.items} size="sm" label="Checks on synq.design" />
+<Cluster><TextLink href="case-compound.html">See a site we built in Webflow</TextLink><TextLink href="services.html#website-migrations">All migration services</TextLink></Cluster>
+</Stack>
+</AsideSplit>
+</Section>
+
+<Section space="flush-top" id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

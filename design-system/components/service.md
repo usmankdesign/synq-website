@@ -1,7 +1,7 @@
 # Service showcase
 A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
 **Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 

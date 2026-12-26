@@ -682,6 +682,18 @@
   --prose-space:var(--space-14-18);
   --prose-width:var(--measure-2xl);
 
+  /* Avatar */
+  --avatar-bg:var(--color-surface-placeholder);
+  --avatar-color:var(--color-text-primary);
+  --avatar-font-size:var(--font-size-3);
+  --avatar-font-size-sm:var(--font-size-2);
+  --avatar-inverse-bg:var(--color-surface-inverse-raised);
+  --avatar-inverse-color:var(--color-text-inverse);
+  --avatar-radius:var(--radius-16);
+  --avatar-radius-sm:var(--radius-14);
+  --avatar-size:var(--size-56);
+  --avatar-size-sm:var(--size-44);
+
   /* Contact card */
   --contact-card-actions-gap-x:var(--space-14-20);
   --contact-card-actions-gap-y:var(--space-8-12);
@@ -769,7 +781,6 @@
 
   /* Review card */
   --review-card-name-size:var(--font-size-8);
-  --review-card-photo-size:var(--size-56);
   --review-card-quote-size:var(--font-size-6);
   --review-card-width:var(--size-320-460);
   --review-card-width-compact:var(--size-300-capped);
@@ -825,6 +836,12 @@
   --stat-list-padding-top:var(--space-18-28);
   --stat-list-padding-top-sm:var(--space-14-18);
   --stat-list-value-size:var(--text-display-sm-size);
+
+  /* Line list */
+  --line-list-border:var(--color-border-default);
+  --line-list-gap:var(--space-12);
+  --line-list-inverse-border:var(--color-border-inverse-default);
+  --line-list-size:var(--text-lead-size);
 
   /* Button */
   --button-dot-size:var(--size-8);

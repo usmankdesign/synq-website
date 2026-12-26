@@ -1,0 +1,8 @@
+---
+// Avatar: a person's initials when we have no portrait of them. See design-system/components/avatar.md.
+// Decorative: the name always stands beside it. size: default (56px) | sm (44px). inverse: on a black card.
+import '../../css/components/avatar.css';
+interface Props { initials: string; size?: 'default' | 'sm'; inverse?: boolean; class?: string }
+const { initials, size = 'default', inverse = false, class: extra } = Astro.props;
+---
+<span class={['avatar', size === 'sm' && 'avatar--sm', inverse && 'avatar--inverse', extra].filter(Boolean).join(' ')} aria-hidden="true">{initials}</span>

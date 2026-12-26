@@ -198,7 +198,7 @@ comp('Service', 'Content', 640, """
 # Service showcase
 A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
 **Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 
@@ -212,20 +212,20 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has a round photo, the name, the role and company with its mark, the quote and two muted tags. It is the homepage testimonials strip, now also on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
 
-**Markup** `<ReviewStrip href="#contact" />` on a white section. Data: `src/data/reviews.json` (`name`, `role`, `company`, `logo` SVG, `image`, `quote`, `tags`). The reviews are placeholders until real client reviews are confirmed.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `role`, `company`, `quote`, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
 
-**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, photo, name and quote sizes).
-""", '<div style="max-width:100%;overflow:hidden">' + grab(I, r'<div class="review-strip rvw reveal">.*?</article></div></div>').replace(' rvw reveal','') + '</div>')
+**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes).
+""", '<div style="max-width:100%;overflow:hidden">' + grab(S, r'<div class="review-strip">.*?</article></div></div>') + '</div>')
 
 comp('TeamReel', 'Content', 520, """
 # Team reel
 The team as tall portrait cards in a slow marquee on a black section: photo, name, role and a short note. It is the homepage team strip, now also on the About page.
 
-**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). Team members other than Usman are placeholders until confirmed.
+**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). A member without a confirmed name shows the role as the title and no note.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
 
@@ -236,7 +236,7 @@ comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? />`.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link-inline`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered about-start-list">.*?</ol>').replace(' about-start-list',''))
@@ -262,6 +262,24 @@ Figures or credentials as a definition list: a hairline above each, the value la
 
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
+
+comp('Avatar', 'Content', 110, """
+# Avatar
+A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
+
+**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 44px, `inverse` on a black card.
+
+**Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
+""", '<div style="display:flex;gap:12px;align-items:center"><span class="avatar" aria-hidden="true">MB</span><span class="avatar avatar--sm" aria-hidden="true">AS</span></div>')
+
+comp('LineList', 'Content', 300, """
+# Line list
+Short points as hairline rows, usually inside a card. Used for "Where AI helps" on the About page and "Move to Astro if" on the Webflow to Astro page. For points with a name and a text, use the row list.
+
+**Markup** `<LineList items={['Point', 'Point']} />`. On an inverse card the lines turn light by themselves.
+
+**Tokens** `--line-list-gap`, `--line-list-size`, `--line-list-border`, `--line-list-inverse-border`.
+""", '<div class="card card--lg" style="max-width:520px">' + grab(AB, r'<ul class="line-list">.*?</ul>') + '</div>')
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -416,10 +434,12 @@ A11Y = {
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
  'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
+ 'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
+ 'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
- 'ReviewStrip': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each review is read once. Photos are decorative (empty `alt`); the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
+ 'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',

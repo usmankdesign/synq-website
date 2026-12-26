@@ -1,0 +1,178 @@
+{
+  "updated": "2026-12-27",
+  "note": "Prices and timelines match src/data/faq.json. Webflow, Google and Astro facts were read from the linked pages on 2026-12-26 and 27. The claims about synq.design are checked by tools/perf.py (tools/budget.json), tools/sweep.py and tools/a11y.py.",
+  "hero": {
+    "eyebrow": "Webflow to Astro",
+    "title": "Move your site from Webflow to Astro.",
+    "lede": "We rebuild your marketing site in code your team can run with AI, keep the URLs that bring you traffic, and hand you the repository. A full site starts at $24,000 and takes four to six weeks."
+  },
+  "facts": [
+    {
+      "value": "$24,000",
+      "label": "Starting price for a full website build"
+    },
+    {
+      "value": "4 to 6",
+      "label": "Weeks from kickoff to launch"
+    },
+    {
+      "value": "48 hours",
+      "label": "From first call to a written scope and fixed price"
+    },
+    {
+      "value": "100%",
+      "label": "Of the code, content and design system is yours"
+    }
+  ],
+  "fit": {
+    "eyebrow": "Is it worth it?",
+    "title": "Moving suits some teams.",
+    "titleGrey": "Staying suits others.",
+    "lede": "Webflow is a good tool. We built the Compound Real Estate Bonds site in it. The question is how your team wants to work from here.",
+    "cards": [
+      {
+        "name": "Move to Astro if",
+        "items": [
+          "You want to change pages by asking an AI agent, then review and approve the result",
+          "Your design system lives in code and the website should share it",
+          "Your site is mostly content, and speed matters to you",
+          "You want version history, previews and automated checks on every change"
+        ]
+      },
+      {
+        "name": "Stay on Webflow if",
+        "items": [
+          "Marketers edit visually every day and like it",
+          "Nobody on the team wants to work with a repository, even through AI",
+          "You rely on Webflow's ecommerce or user accounts",
+          "The real problem is the message or the design, which a new platform won't fix"
+        ]
+      }
+    ]
+  },
+  "moves": {
+    "eyebrow": "What the move involves",
+    "title": "Webflow's export is a start.",
+    "titleGrey": "The rest is rebuilt.",
+    "lede": "Webflow can export a site's HTML, CSS and JavaScript on a paid Workspace plan. <a class=\"link-inline\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Its own help page</a> lists what stays behind, including CMS content, form processing, site search and extra languages.",
+    "items": [
+      {
+        "name": "Pages and design",
+        "text": "Rebuilt as Astro components on design tokens, not pasted from the export, so one change to a button changes every button."
+      },
+      {
+        "name": "CMS collections",
+        "text": "Exported, cleaned and stored as structured content that is checked at build time, or connected to a CMS if your editors want one."
+      },
+      {
+        "name": "Forms",
+        "text": "Rebuilt with their own endpoint, spam protection and delivery to your inbox or CRM. Each form is tested before launch."
+      },
+      {
+        "name": "Animations",
+        "text": "Kept where they help, rewritten in CSS or a little script, and switched off for visitors who prefer reduced motion."
+      },
+      {
+        "name": "URLs and search",
+        "text": "Every address is kept or redirected one to one. Titles, descriptions, structured data and the sitemap come across and are compared page by page."
+      },
+      {
+        "name": "Analytics and tags",
+        "text": "Consent, events and ad tracking are set up again and checked against the old site, so reports stay comparable."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we do it",
+    "title": "The old site stays live until the new one matches.",
+    "intro": "You review real pages on a preview address every Friday. Nothing changes for visitors until you say so.",
+    "items": [
+      {
+        "name": "List everything",
+        "text": "Every URL, form, integration and tag goes in one list, with the pages that bring traffic and leads marked."
+      },
+      {
+        "name": "Agree the scope",
+        "text": "You get a written scope and a fixed price within 48 hours of the first call. We also decide what not to move."
+      },
+      {
+        "name": "Build the system, then the pages",
+        "text": "Tokens and components come first, so pages are assembled rather than drawn one by one. The first deploy lands within 10 working days."
+      },
+      {
+        "name": "Compare old and new",
+        "text": "Content, metadata, links, forms and speed are checked page by page before launch."
+      },
+      {
+        "name": "Launch and watch",
+        "text": "We switch the domain, test the redirects and follow indexing in Search Console. <a class=\"link-inline\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects for at least a year."
+      },
+      {
+        "name": "Hand it over",
+        "text": "Your team gets the repository, written instructions for people and AI agents, and a session on making its first change."
+      }
+    ]
+  },
+  "proof": {
+    "eyebrow": "What it looks like in practice",
+    "title": "The site you're reading works this way.",
+    "text": [
+      "synq.design is an Astro site on Cloudflare, with its design system and content in one repository. This page was written and built there by an AI agent, using components our designer had already approved.",
+      "Before a change can go live, automated checks run on every page. If one fails, the change waits. A person always approves what ships."
+    ],
+    "items": [
+      {
+        "value": "8 KB",
+        "label": "The most JavaScript a page may send, compressed"
+      },
+      {
+        "value": "WCAG 2.2 AA",
+        "label": "Automated accessibility rules checked on every change"
+      },
+      {
+        "value": "280 to 1,920 px",
+        "label": "Screen widths tested for overflow"
+      },
+      {
+        "value": "0",
+        "label": "Broken internal links allowed"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "rankings",
+        "q": "Will we lose our Google rankings?",
+        "a": "<p>Nobody can promise that rankings won't move. <a class=\"link-inline\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect temporary changes while it processes a move that changes URLs, and that permanent redirects don't cost you link value. The best protection is to keep your URLs exactly as they are, which is our default. Where one has to change, it gets a one-to-one redirect.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "What does a Webflow to Astro migration cost?",
+        "a": "<p>A full Synq Website Build starts at $24,000 and takes four to six weeks. The price depends on the number of page types, the CMS content, the forms and integrations, and whether the design changes at the same time. You get a fixed price in writing within 48 hours of the first call.</p>"
+      },
+      {
+        "id": "editing",
+        "q": "How will marketing edit the site without the Webflow editor?",
+        "a": "<p>Two ways. Your team can ask an AI agent such as Claude for the change in plain words, look at the preview and approve it. If people prefer a form-based editor, we connect a CMS. We agree which one before the build starts, because it shapes how content is stored.</p>"
+      },
+      {
+        "id": "redesign",
+        "q": "Should we redesign at the same time?",
+        "a": "<p>If the design still works, move first and improve later: with fewer changes at once, it's easier to see what caused a change in traffic. If the message or brand is the problem, do both, and keep the URLs and the content that earns traffic.</p>"
+      },
+      {
+        "id": "nextjs",
+        "q": "Why Astro and not Next.js?",
+        "a": "<p><a class=\"link-inline\" href=\"https://docs.astro.build/en/concepts/why-astro/\" target=\"_blank\" rel=\"noopener\">Astro is designed for content sites</a> and sends little JavaScript by default, which fits most marketing sites. Next.js is the better choice when the website shares code with a React product or behaves like an app. We build in both.</p>"
+      },
+      {
+        "id": "export",
+        "q": "Can't we just export the Webflow code?",
+        "a": "<p>You can, and for a small static site it may be enough. The export gives you pages without their CMS content, and <a class=\"link-inline\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">forms stop processing</a> outside Webflow hosting. You also get generated code to maintain, which is hard for a person or an AI agent to extend cleanly.</p>"
+      }
+    ]
+  }
+}

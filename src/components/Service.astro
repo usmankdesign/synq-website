@@ -6,7 +6,7 @@
 import Tag from './Tag.astro';
 import Button from './Button.astro';
 interface Related { id: string; name: string }
-interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; images?: string[]; meta?: string; cta: string; href?: string }
+interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; images?: string[]; meta?: string; cta: string; href?: string; more?: { label: string; href: string } }
 interface Props { service: Item; index: number; syncs?: Related[]; headingLevel?: 2 | 3 | 4 }
 const { service: s, index, syncs = [], headingLevel = 3 } = Astro.props;
 const H = `h${headingLevel}`;
@@ -25,6 +25,7 @@ const n = String(index + 1).padStart(2, '0');
 <ul class="service-deliverables" aria-labelledby={`${s.id}-d`}>{s.deliverables.map(d => <li>{d}</li>)}</ul>
 </div>
 {s.meta && <p class="service-meta">{s.meta}</p>}
+{s.more && <p class="service-meta"><a class="link-inline" href={s.more.href}>{s.more.label}</a></p>}
 <div class="service-footer">
 <Button href={s.href ?? 'intro.html'} variant="primary" size="sm" dot>{s.cta}</Button>
 {syncs.length > 0 && <p class="service-syncs">Syncs with {syncs.map((r, i) => <Fragment>{i > 0 && (i === syncs.length - 1 ? ' and ' : ', ')}<a class="link-inline" href={`#${r.id}`}>{r.name}</a></Fragment>)}</p>}
