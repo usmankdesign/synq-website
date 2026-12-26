@@ -120,6 +120,11 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Homepage FAQ email link turns Dark Gold on hover (was black) | "Text link hover colour matches the button hover background": a page rule (`.faq .l a`) overrode the link component | Hover state only; 0 pixel differences at rest from 9.1.0 at five widths |
 | Footer service links point to `/services#<service>` instead of the nearest homepage row | Each footer item now has its own destination; the labels were already the service names | No visible change |
 
+## 9.7.0 additions
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
+
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|

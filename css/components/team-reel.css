@@ -1,0 +1,21 @@
+/* Team reel: the team as portrait cards in a slow marquee, on a black (inverse) section.
+   <div class="team-reel" aria-label="The Synq team"><div class="team-reel-track">
+     <figure class="team-card"><div class="team-card-photo"><img></div>
+       <figcaption><b>Name</b><span>Role</span><small>Note</small></figcaption></figure>
+     ... the same cards again with aria-hidden="true", so the loop is seamless ...
+   </div></div>
+   The edges fade; hover pauses the loop; reduced motion stops it and lets the track scroll. */
+@layer components {
+.team-reel{overflow:hidden;-webkit-mask:var(--effect-mask-edge-fade-sm);mask:var(--effect-mask-edge-fade-sm)}
+.team-reel-track{display:flex;gap:var(--team-reel-gap);width:max-content;animation:mq var(--team-reel-duration) linear infinite}
+.team-reel:hover .team-reel-track{animation-play-state:paused}
+.team-card{margin:0;flex:none;width:var(--team-card-width)}
+.team-card-photo{position:relative;aspect-ratio:4/5;border-radius:var(--team-card-radius);overflow:hidden;background:var(--color-surface-media)}
+.team-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--duration-1400) var(--motion-ease)}
+.team-card:hover img{transform:scale(1.04)}
+.team-card figcaption{margin-top:var(--space-14-20)}
+.team-card figcaption b{display:block;font-weight:var(--font-weight-medium);font-size:var(--team-card-name-size);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-inverse)}
+.team-card figcaption>span{display:block;margin-top:var(--space-6);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-secondary)}
+.team-card figcaption small{display:block;margin-top:var(--space-4);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-tertiary)}
+@media (prefers-reduced-motion:reduce){.team-reel-track{animation:none}.team-reel{overflow-x:auto;overflow-y:hidden}}
+}

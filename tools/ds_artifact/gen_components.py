@@ -221,6 +221,17 @@ Client reviews in a slow marquee on a Mist panel, under a heading with a "Read r
 **Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, photo, name and quote sizes).
 """, '<div style="max-width:100%;overflow:hidden">' + grab(I, r'<div class="review-strip rvw reveal">.*?</article></div></div>').replace(' rvw reveal','') + '</div>')
 
+comp('TeamReel', 'Content', 520, """
+# Team reel
+The team as tall portrait cards in a slow marquee on a black section: photo, name, role and a short note. It is the homepage team strip, now also on the About page.
+
+**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). Team members other than Usman are placeholders until confirmed.
+
+**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
+
+**Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
+""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-card);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
+
 comp('Card', 'Layout', 200, """
 # Card
 The rounded surface everything sits on: Mist by default, 26px corners.
@@ -373,6 +384,7 @@ A11Y = {
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
+ 'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'ReviewStrip': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each review is read once. Photos are decorative (empty `alt`); the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',

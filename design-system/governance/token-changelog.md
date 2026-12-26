@@ -2,13 +2,19 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.7.0 · 2026-12-26
+
+**Changed, component:** `--service-name-size`, `--service-name-line-height` and `--service-name-letter-spacing` now alias `text-heading-5` (was `text-heading-4`).
+
+**Added, component:** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size` (the homepage values).
+
 ## 9.6.0 · 2026-12-26
 
 **Added, component:** `--review-strip-*` (10) and `--review-card-*` (5), carrying the homepage values exactly.
 
 ## 9.5.0 · 2026-12-26
 
-**Service tokens reworked for the showcase:** added `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-trigger-gap`, `--service-number-color`, `--service-number-size`, `--service-number-width`, `--service-stage-height`, `--service-stage-radius`, `--service-image-height`, `--service-image-radius`, `--service-label-gap`, `--service-toggle-hover-bg`. Removed the row-layout tokens (`--service-columns`, `--service-gap`, `--service-list-border`, `--service-focus-radius`, `--service-media-*`, `--service-row-gap`, `--service-toggle-clearance`). `--service-name-*` now follows `text-heading-4`.
+**Service tokens reworked for the showcase:** added `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-trigger-gap`, `--service-number-color`, `--service-number-size`, `--service-number-width`, `--service-stage-height`, `--service-stage-radius`, `--service-image-height`, `--service-image-radius`, `--service-label-gap`, `--service-toggle-hover-bg`. Removed the row-layout tokens (`--service-columns`, `--service-gap`, `--service-list-border`, `--service-focus-radius`, `--service-media-*`, `--service-row-gap`, `--service-toggle-clearance`). `--service-name-*` now follows `text-heading-4` (9.7.0: `text-heading-5`).
 
 ## 9.4.0 · 2026-12-26
 

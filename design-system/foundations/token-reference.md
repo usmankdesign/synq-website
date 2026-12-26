@@ -870,9 +870,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-media-rows` | `minmax(0,1fr) minmax(0,1fr)` |
 | `--service-meta-color` | `var(--color-text-tertiary)` |
 | `--service-meta-size` | `var(--text-body-sm-size)` |
-| `--service-name-letter-spacing` | `var(--text-heading-4-letter-spacing)` |
-| `--service-name-line-height` | `var(--text-heading-4-line-height)` |
-| `--service-name-size` | `var(--text-heading-4-size)` |
+| `--service-name-letter-spacing` | `var(--text-heading-5-letter-spacing)` |
+| `--service-name-line-height` | `var(--text-heading-5-line-height)` |
+| `--service-name-size` | `var(--text-heading-5-size)` |
 | `--service-number-color` | `var(--color-text-tertiary)` |
 | `--service-number-size` | `var(--text-body-sm-size)` |
 | `--service-number-width` | `var(--size-28)` |
@@ -914,6 +914,22 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--review-card-quote-size` | `var(--font-size-6)` |
 | `--review-card-width` | `var(--size-320-460)` |
 | `--review-card-width-compact` | `var(--size-300-capped)` |
+
+### Team reel
+
+| Token | Value |
+|---|---|
+| `--team-reel-duration` | `var(--duration-70000)` |
+| `--team-reel-gap` | `var(--space-14-24)` |
+
+### Team card
+
+| Token | Value |
+|---|---|
+| `--team-card-meta-size` | `var(--font-size-3)` |
+| `--team-card-name-size` | `var(--font-size-7)` |
+| `--team-card-radius` | `var(--radius-card)` |
+| `--team-card-width` | `var(--size-260-370)` |
 
 ### Button
 

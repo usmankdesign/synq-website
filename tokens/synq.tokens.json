@@ -7316,31 +7316,31 @@
    }
   },
   "name-letter-spacing": {
-   "$value": "{text.heading-4-letter-spacing}",
+   "$value": "{text.heading-5-letter-spacing}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-4-letter-spacing)",
+     "css": "var(--text-heading-5-letter-spacing)",
      "name": "--service-name-letter-spacing"
     }
    }
   },
   "name-line-height": {
-   "$value": "{text.heading-4-line-height}",
+   "$value": "{text.heading-5-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-4-line-height)",
+     "css": "var(--text-heading-5-line-height)",
      "name": "--service-name-line-height"
     }
    }
   },
   "name-size": {
-   "$value": "{text.heading-4-size}",
+   "$value": "{text.heading-5-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-4-size)",
+     "css": "var(--text-heading-5-size)",
      "name": "--service-name-size"
     }
    }
@@ -7674,6 +7674,74 @@
      "layer": "component",
      "css": "var(--size-300-capped)",
      "name": "--review-card-width-compact"
+    }
+   }
+  }
+ },
+ "team": {
+  "reel-duration": {
+   "$value": "{duration.70000}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--duration-70000)",
+     "name": "--team-reel-duration"
+    }
+   }
+  },
+  "reel-gap": {
+   "$value": "{space.14-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-14-24)",
+     "name": "--team-reel-gap"
+    }
+   }
+  },
+  "card-meta-size": {
+   "$value": "{font-size.3}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-3)",
+     "name": "--team-card-meta-size"
+    }
+   }
+  },
+  "card-name-size": {
+   "$value": "{font-size.7}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-7)",
+     "name": "--team-card-name-size"
+    }
+   }
+  },
+  "card-radius": {
+   "$value": "{radius.card}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-card)",
+     "name": "--team-card-radius"
+    }
+   }
+  },
+  "card-width": {
+   "$value": "{size.260-370}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-260-370)",
+     "name": "--team-card-width"
     }
    }
   }

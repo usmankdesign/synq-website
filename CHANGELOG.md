@@ -2,6 +2,24 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.7.0 · 2026-12-26
+
+- **About page** (`/about`), modelled on designme.agency's About page in Synq's language:
+  - the hero ("One senior team." with "Design, engineering, growth and AI in sync.");
+  - the homepage stats;
+  - who we are;
+  - the founder, with his photo, story, awards, LinkedIn and Behance;
+  - four working principles;
+  - AI at Synq (what AI does, what stays human, what you keep);
+  - the team reel on black;
+  - working with Synq;
+  - testimonials;
+  - the closing CTA.
+  Content is in `src/data/about.json`, using facts from the approved site, the FAQ and Usman. AboutPage, BreadcrumbList and Person JSON-LD are generated from that data.
+- **Footer:** Studio now lists About after Services. Visible on every page; see exceptions.
+- **Services:** the reviews section has a proper section header (Testimonials, "What founders say. About working with Synq."). Service row names are one step smaller: `--service-name-*` now follows `text-heading-5` (36px to 26px at desktop).
+- **System:** Team reel (`<TeamReel>`, `css/components/team-reel.css`, `--team-reel-*` and `--team-card-*`), extracted from the homepage with data in `src/data/team.json`; the homepage uses it, pixel-identical. `<SectionHead inverse>` / `.section-head--inverse` for black sections.
+
 ## 9.6.0 · 2026-12-26
 
 - **Services:** the proof strips are removed from all three practices. The homepage testimonial cards ("More from the teams we work with", with the Clutch link) now follow the service sections.

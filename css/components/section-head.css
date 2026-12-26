@@ -1,7 +1,8 @@
 /* Section head: the heading block that opens a section. Holds an optional .eyebrow eyebrow, an .section-title
    (a <span> inside it sets a second line in grey) and an optional lede <p> or action.
    Layouts: .section-head--split (heading left, lede right on the 12-column grid),
-   .section-head--between (heading left, lede or button right), .section-head--center. */
+   .section-head--between (heading left, lede or button right), .section-head--center.
+   .section-head--inverse: on a black section (grey line and lede in the inverse text roles). */
 @layer components {
 .section-head{margin-bottom:var(--section-head-gap)}
 .section-head>p{margin:0;color:var(--color-text-secondary)}
@@ -13,6 +14,8 @@
 .section-head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-12-16);margin-inline:auto;max-width:var(--container-lg)}
 .section-head--center>p{max-width:var(--measure-xl)}
 .section-head--center>.eyebrow{justify-content:center}
+.section-head--inverse .section-title span{color:var(--color-text-inverse-tertiary)}
+.section-head--inverse>p{color:var(--color-text-inverse-secondary)}
 @media (max-width:900px){.section-head--split>.section-title,.section-head--split>p{grid-column:1/-1}.section-head--split>p{margin-top:var(--space-14-18)}}
 @media (max-width:760px){.section-head--between{flex-direction:column;align-items:flex-start}}
 }

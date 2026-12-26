@@ -1,0 +1,28 @@
+/* About page: stats row, the founder (photo beside the story), principle and AI cards, the team reel on black,
+   the working-with-us list and reviews. Page CSS only lays out components. */
+@layer pages {
+.about-header{--page-header-lede-width:var(--measure-2xl)}
+.about-stats{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16);margin:0}
+.about-stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-8-12)}
+.about-stat dd{margin:0}
+.about-founder{display:grid;grid-template-columns:var(--grid-split-5-6);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:center}
+.about-founder-photo{margin:0}
+.about-founder-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-card)}
+.about-founder-body .section-title{margin:0}
+.about-founder-text{margin-top:var(--space-24-36);max-width:var(--measure-lg)}
+.about-founder-text p{margin:0}
+.about-founder-awards{margin-top:var(--space-24-36)}
+.about-founder-links{margin-top:var(--space-24-36)}
+.about-grid{display:grid;gap:var(--space-12-16)}
+.about-grid--2{grid-template-columns:var(--grid-cols-2)}
+.about-grid--3{grid-template-columns:var(--grid-cols-3)}
+.about-card{height:100%;box-sizing:border-box}
+.about-team .section-head{margin-bottom:var(--space-56-88)}
+.about-working{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-24-36);margin:0;padding:var(--space-24-36) 0 0;list-style:none;border-top:var(--border-width-thin) solid var(--color-border-default)}
+.about-working-item h3{margin:0}
+.about-working-item p{margin:var(--space-10) 0 0}
+@media (max-width:1080px){.about-stats,.about-working{grid-template-columns:var(--grid-cols-2)}.about-grid--3{grid-template-columns:1fr}}
+@media (max-width:900px){.about-founder,.about-grid--2{grid-template-columns:1fr}}
+@media (max-width:620px){.about-break{display:none}}
+@media (max-width:480px){.about-stats,.about-working{grid-template-columns:1fr}}
+}

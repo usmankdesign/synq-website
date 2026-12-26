@@ -1,0 +1,11 @@
+---
+// Team reel: the team as portrait cards in a slow marquee, on a black section. See design-system/components/team-reel.md.
+// Data: src/data/team.json (members other than Usman are placeholders until confirmed).
+// The cards repeat once with aria-hidden so the loop is seamless; screen readers hear each person once.
+import data from '../data/team.json';
+import '../../css/components/team-reel.css';
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+const cards = [...data.members.map(m => ({ m, hidden: false })), ...data.members.map(m => ({ m, hidden: true }))];
+---
+<div class={['team-reel', extra].filter(Boolean).join(' ')} aria-label="The Synq team"><div class="team-reel-track">{cards.map(({ m, hidden }) => <figure class="team-card" aria-hidden={hidden ? 'true' : undefined}><div class="team-card-photo"><img src={m.image} alt="" loading="lazy"></div><figcaption><b>{m.name}</b><span>{m.role}</span><small>{m.note}</small></figcaption></figure>)}</div></div>

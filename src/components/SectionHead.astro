@@ -1,11 +1,11 @@
 ---
 // Section head: eyebrow, section title with an optional grey second line, optional lede or action. See design-system/components/section-head.md.
 // Renders the homepage structure: the eyebrow sits above .section-head, and the title and lede are its direct children,
-// so the split, between and center layouts place them. layout: split | between | center. level: h2 by default.
+// so the split, between and center layouts place them. layout: split | between | center. level: h2 by default. inverse: on a black section.
 import Eyebrow from './Eyebrow.astro';
-interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: string; id: string; layout?: 'split' | 'between' | 'center'; level?: 'h1' | 'h2' }
-const { eyebrow, title, titleGrey, lede, id, layout, level = 'h2' } = Astro.props;
+interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: string; id: string; layout?: 'split' | 'between' | 'center'; level?: 'h1' | 'h2'; inverse?: boolean }
+const { eyebrow, title, titleGrey, lede, id, layout, level = 'h2', inverse = false } = Astro.props;
 const H = level;
 ---
-{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-<div class={['section-head', layout && `section-head--${layout}`].filter(Boolean).join(' ')}><H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{lede && <p>{lede}</p>}<slot /></div>
+{eyebrow && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}
+<div class={['section-head', layout && `section-head--${layout}`, inverse && 'section-head--inverse'].filter(Boolean).join(' ')}><H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{lede && <p>{lede}</p>}<slot /></div>

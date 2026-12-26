@@ -1,0 +1,132 @@
+---
+// About: who Synq is, the founder, how we work, AI at Synq, the team, working with us, reviews.
+// Content: src/data/about.json (facts from the approved site, the FAQ and Usman); team: src/data/team.json;
+// reviews: src/data/reviews.json. JSON-LD (AboutPage, BreadcrumbList, Person) is generated from the same data.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import Tag from '../components/Tag.astro';
+import TeamReel from '../components/TeamReel.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/about.json';
+import '../../css/pages/about.css';
+
+const URL = 'https://synq.design/about';
+const f = data.founder;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', '@id': URL + '#page', url: URL, name: 'About Synq', description: data.hero.lede.join(' '), inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'About', item: URL } ] },
+    { '@type': 'Person', '@id': 'https://synq.design/#founder', name: f.name, jobTitle: f.role, worksFor: { '@id': 'https://synq.design/#org' },
+      image: 'https://synq.design/' + f.image, award: f.awards, sameAs: f.links.map(l => l.href) },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Synq: one senior team for design, engineering, growth and AI</title>
+<meta name="description" content="Synq is the design and engineering partner for startups from seed to Series B, led by two-time LogoLounge winner Usman Qureshi. One senior team, production code, fixed scope and everything yours.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="About Synq: one senior team, all in sync">
+<meta property="og:description" content={data.hero.lede.join(' ')}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader labelledby="about-h" class="about-header">
+<Eyebrow marker={false}>About</Eyebrow>
+<h1 class="page-header-title text-heading-1" id="about-h">{data.hero.title}<span>{data.hero.titleGrey}</span></h1>
+<p class="page-header-lede">{data.hero.lede[0]}<br class="about-break"> {data.hero.lede[1]}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><Button href="work.html">See the work</Button></Cluster>
+</PageHeader>
+
+<Section space="flush-top" labelledby="about-stats-h">
+<h2 class="sr-only" id="about-stats-h">Synq at a glance</h2>
+<dl class="about-stats">
+{data.stats.map(s => <Card as="div" class="about-stat"><dt class="text-body-sm text-secondary">{s.label}</dt><dd class="text-heading-2">{s.value}</dd></Card>)}
+</dl>
+</Section>
+
+<Section id="who" labelledby="who-h">
+<SectionHead eyebrow={data.intro.eyebrow} title={data.intro.title} titleGrey={data.intro.titleGrey} lede={data.intro.lede} id="who-h" layout="split" />
+</Section>
+
+<Section id="founder" labelledby="founder-h" tone="muted">
+<div class="about-founder">
+<figure class="about-founder-photo"><img src={f.image} alt={`${f.name}, founder of Synq`} width="480" height="480" loading="lazy"></figure>
+<div class="about-founder-body">
+<Eyebrow>Founder</Eyebrow>
+<h2 class="section-title" id="founder-h">{f.name}<span>{f.role}</span></h2>
+<Stack gap="md" class="about-founder-text">{f.paragraphs.map(t => <p class="text-lead text-secondary">{t}</p>)}</Stack>
+<ul class="tag-list about-founder-awards" aria-label="Awards and recognition">{f.awards.map(a => <li><Tag pill>{a}</Tag></li>)}</ul>
+<Cluster class="about-founder-links">{f.links.map(l => <TextLink href={l.href} target="_blank" rel="noopener">{l.label}</TextLink>)}</Cluster>
+</div>
+</div>
+</Section>
+
+<Section id="principles" labelledby="principles-h">
+<SectionHead eyebrow={data.principles.eyebrow} title={data.principles.title} titleGrey={data.principles.titleGrey} id="principles-h" layout="split" />
+<div class="about-grid about-grid--2">
+{data.principles.items.map(p => (
+  <Card size="lg" class="about-card">
+    <Stack gap="sm"><h3 class="text-heading-4">{p.name}</h3><p class="text-body text-secondary">{p.text}</p></Stack>
+  </Card>
+))}
+</div>
+</Section>
+
+<Section id="ai" labelledby="ai-h">
+<SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="split" />
+<div class="about-grid about-grid--3">
+{data.ai.items.map(p => (
+  <Card size="lg" class="about-card">
+    <Stack gap="lg">
+      <Stack gap="sm"><h3 class="text-heading-4">{p.name}</h3><p class="text-body text-secondary">{p.text}</p></Stack>
+      <ul class="tag-list" aria-label={p.name}>{p.tags.map(t => <li><Tag pill>{t}</Tag></li>)}</ul>
+    </Stack>
+  </Card>
+))}
+</div>
+</Section>
+
+<Section id="team" labelledby="team-h" tone="inverse" container={false} class="about-team">
+<div class="container"><SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" inverse /></div>
+<TeamReel />
+</Section>
+
+<Section id="working" labelledby="working-h">
+<SectionHead eyebrow={data.working.eyebrow} title={data.working.title} titleGrey={data.working.titleGrey} id="working-h" layout="split" />
+<ul class="about-working">
+{data.working.items.map(w => <li class="about-working-item"><h3 class="text-heading-5">{w.name}</h3><p class="text-body text-secondary">{w.text}</p></li>)}
+</ul>
+</Section>
+
+<Section id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow="Testimonials" title="What founders say." titleGrey="About working with Synq." lede="Founders and marketing leads on the brands, sites and products we shipped with them." id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Cta />
+</Page>
