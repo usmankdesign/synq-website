@@ -1,0 +1,15 @@
+{
+  "note": "One primary topic per indexable page, so no two pages compete for the same search. tools/seo_audit.py fails when a built page is missing here or shares a topic. Standards: docs/search-and-content.md. Case studies (case-*) may be left out: they target the client and project name.",
+  "pages": {
+    "index": { "topic": "design and engineering partner for startups", "intent": "commercial", "cluster": "core" },
+    "services": { "topic": "design, development and growth services for startups", "intent": "commercial", "cluster": "core" },
+    "work": { "topic": "startup brand and website case studies", "intent": "commercial", "cluster": "proof" },
+    "case-compound": { "topic": "Compound Real Estate Bonds case study", "intent": "proof", "cluster": "proof" },
+    "about": { "topic": "about Synq and Usman Qureshi", "intent": "brand", "cluster": "core" },
+    "faq": { "topic": "questions about hiring Synq", "intent": "brand", "cluster": "core" },
+    "contact": { "topic": "start a project with Synq", "intent": "conversion", "cluster": "core" },
+    "intro": { "topic": "book an intro call with Synq", "intent": "conversion", "cluster": "core" },
+    "privacy": { "topic": "Synq privacy policy", "intent": "legal", "cluster": "legal" },
+    "terms": { "topic": "Synq terms of use", "intent": "legal", "cluster": "legal" }
+  }
+}

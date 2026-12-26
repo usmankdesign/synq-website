@@ -2,6 +2,20 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.9.1 · 2026-12-26
+
+No visual change.
+
+- **Search:**
+  - The organization logo in the structured data now exists (`/logo.png`); it returned 404.
+  - The founder is one linked entity across the site.
+  - Work, Contact and Intro have structured data, and the social descriptions of Work, Contact and Intro are their own.
+  - Meta descriptions over 160 characters are shorter (home, about, services, FAQ).
+  - The sitemap's `lastmod` is each page's own content date instead of the build date.
+  - `llms.txt` links to pricing that exists, lists the Compound case study and says which Synq this is.
+- **Tools:** `tools/seo_audit.py`, part of `tools/check.py`, checks metadata, canonicals, structured data, links, sitemap, topics and visible placeholders.
+- **Docs:** `docs/search-and-content.md` and `src/data/search-map.json`.
+
 ## 9.9.0 · 2026-12-27
 
 - **About page redesigned** around one idea: Synq means one team in sync. The page:
