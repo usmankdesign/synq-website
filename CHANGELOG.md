@@ -4,7 +4,8 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.10.0 · 2026-12-27
 
-- **Two full case studies:** Workwize (`/case-workwize`) and AI Penguin (`/case-ai-penguin`), with real project images, facts and verbatim client quotes from Usman's Outcraft case studies. The copy is new. Article and BreadcrumbList JSON-LD come from the same data.
+- **Two full case studies:** Workwize (`/projects/workwize`) and AI Penguin (`/projects/ai-penguin`), with real project images, facts and verbatim client quotes from Usman's Outcraft case studies. The copy is new. Article and BreadcrumbList JSON-LD come from the same data.
+- **Addresses:** case studies live at `/projects/<company>`. Compound moved from `/case-compound` to `/projects/compound`; the old address redirects (301), and `/projects` leads to `/work`.
 - **Component:** `<CaseStudy>` renders a case study from `src/data/case-studies.json` with the existing case study styles. Client logos in its quote card are shown in white.
 - **Links:** the Workwize and AI Penguin cards on Work, "More work" and the homepage open the case studies. The Work cards show real project images.
 

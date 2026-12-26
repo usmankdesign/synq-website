@@ -21,7 +21,7 @@ URLs are flat, lowercase and hyphenated, because the build, sitemap and artifact
 | Type | URL | Opens with | Must contain | JSON-LD | Leads to |
 |---|---|---|---|---|---|
 | Service | `/<service>` | what it is, for whom, price or range, time | scope, what's not included, process, proof, honest "not a fit if" | Service, BreadcrumbList | Book a call |
-| Case study | `/case-<client>` | the client, the problem, the reported result with its timeframe | what we made, decisions and why, real images | Article, BreadcrumbList | the matching service |
+| Case study | `/projects/<company>` | the client, the problem, the reported result with its timeframe | what we made, decisions and why, real images | Article, BreadcrumbList | the matching service |
 | Guide | `/guide-<topic>` | the direct answer in 2 or 3 sentences | first-hand numbers or examples, sources, author, date | Article, BreadcrumbList | the matching service |
 | Comparison | `/<a>-vs-<b>` | who should choose which | one table, cases where we are the wrong choice | Article, BreadcrumbList | the matching service |
 | Industry | `/<industry>-website-design` | what is different about this industry | at least two relevant projects; without them the page waits | Service, BreadcrumbList | case studies |
