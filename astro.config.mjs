@@ -73,10 +73,11 @@ const synq = () => ({
       }
 
       // 2. sitemap
-      const today = new Date().toISOString().slice(0, 10);
-      const urls = pages.filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''));
+      // lastmod is the page's own dateModified (JSON-LD), so it only changes when the content does; pages without one leave it out.
+      const modified = f => (readFileSync(join(out, f), 'utf8').match(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})/) || [])[1];
+      const urls = pages.filter(f => f !== '404.html').map(f => [f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''), modified(f)]);
       writeFileSync(join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+        + urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n');
 
       // 3. links and asset paths
       const names = pages.map(f => f.replace(/\.html$/, ''));

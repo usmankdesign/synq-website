@@ -4,6 +4,18 @@ import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import '../../css/pages/contact.css';
+
+const URL = 'https://synq.design/contact';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ContactPage', '@id': URL + '#page', url: URL, name: 'Start a project | Synq', inLanguage: 'en',
+      isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Start a project', item: URL } ] },
+  ],
+};
 ---
 <Page>
 <Fragment slot="head">
@@ -19,11 +31,12 @@ import '../../css/pages/contact.css';
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Start a project | Synq">
-<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:description" content="Tell Synq about your next project. Share a few details and we'll reply within 1 business day with the right scope, team, timeline and next step.">
 <meta property="og:url" content="https://synq.design/contact">
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 <PageHeader class="ct" variant="tall" labelledby="ct-h"><div class="g">
 <div>

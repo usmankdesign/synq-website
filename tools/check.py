@@ -7,6 +7,7 @@
   5. functional.py       44 behaviour checks
   6. states.py           589 hover and focus states
   7. a11y.py             axe (WCAG 2.2 AA) and focus checks
+  8. seo_audit.py        metadata, structured data, links, sitemap and topics (warnings never block)
 
 usage: python3 tools/check.py [baseline_ref]   (default: the latest approved-* tag)
 The baseline is checked out to /tmp/basesite (built too when it is an Astro project) and
@@ -37,7 +38,8 @@ if ref is None:
     l = run(sys.executable, 'tools/lint_tokens.py'); print('lint:', l.stdout.strip().splitlines()[-1])
     site = build('.'); print('build: dist/')
     a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout.strip().splitlines()[-1])
-    ok = l.returncode == 0 and a.returncode == 0
+    q = run(sys.executable, 'tools/seo_audit.py', site); print('search:', q.stdout.strip().splitlines()[-1])
+    ok = l.returncode == 0 and a.returncode == 0 and q.returncode == 0
     print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 print(f'baseline: {ref}')
 stamp = '/tmp/basesite/.ref'
@@ -67,5 +69,7 @@ sw = run(sys.executable, 'tools/sweep.py', site, '20'); print('responsive:', sw.
 if sw.returncode: print(sw.stdout[-3000:])
 pf = run(sys.executable, 'tools/perf.py', site); print('performance:', pf.stdout.strip().splitlines()[-1]); ok &= pf.returncode == 0
 if pf.returncode: print(pf.stdout[-3000:])
+q = run(sys.executable, 'tools/seo_audit.py', site); print('search:', q.stdout.strip().splitlines()[-1]); ok &= q.returncode == 0
+if q.returncode: print(q.stdout[-3000:])
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)
