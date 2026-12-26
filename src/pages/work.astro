@@ -6,6 +6,22 @@ import ProjectCard from '../components/ProjectCard.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/work.css';
+
+const URL = 'https://synq.design/work';
+// Only published case studies are listed; projects without a page of their own link to the contact form.
+const published = projects.filter(p => p.href.startsWith('case-'));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': URL + '#page', url: URL, name: 'Work and case studies | Synq', inLanguage: 'en',
+      isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' },
+      mainEntity: { '@type': 'ItemList', itemListElement: published.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title,
+        url: 'https://synq.design/' + p.href.replace(/\.html$/, '') })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: URL } ] },
+  ],
+};
 ---
 <Page current="work">
 <Fragment slot="head">
@@ -21,11 +37,12 @@ import '../../css/pages/work.css';
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Work and case studies | Synq">
-<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:description" content="Case studies from Synq: brand, product, websites and code for funded fintech, AI and SaaS startups, from seed to Series B.">
 <meta property="og:url" content="https://synq.design/work">
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 <PageHeader class="wkh" variant="center" labelledby="wh-h">
 <p class="eyebrow">Case studies</p>

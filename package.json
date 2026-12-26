@@ -23,6 +23,7 @@
     "lint": "python3 tools/lint_tokens.py",
     "a11y": "python3 tools/a11y.py dist",
     "sweep": "python3 tools/sweep.py dist",
+    "seo": "python3 tools/seo_audit.py dist",
     "perf": "python3 tools/perf.py dist",
     "images": "python3 tools/image_plan.py",
     "tokens:export": "python3 tools/dtcg.py",

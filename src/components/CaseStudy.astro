@@ -10,7 +10,7 @@ import '../../css/pages/case-study.css';
 interface Shot { src: string; alt: string }
 interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; pair?: Shot[]; figure?: Shot & { caption: string } }
 interface Props { study: {
-  slug: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
+  slug: string; updated: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
   title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
   cover: Shot & { width: number; height: number }; stats: { value: string; unit?: string; label: string }[];
   overview: { lead: string; body: string }; sections: Section[];
@@ -23,7 +23,7 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Article', '@id': `${url}#case`, url, headline: s.title, description: s.seo.description, inLanguage: 'en',
-      image: `https://synq.design/${s.cover.src}`, about: { '@type': 'Organization', name: s.client, ...(s.live ? { url: s.live } : {}) },
+      datePublished: s.updated, dateModified: s.updated, image: `https://synq.design/${s.cover.src}`, about: { '@type': 'Organization', name: s.client, ...(s.live ? { url: s.live } : {}) },
       keywords: s.services.join(', '), isPartOf: { '@id': 'https://synq.design/#site' }, author: { '@id': 'https://synq.design/#org' }, publisher: { '@id': 'https://synq.design/#org' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
