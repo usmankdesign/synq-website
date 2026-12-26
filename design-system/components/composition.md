@@ -2,7 +2,8 @@
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--inverse` (black).
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).
+- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).

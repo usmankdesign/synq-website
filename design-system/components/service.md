@@ -1,15 +1,15 @@
-# Service
-One expandable service row: the homepage services list, as a component. Collapsed, a row shows the name, summary, tags and the plus toggle; the whole row opens it. Open, it shows a three-image mosaic beside the deliverables, a real price or timeline, "Syncs with" links to related services and the call to action.
+# Service showcase
+A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><div class="service-list"><Service service={...} syncs={[{ id, name }]} /></div></Section>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
-**Behaviour** (`src/scripts/site.ts`) one open row per list; a link or deep link to a row's `id` opens it and scrolls to it. Without scripts every row is open, so all text is in the page for readers and search.
+**Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 
-**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline. "Syncs with" names two services that share this one's system.
+**Responsive** two columns (`--service-showcase-columns`) down to 900px; below that the stage hides and each open row shows its own image. Deliverables are two columns down to 480px.
 
-**Responsive** header and body are three columns (`--service-columns`) down to 900px, then one, with the toggle top right; deliverables are two columns down to 480px.
+**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-columns`, `--service-gap`, `--service-padding-y`, `--service-name-*`, `--service-summary-*`, `--service-media-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-syncs-link-color`, `--service-focus-radius`, `--service-border`, `--service-list-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
 
 **Accessibility** Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").
 

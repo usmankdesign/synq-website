@@ -3,7 +3,9 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Markup** `<div class="accordion-list">` holding items: `<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Question<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Answer</p></div></div></div>`.
 
-**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item; the panel height animates with `--motion-slow`. Several items may be open at once.
+**From data** `<AccordionList items={[{ id, q, a }]} />` renders the same markup with an `id` per item, `aria-controls` and a labelled `region` panel; answers may hold paragraphs, lists and links. Used for every FAQ (homepage, FAQ page, services page). Answers stay in the page while closed, so search and AI crawlers read them.
+
+**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item and makes closed panels `inert`; a link to an item's `id` (`/faq#cost`) opens it. The panel height animates with `--motion-slow`. Several items may be open at once.
 
 **Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
 
