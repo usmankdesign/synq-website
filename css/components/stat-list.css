@@ -1,0 +1,16 @@
+/* Stat list: figures or credentials as a definition list, each with a hairline above, the value large and the label
+   below it. Default: display-size values in four columns (two below 900px, one below 480px). --sm: heading-5 values in two columns
+   for credentials beside other content.
+   <dl class="stat-list [stat-list--sm]"><div class="stat-list-item"><dt class="stat-list-label">Label</dt><dd class="stat-list-value">Value</dd></div></dl>
+   The label comes first in the markup so it reads "label: value"; the value shows on top. */
+@layer components {
+.stat-list{display:grid;grid-template-columns:var(--stat-list-columns);gap:var(--stat-list-gap);margin:0}
+.stat-list-item{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--stat-list-item-gap);padding-top:var(--stat-list-padding-top);border-top:var(--border-width-thin) solid var(--stat-list-border)}
+.stat-list-value{margin:0;font-size:var(--stat-list-value-size);font-weight:var(--text-display-weight);line-height:var(--text-display-line-height);letter-spacing:var(--text-display-letter-spacing);font-variant-numeric:tabular-nums}
+.stat-list-label{font-size:var(--text-body-size);line-height:var(--line-height-1p55);color:var(--color-text-secondary)}
+.stat-list--sm{grid-template-columns:var(--stat-list-columns-sm);gap:var(--stat-list-gap-sm)}
+.stat-list--sm .stat-list-value{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.stat-list--sm .stat-list-item{padding-top:var(--stat-list-padding-top-sm)}
+@media (max-width:900px){.stat-list{grid-template-columns:var(--stat-list-columns-sm)}}
+@media (max-width:480px){.stat-list,.stat-list--sm{grid-template-columns:var(--stat-list-columns-stacked)}}
+}

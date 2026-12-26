@@ -30,6 +30,7 @@ Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split o
 
 | Token | Value |
 |---|---|
+| `--grid-cols-1` | `minmax(0,1fr)` |
 | `--grid-cols-2` | `repeat(2,minmax(0,1fr))` |
 | `--grid-cols-3` | `repeat(3,minmax(0,1fr))` |
 | `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |

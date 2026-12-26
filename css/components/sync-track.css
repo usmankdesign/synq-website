@@ -1,0 +1,42 @@
+/* Sync track: two lanes over the same four stages. The split lane shows separate vendors with a handoff between each;
+   the sync lane is one continuous bar with a Bright Yellow line (::after) through every stage. It explains the name Synq.
+   <div class="sync-track reveal">
+     <div class="sync-track-lane"><h3 class="sync-track-label">Label <span>Note</span></h3>
+       <ol class="sync-track-row"><li class="sync-track-stage">...</li><li class="sync-track-handoff" aria-hidden="true">...</li>...</ol></div>
+     <div class="sync-track-lane"><h3 class="sync-track-label">...</h3>
+       <ol class="sync-track-row sync-track-bar"><li class="sync-track-step">...</li> ×4</ol></div>
+   </div>
+   Both lanes share --sync-track-columns, so each Synq step sits under the vendor it replaces. The line draws in once the
+   track is in view (.reveal → .is-visible) and is shown at once with reduced motion. Below 900px both lanes stack. */
+@layer components {
+.sync-track{display:grid;gap:var(--sync-track-lane-gap)}
+.sync-track-lane{display:grid;gap:var(--sync-track-label-gap)}
+.sync-track-label{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--space-12);row-gap:var(--space-4);margin:0;font-size:var(--text-heading-5-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.sync-track-label span{font-size:var(--text-body-size);letter-spacing:normal;color:var(--color-text-tertiary)}
+.sync-track-row{display:grid;grid-template-columns:var(--sync-track-columns);margin:0;padding:0;list-style:none}
+.sync-track-stage,.sync-track-step{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-24-36);min-height:var(--sync-track-height);padding:var(--sync-track-padding);box-sizing:border-box}
+.sync-track-stage{background:var(--sync-track-stage-bg);border-radius:var(--sync-track-radius)}
+.sync-track-kind{font-size:var(--text-body-sm-size);color:var(--color-text-tertiary)}
+.sync-track-name{font-size:var(--sync-track-name-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.sync-track-handoff{position:relative;display:grid;place-items:center;font-size:var(--text-caption-size);color:var(--color-text-tertiary)}
+.sync-track-handoff::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:var(--border-width-thin) dashed var(--sync-track-handoff-line)}
+.sync-track-handoff span{position:relative;padding:var(--space-2) var(--space-6);background:var(--color-bg-page)}
+.sync-track-bar{position:relative;background:var(--sync-track-bar-bg);color:var(--sync-track-bar-text);border-radius:var(--sync-track-radius)}
+.sync-track-bar .sync-track-kind{color:var(--color-text-inverse-tertiary)}
+.sync-track-step{position:relative;z-index:1;padding-top:var(--sync-track-step-padding-top)}
+.sync-track-step:nth-of-type(1){grid-column:1}.sync-track-step:nth-of-type(2){grid-column:3}.sync-track-step:nth-of-type(3){grid-column:5}.sync-track-step:nth-of-type(4){grid-column:7}
+.sync-track-step::before{content:"";position:absolute;top:var(--sync-track-padding);left:var(--sync-track-padding);width:var(--sync-track-dot-size);height:var(--sync-track-dot-size);border-radius:var(--radius-round);background:var(--sync-track-line-color)}
+.sync-track-bar::after{content:"";position:absolute;top:calc(var(--sync-track-padding) + (var(--sync-track-dot-size) - var(--sync-track-line-width)) / 2);left:var(--sync-track-padding);right:var(--sync-track-padding);height:var(--sync-track-line-width);background:var(--sync-track-line-color);transform-origin:left center;transition:transform var(--sync-track-draw-duration) var(--ease-standard) var(--sync-track-draw-delay)}
+.sync-track.reveal:not(.is-visible) .sync-track-bar::after{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.sync-track-bar::after{transition:none}.sync-track.reveal:not(.is-visible) .sync-track-bar::after{transform:none}}
+@media (max-width:900px){
+.sync-track-row{grid-template-columns:var(--sync-track-columns-stacked)}
+.sync-track-stage,.sync-track-step{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between}
+.sync-track-step:nth-of-type(n){grid-column:auto;padding-top:var(--sync-track-padding);padding-left:var(--sync-track-step-padding-start)}
+.sync-track-handoff{min-height:var(--sync-track-handoff-height)}
+.sync-track-handoff::before{inset-inline:auto;left:50%;top:0;bottom:0;border-top:0;border-left:var(--border-width-thin) dashed var(--sync-track-handoff-line)}
+.sync-track-step::before{top:calc(var(--sync-track-padding) + var(--space-4))}
+.sync-track-bar::after{top:var(--sync-track-padding);bottom:var(--sync-track-padding);left:calc(var(--sync-track-padding) + (var(--sync-track-dot-size) - var(--sync-track-line-width)) / 2);right:auto;width:var(--sync-track-line-width);height:auto;transform-origin:center top}
+.sync-track.reveal:not(.is-visible) .sync-track-bar::after{transform:scaleY(0)}
+}
+}

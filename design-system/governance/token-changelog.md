@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.9.0 · 2026-12-27
+
+**Added, semantic:** `--grid-cols-1`. **Added, component:** `--sync-track-*` (24), `--stat-list-*` (10). **Removed:** `--photo-scatter-*`, `--team-list-*`.
+
 ## 9.8.0 · 2026-12-27
 
 **Added, component:** `--photo-scatter-*` (26, including six slot positions and tilts), `--row-list-*` (6), `--team-list-*` (6).

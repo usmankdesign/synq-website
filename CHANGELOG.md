@@ -2,6 +2,21 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.9.0 · 2026-12-27
+
+- **About page redesigned** around one idea: Synq means one team in sync. The page:
+  - opens with "Synq, as in sync.";
+  - draws the usual four-vendor, three-handoff path above Synq's one continuous track;
+  - shows the homepage figures on Mist;
+  - introduces the founder with his real portrait, story and credentials (2× LogoLounge, Gardner Design Iconic Branding, Behance curated galleries, 100 Tech Heroes of Pakistan 2026);
+  - covers how we work, the first two weeks as a numbered sequence, where AI helps and where a person decides, and the two time zones;
+  - closes with the call to action.
+- Stock portraits used as team photos, the placeholder roster and the placeholder reviews are gone from the page.
+- **System:**
+  - Sync track (`<SyncTrack>`) and Stat list (`<StatList>`) added, with component tokens, specs and Claude design system cards.
+  - `--grid-cols-1` added.
+  - Photo scatter and Team list removed with their tokens (no page used them any more).
+
 ## 9.8.0 · 2026-12-27
 
 - **About page rebuilt** on the designme.agency/about-us structure, in Synq's language:

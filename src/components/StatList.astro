@@ -1,0 +1,11 @@
+---
+// Stat list: figures or credentials as a definition list. See design-system/components/stat-list.md.
+// size: default (display values, four columns) | sm (heading-5 values, two columns).
+import '../../css/components/stat-list.css';
+interface Item { value: string; label: string }
+interface Props { items: Item[]; size?: 'default' | 'sm'; label?: string; class?: string }
+const { items, size = 'default', label, class: extra } = Astro.props;
+---
+<dl class={['stat-list', size === 'sm' && 'stat-list--sm', extra].filter(Boolean).join(' ')} aria-label={label}>
+{items.map(s => <div class="stat-list-item"><dt class="stat-list-label">{s.label}</dt><dd class="stat-list-value">{s.value}</dd></div>)}
+</dl>

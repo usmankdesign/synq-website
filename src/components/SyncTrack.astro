@@ -1,0 +1,27 @@
+---
+// Sync track: the usual way (separate vendors, a handoff between each) above Synq's one continuous track, on the same
+// four stages. See design-system/components/sync-track.md. Data: split and sync lanes, four stages each.
+import '../../css/components/sync-track.css';
+interface Stage { kind: string; name: string }
+interface Lane { label: string; note: string; stages: Stage[] }
+interface Props { split: Lane; sync: Lane; class?: string }
+const { split, sync, class: extra } = Astro.props;
+const handoffs = split.stages.length - 1;
+---
+<div class={['sync-track', 'reveal', extra].filter(Boolean).join(' ')}>
+<div class="sync-track-lane">
+<h3 class="sync-track-label">{split.label} <span>{split.note}</span></h3>
+<ol class="sync-track-row" aria-label={`${split.label}: ${split.stages.length} teams, ${handoffs} handoffs`}>
+{split.stages.map((s, i) => <Fragment>
+{i > 0 && <li class="sync-track-handoff" aria-hidden="true"><span>Handoff</span></li>}
+<li class="sync-track-stage"><span class="sync-track-kind">{s.kind}</span><span class="sync-track-name">{s.name}</span></li>
+</Fragment>)}
+</ol>
+</div>
+<div class="sync-track-lane">
+<h3 class="sync-track-label">{sync.label} <span>{sync.note}</span></h3>
+<ol class="sync-track-row sync-track-bar" aria-label={`${sync.label}: one team, no handoffs`}>
+{sync.stages.map(s => <li class="sync-track-step"><span class="sync-track-kind">{s.kind}</span><span class="sync-track-name">{s.name}</span></li>)}
+</ol>
+</div>
+</div>

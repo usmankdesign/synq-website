@@ -232,17 +232,6 @@ The team as tall portrait cards in a slow marquee on a black section: photo, nam
 **Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
 """, '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-card);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
 
-comp('PhotoScatter', 'Content', 560, """
-# Photo scatter
-Up to six photos tilted around a centred block: an eyebrow, a heading, text and actions. It opens the About page and frames its AI section, like a team wall.
-
-**Markup** `<PhotoScatter photos={[...]}>eyebrow, heading, text, actions</PhotoScatter>`. The photos are decorative (`aria-hidden`); the content carries the meaning.
-
-**Layout** six slots, each with a position and a tilt token (`--photo-scatter-slot-N-x`, `-y`, `-tilt`). The content starts below the two top-centre photos (`--photo-scatter-content-offset`). Below 900px the photos become one centred row of three above the content.
-
-**Tokens** `--photo-scatter-size`, `--photo-scatter-size-compact`, `--photo-scatter-radius`, `--photo-scatter-shadow`, `--photo-scatter-min-height`, `--photo-scatter-padding-y`, `--photo-scatter-content-offset`, `--photo-scatter-content-width`, `--photo-scatter-slot-*`.
-""", grab(AB, r'<div class="photo-scatter">.*?</div>\s*</div>'))
-
 comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
@@ -252,14 +241,27 @@ Named points as hairline rows: the name on the left (heading 4), the text on the
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered about-motion-list">.*?</ol>').replace(' about-motion-list',''))
 
-comp('TeamList', 'Content', 420, """
-# Team list
-The team as a roster in a Mist panel: round photo, name (a link when the member has a profile) and role. Data: `src/data/team.json`, shared with the Team reel.
+comp('SyncTrack', 'Content', 520, """
+# Sync track
+The idea behind the name Synq in one picture. Two lanes over the same four stages (Brand, Product, Website, Growth): the usual way, separate vendors with a handoff between each, and Synq, one black bar with a Bright Yellow line running through every stage. Each Synq step sits under the vendor it replaces. Used on the About page.
 
-**Markup** `<TeamList />`.
+**Markup** `<SyncTrack split={{ label, note, stages }} sync={{ label, note, stages }} />`, four stages of `{ kind, name }` per lane.
 
-**Tokens** `--team-list-bg`, `--team-list-radius`, `--team-list-padding-x`, `--team-list-padding-y`, `--team-list-photo-size`, `--team-list-name-size`.
-""", grab(AB, r'<ul class="team-list about-people-list".*?</ul>').replace(' about-people-list',''))
+**Motion** the yellow line draws across once the track scrolls into view (`.reveal` → `.is-visible`), after `--sync-track-draw-delay`, over `--sync-track-draw-duration`. With reduced motion it is shown at once.
+
+**Layout** both lanes share `--sync-track-columns` (stage, handoff, stage...). Below 900px they stack: the handoff becomes a vertical dashed line and the yellow line runs down the bar.
+
+**Tokens** `--sync-track-columns`, `--sync-track-height`, `--sync-track-padding`, `--sync-track-radius`, `--sync-track-stage-bg`, `--sync-track-bar-bg`, `--sync-track-line-color`, `--sync-track-line-width`, `--sync-track-dot-size`, `--sync-track-handoff-line`, `--sync-track-draw-*`.
+""", grab(AB, r'<div class="sync-track reveal[^"]*">.*?</ol>\s*</div>\s*</div>').replace(' reveal','').replace(' about-sync',''))
+
+comp('StatList', 'Content', 300, """
+# Stat list
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: display-sm values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
+
+**Markup** `<StatList items={[{ value, label }]} size? label? />`.
+
+**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
+""", grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -413,9 +415,9 @@ A11Y = {
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
- 'PhotoScatter': 'The photos are decorative and hidden from screen readers; the centred content holds the heading and actions in reading order. Nothing moves.',
+ 'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
+ 'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
- 'TeamList': 'A labelled list ("The Synq team"); photos have empty `alt` because the name follows; a profile link opens a new tab with `rel="noopener"`.',
  'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'ReviewStrip': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each review is read once. Photos are decorative (empty `alt`); the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',

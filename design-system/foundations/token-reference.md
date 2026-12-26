@@ -665,6 +665,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--container-sm` | `var(--size-520)` |
 | `--grid-auto-gap` | `var(--space-12-16)` |
 | `--grid-auto-min` | `var(--size-300)` |
+| `--grid-cols-1` | `minmax(0,1fr)` |
 | `--grid-cols-2` | `repeat(2,minmax(0,1fr))` |
 | `--grid-cols-3` | `repeat(3,minmax(0,1fr))` |
 | `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |
@@ -931,37 +932,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--team-card-radius` | `var(--radius-card)` |
 | `--team-card-width` | `var(--size-260-370)` |
 
-### Photo scatter
-
-| Token | Value |
-|---|---|
-| `--photo-scatter-content-offset` | `var(--size-240)` |
-| `--photo-scatter-content-width` | `var(--measure-xl)` |
-| `--photo-scatter-min-height` | `var(--size-640)` |
-| `--photo-scatter-padding-y` | `var(--space-56-88)` |
-| `--photo-scatter-radius` | `var(--radius-18)` |
-| `--photo-scatter-shadow` | `var(--shadow-elevation-2)` |
-| `--photo-scatter-size` | `var(--size-128-170)` |
-| `--photo-scatter-size-compact` | `var(--size-92)` |
-| `--photo-scatter-slot-1-tilt` | `-8deg` |
-| `--photo-scatter-slot-2-tilt` | `3deg` |
-| `--photo-scatter-slot-3-tilt` | `9deg` |
-| `--photo-scatter-slot-4-tilt` | `-4deg` |
-| `--photo-scatter-slot-5-tilt` | `6deg` |
-| `--photo-scatter-slot-6-tilt` | `-7deg` |
-| `--photo-scatter-slot-1-x` | `6%` |
-| `--photo-scatter-slot-2-x` | `30%` |
-| `--photo-scatter-slot-3-x` | `58%` |
-| `--photo-scatter-slot-4-x` | `84%` |
-| `--photo-scatter-slot-5-x` | `3%` |
-| `--photo-scatter-slot-6-x` | `86%` |
-| `--photo-scatter-slot-1-y` | `20%` |
-| `--photo-scatter-slot-2-y` | `0%` |
-| `--photo-scatter-slot-3-y` | `1%` |
-| `--photo-scatter-slot-4-y` | `26%` |
-| `--photo-scatter-slot-5-y` | `62%` |
-| `--photo-scatter-slot-6-y` | `64%` |
-
 ### Row list
 
 | Token | Value |
@@ -973,16 +943,45 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--row-list-padding-y` | `var(--space-32-48)` |
 | `--row-list-text-size` | `var(--text-lead-size)` |
 
-### Team list
+### Sync track
 
 | Token | Value |
 |---|---|
-| `--team-list-bg` | `var(--color-surface-muted)` |
-| `--team-list-name-size` | `var(--font-size-3)` |
-| `--team-list-padding-x` | `var(--space-20-24)` |
-| `--team-list-padding-y` | `var(--space-14-18)` |
-| `--team-list-photo-size` | `var(--size-48)` |
-| `--team-list-radius` | `var(--radius-card)` |
+| `--sync-track-bar-bg` | `var(--color-surface-inverse)` |
+| `--sync-track-bar-text` | `var(--color-text-inverse)` |
+| `--sync-track-columns` | `minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr)` |
+| `--sync-track-columns-stacked` | `var(--grid-cols-1)` |
+| `--sync-track-dot-size` | `var(--size-10)` |
+| `--sync-track-draw-delay` | `var(--duration-300)` |
+| `--sync-track-draw-duration` | `var(--duration-1200)` |
+| `--sync-track-handoff-height` | `var(--size-48)` |
+| `--sync-track-handoff-line` | `var(--color-border-hover)` |
+| `--sync-track-height` | `var(--size-152-188)` |
+| `--sync-track-label-gap` | `var(--space-14-18)` |
+| `--sync-track-lane-gap` | `var(--space-32-48)` |
+| `--sync-track-line-color` | `var(--color-accent)` |
+| `--sync-track-line-width` | `var(--border-width-thick)` |
+| `--sync-track-name-size` | `var(--text-heading-5-size)` |
+| `--sync-track-padding` | `var(--space-20-24)` |
+| `--sync-track-radius` | `var(--radius-card)` |
+| `--sync-track-stage-bg` | `var(--color-surface-muted)` |
+| `--sync-track-step-padding-start` | `var(--space-40-48)` |
+| `--sync-track-step-padding-top` | `var(--space-48-72)` |
+
+### Stat list
+
+| Token | Value |
+|---|---|
+| `--stat-list-border` | `var(--color-border-default)` |
+| `--stat-list-columns` | `var(--grid-cols-4)` |
+| `--stat-list-columns-sm` | `var(--grid-cols-2)` |
+| `--stat-list-columns-stacked` | `var(--grid-cols-1)` |
+| `--stat-list-gap` | `var(--space-24-36)` |
+| `--stat-list-gap-sm` | `var(--space-20-28)` |
+| `--stat-list-item-gap` | `var(--space-8)` |
+| `--stat-list-padding-top` | `var(--space-18-28)` |
+| `--stat-list-padding-top-sm` | `var(--space-14-18)` |
+| `--stat-list-value-size` | `var(--text-display-sm-size)` |
 
 ### Button
 
