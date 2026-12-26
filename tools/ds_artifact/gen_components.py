@@ -239,7 +239,7 @@ Named points as hairline rows: the name on the left (heading 4), the text on the
 **Markup** `<RowList items={[{ name, text }]} numbered? />`.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
-""", grab(AB, r'<ol class="row-list row-list--numbered about-motion-list">.*?</ol>').replace(' about-motion-list',''))
+""", grab(AB, r'<ol class="row-list row-list--numbered about-start-list">.*?</ol>').replace(' about-start-list',''))
 
 comp('SyncTrack', 'Content', 520, """
 # Sync track
