@@ -1,22 +1,20 @@
-/* Services page: hero, the four-part index (three practices and the AI that runs through them), one section per
-   practice (headline, then a sticky column of its services and real proof beside stacked Service rows), FAQ.
-   Below 900px the practice nav hides: the index at the top already lists every service. Page CSS only lays out components. */
+/* Services page: hero, the three-practice index, one Mist section per practice (expandable Service rows, then a
+   proof strip with a real result), FAQ. Page CSS only lays out components. */
 @layer pages {
 .services-header{--page-header-lede-width:var(--measure-2xl)}
-.services-title{text-wrap:balance}
-.services-title span{display:block;color:var(--color-text-disabled)}
-.services-index{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16)}
+.services-title span{color:var(--color-text-disabled)}
+.services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
 .services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
 .services-practice{scroll-margin-top:var(--offset-96)}
-.services-practice-layout{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
-.services-practice-aside{position:sticky;top:var(--offset-96)}
+.services-proof{display:grid;grid-template-columns:var(--grid-split-4-7);align-items:center;column-gap:var(--space-grid-column-gap);row-gap:var(--space-8);margin-top:var(--space-24-36)}
+.services-proof>:first-child{grid-column:1/-1}
+.services-proof>:last-child{grid-column:2;justify-self:start}
 .services-faq{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
 .services-faq-aside{position:sticky;top:var(--offset-96)}
-@media (max-width:1080px){.services-index{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:900px){
-  .services-practice-layout,.services-faq{grid-template-columns:1fr}
-  .services-practice-aside,.services-faq-aside{position:static}
-  .services-practice-nav{display:none}
+  .services-index,.services-faq,.services-proof{grid-template-columns:1fr}
+  .services-proof>:last-child{grid-column:1}
+  .services-faq-aside{position:static}
 }
-@media (max-width:620px){.services-index{grid-template-columns:1fr}}
+@media (max-width:620px){.services-break{display:none}}
 }

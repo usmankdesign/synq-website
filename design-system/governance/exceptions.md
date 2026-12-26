@@ -123,7 +123,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Homepage open service row (`.sxc .bl` deliverables) | `pages/home.css` | Same look as the Service component's deliverables. Move the homepage list onto `.service-deliverables` the next time that section changes, with a screenshot diff |
+| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content

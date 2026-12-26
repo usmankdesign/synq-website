@@ -31,7 +31,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'service' : 'services'}`;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Services | Synq', description: data.hero.lede, inLanguage: 'en', dateModified: data.updated,
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Services | Synq', description: data.hero.lede.join(' '), inLanguage: 'en', dateModified: data.updated,
       isPartOf: { '@id': 'https://synq.design/#site' }, about: ORG, mainEntity: { '@id': URL + '#catalog' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
@@ -66,8 +66,8 @@ const ld = {
 
 <PageHeader labelledby="services-h" class="services-header">
 <Eyebrow marker={false}>Services</Eyebrow>
-<h1 class="page-header-title text-heading-1 services-title" id="services-h">{data.hero.title}<span>{data.hero.titleGrey}</span></h1>
-<p class="page-header-lede">{data.hero.lede}</p>
+<h1 class="page-header-title text-heading-1 services-title" id="services-h">{data.hero.title[0]}<br> {data.hero.title[1]} <span>{data.hero.titleGrey}</span></h1>
+<p class="page-header-lede">{data.hero.lede[0]}<br class="services-break"> {data.hero.lede[1]}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary" dot>Book a call</Button><Button href="work.html">See the work</Button></Cluster>
 </PageHeader>
 
@@ -79,50 +79,26 @@ const ld = {
     <Stack gap="lg">
       <Stack gap="sm">
         <p class="text-body-sm text-tertiary">{count(p.services.length)}</p>
-        <h3 class="text-heading-4">{p.name}</h3>
+        <h3 class="text-heading-3">{p.name}</h3>
         <p class="text-body text-secondary">{p.index}</p>
       </Stack>
       <ul class="services-index-list">{p.services.map(s => <li><a class="link" href={`#${s.id}`}>{s.name}</a></li>)}</ul>
     </Stack>
   </Card>
 ))}
-<Card size="lg" class="services-index-card services-index-card--ai">
-  <Stack gap="lg">
-    <Stack gap="sm">
-      <p class="text-body-sm text-tertiary">{data.ai.count}</p>
-      <h3 class="text-heading-4">{data.ai.name}</h3>
-      <p class="text-body text-secondary">{data.ai.index}</p>
-    </Stack>
-    <ul class="services-index-list">{data.ai.links.map(([id, label]) => <li><a class="link" href={`#${id}`}>{label}</a></li>)}</ul>
-  </Stack>
-</Card>
 </div>
 </Section>
 
-{data.practices.map(p => { const r = proof(p.proof); return (
-  <Section id={p.id} labelledby={`${p.id}-h`} class="services-practice">
+{data.practices.map((p, n) => { const r = proof(p.proof); return (
+  <Section id={p.id} labelledby={`${p.id}-h`} tone="muted" space={n === 0 ? 'default' : 'flush-top'} class="services-practice">
     <SectionHead eyebrow={p.eyebrow} title={p.title} titleGrey={p.titleGrey} lede={p.lede} id={`${p.id}-h`} layout="split" />
-    <div class="services-practice-layout">
-      <div class="services-practice-aside">
-        <Stack gap="lg">
-          <nav class="services-practice-nav" aria-label={`${p.name} services`}>
-            <Stack gap="sm">
-              <p class="text-body-sm text-tertiary">{count(p.services.length)}</p>
-              <ul class="services-index-list">{p.services.map(sv => <li><a class="link" href={`#${sv.id}`}>{sv.name}</a></li>)}</ul>
-            </Stack>
-          </nav>
-          <Card size="sm" class="services-proof">
-            <Stack gap="sm">
-              <p class="text-body-sm text-tertiary">{r.name}</p>
-              <p class="text-heading-2">{r.result!.value}</p>
-              <p class="text-body-sm text-secondary">{r.title}</p>
-              <div><TextLink href={r.href}>{r.href.startsWith('case-') ? 'Read the case study' : 'Request the case study'}</TextLink></div>
-            </Stack>
-          </Card>
-        </Stack>
-      </div>
-      <div class="service-list">{p.services.map(sv => <Service service={sv} syncs={sv.syncs.map(named)} layout="stacked" />)}</div>
-    </div>
+    <div class="service-list">{p.services.map(sv => <Service service={sv} syncs={sv.syncs.map(named)} />)}</div>
+    <Card tone="raised" size="sm" class="services-proof">
+      <p class="text-body-sm text-tertiary">Proof from {r.name}</p>
+      <p class="text-heading-3 services-proof-value">{r.result!.value}</p>
+      <p class="text-body-sm text-secondary">{r.title}</p>
+      <TextLink href={r.href}>{r.href.startsWith('case-') ? 'Read the case study' : 'Request the case study'}</TextLink>
+    </Card>
   </Section>
 ); })}
 

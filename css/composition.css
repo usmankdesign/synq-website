@@ -3,7 +3,7 @@
    Spacing is set by a custom property, so a context can tune it without a new class:
      <div class="stack" style="--stack-gap:var(--space-24)">  (in markup)  or  .x{--stack-gap:...}  (in page CSS)
 
-   .section     one page band: vertical rhythm. --compact, --flush-top, --flush-bottom, --inverse (black)
+   .section     one page band: vertical rhythm. --compact, --flush-top, --flush-bottom, --muted (Mist), --inverse (black)
    .stack       children in a column with even gaps.  --sm, --lg, --xl
    .cluster     children in a wrapping row (tags, buttons, meta).  --lg, --between, --center, --end, --start (top-aligned)
    .row         children in one row, vertically centred, no wrap (an icon and its label)
@@ -17,6 +17,7 @@
 .section--compact{padding-block:var(--section-space-compact)}
 .section--flush-top{padding-top:0}
 .section--flush-bottom{padding-bottom:0}
+.section--muted{background:var(--color-surface-muted)}
 .section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 
 .stack{display:flex;flex-direction:column;gap:var(--stack-gap)}

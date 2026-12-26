@@ -1,4 +1,4 @@
-import { $, $$, byId } from './lib/dom';
+import { $, $$, byId, reducedMotion } from './lib/dom';
 /* Synq site runtime — shared behaviour for every page.
  * Modules run only when their markup is present, so every page can load this file.
  *   header      sticky header: .sc after 8px, hides on scroll down past 400px
@@ -7,6 +7,7 @@ import { $, $$, byId } from './lib/dom';
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
  *   accordion   .accordion items open and close from their .accordion-trigger
+ *   services    .service rows in a .service-list: one open at a time; #id links and deep links open their row
  *   clocks      .loc cards show local time and Online/Offline from data-tz/from/to
  */
 (() => {
@@ -95,6 +96,44 @@ import { $, $$, byId } from './lib/dom';
     if (!b) return;
     b.addEventListener('click', () => { const o = item.classList.toggle('is-open'); b.setAttribute('aria-expanded', String(o)); });
   });
+
+  // service rows: collapse once ready (without scripts all rows stay open), one open per list, closed panels inert
+  const serviceLists = $$('.service-list');
+  if (serviceLists.length) {
+    const setRow = (row: HTMLElement, open: boolean) => {
+      row.classList.toggle('is-open', open);
+      $('.service-trigger', row)?.setAttribute('aria-expanded', String(open));
+      const panel = $('.service-panel', row);
+      if (panel) panel.inert = !open;
+    };
+    serviceLists.forEach(list => {
+      const rows = $$('.service', list);
+      rows.forEach(row => {
+        setRow(row, false);
+        $('.service-trigger', row)?.addEventListener('click', () => {
+          const open = !row.classList.contains('is-open');
+          rows.forEach(other => { if (other !== row) setRow(other, false); });
+          setRow(row, open);
+        });
+      });
+      list.classList.add('is-ready');
+    });
+    const openFromHash = (scroll: boolean) => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const row = id ? document.getElementById(id) : null;
+      const list = row?.closest<HTMLElement>('.service-list');
+      if (!row || !list || !row.classList.contains('service')) return;
+      $$('.service', list).forEach(other => setRow(other, other === row));
+      if (scroll) setTimeout(() => row.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }), 50);
+    };
+    addEventListener('hashchange', () => openFromHash(true));
+    // a link to the row already in the address bar does not fire hashchange
+    document.addEventListener('click', e => {
+      const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) openFromHash(true);
+    });
+    if (location.hash) openFromHash(true);
+  }
 
   // location clocks
   const L = $$('.location-card');

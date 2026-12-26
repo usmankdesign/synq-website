@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.4.0 · 2026-12-26
+
+- **Services index:** back to three cards (Design, Development, Growth); the AI card is removed.
+- **Practice sections rebuilt** on the homepage services language. Each practice is a Mist band: the headline, then expandable rows. Collapsed, a row shows the name, summary and tags. Open, it shows a three-image mosaic beside the deliverables, a real price or timeline, "Syncs with" links and a "Plan your…" button. A raised proof strip closes each practice with a real result.
+- **Hero:** the heading breaks after "growth" ("and AI." on the second line, then "All in sync."). The sub text breaks before "so every launch" (two lines from 620px up).
+- **Component:** Service is now an expandable row: a heading button with `aria-expanded`, an inert closed panel, one open row per list, `#id` deep links, and every row open without scripts. Its previous split and stacked layouts are replaced. Section gains `tone="muted"` (Mist).
+- Approved pages unchanged.
+
 ## 9.3.0 · 2026-12-26
 
 The services page carries the Synq positioning: design, engineering, growth and AI kept in sync by one senior team.

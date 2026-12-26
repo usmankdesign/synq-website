@@ -194,22 +194,21 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 **Tokens** `--contact-card-avatar-size`, `--contact-card-avatar-radius`, `--contact-card-social-*`, `--contact-card-title-*`, `--contact-card-text-*`, `--contact-card-actions-*`.
 """, '<div style="max-width:440px">' + grab(I, r'<div class="card card--sm contact-card">.*?</p></div></div>') + '</div>')
 
-comp('Service', 'Content', 420, """
+comp('Service', 'Content', 520, """
 # Service
-One service as a row: name, summary and stack tags on the left; deliverables, price or timing and the call to action on the right. Rows sit in `.service-list`, divided by hairlines, the same language as the homepage services list when a row is open.
+One expandable service row: the homepage services list, as a component. Collapsed, a row shows the name, summary, tags and the plus toggle; the whole row opens it. Open, it shows a three-image mosaic beside the deliverables, a real price or timeline, "Syncs with" links to related services and the call to action.
 
-**Markup** `<div class="service-list"><Service service={...} syncs={[{ id, name }]} layout="stacked" /></div>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); footer service links point at it.
+**Markup** `<Section tone="muted"><div class="service-list"><Service service={...} syncs={[{ id, name }]} /></div></Section>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
-**Layouts** `split` (default): intro beside deliverables, for a full-width list. `stacked` (`.service--stacked`): intro above deliverables, for rows in a column beside a sticky practice intro.
+**Behaviour** (`src/scripts/site.ts`) one open row per list; a link or deep link to a row's `id` opens it and scrolls to it. Without scripts every row is open, so all text is in the page for readers and search.
 
-**Syncs with** two related services that share this one's system, linked in the row footer. It is the Synq idea in one line, and internal links for search.
+**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline. "Syncs with" names two services that share this one's system.
 
-**Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline.
+**Responsive** header and body are three columns (`--service-columns`) down to 900px, then one, with the toggle top right; deliverables are two columns down to 480px.
 
-**Responsive** split rows are two columns (`--service-columns`) down to 900px, then one; deliverables are two columns down to 480px.
-
-**Tokens** `--service-columns`, `--service-padding-y`, `--service-name-size`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-syncs-link-color`, `--service-border`.
-""", '<div class="service-list">' + grab(S, r'<article class="service service--stacked" id="webflow-development".*?</article>') + '</div>')
+**Tokens** `--service-columns`, `--service-gap`, `--service-padding-y`, `--service-name-*`, `--service-summary-*`, `--service-media-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-syncs-link-color`, `--service-focus-radius`, `--service-border`, `--service-list-border`.
+""", '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-card)"><div class="service-list">' + grab(S, r'<article class="service toggle-host is-open" id="webflow-development".*?</article>').replace('aria-expanded="true"','aria-expanded="true"') + grab(S, r'<article class="service toggle-host is-open" id="astro-development".*?</article>').replace(' is-open"', '"').replace('aria-expanded="true"','aria-expanded="false"') + '</div></div>',
+ script="document.querySelectorAll('.service-list').forEach(l=>{l.classList.add('is-ready');const rows=[...l.querySelectorAll('.service')];rows.forEach(r=>r.querySelector('.service-trigger').addEventListener('click',()=>{const o=!r.classList.contains('is-open');rows.forEach(x=>{x.classList.remove('is-open');x.querySelector('.service-trigger').setAttribute('aria-expanded','false')});r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))}))})")
 
 comp('Card', 'Layout', 200, """
 # Card

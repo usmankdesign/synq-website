@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.4.0 · 2026-12-26
+
+**Service tokens reworked for the expandable row:** added `--service-gap`, `--service-list-border`, `--service-focus-radius`, `--service-media-columns`, `--service-media-rows`, `--service-media-gap`, `--service-media-height`, `--service-media-height-compact`, `--service-media-radius`, `--service-toggle-clearance`; removed `--service-column-gap`. Values changed: `--service-columns` (`--grid-split-6-5-1`), `--service-name-size` (`--font-size-23`, as the homepage), `--service-padding-y`, `--service-row-gap`, `--service-space`, `--service-summary-size`, `--service-summary-width`. Composition: `.section--muted` uses `--color-surface-muted`.
+
 ## 9.3.0 · 2026-12-26
 
 **Added, component:** `--service-syncs-link-color`.

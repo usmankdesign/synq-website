@@ -31,6 +31,11 @@
           "syncs": [
             "custom-development",
             "ux-audit"
+          ],
+          "images": [
+            "img/phone.webp",
+            "img/report.webp",
+            "img/team.webp"
           ]
         },
         {
@@ -53,6 +58,11 @@
           "syncs": [
             "product-design",
             "custom-development"
+          ],
+          "images": [
+            "img/phone.webp",
+            "img/headphones.webp",
+            "img/portrait-beanie.webp"
           ]
         },
         {
@@ -76,6 +86,11 @@
           "syncs": [
             "astro-development",
             "seo-aeo"
+          ],
+          "images": [
+            "img/ledgerly.webp",
+            "img/backpack.webp",
+            "img/portrait-exec.webp"
           ]
         },
         {
@@ -98,6 +113,11 @@
           "syncs": [
             "website-design",
             "brand-identity"
+          ],
+          "images": [
+            "img/headphones.webp",
+            "img/team.webp",
+            "img/phone.webp"
           ]
         },
         {
@@ -121,6 +141,11 @@
           "syncs": [
             "website-design",
             "pitch-deck-design"
+          ],
+          "images": [
+            "img/ledgerly.webp",
+            "img/report.webp",
+            "img/portrait-beanie.webp"
           ]
         },
         {
@@ -143,6 +168,11 @@
           "syncs": [
             "brand-identity",
             "motion-design"
+          ],
+          "images": [
+            "img/report.webp",
+            "img/portrait-exec.webp",
+            "img/ledgerly.webp"
           ]
         }
       ],
@@ -178,6 +208,11 @@
           "syncs": [
             "website-design",
             "conversion-optimisation"
+          ],
+          "images": [
+            "img/backpack.webp",
+            "img/ledgerly.webp",
+            "img/team.webp"
           ]
         },
         {
@@ -201,6 +236,11 @@
           "syncs": [
             "website-design",
             "seo-aeo"
+          ],
+          "images": [
+            "img/ledgerly.webp",
+            "img/report.webp",
+            "img/portrait-exec.webp"
           ]
         },
         {
@@ -225,6 +265,11 @@
           "syncs": [
             "website-design",
             "ai-workflows"
+          ],
+          "images": [
+            "img/team.webp",
+            "img/backpack.webp",
+            "img/phone.webp"
           ]
         },
         {
@@ -249,6 +294,11 @@
           "syncs": [
             "product-design",
             "ai-mvp-cleanup"
+          ],
+          "images": [
+            "img/team.webp",
+            "img/headphones.webp",
+            "img/phone.webp"
           ]
         },
         {
@@ -271,6 +321,11 @@
           "syncs": [
             "product-design",
             "custom-development"
+          ],
+          "images": [
+            "img/report.webp",
+            "img/phone.webp",
+            "img/team.webp"
           ]
         },
         {
@@ -293,6 +348,11 @@
           "syncs": [
             "seo-aeo",
             "astro-development"
+          ],
+          "images": [
+            "img/backpack.webp",
+            "img/report.webp",
+            "img/ledgerly.webp"
           ]
         }
       ],
@@ -328,6 +388,11 @@
           "syncs": [
             "ux-audit",
             "website-design"
+          ],
+          "images": [
+            "img/report.webp",
+            "img/ledgerly.webp",
+            "img/backpack.webp"
           ]
         },
         {
@@ -351,6 +416,11 @@
           "syncs": [
             "website-migrations",
             "astro-development"
+          ],
+          "images": [
+            "img/portrait-exec.webp",
+            "img/report.webp",
+            "img/team.webp"
           ]
         },
         {
@@ -371,6 +441,11 @@
           "syncs": [
             "product-design",
             "conversion-optimisation"
+          ],
+          "images": [
+            "img/phone.webp",
+            "img/portrait-beanie.webp",
+            "img/report.webp"
           ]
         },
         {
@@ -392,6 +467,11 @@
           "syncs": [
             "astro-development",
             "seo-aeo"
+          ],
+          "images": [
+            "img/team.webp",
+            "img/headphones.webp",
+            "img/report.webp"
           ]
         }
       ],
@@ -407,32 +487,14 @@
     "vs-subscription"
   ],
   "hero": {
-    "title": "Design, engineering, growth and AI.",
+    "title": [
+      "Design, engineering, growth",
+      "and AI."
+    ],
     "titleGrey": "All in sync.",
-    "lede": "One senior team runs your brand, product, code and growth as one system, so every launch makes the next one faster."
-  },
-  "ai": {
-    "id": "ai",
-    "name": "AI",
-    "count": "In every practice",
-    "index": "AI interfaces, AI MVP cleanup, answer-engine optimisation and agent workflows your team approves.",
-    "links": [
-      [
-        "product-design",
-        "AI and agent interfaces"
-      ],
-      [
-        "ai-mvp-cleanup",
-        "AI MVP cleanup"
-      ],
-      [
-        "seo-aeo",
-        "SEO and AEO"
-      ],
-      [
-        "ai-workflows",
-        "AI workflows"
-      ]
+    "lede": [
+      "One senior team runs your brand, product, code and growth as one system,",
+      "so every launch makes the next one faster."
     ]
   }
 }

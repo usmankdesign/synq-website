@@ -1,7 +1,7 @@
 ---
 // Section: one page band with the standard vertical rhythm and a centred container.
-// space: default | compact | flush-top | flush-bottom. tone: default | inverse. See design-system/components/composition.md.
-interface Props { as?: string; space?: 'default' | 'compact' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'inverse'; labelledby?: string; id?: string; class?: string; container?: boolean }
+// space: default | compact | flush-top | flush-bottom. tone: default | muted (Mist; cards inside use tone="raised") | inverse. See design-system/components/composition.md.
+interface Props { as?: string; space?: 'default' | 'compact' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'muted' | 'inverse'; labelledby?: string; id?: string; class?: string; container?: boolean }
 const { as: Tag = 'section', space = 'default', tone = 'default', labelledby, id, class: extra, container = true } = Astro.props;
 const cls = ['section', space !== 'default' && `section--${space}`, tone !== 'default' && `section--${tone}`, extra].filter(Boolean).join(' ');
 ---

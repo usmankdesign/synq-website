@@ -707,8 +707,7 @@
 
   /* Service */
   --service-border:var(--color-border-default);
-  --service-column-gap:var(--space-24-44);
-  --service-columns:var(--grid-split-5-6);
+  --service-columns:var(--grid-split-6-5-1);
   --service-deliverable-color:var(--color-text-primary);
   --service-deliverable-gap:var(--space-8-12);
   --service-deliverable-line-height:var(--line-height-1p35);
@@ -719,18 +718,28 @@
   --service-dot-lead-color:var(--color-accent);
   --service-dot-lead-ring:var(--shadow-ring-2);
   --service-dot-size:var(--size-6);
+  --service-focus-radius:var(--radius-8);
+  --service-gap:var(--space-14-24);
+  --service-list-border:var(--color-border-strong);
+  --service-media-columns:minmax(0,1.3fr) minmax(0,1fr);
+  --service-media-gap:var(--space-32-72);
+  --service-media-height:var(--size-280-350);
+  --service-media-height-compact:var(--size-240);
+  --service-media-radius:var(--radius-18);
+  --service-media-rows:minmax(0,1fr) minmax(0,1fr);
   --service-meta-color:var(--color-text-tertiary);
   --service-meta-size:var(--text-body-sm-size);
-  --service-name-letter-spacing:var(--text-heading-3-letter-spacing);
-  --service-name-line-height:var(--text-heading-3-line-height);
-  --service-name-size:var(--text-heading-3-size);
-  --service-padding-y:var(--space-28-40);
-  --service-row-gap:var(--space-20-28);
-  --service-space:var(--space-12-16);
+  --service-name-letter-spacing:var(--letter-spacing-n0p06);
+  --service-name-line-height:var(--line-height-1);
+  --service-name-size:var(--font-size-23);
+  --service-padding-y:var(--space-24-36);
+  --service-row-gap:var(--space-18-28);
+  --service-space:var(--space-10);
   --service-summary-color:var(--color-text-secondary);
-  --service-summary-size:var(--text-body-size);
-  --service-summary-width:var(--measure-md);
+  --service-summary-size:var(--font-size-3);
+  --service-summary-width:var(--measure-lg);
   --service-syncs-link-color:var(--color-text-secondary);
+  --service-toggle-clearance:var(--size-56);
 
   /* Button */
   --button-dot-size:var(--size-8);

@@ -1,30 +1,40 @@
 ---
-// Service: one service row (name, summary, price or timing, tags, deliverables, related services, call to action).
-// See design-system/components/service.md. Wrap rows in <div class="service-list">. Data: src/data/services.json.
-// layout: split (intro beside deliverables, full width) | stacked (intro above deliverables, for a column beside a sticky intro).
-// syncs: related services, linked as "Syncs with": the services that share this one's system.
+// Service: one expandable service row, the homepage services list as a component. See design-system/components/service.md.
+// Collapsed: name, summary, tags and the plus toggle; the whole row opens it. Open: a three-image mosaic beside the
+// deliverables, price or timing, "Syncs with" links and the call to action. Wrap rows in <div class="service-list">,
+// on a Mist section. Behaviour (one open row per list, #id deep links) is in src/scripts/site.ts; without scripts every row is open.
+// Data: src/data/services.json. syncs: related services, linked as "Syncs with". headingLevel: default 3.
 import Tag from './Tag.astro';
-import TextLink from './TextLink.astro';
+import Button from './Button.astro';
 import '../../css/components/service.css';
 interface Related { id: string; name: string }
-interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; meta?: string; cta: string; href?: string }
-interface Props { service: Item; syncs?: Related[]; layout?: 'split' | 'stacked'; headingLevel?: 2 | 3 | 4 }
-const { service: s, syncs = [], layout = 'split', headingLevel = 3 } = Astro.props;
+interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; images?: string[]; meta?: string; cta: string; href?: string }
+interface Props { service: Item; syncs?: Related[]; headingLevel?: 2 | 3 | 4 }
+const { service: s, syncs = [], headingLevel = 3 } = Astro.props;
 const H = `h${headingLevel}`;
-const cls = ['service', layout === 'stacked' && 'service--stacked'].filter(Boolean).join(' ');
 ---
-<article class={cls} id={s.id} aria-labelledby={`${s.id}-h`}>
+<article class="service toggle-host is-open" id={s.id}>
+<div class="service-header">
+<H class="service-name"><button class="service-trigger" type="button" id={`${s.id}-h`} aria-expanded="true" aria-controls={`${s.id}-panel`}>{s.name}</button></H>
 <div class="service-intro">
-<H class="service-name" id={`${s.id}-h`}>{s.name}</H>
 <p class="service-summary">{s.summary}</p>
-{s.meta && <p class="service-meta">{s.meta}</p>}
-{s.tags && s.tags.length > 0 && <ul class="tag-list" aria-label="Tools and focus">{s.tags.map(t => <li><Tag pill tone="muted">{t}</Tag></li>)}</ul>}
+{s.tags && s.tags.length > 0 && <ul class="tag-list" aria-label="Tools and focus">{s.tags.map(t => <li><Tag pill>{t}</Tag></li>)}</ul>}
 </div>
+<span class="toggle toggle--lg service-toggle" aria-hidden="true"><i></i><i></i></span>
+</div>
+<div class="service-panel" id={`${s.id}-panel`} role="region" aria-labelledby={`${s.id}-h`}>
+<div class="service-panel-inner">
+<div class="service-body">
+{s.images && s.images.length > 0 && <div class="service-media" aria-hidden="true">{s.images.slice(0, 3).map(src => <img src={src} alt="" loading="lazy">)}</div>}
 <div class="service-detail">
+{s.meta && <p class="service-meta">{s.meta}</p>}
 <ul class="service-deliverables" aria-label={`What you get with ${s.name.toLowerCase()}`}>{s.deliverables.map(d => <li>{d}</li>)}</ul>
 <div class="service-footer">
 {syncs.length > 0 ? <p class="service-syncs">Syncs with {syncs.map((r, i) => <Fragment>{i > 0 && (i === syncs.length - 1 ? ' and ' : ', ')}<a class="link-inline" href={`#${r.id}`}>{r.name}</a></Fragment>)}</p> : <span></span>}
-<TextLink href={s.href ?? 'intro.html'}>{s.cta}</TextLink>
+<Button href={s.href ?? 'intro.html'} variant="primary" size="sm" dot>{s.cta}</Button>
+</div>
+</div>
+</div>
 </div>
 </div>
 </article>
