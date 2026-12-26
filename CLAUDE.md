@@ -41,5 +41,6 @@ The built site (`dist/`) is also published as a public Claude artifact titled "S
 ## Where things are
 - Tokens: `css/tokens.css` (source), `tokens/tokens.json` and `tokens/synq.tokens.json` (W3C DTCG export, `python3 tools/dtcg.py`)
 - Engineering: `docs/architecture.md`, `docs/deployment.md`
+- Search and content: `docs/search-and-content.md` (page types, metadata, structured data, links), `src/data/search-map.json` (one topic per page), `python3 tools/seo_audit.py`. Every new page follows it and is added to the map
 - Docs: `design-system/README.md`
 - Known exceptions and consolidation candidates: `design-system/governance/exceptions.md`
