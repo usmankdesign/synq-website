@@ -53,4 +53,4 @@ Baseline tag for future work: `approved-2.0.0`.
 1.0.0 applied the same steps to the 24 December homepage redesign by mistake. It is kept under the tag `superseded-dec24-homepage` and must not be used as a baseline.
 
 ## New pages
-A new case study starts from `case-compound.html` and `pages/case-study.css`: replace content only. A new page type gets its own `pages/{name}.css` and reuses components; it must not copy component CSS.
+A new case study is an entry in `src/data/case-studies.json` plus a page that passes it to `<CaseStudy>` (copy `src/pages/case-workwize.astro`), with photos in `img/` (no subfolders: the build resizes flat names only). Add the page to `PAGES` in `tools/a11y.py`, `image_plan.py`, `perf.py` and `sweep.py`, then rerun `image_plan.py`. Client quotes are verbatim excerpts. A new page type gets its own `pages/{name}.css` and reuses components; it must not copy component CSS.

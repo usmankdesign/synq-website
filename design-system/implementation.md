@@ -9,8 +9,10 @@ src/
   components/           Astro components: TopBar, SiteHeader, MobileNav, SiteFooter, PageHeader,
                         Cta, TrustStrip, ProjectCard, Button, TextLink, Eyebrow, SectionHead,
                         Card, Tag, Icon
-  pages/                index, work, intro, contact, case-compound (.astro)
+  pages/                index, work, intro, contact, case-compound,
+                        case-workwize, case-ai-penguin (.astro)
   icons/                the icon set: one SVG per icon, rendered by <Icon name="...">
+  data/case-studies.json  the full case studies, rendered by <CaseStudy>
   data/projects.json    the case studies shown on Work and under "More work"
 css/
   tokens.css            all design tokens (source of truth)

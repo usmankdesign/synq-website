@@ -1,0 +1,113 @@
+---
+// A full case study page: header with details, cover, results, story with "On this page", quote, more work and CTA.
+// Data: src/data/case-studies.json. Styles: css/pages/case-study.css. See design-system/components/case-study.md.
+import Page from '../layouts/Page.astro';
+import Cta from './Cta.astro';
+import PageHeader from './PageHeader.astro';
+import ProjectCard from './ProjectCard.astro';
+import projects from '../data/projects.json';
+import '../../css/pages/case-study.css';
+interface Shot { src: string; alt: string }
+interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; pair?: Shot[]; figure?: Shot & { caption: string } }
+interface Props { study: {
+  slug: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
+  title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
+  cover: Shot & { width: number; height: number }; stats: { value: string; unit?: string; label: string }[];
+  overview: { lead: string; body: string }; sections: Section[];
+  results: { title: string; rows: string[][]; body: string; quote: { text: string; name: string; initials: string; role: string } };
+  more: number[] } }
+const { study: s } = Astro.props;
+const url = `https://synq.design/${s.slug}`;
+const toc = [['overview', 'Overview'], ...s.sections.map(x => [x.id, x.label]), ['results', 'Results']];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', '@id': `${url}#case`, url, headline: s.title, description: s.seo.description, inLanguage: 'en',
+      image: `https://synq.design/${s.cover.src}`, about: { '@type': 'Organization', name: s.client, ...(s.live ? { url: s.live } : {}) },
+      keywords: s.services.join(', '), isPartOf: { '@id': 'https://synq.design/#site' }, author: { '@id': 'https://synq.design/#org' }, publisher: { '@id': 'https://synq.design/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://synq.design/work' },
+      { '@type': 'ListItem', position: 3, name: s.client, item: url } ] },
+  ],
+};
+---
+<Page current="work" currentAria={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{s.seo.title}</title>
+<meta name="claude:search" content={s.seo.summary}>
+<meta name="description" content={s.seo.description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={s.seo.title}>
+<meta property="og:description" content={s.seo.description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+<PageHeader class="csh" labelledby="cs-h">
+<ol class="crumb" aria-label="Breadcrumb"><li><a href="work.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
+<div class="g">
+<div>
+<h1 class="page-header-title" id="cs-h">{s.title}</h1>
+<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ul class="chp tag-list" aria-label="Services">{s.services.map(x => <li class="tag tag--lg tag--muted">{x}</li>)}</ul></div>
+</div>
+<div class="mpn"><dl class="meta">
+{s.details.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+</dl>{s.live && <a class="button button--primary" href={s.live} target="_blank" rel="noopener">See live website<span class="status-dot" aria-hidden="true"></span></a>}</div>
+</div>
+</PageHeader>
+
+<section aria-label="Project cover"><div class="container">
+<figure class="cov"><div class="f"><img id="covimg" src={s.cover.src} alt={s.cover.alt} width={s.cover.width} height={s.cover.height}></div></figure>
+<ul class="res" aria-label="Results">
+{s.stats.map((x, i) => <li class:list={['card', i === 0 && 'card--inverse card--highlight']}><strong>{x.value}{x.unit && <i>{x.unit}</i>}</strong><span>{x.label}</span></li>)}
+</ul>
+</div></section>
+
+<section class="st" aria-label="Case study"><div class="container"><div class="g">
+<nav aria-label="On this page"><ul class="toc" id="toc">
+{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+</ul></nav>
+<div>
+<article class="blk" id="overview"><p class="eyebrow">Overview</p>
+<p class="lead">{s.overview.lead}</p>
+<p>{s.overview.body}</p>
+</article>
+
+{s.sections.map(x => <article class="blk" id={x.id}><p class="eyebrow">{x.label}</p>
+<h2>{x.title}</h2>
+{x.body.map(p => <p>{p}</p>)}
+{x.swatches && <div class="sw" role="group" aria-label="Brand colors">{x.swatches.map(([name, hex, ink]) => <span style={`background:${hex};color:${ink}`}>{name}<br>{hex.toUpperCase()}</span>)}</div>}
+{x.points && <ul class="pts">{x.points.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ul>}
+{x.pair && <div class="duo">{x.pair.map(i => <div class="f"><img src={i.src} alt={i.alt}></div>)}</div>}
+{x.figure && <figure class="fig"><div class="f"><img src={x.figure.src} alt={x.figure.alt}></div><figcaption>{x.figure.caption}</figcaption></figure>}
+</article>)}
+
+<article class="blk" id="results"><p class="eyebrow">Results</p>
+<h2>{s.results.title}</h2>
+<dl class="rr">
+{s.results.rows.map(([v, l]) => <div><dt>{v}</dt><dd>{l}</dd></div>)}
+</dl>
+<p>{s.results.body}</p>
+<figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{s.results.quote.text}</blockquote>
+<figcaption><span class="av" aria-hidden="true">{s.results.quote.initials}</span><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>
+</article>
+</div>
+</div></div></section>
+
+<section class="mw" aria-labelledby="mw-h"><div class="container">
+<div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="work.html">See all work<span class="status-dot" aria-hidden="true"></span></a></div>
+<ul class="project-list">{s.more.map(i => <ProjectCard project={projects[i]} />)}</ul>
+</div></section>
+<Cta />
+<script>import '../scripts/pages/case-study.ts';</script>
+</Page>

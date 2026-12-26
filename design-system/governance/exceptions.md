@@ -125,12 +125,19 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 |---|---|---|
 | Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
 
+## 9.10.0 additions
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Work and "More work" cards for Workwize and AI Penguin show real project images; AI Penguin's year reads 2024–2025 | The cards now open full case studies | Work and case-compound pages, those two cards only |
+| Homepage links for the two projects read "Read the case study" and open the new pages | The case studies now exist | Homepage, those two links only |
+
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
+| Case study markup | `pages/case-compound.astro` | Move it onto `<CaseStudy>` once Compound's placeholder details and quote are confirmed |
 | Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.
+The Compound case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.
