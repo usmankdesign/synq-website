@@ -1,19 +1,22 @@
-/* Services page: index cards, practice sections of Service rows, engagements, process steps, work and FAQ.
-   Page CSS only lays out components; the rows, cards, Q&A and contact card come from the system. */
+/* Services page: hero, the four-part index (three practices and the AI that runs through them), one section per
+   practice (headline, then a sticky column of its services and real proof beside stacked Service rows), FAQ.
+   Below 900px the practice nav hides: the index at the top already lists every service. Page CSS only lays out components. */
 @layer pages {
-.services-title{max-width:var(--measure-title-lg);text-wrap:balance}
-.services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
+.services-header{--page-header-lede-width:var(--measure-2xl)}
+.services-title{text-wrap:balance}
+.services-title span{display:block;color:var(--color-text-disabled)}
+.services-index{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16)}
 .services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
 .services-practice{scroll-margin-top:var(--offset-96)}
-.services-engagements{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
-.services-steps{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12-16);margin:0;padding:0;list-style:none}
-.services-step-card{height:100%;box-sizing:border-box}
+.services-practice-layout{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
+.services-practice-aside{position:sticky;top:var(--offset-96)}
 .services-faq{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
 .services-faq-aside{position:sticky;top:var(--offset-96)}
-@media (max-width:1080px){.services-steps{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:1080px){.services-index{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:900px){
-  .services-index,.services-engagements,.services-faq{grid-template-columns:1fr}
-  .services-faq-aside{position:static}
+  .services-practice-layout,.services-faq{grid-template-columns:1fr}
+  .services-practice-aside,.services-faq-aside{position:static}
+  .services-practice-nav{display:none}
 }
-@media (max-width:620px){.services-steps{grid-template-columns:1fr}}
+@media (max-width:620px){.services-index{grid-template-columns:1fr}}
 }

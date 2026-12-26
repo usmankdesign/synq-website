@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.3.0 · 2026-12-26
+
+**Added, component:** `--service-syncs-link-color`.
+
 ## 9.2.0 · 2026-12-26
 
 **Added, component:** `--contact-card-*` (22 tokens: avatar, LinkedIn badge, title, text and actions) and `--service-*` (25 tokens: columns, row spacing, name, summary, deliverables, dots, meta, border). All alias existing semantic and primitive tokens; no new primitives.

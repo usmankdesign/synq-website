@@ -1,13 +1,17 @@
 # Service
 One service as a row: name, summary and stack tags on the left; deliverables, price or timing and the call to action on the right. Rows sit in `.service-list`, divided by hairlines, the same language as the homepage services list when a row is open.
 
-**Markup** `<div class="service-list"><Service service={...} /></div>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); footer service links point at it.
+**Markup** `<div class="service-list"><Service service={...} syncs={[{ id, name }]} layout="stacked" /></div>`. Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `syncs`, optional `meta` and `href`, `cta`). The `id` is the deep link (`/services#webflow-development`); footer service links point at it.
+
+**Layouts** `split` (default): intro beside deliverables, for a full-width list. `stacked` (`.service--stacked`): intro above deliverables, for rows in a column beside a sticky practice intro.
+
+**Syncs with** two related services that share this one's system, linked in the row footer. It is the Synq idea in one line, and internal links for search.
 
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; the first deliverable is the lead outcome and carries the yellow dot. `meta` only for a real price or timeline.
 
-**Layout** two columns (`--service-columns`) down to 900px, then one; deliverables in two columns down to 480px.
+**Responsive** split rows are two columns (`--service-columns`) down to 900px, then one; deliverables are two columns down to 480px.
 
-**Tokens** `--service-columns`, `--service-padding-y`, `--service-name-size`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-border`.
+**Tokens** `--service-columns`, `--service-padding-y`, `--service-name-size`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-meta-*`, `--service-syncs-link-color`, `--service-border`.
 
 **Accessibility** Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").
 

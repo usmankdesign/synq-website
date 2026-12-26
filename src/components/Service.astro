@@ -1,22 +1,30 @@
 ---
-// Service: one service row (name, summary, tags, deliverables, price or timing, call to action). See design-system/components/service.md.
-// Wrap rows in <div class="service-list">. Data: src/data/services.json. headingLevel: the name's level (default 3).
+// Service: one service row (name, summary, price or timing, tags, deliverables, related services, call to action).
+// See design-system/components/service.md. Wrap rows in <div class="service-list">. Data: src/data/services.json.
+// layout: split (intro beside deliverables, full width) | stacked (intro above deliverables, for a column beside a sticky intro).
+// syncs: related services, linked as "Syncs with": the services that share this one's system.
 import Tag from './Tag.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/service.css';
+interface Related { id: string; name: string }
 interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; meta?: string; cta: string; href?: string }
-interface Props { service: Item; headingLevel?: 2 | 3 | 4 }
-const { service: s, headingLevel = 3 } = Astro.props;
+interface Props { service: Item; syncs?: Related[]; layout?: 'split' | 'stacked'; headingLevel?: 2 | 3 | 4 }
+const { service: s, syncs = [], layout = 'split', headingLevel = 3 } = Astro.props;
 const H = `h${headingLevel}`;
+const cls = ['service', layout === 'stacked' && 'service--stacked'].filter(Boolean).join(' ');
 ---
-<article class="service" id={s.id} aria-labelledby={`${s.id}-h`}>
+<article class={cls} id={s.id} aria-labelledby={`${s.id}-h`}>
 <div class="service-intro">
 <H class="service-name" id={`${s.id}-h`}>{s.name}</H>
 <p class="service-summary">{s.summary}</p>
+{s.meta && <p class="service-meta">{s.meta}</p>}
 {s.tags && s.tags.length > 0 && <ul class="tag-list" aria-label="Tools and focus">{s.tags.map(t => <li><Tag pill tone="muted">{t}</Tag></li>)}</ul>}
 </div>
 <div class="service-detail">
 <ul class="service-deliverables" aria-label={`What you get with ${s.name.toLowerCase()}`}>{s.deliverables.map(d => <li>{d}</li>)}</ul>
-<div class="service-footer">{s.meta ? <p class="service-meta">{s.meta}</p> : <span></span>}<TextLink href={s.href ?? 'intro.html'}>{s.cta}</TextLink></div>
+<div class="service-footer">
+{syncs.length > 0 ? <p class="service-syncs">Syncs with {syncs.map((r, i) => <Fragment>{i > 0 && (i === syncs.length - 1 ? ' and ' : ', ')}<a class="link-inline" href={`#${r.id}`}>{r.name}</a></Fragment>)}</p> : <span></span>}
+<TextLink href={s.href ?? 'intro.html'}>{s.cta}</TextLink>
+</div>
 </div>
 </article>

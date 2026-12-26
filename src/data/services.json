@@ -27,7 +27,11 @@
             "Clickable MVP prototypes",
             "Usability testing and iteration"
           ],
-          "cta": "Plan your product work"
+          "cta": "Plan your product work",
+          "syncs": [
+            "custom-development",
+            "ux-audit"
+          ]
         },
         {
           "id": "mobile-app-design",
@@ -45,7 +49,11 @@
             "App store screenshots",
             "Front-end build with your team"
           ],
-          "cta": "Plan your app"
+          "cta": "Plan your app",
+          "syncs": [
+            "product-design",
+            "custom-development"
+          ]
         },
         {
           "id": "website-design",
@@ -64,7 +72,11 @@
             "Landing pages and launch sites",
             "Live previews, not static mockups"
           ],
-          "cta": "Plan your website"
+          "cta": "Plan your website",
+          "syncs": [
+            "astro-development",
+            "seo-aeo"
+          ]
         },
         {
           "id": "motion-design",
@@ -82,7 +94,11 @@
             "Explainers",
             "Reduced-motion versions"
           ],
-          "cta": "Plan your motion work"
+          "cta": "Plan your motion work",
+          "syncs": [
+            "website-design",
+            "brand-identity"
+          ]
         },
         {
           "id": "brand-identity",
@@ -101,7 +117,11 @@
             "Social and launch assets",
             "Brand refresh in a two-week sprint"
           ],
-          "cta": "Plan your brand project"
+          "cta": "Plan your brand project",
+          "syncs": [
+            "website-design",
+            "pitch-deck-design"
+          ]
         },
         {
           "id": "pitch-deck-design",
@@ -119,9 +139,14 @@
             "Product graphics and charts",
             "Editable presentation templates"
           ],
-          "cta": "Plan your deck"
+          "cta": "Plan your deck",
+          "syncs": [
+            "brand-identity",
+            "motion-design"
+          ]
         }
-      ]
+      ],
+      "proof": "Workwize"
     },
     {
       "id": "development",
@@ -149,7 +174,11 @@
             "Handover your team can run"
           ],
           "cta": "Plan your Framer site",
-          "meta": "Full sites from $24,000, in four to six weeks"
+          "meta": "Full sites from $24,000, in four to six weeks",
+          "syncs": [
+            "website-design",
+            "conversion-optimisation"
+          ]
         },
         {
           "id": "webflow-development",
@@ -168,7 +197,11 @@
             "Handover docs your team can run"
           ],
           "cta": "Plan your Webflow site",
-          "meta": "Full sites from $24,000, in four to six weeks"
+          "meta": "Full sites from $24,000, in four to six weeks",
+          "syncs": [
+            "website-design",
+            "seo-aeo"
+          ]
         },
         {
           "id": "astro-development",
@@ -188,7 +221,11 @@
             "Handover docs your team can run"
           ],
           "cta": "Plan your Astro site",
-          "meta": "Full sites from $24,000, in four to six weeks"
+          "meta": "Full sites from $24,000, in four to six weeks",
+          "syncs": [
+            "website-design",
+            "ai-workflows"
+          ]
         },
         {
           "id": "custom-development",
@@ -208,7 +245,11 @@
             "CMS and API integrations",
             "Weekly releases to a preview URL"
           ],
-          "cta": "Plan your build"
+          "cta": "Plan your build",
+          "syncs": [
+            "product-design",
+            "ai-mvp-cleanup"
+          ]
         },
         {
           "id": "ai-mvp-cleanup",
@@ -226,7 +267,11 @@
             "Code in your own repository",
             "Docs your team can run"
           ],
-          "cta": "Plan your cleanup"
+          "cta": "Plan your cleanup",
+          "syncs": [
+            "product-design",
+            "custom-development"
+          ]
         },
         {
           "id": "website-migrations",
@@ -244,9 +289,14 @@
             "Search parity check before launch",
             "Monitoring after launch"
           ],
-          "cta": "Plan your migration"
+          "cta": "Plan your migration",
+          "syncs": [
+            "seo-aeo",
+            "astro-development"
+          ]
         }
-      ]
+      ],
+      "proof": "Compound Real Estate Bonds"
     },
     {
       "id": "growth",
@@ -274,7 +324,11 @@
             "Winning versions shipped",
             "Results log"
           ],
-          "cta": "Plan your conversion work"
+          "cta": "Plan your conversion work",
+          "syncs": [
+            "ux-audit",
+            "website-design"
+          ]
         },
         {
           "id": "seo-aeo",
@@ -293,7 +347,11 @@
             "Fixes shipped to the live site",
             "Monthly visibility report"
           ],
-          "cta": "Plan your search work"
+          "cta": "Plan your search work",
+          "syncs": [
+            "website-migrations",
+            "astro-development"
+          ]
         },
         {
           "id": "ux-audit",
@@ -309,7 +367,11 @@
             "One redesigned screen",
             "Plan for the next sprint"
           ],
-          "cta": "Book a UX audit"
+          "cta": "Book a UX audit",
+          "syncs": [
+            "product-design",
+            "conversion-optimisation"
+          ]
         },
         {
           "id": "ai-workflows",
@@ -326,53 +388,14 @@
             "A pilot on real work",
             "Handover and training"
           ],
-          "cta": "Plan your workflows"
+          "cta": "Plan your workflows",
+          "syncs": [
+            "astro-development",
+            "seo-aeo"
+          ]
         }
-      ]
-    }
-  ],
-  "engagements": [
-    {
-      "id": "launch-sprint",
-      "name": "Launch Sprint",
-      "price": "From $9,500",
-      "term": "Two weeks, fixed scope",
-      "summary": "One thing that matters now, shipped as working code: a landing page, a brand refresh or a clickable MVP prototype.",
-      "minPrice": 9500
-    },
-    {
-      "id": "website-build",
-      "name": "Website Build",
-      "price": "From $24,000",
-      "term": "Four to six weeks",
-      "summary": "Strategy, design and a production build of your full marketing website, with SEO and AI search built in.",
-      "minPrice": 24000
-    },
-    {
-      "id": "partner",
-      "name": "Partner",
-      "price": "$14,000 a month",
-      "term": "Month to month",
-      "summary": "A senior designer and a design engineer on two parallel workstreams, with weekly releases for brand, product and web.",
-      "minPrice": 14000
-    }
-  ],
-  "steps": [
-    {
-      "name": "Intro call",
-      "text": "Thirty minutes on what you're shipping next and when. No deck needed."
-    },
-    {
-      "name": "Scope in 48 hours",
-      "text": "A written scope, a timeline and a fixed price within 48 hours of the call."
-    },
-    {
-      "name": "Live preview in 10 days",
-      "text": "Work usually starts within a week, and the first deploy to a live preview URL lands within 10 working days."
-    },
-    {
-      "name": "Weekly releases",
-      "text": "An async update and a Friday preview link every week. The repository, Figma files and docs are yours from day one."
+      ],
+      "proof": "AI Penguin"
     }
   ],
   "faq": [
@@ -382,5 +405,34 @@
     "stack",
     "ownership",
     "vs-subscription"
-  ]
+  ],
+  "hero": {
+    "title": "Design, engineering, growth and AI.",
+    "titleGrey": "All in sync.",
+    "lede": "One senior team runs your brand, product, code and growth as one system, so every launch makes the next one faster."
+  },
+  "ai": {
+    "id": "ai",
+    "name": "AI",
+    "count": "In every practice",
+    "index": "AI interfaces, AI MVP cleanup, answer-engine optimisation and agent workflows your team approves.",
+    "links": [
+      [
+        "product-design",
+        "AI and agent interfaces"
+      ],
+      [
+        "ai-mvp-cleanup",
+        "AI MVP cleanup"
+      ],
+      [
+        "seo-aeo",
+        "SEO and AEO"
+      ],
+      [
+        "ai-workflows",
+        "AI workflows"
+      ]
+    ]
+  }
 }

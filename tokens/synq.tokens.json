@@ -7269,6 +7269,16 @@
      "name": "--service-summary-width"
     }
    }
+  },
+  "syncs-link-color": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--service-syncs-link-color"
+    }
+   }
   }
  },
  "button": {

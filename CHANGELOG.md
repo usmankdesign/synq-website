@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.3.0 · 2026-12-26
+
+The services page carries the Synq positioning: design, engineering, growth and AI kept in sync by one senior team.
+
+- **Hero:** "Design, engineering, growth and AI." with "All in sync." in grey, the site's headline device. The sub text is two lines from 768px up (the page widens the page header's lede measure to `--measure-2xl`).
+- **Index:** four parts. The three practices, plus AI, which runs through them (AI and agent interfaces, AI MVP cleanup, SEO and AEO, AI workflows).
+- **Practice sections rebuilt:** the full-width headline, then a sticky column beside the rows with the practice's services and one real result: Workwize $13M Series A for Design, Compound Real Estate Bonds +58% investors for Development, AI Penguin +50% engagement for Growth. Rows use the new stacked Service layout, and each row links the two services it syncs with.
+- **Removed:** the Ways to work, Process and Work sections. Pricing stays in the FAQ answers and on the website rows.
+- **Component:** Service gains `layout="stacked"` and `syncs` ("Syncs with" links), with a `--service-syncs-link-color` token.
+- Meta, Open Graph, JSON-LD and `llms.txt` carry the positioning. Approved pages are unchanged.
+
 ## 9.2.0 · 2026-12-26
 
 Synq now offers design, build and growth services. A services page, built from the design system.

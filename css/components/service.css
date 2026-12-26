@@ -5,6 +5,8 @@
      <div class="service-detail"><ul class="service-deliverables"><li>...</li></ul>
        <div class="service-footer"><p class="service-meta">From $24,000</p><a class="link">Plan your website</a></div></div>
    </article></div>
+   .service--stacked: intro above deliverables, for rows in a column beside a sticky practice intro.
+   .service-syncs: "Syncs with" links to related services on the same page.
    The first deliverable carries the yellow dot: it is the lead outcome. */
 @layer components {
 .service-list{border-top:var(--border-width-thin) solid var(--service-border)}
@@ -19,6 +21,10 @@
 .service-deliverables li:first-child::before{background:var(--service-dot-lead-color);box-shadow:var(--service-dot-lead-ring)}
 .service-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--service-space)}
 .service-meta{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
+.service-syncs{margin:0;font-size:var(--service-meta-size);color:var(--service-meta-color)}
+.service-syncs a{color:var(--service-syncs-link-color)}
+.service-syncs a:hover{color:var(--color-link-hover)}
+.service--stacked{grid-template-columns:1fr}
 @media (max-width:900px){.service{grid-template-columns:1fr}}
 @media (max-width:480px){.service-deliverables{grid-template-columns:1fr}}
 }

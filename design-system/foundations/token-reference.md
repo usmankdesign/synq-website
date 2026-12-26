@@ -866,6 +866,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-summary-color` | `var(--color-text-secondary)` |
 | `--service-summary-size` | `var(--text-body-size)` |
 | `--service-summary-width` | `var(--measure-md)` |
+| `--service-syncs-link-color` | `var(--color-text-secondary)` |
 
 ### Button
 
