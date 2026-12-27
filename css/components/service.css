@@ -12,7 +12,9 @@
      <div class="service-stage"><figure class="service-stage-item is-active"><img><figcaption>Brand identity</figcaption></figure>...</div>
    </div>
    Rows collapse only once the script marks the showcase .is-ready; closed panels are inert. The first deliverable
-   carries the yellow dot: it is the lead outcome. */
+   carries the yellow dot: it is the lead outcome.
+   service-showcase--wide (homepage): a full-width list on hairlines with large numbers and names. The open row is an
+   image beside .service-content: summary, .service-points (bulleted list) and a link at the foot. No stage. */
 @layer components {
 .service-showcase{display:grid;grid-template-columns:var(--service-showcase-columns);column-gap:var(--space-grid-column-gap);align-items:start}
 .service-list{background:var(--service-list-bg);border-radius:var(--service-list-radius);overflow:hidden}
@@ -50,12 +52,31 @@
 .service-stage-item.is-active{opacity:var(--opacity-1);visibility:visible;transition:opacity var(--motion-slow) var(--motion-ease)}
 .service-stage-item img{display:block;width:100%;height:var(--service-stage-height);object-fit:cover;border-radius:var(--service-stage-radius)}
 .service-stage-item figcaption{font-size:var(--service-meta-size);color:var(--service-meta-color)}
+/* wide: the homepage's services */
+.service-showcase--wide{--service-list-bg:transparent;--service-list-radius:0;--service-padding-x:0;--service-padding-y:var(--space-24-32);--service-number-width:var(--service-wide-number-width);--service-number-size:var(--service-wide-name-size);--service-name-size:var(--service-wide-name-size);--service-name-line-height:var(--service-wide-name-line-height);--service-name-letter-spacing:var(--service-wide-name-letter-spacing);grid-template-columns:minmax(0,1fr)}
+.service-showcase--wide .service-list{border-block:var(--border-width-thin) solid var(--service-border);overflow:visible}
+.service-showcase--wide .service-number{color:inherit;line-height:var(--service-name-line-height);letter-spacing:var(--service-name-letter-spacing)}
+.service-showcase--wide .service-trigger:focus-visible{border-radius:var(--radius-8)}
+.service-showcase--wide .service-body{display:grid;grid-template-columns:var(--grid-cols-2);column-gap:var(--space-grid-column-gap);align-items:stretch;padding:0 0 var(--service-padding-y)}
+.service-showcase--wide .service-image{display:block;width:100%;height:var(--service-wide-image-height);object-fit:cover;border-radius:var(--service-stage-radius)}
+.service-content{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-16-24)}
+.service-content>.link{margin-top:auto}
+.service-showcase--wide .service-summary{font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-primary)}
+.service-points{display:grid;gap:var(--space-8);margin:0;padding:0;list-style:none}
+.service-points li{display:flex;align-items:baseline;gap:var(--space-12);font-size:var(--service-deliverable-size);line-height:var(--service-deliverable-line-height);color:var(--color-text-secondary)}
+.service-points li::before{content:"";flex:none;width:var(--service-dot-size);height:var(--service-dot-size);border-radius:var(--radius-round);background:currentColor;transform:translateY(calc(var(--service-dot-size) / -3))}
 @media (max-width:900px){
   .service-showcase{grid-template-columns:1fr}
   .service-stage{display:none}
   .service-body{padding-left:var(--service-padding-x)}
   .service-image{display:block;width:100%;height:var(--service-image-height);object-fit:cover;border-radius:var(--service-image-radius)}
 }
+@media (max-width:760px){
+  .service-showcase--wide{--service-number-width:var(--service-wide-number-width-compact)}
+  .service-showcase--wide .service-body{grid-template-columns:minmax(0,1fr);row-gap:var(--space-24)}
+  .service-showcase--wide .service-image{height:var(--service-image-height)}
+}
 @media (max-width:480px){.service-deliverables{grid-template-columns:1fr}}
+@media (max-width:360px){.service-showcase--wide{--service-number-width:var(--size-32);--service-number-size:var(--text-heading-4-size);--service-name-size:var(--text-heading-4-size);--service-name-line-height:var(--text-heading-4-line-height);--service-name-letter-spacing:var(--text-heading-4-letter-spacing)}}
 @media (prefers-reduced-motion:reduce){.service-name,.service-panel,.service-body,.service-stage-item{transition:none}}
 }

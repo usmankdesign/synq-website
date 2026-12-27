@@ -32,7 +32,7 @@ def run(site):
         # a #svc-* deep link opens its service row (older builds also did this from footer links with data-svc)
         c=b.new_context(viewport={'width':1440,'height':900});c.route('**/*',local_only);pg=c.new_page()
         pg.on('pageerror',lambda e:errs.append('index#svc: '+str(e)));pg.goto(url(site,'index.html')+'#svc-product');pg.wait_for_timeout(1500)
-        R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open').length")
+        R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open,#services .service.is-open').length")
         c.close()
         c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
         R['work:filter']=pg.evaluate("[...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length");c.close()

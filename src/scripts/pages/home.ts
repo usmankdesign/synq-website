@@ -6,7 +6,6 @@
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
  *   counts   count-up stats (#cst3)
- *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
@@ -154,40 +153,6 @@ if (!RM) {
       });
     }, { threshold: .5 });
     io.observe(w);
-  }
-}
-
-// service rows
-{
-  const list = byId('sl');
-  if (list) {
-    const rows = $$('.si', list);
-    const set = (x: HTMLElement | null) => rows.forEach(i => {
-      const o = i === x;
-      i.classList.toggle('is-open', o);
-      i.setAttribute('aria-expanded', String(o));
-    });
-    rows.forEach(i => {
-      i.addEventListener('click', e => {
-        if (e.target instanceof Element && e.target.closest('a')) return;
-        set(i.classList.contains('is-open') ? null : i);
-      });
-      i.addEventListener('keydown', e => {
-        if (e.target !== i) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(i.classList.contains('is-open') ? null : i); }
-      });
-    });
-    const go = (id: string) => {
-      const r = byId(id);
-      if (!r) return;
-      set(r);
-      requestAnimationFrame(() => {
-        const y = r.getBoundingClientRect().top + scrollY - 90;
-        scrollTo({ top: y, behavior: reducedMotion() ? 'auto' : 'smooth' });
-      });
-      history.replaceState(null, '', '#' + id);
-    };
-    if (/^#svc-/.test(location.hash)) setTimeout(() => go(location.hash.slice(1)), 300);
   }
 }
 

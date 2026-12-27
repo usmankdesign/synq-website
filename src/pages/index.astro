@@ -1,15 +1,22 @@
 ---
 import ContactCard from '../components/ContactCard.astro';
 import Avatar from '../components/Avatar.astro';
+import ReviewCard from '../components/ReviewCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
 import TeamReel from '../components/TeamReel.astro';
+import ServiceShowcase from '../components/ServiceShowcase.astro';
+import caseStudies from '../data/case-studies.json';
+import { homeServices } from '../data/home-services';
 import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import '../../css/pages/home.css';
 const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id); if (!r) throw new Error(`Unknown review: ${id}`); return r; };
+// project dates come from the case study, so the card and the page never disagree
+const years = (id: string) => { const c = [caseStudies.compound, caseStudies.workwize, caseStudies.aiPenguin].find(x => x.slug === `projects/${id}`); if (!c) throw new Error(`Unknown case study: ${id}`); return c.years.replace(' to ', '–'); };
+const services = homeServices();
 ---
 <Page home>
 <Fragment slot="head">
@@ -106,21 +113,21 @@ const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id
 <div class="cases">
 <article class="case card card--flush reveal">
 <a class="media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ledgerly.webp" alt="" width="1200" height="800" loading="lazy"><span class="media-logo"><img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></span></a>
-<div class="body"><div class="meta"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span><span class="tag">Webflow</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span><span class="tag">Webflow</span></div><span class="yr">{years('compound')}</span></div>
 <h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, product marketing site and design system so a regulated investment product reads as simple, credible and easy to start.</p><a class="rd link" href="projects/compound.html">Read the case study</a>
-<div class="out"><div class="ob"><span class="v">+58%</span><small>Outcome</small><p>more investors after launch</p></div></div></div>
+<div class="out"><ReviewCard review={review('compound')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
 <a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/backpack.webp" alt="" width="1200" height="960" loading="lazy"><span class="media-logo"><img src="img/logos/workwize.svg" alt="Workwize"></span></a>
-<div class="body"><div class="meta"><b>Workwize</b><span class="tag tag--soft">Series A</span><span class="tag">HR tech</span><span class="tag">B2B</span><span class="tag">SaaS</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">Series A</span><span class="tag">HR tech</span><span class="tag">B2B</span><span class="tag">SaaS</span></div><span class="yr">{years('workwize')}</span></div>
 <h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A sharper position, a new identity and a website and deck system that helped a fast-growing HR tech team tell one story to customers and investors.</p><a class="rd link" href="projects/workwize.html">Read the case study</a>
-<div class="out"><div class="ob"><span class="v">$13M</span><small>Outcome</small><p>Series A raised</p></div></div></div>
+<div class="out"><ReviewCard review={review('workwize')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
 <a class="media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/report.webp" alt="" width="800" height="1200" loading="lazy"><span class="media-logo"><img src="img/logos/aipenguin.svg" alt="AI Penguin"></span></a>
-<div class="body"><div class="meta"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Consulting</span><span class="tag">Portugal</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Consulting</span><span class="tag">Portugal</span></div><span class="yr">{years('ai-penguin')}</span></div>
 <h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">We clarified what AI Penguin sells and to whom, then designed an identity and site that turns curious visitors into qualified conversations.</p><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
-<div class="out"><div class="ob"><span class="v">+50%</span><small>Outcome</small><p>engagement after relaunch</p></div></div></div>
+<div class="out"><ReviewCard review={review('ai-penguin')} panel /></div></div>
 </article>
 </div>
 <div class="more reveal"><span>Also Spintr, Artisting, 89transfers, DBtune and ASCA Technologies.</span><a class="button" href="work.html">See all work</a></div>
@@ -130,12 +137,7 @@ const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id
 <section class="svc" id="services" aria-labelledby="sv-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How we help</p>
 <div class="hd section-head section-head--split reveal"><h2 class="section-title" id="sv-h">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team. Astro and Next.js sites your team can run in Claude, with agent workflows you approve.</p></div>
-<ul class="sl" id="sl">
-<li class="si toggle-host" id="svc-brand" tabindex="0" aria-expanded="false" data-img="0"><h3>Brand</h3><div><p>Positioning, identity and a token-based system that product and marketing both use from week one.</p><ul class="tag-list"><li class="tag tag--pill">Positioning</li><li class="tag tag--pill">Identity</li><li class="tag tag--pill">Guidelines</li><li class="tag tag--pill">Pitch decks</li></ul></div><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span><div class="sx"><div class="sxo"><div class="sxi"><div class="col" aria-hidden="true"><img src="img/ledgerly.webp" alt="" loading="lazy"><img src="img/report.webp" alt="" loading="lazy"><img src="img/portrait-beanie.webp" alt="" loading="lazy"></div><div class="sxc"><ul class="bl"><li>Positioning and messaging</li><li>Logo and visual identity</li><li>Token-based brand system</li><li>Guidelines and templates</li><li>Pitch decks and investor collateral</li><li>Social and launch assets</li></ul><a class="button button--primary button--sm" href="#contact">Plan your brand project</a></div></div></div></div></li>
-<li class="si toggle-host" id="svc-product" tabindex="0" aria-expanded="false" data-img="1"><h3>Product</h3><div><p>Onboarding, dashboards and AI interfaces that are simple to use and straightforward to build.</p><ul class="tag-list"><li class="tag tag--pill">Web apps</li><li class="tag tag--pill">Dashboards</li><li class="tag tag--pill">AI UX</li><li class="tag tag--pill">Design systems</li></ul></div><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span><div class="sx"><div class="sxo"><div class="sxi"><div class="col" aria-hidden="true"><img src="img/phone.webp" alt="" loading="lazy"><img src="img/team.webp" alt="" loading="lazy"><img src="img/report.webp" alt="" loading="lazy"></div><div class="sxc"><ul class="bl"><li>Onboarding and activation flows</li><li>Dashboards and data-heavy UI</li><li>AI and agent interfaces</li><li>Mobile and responsive apps</li><li>Design systems in Figma and code</li><li>Usability testing and iteration</li></ul><a class="button button--primary button--sm" href="#contact">Plan your product work</a></div></div></div></div></li>
-<li class="si toggle-host" id="svc-engineering" tabindex="0" aria-expanded="false" data-img="2"><h3>Engineering</h3><div><p>From Figma to production inside your repository, with components your team keeps building on.</p><ul class="tag-list"><li class="tag tag--pill">React</li><li class="tag tag--pill">Next.js</li><li class="tag tag--pill">TypeScript</li><li class="tag tag--pill">Storybook</li></ul></div><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span><div class="sx"><div class="sxo"><div class="sxi"><div class="col" aria-hidden="true"><img src="img/team.webp" alt="" loading="lazy"><img src="img/headphones.webp" alt="" loading="lazy"><img src="img/phone.webp" alt="" loading="lazy"></div><div class="sxc"><ul class="bl"><li>React, Next.js and TypeScript</li><li>Component libraries in Storybook</li><li>Design tokens synced from Figma</li><li>Accessible, fast front ends</li><li>CMS and API integrations</li><li>Handover docs your team can run</li></ul><a class="button button--primary button--sm" href="#contact">Plan your build</a></div></div></div></div></li>
-<li class="si toggle-host" id="svc-websites" tabindex="0" aria-expanded="false" data-img="3"><h3>Websites</h3><div><p>Fast multi-page sites with structured data, built to be found in Google and cited in AI answers.</p><ul class="tag-list"><li class="tag tag--pill">Astro</li><li class="tag tag--pill">Webflow</li><li class="tag tag--pill">SEO and AEO</li><li class="tag tag--pill">CMS</li></ul></div><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span><div class="sx"><div class="sxo"><div class="sxi"><div class="col" aria-hidden="true"><img src="img/backpack.webp" alt="" loading="lazy"><img src="img/ledgerly.webp" alt="" loading="lazy"><img src="img/portrait-exec.webp" alt="" loading="lazy"></div><div class="sxc"><ul class="bl"><li>Astro, Next.js and Webflow builds</li><li>SEO, AEO and structured data</li><li>A CMS your team can edit</li><li>Analytics and conversion tracking</li><li>Landing pages and launch sites</li><li>Editable in Claude with AI</li></ul><a class="button button--primary button--sm" href="#contact">Plan your website</a></div></div></div></div></li>
-</ul>
+<ServiceShowcase services={services} label="Services" layout="wide" />
 </div>
 </section>
 

@@ -207,9 +207,11 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Responsive** two columns (`--service-showcase-columns`) down to 900px; below that the stage hides and each open row shows its own image. Deliverables are two columns down to 480px.
 
+**Wide** `<ServiceShowcase layout="wide">` is the homepage's version: one full-width list on hairlines, with the number and name at heading-3 size and no card or stage. The open row is an image beside the summary, a bulleted list and a text link to the service; below 760px the image sits on top. Data: `src/data/home-services.ts`, which picks six services from `services.json`.
+
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`; wide: `--service-wide-*` (name, number width, image height).
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
@@ -218,6 +220,8 @@ comp('ReviewStrip', 'Content', 420, """
 Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
 
 **Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `role`, `company`, `quote`, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+
+**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first, then the person, no tags.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
 

@@ -1,0 +1,13 @@
+---
+// ReviewCard: one client review with the reviewer's initials, name, role and company. See design-system/components/review-strip.md.
+// Data: an entry of src/data/reviews.json (real, verbatim; never reword a quote).
+// Default: a card of the review strip, with tags. panel: the review inside a case card, quote first, as wide as its parent.
+import Avatar from './Avatar.astro';
+import '../../css/components/review-strip.css';
+interface Review { name: string; initials: string; role: string; company: string; quote: string; tags: string[] }
+interface Props { review: Review; panel?: boolean; hidden?: boolean }
+const { review: r, panel = false, hidden = false } = Astro.props;
+---
+{panel
+  ? <figure class="review-card review-card--panel card card--raised"><blockquote class="review-card-quote">“{r.quote}”</blockquote><figcaption class="review-card-person"><Avatar initials={r.initials} /><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role} at {r.company}</small></div></figcaption></figure>
+  : <article class="review-card card card--raised" aria-hidden={hidden ? 'true' : undefined}><div class="review-card-person"><Avatar initials={r.initials} /><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role} at <span class="review-card-company">{r.company}</span></small></div></div><p class="review-card-quote">“{r.quote}”</p><div class="review-card-tags tag-list">{r.tags.map(t => <span class="tag tag--muted">{t}</span>)}</div></article>}

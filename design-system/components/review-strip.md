@@ -3,6 +3,8 @@ Client reviews in a slow marquee on a Mist panel, under a heading with a "Read r
 
 **Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `role`, `company`, `quote`, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
 
+**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first, then the person, no tags.
+
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
 
 **Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes).

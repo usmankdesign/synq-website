@@ -755,6 +755,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-toggle-clearance` | `var(--size-56)` |
 | `--service-toggle-hover-bg` | `var(--color-surface-muted)` |
 | `--service-trigger-gap` | `var(--space-16-20)` |
+| `--service-wide-image-height` | `var(--size-400-560)` |
+| `--service-wide-name-letter-spacing` | `var(--text-heading-3-letter-spacing)` |
+| `--service-wide-name-line-height` | `var(--text-heading-3-line-height)` |
+| `--service-wide-name-size` | `var(--text-heading-3-size)` |
+| `--service-wide-number-width` | `var(--size-120)` |
+| `--service-wide-number-width-compact` | `var(--size-56)` |
 
 ### Review strip
 
