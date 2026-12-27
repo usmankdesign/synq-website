@@ -9,7 +9,8 @@ def blob(path):
     name = path.split('/')[-1]
     grp = 'Logos' if name.startswith('synq-') else 'Client logos' if '/logos/' in path else 'Ask AI icons' if '/ai/' in path else 'Imagery'
     return '/_blob/' + B[grp][name][0]
-def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', html)
+# the design system stores one file per picture, so previews drop the responsive variants
+def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
 W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
