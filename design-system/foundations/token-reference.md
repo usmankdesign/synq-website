@@ -521,14 +521,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--center-max` | `var(--measure-xl)` |
-| `--cluster-gap` | `var(--space-8)` |
 | `--cluster-gap-lg` | `var(--space-12-16)` |
+| `--cluster-gap-md` | `var(--space-8)` |
 | `--flow-space` | `var(--space-16)` |
 | `--row-gap` | `var(--space-12)` |
 | `--section-space` | `var(--space-section)` |
 | `--section-space-compact` | `var(--space-48-80)` |
-| `--stack-gap` | `var(--space-16)` |
 | `--stack-gap-lg` | `var(--space-16-24)` |
+| `--stack-gap-md` | `var(--space-16)` |
 | `--stack-gap-sm` | `var(--space-8)` |
 | `--stack-gap-xl` | `var(--space-32-48)` |
 | `--switcher-gap` | `var(--space-16-24)` |
@@ -764,7 +764,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--review-strip-bg` | `var(--color-surface-muted)` |
 | `--review-strip-duration` | `var(--motion-loop-marquee-slow)` |
-| `--review-strip-gap` | `var(--space-12)` |
+| `--review-strip-gap` | `var(--space-card-gap)` |
 | `--review-strip-head-space` | `var(--space-16-24)` |
 | `--review-strip-padding-bottom` | `var(--space-24-40)` |
 | `--review-strip-padding-top` | `var(--space-24-32)` |
@@ -917,12 +917,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--card-media-inset` | `var(--space-8)` |
 | `--card-padding` | `var(--space-24-32)` |
 | `--card-padding-lg` | `var(--space-24-32)` |
 | `--card-padding-sm` | `var(--space-16-24)` |
 | `--card-radius` | `var(--radius-24)` |
-| `--card-radius-inner` | `calc(var(--card-radius) - var(--space-8))` |
-| `--card-radius-inset` | `calc(var(--card-radius) - var(--space-8))` |
+| `--card-radius-inset` | `calc(var(--card-radius) - var(--card-media-inset))` |
 | `--card-surface` | `var(--color-surface-muted)` |
 
 ### Field

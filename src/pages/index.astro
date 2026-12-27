@@ -77,7 +77,7 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <div class="btns"><a class="button button--primary" href="intro.html">Book a call</a><a class="button" href="#work">See the work</a></div></div>
 </div>
 <div class="reel fadein" id="reel" aria-roledescription="carousel" aria-label="Selected client work">
-{heroCases.map((c, i) => <figure class:list={[{ 'is-active': i === 0 }]} data-title={c.title} data-sub={c.sub}><img src={c.image} alt={c.alt} width={c.width} height={c.height} loading={i === 0 ? undefined : 'lazy'}></figure>)}
+{heroCases.map((c, i) => <figure class:list={[{ 'is-active': i === 0 }]} data-title={c.title} data-sub={c.sub} hidden={i > 0}><img src={c.image} alt={c.alt} width={c.width} height={c.height} loading={i === 0 ? undefined : 'lazy'}></figure>)}
 
 <div class="cap"><p aria-live="polite" id="rcap"><b>{heroCases[0].title}</b>{heroCases[0].sub}</p>
 <div class="ctl"><div class="bars" id="rbars"></div><button class="pp" type="button" id="rpp" aria-label="Pause slideshow"><svg viewBox="0 0 12 12"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg></button></div></div>
@@ -107,21 +107,21 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <div class="hd section-head section-head--between reveal"><h2 class="section-title" id="wk-h">Selected work</h2><p>Programs led by Synq's founder for fintech, AI and SaaS teams, with the results clients reported after launch.</p></div>
 <div class="cases">
 <article class="case card card--flush reveal">
-<a class="media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/compound-app.webp" alt="" loading="lazy"></a>
+<a class="media card-media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/compound-app.webp" alt="" loading="lazy"></a>
 <div class="body"><div class="meta"><div class="meta-tags"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">3+ year partnership</span></div><span class="yr">{years('compound')}</span></div>
-<h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, website and design system, then rolled the new brand out globally. Investors grew by 58% within 12 months of the launch, and Forbes and Bloomberg featured the company.</p><a class="rd link" href="projects/compound.html">Read the case study</a>
+<div class="tx"><h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, website and design system, then rolled the new brand out globally. Investors grew by 58% within 12 months of the launch, and Forbes and Bloomberg featured the company.</p></div><a class="rd link" href="projects/compound.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('compound')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
-<a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/workwize-cover.webp" alt="" loading="lazy"></a>
+<a class="media card-media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/workwize-cover.webp" alt="" loading="lazy"></a>
 <div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">SaaS</span><span class="tag">Series A</span><span class="tag">Full brand system</span></div><span class="yr">{years('workwize')}</span></div>
-<h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A new position, identity and website for an IT logistics platform that works in more than 100 countries, delivered in 3 months. The Series A followed within 12 months of the launch.</p><a class="rd link" href="projects/workwize.html">Read the case study</a>
+<div class="tx"><h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A new position, identity and website for an IT logistics platform that works in more than 100 countries, delivered in 3 months. The Series A followed within 12 months of the launch.</p></div><a class="rd link" href="projects/workwize.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('workwize')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
-<a class="media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ai-penguin-posters.webp" alt="" loading="lazy"></a>
+<a class="media card-media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ai-penguin-posters.webp" alt="" loading="lazy"></a>
 <div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Brand</span><span class="tag">Guidelines</span><span class="tag">Website</span></div><span class="yr">{years('ai-penguin')}</span></div>
-<h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">One idea, clear thinking applied, became the position, the identity, the guidelines and a website that set this AI consultancy apart from a crowded category.</p><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
+<div class="tx"><h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">One idea, clear thinking applied, became the position, the identity, the guidelines and a website that set this AI consultancy apart from a crowded category.</p></div><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('ai-penguin')} panel /></div></div>
 </article>
 </div>
@@ -143,25 +143,25 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <p class="eyebrow reveal"><i aria-hidden="true"></i>Testimonials</p>
 <div class="hd section-head section-head--center reveal"><h2 class="section-title" id="fs-h">Founder success stories</h2><p>What teams raised, launched and grew after projects led by Synq's founder, including at Outcraft.</p></div>
 <div class="acc reveal" id="acc"><article class="sty card card--flush" data-i="1"><button class="tap" type="button" aria-label="Open Compound Real Estate Bonds story" aria-expanded="false"></button>
-<div class="md"><img src="img/compound-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+58%</b><span>Compound Real Estate Bonds</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
+<div class="md card-media"><img src="img/compound-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+58%</b><span>Compound Real Estate Bonds</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('compound').initials} photo={review('compound').photo} /><div><b>{review('compound').name}</b><small>{review('compound').role} at <img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></small></div></div>
 <p class="qt">“{review('compound').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span><span class="tag tag--dot">Landing pages</span></div>
 <div class="big"><b>+58%</b><span>more investors</span></div>
 <div class="ft"><span>Stage</span><em>Fintech</em></div></div></div></article><article class="sty card card--flush" data-i="2"><button class="tap" type="button" aria-label="Open AI Penguin story" aria-expanded="false"></button>
-<div class="md"><img src="img/ai-penguin-bottle.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
+<div class="md card-media"><img src="img/ai-penguin-bottle.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} photo={review('ai-penguin').photo} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <img src="img/logos/aipenguin.svg" alt="AI Penguin"></small></div></div>
 <p class="qt">“{review('ai-penguin').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Positioning</span><span class="tag tag--dot">Identity</span><span class="tag tag--dot">Website</span></div>
 <div class="big"><b>+50%</b><span>engagement</span></div>
 <div class="ft"><span>Stage</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Nexigence AI story" aria-expanded="false"></button>
-<div class="md"><img src="img/nexigence-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+40%</b><span>Nexigence AI</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
+<div class="md card-media"><img src="img/nexigence-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+40%</b><span>Nexigence AI</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at {review('nexigence').company}</small></div></div>
 <p class="qt">“{review('nexigence').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Branding</span><span class="tag tag--dot">Web design</span><span class="tag tag--dot">Webflow</span></div>
 <div class="big"><b>+40%</b><span>website traffic</span></div>
 <div class="ft"><span>Stage</span><em>AI software</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
-<div class="md"><img src="img/workwize-street-poster.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
+<div class="md card-media"><img src="img/workwize-street-poster.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} photo={review('workwize').photo} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <img src="img/logos/workwize.svg" alt="Workwize"></small></div></div>
 <p class="qt">“{review('workwize').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Identity</span><span class="tag tag--dot">Website</span><span class="tag tag--dot">Pitch deck</span><span class="tag tag--dot">Investor assets</span></div>
@@ -170,9 +170,9 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <ReviewStrip class="stories-reviews reveal" /></div></section>
 <section class="crew" id="team" aria-labelledby="cr-h"><div class="container">
 <p class="eyebrow eyebrow--inverse reveal"><i aria-hidden="true"></i>One senior team for design, engineering and growth</p>
-<div class="top reveal"><h2 id="cr-h">AI raises the floor.<span>Senior craft raises the ceiling.</span></h2>
+<div class="hd section-head section-head--split section-head--inverse reveal"><h2 class="section-title" id="cr-h">AI raises the floor.<span>Senior craft raises the ceiling.</span></h2>
 <p>A small, senior team of designers and design engineers. <b>No juniors, no handoffs, no account managers</b> between you and the work.</p></div></div>
-<TeamReel class="reelx reveal" />
+<TeamReel class="reveal" />
 <div class="container"><div class="ft3 reveal"><span>Brand, product, motion and engineering in one team, working US hours.</span><a class="button button--inverse" href="#contact">Meet the team</a></div></div>
 <div class="container"><div class="cst3 reveal" id="cst3">
 <div><span class="n3" data-to="6">6</span><p>Senior team members</p></div>
@@ -216,9 +216,9 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <section class="how" id="how" aria-labelledby="hw-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How startups work with us</p>
 <div class="hd section-head section-head--split reveal"><h2 class="section-title" id="hw-h">Start with one sprint.<span>Or build the whole system.</span></h2><p>Some teams start with a two-week sprint. Others have us build their brand and website, then run it with them as a partner. Most grow from one stage to the next.</p></div>
-<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/ai-penguin-cover.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em class="tag tag--sm">2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/aliando-posters.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em class="tag tag--sm">4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/workwize-stories.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
+<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm card-media"><img src="img/ai-penguin-cover.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em class="tag tag--sm">2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm card-media"><img src="img/aliando-posters.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em class="tag tag--sm">4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm card-media"><img src="img/workwize-stories.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
 <div class="hcb"><div class="hci"><div class="hcl"><span>03 Run</span><em class="tag tag--sm">Monthly</em></div><h3>Run it with a partner</h3><p>An ongoing senior pod for brand, product and web, with agent workflows your team approves. For example: weekly releases, launch campaigns or a site your team edits with AI.</p></div></div></article></div>
 </div></section>
 <section class="faq" id="faq" aria-labelledby="fq-h"><div class="container grid">

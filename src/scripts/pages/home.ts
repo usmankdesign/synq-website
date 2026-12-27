@@ -35,12 +35,16 @@ $$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
     });
     const bs = [...bars.children] as HTMLElement[];
     const fill = (b: HTMLElement) => $('i', b);
+    // a hidden slide's picture is not downloaded, so each slide is shown one step before its turn
+    const load = (i: number) => { const f = figs[i]; if (f?.hidden) { f.hidden = false; void f.offsetWidth; } };
     function go(i: number): void {
       figs[cur]?.classList.remove('is-active');
       bs[cur]?.style.removeProperty('--p');
       fill(bs[cur]!)?.style.removeProperty('--p');
       cur = (i + figs.length) % figs.length;
+      load(cur);
       figs[cur]?.classList.add('is-active');
+      load((cur + 1) % figs.length);
       const { title = '', sub = '' } = figs[cur]?.dataset ?? {};
       const name = document.createElement('b');
       name.textContent = title;
@@ -198,7 +202,7 @@ if (!RM) {
   if (w) {
     const cards = $$('.hc', w);
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const fit = () => { const W = w.clientWidth, g = 12; w.style.setProperty('--pw', Math.max(300, (W - 2 * g) * 2.3 / 4.3) + 'px'); };
+    const fit = () => { const W = w.clientWidth, g = parseFloat(getComputedStyle(w).columnGap) || 0; w.style.setProperty('--pw', Math.max(300, (W - 2 * g) * 2.3 / 4.3) + 'px'); };
     fit(); addEventListener('resize', fit);
     const set = (x: HTMLElement | null) => cards.forEach(c => c.classList.toggle('is-active', c === x));
     cards.forEach(c => {

@@ -18,7 +18,7 @@ def run(site):
             R[name+':header.hide']=pg.evaluate("document.getElementById('hdr').classList.contains('hide')||document.getElementById('hdr').classList.contains('is-hidden')")
             R[name+':reveal.in']=pg.evaluate("document.querySelectorAll('.rv.in,.reveal.is-visible').length>0||document.querySelectorAll('.rv,.reveal').length==0")
             R[name+':clock']=pg.evaluate("[...document.querySelectorAll('.loc .tm,.location-card .location-card-time')].every(t=>/\\d:\\d\\d/.test(t.textContent))")
-            pg.hover('#nav a >> nth=1');pg.wait_for_timeout(200)
+            pg.hover('#nav a >> nth=1');pg.wait_for_timeout(50)  # read before the header slides away from under the pointer (about 200ms)
             R[name+':nav.has']=pg.evaluate("document.getElementById('nav').classList.contains('has')||document.getElementById('nav').classList.contains('is-hovered')")
             c.close()
             c,pg=page(name,390);pg.click('.mb,.menu-button');pg.wait_for_timeout(200)

@@ -3,9 +3,11 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
-**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. Images inside a card use `--card-radius-inner` (radius minus the 8px inset) or `--card-radius-inset` (minus 6px).
+**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (8px) on every side, with `--card-radius-inset` corners. A title and the text under it share one width in every sibling card.
 
-**Tokens** `--card-radius`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
+**Pictures** `.card-media` on the frame of a picture in a card adds a hairline over its edge, so a light picture keeps its shape on a light card.
+
+**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
 

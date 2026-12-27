@@ -100,8 +100,8 @@ const ld = {
 
 <Section tone="muted" id="start" labelledby="start-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.start.eyebrow}</Eyebrow><h2 class="section-title" id="start-h">{data.start.title}</h2><p class="text-lead text-secondary about-start-intro">{data.start.intro}</p></Fragment>
-<RowList items={data.start.items} numbered class="about-start-list" />
+<Fragment slot="aside"><Eyebrow marker={false}>{data.start.eyebrow}</Eyebrow><h2 class="section-title" id="start-h">{data.start.title}</h2><p class="text-body text-secondary about-start-intro">{data.start.intro}</p></Fragment>
+<RowList items={data.start.items} numbered />
 </AsideSplit>
 </Section>
 
@@ -116,7 +116,7 @@ const ld = {
 <AsideSplit class="about-place">
 <Fragment slot="aside"><Eyebrow marker={false}>{data.place.eyebrow}</Eyebrow></Fragment>
 <h2 class="text-heading-3" id="place-h">{data.place.title}</h2>
-<p class="text-lead text-secondary about-place-text">{data.place.text}</p>
+<p class="text-body text-secondary about-place-text">{data.place.text}</p>
 </AsideSplit>
 </Section>
 

@@ -4,6 +4,10 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.23.0 · 2026-12-27
 - The homepage hero slideshow shows our real case studies: Compound, AI Penguin, Workwize and Aliando, one slide each, in place of five sample pictures. Design and behaviour are unchanged. Slides live in `src/data/hero-cases.ts`, which the captions, the slide buttons' labels and the desktop preload all read.
+- Homepage case cards: the picture has 8px of space on every side, as on the Work page, and the title and paragraph share one text width in all three cards. Titles in cards fill the text column instead of being balanced, which gave each card its own width.
+- One system for repeated things. Section text under a title is 16px everywhere (three were 18px). The team section uses the standard section head and its 48px gap (was 96px). Cards sit 16px apart everywhere (some were 12px). The picture in the open "How startups work with us" card is inset like every other card picture. Every numbered row list starts with the same line. Webflow to Astro no longer doubles the space under two section heads and card titles: a nested `.stack` or `.cluster` inherited its parent's gap, fixed in `composition.css`.
+- New check `tools/consistency.py`: compares every repeated block with its siblings, as rendered, on every page at five widths. It runs in `tools/check.py`, so in CI too.
+- Only the first hero slide and the next one are downloaded; the homepage is about a fifth lighter.
 - 9.22.0 is recorded as the approved baseline.
 
 ## 9.22.0 · 2026-12-27
