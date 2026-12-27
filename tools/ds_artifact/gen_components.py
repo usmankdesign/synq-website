@@ -15,7 +15,8 @@ def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group
 D = ROOT + '/dist'
 W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
+# Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
 def preview(group, height, body, style='', script='', bg='var(--color-bg-page)', width=None):
     return (f'<!-- @dsCard group="{group}" height={height}' + (f' width={width}' if width else '') + f' -->\n{FONT}\n'
