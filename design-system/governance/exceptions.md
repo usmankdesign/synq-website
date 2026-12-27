@@ -125,6 +125,27 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 |---|---|---|
 | Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
 
+## 9.16.0 closed scales
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Spacing, sizes, corners, shadows, line heights, motion and text widths move to the nearest step of the new scales | Usman asked for the system to be redone from designed scales and the site to follow it | Every page, every width: a few pixels per element |
+| Small buttons are 40px with 14px text (header, case facts, service panels, comparison table) | One small size instead of four mixes | Header on every page, Services, homepage |
+| The homepage hero keeps 80px above it; other pages keep 64px | It is the only page that opens with a full-width media card | Homepage |
+
+## 9.15.0 type scale
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Every text size on the site moves to the nearest step of the 10-step scale; line breaks and section heights shift slightly | Usman asked for one type scale: 4px steps for headings, 2px for text | Every page, every width |
+| Homepage team heading matches the other section headings; service rows are one step below them | The black section was 72px beside 61px, the rows 58px under 61px | Homepage |
+| Homepage headline uses heading-3 up to 760px | Unchanged behaviour: the headline with its pictures stays short on phones | Homepage |
+
+## 9.14.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Case studies: more images per section, in the existing figure and pair layouts | Usman asked for every project image | Compound, Workwize, AI Penguin: page height |
+| Compound: real project images instead of stock pictures | Same | Compound page, its card on Work and in "More work" |
+| Work: Aliando card added, counts All 9 and Brand 8 | New case study | Work page |
+
 ## 9.13.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -149,7 +170,6 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Case study markup | `pages/projects/compound.astro` | Move it onto `<CaseStudy>` once Compound's placeholder details and quote are confirmed |
 | Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |

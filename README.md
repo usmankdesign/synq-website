@@ -18,8 +18,7 @@ npm run check            # every quality gate (needs Python 3 with Playwright an
 |---|---|
 | `/` | `src/pages/index.astro` |
 | `/work` | `src/pages/work.astro` |
-| `/projects/compound` | `src/pages/projects/compound.astro` |
-| `/projects/workwize`, `/projects/ai-penguin` | `src/pages/projects/*.astro` on `src/components/CaseStudy.astro`, content in `src/data/case-studies.json` |
+| `/projects/compound`, `/projects/workwize`, `/projects/ai-penguin`, `/projects/aliando` | `src/pages/projects/*.astro` on `src/components/CaseStudy.astro`, content in `src/data/case-studies.json` |
 | `/intro` (cal.com booking) | `src/pages/intro.astro` |
 | `/contact` (two-step enquiry, posts to `/api/contact`) | `src/pages/contact.astro`, `functions/api/contact.ts` |
 | 404 | `src/pages/404.astro` |

@@ -9,7 +9,7 @@ import '../../css/pages/work.css';
 
 const URL = 'https://synq.design/work';
 // Only published case studies are listed; projects without a page of their own link to the contact form.
-const published = projects.filter(p => p.href.startsWith('case-'));
+const published = projects.filter(p => p.href.startsWith('projects/'));
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -48,10 +48,10 @@ const ld = {
 <p class="eyebrow">Case studies</p>
 <h1 class="page-header-title" id="wh-h">Work for funded fintech, AI and SaaS teams.</h1>
 <p class="sub page-header-lede">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p>
-<div class="flt" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span>8</span></button><button type="button" data-f="fintech" aria-pressed="false">Fintech<span>2</span></button><button type="button" data-f="ai" aria-pressed="false">AI<span>3</span></button><button type="button" data-f="saas" aria-pressed="false">SaaS<span>3</span></button><button type="button" data-f="brand" aria-pressed="false">Brand<span>7</span></button><button type="button" data-f="websites" aria-pressed="false">Websites<span>6</span></button><button type="button" data-f="product" aria-pressed="false">Product<span>1</span></button></div>
+<div class="flt" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span>9</span></button><button type="button" data-f="fintech" aria-pressed="false">Fintech<span>2</span></button><button type="button" data-f="ai" aria-pressed="false">AI<span>3</span></button><button type="button" data-f="saas" aria-pressed="false">SaaS<span>3</span></button><button type="button" data-f="brand" aria-pressed="false">Brand<span>8</span></button><button type="button" data-f="websites" aria-pressed="false">Websites<span>6</span></button><button type="button" data-f="product" aria-pressed="false">Product<span>1</span></button></div>
 </PageHeader>
 <section class="wg" aria-label="Projects"><div class="container">
-<ul class="project-list" id="wl"><ProjectCard project={projects[0]} /><ProjectCard project={projects[1]} /><ProjectCard project={projects[2]} /><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /><ProjectCard project={projects[7]} /></ul>
+<ul class="project-list" id="wl"><ProjectCard project={projects[0]} /><ProjectCard project={projects[1]} /><ProjectCard project={projects[2]} /><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /><ProjectCard project={projects[7]} /><ProjectCard project={projects[8]} /></ul>
 <p class="wn" id="wn" aria-live="polite">Full case studies are shared on request.</p>
 </div></section>
 <section class="wtr" aria-label="Clients"><div class="container"><TrustStrip /></div></section>

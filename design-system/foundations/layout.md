@@ -5,9 +5,9 @@ Every page is a stack of full-width sections. Each section holds one `.container
 | Token | Value | Use |
 |---|---|---|
 | `--layout-max-width` | 1560px | Widest content line |
-| `--layout-gutter` | clamp(20px,3vw,48px) | Side padding, fluid |
+| `--layout-gutter` | clamp(20px,12.0000px + 2.5000vw,48px) | Side padding, fluid |
 | `--grid-columns` | 12 | Columns of `.grid` |
-| `--space-grid-column-gap` | clamp(14px,10.67px + 0.926vw,24px) | Column gap |
+| `--space-grid-column-gap` | clamp(16px,13.7141px + 0.7143vw,24px) | Column gap |
 
 ```html
 <section class="..."><div class="wrap">
@@ -21,8 +21,7 @@ Narrow blocks inside `.container`, for content that should not span the page.
 
 | Token | Value | Use |
 |---|---|---|
-| `--container-sm` | 520px | Quote cards, the hero side column |
-| `--container-md` | 820px | The booking block on Intro |
+| `--container-sm` | 560px | Quote cards, the hero side column |
 | `--container-lg` | 880px | Centred section heads |
 
 ## Grid templates
@@ -38,7 +37,9 @@ Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split o
 | `--grid-split-3-8` | `minmax(0,3fr) minmax(0,8fr)` |
 | `--grid-split-4-7` | `minmax(0,4fr) minmax(0,7fr)` |
 | `--grid-split-5-6` | `minmax(0,5fr) minmax(0,6fr)` |
+| `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
+| `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 
 Grids stack to one column at the 900 tier (see [responsive.md](responsive.md)).

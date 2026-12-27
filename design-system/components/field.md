@@ -5,7 +5,7 @@ Label, control and message for a form input, select or textarea.
 
 **States** hover: hairline border; focus: black border, no glow; `.is-invalid` on the field: red border and the error message shows.
 
-**Tokens** fields are 52px high on white (`--color-surface-raised`) inside a Mist card, radius 16px; label `--text-label-size`; error `--color-text-danger`.
+**Tokens** fields are 48px high on white (`--color-surface-raised`) inside a Mist card, radius 16px; label `--text-caption-size`; error `--color-text-danger`.
 
 **Do** write the error as the fix ("Add a valid email."). **Don't** use placeholder text as the label.
 

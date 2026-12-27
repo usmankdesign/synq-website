@@ -1,7 +1,7 @@
 /* Line list: short points as hairline rows, usually inside a card (default, raised or inverse).
    <ul class="line-list"><li>Point</li></ul> */
 @layer components {
-.line-list{display:grid;gap:var(--line-list-gap);margin:0;padding:0;list-style:none;font-size:var(--line-list-size);line-height:var(--line-height-1p55)}
+.line-list{display:grid;gap:var(--line-list-gap);margin:0;padding:0;list-style:none;font-size:var(--line-list-size);line-height:var(--line-height-1p5)}
 .line-list li{padding-top:var(--line-list-gap);border-top:var(--border-width-thin) solid var(--line-list-border)}
 .card--inverse .line-list li{border-color:var(--line-list-inverse-border)}
 }

@@ -17,7 +17,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | 360px | Small phone: last tightening | contact (3), footer (6), home (5) |
 
 ## Fluid tokens
-Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 390px phone, the maximum from 1440px. Ramp steps and space pairs keep the curve of the approved design rather than a straight line, so tablet sizes match the approved site.
+Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 320px phone, the maximum from 1440px, on a straight line between the two. Headings also snap to 4px.
 
 ## Testing widths
 Visual regression captures 1440, 1024, 768, 390 and 320px (`tools/snap.py`). Check 280px by hand for new components: nothing should overflow.
