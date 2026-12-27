@@ -192,7 +192,7 @@
 .sty .pi>:nth-child(6){--d:5}
 .sty:not(.is-active) .pi{pointer-events:none}
 .sty .per{display:flex;align-items:center;gap:var(--space-12-16)}
-.sty .per b{display:block;font-weight:var(--font-weight-medium);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.sty .per b{display:block;font-weight:var(--font-weight-semibold);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .sty .per small{display:flex;align-items:center;gap:var(--space-8);margin-top:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary)}
 .sty .per small img{height:var(--size-16);width:auto;filter:brightness(0)}
 .sty .per small img[src*="compound"]{height:var(--size-24)}

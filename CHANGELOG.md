@@ -2,9 +2,15 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.18.0 · 2026-12-27
+## 9.19.0 · 2026-12-27
 - Every button has a raised surface: a thin border darker than its fill, a soft fill from light to dark, and a light line inside the top edge. It covers black, white and outline buttons, the ones on black sections, the menu button and the review arrows. New tokens: `--effect-raised-dark`, `--effect-raised-light`, `--ring-bevel-dark`, `--ring-bevel-light`.
 - The yellow dot is gone from every button; `<Button>` no longer takes `dot`.
+
+## 9.18.0 · 2026-12-27
+- The website's font is Messina Sans (was Geist), self-hosted, in light, regular and semibold. The family has no medium, so names and other emphasis are semibold: `--font-weight-medium` is now `--font-weight-semibold` (600).
+- Text widths (`--measure-*`) are restated for the new font, whose zero is narrower, so columns and line breaks stay where they were approved.
+- The font is licensed and this repository is public, so its files stay in a private repository and `tools/fonts.mjs` loads them at build. Without access, a build other than production uses Geist.
+- Font budget is 60KB (was 32KB): three separate weights replace one variable file.
 
 ## 9.16.1 · 2026-12-27
 - Homepage work section: picture and text are now equal halves on every case card (the text was the wider side), and case titles set in two lines on desktop.

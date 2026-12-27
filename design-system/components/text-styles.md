@@ -3,7 +3,7 @@ One class per typography role: `.text-display`, `.text-heading-1` to `.text-head
 
 Each sets size, line height, tracking and weight from `--text-<role>-*` tokens. Text is 14, 16 or 18px on every screen; headings grow with the screen on a 4px grid. Colour helpers: `.text-secondary`, `.text-tertiary`, `.text-muted`.
 
-**Rules** Geist only, weights 300 to 500; headings in regular weight with negative tracking; sentence case; never all caps.
+**Rules** Messina Sans only, weights 300, 400 and 600; headings in regular weight with negative tracking; sentence case; never all caps.
 
 **Accessibility** Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 14px; secondary and tertiary text meet WCAG AA contrast on white and Mist.
 

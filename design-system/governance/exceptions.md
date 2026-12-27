@@ -2,10 +2,15 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
-## 9.18.0 buttons
+## 9.19.0 buttons
 | Change | Reason | Screenshot diff |
 |---|---|---|
 | Buttons lose the yellow dot and get a border, a soft fill and a top highlight, so each is 16px narrower | Usman asked for this style on 2026-12-27, with a reference picture | Every page, buttons only |
+
+## 9.18.0 font
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| All text is Messina Sans instead of Geist; emphasis is semibold instead of medium | Usman asked for the font on 2026-12-27 | Every page. Five headings wrap one line more: Work card titles for Workwize (1440px) and Spintr (768px), the FAQ title (1200px), one FAQ question (768px), "Start with one sprint" (390px) |
 
 ## Standardised in 2.0.0
 

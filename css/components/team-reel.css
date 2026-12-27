@@ -14,7 +14,7 @@
 .team-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--motion-entrance) var(--motion-ease)}
 .team-card:hover img{transform:scale(1.04)}
 .team-card figcaption{margin-top:var(--space-16-20)}
-.team-card figcaption b{display:block;font-weight:var(--font-weight-medium);font-size:var(--team-card-name-size);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-inverse)}
+.team-card figcaption b{display:block;font-weight:var(--font-weight-semibold);font-size:var(--team-card-name-size);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-inverse)}
 .team-card figcaption>span{display:block;margin-top:var(--space-8);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-secondary)}
 .team-card figcaption small{display:block;margin-top:var(--space-4);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-tertiary)}
 @media (prefers-reduced-motion:reduce){.team-reel-track{animation:none}.team-reel{overflow-x:auto;overflow-y:hidden}}

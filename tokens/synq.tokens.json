@@ -3,7 +3,7 @@
  "font-family": {
   "sans": {
    "$value": [
-    "Geist",
+    "Messina Sans",
     "ui-sans-serif",
     "system-ui",
     "-apple-system",
@@ -14,7 +14,7 @@
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "\"Geist\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif",
+     "css": "\"Messina Sans\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif",
      "name": "--font-family-sans"
     }
    }
@@ -1716,17 +1716,6 @@
     }
    }
   },
-  "medium": {
-   "$value": 500,
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "500",
-     "name": "--font-weight-medium"
-    }
-   }
-  },
   "regular": {
    "$value": 400,
    "$type": "fontWeight",
@@ -1735,6 +1724,17 @@
      "layer": "primitive",
      "css": "400",
      "name": "--font-weight-regular"
+    }
+   }
+  },
+  "semibold": {
+   "$value": 600,
+   "$type": "fontWeight",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "600",
+     "name": "--font-weight-semibold"
     }
    }
   }
@@ -4143,91 +4143,91 @@
  },
  "measure": {
   "lg": {
-   "$value": "56ch",
+   "$value": "66ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "56ch",
+     "css": "66ch",
      "name": "--measure-lg"
     }
    }
   },
   "md": {
-   "$value": "48ch",
+   "$value": "56ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "48ch",
+     "css": "56ch",
      "name": "--measure-md"
     }
    }
   },
   "sm": {
-   "$value": "40ch",
+   "$value": "47ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "40ch",
+     "css": "47ch",
      "name": "--measure-sm"
     }
    }
   },
   "title-lg": {
-   "$value": "24ch",
+   "$value": "28ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "24ch",
+     "css": "28ch",
      "name": "--measure-title-lg"
     }
    }
   },
   "title-md": {
-   "$value": "20ch",
+   "$value": "24ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "20ch",
+     "css": "24ch",
      "name": "--measure-title-md"
     }
    }
   },
   "title-sm": {
-   "$value": "16ch",
+   "$value": "19ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "16ch",
+     "css": "19ch",
      "name": "--measure-title-sm"
     }
    }
   },
   "title-xs": {
-   "$value": "12ch",
+   "$value": "14ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "12ch",
+     "css": "14ch",
      "name": "--measure-title-xs"
     }
    }
   },
   "xl": {
-   "$value": "64ch",
+   "$value": "75ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "64ch",
+     "css": "75ch",
      "name": "--measure-xl"
     }
    }
   },
   "xs": {
-   "$value": "32ch",
+   "$value": "38ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "32ch",
+     "css": "38ch",
      "name": "--measure-xs"
     }
    }
