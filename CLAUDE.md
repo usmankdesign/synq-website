@@ -36,7 +36,7 @@ The approved website is the version Usman finalised from 17 to 24 December 2026:
 The baseline is the latest `approved-*` tag (`check.py` checks it out to /tmp/basesite). Tag a new `approved-X.Y.Z` only after Usman approves the visual result, and add the same tag and commit to `design-system/governance/approved-baseline`, which `check.py` and CI use when tags are not available.
 
 ## Publishing
-The built site (`dist/`) is also published as a public Claude artifact titled "Synq — Design and engineering partner for fast-growing startups". Republish with `shared_live: "public"` and that `artifact_title`. Case-study client details stay as placeholders until Usman confirms them.
+The built site (`dist/`) is also published as a public Claude artifact titled "Synq — Design, engineering and growth partner for startups". Republish with `shared_live: "public"` and that `artifact_title`. Case-study client details stay as placeholders until Usman confirms them.
 
 ## Where things are
 - Tokens: `css/tokens.css` (source), `tokens/tokens.json` and `tokens/synq.tokens.json` (W3C DTCG export, `python3 tools/dtcg.py`)

@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.13.0 · 2026-12-27
+- Homepage work section: three cases (Compound, Workwize, AI Penguin), each opening its case study. The text panel is the wider column on every card; before, only cards with the picture on the right had it. Headings wrap at the same width, so the cards are the same height. Spintr moved to the "Also" line.
+- The Compound picture opens its case study instead of the contact form.
+
 ## 9.12.0 · 2026-12-27
 - Positioning: Synq is the design, engineering and growth partner for startups, with design, engineering, growth and AI in sync. Updated in the homepage intro, statement, team eyebrow and FAQ, the footer line, the FAQ page, page titles and descriptions, structured data, the share image and `llms.txt`. The headline and the About page are unchanged.
 
@@ -11,6 +15,13 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Components: `<Avatar>` (initials) and `<LineList>` added; `<ReviewStrip>` moved off the homepage; `<TeamReel>` shows the role for members without a confirmed name.
 - Fixed: with reduced motion on, the homepage intro text, its buttons and the slideshow stayed invisible.
 - Contact endpoint: can deliver through Cloudflare Email Service (`CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO`).
+
+## 9.10.0 · 2026-12-27
+
+- **Two full case studies:** Workwize (`/projects/workwize`) and AI Penguin (`/projects/ai-penguin`), with real project images, facts and verbatim client quotes from Usman's Outcraft case studies. The copy is new. Article and BreadcrumbList JSON-LD come from the same data.
+- **Addresses:** case studies live at `/projects/<company>`. Compound moved from `/case-compound` to `/projects/compound`; the old address redirects (301), and `/projects` leads to `/work`.
+- **Component:** `<CaseStudy>` renders a case study from `src/data/case-studies.json` with the existing case study styles. Client logos in its quote card are shown in white.
+- **Links:** the Workwize and AI Penguin cards on Work, "More work" and the homepage open the case studies. The Work cards show real project images.
 
 ## 9.9.1 · 2026-12-26
 

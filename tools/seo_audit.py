@@ -63,7 +63,8 @@ def redirects(root):
 
 def audit(root, topics):
     fails, warns = [], []
-    pages = {f[:-5]: Page(open(os.path.join(root, f), encoding='utf-8').read()) for f in sorted(os.listdir(root)) if f.endswith('.html')}
+    files = sorted(os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/') for d, _, fs in os.walk(root) for f in fs if f.endswith('.html'))
+    pages = {f[:-5]: Page(open(os.path.join(root, f), encoding='utf-8').read()) for f in files}
     if not pages: return ['site: no pages found in ' + root], []
     moved = redirects(root)
     url = lambda n: SITE + ('/' if n == 'index' else '/' + n)
@@ -121,7 +122,7 @@ def audit(root, topics):
         if og and og in seen: warns.append(f'{n}: same og:description as {seen[og]}')
         seen[og] = n
         if not p.ld: warns.append(f'{n}: no structured data')
-        if n not in topics and not n.startswith('case-'): fails.append(f'{n}: not in src/data/search-map.json (give it one primary topic)')
+        if n not in topics and not n.startswith('projects/'): fails.append(f'{n}: not in src/data/search-map.json (give it one primary topic)')
         if n not in ('index', 'privacy', 'terms') and not any(q != n and any(l.split('#')[0].strip('/') == n for l in pages[q].links) for q in indexable):
             warns.append(f'{n}: no other page links to it')
 

@@ -22,7 +22,7 @@ const synq = () => ({
       const out = dir.pathname;
       const root = new URL('.', import.meta.url).pathname;
       for (const p of ['img', 'llms.txt']) cpSync(join(root, p), join(out, p), { recursive: true });
-      const pages = readdirSync(out).filter(f => f.endsWith('.html'));
+      const pages = readdirSync(out, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.html')).sort();   // includes projects/*.html
 
       // 1. responsive photos
       const plan = JSON.parse(readFileSync(join(root, 'src/data/image-plan.json'), 'utf8'));
@@ -84,9 +84,16 @@ const synq = () => ({
       for (const f of pages) {
         let html = readFileSync(join(out, f), 'utf8');
         if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/')
-          .replace(/href="\/([a-z0-9-]*)(#[^"]*)?"/g, (all, n, hash = '') => (n === '' || names.includes(n)) ? `href="${n || 'index'}.html${hash}"` : all);
-        else html = html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
+          .replace(/href="\/([a-z0-9/-]*)(#[^"]*)?"/g, (all, n, hash = '') => (n === '' || names.includes(n)) ? `href="${n || 'index'}.html${hash}"` : all);
+        else html = html.replace(/href="([a-z0-9/-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
           names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
+        // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact
+        const depth = f.split('/').length - 1;
+        if (depth) {
+          const base = ARTIFACT ? '../'.repeat(depth) : '/';
+          html = html.replace(/\b(src|href)="(?![a-z]+:|[#/]|\.\.\/)([^"]+)"/g, (all, a, p) => `${a}="${base}${p}"`)
+            .replace(/\bsrcset="([^"]+)"/g, (all, set) => `srcset="${set.replace(/(^|,\s*)img\//g, `$1${base}img/`)}"`);
+        }
         writeFileSync(join(out, f), html);
       }
       if (ARTIFACT) for (const c of readdirSync(join(out, 'assets')).filter(f => f.endsWith('.css'))) {
