@@ -1,5 +1,5 @@
 {
-  "note": "Case studies rendered by src/components/CaseStudy.astro. Facts and images come from Usman's published Outcraft case studies (approved for use on Synq, 2026-12-27). Every image is original project work: a gallery is a list of rows, and the images in a row share one height. Quotes are verbatim excerpts: never reword them.",
+  "note": "Case studies rendered by src/components/CaseStudy.astro. Facts and images come from Usman's published Outcraft case studies (approved for use on Synq, 2026-12-27). Every image is original project work: \"images\" is a list of rows, one image (landscape, .fig) or two (portrait, .duo). Quotes are verbatim excerpts: never reword them.",
   "compound": {
     "slug": "projects/compound",
     "updated": "2026-12-27",
@@ -115,7 +115,7 @@
             "#000"
           ]
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/compound-billboard.webp",
@@ -294,7 +294,7 @@
         "body": [
           "We moved Workwize from equipment vendor to the system a distributed company runs on. One line held the position together: \"One Platform, Every Border.\" If a page, a slide or a screen didn't support it, it was cut."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/workwize-guidelines.webp",
@@ -311,7 +311,7 @@
         "body": [
           "The W is cut from slanted strokes that lean forward, like something already on its way. Navy and blue carry the trust an IT buyer looks for. Sky, green and four brighter accents bring in the people on the receiving end. Okta Neue holds up in a dashboard table and on a poster."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/workwize-logo.webp",
@@ -336,13 +336,36 @@
           ],
           [
             {
-              "src": "img/workwize-product-story.webp",
-              "alt": "A person at a desk with a product card reading New Hire Synced"
-            },
-            {
-              "src": "img/workwize-new-hire.webp",
-              "alt": "A smiling employee with a card reading New hiring"
+              "src": "img/workwize-team-mark.webp",
+              "alt": "The Workwize team in branded sweaters with the white symbol over the photo"
             }
+          ]
+        ],
+        "swatches": [
+          [
+            "Dark blue",
+            "#122750",
+            "#fff"
+          ],
+          [
+            "Workwize blue",
+            "#217af7",
+            "#000"
+          ],
+          [
+            "Sky blue",
+            "#9decff",
+            "#000"
+          ],
+          [
+            "Green",
+            "#21d59b",
+            "#000"
+          ],
+          [
+            "Yellow",
+            "#f9d254",
+            "#000"
           ]
         ]
       },
@@ -353,7 +376,7 @@
         "body": [
           "A brand gets tested where nobody from the design team is watching: a hiring post, a sales email, a poster by the station. Each format has its own layout, and all of them share the same slanted strokes, colors and type."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/workwize-posters.webp",
@@ -367,8 +390,8 @@
               "alt": "Blue Workwize business card on a stone ledge"
             },
             {
-              "src": "img/workwize-street-poster.webp",
-              "alt": "A person walking past a dark blue Workwize poster reading Remote equipment tool that will save you hours"
+              "src": "img/workwize-t-shirt.webp",
+              "alt": "Navy T-shirt with the Workwize logo"
             }
           ],
           [
@@ -379,22 +402,18 @@
           ],
           [
             {
-              "src": "img/workwize-stories.webp",
-              "alt": "Three Workwize story ads on phones: a person, the logo and a chart"
-            }
-          ],
-          [
-            {
-              "src": "img/workwize-app-listing.webp",
-              "alt": "Workwize app store listing and LinkedIn header"
+              "src": "img/workwize-street-poster.webp",
+              "alt": "A person walking past a dark blue Workwize poster reading Remote equipment tool that will save you hours"
             },
             {
               "src": "img/workwize-x-profile.webp",
               "alt": "Workwize profile on X with the symbol as its picture"
-            },
+            }
+          ],
+          [
             {
-              "src": "img/workwize-t-shirt.webp",
-              "alt": "Navy T-shirt with the Workwize logo"
+              "src": "img/workwize-stories.webp",
+              "alt": "Three Workwize story ads on phones: a person, the logo and a chart"
             }
           ],
           [
@@ -430,7 +449,7 @@
             "A thumbnail set that keeps every article on brand without a new design each time."
           ]
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/workwize-sitemap.webp",
@@ -456,8 +475,8 @@
               "alt": "Workwize pricing page on a phone"
             },
             {
-              "src": "img/workwize-testimonial.webp",
-              "alt": "Customer quote card on the Workwize website"
+              "src": "img/workwize-app-listing.webp",
+              "alt": "Workwize app store listing and LinkedIn header"
             }
           ],
           [
@@ -468,24 +487,24 @@
           ],
           [
             {
+              "src": "img/workwize-navigation.webp",
+              "alt": "Workwize website menus for company and solutions, with an icon and a line of text for each link"
+            }
+          ],
+          [
+            {
               "src": "img/workwize-tablet.webp",
               "alt": "Workwize procurement page on a tablet held in two hands"
             }
           ],
           [
             {
-              "src": "img/workwize-pages.webp",
-              "alt": "Finished Workwize website pages, shown at an angle"
-            }
-          ],
-          [
-            {
-              "src": "img/workwize-navigation.webp",
-              "alt": "Workwize website menus for company and solutions, with an icon and a line of text for each link"
+              "src": "img/workwize-product-story.webp",
+              "alt": "A person at a desk with a product card reading New Hire Synced"
             },
             {
-              "src": "img/workwize-sections.webp",
-              "alt": "Workwize page sections: global distribution, how it works, onboarding and demo form"
+              "src": "img/workwize-ui.webp",
+              "alt": "Workwize interface scene listing devices with repair and replace actions"
             }
           ],
           [
@@ -496,12 +515,24 @@
           ],
           [
             {
-              "src": "img/workwize-ui.webp",
-              "alt": "Workwize interface scene listing devices with repair and replace actions"
+              "src": "img/workwize-pages.webp",
+              "alt": "Finished Workwize website pages, shown at an angle"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-sections.webp",
+              "alt": "Workwize page sections: global distribution, how it works, onboarding and demo form"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-new-hire.webp",
+              "alt": "A smiling employee with a card reading New hiring"
             },
             {
-              "src": "img/workwize-team-at-work.webp",
-              "alt": "Two colleagues at a shared desk with laptops"
+              "src": "img/workwize-testimonial.webp",
+              "alt": "Customer quote card on the Workwize website"
             }
           ],
           [
@@ -514,10 +545,18 @@
             {
               "src": "img/workwize-blog-thumbnails.webp",
               "alt": "Six blog thumbnails from the Workwize thumbnail system"
-            },
+            }
+          ],
+          [
             {
               "src": "img/workwize-web-guidelines.webp",
               "alt": "Workwize website guidelines for grid, navigation and typography"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-team-at-work.webp",
+              "alt": "Two colleagues at a shared desk with laptops"
             }
           ]
         ]
@@ -546,7 +585,7 @@
         "initials": "AS",
         "role": "Marketing Lead, Workwize"
       },
-      "gallery": [
+      "images": [
         [
           {
             "src": "img/workwize-team.webp",
@@ -655,7 +694,7 @@
         "body": [
           "We positioned AI Penguin as a partner for making good decisions about AI, summed up in three words: \"Clear Thinking, Applied.\" It gave the team a reason to drop the jargon, and gave us a test for the design: if it didn't make something clearer, it went."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/ai-penguin-guidelines.webp",
@@ -672,7 +711,7 @@
         "body": [
           "Two curved shapes form the bird, simple enough for a browser tab and strong enough for a billboard. The same curves scale up into patterns and image frames, so a layout reads as AI Penguin before the logo appears. Black and white keep it serious, Penguin Purple makes it theirs, and Switzer keeps long text easy to read."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/ai-penguin-logo.webp",
@@ -712,6 +751,38 @@
               "caption": "The curves of the mark become patterns and picture frames."
             }
           ]
+        ],
+        "swatches": [
+          [
+            "Penguin Purple",
+            "#7573ff",
+            "#000"
+          ],
+          [
+            "Black",
+            "#000000",
+            "#fff"
+          ],
+          [
+            "Pink",
+            "#fdcff3",
+            "#000"
+          ],
+          [
+            "Green",
+            "#06d59a",
+            "#000"
+          ],
+          [
+            "Yellow",
+            "#e3f058",
+            "#000"
+          ],
+          [
+            "Orange",
+            "#ff7d2e",
+            "#000"
+          ]
         ]
       },
       {
@@ -721,7 +792,7 @@
         "body": [
           "We tried the system on everything a consultancy puts its name to, from a bus shelter to a LinkedIn header. The curves, the purple and a short sentence are enough to tell who is talking."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/ai-penguin-posters.webp",
@@ -798,7 +869,7 @@
             "Color steps, type and spacing are written down, so new pages stay consistent."
           ]
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/ai-penguin-sitemap.webp",
@@ -977,7 +1048,7 @@
         "body": [
           "Most merged companies hope nobody asks about it. We did the opposite. The position, \"Two Partners, One Force,\" tells clients what they gain: more people, more regions and one team across the Microsoft stack. The logo, the layouts and the launch messages all start from that line."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/aliando-overview.webp",
@@ -994,7 +1065,7 @@
         "body": [
           "The symbol starts as two overlapping circles, one for each company, and turns them into a single ring. Dark blue gives it the weight an enterprise buyer expects. Brighter blues, gold and orange keep it from feeling cold. Montenna sets the headlines and Avenir Next does the reading."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/aliando-logo.webp",
@@ -1041,11 +1112,34 @@
             {
               "src": "img/aliando-team-photo.webp",
               "alt": "Two colleagues laughing at a laptop, in black and white"
-            },
-            {
-              "src": "img/aliando-photo-symbol.webp",
-              "alt": "A person at a desk with the white Aliando symbol over the photo"
             }
+          ]
+        ],
+        "swatches": [
+          [
+            "Dark blue",
+            "#0e3c65",
+            "#fff"
+          ],
+          [
+            "Aliando blue",
+            "#1ca0fb",
+            "#000"
+          ],
+          [
+            "Sky blue",
+            "#1cd2ff",
+            "#000"
+          ],
+          [
+            "Gold",
+            "#fec846",
+            "#000"
+          ],
+          [
+            "Orange",
+            "#ff7e00",
+            "#000"
           ]
         ]
       },
@@ -1056,7 +1150,7 @@
         "body": [
           "Aliando meets its clients in capability statements, at Microsoft events, on LinkedIn and across a table. We designed for those places first. The ring scales from a business card to a facade, and the gradients carry the color when there is no photo."
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/aliando-building.webp",
@@ -1069,8 +1163,8 @@
               "alt": "Dark blue Aliando banner reading Offer comprehensive suite of solutions for businesses"
             },
             {
-              "src": "img/aliando-street-poster.webp",
-              "alt": "A person walking past an Aliando poster on a gold wall"
+              "src": "img/aliando-photo-symbol.webp",
+              "alt": "A person at a desk with the white Aliando symbol over the photo"
             }
           ],
           [
@@ -1081,8 +1175,8 @@
           ],
           [
             {
-              "src": "img/aliando-business-cards.webp",
-              "alt": "Two Aliando business cards on a dark ridged surface"
+              "src": "img/aliando-street-poster.webp",
+              "alt": "A person walking past an Aliando poster on a gold wall"
             },
             {
               "src": "img/aliando-event-poster.webp",
@@ -1103,10 +1197,16 @@
             {
               "src": "img/aliando-t-shirt.webp",
               "alt": "Folded dark blue T-shirt with the Aliando logo and ring"
-            },
+            }
+          ],
+          [
             {
               "src": "img/aliando-tape.webp",
               "alt": "Roll of packing tape printed with the Aliando logo"
+            },
+            {
+              "src": "img/aliando-business-cards.webp",
+              "alt": "Two Aliando business cards on a dark ridged surface"
             }
           ]
         ]
@@ -1136,7 +1236,7 @@
             "Kits for conferences and roadshows, and posts that flex by region."
           ]
         ],
-        "gallery": [
+        "images": [
           [
             {
               "src": "img/aliando-guidelines.webp",

@@ -128,7 +128,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## 9.14.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| Case studies: images at full container width, chapter name in the left column, "On this page" beside the overview only | Usman asked for every project image, presented properly | Compound, Workwize, AI Penguin: whole page below the results cards |
+| Case studies: more images per section, in the existing figure and pair layouts | Usman asked for every project image | Compound, Workwize, AI Penguin: page height |
 | Compound: real project images instead of stock pictures | Same | Compound page, its card on Work and in "More work" |
 | Work: Aliando card added, counts All 9 and Brand 8 | New case study | Work page |
 

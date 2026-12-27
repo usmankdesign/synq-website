@@ -264,17 +264,6 @@ Figures or credentials as a definition list: a hairline above each, the value la
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
-comp('Gallery', 'Content', 620, """
-# Gallery
-Project images in rows of one, two or three, at the full container width. Images are never cropped: each one grows by its own width-to-height ratio, so the images in a row share one height. Used in every chapter of a case study.
-
-**Markup** `<Gallery rows={[[{ src, alt, caption? }], [{ src, alt }, { src, alt }]]} />`. The component reads each image's size at build time.
-
-**Rules** two portrait images or three make a row; a landscape image stands alone, or shares a row with one other when both are overviews. Give captions only to images that stand alone. Rows keep their shape on phones.
-
-**Tokens** `--gallery-gap`, `--gallery-radius`, `--gallery-placeholder`, `--gallery-caption-gap`, `--gallery-caption-size`. `--gallery-item-ratio` is set per image by the component.
-""", '<div class="gallery">' + ''.join(re.findall(r'<div class="gallery-row">.*?</div>', grab(open(ROOT + '/dist/projects/aliando.html').read(), r'<article class="chapter" id="identity">.*?</article>'), re.S)[:2]) + '</div>')
-
 comp('Avatar', 'Content', 110, """
 # Avatar
 A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
@@ -446,7 +435,6 @@ A11Y = {
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
  'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
- 'Gallery': 'Every image has an `alt` that says what it shows, including the words on it that matter. The gallery is not interactive, so it adds no tab stops; captions are real `<figcaption>`s.',
  'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',

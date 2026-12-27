@@ -4,9 +4,8 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.14.0 · 2026-12-27
 - New case study: Aliando (`/projects/aliando`), with a card on Work (9 projects).
-- Case studies show every image of the project: Workwize 34, AI Penguin 27, Aliando 26, Compound 3. Images run the full container width under the chapter they belong to, uncropped. Workwize and AI Penguin gain an Applications chapter.
-- Component: `<Gallery>` (rows of images at their own proportions). `<CaseStudy>` puts each chapter's name beside its text; "On this page" sits beside the overview and no longer follows the scroll, because the images use the full width.
-- Compound moved onto `<CaseStudy>`, copy unchanged. Its stock pictures are replaced by the real project images, also on its Work card.
+- Case studies show every image of the project inside the existing case study layout: Workwize 35, AI Penguin 27, Aliando 26, Compound 3. Workwize and AI Penguin gain an Applications section.
+- `<CaseStudy>` takes `images` (rows of one or two) for each section. Compound moved onto it, copy and layout unchanged. Its stock pictures are replaced by the real project images, also on its Work card.
 - Fixed: the initials in the Workwize and AI Penguin quote cards had lost their tile; the Work page's structured data listed no case studies.
 
 ## 9.13.0 · 2026-12-27
