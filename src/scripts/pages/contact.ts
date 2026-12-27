@@ -116,7 +116,7 @@ const ENDPOINT = '/api/contact';
         send.disabled = false;
         if (label) label.textContent = 'Send project details';
         const note = $('.st2 .nt', form);
-        if (note) note.innerHTML = 'Something went wrong sending this. Email <a href="mailto:hello@synq.design">hello@synq.design</a> and we\'ll pick it up from there.';
+        if (note) note.innerHTML = 'Something went wrong sending this. Email <a class="link" href="mailto:hello@synq.design">hello@synq.design</a> and we\'ll pick it up from there.';
         return;
       }
       const first = el<HTMLInputElement>('f-name').value.trim().split(' ')[0];

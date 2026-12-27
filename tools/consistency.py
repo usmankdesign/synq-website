@@ -8,6 +8,7 @@ five widths and compares:
   heads      every section title is heading-2, its lede is body text, and the content starts --space-content-gap below
   titles     the space under a heading: --space-heading-gap from heading-4 up, --space-title-gap in cards below that
   sections   the same left and right edges, and section padding is 0 or --space-section
+  links      every text link has the one link style: 1px moving underline, --color-link, no browser underline
   grids      cards in a grid are --space-card-gap apart
 Deliberate differences are listed in ON_PURPOSE with the reason, and in design-system/governance/exceptions.md.
 usage: python3 tools/consistency.py [site_dir]        (default: dist)"""
@@ -124,6 +125,17 @@ JS = r"""() => {
   }
   for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
   if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
+
+  // text links: anything that is not a button, a menu, a chip or a whole-card link
+  const linkColor = (() => { const a = document.createElement('a'); a.className = 'link'; main.append(a); const c = css(a).color; a.remove(); return c; })();
+  for (const a of main.querySelectorAll('a')) {
+    if (!a.textContent.trim() || a.matches('.button, .avail, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc')) continue; measured++;
+    const s = css(a), wrong = [];
+    if (!s.backgroundImage.startsWith('linear-gradient') || s.backgroundSize !== '100% 1px') wrong.push('no moving underline');
+    if (s.textDecorationLine !== 'none') wrong.push('browser underline');
+    if (s.color !== linkColor) wrong.push(`colour ${s.color} (want ${linkColor})`);
+    if (wrong.length) add('links', `"${text(a)}"`, wrong.join(', '));
+  }
 
   // grids of cards
   for (const g of new Set(cards.map(c => c.parentElement))) {

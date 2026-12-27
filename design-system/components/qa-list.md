@@ -7,7 +7,7 @@ Questions with their answers always visible, for FAQ pages that people scan and 
 
 **Writing** lead with a one-sentence direct answer that names Synq and the specific number (price, weeks, hours), then the detail. Write the question the way a founder would ask it. Link sources for outside facts.
 
-**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-link-color`, `--qa-list-indent`.
+**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-list-indent`.
 
 **Accessibility** Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.
 

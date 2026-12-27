@@ -3064,22 +3064,6 @@
    }
   }
  },
- "underline": {
-  "offset-4": {
-   "$value": {
-    "value": 4.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "4px",
-     "name": "--underline-offset-4"
-    }
-   }
-  }
- },
  "shadow": {
   "1": {
    "$value": "0 1px 2px var(--color-black-a1),0 4px 12px -4px var(--color-black-a4)",
@@ -5146,16 +5130,6 @@
     }
    }
   },
-  "link-color": {
-   "$value": "{color.text-primary}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-text-primary)",
-     "name": "--qa-link-color"
-    }
-   }
-  },
   "list-indent": {
    "$value": "{space.16-24}",
    "$type": "dimension",
@@ -6129,16 +6103,6 @@
      "layer": "component",
      "css": "var(--measure-md)",
      "name": "--service-summary-width"
-    }
-   }
-  },
-  "syncs-link-color": {
-   "$value": "{color.text-secondary}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-text-secondary)",
-     "name": "--service-syncs-link-color"
     }
    }
   },

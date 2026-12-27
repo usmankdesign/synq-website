@@ -48,7 +48,7 @@ NOTES = {
  'color-text-on-accent': 'Text on a yellow fill (badges, accent tags): black.',
  'color-text-accent-strong': 'Dark Gold text on a soft-yellow tag.',
  'color-text-danger': 'Error messages and invalid field borders.',
- 'color-link': 'Resting colour of .link and .link-inline.',
+ 'color-link': 'Resting colour of .link, the one text link.',
  'color-link-hover': 'Hover colour of text links on light surfaces: the same Dark Gold as the black button hover.',
  'color-link-inverse-hover': 'Hover colour of text links on black: yellow.',
  'color-bg-page': 'The page background.',

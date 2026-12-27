@@ -11,8 +11,6 @@
 .prose>:first-child{margin-top:0}
 .prose ul,.prose ol{padding-left:var(--prose-list-indent)}
 .prose li+li{margin-top:var(--space-8)}
-.prose a{color:var(--prose-heading-color);text-decoration:underline;text-underline-offset:var(--space-2);transition:color var(--motion-fast)}
-.prose a:hover{color:var(--color-link-hover)}
 .prose strong{color:var(--prose-heading-color);font-weight:var(--font-weight-regular)}
 .prose table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .prose th,.prose td{overflow-wrap:anywhere;hyphens:auto;text-align:left;vertical-align:top;padding:var(--space-12) var(--space-12) var(--space-12) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default)}

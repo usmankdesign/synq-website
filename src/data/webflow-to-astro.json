@@ -54,7 +54,7 @@
     "eyebrow": "What the move involves",
     "title": "Webflow's export is a start.",
     "titleGrey": "The rest is rebuilt.",
-    "lede": "Webflow can export a site's HTML, CSS and JavaScript on a paid Workspace plan. <a class=\"link-inline\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Its own help page</a> lists what stays behind, including CMS content, form processing, site search and extra languages.",
+    "lede": "Webflow can export a site's HTML, CSS and JavaScript on a paid Workspace plan. <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Its own help page</a> lists what stays behind, including CMS content, form processing, site search and extra languages.",
     "items": [
       {
         "name": "Pages and design",
@@ -105,7 +105,7 @@
       },
       {
         "name": "Launch and watch",
-        "text": "We switch the domain, test the redirects and follow indexing in Search Console. <a class=\"link-inline\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects for at least a year."
+        "text": "We switch the domain, test the redirects and follow indexing in Search Console. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects for at least a year."
       },
       {
         "name": "Hand it over",
@@ -146,7 +146,7 @@
       {
         "id": "rankings",
         "q": "Will we lose our Google rankings?",
-        "a": "<p>Nobody can promise that rankings won't move. <a class=\"link-inline\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect temporary changes while it processes a move that changes URLs, and that permanent redirects don't cost you link value. The best protection is to keep your URLs exactly as they are, which is our default. Where one has to change, it gets a one-to-one redirect.</p>"
+        "a": "<p>Nobody can promise that rankings won't move. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect temporary changes while it processes a move that changes URLs, and that permanent redirects don't cost you link value. The best protection is to keep your URLs exactly as they are, which is our default. Where one has to change, it gets a one-to-one redirect.</p>"
       },
       {
         "id": "cost",
@@ -166,12 +166,12 @@
       {
         "id": "nextjs",
         "q": "Why Astro and not Next.js?",
-        "a": "<p><a class=\"link-inline\" href=\"https://docs.astro.build/en/concepts/why-astro/\" target=\"_blank\" rel=\"noopener\">Astro is designed for content sites</a> and sends little JavaScript by default, which fits most marketing sites. Next.js is the better choice when the website shares code with a React product or behaves like an app. We build in both.</p>"
+        "a": "<p><a class=\"link\" href=\"https://docs.astro.build/en/concepts/why-astro/\" target=\"_blank\" rel=\"noopener\">Astro is designed for content sites</a> and sends little JavaScript by default, which fits most marketing sites. Next.js is the better choice when the website shares code with a React product or behaves like an app. We build in both.</p>"
       },
       {
         "id": "export",
         "q": "Can't we just export the Webflow code?",
-        "a": "<p>You can, and for a small static site it may be enough. The export gives you pages without their CMS content, and <a class=\"link-inline\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">forms stop processing</a> outside Webflow hosting. You also get generated code to maintain, which is hard for a person or an AI agent to extend cleanly.</p>"
+        "a": "<p>You can, and for a small static site it may be enough. The export gives you pages without their CMS content, and <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">forms stop processing</a> outside Webflow hosting. You also get generated code to maintain, which is hard for a person or an AI agent to extend cleanly.</p>"
       }
     ]
   }

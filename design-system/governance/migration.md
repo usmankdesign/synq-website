@@ -12,7 +12,7 @@ How the approved website became a token-based system. Each step is one commit on
 | 4 | Tag and badge | Every label on every page moved onto `.tag` / `.badge` |
 | 5 | Toggle | Service rows and FAQ share one plus-to-close toggle |
 | 6 | Accordion | FAQ on `.accordion`, behaviour in `js/site.js` |
-| 7 | Link | Every text call to action on `.link` / `.link-inline` |
+| 7 | Link | Every text call to action on `.link` |
 | 8 | Section head and text styles | Section openings on `.section-head`; `.text-<role>` classes |
 | 9 | Card | Every surface panel on `.card` |
 | 10 | Field and choice | The contact form on `.field` / `.choice-group` |

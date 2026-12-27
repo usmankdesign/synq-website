@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.27.0 · 2026-12-28
+- One text link everywhere: a 1px underline that retracts on hover, in black, turning Dark Gold. The site had several versions: `.link`, `.link-inline`, separate rules for policies, FAQ answers and accordions, and grey "Syncs with" links on the services page. `.link-inline` is gone; `.link` works inside sentences and across lines.
+- "See work" beside the hero numbers and the "Work" breadcrumb on the case studies use it too; "See work" loses its arrow, as the brand rules ask.
+- `tools/consistency.py` checks every text link on every page, so a second style fails the build checks.
+- 9.26.0 is recorded as the approved baseline.
+
 ## 9.26.0 · 2026-12-28
 - Photos are sharp again. The project pictures had been scaled down and compressed twice; they are now the full-size originals (up to 2760px wide), resized at quality 88 with full colour detail (was 78).
 - Resized photos carry a content hash in their name. `img/w` is cached for a year, so a changed photo used to keep showing its old copy to returning visitors.

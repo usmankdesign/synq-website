@@ -300,7 +300,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--focus-ring-offset-n4` | `-4px` |
 | `--focus-ring-offset-2` | `2px` |
-| `--underline-offset-4` | `4px` |
 
 ### Shadow: 3 levels
 
@@ -646,7 +645,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--qa-answer-width` | `var(--measure-xl)` |
 | `--qa-bg` | `var(--color-surface-muted)` |
 | `--qa-gap` | `var(--space-8)` |
-| `--qa-link-color` | `var(--color-text-primary)` |
 | `--qa-list-indent` | `var(--space-16-24)` |
 | `--qa-padding-x` | `var(--space-16-24)` |
 | `--qa-padding-y` | `var(--space-16-24)` |
@@ -760,7 +758,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-summary-color` | `var(--color-text-secondary)` |
 | `--service-summary-size` | `var(--text-body-size)` |
 | `--service-summary-width` | `var(--measure-md)` |
-| `--service-syncs-link-color` | `var(--color-text-secondary)` |
 | `--service-toggle-clearance` | `var(--size-56)` |
 | `--service-toggle-hover-bg` | `var(--color-surface-muted)` |
 | `--service-trigger-gap` | `var(--space-16-20)` |
