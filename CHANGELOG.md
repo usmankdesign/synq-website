@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.13.1 · 2026-12-27
+- The contact form delivers enquiries by email through Cloudflare, with no key to store: the endpoint hands each one to the `contact-mail` Worker (`workers/contact-mail/`) through a service binding. Mail is sent from `enquiries@forms.synq.design`, and replies go to the person who wrote. Setup is in `docs/deployment.md`.
+
 ## 9.13.0 · 2026-12-27
 - Homepage work section: three cases (Compound, Workwize, AI Penguin), each opening its case study. The text panel is the wider column on every card; before, only cards with the picture on the right had it. Headings wrap at the same width, so the cards are the same height. Spintr moved to the "Also" line.
 - The Compound picture opens its case study instead of the contact form.

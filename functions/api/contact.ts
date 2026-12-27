@@ -5,9 +5,10 @@
  * even if the visitor stops, then stage "project" with everything. Each submission is validated, checked
  * against the honeypot, and delivered to every configured destination:
  *
+ *   CONTACT_MAIL                    email through the contact-mail Worker (service binding, no key; see workers/)
  *   RESEND_API_KEY + CONTACT_TO     email through Resend (CONTACT_FROM defaults to "Synq <hello@synq.design>")
  *   CF_EMAIL_TOKEN + CF_ACCOUNT_ID + CONTACT_TO   email through Cloudflare Email Service (used when there is no
- *                                   Resend key; free to addresses verified in Email Routing)
+ *                                   Worker or Resend key; free to addresses verified in Email Routing)
  *   HUBSPOT_PORTAL_ID + HUBSPOT_FORM_ID   a HubSpot form submission (creates or updates the contact)
  *   TURNSTILE_SECRET (optional)     verifies the Cloudflare Turnstile token sent as cf-turnstile-response
  *
@@ -15,6 +16,7 @@
  * With no destination configured it answers 503, so the page shows its email fallback instead of losing a lead.
  */
 interface Env {
+  CONTACT_MAIL?: { fetch: typeof fetch };
   RESEND_API_KEY?: string; CONTACT_TO?: string; CONTACT_FROM?: string;
   CF_EMAIL_TOKEN?: string; CF_ACCOUNT_ID?: string;
   HUBSPOT_PORTAL_ID?: string; HUBSPOT_FORM_ID?: string;
@@ -54,12 +56,12 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   }
 
   const jobs: Promise<boolean>[] = [];
-  if (env.CONTACT_TO && (env.RESEND_API_KEY || (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID))) {
+  if (env.CONTACT_MAIL || (env.CONTACT_TO && (env.RESEND_API_KEY || (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID)))) {
     const filled = Object.entries(lead).filter(([, v]) => v);
     const rows = filled.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
     const line = (v: string) => v.replace(/[\r\n]+/g, ' ');
     const mail = {
-      to: env.CONTACT_TO.split(',').map(a => a.trim()).filter(Boolean), reply_to: lead.email,
+      to: (env.CONTACT_TO ?? '').split(',').map(a => a.trim()).filter(Boolean), reply_to: lead.email,
       subject: line(`${stage === 'project' ? 'New project' : 'New lead (step 1)'}: ${lead.name}${lead.company ? ', ' + lead.company : ''}`),
       html: `<table cellpadding="6">${rows}</table>`, text: filled.map(([k, v]) => `${k}: ${v}`).join('\n'),
     };
@@ -67,7 +69,9 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, ...mail }),
     }).then(r => r.ok);
     // Cloudflare's example takes a plain address as "from"; Resend also takes a display name.
-    jobs.push(env.RESEND_API_KEY
+    jobs.push(env.CONTACT_MAIL
+      ? env.CONTACT_MAIL.fetch('https://contact-mail/', { method: 'POST', body: JSON.stringify(mail) }).then(r => r.ok)
+      : env.RESEND_API_KEY
       ? send('https://api.resend.com/emails', env.RESEND_API_KEY, env.CONTACT_FROM ?? 'Synq <hello@synq.design>')
       : send(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, env.CF_EMAIL_TOKEN!, env.CONTACT_FROM ?? 'hello@synq.design'));
   }

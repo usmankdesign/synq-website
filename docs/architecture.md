@@ -36,6 +36,7 @@ css/
   components/*.css          one file per component
   pages/*.css               page compositions only
 functions/api/contact.ts    contact form endpoint (Cloudflare Pages Function)
+workers/contact-mail/       Worker that emails the enquiries, called by the endpoint
 public/                     copied as is: _headers, _redirects, robots.txt, favicon, og.png
 img/                        photos and logos (resized variants are generated at build)
 design-system/              design system docs (foundations, components, governance)
