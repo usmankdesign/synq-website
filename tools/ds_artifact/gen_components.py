@@ -33,15 +33,17 @@ Pill-shaped action in four forms: outline (default), solid black, white on dark 
 
 **Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.button--inverse` for the primary action on a black section, `.button.button--sm` inside dense homepage cards.
 
-**Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
+**Markup** `<a class="button button--primary" href="intro.html">Book a call</a>`. The consumer supplies the label only.
 
 **Tokens** `--button-height` (48px), `--button-padding-x`, `--button-gap`, `--button-radius` (16px), `--text-body-size`; `.button--sm`: `--button-height-compact` (40px), `--button-radius-compact` (12px), `--text-caption-size`.
 
+**Surface** every form has a thin border darker than its fill, a soft fill from light at the top to dark at the bottom (`--effect-raised-dark`, `--effect-raised-light`) and a one pixel light line inside the top edge (`--ring-bevel-dark`, `--ring-bevel-light`). Hover changes `background-color` only, so the surface stays.
+
 **States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Gold (`--color-accent-strong`); every button shows the black focus ring.
 
-**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
-""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
- '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
+**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** add a status dot, append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
+""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call</a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
+ '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call</a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
 
 comp('Tag', 'Content', 150, """
 # Tag
@@ -415,7 +417,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
 A11Y = {
- 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; the `.status-dot` is `aria-hidden`. 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
+ 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
  'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',
  'Toggle': 'Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.',
@@ -449,7 +451,7 @@ A11Y = {
 }
 STATES = {
  'Button': ('**States** disabled (`disabled`, 42% opacity, no hover) and loading (`.is-loading` with `aria-busy="true"`: the label hides, a spinner in the label colour turns; slower under reduced motion).',
-            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="button button--primary" disabled>Book a call<span class="status-dot" aria-hidden="true"></span></button><button class="button" disabled>Disabled</button><button class="button button--primary is-loading" aria-busy="true">Sending</button><button class="button is-loading" aria-busy="true">Saving</button></div>'),
+            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="button button--primary" disabled>Book a call</button><button class="button" disabled>Disabled</button><button class="button button--primary is-loading" aria-busy="true">Sending</button><button class="button is-loading" aria-busy="true">Saving</button></div>'),
  'Field': ('**More states** `.field-hint` (helper text), `.is-valid` with `.field-success` (black border and a confirmation line), `disabled` on the control with `.is-disabled` on the field (dimmed label, tinted control).',
            '<div class="card" style="max-width:460px;margin-top:16px"><div class="field is-valid"><label for="d-co">Company</label><input id="d-co" value="Compound" aria-describedby="d-co-ok"><span class="field-success" id="d-co-ok">Looks good.</span></div><div class="field"><label for="d-site">Website</label><input id="d-site" aria-describedby="d-site-h" placeholder="yourcompany.com"><span class="field-hint" id="d-site-h">We review it before the call.</span></div><div class="field is-disabled"><label for="d-b">Budget</label><input id="d-b" disabled value="Set after the call"></div></div>'),
  'ChoiceGroup': ('**Disabled** the `disabled` attribute on the input: the chip dims and does not respond.',

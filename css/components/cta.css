@@ -7,6 +7,6 @@
 .cta .cta-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-16-24);flex-wrap:wrap;margin-top:var(--space-24-40)}
 .cta .cta-row p{margin:0;max-width:var(--measure-md);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
 .cta .cta-actions{display:flex;gap:var(--space-8);flex-wrap:wrap}
-.cta .button:not(.button--inverse){border-color:var(--color-border-inverse-strong);color:var(--color-text-inverse)}
+.cta .button:not(.button--inverse){background:var(--effect-raised-dark);box-shadow:var(--ring-bevel-dark);border-color:var(--color-border-inverse-strong);color:var(--color-text-inverse)}
 .cta .button:not(.button--inverse):hover{border-color:var(--color-border-inverse)}
 }

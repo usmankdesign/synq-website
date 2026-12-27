@@ -3442,6 +3442,26 @@
     }
    }
   },
+  "raised-dark": {
+   "$value": "linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))",
+     "name": "--effect-raised-dark"
+    }
+   }
+  },
+  "raised-light": {
+   "$value": "linear-gradient(180deg,transparent,var(--color-black-a1))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "linear-gradient(180deg,transparent,var(--color-black-a1))",
+     "name": "--effect-raised-light"
+    }
+   }
+  },
   "scrim-bottom": {
    "$value": "linear-gradient(180deg,transparent 50%,var(--color-black-a8))",
    "$extensions": {
@@ -4493,6 +4513,26 @@
   }
  },
  "ring": {
+  "bevel-dark": {
+   "$value": "inset 0 1px 0 var(--color-white-a4)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 1px 0 var(--color-white-a4)",
+     "name": "--ring-bevel-dark"
+    }
+   }
+  },
+  "bevel-light": {
+   "$value": "inset 0 1px 0 var(--color-white)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 1px 0 var(--color-white)",
+     "name": "--ring-bevel-light"
+    }
+   }
+  },
   "control": {
    "$value": "inset 0 0 0 1px var(--color-black-a2)",
    "$extensions": {
@@ -6574,17 +6614,6 @@
   }
  },
  "button": {
-  "dot-size": {
-   "$value": "{size.8}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-8)",
-     "name": "--button-dot-size"
-    }
-   }
-  },
   "gap": {
    "$value": "{space.8}",
    "$type": "dimension",

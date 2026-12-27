@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.18.0 · 2026-12-27
+- Every button has a raised surface: a thin border darker than its fill, a soft fill from light to dark, and a light line inside the top edge. It covers black, white and outline buttons, the ones on black sections, the menu button and the review arrows. New tokens: `--effect-raised-dark`, `--effect-raised-light`, `--ring-bevel-dark`, `--ring-bevel-light`.
+- The yellow dot is gone from every button; `<Button>` no longer takes `dot`.
+
 ## 9.16.1 · 2026-12-27
 - Homepage work section: picture and text are now equal halves on every case card (the text was the wider side), and case titles set in two lines on desktop.
 - Homepage testimonials: the review strip is back under the stories, in its approved design, with real reviews only. Three more real reviews from Outcraft's Clutch profile (Nexigence AI, SafeWorks, Wemade) join the three already used, on the homepage and Services.

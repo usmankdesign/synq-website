@@ -2,6 +2,11 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.18.0 buttons
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Buttons lose the yellow dot and get a border, a soft fill and a top highlight, so each is 16px narrower | Usman asked for this style on 2026-12-27, with a reference picture | Every page, buttons only |
+
 ## Standardised in 2.0.0
 
 | Item | Change | Visible effect |
