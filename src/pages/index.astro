@@ -1,6 +1,7 @@
 ---
 import ContactCard from '../components/ContactCard.astro';
 import Avatar from '../components/Avatar.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
 import TeamReel from '../components/TeamReel.astro';
 import Page from '../layouts/Page.astro';
@@ -16,7 +17,7 @@ const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Synq — Design, engineering and growth partner for startups</title>
-<meta name="claude:search" content="Synq homepage, work-first and image-led: a cinematic hero reel of project visuals under a large Geist headline, an editorial studio statement with inline images, an asymmetric grid of case studies with results and a custom cursor, a services list with hover image previews, results figures, a dark design-to-code section, three engagement cards, the founder, FAQ and a full-bleed image call to action. Black and white with Bright Yellow and Dark Gold accents.">
+<meta name="claude:search" content="Synq homepage, work-first and image-led: a cinematic hero reel of project visuals under a large Messina Sans headline, an editorial studio statement with inline images, an asymmetric grid of case studies with results and a custom cursor, a services list with hover image previews, results figures, a dark design-to-code section, three engagement cards, the founder, FAQ and a full-bleed image call to action. Black and white with Bright Yellow and Dark Gold accents.">
 <meta name="description" content="Synq is a design, engineering and growth partner for fast-growing startups. One senior team keeps design, code, growth and AI in sync.">
 <link rel="canonical" href="https://synq.design/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -166,7 +167,8 @@ const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id
 <p class="qt">“{review('workwize').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Identity</span><span class="tag tag--dot">Website</span><span class="tag tag--dot">Pitch deck</span><span class="tag tag--dot">Investor assets</span></div>
 <div class="big"><b>$13M</b><span>raised</span></div>
-<div class="ft"><span>Stage</span><em>Series A</em></div></div></div></article></div></div></section>
+<div class="ft"><span>Stage</span><em>Series A</em></div></div></div></article></div>
+<ReviewStrip class="stories-reviews reveal" /></div></section>
 <section class="crew" id="team" aria-labelledby="cr-h"><div class="container">
 <p class="eyebrow eyebrow--inverse reveal"><i aria-hidden="true"></i>One senior team for design, engineering and growth</p>
 <div class="top reveal"><h2 id="cr-h">AI raises the floor.<span>Senior craft raises the ceiling.</span></h2>

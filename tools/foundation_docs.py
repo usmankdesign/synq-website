@@ -122,7 +122,7 @@ for role in ROLE_USE:
     rrows.append((code(f'.text-{role}'), f'{lo} to {hi}px' if lo != hi else f'{lo}', res(T.get(f'--text-{role}-line-height', '')), res(T.get(f'--text-{role}-letter-spacing', '')),
                   res(T.get(f'--text-{role}-weight', '')), ROLE_USE[role]))
 ty = ['# Typography\n',
-      'One family, Geist, at three weights. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.\n',
+      'One family, Messina Sans, at three weights: light (300), regular (400) and semibold (600). The family has no medium. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.\n',
       f'\n## Family and weights\n', table(['Token', 'Value'], [(code(n), code(T[n])) for n in names(r'--font-(family|weight)-')]),
       '\n## Text styles (roles)\n', 'Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. The first value is on the smallest phones, the second from 1440px.\n\n',
       table(['Class', 'Size', 'Line height', 'Tracking', 'Weight', 'Use'], rrows),
@@ -172,7 +172,7 @@ la = ['# Layout\n',
       '3. **Content**: cards, lists or a grid template.\n',
       '\nInner pages open with the **page header** component (`.page-header`, `--center`, `--tall`) instead of the homepage hero. See [components/page-header.md](../components/page-header.md).\n',
       '\n## Layering\n', table(['Token', 'Value'], [(code(n), T[n]) for n in names(r'--z-')]),
-      '\n## Intentional compositions\n', 'A few homepage sections keep their own proportions because their layout is the design: the case study card (1.12 : 1), the team headline (2.1 : 1, so "Senior craft raises the ceiling." stays on one line), the collaboration block (1.3 : 1), the Why Synq top row (0.95 : 1.15) and the run block (1 : 1.05). They are listed in [governance/exceptions.md](../governance/exceptions.md). Use a grid token for anything new.\n']
+      '\n## Intentional compositions\n', 'A few homepage sections keep their own proportions because their layout is the design: the team headline (2.1 : 1, so "Senior craft raises the ceiling." stays on one line), the collaboration block (1.3 : 1), the Why Synq top row (0.95 : 1.15) and the run block (1 : 1.05). They are listed in [governance/exceptions.md](../governance/exceptions.md). Use a grid token for anything new.\n']
 write('layout.md', ''.join(la))
 
 # ---------------------------------------------------------------- responsive

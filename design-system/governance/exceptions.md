@@ -2,6 +2,11 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.18.0 font
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| All text is Messina Sans instead of Geist; emphasis is semibold instead of medium | Usman asked for the font on 2026-12-27 | Every page. Five headings wrap one line more: Work card titles for Workwize (1440px) and Spintr (768px), the FAQ title (1200px), one FAQ question (768px), "Start with one sprint" (390px) |
+
 ## Standardised in 2.0.0
 
 | Item | Change | Visible effect |
@@ -111,7 +116,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | `project-card.css` | `!important` on the card link hover | Overrides filter state styles |
 | `base.css` | `!important` in the reduced-motion rule | Standard pattern |
 | `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles (on tokens) | Intentional one-off compositions |
-| Grid proportions on Home | Case card picture 1 : text 1.12, team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
+| Grid proportions on Home | Team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
 | Literal values | Rotation angles (45°, 90°, 180° for the plus, close and arrow icons; 7° to 20° for the tilted avatar stack) | Icon geometry, not values on a scale. Everything else is a token (`tools/lint_tokens.py`) |
 
 ## 9.2.0 standardisations
@@ -149,13 +154,13 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## 9.13.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| Homepage case cards: picture 1 : text 1.12 on every card (was 1.12 : 1 on cards with the picture on the left) | Usman asked for the same, wider text panel on all cases | Homepage, work section |
+| Homepage case cards: picture and text are equal halves on every card (the text was the wider side), and the title uses the full width of its panel, so it sets in two lines on desktop | Usman asked for a narrower text panel, a wider image and a two-line title (27 Dec 2026) | Homepage, work section |
 | Homepage shows three cases; Spintr is named in the "Also" line | Usman's request | Homepage, work section: one card shorter |
 
 ## 9.11.0 content changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| Homepage review strip removed; the four stories show initials and real reviews, Spintr has no quote | The names were placeholders. Three real reviews are already in the stories, so the strip repeated them | Homepage, testimonials section: shorter by the strip |
+| Homepage stories show initials and real reviews, Spintr has no quote. The review strip was removed in 9.11.0 and restored in 9.16.1 with six real reviews (initials in place of the stock portraits) | The names were placeholders; Usman wants the strip on the homepage (27 Dec 2026) | Homepage, testimonials section |
 | Contact carousel, services strip and Compound quote show real reviews with initials | Same | Contact, services, Compound: cards only |
 | Compound facts lose "Series X" and "00 to 00 employees" | Placeholders | Compound: two fewer rows |
 | Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |

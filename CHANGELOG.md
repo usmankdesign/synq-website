@@ -2,10 +2,20 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.17.0 · 2026-12-27
+## 9.19.0 · 2026-12-27
 - New guide `/guide-ai-website-editing`: how synq.design is run with AI agents (the setup, the checks behind each rule, five mistakes and what a person decides). Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
 - `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug; confirmed against that build).
 - `tools/ds_artifact/gen_tokens.py` fails when a component stylesheet is missing from the design system bundle.
+
+## 9.18.0 · 2026-12-27
+- The website's font is Messina Sans (was Geist), self-hosted, in light, regular and semibold. The family has no medium, so names and other emphasis are semibold: `--font-weight-medium` is now `--font-weight-semibold` (600).
+- Text widths (`--measure-*`) are restated for the new font, whose zero is narrower, so columns and line breaks stay where they were approved.
+- The font is licensed and this repository is public, so its files stay in a private repository and `tools/fonts.mjs` loads them at build. Without access, a build other than production uses Geist.
+- Font budget is 60KB (was 32KB): three separate weights replace one variable file.
+
+## 9.16.1 · 2026-12-27
+- Homepage work section: picture and text are now equal halves on every case card (the text was the wider side), and case titles set in two lines on desktop.
+- Homepage testimonials: the review strip is back under the stories, in its approved design, with real reviews only. Three more real reviews from Outcraft's Clutch profile (Nexigence AI, SafeWorks, Wemade) join the three already used, on the homepage and Services.
 
 ## 9.16.0 · 2026-12-27
 - The design system's scales are designed, not collected from the pages. Spacing: 14 steps and 10 fluid pairs on a 4px grid (was 70 values). Sizes: 25 steps and 11 fluid sizes (was 57). Corners: 4, 8, 12, 16, 24 (was 9). Line heights: 5 (was 8). Shadows: 3 levels and named rings (was 22). Motion: every page uses a named role. Text widths in steps of 8 characters.

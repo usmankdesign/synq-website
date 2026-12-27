@@ -10,7 +10,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--font-family-sans` | `"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
+| `--font-family-sans` | `"Messina Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
 
 ### Colour: base
 
@@ -175,8 +175,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--font-weight-light` | `300` |
-| `--font-weight-medium` | `500` |
 | `--font-weight-regular` | `400` |
+| `--font-weight-semibold` | `600` |
 
 ### Line height
 
@@ -503,15 +503,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 | `--layout-gutter` | `clamp(20px,12.0000px + 2.5000vw,48px)` |
 | `--layout-max-width` | `1560px` |
-| `--measure-lg` | `56ch` |
-| `--measure-md` | `48ch` |
-| `--measure-sm` | `40ch` |
-| `--measure-title-lg` | `24ch` |
-| `--measure-title-md` | `20ch` |
-| `--measure-title-sm` | `16ch` |
-| `--measure-title-xs` | `12ch` |
-| `--measure-xl` | `64ch` |
-| `--measure-xs` | `32ch` |
+| `--measure-lg` | `66ch` |
+| `--measure-md` | `56ch` |
+| `--measure-sm` | `47ch` |
+| `--measure-title-lg` | `28ch` |
+| `--measure-title-md` | `24ch` |
+| `--measure-title-sm` | `19ch` |
+| `--measure-title-xs` | `14ch` |
+| `--measure-xl` | `75ch` |
+| `--measure-xs` | `38ch` |
 
 ### Composition: stack, cluster, row, switcher, flow, section
 

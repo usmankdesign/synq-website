@@ -1,13 +1,13 @@
 # Typography
-One family, Geist, at three weights. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.
+One family, Messina Sans, at three weights: light (300), regular (400) and semibold (600). The family has no medium. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.
 
 ## Family and weights
 | Token | Value |
 |---|---|
-| `--font-family-sans` | `"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
+| `--font-family-sans` | `"Messina Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
 | `--font-weight-light` | `300` |
-| `--font-weight-medium` | `500` |
 | `--font-weight-regular` | `400` |
+| `--font-weight-semibold` | `600` |
 
 ## Text styles (roles)
 Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. The first value is on the smallest phones, the second from 1440px.
@@ -51,15 +51,15 @@ Line length is a token too, so copy wraps the same way on every page. Titles: `-
 
 | Token | Value | Typical use |
 |---|---|---|
-| `--measure-title-xs` | 12ch | Narrow h1 (Contact) |
-| `--measure-title-sm` | 16ch | Case study and Intro h1 |
-| `--measure-title-md` | 20ch | Work h1, card headings |
-| `--measure-title-lg` | 24ch | Headings inside a section |
-| `--measure-xs` | 32ch | Short captions, addresses |
-| `--measure-sm` | 40ch | Ledes, quotes, short card copy |
-| `--measure-md` | 48ch | Card descriptions, page ledes |
-| `--measure-lg` | 56ch | Centred section ledes |
-| `--measure-xl` | 64ch | Long-form paragraphs, FAQ answers |
+| `--measure-title-xs` | 14ch | Narrow h1 (Contact) |
+| `--measure-title-sm` | 19ch | Case study and Intro h1 |
+| `--measure-title-md` | 24ch | Work h1, card headings |
+| `--measure-title-lg` | 28ch | Headings inside a section |
+| `--measure-xs` | 38ch | Short captions, addresses |
+| `--measure-sm` | 47ch | Ledes, quotes, short card copy |
+| `--measure-md` | 56ch | Card descriptions, page ledes |
+| `--measure-lg` | 66ch | Centred section ledes |
+| `--measure-xl` | 75ch | Long-form paragraphs, FAQ answers |
 
 ## Rules
 - No all-caps labels and no letter-spaced eyebrows.
