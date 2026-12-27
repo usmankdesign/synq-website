@@ -9,6 +9,7 @@ import Section from '../components/Section.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Stack from '../components/Stack.astro';
 import Cluster from '../components/Cluster.astro';
+import IconTile from '../components/IconTile.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
@@ -82,7 +83,7 @@ const ld = {
         <h3 class="text-heading-3">{p.name}</h3>
       </Stack>
       <p class="text-body text-secondary">{p.index}</p>
-      <ul class="services-index-list">{p.services.map(s => <li><a class="link" href={`#${s.id}`}>{s.name}</a></li>)}</ul>
+      <ul class="services-index-list">{p.services.map(s => <li><IconTile name={`service/${s.icon}`} size="sm" /><a class="link" href={`#${s.id}`}>{s.name}</a></li>)}</ul>
     </Stack>
   </Card>
 ))}
@@ -97,7 +98,7 @@ const ld = {
 ))}
 
 <Section id="reviews" labelledby="reviews-h">
-<SectionHead eyebrow="Testimonials" title="What clients say." titleGrey="In their own words." lede="Reviews of brand and website projects led by Synq's founder at Outcraft." id="reviews-h" layout="split" />
+<SectionHead eyebrow="Testimonials" title="What clients say." titleGrey="In their own words." lede="Reviews of brand and website projects led by Synq's founder." id="reviews-h" layout="split" />
 <ReviewStrip />
 </Section>
 

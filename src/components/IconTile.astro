@@ -1,0 +1,9 @@
+---
+// IconTile: a decorative solid icon in a small rounded tile, before the text it stands for. See design-system/components/icon-tile.md.
+// <IconTile name="service/pen" />  size="sm" in lists. The text beside it carries the meaning.
+import Icon from './Icon.astro';
+import '../../css/components/icon-tile.css';
+interface Props { name: string; size?: 'md' | 'sm' }
+const { name, size = 'md' } = Astro.props;
+---
+<span class:list={['icon-tile', size === 'sm' && 'icon-tile--sm']} aria-hidden="true"><Icon name={name} /></span>

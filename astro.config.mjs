@@ -7,13 +7,14 @@
 //      SITE_TARGET=artifact: keeps projects.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { loadFonts } from './tools/fonts.mjs';
 
 const SITE = 'https://synq.design';
 const ARTIFACT = process.env.SITE_TARGET === 'artifact';
-const STEPS = [160, 320, 480, 640, 800, 1024, 1280, 1600];      // srcset candidates below each photo's own width
+const STEPS = [160, 320, 480, 640, 800, 1024, 1280, 1600, 2048];      // srcset candidates below each photo's own width
 const TIERS = [[390, 390], [768, 768], [1024, 1024], [1440, 1440]];
 
 const synq = () => ({
@@ -33,15 +34,19 @@ const synq = () => ({
         if (variants.has(src)) return variants.get(src);
         const file = join(out, src);
         const { width: w, height: h } = await sharp(file).metadata();
-        const name = src.replace(/^img\//, '').replace(/\.webp$/, '');
+        // the content hash is in the name: img/w is cached for a year, so a changed photo needs a new address
+        const name = src.replace(/^img\//, '').replace(/\.webp$/, '') + '-' + createHash('sha1').update(readFileSync(file)).update('q88').digest('hex').slice(0, 8);
         mkdirSync(join(out, 'img/w'), { recursive: true });
         const set = [];
-        for (const s of STEPS.filter(s => s < w * .9)) {
+        const steps = STEPS.filter(s => s < w * .9);
+        await Promise.all(steps.map(async s => {
           const v = `img/w/${name}-${s}.webp`;
-          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 78 }).toFile(join(out, v));
-          set.push(`${v} ${s}w`);
-        }
-        set.push(`${src} ${w}w`);
+          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 88, smartSubsample: true }).toFile(join(out, v));
+        }));
+        for (const s of steps) set.push(`img/w/${name}-${s}.webp ${s}w`);
+        const full = `img/w/${name}-${w}.webp`;
+        cpSync(file, join(out, full));
+        set.push(`${full} ${w}w`);
         const r = { w, h, srcset: set.join(', ') };
         variants.set(src, r);
         return r;

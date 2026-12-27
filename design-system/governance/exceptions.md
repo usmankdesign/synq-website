@@ -2,6 +2,14 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.26.0 image quality, services icons, reviews
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Full-size project pictures everywhere; two hero slides changed | Usman, 2026-12-28: the image quality went down | Every page with project pictures; homepage hero |
+| No dots in the homepage service lists | Usman asked for it on 2026-12-28 | Homepage, services |
+| Icon tiles on every service and deliverable; project pictures instead of stock; Brand identity first, with an animated case thumbnail | Usman asked for icons on all services as on DesignMe's services page, and for the animated thumbnail, on 2026-12-28 | Services page; footer order of the design links |
+| The other studio's name is gone; reviews say they/them | Usman asked for it on 2026-12-28 | Reviews, ratings and the footer |
+
 ## 9.25.0 homepage cases
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -225,7 +233,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Contact carousel, services strip and Compound quote show real reviews with initials | Same | Contact, services, Compound: cards only |
 | Compound facts lose "Series X" and "00 to 00 employees" | Placeholders | Compound: two fewer rows |
 | Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |
-| Footer addresses replaced by what happens in each place; the Clutch rating is credited to Outcraft | Placeholder addresses; the rating is Outcraft's | Footer, every page |
+| Footer addresses replaced by what happens in each place; the Clutch rating is credited to our founder's projects | Placeholder addresses | Footer, every page |
 
 ## 9.10.0 additions
 | Change | Reason | Screenshot diff |

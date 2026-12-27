@@ -2,6 +2,16 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.26.0 · 2026-12-28
+- Photos are sharp again. The project pictures had been scaled down and compressed twice; they are now the full-size originals (up to 2760px wide), resized at quality 88 with full colour detail (was 78).
+- Resized photos carry a content hash in their name. `img/w` is cached for a year, so a changed photo used to keep showing its old copy to returning visitors.
+- Hero slides use landscape pictures at least 2000px wide: the AI Penguin and Aliando websites on a laptop replace two pictures that were too small for the slide.
+- Services page: every service and deliverable has a solid icon in a small tile (`<IconTile>`, Phosphor Icons, MIT), the pictures are our own project work instead of stock, and Brand identity comes first, with an animated case thumbnail (`<MotionClip>`).
+- The homepage service lists have no dots.
+- The site no longer names the founder's other studio: in reviews its name is replaced by "they" or "them", and ratings say "for our founder's projects". The footer's "See all reviews" opens our own reviews.
+- The page weight limit is 560 KB on phones and 620 KB on desktop (was 520 and 540), to make room for the sharper photos; load times stay within their limits.
+- 9.25.0 is recorded as the approved baseline.
+
 ## 9.25.0 · 2026-12-28
 - Homepage case cards are Workwize, AI Penguin and Aliando, in that order; Compound keeps its case study, its place on the Work page and its review. The hero slides follow the same list and order.
 - The Aliando card shows two results from its case study, because there is no published review from Aliando (`<StatList panel>`).
