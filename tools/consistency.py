@@ -9,6 +9,7 @@ five widths and compares:
   titles     the space under a heading: --space-heading-gap from heading-4 up, --space-title-gap in cards below that
   sections   the same left and right edges, and section padding is 0 or --space-section
   links      every text link has the one link style: 1px moving underline, --color-link, no browser underline
+  avatars    a client photo fills its frame
   grids      cards in a grid are --space-card-gap apart
 Deliberate differences are listed in ON_PURPOSE with the reason, and in design-system/governance/exceptions.md.
 usage: python3 tools/consistency.py [site_dir]        (default: dist)"""
@@ -135,6 +136,13 @@ JS = r"""() => {
     if (s.textDecorationLine !== 'none') wrong.push('browser underline');
     if (s.color !== linkColor) wrong.push(`colour ${s.color} (want ${linkColor})`);
     if (wrong.length) add('links', `"${text(a)}"`, wrong.join(', '));
+  }
+
+  // a client photo fills its avatar
+  for (const i of main.querySelectorAll('.avatar img')) {
+    if (!shown(i)) continue; measured++;
+    const a = box(i), b = box(i.parentElement);
+    if (!near(a.width, b.width) || !near(a.height, b.height)) add('avatars', name(i.parentElement), `photo ${Math.round(a.width)}x${Math.round(a.height)} in a ${Math.round(b.width)}x${Math.round(b.height)} frame`);
   }
 
   // grids of cards

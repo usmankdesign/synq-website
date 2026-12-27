@@ -9,6 +9,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Homepage numbers show our own projects and real clients instead of stock pictures.
 - Nexigence AI's reviewer has their photo wherever the review appears.
 - Booking calendar: the same 40px above it as at its sides. The testimonials label "Stage" reads "Industry" where it shows an industry.
+- Case study quotes: the client's photo fills its frame (it had been 20px in a 56px frame since photos were added); `tools/consistency.py` checks it.
 - 9.27.0 is recorded as the approved baseline.
 
 ## 9.27.0 · 2026-12-28
