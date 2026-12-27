@@ -52,7 +52,7 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 
 **Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Homepage case cards use `<CaseTags stage="Series A" market={['B2B', 'SaaS']} />`: who the client is (stage in yellow, then business model and market), never the services. Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
 
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
@@ -120,7 +120,7 @@ comp('SectionHead', 'Layout', 260, """
 # SectionHead
 The block that opens a section: optional eyebrow, a heading and an optional lede or action.
 
-**Layouts** `.section-head--split` (heading over 7 columns left, lede over 4 columns right; stacks under 900px), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
+**Layouts** `.section-head--split` (heading over 8 columns left, lede over 4 columns right; stacks from 1200px down), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
@@ -383,7 +383,7 @@ comp('Header', 'Navigation', 150, """
 # Header
 Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
 **Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
 

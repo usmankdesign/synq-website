@@ -628,6 +628,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 ## 3. Component
 
 
+### Booking
+
+| Token | Value |
+|---|---|
+| `--booking-inset` | `var(--size-40)` |
+| `--booking-width` | `calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))` |
+
 ### Client logo
 
 | Token | Value |

@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.28.0
+**Added, component:** `--booking-inset`, `--booking-width`.
+
 ## 9.27.0
 **Removed, component:** `--service-syncs-link-color`, `--qa-link-color`. **Removed, primitive:** `--underline-offset-4`. Text links use `--color-link` and `--color-link-hover` only.
 

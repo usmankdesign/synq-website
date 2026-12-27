@@ -513,6 +513,10 @@
 
   /* ======== 3. COMPONENT ======== */
 
+  /* Booking */
+  --booking-inset:var(--size-40);
+  --booking-width:calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12));
+
   /* Client logo */
   --client-logo-height:var(--size-16);
   --client-logo-height-stacked:var(--size-24);

@@ -64,7 +64,8 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
     as.forEach(a => a.addEventListener('mouseenter', () => mv(a)));
     n.addEventListener('mouseleave', () => mv(cur));
     if (n.hasAttribute('data-spy')) {
-      const secs = as.map(a => byId(a.dataset.s ?? '')).filter((x): x is HTMLElement => x !== null);
+      // only links to sections of this page follow the scroll; the others open their own page
+      const secs = as.filter(a => a.getAttribute('href')?.startsWith('#')).map(a => byId(a.dataset.s ?? '')).filter((x): x is HTMLElement => x !== null);
       const spy = () => {
         const y = innerHeight * .35; let act: string | null = null;
         secs.forEach(sec => { const r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) act = sec.id; });
