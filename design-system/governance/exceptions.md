@@ -2,6 +2,14 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.29.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Work page lists seven projects, three marked "Coming soon"; five earlier cards are gone | Usman's request, 2026-12-28 | Work page grid and filters, the homepage "Also" line |
+| Sid D.'s full review and the Nexigence logo replace a one-line quote and the company name as text | Sent by Usman, 2026-12-28 | Wherever that review shows: homepage, services, contact |
+| AI Penguin has no stage pill or fact; Usman's title changed | Corrections from Usman, 2026-12-28 | Homepage case card and team row, AI Penguin case study, About |
+| The SafeWorks review is gone; five reviews remain | Usman, 2026-12-28: not their client | Review strips on the homepage and services |
+
 ## 9.28.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -263,4 +271,4 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-No placeholder names, reviews or addresses remain. Still to confirm with Usman: names and portraits of the team (the photos beside the roles are stock), a quote from Spintr, Compound's stage, size and dates, and the homepage figures (6, 150+, $500M+).
+No placeholder names, reviews or addresses remain. Still to confirm with Usman: the full review from Wemade, and Compound's stage, size and dates.

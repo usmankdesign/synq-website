@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.29.0 · 2026-12-28
+- Work page: seven projects. Compound, Workwize, AI Penguin and Aliando open their case studies; Les Ramettes, Capmad and Nexigence AI are marked "Coming soon" and have no link (`<ProjectCard>` without an `href`). Spintr, ASCA Technologies, DBtune, 89transfers and Artisting, which had stock pictures, are gone. Filters and their counts come from the data.
+- Nexigence AI: the full review from Sid D., word for word, and the company's logo.
+- The SafeWorks review is removed: the company is not a client.
+- The footer and search data link to Synq's own LinkedIn, X and Instagram accounts.
+- AI Penguin is no longer called Series A. Usman's title is "Founder and design engineer".
+- 9.28.0 is recorded as the approved baseline.
+
 ## 9.28.0 · 2026-12-28
 - Menu: Work, Services, FAQ and Contact open their own pages from everywhere, the homepage included. Testimonials, Why Synq and Process stay homepage sections. The items live once in `src/data/nav.ts`; FAQ and Contact mark their menu item as current.
 - Services sections: headings take exactly two lines on desktop. The split section head gives its title 8 of 12 columns (was 7) and stacks from 1200px (was 900). "A brand your market remembers." became "A brand people remember.", the one line that could not fit.
