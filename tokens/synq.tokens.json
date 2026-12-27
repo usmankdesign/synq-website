@@ -1582,401 +1582,124 @@
  },
  "font-size": {
   "1": {
-   "$value": "clamp(13px,12.83px + 0.046vw,13.5px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(13px,12.83px + 0.046vw,13.5px)",
-     "name": "--font-size-1"
-    }
-   }
-  },
-  "2": {
-   "$value": "clamp(13px,12.33px + 0.185vw,15px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(13px,12.33px + 0.185vw,15px)",
-     "name": "--font-size-2"
-    }
-   }
-  },
-  "3": {
-   "$value": "clamp(14px,13.33px + 0.185vw,16px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(14px,13.33px + 0.185vw,16px)",
-     "name": "--font-size-3"
-    }
-   }
-  },
-  "4": {
-   "$value": "clamp(15px,14.33px + 0.185vw,17px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(15px,14.33px + 0.185vw,17px)",
-     "name": "--font-size-4"
-    }
-   }
-  },
-  "5": {
-   "$value": "clamp(15px,14.00px + 0.278vw,18px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(15px,14.00px + 0.278vw,18px)",
-     "name": "--font-size-5"
-    }
-   }
-  },
-  "6": {
-   "$value": "clamp(17px,1.3vw,19px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(17px,1.3vw,19px)",
-     "name": "--font-size-6"
-    }
-   }
-  },
-  "7": {
-   "$value": "clamp(17px,1.35vw,20px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(17px,1.35vw,20px)",
-     "name": "--font-size-7"
-    }
-   }
-  },
-  "8": {
-   "$value": "clamp(19px,1.5vw,22px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(19px,1.5vw,22px)",
-     "name": "--font-size-8"
-    }
-   }
-  },
-  "9": {
-   "$value": "clamp(20px,1.7vw,26px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,1.7vw,26px)",
-     "name": "--font-size-9"
-    }
-   }
-  },
-  "10": {
-   "$value": "clamp(22px,1.9vw,28px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(22px,1.9vw,28px)",
-     "name": "--font-size-10"
-    }
-   }
-  },
-  "11": {
-   "$value": "clamp(24px,2vw,30px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(24px,2vw,30px)",
-     "name": "--font-size-11"
-    }
-   }
-  },
-  "12": {
-   "$value": "clamp(26px,2.3vw,36px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(26px,2.3vw,36px)",
-     "name": "--font-size-12"
-    }
-   }
-  },
-  "13": {
-   "$value": "clamp(30.5px,27.55px + 0.921vw,34px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(30.5px,27.55px + 0.921vw,34px)",
-     "name": "--font-size-13"
-    }
-   }
-  },
-  "14": {
-   "$value": "clamp(28px,2.6vw,40px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,2.6vw,40px)",
-     "name": "--font-size-14"
-    }
-   }
-  },
-  "15": {
-   "$value": "clamp(30px,8.4vw,40px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(30px,8.4vw,40px)",
-     "name": "--font-size-15"
-    }
-   }
-  },
-  "16": {
-   "$value": "clamp(28px,calc(12px + 2vw),48px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,calc(12px + 2vw),48px)",
-     "name": "--font-size-16"
-    }
-   }
-  },
-  "17": {
-   "$value": "clamp(28px,calc(10px + 2.4vw),48px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,calc(10px + 2.4vw),48px)",
-     "name": "--font-size-17"
-    }
-   }
-  },
-  "18": {
-   "$value": "clamp(36px,3.4vw,52px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(36px,3.4vw,52px)",
-     "name": "--font-size-18"
-    }
-   }
-  },
-  "19": {
-   "$value": "clamp(30px,calc(10px + 2.8vw),56px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(30px,calc(10px + 2.8vw),56px)",
-     "name": "--font-size-19"
-    }
-   }
-  },
-  "20": {
-   "$value": "clamp(34px,calc(16px + 2.6vw),64px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(34px,calc(16px + 2.6vw),64px)",
-     "name": "--font-size-20"
-    }
-   }
-  },
-  "21": {
-   "$value": "clamp(30px,calc(12px + 3vw),66px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(30px,calc(12px + 3vw),66px)",
-     "name": "--font-size-21"
-    }
-   }
-  },
-  "22": {
-   "$value": "clamp(40px,3.9vw,60px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(40px,3.9vw,60px)",
-     "name": "--font-size-22"
-    }
-   }
-  },
-  "23": {
-   "$value": "clamp(34px,4vw,72px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(34px,4vw,72px)",
-     "name": "--font-size-23"
-    }
-   }
-  },
-  "24": {
-   "$value": "clamp(44px,4.2vw,64px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(44px,4.2vw,64px)",
-     "name": "--font-size-24"
-    }
-   }
-  },
-  "25": {
-   "$value": "clamp(36px,calc(12px + 3.4vw),68px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(36px,calc(12px + 3.4vw),68px)",
-     "name": "--font-size-25"
-    }
-   }
-  },
-  "26": {
-   "$value": "clamp(44px,4.4vw,68px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(44px,4.4vw,68px)",
-     "name": "--font-size-26"
-    }
-   }
-  },
-  "27": {
-   "$value": "clamp(44px,calc(10px + 4vw),84px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(44px,calc(10px + 4vw),84px)",
-     "name": "--font-size-27"
-    }
-   }
-  },
-  "28": {
-   "$value": "clamp(34px,calc(12px + 4vw),76px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(34px,calc(12px + 4vw),76px)",
-     "name": "--font-size-28"
-    }
-   }
-  },
-  "29": {
-   "$value": "clamp(42px,calc(12px + 4vw),76px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(42px,calc(12px + 4vw),76px)",
-     "name": "--font-size-29"
-    }
-   }
-  },
-  "30": {
-   "$value": "clamp(56px,5vw,80px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(56px,5vw,80px)",
-     "name": "--font-size-30"
-    }
-   }
-  },
-  "31": {
-   "$value": "clamp(38px,calc(12px + 4.2vw),96px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(38px,calc(12px + 4.2vw),96px)",
-     "name": "--font-size-31"
-    }
-   }
-  },
-  "32": {
-   "$value": "clamp(52px,5.4vw,88px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(52px,5.4vw,88px)",
-     "name": "--font-size-32"
-    }
-   }
-  },
-  "33": {
-   "$value": "clamp(52px,calc(14px + 5vw),104px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(52px,calc(14px + 5vw),104px)",
-     "name": "--font-size-33"
-    }
-   }
-  },
-  "34": {
-   "$value": "clamp(40px,calc(12px + 5.2vw),116px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(40px,calc(12px + 5.2vw),116px)",
-     "name": "--font-size-34"
-    }
-   }
-  },
-  "35": {
-   "$value": "clamp(46px,calc(14px + 6vw),140px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(46px,calc(14px + 6vw),140px)",
-     "name": "--font-size-35"
-    }
-   }
-  },
-  "body": {
    "$value": {
-    "value": 17.0,
+    "value": 14.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "17px",
-     "name": "--font-size-body"
+     "css": "14px",
+     "name": "--font-size-1"
+    }
+   }
+  },
+  "2": {
+   "$value": {
+    "value": 16.0,
+    "unit": "px"
+   },
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "16px",
+     "name": "--font-size-2"
+    }
+   }
+  },
+  "3": {
+   "$value": {
+    "value": 18.0,
+    "unit": "px"
+   },
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "18px",
+     "name": "--font-size-3"
+    }
+   }
+  },
+  "4": {
+   "$value": {
+    "value": 20.0,
+    "unit": "px"
+   },
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "20px",
+     "name": "--font-size-4"
+    }
+   }
+  },
+  "5": {
+   "$value": "clamp(20px,18.8563px + 0.3572vw,24px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(20px,18.8563px + 0.3572vw,24px)",
+     "name": "--font-size-5"
+    }
+   }
+  },
+  "6": {
+   "$value": "clamp(24px,21.7141px + 0.7143vw,32px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(24px,21.7141px + 0.7143vw,32px)",
+     "name": "--font-size-6"
+    }
+   }
+  },
+  "7": {
+   "$value": "clamp(28px,22.2845px + 1.7858vw,48px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(28px,22.2845px + 1.7858vw,48px)",
+     "name": "--font-size-7"
+    }
+   }
+  },
+  "8": {
+   "$value": "clamp(32px,24.0000px + 2.5000vw,60px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(32px,24.0000px + 2.5000vw,60px)",
+     "name": "--font-size-8"
+    }
+   }
+  },
+  "9": {
+   "$value": "clamp(32px,20.5704px + 3.5715vw,72px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(32px,20.5704px + 3.5715vw,72px)",
+     "name": "--font-size-9"
+    }
+   }
+  },
+  "10": {
+   "$value": "clamp(40px,26.2845px + 4.2858vw,88px)",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "clamp(40px,26.2845px + 4.2858vw,88px)",
+     "name": "--font-size-10"
     }
    }
   }
@@ -2017,39 +1740,6 @@
   }
  },
  "line-height": {
-  "0p6": {
-   "$value": 0.6,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0.6",
-     "name": "--line-height-0p6"
-    }
-   }
-  },
-  "0p92": {
-   "$value": 0.92,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0.92",
-     "name": "--line-height-0p92"
-    }
-   }
-  },
-  "0p96": {
-   "$value": 0.96,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0.96",
-     "name": "--line-height-0p96"
-    }
-   }
-  },
   "1": {
    "$value": 1,
    "$type": "number",
@@ -2083,36 +1773,25 @@
     }
    }
   },
-  "1p35": {
-   "$value": 1.35,
+  "1p4": {
+   "$value": 1.4,
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "1.35",
-     "name": "--line-height-1p35"
+     "css": "1.4",
+     "name": "--line-height-1p4"
     }
    }
   },
-  "1p45": {
-   "$value": 1.45,
+  "1p5": {
+   "$value": 1.5,
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "1.45",
-     "name": "--line-height-1p45"
-    }
-   }
-  },
-  "1p55": {
-   "$value": 1.55,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "1.55",
-     "name": "--line-height-1p55"
+     "css": "1.5",
+     "name": "--line-height-1p5"
     }
    }
   }
@@ -2197,59 +1876,59 @@
   }
  },
  "space": {
-  "n44": {
+  "n48": {
    "$value": {
-    "value": -44.0,
+    "value": -48.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "-44px",
-     "name": "--space-n44"
+     "css": "-48px",
+     "name": "--space-n48"
     }
    }
   },
-  "n36": {
+  "n32": {
    "$value": {
-    "value": -36.0,
+    "value": -32.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "-36px",
-     "name": "--space-n36"
+     "css": "-32px",
+     "name": "--space-n32"
     }
    }
   },
-  "n14": {
+  "n12": {
    "$value": {
-    "value": -14.0,
+    "value": -12.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "-14px",
-     "name": "--space-n14"
+     "css": "-12px",
+     "name": "--space-n12"
     }
    }
   },
-  "n10": {
+  "n8": {
    "$value": {
-    "value": -10.0,
+    "value": -8.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "-10px",
-     "name": "--space-n10"
+     "css": "-8px",
+     "name": "--space-n8"
     }
    }
   },
@@ -2309,20 +1988,6 @@
     }
    }
   },
-  "6": {
-   "$value": {
-    "value": 6.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "6px",
-     "name": "--space-6"
-    }
-   }
-  },
   "8": {
    "$value": {
     "value": 8.0,
@@ -2334,20 +1999,6 @@
      "layer": "primitive",
      "css": "8px",
      "name": "--space-8"
-    }
-   }
-  },
-  "10": {
-   "$value": {
-    "value": 10.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "10px",
-     "name": "--space-10"
     }
    }
   },
@@ -2365,20 +2016,6 @@
     }
    }
   },
-  "14": {
-   "$value": {
-    "value": 14.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "14px",
-     "name": "--space-14"
-    }
-   }
-  },
   "16": {
    "$value": {
     "value": 16.0,
@@ -2390,20 +2027,6 @@
      "layer": "primitive",
      "css": "16px",
      "name": "--space-16"
-    }
-   }
-  },
-  "18": {
-   "$value": {
-    "value": 18.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "18px",
-     "name": "--space-18"
     }
    }
   },
@@ -2435,20 +2058,6 @@
     }
    }
   },
-  "28": {
-   "$value": {
-    "value": 28.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "28px",
-     "name": "--space-28"
-    }
-   }
-  },
   "32": {
    "$value": {
     "value": 32.0,
@@ -2460,6 +2069,20 @@
      "layer": "primitive",
      "css": "32px",
      "name": "--space-32"
+    }
+   }
+  },
+  "64": {
+   "$value": {
+    "value": 64.0,
+    "unit": "px"
+   },
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "64px",
+     "name": "--space-64"
     }
    }
   },
@@ -2477,20 +2100,6 @@
     }
    }
   },
-  "88": {
-   "$value": {
-    "value": 88.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "88px",
-     "name": "--space-88"
-    }
-   }
-  },
   "96": {
    "$value": {
     "value": 96.0,
@@ -2505,520 +2114,215 @@
     }
    }
   },
-  "4-8": {
-   "$value": "clamp(4px,.6vw,8px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(4px,.6vw,8px)",
-     "name": "--space-4-8"
-    }
-   }
-  },
-  "8-10": {
-   "$value": "clamp(8px,.8vw,10px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(8px,.8vw,10px)",
-     "name": "--space-8-10"
-    }
-   }
-  },
   "8-12": {
-   "$value": "clamp(8px,6.67px + 0.370vw,12px)",
+   "$value": "clamp(8px,6.8563px + 0.3572vw,12px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(8px,6.67px + 0.370vw,12px)",
+     "css": "clamp(8px,6.8563px + 0.3572vw,12px)",
      "name": "--space-8-12"
     }
    }
   },
-  "10-14": {
-   "$value": "clamp(10px,8.67px + 0.370vw,14px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(10px,8.67px + 0.370vw,14px)",
-     "name": "--space-10-14"
-    }
-   }
-  },
   "12-16": {
-   "$value": "clamp(12px,9.33px + 0.463vw,16px)",
+   "$value": "clamp(12px,10.8563px + 0.3572vw,16px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(12px,9.33px + 0.463vw,16px)",
+     "css": "clamp(12px,10.8563px + 0.3572vw,16px)",
      "name": "--space-12-16"
     }
    }
   },
-  "14-18": {
-   "$value": "clamp(14px,11.33px + 0.463vw,18px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(14px,11.33px + 0.463vw,18px)",
-     "name": "--space-14-18"
-    }
-   }
-  },
-  "14-20": {
-   "$value": "clamp(14px,10.00px + 0.833vw,20px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(14px,10.00px + 0.833vw,20px)",
-     "name": "--space-14-20"
-    }
-   }
-  },
-  "14-24": {
-   "$value": "clamp(14px,10.67px + 0.926vw,24px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(14px,10.67px + 0.926vw,24px)",
-     "name": "--space-14-24"
-    }
-   }
-  },
   "16-20": {
-   "$value": "clamp(16px,1.6vw,20px)",
+   "$value": "clamp(16px,14.8563px + 0.3572vw,20px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(16px,1.6vw,20px)",
+     "css": "clamp(16px,14.8563px + 0.3572vw,20px)",
      "name": "--space-16-20"
     }
    }
   },
   "16-24": {
-   "$value": "clamp(16px,12.67px + 0.926vw,24px)",
+   "$value": "clamp(16px,13.7141px + 0.7143vw,24px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(16px,12.67px + 0.926vw,24px)",
+     "css": "clamp(16px,13.7141px + 0.7143vw,24px)",
      "name": "--space-16-24"
     }
    }
   },
-  "16-40": {
-   "$value": "clamp(16px,3vw,40px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(16px,3vw,40px)",
-     "name": "--space-16-40"
-    }
-   }
-  },
-  "18-24": {
-   "$value": "clamp(18px,1.8vw,24px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(18px,1.8vw,24px)",
-     "name": "--space-18-24"
-    }
-   }
-  },
-  "18-28": {
-   "$value": "clamp(18px,13.33px + 1.019vw,28px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(18px,13.33px + 1.019vw,28px)",
-     "name": "--space-18-28"
-    }
-   }
-  },
-  "20-24": {
-   "$value": "clamp(20px,2vw,24px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,2vw,24px)",
-     "name": "--space-20-24"
-    }
-   }
-  },
-  "20-28": {
-   "$value": "clamp(20px,2vw,28px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,2vw,28px)",
-     "name": "--space-20-28"
-    }
-   }
-  },
-  "20-32": {
-   "$value": "clamp(20px,14.67px + 1.204vw,32px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,14.67px + 1.204vw,32px)",
-     "name": "--space-20-32"
-    }
-   }
-  },
-  "20-36": {
-   "$value": "clamp(20px,2.6vw,36px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,2.6vw,36px)",
-     "name": "--space-20-36"
-    }
-   }
-  },
-  "20-56": {
-   "$value": "clamp(20px,4vw,56px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(20px,4vw,56px)",
-     "name": "--space-20-56"
-    }
-   }
-  },
-  "24-28": {
-   "$value": "clamp(24px,19.18px + 0.882vw,28px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(24px,19.18px + 0.882vw,28px)",
-     "name": "--space-24-28"
-    }
-   }
-  },
   "24-32": {
-   "$value": "clamp(24px,2.4vw,32px)",
+   "$value": "clamp(24px,21.7141px + 0.7143vw,32px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(24px,2.4vw,32px)",
+     "css": "clamp(24px,21.7141px + 0.7143vw,32px)",
      "name": "--space-24-32"
     }
    }
   },
-  "24-36": {
-   "$value": "clamp(24px,2.6vw,36px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(24px,2.6vw,36px)",
-     "name": "--space-24-36"
-    }
-   }
-  },
   "24-40": {
-   "$value": "clamp(24px,18.67px + 1.481vw,40px)",
+   "$value": "clamp(24px,19.4282px + 1.4286vw,40px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(24px,18.67px + 1.481vw,40px)",
+     "css": "clamp(24px,19.4282px + 1.4286vw,40px)",
      "name": "--space-24-40"
     }
    }
   },
-  "24-44": {
-   "$value": "clamp(24px,3vw,44px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(24px,3vw,44px)",
-     "name": "--space-24-44"
-    }
-   }
-  },
-  "28-32": {
-   "$value": "clamp(28px,23.54px + 0.769vw,32px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,23.54px + 0.769vw,32px)",
-     "name": "--space-28-32"
-    }
-   }
-  },
-  "28-36": {
-   "$value": "clamp(28px,25.14px + 1.207vw,36px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,25.14px + 1.207vw,36px)",
-     "name": "--space-28-36"
-    }
-   }
-  },
-  "28-40": {
-   "$value": "clamp(28px,3vw,40px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,3vw,40px)",
-     "name": "--space-28-40"
-    }
-   }
-  },
-  "28-44": {
-   "$value": "clamp(28px,3vw,44px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(28px,3vw,44px)",
-     "name": "--space-28-44"
-    }
-   }
-  },
   "32-48": {
-   "$value": "clamp(32px,3.4vw,48px)",
+   "$value": "clamp(32px,27.4282px + 1.4286vw,48px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(32px,3.4vw,48px)",
+     "css": "clamp(32px,27.4282px + 1.4286vw,48px)",
      "name": "--space-32-48"
     }
    }
   },
-  "32-56": {
-   "$value": "clamp(32px,4vw,56px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(32px,4vw,56px)",
-     "name": "--space-32-56"
-    }
-   }
-  },
-  "32-72": {
-   "$value": "clamp(32px,5vw,72px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(32px,5vw,72px)",
-     "name": "--space-32-72"
-    }
-   }
-  },
-  "32-88": {
-   "$value": "clamp(32px,6vw,88px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(32px,6vw,88px)",
-     "name": "--space-32-88"
-    }
-   }
-  },
-  "40-48": {
-   "$value": "clamp(40px,32.48px + 1.724vw,48px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(40px,32.48px + 1.724vw,48px)",
-     "name": "--space-40-48"
-    }
-   }
-  },
-  "40-56": {
-   "$value": "clamp(40px,4vw,56px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(40px,4vw,56px)",
-     "name": "--space-40-56"
-    }
-   }
-  },
   "40-64": {
-   "$value": "clamp(40px,4.4vw,64px)",
+   "$value": "clamp(40px,33.1422px + 2.1429vw,64px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(40px,4.4vw,64px)",
+     "css": "clamp(40px,33.1422px + 2.1429vw,64px)",
      "name": "--space-40-64"
     }
    }
   },
-  "40-72": {
-   "$value": "clamp(40px,5vw,72px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(40px,5vw,72px)",
-     "name": "--space-40-72"
-    }
-   }
-  },
-  "48-72": {
-   "$value": "clamp(48px,5vw,72px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(48px,5vw,72px)",
-     "name": "--space-48-72"
-    }
-   }
-  },
   "48-80": {
-   "$value": "clamp(48px,5.5vw,80px)",
+   "$value": "clamp(48px,38.8563px + 2.8572vw,80px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(48px,5.5vw,80px)",
+     "css": "clamp(48px,38.8563px + 2.8572vw,80px)",
      "name": "--space-48-80"
     }
    }
   },
-  "48-88": {
-   "$value": "clamp(48px,6vw,88px)",
+  "64-96": {
+   "$value": "clamp(64px,54.8563px + 2.8572vw,96px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(48px,6vw,88px)",
-     "name": "--space-48-88"
+     "css": "clamp(64px,54.8563px + 2.8572vw,96px)",
+     "name": "--space-64-96"
     }
    }
   },
-  "56-88": {
-   "$value": "clamp(56px,6vw,88px)",
+  "offscreen": {
+   "$value": {
+    "value": -9999.0,
+    "unit": "px"
+   },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(56px,6vw,88px)",
-     "name": "--space-56-88"
+     "css": "-9999px",
+     "name": "--space-offscreen"
     }
    }
   },
-  "64-104": {
-   "$value": "clamp(64px,7vw,104px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(64px,7vw,104px)",
-     "name": "--space-64-104"
-    }
-   }
-  },
-  "64-120": {
-   "$value": "clamp(64px,40.00px + 5.556vw,120px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(64px,40.00px + 5.556vw,120px)",
-     "name": "--space-64-120"
-    }
-   }
-  },
-  "72-112": {
-   "$value": "clamp(72px,8vw,112px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(72px,8vw,112px)",
-     "name": "--space-72-112"
-    }
-   }
-  },
-  "relative-sm": {
-   "$value": ".4em",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": ".4em",
-     "name": "--space-relative-sm"
-    }
-   }
-  },
-  "eyebrow-gap": {
-   "$value": "{space.14-18}",
+  "card-gap": {
+   "$value": "{space.12-16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--space-14-18)",
+     "css": "var(--space-12-16)",
+     "name": "--space-card-gap"
+    }
+   }
+  },
+  "content-gap": {
+   "$value": "{space.32-48}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-32-48)",
+     "name": "--space-content-gap"
+    }
+   }
+  },
+  "eyebrow-gap": {
+   "$value": "{space.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-16)",
      "name": "--space-eyebrow-gap"
     }
    }
   },
   "grid-column-gap": {
-   "$value": "{space.14-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--space-14-24)",
+     "css": "var(--space-16-24)",
      "name": "--space-grid-column-gap"
     }
    }
   },
-  "section": {
-   "$value": "{space.56-88}",
+  "heading-gap": {
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--space-56-88)",
+     "css": "var(--space-16-24)",
+     "name": "--space-heading-gap"
+    }
+   }
+  },
+  "section": {
+   "$value": "{space.64-96}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-64-96)",
      "name": "--space-section"
     }
    }
   },
   "section-footer": {
-   "$value": "{space.56-88}",
+   "$value": "{space.64-96}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--space-56-88)",
+     "css": "var(--space-64-96)",
      "name": "--space-section-footer"
+    }
+   }
+  },
+  "title-gap": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-8)",
+     "name": "--space-title-gap"
     }
    }
   }
@@ -3094,20 +2398,6 @@
     }
    }
   },
-  "10": {
-   "$value": {
-    "value": 10.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "10px",
-     "name": "--size-10"
-    }
-   }
-  },
   "12": {
    "$value": {
     "value": 12.0,
@@ -3119,20 +2409,6 @@
      "layer": "primitive",
      "css": "12px",
      "name": "--size-12"
-    }
-   }
-  },
-  "14": {
-   "$value": {
-    "value": 14.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "14px",
-     "name": "--size-14"
     }
    }
   },
@@ -3150,20 +2426,6 @@
     }
    }
   },
-  "18": {
-   "$value": {
-    "value": 18.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "18px",
-     "name": "--size-18"
-    }
-   }
-  },
   "20": {
    "$value": {
     "value": 20.0,
@@ -3175,20 +2437,6 @@
      "layer": "primitive",
      "css": "20px",
      "name": "--size-20"
-    }
-   }
-  },
-  "22": {
-   "$value": {
-    "value": 22.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "22px",
-     "name": "--size-22"
     }
    }
   },
@@ -3206,48 +2454,6 @@
     }
    }
   },
-  "26": {
-   "$value": {
-    "value": 26.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "26px",
-     "name": "--size-26"
-    }
-   }
-  },
-  "28": {
-   "$value": {
-    "value": 28.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "28px",
-     "name": "--size-28"
-    }
-   }
-  },
-  "30": {
-   "$value": {
-    "value": 30.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "30px",
-     "name": "--size-30"
-    }
-   }
-  },
   "32": {
    "$value": {
     "value": 32.0,
@@ -3259,20 +2465,6 @@
      "layer": "primitive",
      "css": "32px",
      "name": "--size-32"
-    }
-   }
-  },
-  "36": {
-   "$value": {
-    "value": 36.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "36px",
-     "name": "--size-36"
     }
    }
   },
@@ -3290,20 +2482,6 @@
     }
    }
   },
-  "44": {
-   "$value": {
-    "value": 44.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "44px",
-     "name": "--size-44"
-    }
-   }
-  },
   "48": {
    "$value": {
     "value": 48.0,
@@ -3315,20 +2493,6 @@
      "layer": "primitive",
      "css": "48px",
      "name": "--size-48"
-    }
-   }
-  },
-  "52": {
-   "$value": {
-    "value": 52.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "52px",
-     "name": "--size-52"
     }
    }
   },
@@ -3346,20 +2510,6 @@
     }
    }
   },
-  "60": {
-   "$value": {
-    "value": 60.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "60px",
-     "name": "--size-60"
-    }
-   }
-  },
   "64": {
    "$value": {
     "value": 64.0,
@@ -3374,45 +2524,31 @@
     }
    }
   },
-  "72": {
+  "80": {
    "$value": {
-    "value": 72.0,
+    "value": 80.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "72px",
-     "name": "--size-72"
+     "css": "80px",
+     "name": "--size-80"
     }
    }
   },
-  "76": {
+  "96": {
    "$value": {
-    "value": 76.0,
+    "value": 96.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "76px",
-     "name": "--size-76"
-    }
-   }
-  },
-  "92": {
-   "$value": {
-    "value": 92.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "92px",
-     "name": "--size-92"
+     "css": "96px",
+     "name": "--size-96"
     }
    }
   },
@@ -3444,73 +2580,45 @@
     }
    }
   },
-  "300": {
+  "320": {
    "$value": {
-    "value": 300.0,
+    "value": 320.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "300px",
-     "name": "--size-300"
+     "css": "320px",
+     "name": "--size-320"
     }
    }
   },
-  "340": {
+  "400": {
    "$value": {
-    "value": 340.0,
+    "value": 400.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "340px",
-     "name": "--size-340"
+     "css": "400px",
+     "name": "--size-400"
     }
    }
   },
-  "380": {
+  "480": {
    "$value": {
-    "value": 380.0,
+    "value": 480.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "380px",
-     "name": "--size-380"
-    }
-   }
-  },
-  "440": {
-   "$value": {
-    "value": 440.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "440px",
-     "name": "--size-440"
-    }
-   }
-  },
-  "520": {
-   "$value": {
-    "value": 520.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "520px",
-     "name": "--size-520"
+     "css": "480px",
+     "name": "--size-480"
     }
    }
   },
@@ -3528,34 +2636,6 @@
     }
    }
   },
-  "570": {
-   "$value": {
-    "value": 570.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "570px",
-     "name": "--size-570"
-    }
-   }
-  },
-  "620": {
-   "$value": {
-    "value": 620.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "620px",
-     "name": "--size-620"
-    }
-   }
-  },
   "640": {
    "$value": {
     "value": 640.0,
@@ -3567,34 +2647,6 @@
      "layer": "primitive",
      "css": "640px",
      "name": "--size-640"
-    }
-   }
-  },
-  "820": {
-   "$value": {
-    "value": 820.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "820px",
-     "name": "--size-820"
-    }
-   }
-  },
-  "860": {
-   "$value": {
-    "value": 860.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "860px",
-     "name": "--size-860"
     }
    }
   },
@@ -3626,401 +2678,128 @@
     }
    }
   },
-  "96-124": {
-   "$value": "clamp(96px,9vw,124px)",
+  "96-120": {
+   "$value": "clamp(96px,89.1422px + 2.1429vw,120px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(96px,9vw,124px)",
-     "name": "--size-96-124"
+     "css": "clamp(96px,89.1422px + 2.1429vw,120px)",
+     "name": "--size-96-120"
     }
    }
   },
-  "128-170": {
-   "$value": "clamp(128px,11vw,170px)",
+  "120-160": {
+   "$value": "clamp(120px,108.5704px + 3.5715vw,160px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(128px,11vw,170px)",
-     "name": "--size-128-170"
+     "css": "clamp(120px,108.5704px + 3.5715vw,160px)",
+     "name": "--size-120-160"
     }
    }
   },
-  "152-188": {
-   "$value": "clamp(152px,13vw,188px)",
+  "160-200": {
+   "$value": "clamp(160px,148.5704px + 3.5715vw,200px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(152px,13vw,188px)",
-     "name": "--size-152-188"
+     "css": "clamp(160px,148.5704px + 3.5715vw,200px)",
+     "name": "--size-160-200"
     }
    }
   },
-  "192-240": {
-   "$value": "clamp(192px,17vw,240px)",
+  "200-240": {
+   "$value": "clamp(200px,188.5704px + 3.5715vw,240px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(192px,17vw,240px)",
-     "name": "--size-192-240"
+     "css": "clamp(200px,188.5704px + 3.5715vw,240px)",
+     "name": "--size-200-240"
     }
    }
   },
-  "220-240": {
-   "$value": "clamp(220px,17vw,240px)",
+  "240-280": {
+   "$value": "clamp(240px,228.5704px + 3.5715vw,280px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(220px,17vw,240px)",
-     "name": "--size-220-240"
+     "css": "clamp(240px,228.5704px + 3.5715vw,280px)",
+     "name": "--size-240-280"
     }
    }
   },
-  "240-290": {
-   "$value": "clamp(240px,20vw,290px)",
+  "240-360": {
+   "$value": "clamp(240px,205.7141px + 10.7143vw,360px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(240px,20vw,290px)",
-     "name": "--size-240-290"
+     "css": "clamp(240px,205.7141px + 10.7143vw,360px)",
+     "name": "--size-240-360"
     }
    }
   },
-  "260-370": {
-   "$value": "clamp(260px,26vw,370px)",
+  "280-360": {
+   "$value": "clamp(280px,257.1422px + 7.1429vw,360px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(260px,26vw,370px)",
-     "name": "--size-260-370"
+     "css": "clamp(280px,257.1422px + 7.1429vw,360px)",
+     "name": "--size-280-360"
     }
    }
   },
-  "280-350": {
-   "$value": "clamp(280px,24vw,350px)",
+  "320-480": {
+   "$value": "clamp(320px,274.2845px + 14.2858vw,480px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(280px,24vw,350px)",
-     "name": "--size-280-350"
+     "css": "clamp(320px,274.2845px + 14.2858vw,480px)",
+     "name": "--size-320-480"
     }
    }
   },
-  "320-460": {
-   "$value": "clamp(320px,32vw,460px)",
+  "400-560": {
+   "$value": "clamp(400px,354.2845px + 14.2858vw,560px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(320px,32vw,460px)",
-     "name": "--size-320-460"
+     "css": "clamp(400px,354.2845px + 14.2858vw,560px)",
+     "name": "--size-400-560"
     }
    }
   },
-  "380-550": {
-   "$value": "clamp(380px,38vw,550px)",
+  "480-640": {
+   "$value": "clamp(480px,434.2845px + 14.2858vw,640px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(380px,38vw,550px)",
-     "name": "--size-380-550"
+     "css": "clamp(480px,434.2845px + 14.2858vw,640px)",
+     "name": "--size-480-640"
     }
    }
   },
-  "480-620": {
-   "$value": "clamp(480px,44vw,620px)",
-   "$type": "dimension",
+  "320-capped": {
+   "$value": "min(var(--size-320),82vw)",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "clamp(480px,44vw,620px)",
-     "name": "--size-480-620"
-    }
-   }
-  },
-  "520-660": {
-   "$value": "clamp(520px,46vw,660px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(520px,46vw,660px)",
-     "name": "--size-520-660"
-    }
-   }
-  },
-  "300-capped": {
-   "$value": "min(var(--size-300),82vw)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "min(var(--size-300),82vw)",
-     "name": "--size-300-capped"
-    }
-   }
-  }
- },
- "offset": {
-  "n9999": {
-   "$value": {
-    "value": -9999.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "-9999px",
-     "name": "--offset-n9999"
-    }
-   }
-  },
-  "n10": {
-   "$value": {
-    "value": -10.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "-10px",
-     "name": "--offset-n10"
-    }
-   }
-  },
-  "n8": {
-   "$value": {
-    "value": -8.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "-8px",
-     "name": "--offset-n8"
-    }
-   }
-  },
-  "1": {
-   "$value": {
-    "value": 1.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "1px",
-     "name": "--offset-1"
-    }
-   }
-  },
-  "2": {
-   "$value": {
-    "value": 2.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "2px",
-     "name": "--offset-2"
-    }
-   }
-  },
-  "4": {
-   "$value": {
-    "value": 4.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "4px",
-     "name": "--offset-4"
-    }
-   }
-  },
-  "6": {
-   "$value": {
-    "value": 6.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "6px",
-     "name": "--offset-6"
-    }
-   }
-  },
-  "12": {
-   "$value": {
-    "value": 12.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "12px",
-     "name": "--offset-12"
-    }
-   }
-  },
-  "14": {
-   "$value": {
-    "value": 14.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "14px",
-     "name": "--offset-14"
-    }
-   }
-  },
-  "16": {
-   "$value": {
-    "value": 16.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "16px",
-     "name": "--offset-16"
-    }
-   }
-  },
-  "18": {
-   "$value": {
-    "value": 18.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "18px",
-     "name": "--offset-18"
-    }
-   }
-  },
-  "20": {
-   "$value": {
-    "value": 20.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "20px",
-     "name": "--offset-20"
-    }
-   }
-  },
-  "24": {
-   "$value": {
-    "value": 24.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "24px",
-     "name": "--offset-24"
-    }
-   }
-  },
-  "64": {
-   "$value": {
-    "value": 64.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "64px",
-     "name": "--offset-64"
-    }
-   }
-  },
-  "96": {
-   "$value": {
-    "value": 96.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "96px",
-     "name": "--offset-96"
-    }
-   }
-  },
-  "104": {
-   "$value": {
-    "value": 104.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "104px",
-     "name": "--offset-104"
-    }
-   }
-  },
-  "24-36": {
-   "$value": "clamp(24px,2.6vw,36px)",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "clamp(24px,2.6vw,36px)",
-     "name": "--offset-24-36"
+     "css": "min(var(--size-320),82vw)",
+     "name": "--size-320-capped"
     }
    }
   }
  },
  "radius": {
-  "2": {
-   "$value": {
-    "value": 2.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "2px",
-     "name": "--radius-2"
-    }
-   }
-  },
   "4": {
    "$value": {
     "value": 4.0,
@@ -4063,20 +2842,6 @@
     }
    }
   },
-  "14": {
-   "$value": {
-    "value": 14.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "14px",
-     "name": "--radius-14"
-    }
-   }
-  },
   "16": {
    "$value": {
     "value": 16.0,
@@ -4091,20 +2856,6 @@
     }
    }
   },
-  "18": {
-   "$value": {
-    "value": 18.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "18px",
-     "name": "--radius-18"
-    }
-   }
-  },
   "24": {
    "$value": {
     "value": 24.0,
@@ -4116,20 +2867,6 @@
      "layer": "primitive",
      "css": "24px",
      "name": "--radius-24"
-    }
-   }
-  },
-  "card": {
-   "$value": {
-    "value": 26.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "26px",
-     "name": "--radius-card"
     }
    }
   },
@@ -4180,65 +2917,51 @@
    }
   },
   "control": {
-   "$value": "{radius.18}",
+   "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--radius-18)",
+     "css": "var(--radius-16)",
      "name": "--radius-control"
     }
    }
   },
   "control-sm": {
-   "$value": "{radius.14}",
+   "$value": "{radius.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--radius-14)",
+     "css": "var(--radius-12)",
      "name": "--radius-control-sm"
     }
    }
   },
   "surface": {
-   "$value": "{radius.card}",
+   "$value": "{radius.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--radius-card)",
+     "css": "var(--radius-24)",
      "name": "--radius-surface"
     }
    }
   },
   "surface-sm": {
-   "$value": "{radius.18}",
+   "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--radius-18)",
+     "css": "var(--radius-16)",
      "name": "--radius-surface-sm"
     }
    }
   }
  },
  "border-width": {
-  "heavy": {
-   "$value": {
-    "value": 3.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "3px",
-     "name": "--border-width-heavy"
-    }
-   }
-  },
   "thick": {
    "$value": {
     "value": 2.0,
@@ -4297,20 +3020,6 @@
     }
    }
   },
-  "ring-offset-3": {
-   "$value": {
-    "value": 3.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "3px",
-     "name": "--focus-ring-offset-3"
-    }
-   }
-  },
   "ring-color": {
    "$value": "{color.focus-ring}",
    "$extensions": {
@@ -4322,12 +3031,12 @@
    }
   },
   "ring-offset": {
-   "$value": "{focus.ring-offset-3}",
+   "$value": "{focus.ring-offset-2}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--focus-ring-offset-3)",
+     "css": "var(--focus-ring-offset-2)",
      "name": "--focus-ring-offset"
     }
    }
@@ -4361,222 +3070,32 @@
   }
  },
  "shadow": {
-  "elevation-1": {
-   "$value": "0 1px 0 var(--color-border-default)",
+  "1": {
+   "$value": "0 1px 2px var(--color-black-a1),0 4px 12px -4px var(--color-black-a4)",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "0 1px 0 var(--color-border-default)",
-     "name": "--shadow-elevation-1"
+     "css": "0 1px 2px var(--color-black-a1),0 4px 12px -4px var(--color-black-a4)",
+     "name": "--shadow-1"
     }
    }
   },
-  "elevation-2": {
-   "$value": "0 1px 2px var(--color-black-a1),0 4px 14px -6px var(--color-black-a4)",
+  "2": {
+   "$value": "0 8px 24px -8px var(--color-black-a5)",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "0 1px 2px var(--color-black-a1),0 4px 14px -6px var(--color-black-a4)",
-     "name": "--shadow-elevation-2"
-    }
-   }
-  },
-  "elevation-3": {
-   "$value": "0 30px 60px -30px var(--color-black-a4)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 30px 60px -30px var(--color-black-a4)",
-     "name": "--shadow-elevation-3"
-    }
-   }
-  },
-  "elevation-4": {
-   "$value": "0 4px 12px var(--color-black-a2)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 4px 12px var(--color-black-a2)",
-     "name": "--shadow-elevation-4"
-    }
-   }
-  },
-  "elevation-5": {
-   "$value": "0 8px 24px -10px var(--color-black-a5)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 8px 24px -10px var(--color-black-a5)",
-     "name": "--shadow-elevation-5"
-    }
-   }
-  },
-  "elevation-7": {
-   "$value": "0 30px 60px -30px var(--color-black-a8)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 30px 60px -30px var(--color-black-a8)",
-     "name": "--shadow-elevation-7"
-    }
-   }
-  },
-  "ring-1": {
-   "$value": "0 0 0 2px var(--color-black)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 2px var(--color-black)",
-     "name": "--shadow-ring-1"
-    }
-   }
-  },
-  "ring-2": {
-   "$value": "0 0 0 1.5px var(--color-black)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 1.5px var(--color-black)",
-     "name": "--shadow-ring-2"
-    }
-   }
-  },
-  "ring-3": {
-   "$value": "inset 0 0 0 1px var(--color-black-a2)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "inset 0 0 0 1px var(--color-black-a2)",
-     "name": "--shadow-ring-3"
-    }
-   }
-  },
-  "ring-4": {
-   "$value": "0 0 0 3px var(--color-black-a1)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 3px var(--color-black-a1)",
-     "name": "--shadow-ring-4"
-    }
-   }
-  },
-  "ring-5": {
-   "$value": "inset 0 0 0 1px var(--color-black)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "inset 0 0 0 1px var(--color-black)",
-     "name": "--shadow-ring-5"
-    }
-   }
-  },
-  "ring-6": {
-   "$value": "0 0 0 1px var(--color-black-a8)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 1px var(--color-black-a8)",
-     "name": "--shadow-ring-6"
-    }
-   }
-  },
-  "ring-7": {
-   "$value": "0 0 0 1.5px var(--color-black-a9)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 1.5px var(--color-black-a9)",
-     "name": "--shadow-ring-7"
-    }
-   }
-  },
-  "ring-8": {
-   "$value": "0 0 0 1px var(--color-white-a3)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 1px var(--color-white-a3)",
-     "name": "--shadow-ring-8"
-    }
-   }
-  },
-  "ring-9": {
-   "$value": "0 0 0 3px var(--color-yellow-a3)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 3px var(--color-yellow-a3)",
-     "name": "--shadow-ring-9"
-    }
-   }
-  },
-  "ring-10": {
-   "$value": "inset 0 0 0 1px var(--color-black-a1)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "inset 0 0 0 1px var(--color-black-a1)",
-     "name": "--shadow-ring-10"
-    }
-   }
-  },
-  "ring-11": {
-   "$value": "0 0 0 0 var(--color-yellow-a6)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 0 var(--color-yellow-a6)",
-     "name": "--shadow-ring-11"
-    }
-   }
-  },
-  "ring-12": {
-   "$value": "0 0 0 0 var(--color-yellow-a6)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 0 var(--color-yellow-a6)",
-     "name": "--shadow-ring-12"
-    }
-   }
-  },
-  "ring-13": {
-   "$value": "0 0 0 7px transparent",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 7px transparent",
-     "name": "--shadow-ring-13"
-    }
-   }
-  },
-  "ring-15": {
-   "$value": "inset 0 0 0 2px var(--color-black)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "inset 0 0 0 2px var(--color-black)",
-     "name": "--shadow-ring-15"
-    }
-   }
-  },
-  "ring-16": {
-   "$value": "0 0 0 1px var(--color-border-default)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "0 0 0 1px var(--color-border-default)",
-     "name": "--shadow-ring-16"
+     "css": "0 8px 24px -8px var(--color-black-a5)",
+     "name": "--shadow-2"
     }
    }
   },
   "3": {
-   "$value": "inset 0 0 0 1px transparent",
+   "$value": "0 32px 64px -32px var(--color-black-a6)",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "inset 0 0 0 1px transparent",
+     "css": "0 32px 64px -32px var(--color-black-a6)",
      "name": "--shadow-3"
     }
    }
@@ -4594,36 +3113,25 @@
     }
    }
   },
-  "0p42": {
-   "$value": 0.42,
+  "0p4": {
+   "$value": 0.4,
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": ".42",
-     "name": "--opacity-0p42"
+     "css": ".4",
+     "name": "--opacity-0p4"
     }
    }
   },
-  "0p55": {
-   "$value": 0.55,
+  "0p6": {
+   "$value": 0.6,
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": ".55",
-     "name": "--opacity-0p55"
-    }
-   }
-  },
-  "0p85": {
-   "$value": 0.85,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": ".85",
-     "name": "--opacity-0p85"
+     "css": ".6",
+     "name": "--opacity-0p6"
     }
    }
   },
@@ -4650,12 +3158,12 @@
    }
   },
   "disabled": {
-   "$value": "{opacity.0p42}",
+   "$value": "{opacity.0p4}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "var(--opacity-0p42)",
+     "css": "var(--opacity-0p4)",
      "name": "--opacity-disabled"
     }
    }
@@ -4676,31 +3184,17 @@
     }
    }
   },
-  "22": {
+  "20": {
    "$value": {
-    "value": 22.0,
+    "value": 20.0,
     "unit": "ms"
    },
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "22ms",
-     "name": "--duration-22"
-    }
-   }
-  },
-  "55": {
-   "$value": {
-    "value": 55.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "55ms",
-     "name": "--duration-55"
+     "css": "20ms",
+     "name": "--duration-20"
     }
    }
   },
@@ -4715,34 +3209,6 @@
      "layer": "primitive",
      "css": "60ms",
      "name": "--duration-60"
-    }
-   }
-  },
-  "70": {
-   "$value": {
-    "value": 70.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "70ms",
-     "name": "--duration-70"
-    }
-   }
-  },
-  "90": {
-   "$value": {
-    "value": 90.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "90ms",
-     "name": "--duration-90"
     }
    }
   },
@@ -4802,20 +3268,6 @@
     }
    }
   },
-  "500": {
-   "$value": {
-    "value": 500.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "500ms",
-     "name": "--duration-500"
-    }
-   }
-  },
   "600": {
    "$value": {
     "value": 600.0,
@@ -4844,20 +3296,6 @@
     }
    }
   },
-  "1000": {
-   "$value": {
-    "value": 1000.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "1000ms",
-     "name": "--duration-1000"
-    }
-   }
-  },
   "1200": {
    "$value": {
     "value": 1200.0,
@@ -4869,34 +3307,6 @@
      "layer": "primitive",
      "css": "1200ms",
      "name": "--duration-1200"
-    }
-   }
-  },
-  "1400": {
-   "$value": {
-    "value": 1400.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "1400ms",
-     "name": "--duration-1400"
-    }
-   }
-  },
-  "1600": {
-   "$value": {
-    "value": 1600.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "1600ms",
-     "name": "--duration-1600"
     }
    }
   },
@@ -4914,31 +3324,31 @@
     }
    }
   },
-  "7000": {
+  "8000": {
    "$value": {
-    "value": 7000.0,
+    "value": 8000.0,
     "unit": "ms"
    },
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "7000ms",
-     "name": "--duration-7000"
+     "css": "8000ms",
+     "name": "--duration-8000"
     }
    }
   },
-  "38000": {
+  "40000": {
    "$value": {
-    "value": 38000.0,
+    "value": 40000.0,
     "unit": "ms"
    },
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "primitive",
-     "css": "38000ms",
-     "name": "--duration-38000"
+     "css": "40000ms",
+     "name": "--duration-40000"
     }
    }
   },
@@ -4953,20 +3363,6 @@
      "layer": "primitive",
      "css": "60000ms",
      "name": "--duration-60000"
-    }
-   }
-  },
-  "70000": {
-   "$value": {
-    "value": 70000.0,
-    "unit": "ms"
-   },
-   "$type": "duration",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "70000ms",
-     "name": "--duration-70000"
     }
    }
   }
@@ -5007,21 +3403,21 @@
  },
  "effect": {
   "blur-glass": {
-   "$value": "blur(10px)",
+   "$value": "blur(12px)",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "blur(10px)",
+     "css": "blur(12px)",
      "name": "--effect-blur-glass"
     }
    }
   },
   "hatch": {
-   "$value": "repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) 7px)",
+   "$value": "repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8))",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) 7px)",
+     "css": "repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8))",
      "name": "--effect-hatch"
     }
    }
@@ -5089,113 +3485,25 @@
     }
    }
   },
-  "body-lg-letter-spacing": {
-   "$value": "{letter-spacing.n0p01}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-n0p01)",
-     "name": "--text-body-lg-letter-spacing"
-    }
-   }
-  },
-  "body-lg-line-height": {
-   "$value": "{line-height.1p55}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-1p55)",
-     "name": "--text-body-lg-line-height"
-    }
-   }
-  },
-  "body-lg-size": {
-   "$value": "{font-size.6}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-6)",
-     "name": "--text-body-lg-size"
-    }
-   }
-  },
-  "body-lg-weight": {
-   "$value": "{font-weight.regular}",
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-weight-regular)",
-     "name": "--text-body-lg-weight"
-    }
-   }
-  },
   "body-line-height": {
-   "$value": "{line-height.1p55}",
+   "$value": "{line-height.1p5}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-1p55)",
+     "css": "var(--line-height-1p5)",
      "name": "--text-body-line-height"
     }
    }
   },
   "body-size": {
-   "$value": "{font-size.body}",
+   "$value": "{font-size.2}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--font-size-body)",
+     "css": "var(--font-size-2)",
      "name": "--text-body-size"
-    }
-   }
-  },
-  "body-sm-letter-spacing": {
-   "$value": "{letter-spacing.n0p01}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-n0p01)",
-     "name": "--text-body-sm-letter-spacing"
-    }
-   }
-  },
-  "body-sm-line-height": {
-   "$value": "{line-height.1p45}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-1p45)",
-     "name": "--text-body-sm-line-height"
-    }
-   }
-  },
-  "body-sm-size": {
-   "$value": "{font-size.3}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-3)",
-     "name": "--text-body-sm-size"
-    }
-   }
-  },
-  "body-sm-weight": {
-   "$value": "{font-weight.regular}",
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-weight-regular)",
-     "name": "--text-body-sm-weight"
     }
    }
   },
@@ -5207,17 +3515,6 @@
      "layer": "semantic",
      "css": "var(--font-weight-regular)",
      "name": "--text-body-weight"
-    }
-   }
-  },
-  "button-size": {
-   "$value": "{font-size.3}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-3)",
-     "name": "--text-button-size"
     }
    }
   },
@@ -5233,23 +3530,23 @@
    }
   },
   "caption-line-height": {
-   "$value": "{line-height.1p35}",
+   "$value": "{line-height.1p4}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-1p35)",
+     "css": "var(--line-height-1p4)",
      "name": "--text-caption-line-height"
     }
    }
   },
   "caption-size": {
-   "$value": "{font-size.2}",
+   "$value": "{font-size.1}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--font-size-2)",
+     "css": "var(--font-size-1)",
      "name": "--text-caption-size"
     }
    }
@@ -5277,68 +3574,24 @@
    }
   },
   "display-line-height": {
-   "$value": "{line-height.0p92}",
+   "$value": "{line-height.1}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-0p92)",
+     "css": "var(--line-height-1)",
      "name": "--text-display-line-height"
     }
    }
   },
   "display-size": {
-   "$value": "{font-size.34}",
+   "$value": "{font-size.10}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--font-size-34)",
+     "css": "var(--font-size-10)",
      "name": "--text-display-size"
-    }
-   }
-  },
-  "display-sm-letter-spacing": {
-   "$value": "{letter-spacing.n0p06}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-n0p06)",
-     "name": "--text-display-sm-letter-spacing"
-    }
-   }
-  },
-  "display-sm-line-height": {
-   "$value": "{line-height.0p96}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-0p96)",
-     "name": "--text-display-sm-line-height"
-    }
-   }
-  },
-  "display-sm-size": {
-   "$value": "{font-size.33}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-33)",
-     "name": "--text-display-sm-size"
-    }
-   }
-  },
-  "display-sm-weight": {
-   "$value": "{font-weight.regular}",
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-weight-regular)",
-     "name": "--text-display-sm-weight"
     }
    }
   },
@@ -5353,68 +3606,13 @@
     }
    }
   },
-  "display-xl-letter-spacing": {
+  "heading-1-letter-spacing": {
    "$value": "{letter-spacing.n0p06}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
      "css": "var(--letter-spacing-n0p06)",
-     "name": "--text-display-xl-letter-spacing"
-    }
-   }
-  },
-  "display-xl-line-height": {
-   "$value": "{line-height.0p92}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-0p92)",
-     "name": "--text-display-xl-line-height"
-    }
-   }
-  },
-  "display-xl-size": {
-   "$value": "{font-size.35}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-35)",
-     "name": "--text-display-xl-size"
-    }
-   }
-  },
-  "display-xl-weight": {
-   "$value": "{font-weight.regular}",
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-weight-regular)",
-     "name": "--text-display-xl-weight"
-    }
-   }
-  },
-  "heading-1-compact-size": {
-   "$value": "{font-size.28}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-28)",
-     "name": "--text-heading-1-compact-size"
-    }
-   }
-  },
-  "heading-1-letter-spacing": {
-   "$value": "{letter-spacing.n0p05}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-n0p05)",
      "name": "--text-heading-1-letter-spacing"
     }
    }
@@ -5442,12 +3640,12 @@
    }
   },
   "heading-4-letter-spacing": {
-   "$value": "{letter-spacing.n0p03}",
+   "$value": "{letter-spacing.n0p04}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--letter-spacing-n0p03)",
+     "css": "var(--letter-spacing-n0p04)",
      "name": "--text-heading-4-letter-spacing"
     }
    }
@@ -5460,6 +3658,17 @@
      "layer": "semantic",
      "css": "var(--letter-spacing-n0p03)",
      "name": "--text-heading-5-letter-spacing"
+    }
+   }
+  },
+  "heading-6-letter-spacing": {
+   "$value": "{letter-spacing.n0p03}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--letter-spacing-n0p03)",
+     "name": "--text-heading-6-letter-spacing"
     }
    }
   },
@@ -5486,12 +3695,12 @@
    }
   },
   "heading-3-line-height": {
-   "$value": "{line-height.1}",
+   "$value": "{line-height.1p1}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-1)",
+     "css": "var(--line-height-1p1)",
      "name": "--text-heading-3-line-height"
     }
    }
@@ -5508,68 +3717,90 @@
    }
   },
   "heading-5-line-height": {
-   "$value": "{line-height.1p1}",
+   "$value": "{line-height.1p2}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-1p1)",
+     "css": "var(--line-height-1p2)",
      "name": "--text-heading-5-line-height"
     }
    }
   },
+  "heading-6-line-height": {
+   "$value": "{line-height.1p2}",
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--line-height-1p2)",
+     "name": "--text-heading-6-line-height"
+    }
+   }
+  },
   "heading-1-size": {
-   "$value": "{font-size.29}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-29)",
-     "name": "--text-heading-1-size"
-    }
-   }
-  },
-  "heading-2-size": {
-   "$value": "{font-size.25}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-25)",
-     "name": "--text-heading-2-size"
-    }
-   }
-  },
-  "heading-3-size": {
-   "$value": "{font-size.18}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-18)",
-     "name": "--text-heading-3-size"
-    }
-   }
-  },
-  "heading-4-size": {
-   "$value": "{font-size.12}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-12)",
-     "name": "--text-heading-4-size"
-    }
-   }
-  },
-  "heading-5-size": {
    "$value": "{font-size.9}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
      "css": "var(--font-size-9)",
+     "name": "--text-heading-1-size"
+    }
+   }
+  },
+  "heading-2-size": {
+   "$value": "{font-size.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--font-size-8)",
+     "name": "--text-heading-2-size"
+    }
+   }
+  },
+  "heading-3-size": {
+   "$value": "{font-size.7}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--font-size-7)",
+     "name": "--text-heading-3-size"
+    }
+   }
+  },
+  "heading-4-size": {
+   "$value": "{font-size.6}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--font-size-6)",
+     "name": "--text-heading-4-size"
+    }
+   }
+  },
+  "heading-5-size": {
+   "$value": "{font-size.5}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--font-size-5)",
      "name": "--text-heading-5-size"
+    }
+   }
+  },
+  "heading-6-size": {
+   "$value": "{font-size.4}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--font-size-4)",
+     "name": "--text-heading-6-size"
     }
    }
   },
@@ -5628,58 +3859,14 @@
     }
    }
   },
-  "heading-1-wide-size": {
-   "$value": "{font-size.29}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-29)",
-     "name": "--text-heading-1-wide-size"
-    }
-   }
-  },
-  "label-letter-spacing": {
-   "$value": "{letter-spacing.n0p01}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-n0p01)",
-     "name": "--text-label-letter-spacing"
-    }
-   }
-  },
-  "label-line-height": {
-   "$value": "{line-height.1p35}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-1p35)",
-     "name": "--text-label-line-height"
-    }
-   }
-  },
-  "label-size": {
-   "$value": "{font-size.2}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-2)",
-     "name": "--text-label-size"
-    }
-   }
-  },
-  "label-weight": {
+  "heading-6-weight": {
    "$value": "{font-weight.regular}",
    "$type": "fontWeight",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
      "css": "var(--font-weight-regular)",
-     "name": "--text-label-weight"
+     "name": "--text-heading-6-weight"
     }
    }
   },
@@ -5695,23 +3882,23 @@
    }
   },
   "lead-line-height": {
-   "$value": "{line-height.1p45}",
+   "$value": "{line-height.1p5}",
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--line-height-1p45)",
+     "css": "var(--line-height-1p5)",
      "name": "--text-lead-line-height"
     }
    }
   },
   "lead-size": {
-   "$value": "{font-size.7}",
+   "$value": "{font-size.3}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--font-size-7)",
+     "css": "var(--font-size-3)",
      "name": "--text-lead-size"
     }
    }
@@ -5724,50 +3911,6 @@
      "layer": "semantic",
      "css": "var(--font-weight-regular)",
      "name": "--text-lead-weight"
-    }
-   }
-  },
-  "micro-letter-spacing": {
-   "$value": "{letter-spacing.0}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--letter-spacing-0)",
-     "name": "--text-micro-letter-spacing"
-    }
-   }
-  },
-  "micro-line-height": {
-   "$value": "{line-height.1p35}",
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--line-height-1p35)",
-     "name": "--text-micro-line-height"
-    }
-   }
-  },
-  "micro-size": {
-   "$value": "{font-size.1}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-size-1)",
-     "name": "--text-micro-size"
-    }
-   }
-  },
-  "micro-weight": {
-   "$value": "{font-weight.regular}",
-   "$type": "fontWeight",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--font-weight-regular)",
-     "name": "--text-micro-weight"
     }
    }
   }
@@ -5784,24 +3927,13 @@
     }
    }
   },
-  "md": {
-   "$value": "{size.820}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--size-820)",
-     "name": "--container-md"
-    }
-   }
-  },
   "sm": {
-   "$value": "{size.520}",
+   "$value": "{size.560}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--size-520)",
+     "css": "var(--size-560)",
      "name": "--container-sm"
     }
    }
@@ -5820,12 +3952,12 @@
    }
   },
   "auto-min": {
-   "$value": "{size.300}",
+   "$value": "{size.320}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--size-300)",
+     "css": "var(--size-320)",
      "name": "--grid-auto-min"
     }
    }
@@ -5921,6 +4053,16 @@
     }
    }
   },
+  "split-6-5": {
+   "$value": "minmax(0,6fr) minmax(0,5fr)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "minmax(0,6fr) minmax(0,5fr)",
+     "name": "--grid-split-6-5"
+    }
+   }
+  },
   "split-7-4": {
    "$value": "minmax(0,7fr) minmax(0,4fr)",
    "$extensions": {
@@ -5928,6 +4070,16 @@
      "layer": "semantic",
      "css": "minmax(0,7fr) minmax(0,4fr)",
      "name": "--grid-split-7-4"
+    }
+   }
+  },
+  "split-7-5": {
+   "$value": "minmax(0,7fr) minmax(0,5fr)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "minmax(0,7fr) minmax(0,5fr)",
+     "name": "--grid-split-7-5"
     }
    }
   },
@@ -5944,12 +4096,12 @@
  },
  "layout": {
   "gutter": {
-   "$value": "clamp(20px,3vw,48px)",
+   "$value": "clamp(20px,12.0000px + 2.5000vw,48px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "clamp(20px,3vw,48px)",
+     "css": "clamp(20px,12.0000px + 2.5000vw,48px)",
      "name": "--layout-gutter"
     }
    }
@@ -5970,102 +4122,92 @@
   }
  },
  "measure": {
-  "2xl": {
-   "$value": "62ch",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "62ch",
-     "name": "--measure-2xl"
-    }
-   }
-  },
   "lg": {
-   "$value": "46ch",
+   "$value": "56ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "46ch",
+     "css": "56ch",
      "name": "--measure-lg"
     }
    }
   },
   "md": {
-   "$value": "40ch",
+   "$value": "48ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "40ch",
+     "css": "48ch",
      "name": "--measure-md"
     }
    }
   },
   "sm": {
-   "$value": "36ch",
+   "$value": "40ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "36ch",
+     "css": "40ch",
      "name": "--measure-sm"
     }
    }
   },
   "title-lg": {
-   "$value": "22ch",
+   "$value": "24ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "22ch",
+     "css": "24ch",
      "name": "--measure-title-lg"
     }
    }
   },
   "title-md": {
-   "$value": "18ch",
+   "$value": "20ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "18ch",
+     "css": "20ch",
      "name": "--measure-title-md"
     }
    }
   },
   "title-sm": {
-   "$value": "15ch",
+   "$value": "16ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "15ch",
+     "css": "16ch",
      "name": "--measure-title-sm"
     }
    }
   },
   "title-xs": {
-   "$value": "11ch",
+   "$value": "12ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "11ch",
+     "css": "12ch",
      "name": "--measure-title-xs"
     }
    }
   },
   "xl": {
-   "$value": "52ch",
+   "$value": "64ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "52ch",
+     "css": "64ch",
      "name": "--measure-xl"
     }
    }
   },
   "xs": {
-   "$value": "30ch",
+   "$value": "32ch",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "30ch",
+     "css": "32ch",
      "name": "--measure-xs"
     }
    }
@@ -6073,11 +4215,11 @@
  },
  "center": {
   "max": {
-   "$value": "{measure.2xl}",
+   "$value": "{measure.xl}",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--measure-2xl)",
+     "css": "var(--measure-xl)",
      "name": "--center-max"
     }
    }
@@ -6217,23 +4359,22 @@
    }
   },
   "head-gap": {
-   "$value": "{space.40-56}",
-   "$type": "dimension",
+   "$value": "{space.content-gap}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-40-56)",
+     "css": "var(--space-content-gap)",
      "name": "--section-head-gap"
     }
    }
   },
   "head-lede-width": {
-   "$value": "{size.380}",
+   "$value": "{size.400}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-380)",
+     "css": "var(--size-400)",
      "name": "--section-head-lede-width"
     }
    }
@@ -6252,12 +4393,12 @@
    }
   },
   "gap-lg": {
-   "$value": "{space.24-32}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--space-24-32)",
+     "css": "var(--space-16-24)",
      "name": "--stack-gap-lg"
     }
    }
@@ -6311,41 +4452,41 @@
  },
  "elevation": {
   "float": {
-   "$value": "{shadow.elevation-3}",
+   "$value": "{shadow.3}",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-elevation-3)",
+     "css": "var(--shadow-3)",
      "name": "--elevation-float"
     }
    }
   },
   "hairline": {
-   "$value": "{shadow.elevation-1}",
+   "$value": "0 var(--border-width-thin) 0 var(--color-border-default)",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-elevation-1)",
+     "css": "0 var(--border-width-thin) 0 var(--color-border-default)",
      "name": "--elevation-hairline"
     }
    }
   },
   "overlay": {
-   "$value": "{shadow.elevation-5}",
+   "$value": "{shadow.2}",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-elevation-5)",
+     "css": "var(--shadow-2)",
      "name": "--elevation-overlay"
     }
    }
   },
   "raised": {
-   "$value": "{shadow.elevation-2}",
+   "$value": "{shadow.1}",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-elevation-2)",
+     "css": "var(--shadow-1)",
      "name": "--elevation-raised"
     }
    }
@@ -6353,22 +4494,122 @@
  },
  "ring": {
   "control": {
-   "$value": "{shadow.ring-3}",
+   "$value": "inset 0 0 0 1px var(--color-black-a2)",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-ring-3)",
+     "css": "inset 0 0 0 1px var(--color-black-a2)",
      "name": "--ring-control"
     }
    }
   },
   "control-active": {
-   "$value": "{shadow.ring-5}",
+   "$value": "inset 0 0 0 1px var(--color-black)",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--shadow-ring-5)",
+     "css": "inset 0 0 0 1px var(--color-black)",
      "name": "--ring-control-active"
+    }
+   }
+  },
+  "dot": {
+   "$value": "0 0 0 1px var(--color-black)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 1px var(--color-black)",
+     "name": "--ring-dot"
+    }
+   }
+  },
+  "halo": {
+   "$value": "0 0 0 4px var(--color-black-a1)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 4px var(--color-black-a1)",
+     "name": "--ring-halo"
+    }
+   }
+  },
+  "halo-accent": {
+   "$value": "0 0 0 4px var(--color-yellow-a3)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 4px var(--color-yellow-a3)",
+     "name": "--ring-halo-accent"
+    }
+   }
+  },
+  "media": {
+   "$value": "0 0 0 1px var(--color-border-default)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 1px var(--color-border-default)",
+     "name": "--ring-media"
+    }
+   }
+  },
+  "media-inverse": {
+   "$value": "0 0 0 1px var(--color-white-a3)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 1px var(--color-white-a3)",
+     "name": "--ring-media-inverse"
+    }
+   }
+  },
+  "none": {
+   "$value": "inset 0 0 0 1px transparent",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 0 0 1px transparent",
+     "name": "--ring-none"
+    }
+   }
+  },
+  "pulse-end": {
+   "$value": "0 0 0 8px transparent",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 8px transparent",
+     "name": "--ring-pulse-end"
+    }
+   }
+  },
+  "pulse-start": {
+   "$value": "0 0 0 0 var(--color-yellow-a6)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 0 var(--color-yellow-a6)",
+     "name": "--ring-pulse-start"
+    }
+   }
+  },
+  "selected": {
+   "$value": "0 0 0 2px var(--color-black)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 2px var(--color-black)",
+     "name": "--ring-selected"
+    }
+   }
+  },
+  "selected-inset": {
+   "$value": "inset 0 0 0 2px var(--color-black)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 0 0 2px var(--color-black)",
+     "name": "--ring-selected-inset"
     }
    }
   }
@@ -6401,42 +4642,42 @@
   },
   "distance-md": {
    "$value": {
-    "value": 14.0,
+    "value": 16.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "14px",
+     "css": "16px",
      "name": "--motion-distance-md"
     }
    }
   },
   "distance-nudge": {
    "$value": {
-    "value": 3.0,
+    "value": 4.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "3px",
+     "css": "4px",
      "name": "--motion-distance-nudge"
     }
    }
   },
   "distance-sm": {
    "$value": {
-    "value": 10.0,
+    "value": 8.0,
     "unit": "px"
    },
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "10px",
+     "css": "8px",
      "name": "--motion-distance-sm"
     }
    }
@@ -6449,17 +4690,6 @@
      "layer": "semantic",
      "css": "var(--ease-standard)",
      "name": "--motion-ease"
-    }
-   }
-  },
-  "ease-in-out": {
-   "$value": "{ease.custom-0}",
-   "$type": "cubicBezier",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--ease-custom-0)",
-     "name": "--motion-ease-in-out"
     }
    }
   },
@@ -6495,6 +4725,61 @@
     }
    }
   },
+  "instant": {
+   "$value": "{duration.100}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-100)",
+     "name": "--motion-instant"
+    }
+   }
+  },
+  "loop-drift": {
+   "$value": "{duration.8000}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-8000)",
+     "name": "--motion-loop-drift"
+    }
+   }
+  },
+  "loop-marquee": {
+   "$value": "{duration.40000}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-40000)",
+     "name": "--motion-loop-marquee"
+    }
+   }
+  },
+  "loop-marquee-slow": {
+   "$value": "{duration.60000}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-60000)",
+     "name": "--motion-loop-marquee-slow"
+    }
+   }
+  },
+  "loop-pulse": {
+   "$value": "{duration.2400}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-2400)",
+     "name": "--motion-loop-pulse"
+    }
+   }
+  },
   "moderate": {
    "$value": "{duration.400}",
    "$type": "duration",
@@ -6506,13 +4791,24 @@
     }
    }
   },
-  "slow": {
-   "$value": "{duration.500}",
+  "none": {
+   "$value": "{duration.0}",
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--duration-500)",
+     "css": "var(--duration-0)",
+     "name": "--motion-none"
+    }
+   }
+  },
+  "slow": {
+   "$value": "{duration.600}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-600)",
      "name": "--motion-slow"
     }
    }
@@ -6536,6 +4832,28 @@
      "layer": "semantic",
      "css": "var(--duration-800)",
      "name": "--motion-spin"
+    }
+   }
+  },
+  "stagger": {
+   "$value": "{duration.60}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-60)",
+     "name": "--motion-stagger"
+    }
+   }
+  },
+  "stagger-fine": {
+   "$value": "{duration.20}",
+   "$type": "duration",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--duration-20)",
+     "name": "--motion-stagger-fine"
     }
    }
   }
@@ -6609,33 +4927,32 @@
    }
   },
   "answer-gap": {
-   "$value": "{space.10-14}",
+   "$value": "{space.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-10-14)",
+     "css": "var(--space-12)",
      "name": "--qa-answer-gap"
     }
    }
   },
   "answer-size": {
-   "$value": "{font-size.4}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-4)",
+     "css": "var(--text-body-size)",
      "name": "--qa-answer-size"
     }
    }
   },
   "answer-width": {
-   "$value": "{measure.2xl}",
+   "$value": "{measure.xl}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--measure-2xl)",
+     "css": "var(--measure-xl)",
      "name": "--qa-answer-width"
     }
    }
@@ -6672,66 +4989,64 @@
    }
   },
   "list-indent": {
-   "$value": "{space.20-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-24)",
+     "css": "var(--space-16-24)",
      "name": "--qa-list-indent"
     }
    }
   },
   "padding-x": {
-   "$value": "{space.18-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-18-24)",
+     "css": "var(--space-16-24)",
      "name": "--qa-padding-x"
     }
    }
   },
   "padding-y": {
-   "$value": "{space.18-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-18-24)",
+     "css": "var(--space-16-24)",
      "name": "--qa-padding-y"
     }
    }
   },
   "question-letter-spacing": {
-   "$value": "{letter-spacing.n0p03}",
-   "$type": "dimension",
+   "$value": "{text.heading-6-letter-spacing}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--letter-spacing-n0p03)",
+     "css": "var(--text-heading-6-letter-spacing)",
      "name": "--qa-question-letter-spacing"
     }
    }
   },
   "question-line-height": {
-   "$value": "{line-height.1p35}",
-   "$type": "number",
+   "$value": "{text.heading-6-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p35)",
+     "css": "var(--text-heading-6-line-height)",
      "name": "--qa-question-line-height"
     }
    }
   },
   "question-size": {
-   "$value": "{text.lead-size}",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-lead-size)",
+     "css": "var(--text-heading-6-size)",
      "name": "--qa-question-size"
     }
    }
@@ -6769,11 +5084,11 @@
    }
   },
   "h3-size": {
-   "$value": "{text.lead-size}",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-lead-size)",
+     "css": "var(--text-heading-6-size)",
      "name": "--prose-h3-size"
     }
    }
@@ -6789,34 +5104,33 @@
    }
   },
   "heading-space": {
-   "$value": "{space.40-56}",
+   "$value": "{space.32-48}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-40-56)",
+     "css": "var(--space-32-48)",
      "name": "--prose-heading-space"
     }
    }
   },
   "line-height": {
-   "$value": "{line-height.1p55}",
-   "$type": "number",
+   "$value": "{text.body-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p55)",
+     "css": "var(--text-body-line-height)",
      "name": "--prose-line-height"
     }
    }
   },
   "list-indent": {
-   "$value": "{space.20-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-24)",
+     "css": "var(--space-16-24)",
      "name": "--prose-list-indent"
     }
    }
@@ -6832,22 +5146,22 @@
    }
   },
   "space": {
-   "$value": "{space.14-18}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-18)",
+     "css": "var(--space-16)",
      "name": "--prose-space"
     }
    }
   },
   "width": {
-   "$value": "{measure.2xl}",
+   "$value": "{measure.xl}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--measure-2xl)",
+     "css": "var(--measure-xl)",
      "name": "--prose-width"
     }
    }
@@ -6875,23 +5189,21 @@
    }
   },
   "font-size": {
-   "$value": "{font-size.3}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-3)",
+     "css": "var(--text-body-size)",
      "name": "--avatar-font-size"
     }
    }
   },
   "font-size-sm": {
-   "$value": "{font-size.2}",
-   "$type": "dimension",
+   "$value": "{text.caption-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-2)",
+     "css": "var(--text-caption-size)",
      "name": "--avatar-font-size-sm"
     }
    }
@@ -6928,12 +5240,12 @@
    }
   },
   "radius-sm": {
-   "$value": "{radius.14}",
+   "$value": "{radius.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-14)",
+     "css": "var(--radius-12)",
      "name": "--avatar-radius-sm"
     }
    }
@@ -6950,12 +5262,12 @@
    }
   },
   "size-sm": {
-   "$value": "{size.44}",
+   "$value": "{size.40}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-44)",
+     "css": "var(--size-40)",
      "name": "--avatar-size-sm"
     }
    }
@@ -6963,12 +5275,12 @@
  },
  "contact": {
   "card-actions-gap-x": {
-   "$value": "{space.14-20}",
+   "$value": "{space.16-20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-16-20)",
      "name": "--contact-card-actions-gap-x"
     }
    }
@@ -6985,12 +5297,12 @@
    }
   },
   "card-actions-space": {
-   "$value": "{space.14-20}",
+   "$value": "{space.16-20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-16-20)",
      "name": "--contact-card-actions-space"
     }
    }
@@ -7068,12 +5380,12 @@
    }
   },
   "card-social-offset": {
-   "$value": "{offset.n8}",
+   "$value": "{space.n8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--offset-n8)",
+     "css": "var(--space-n8)",
      "name": "--contact-card-social-offset"
     }
    }
@@ -7090,12 +5402,12 @@
    }
   },
   "card-social-size": {
-   "$value": "{size.26}",
+   "$value": "{size.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-26)",
+     "css": "var(--size-24)",
      "name": "--contact-card-social-size"
     }
    }
@@ -7111,34 +5423,31 @@
    }
   },
   "card-text-line-height": {
-   "$value": "{line-height.1p45}",
-   "$type": "number",
+   "$value": "{text.body-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p45)",
+     "css": "var(--text-body-line-height)",
      "name": "--contact-card-text-line-height"
     }
    }
   },
   "card-text-size": {
-   "$value": "{font-size.2}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-2)",
+     "css": "var(--text-body-size)",
      "name": "--contact-card-text-size"
     }
    }
   },
   "card-text-space": {
-   "$value": "{space.14-20}",
-   "$type": "dimension",
+   "$value": "{space.title-gap}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-title-gap)",
      "name": "--contact-card-text-space"
     }
    }
@@ -7154,45 +5463,42 @@
    }
   },
   "card-title-letter-spacing": {
-   "$value": "{letter-spacing.n0p04}",
-   "$type": "dimension",
+   "$value": "{text.heading-5-letter-spacing}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--letter-spacing-n0p04)",
+     "css": "var(--text-heading-5-letter-spacing)",
      "name": "--contact-card-title-letter-spacing"
     }
    }
   },
   "card-title-line-height": {
-   "$value": "{line-height.1p1}",
-   "$type": "number",
+   "$value": "{text.heading-5-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p1)",
+     "css": "var(--text-heading-5-line-height)",
      "name": "--contact-card-title-line-height"
     }
    }
   },
   "card-title-size": {
-   "$value": "{font-size.10}",
-   "$type": "dimension",
+   "$value": "{text.heading-5-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-10)",
+     "css": "var(--text-heading-5-size)",
      "name": "--contact-card-title-size"
     }
    }
   },
   "card-title-space": {
-   "$value": "{space.14-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-24)",
+     "css": "var(--space-16-24)",
      "name": "--contact-card-title-space"
     }
    }
@@ -7241,12 +5547,11 @@
    }
   },
   "deliverable-line-height": {
-   "$value": "{line-height.1p35}",
-   "$type": "number",
+   "$value": "{text.body-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p35)",
+     "css": "var(--text-body-line-height)",
      "name": "--service-deliverable-line-height"
     }
    }
@@ -7263,23 +5568,22 @@
    }
   },
   "deliverable-size": {
-   "$value": "{font-size.2}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-2)",
+     "css": "var(--text-body-size)",
      "name": "--service-deliverable-size"
     }
    }
   },
   "deliverables-column-gap": {
-   "$value": "{space.20-32}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-32)",
+     "css": "var(--space-24-32)",
      "name": "--service-deliverables-column-gap"
     }
    }
@@ -7305,11 +5609,11 @@
    }
   },
   "dot-lead-ring": {
-   "$value": "{shadow.ring-2}",
+   "$value": "{ring.dot}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--shadow-ring-2)",
+     "css": "var(--ring-dot)",
      "name": "--service-dot-lead-ring"
     }
    }
@@ -7337,12 +5641,12 @@
    }
   },
   "gap": {
-   "$value": "{space.14-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-24)",
+     "css": "var(--space-16-24)",
      "name": "--service-gap"
     }
    }
@@ -7359,23 +5663,23 @@
    }
   },
   "image-radius": {
-   "$value": "{radius.18}",
+   "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-18)",
+     "css": "var(--radius-16)",
      "name": "--service-image-radius"
     }
    }
   },
   "label-gap": {
-   "$value": "{space.10}",
+   "$value": "{space.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-10)",
+     "css": "var(--space-8)",
      "name": "--service-label-gap"
     }
    }
@@ -7421,23 +5725,23 @@
    }
   },
   "media-gap": {
-   "$value": "{space.32-72}",
+   "$value": "{space.40-64}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-32-72)",
+     "css": "var(--space-40-64)",
      "name": "--service-media-gap"
     }
    }
   },
   "media-height": {
-   "$value": "{size.280-350}",
+   "$value": "{size.280-360}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-280-350)",
+     "css": "var(--size-280-360)",
      "name": "--service-media-height"
     }
    }
@@ -7454,12 +5758,12 @@
    }
   },
   "media-radius": {
-   "$value": "{radius.18}",
+   "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-18)",
+     "css": "var(--radius-16)",
      "name": "--service-media-radius"
     }
    }
@@ -7485,11 +5789,11 @@
    }
   },
   "meta-size": {
-   "$value": "{text.body-sm-size}",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-body-sm-size)",
+     "css": "var(--text-body-size)",
      "name": "--service-meta-size"
     }
    }
@@ -7535,55 +5839,55 @@
    }
   },
   "number-size": {
-   "$value": "{text.body-sm-size}",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-body-sm-size)",
+     "css": "var(--text-body-size)",
      "name": "--service-number-size"
     }
    }
   },
   "number-width": {
-   "$value": "{size.28}",
+   "$value": "{size.32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-28)",
+     "css": "var(--size-32)",
      "name": "--service-number-width"
     }
    }
   },
   "padding-x": {
-   "$value": "{space.20-32}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-32)",
+     "css": "var(--space-24-32)",
      "name": "--service-padding-x"
     }
    }
   },
   "padding-y": {
-   "$value": "{space.20-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-28)",
+     "css": "var(--space-16-24)",
      "name": "--service-padding-y"
     }
    }
   },
   "row-gap": {
-   "$value": "{space.18-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-18-28)",
+     "css": "var(--space-16-24)",
      "name": "--service-row-gap"
     }
    }
@@ -7599,23 +5903,23 @@
    }
   },
   "space": {
-   "$value": "{space.14-18}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-18)",
+     "css": "var(--space-16)",
      "name": "--service-space"
     }
    }
   },
   "stage-height": {
-   "$value": "{size.480-620}",
+   "$value": "{size.480-640}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-480-620)",
+     "css": "var(--size-480-640)",
      "name": "--service-stage-height"
     }
    }
@@ -7651,11 +5955,11 @@
    }
   },
   "summary-width": {
-   "$value": "{measure.lg}",
+   "$value": "{measure.md}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--measure-lg)",
+     "css": "var(--measure-md)",
      "name": "--service-summary-width"
     }
    }
@@ -7692,12 +5996,12 @@
    }
   },
   "trigger-gap": {
-   "$value": "{space.14-20}",
+   "$value": "{space.16-20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-16-20)",
      "name": "--service-trigger-gap"
     }
    }
@@ -7715,132 +6019,128 @@
    }
   },
   "strip-duration": {
-   "$value": "{duration.60000}",
-   "$type": "duration",
+   "$value": "{motion.loop-marquee-slow}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--duration-60000)",
+     "css": "var(--motion-loop-marquee-slow)",
      "name": "--review-strip-duration"
     }
    }
   },
   "strip-gap": {
-   "$value": "{space.10-14}",
+   "$value": "{space.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-10-14)",
+     "css": "var(--space-12)",
      "name": "--review-strip-gap"
     }
    }
   },
   "strip-head-space": {
-   "$value": "{space.20-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-28)",
+     "css": "var(--space-16-24)",
      "name": "--review-strip-head-space"
     }
    }
   },
   "strip-padding-bottom": {
-   "$value": "{space.28-40}",
+   "$value": "{space.24-40}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-28-40)",
+     "css": "var(--space-24-40)",
      "name": "--review-strip-padding-bottom"
     }
    }
   },
   "strip-padding-top": {
-   "$value": "{space.24-36}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-36)",
+     "css": "var(--space-24-32)",
      "name": "--review-strip-padding-top"
     }
    }
   },
   "strip-padding-x": {
-   "$value": "{space.24-36}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-36)",
+     "css": "var(--space-24-32)",
      "name": "--review-strip-padding-x"
     }
    }
   },
   "strip-radius": {
-   "$value": "{radius.card}",
+   "$value": "{radius.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-card)",
+     "css": "var(--radius-24)",
      "name": "--review-strip-radius"
     }
    }
   },
   "strip-title-size": {
-   "$value": "{font-size.7}",
-   "$type": "dimension",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-7)",
+     "css": "var(--text-heading-6-size)",
      "name": "--review-strip-title-size"
     }
    }
   },
   "card-name-size": {
-   "$value": "{font-size.8}",
-   "$type": "dimension",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-8)",
+     "css": "var(--text-heading-6-size)",
      "name": "--review-card-name-size"
     }
    }
   },
   "card-quote-size": {
-   "$value": "{font-size.6}",
-   "$type": "dimension",
+   "$value": "{text.lead-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-6)",
+     "css": "var(--text-lead-size)",
      "name": "--review-card-quote-size"
     }
    }
   },
   "card-width": {
-   "$value": "{size.320-460}",
+   "$value": "{size.320-480}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-320-460)",
+     "css": "var(--size-320-480)",
      "name": "--review-card-width"
     }
    }
   },
   "card-width-compact": {
-   "$value": "{size.300-capped}",
+   "$value": "{size.320-capped}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-300-capped)",
+     "css": "var(--size-320-capped)",
      "name": "--review-card-width-compact"
     }
    }
@@ -7848,67 +6148,64 @@
  },
  "team": {
   "reel-duration": {
-   "$value": "{duration.70000}",
-   "$type": "duration",
+   "$value": "{motion.loop-marquee-slow}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--duration-70000)",
+     "css": "var(--motion-loop-marquee-slow)",
      "name": "--team-reel-duration"
     }
    }
   },
   "reel-gap": {
-   "$value": "{space.14-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-24)",
+     "css": "var(--space-16-24)",
      "name": "--team-reel-gap"
     }
    }
   },
   "card-meta-size": {
-   "$value": "{font-size.3}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-3)",
+     "css": "var(--text-body-size)",
      "name": "--team-card-meta-size"
     }
    }
   },
   "card-name-size": {
-   "$value": "{font-size.7}",
-   "$type": "dimension",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-7)",
+     "css": "var(--text-heading-6-size)",
      "name": "--team-card-name-size"
     }
    }
   },
   "card-radius": {
-   "$value": "{radius.card}",
+   "$value": "{radius.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-card)",
+     "css": "var(--radius-24)",
      "name": "--team-card-radius"
     }
    }
   },
   "card-width": {
-   "$value": "{size.260-370}",
+   "$value": "{size.240-360}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-260-370)",
+     "css": "var(--size-240-360)",
      "name": "--team-card-width"
     }
    }
@@ -7936,11 +6233,11 @@
    }
   },
   "track-columns": {
-   "$value": "minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr)",
+   "$value": "minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr) var(--size-72) minmax(0,1fr)",
+     "css": "minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr)",
      "name": "--sync-track-columns"
     }
    }
@@ -7956,34 +6253,32 @@
    }
   },
   "track-dot-size": {
-   "$value": "{size.10}",
+   "$value": "{size.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-10)",
+     "css": "var(--size-12)",
      "name": "--sync-track-dot-size"
     }
    }
   },
   "track-draw-delay": {
-   "$value": "{duration.300}",
-   "$type": "duration",
+   "$value": "{motion.base}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--duration-300)",
+     "css": "var(--motion-base)",
      "name": "--sync-track-draw-delay"
     }
    }
   },
   "track-draw-duration": {
-   "$value": "{duration.1200}",
-   "$type": "duration",
+   "$value": "{motion.entrance}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--duration-1200)",
+     "css": "var(--motion-entrance)",
      "name": "--sync-track-draw-duration"
     }
    }
@@ -8010,23 +6305,23 @@
    }
   },
   "track-height": {
-   "$value": "{size.152-188}",
+   "$value": "{size.160-200}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-152-188)",
+     "css": "var(--size-160-200)",
      "name": "--sync-track-height"
     }
    }
   },
   "track-label-gap": {
-   "$value": "{space.14-18}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-18)",
+     "css": "var(--space-16)",
      "name": "--sync-track-label-gap"
     }
    }
@@ -8074,23 +6369,23 @@
    }
   },
   "track-padding": {
-   "$value": "{space.20-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-24)",
+     "css": "var(--space-16-24)",
      "name": "--sync-track-padding"
     }
    }
   },
   "track-radius": {
-   "$value": "{radius.card}",
+   "$value": "{radius.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-card)",
+     "css": "var(--radius-24)",
      "name": "--sync-track-radius"
     }
    }
@@ -8106,23 +6401,23 @@
    }
   },
   "track-step-padding-start": {
-   "$value": "{space.40-48}",
+   "$value": "{space.32-48}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-40-48)",
+     "css": "var(--space-32-48)",
      "name": "--sync-track-step-padding-start"
     }
    }
   },
   "track-step-padding-top": {
-   "$value": "{space.48-72}",
+   "$value": "{space.40-64}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-48-72)",
+     "css": "var(--space-40-64)",
      "name": "--sync-track-step-padding-top"
     }
    }
@@ -8170,23 +6465,23 @@
    }
   },
   "list-gap": {
-   "$value": "{space.24-36}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-36)",
+     "css": "var(--space-24-32)",
      "name": "--stat-list-gap"
     }
    }
   },
   "list-gap-sm": {
-   "$value": "{space.20-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-28)",
+     "css": "var(--space-16-24)",
      "name": "--stat-list-gap-sm"
     }
    }
@@ -8203,33 +6498,33 @@
    }
   },
   "list-padding-top": {
-   "$value": "{space.18-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-18-28)",
+     "css": "var(--space-16-24)",
      "name": "--stat-list-padding-top"
     }
    }
   },
   "list-padding-top-sm": {
-   "$value": "{space.14-18}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-18)",
+     "css": "var(--space-16)",
      "name": "--stat-list-padding-top-sm"
     }
    }
   },
   "list-value-size": {
-   "$value": "{text.display-sm-size}",
+   "$value": "{text.heading-1-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-display-sm-size)",
+     "css": "var(--text-heading-1-size)",
      "name": "--stat-list-value-size"
     }
    }
@@ -8291,12 +6586,12 @@
    }
   },
   "gap": {
-   "$value": "{space.10}",
+   "$value": "{space.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-10)",
+     "css": "var(--space-8)",
      "name": "--button-gap"
     }
    }
@@ -8324,34 +6619,34 @@
    }
   },
   "padding-x": {
-   "$value": "{space.14-20}",
+   "$value": "{space.16-20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-16-20)",
      "name": "--button-padding-x"
     }
    }
   },
   "radius": {
-   "$value": "{radius.18}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--radius-18)",
-     "name": "--button-radius"
-    }
-   }
-  },
-  "radius-compact": {
    "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--radius-16)",
+     "name": "--button-radius"
+    }
+   }
+  },
+  "radius-compact": {
+   "$value": "{radius.12}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-12)",
      "name": "--button-radius-compact"
     }
    }
@@ -8367,12 +6662,12 @@
    }
   },
   "spinner-size": {
-   "$value": "{size.14}",
+   "$value": "{size.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-14)",
+     "css": "var(--size-16)",
      "name": "--button-spinner-size"
     }
    }
@@ -8411,66 +6706,66 @@
    }
   },
   "font-size": {
-   "$value": "{text.micro-size}",
+   "$value": "{text.caption-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-micro-size)",
+     "css": "var(--text-caption-size)",
      "name": "--tag-font-size"
     }
    }
   },
   "gap": {
-   "$value": "{space.6}",
+   "$value": "{space.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-6)",
+     "css": "var(--space-8)",
      "name": "--tag-gap"
     }
    }
   },
   "height": {
-   "$value": "{size.30}",
+   "$value": "{size.32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-30)",
+     "css": "var(--size-32)",
      "name": "--tag-height"
     }
    }
   },
   "height-lg": {
-   "$value": "{size.36}",
+   "$value": "{size.40}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-36)",
+     "css": "var(--size-40)",
      "name": "--tag-height-lg"
     }
    }
   },
   "height-sm": {
-   "$value": "{size.26}",
+   "$value": "{size.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-26)",
+     "css": "var(--size-24)",
      "name": "--tag-height-sm"
     }
    }
   },
   "list-gap": {
-   "$value": "{space.6}",
+   "$value": "{space.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-6)",
+     "css": "var(--space-8)",
      "name": "--tag-list-gap"
     }
    }
@@ -8487,23 +6782,23 @@
    }
   },
   "padding-x-lg": {
-   "$value": "{space.14}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14)",
+     "css": "var(--space-16)",
      "name": "--tag-padding-x-lg"
     }
    }
   },
   "padding-x-sm": {
-   "$value": "{space.10}",
+   "$value": "{space.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-10)",
+     "css": "var(--space-12)",
      "name": "--tag-padding-x-sm"
     }
    }
@@ -8531,12 +6826,12 @@
    }
   },
   "height": {
-   "$value": "{size.22}",
+   "$value": "{size.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-22)",
+     "css": "var(--size-24)",
      "name": "--badge-height"
     }
    }
@@ -8587,12 +6882,12 @@
    }
   },
   "icon-lg": {
-   "$value": "{size.14}",
+   "$value": "{size.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-14)",
+     "css": "var(--size-16)",
      "name": "--toggle-icon-lg"
     }
    }
@@ -8608,11 +6903,12 @@
    }
   },
   "radius-lg": {
-   "$value": "{radius.control-sm}",
+   "$value": "{radius.16}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-control-sm)",
+     "css": "var(--radius-16)",
      "name": "--toggle-radius-lg"
     }
    }
@@ -8629,12 +6925,12 @@
    }
   },
   "size-lg": {
-   "$value": "{size.44}",
+   "$value": "{size.48}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-44)",
+     "css": "var(--size-48)",
      "name": "--toggle-size-lg"
     }
    }
@@ -8653,54 +6949,54 @@
    }
   },
   "padding-lg": {
-   "$value": "{space.24-36}",
+   "$value": "{space.24-32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-36)",
+     "css": "var(--space-24-32)",
      "name": "--card-padding-lg"
     }
    }
   },
   "padding-sm": {
-   "$value": "{space.20-28}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-20-28)",
+     "css": "var(--space-16-24)",
      "name": "--card-padding-sm"
     }
    }
   },
   "radius": {
-   "$value": "{radius.card}",
+   "$value": "{radius.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-card)",
+     "css": "var(--radius-24)",
      "name": "--card-radius"
     }
    }
   },
   "radius-inner": {
-   "$value": "calc(var(--card-radius) - 8px)",
+   "$value": "calc(var(--card-radius) - var(--space-8))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "calc(var(--card-radius) - 8px)",
+     "css": "calc(var(--card-radius) - var(--space-8))",
      "name": "--card-radius-inner"
     }
    }
   },
   "radius-inset": {
-   "$value": "calc(var(--card-radius) - 6px)",
+   "$value": "calc(var(--card-radius) - var(--space-8))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "calc(var(--card-radius) - 6px)",
+     "css": "calc(var(--card-radius) - var(--space-8))",
      "name": "--card-radius-inset"
     }
    }
@@ -8759,16 +7055,26 @@
      "name": "--quote-mark-height"
     }
    }
+  },
+  "mark-line-height": {
+   "$value": 0.6,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".6",
+     "name": "--quote-mark-line-height"
+    }
+   }
   }
  },
  "accordion": {
   "answer-size": {
-   "$value": "{font-size.4}",
-   "$type": "dimension",
+   "$value": "{text.body-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-4)",
+     "css": "var(--text-body-size)",
      "name": "--accordion-answer-size"
     }
    }
@@ -8784,11 +7090,11 @@
    }
   },
   "font-size": {
-   "$value": "{text.lead-size}",
+   "$value": "{text.heading-6-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-lead-size)",
+     "css": "var(--text-heading-6-size)",
      "name": "--accordion-font-size"
     }
    }
@@ -8805,34 +7111,33 @@
    }
   },
   "letter-spacing": {
-   "$value": "{letter-spacing.n0p03}",
-   "$type": "dimension",
+   "$value": "{text.heading-6-letter-spacing}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--letter-spacing-n0p03)",
+     "css": "var(--text-heading-6-letter-spacing)",
      "name": "--accordion-letter-spacing"
     }
    }
   },
   "padding-x": {
-   "$value": "{space.18-24}",
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-18-24)",
+     "css": "var(--space-16-24)",
      "name": "--accordion-padding-x"
     }
    }
   },
   "padding-y": {
-   "$value": "{space.14-20}",
+   "$value": "{space.16-20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-16-20)",
      "name": "--accordion-padding-y"
     }
    }
@@ -8895,22 +7200,22 @@
    }
   },
   "blur": {
-   "$value": "saturate(1.8) blur(18px)",
+   "$value": "saturate(1.8) blur(16px)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "saturate(1.8) blur(18px)",
+     "css": "saturate(1.8) blur(16px)",
      "name": "--header-blur"
     }
    }
   },
   "height": {
-   "$value": "{size.76}",
+   "$value": "{size.80}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-76)",
+     "css": "var(--size-80)",
      "name": "--header-height"
     }
    }
@@ -8951,12 +7256,12 @@
    }
   },
   "radius": {
-   "$value": "{radius.18}",
+   "$value": "{radius.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-18)",
+     "css": "var(--radius-16)",
      "name": "--nav-radius"
     }
    }
@@ -8974,12 +7279,11 @@
    }
   },
   "legal-size": {
-   "$value": ".75em",
-   "$type": "dimension",
+   "$value": "{text.caption-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": ".75em",
+     "css": "var(--text-caption-size)",
      "name": "--footer-legal-size"
     }
    }
@@ -9007,22 +7311,23 @@
  },
  "hero": {
   "proof-overlap": {
-   "$value": "clamp(64px,8.9vw,128px)",
+   "$value": "clamp(64px,45.7141px + 5.7143vw,128px)",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "clamp(64px,8.9vw,128px)",
+     "css": "clamp(64px,45.7141px + 5.7143vw,128px)",
      "name": "--hero-proof-overlap"
     }
    }
   },
   "side-padding-bottom": {
-   "$value": ".6vw",
+   "$value": "{space.8}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": ".6vw",
+     "css": "var(--space-8)",
      "name": "--hero-side-padding-bottom"
     }
    }
@@ -9094,34 +7399,31 @@
    }
   },
   "header-lede-gap": {
-   "$value": "{space.14-20}",
-   "$type": "dimension",
+   "$value": "{space.heading-gap}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-14-20)",
+     "css": "var(--space-heading-gap)",
      "name": "--page-header-lede-gap"
     }
    }
   },
   "header-lede-line-height": {
-   "$value": "{line-height.1p45}",
-   "$type": "number",
+   "$value": "{text.lead-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1p45)",
+     "css": "var(--text-lead-line-height)",
      "name": "--page-header-lede-line-height"
     }
    }
   },
   "header-lede-size": {
-   "$value": "{font-size.6}",
-   "$type": "dimension",
+   "$value": "{text.lead-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--font-size-6)",
+     "css": "var(--text-lead-size)",
      "name": "--page-header-lede-size"
     }
    }
@@ -9137,12 +7439,12 @@
    }
   },
   "header-padding-bottom": {
-   "$value": "{space.28-44}",
+   "$value": "{space.24-40}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-28-44)",
+     "css": "var(--space-24-40)",
      "name": "--page-header-padding-bottom"
     }
    }
@@ -9159,23 +7461,21 @@
    }
   },
   "header-title-letter-spacing": {
-   "$value": "{letter-spacing.n0p06}",
-   "$type": "dimension",
+   "$value": "{text.heading-1-letter-spacing}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--letter-spacing-n0p06)",
+     "css": "var(--text-heading-1-letter-spacing)",
      "name": "--page-header-title-letter-spacing"
     }
    }
   },
   "header-title-line-height": {
-   "$value": "{line-height.1}",
-   "$type": "number",
+   "$value": "{text.heading-1-line-height}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--line-height-1)",
+     "css": "var(--text-heading-1-line-height)",
      "name": "--page-header-title-line-height"
     }
    }
@@ -9337,11 +7637,11 @@
    }
   },
   "columns-sm": {
-   "$value": "repeat(10,5px)",
+   "$value": "repeat(10,var(--size-4))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "repeat(10,5px)",
+     "css": "repeat(10,var(--size-4))",
      "name": "--dots-columns-sm"
     }
    }

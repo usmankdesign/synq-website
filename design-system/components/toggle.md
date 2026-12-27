@@ -3,7 +3,7 @@ Outlined plus that opens a row and turns into a black close (x) while the row is
 
 **Behaviour** the toggle never acts alone: put it inside a `.toggle-host` (the clickable row, which carries `.is-open` and `aria-expanded`). At rest: outline only (`--ring-control`). Host hover: white fill. Host open: black fill, white icon, rotated 45 degrees.
 
-**Markup** `<span class="toggle" aria-hidden="true"><i></i><i></i></span>`; `.toggle--lg` (44px) for service rows, base (32px) for accordions.
+**Markup** `<span class="toggle" aria-hidden="true"><i></i><i></i></span>`; `.toggle--lg` (48px) for service rows, base (32px) for accordions.
 
 **Tokens** `--toggle-size`, `--toggle-size-lg`, `--toggle-radius`, `--toggle-radius-lg`, `--toggle-icon`, `--toggle-bar`.
 

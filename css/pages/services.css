@@ -1,13 +1,13 @@
 /* Services page: hero, the three-practice index, one Mist section per practice (a ServiceShowcase), client reviews (ReviewStrip),
    FAQ in the homepage layout (AsideSplit + AccordionList). Page CSS only lays out components. */
 @layer pages {
-.services-header{--page-header-lede-width:var(--measure-2xl)}
-.services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
-.services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
-.services-practice{scroll-margin-top:var(--offset-96)}
-.services-faq-lede{margin:var(--space-14-20) 0 0}
-.services-faq-card{margin-top:var(--space-28-40)}
-.services-faq-more{margin:var(--space-24-36) 0 0}
+.services-header{--page-header-lede-width:var(--measure-xl)}
+.services-index{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap)}
+.services-index-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-8)}
+.services-practice{scroll-margin-top:var(--space-96)}
+.services-faq-lede{margin:var(--space-heading-gap) 0 0}
+.services-faq-card{margin-top:var(--space-24-40)}
+.services-faq-more{margin:var(--space-24-32) 0 0}
 @media (max-width:900px){.services-index{grid-template-columns:1fr}}
 @media (max-width:620px){.services-break{display:none}}
 }

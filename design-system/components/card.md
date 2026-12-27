@@ -1,5 +1,5 @@
 # Card
-The rounded surface everything sits on: Mist by default, 26px corners.
+The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
