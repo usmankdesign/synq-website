@@ -10,6 +10,7 @@
        ... the same cards again with aria-hidden="true", so the loop is seamless ...
      </div>
    </div>
+   review-card--panel: the client's review inside a case card (<figure>, quote first, then the person; no tags).
    Sits on a white section. Hover pauses the marquee; reduced motion stops it and lets the track scroll. */
 @layer components {
 .review-strip{padding:var(--review-strip-padding-top) 0 var(--review-strip-padding-bottom);border-radius:var(--review-strip-radius);background:var(--review-strip-bg);overflow:hidden}
@@ -27,6 +28,8 @@
 .review-card-quote{margin:var(--space-16-20) 0 0;font-weight:var(--font-weight-light);font-size:var(--review-card-quote-size);line-height:var(--line-height-1p5);letter-spacing:var(--letter-spacing-n0p02);color:var(--color-text-primary)}
 .review-card-tags{margin-top:auto;padding-top:var(--space-16-24)}
 @media (max-width:760px){.review-card{width:var(--review-card-width-compact)}}
+.review-card--panel{width:auto;margin:0;gap:var(--space-16-24);padding:var(--space-16-24);border-radius:var(--card-radius-inset)}
+.review-card--panel .review-card-quote{margin:0}
 @media (max-width:620px){.review-strip-head{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.review-strip-track{animation:none;overflow-x:auto;width:auto}}
 }

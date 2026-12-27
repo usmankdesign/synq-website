@@ -7,9 +7,11 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Responsive** two columns (`--service-showcase-columns`) down to 900px; below that the stage hides and each open row shows its own image. Deliverables are two columns down to 480px.
 
+**Wide** `<ServiceShowcase layout="wide">` is the homepage's version: one full-width list on hairlines, with the number and name at heading-3 size and no card or stage. The open row is an image beside the summary, a bulleted list and a text link to the service; below 760px the image sits on top. Data: `src/data/home-services.ts`, which picks six services from `services.json`.
+
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`; wide: `--service-wide-*` (name, number width, image height).
 
 **Accessibility** Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").
 

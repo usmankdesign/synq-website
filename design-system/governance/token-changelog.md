@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.20.0
+**Added, component:** `--service-wide-image-height`, `--service-wide-name-size`, `--service-wide-name-line-height`, `--service-wide-name-letter-spacing`, `--service-wide-number-width`, `--service-wide-number-width-compact`: the wide service list on the homepage.
+
 ## 9.16.0 · 2026-12-27
 
 **Closed scales:** `--space-*`, `--size-*`, `--radius-*`, `--shadow-*`, `--duration-*`, `--opacity-*`, `--line-height-*`, `--letter-spacing-*` hold only the steps listed in `tools/lint_tokens.py`. **Removed:** `--offset-*` (use space), `--shadow-elevation-*` and `--shadow-ring-*` (use `--elevation-*` and `--ring-*`), `--radius-card`, `--measure-2xl`, `--container-md`, and every off-scale step. **Added, semantic:** `--space-heading-gap`, `--space-title-gap`, `--space-content-gap`, `--space-card-gap`, `--ring-*` (12), `--motion-stagger*`, `--motion-loop-*`, `--motion-instant`, `--motion-none`. **Changed:** `--measure-*` in steps of 8ch, `--measure-title-*` in steps of 4ch; all fluid tokens run on a straight line from 320 to 1440px. Old steps moved to the nearest new one.

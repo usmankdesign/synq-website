@@ -431,6 +431,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--effect-hatch` | `repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8))` |
 | `--effect-mask-edge-fade` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)` |
 | `--effect-mask-edge-fade-sm` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)` |
+| `--effect-raised-dark` | `linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))` |
+| `--effect-raised-light` | `linear-gradient(180deg,transparent,var(--color-black-a1))` |
 | `--effect-scrim-bottom` | `linear-gradient(180deg,transparent 50%,var(--color-black-a8))` |
 | `--effect-scrim-bottom-lg` | `linear-gradient(180deg,transparent 45%,var(--color-black-a9))` |
 | `--effect-scrim-bottom-sm` | `linear-gradient(180deg,transparent 55%,var(--color-black-a8))` |
@@ -563,6 +565,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--elevation-hairline` | `0 var(--border-width-thin) 0 var(--color-border-default)` |
 | `--elevation-overlay` | `var(--shadow-2)` |
 | `--elevation-raised` | `var(--shadow-1)` |
+| `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
+| `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
 | `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
 | `--ring-control-active` | `inset 0 0 0 1px var(--color-black)` |
 | `--ring-dot` | `0 0 0 1px var(--color-black)` |
@@ -751,6 +755,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-toggle-clearance` | `var(--size-56)` |
 | `--service-toggle-hover-bg` | `var(--color-surface-muted)` |
 | `--service-trigger-gap` | `var(--space-16-20)` |
+| `--service-wide-image-height` | `var(--size-400-560)` |
+| `--service-wide-name-letter-spacing` | `var(--text-heading-3-letter-spacing)` |
+| `--service-wide-name-line-height` | `var(--text-heading-3-line-height)` |
+| `--service-wide-name-size` | `var(--text-heading-3-size)` |
+| `--service-wide-number-width` | `var(--size-120)` |
+| `--service-wide-number-width-compact` | `var(--size-56)` |
 
 ### Review strip
 
@@ -855,7 +865,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--button-dot-size` | `var(--size-8)` |
 | `--button-gap` | `var(--space-8)` |
 | `--button-height` | `var(--size-48)` |
 | `--button-height-compact` | `var(--size-40)` |

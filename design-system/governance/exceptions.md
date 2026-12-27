@@ -2,6 +2,17 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.20.0 homepage cases and services
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Case cards: dates at the top right, the client's review instead of the number strip | Usman asked for it on 2026-12-27, with a reference picture | Homepage, three case cards |
+| Services: six numbered rows with one image each instead of four rows with three images; the first row is open on load | Usman asked for the same services as DesignMe's homepage on 2026-12-27; wording, images and styling are Synq's own | Homepage, services section and everything below it moves |
+
+## 9.19.0 buttons
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Buttons lose the yellow dot and get a border, a soft fill and a top highlight, so each is 16px narrower | Usman asked for this style on 2026-12-27, with a reference picture | Every page, buttons only |
+
 ## 9.18.0 font
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -175,7 +186,6 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
