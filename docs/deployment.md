@@ -23,6 +23,7 @@ Set as **secrets** in Production (and Preview if previews should deliver too). N
 
 | Name | For |
 |---|---|
+| `FONTS_TOKEN` | **required for production.** A GitHub fine-grained token that can only read `usmankdesign/synq-fonts` (Contents: read). The build uses it to load Messina Sans; see below |
 | `CONTACT_MAIL` | **in use.** A service binding (Settings > Bindings), not a secret: hands each enquiry to the `contact-mail` Worker, which emails the studio inbox. See below |
 | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | email delivery of form leads through Resend (`CONTACT_TO` takes a comma-separated list) |
 | `CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO` | email delivery through Cloudflare Email Service instead of Resend. The token needs only "Email Sending: Edit"; the address in `CONTACT_TO` must be verified in Email Routing; synq.design must be onboarded to Email Sending |
@@ -30,6 +31,14 @@ Set as **secrets** in Production (and Preview if previews should deliver too). N
 | `TURNSTILE_SECRET` | optional bot check with Cloudflare Turnstile |
 
 With none set, `/api/contact` answers 503 and the page shows the email fallback, so no lead is silently lost.
+
+## Fonts
+
+Messina Sans is licensed (Luzi Type web licence) and may not sit in a public repository. The three files live in the private repository `usmankdesign/synq-fonts`, under their original names: `MessinaSans-Light.woff2`, `MessinaSans-Regular.woff2`, `MessinaSans-SemiBold.woff2`. `tools/fonts.mjs` downloads them at the start of each build and checks their hashes.
+
+- If the token is missing or expired, the production build fails and the live site keeps its last version. Make a new token and replace the secret.
+- Previews without the token, CI and other clones use Geist instead.
+- For local work, put the three files in `src/assets/fonts/licensed/` (ignored by git).
 
 ## Contact form email
 

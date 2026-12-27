@@ -9,6 +9,7 @@ import { defineConfig } from 'astro/config';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { loadFonts } from './tools/fonts.mjs';
 
 const SITE = 'https://synq.design';
 const ARTIFACT = process.env.SITE_TARGET === 'artifact';
@@ -18,6 +19,7 @@ const TIERS = [[390, 390], [768, 768], [1024, 1024], [1440, 1440]];
 const synq = () => ({
   name: 'synq',
   hooks: {
+    'astro:config:setup': ({ logger }) => loadFonts(new URL('.', import.meta.url).pathname, logger),   // before Vite resolves css/fonts.css
     'astro:build:done': async ({ dir, logger }) => {
       const out = dir.pathname;
       const root = new URL('.', import.meta.url).pathname;
