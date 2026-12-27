@@ -111,7 +111,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | `project-card.css` | `!important` on the card link hover | Overrides filter state styles |
 | `base.css` | `!important` in the reduced-motion rule | Standard pattern |
 | `pages/home.css` | Hero image pills, slideshow, proof card, comparison table, design-to-code panel and story accordion keep page-level styles (on tokens) | Intentional one-off compositions |
-| Grid proportions on Home | Case card 1.12 : 1, team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
+| Grid proportions on Home | Case card picture 1 : text 1.12, team headline 2.1 : 1, collaboration 1.3 : 1, Why Synq top 0.95 : 1.15, run block 1 : 1.05, written as `fr` ratios | Each composition's proportion is the design; the shared splits are `--grid-split-*` |
 | Literal values | Rotation angles (45°, 90°, 180° for the plus, close and arrow icons; 7° to 20° for the tilted avatar stack) | Icon geometry, not values on a scale. Everything else is a token (`tools/lint_tokens.py`) |
 
 ## 9.2.0 standardisations
@@ -125,6 +125,12 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 |---|---|---|
 | Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
 
+## 9.13.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Homepage case cards: picture 1 : text 1.12 on every card (was 1.12 : 1 on cards with the picture on the left) | Usman asked for the same, wider text panel on all cases | Homepage, work section |
+| Homepage shows three cases; Spintr is named in the "Also" line | Usman's request | Homepage, work section: one card shorter |
+
 ## 9.11.0 content changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -134,9 +140,16 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |
 | Footer addresses replaced by what happens in each place; the Clutch rating is credited to Outcraft | Placeholder addresses; the rating is Outcraft's | Footer, every page |
 
+## 9.10.0 additions
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Work and "More work" cards for Workwize and AI Penguin show real project images; AI Penguin's year reads 2024–2025 | The cards now open full case studies | Work and Compound pages, those two cards only |
+| Homepage links for the two projects read "Read the case study" and open the new pages | The case studies now exist | Homepage, those two links only |
+
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
+| Case study markup | `pages/projects/compound.astro` | Move it onto `<CaseStudy>` once Compound's placeholder details and quote are confirmed |
 | Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |

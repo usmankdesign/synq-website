@@ -1,5 +1,6 @@
 """Serve a built site over HTTP the way Cloudflare Pages does, for the test tools.
 - /work and /work.html both serve work.html; unknown paths get 404.html with status 404.
+- _redirects apply, so /case-compound leads to /projects/compound.
 - POST /api/contact answers 200 JSON, so form flows can be tested without the real function.
 Usage in a tool:  with serve(site) as base: page.goto(f'{base}/work.html')"""
 import contextlib, functools, gzip, http.server, io, json, os, socketserver, threading
@@ -14,6 +15,12 @@ def _rules(directory):
             elif rules and ':' in line: k, v = line.strip().split(':', 1); rules[-1][1].append((k.strip(), v.strip()))
     return rules
 
+def _redirects(directory):
+    """The _redirects file as {from: to}. Old addresses work in tests as they do on Cloudflare."""
+    f = os.path.join(directory, '_redirects')
+    rows = [l.split() for l in open(f) if l.strip() and not l.startswith('#')] if os.path.exists(f) else []
+    return {r[0]: r[1] for r in rows if len(r) > 1}
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def end_headers(self):
@@ -26,6 +33,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if getattr(self, '_gzpending', False): self.send_header('Content-Encoding', 'gzip'); self._gzpending = False
         super().end_headers()
     def send_head(self):
+        asked = self.path.split('?')[0].split('#')[0]
+        to = _redirects(self.directory).get(asked[:-5] if asked.endswith('.html') else asked)
+        if to and to != '/' and to != asked:
+            self.send_response(301); self.send_header('Location', to); self.send_header('Content-Length', '0'); self.end_headers(); return None
         path = self.translate_path(self.path.split('?')[0].split('#')[0])
         if not os.path.exists(path) and os.path.exists(path + '.html'):
             self.path = self.path.split('?')[0] + '.html'
