@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.12.0 · 2026-12-27
+- Positioning: Synq is the design, engineering and growth partner for startups, with design, engineering, growth and AI in sync. Updated in the homepage intro, statement, team eyebrow and FAQ, the footer line, the FAQ page, page titles and descriptions, structured data, the share image and `llms.txt`. The headline and the About page are unchanged.
+
 ## 9.11.0 · 2026-12-27
 - New page `/webflow-to-astro`: when to move and when to stay, what is rebuilt, process, price, questions and sources. Linked from the migrations service and the FAQ; the navigation is unchanged.
 - Placeholder reviews ("Doe" names, "Series X", "00 to 00 employees"), stock portraits beside review names and placeholder addresses removed. Reviews are now three real ones, quoted word for word and credited to Outcraft.
