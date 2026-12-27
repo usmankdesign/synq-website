@@ -23,13 +23,12 @@ $$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
   const reel = byId('reel'), bars = byId('rbars'), cap = byId('rcap'), pp = byId('rpp');
   if (reel && bars && cap && pp) {
     const figs = $$('figure', reel);
-    const CAP = [['Art direction', 'Leadership portrait'], ['Product launch', 'Consumer tech'], ['Product UI', 'Consumer app'], ['Website', 'Startup team'], ['Campaign', 'Outdoor brand']];
     const DUR = 5200;
     let cur = 0, t0 = performance.now(), elapsed = 0, paused = RM;
     figs.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show visual ' + (i + 1));
+      b.setAttribute('aria-label', 'Show ' + (figs[i]?.dataset.title ?? 'slide ' + (i + 1)));
       b.innerHTML = '<i></i>';
       b.addEventListener('click', () => go(i));
       bars.appendChild(b);
@@ -42,8 +41,10 @@ $$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
       fill(bs[cur]!)?.style.removeProperty('--p');
       cur = (i + figs.length) % figs.length;
       figs[cur]?.classList.add('is-active');
-      const [title, sub] = CAP[cur] ?? ['', ''];
-      cap!.innerHTML = '<b>' + title + '</b>' + sub;
+      const { title = '', sub = '' } = figs[cur]?.dataset ?? {};
+      const name = document.createElement('b');
+      name.textContent = title;
+      cap!.replaceChildren(name, sub);
       elapsed = 0;
       bs.forEach((b, k) => fill(b)?.style.setProperty('--p', k < cur ? '100%' : '0%'));
     }

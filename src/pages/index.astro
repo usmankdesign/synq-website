@@ -6,6 +6,7 @@ import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
 import TeamReel from '../components/TeamReel.astro';
 import caseStudies from '../data/case-studies.json';
+import { heroCases } from '../data/hero-cases';
 import { homeServices as services } from '../data/home-services';
 import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
@@ -35,7 +36,7 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
-<link rel="preload" as="image" href="img/portrait-exec.webp" media="(min-width: 1025px)">
+<link rel="preload" as="image" href={heroCases[0].image} media="(min-width: 1025px)">
 <script type="application/ld+json" is:inline>
 {
  "@context":"https://schema.org",
@@ -75,14 +76,10 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <div class="side fadein"><p>The design, engineering and growth partner for fast-growing startups. One senior team, all in sync.</p>
 <div class="btns"><a class="button button--primary" href="intro.html">Book a call</a><a class="button" href="#work">See the work</a></div></div>
 </div>
-<div class="reel fadein" id="reel" aria-roledescription="carousel" aria-label="Selected visuals">
-<figure class="is-active"><img src="img/portrait-exec.webp" alt="Black and white executive portrait" width="1200" height="675"></figure>
-<figure><img src="img/headphones.webp" alt="Product shot of headphones around moss" width="675" height="1200" loading="lazy"></figure>
-<figure><img src="img/phone.webp" alt="Mobile app with a playful mascot" width="1024" height="1024" loading="lazy"></figure>
-<figure><img src="img/team.webp" alt="Two founders reviewing a website together" width="1024" height="1024" loading="lazy"></figure>
-<figure><img src="img/backpack.webp" alt="Outdoor brand campaign photo" width="1200" height="960" loading="lazy"></figure>
+<div class="reel fadein" id="reel" aria-roledescription="carousel" aria-label="Selected client work">
+{heroCases.map((c, i) => <figure class:list={[{ 'is-active': i === 0 }]} data-title={c.title} data-sub={c.sub}><img src={c.image} alt={c.alt} width={c.width} height={c.height} loading={i === 0 ? undefined : 'lazy'}></figure>)}
 
-<div class="cap"><p aria-live="polite" id="rcap"><b>Art direction</b>Leadership portrait</p>
+<div class="cap"><p aria-live="polite" id="rcap"><b>{heroCases[0].title}</b>{heroCases[0].sub}</p>
 <div class="ctl"><div class="bars" id="rbars"></div><button class="pp" type="button" id="rpp" aria-label="Pause slideshow"><svg viewBox="0 0 12 12"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg></button></div></div>
 </div>
 

@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.23.0 · 2026-12-27
+- The homepage hero slideshow shows our real case studies: Compound, AI Penguin, Workwize and Aliando, one slide each, in place of five sample pictures. Design and behaviour are unchanged. Slides live in `src/data/hero-cases.ts`, which the captions, the slide buttons' labels and the desktop preload all read.
+- 9.22.0 is recorded as the approved baseline.
+
 ## 9.22.0 · 2026-12-27
 - One gap between every eyebrow and its heading (16px), and one eyebrow size (14px), on every page. Page rules for paragraphs were overriding both on the case studies and the homepage FAQ, and split headings were pushed down at tablet widths. New check: `tools/rhythm.py` measures them in the browser on every page and fails on any other value.
 - Every pill has a light border: tags, badges, filters, form choices and the labels on black.
