@@ -1,7 +1,7 @@
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
