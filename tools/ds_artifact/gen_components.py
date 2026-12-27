@@ -1,5 +1,5 @@
 """Write components/<Comp>/README.md + preview.html for the Claude design-system artifact.
-Markup is taken from the live pages (work.html, index.html) so previews show the real components.
+Markup is taken from the live pages (projects.html, index.html) so previews show the real components.
 usage: gen_components.py <out> <blobs.json>"""
 import re, os, sys, json
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../..'
@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -48,13 +48,13 @@ Pill-shaped action in four forms: outline (default), solid black, white on dark 
 
 comp('Tag', 'Content', 150, """
 # Tag
-Short, non-interactive label for an industry, a stage or a feature.
+Short, non-interactive label for an industry, a stage or a feature. Every tag has a light one-pixel border inside its edge.
 
-**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). A 16px line icon can sit before the label: `<li class="tag tag--muted"><Icon name="globe" />Website</li>`, as on the case studies.
 
-**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
+**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
@@ -216,27 +216,27 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt` for small spaces, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it that the strip shows, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
 
-**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes).
+**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes, `--review-card-quote-lines`).
 """, '<div style="max-width:100%;overflow:hidden">' + grab(S, r'<div class="review-strip">.*?</article></div></div>') + '</div>')
 
 comp('TeamReel', 'Content', 520, """
 # Team reel
-The team as tall portrait cards in a slow marquee on a black section: photo, name, role and a short note. It is the homepage team strip, now also on the About page.
+The team as one row of tall portrait cards on a black section: photo, name, title and two labels. The row stands still, starts on the heading's left edge and runs off the right edge of the page.
 
-**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). A member without a confirmed name shows the role as the title and no note.
+**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `tags`, `image`). Real team members only.
 
-**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
+**Behaviour** it moves only when someone drags, swipes, scrolls sideways or uses the arrow keys. `src/scripts/lib/drag-scroll.ts` adds mouse dragging with a short glide (none with reduced motion) to any `[data-drag-scroll]` element; touch and trackpads scroll natively.
 
-**Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
-""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
+**Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
+""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal".*?</ul></li></ul></div>').replace(' reelx reveal','') + '</div>')
 
 comp('RowList', 'Content', 420, """
 # Row list
@@ -380,11 +380,11 @@ comp('ProjectCard', 'Content', 520, """
 # ProjectCard
 Card for one case study in the Work grid and under "More work".
 
-**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (image with a white logo chip `.project-card-logo`), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
+**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (the image alone, no logo on it), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
 
 **Behaviour** hover lifts the image and turns the arrow button black; `data-c` holds the filter keys the Work page filter reads.
 
-**The consumer supplies** the image, client logo, category tag, years, title and one result.
+**The consumer supplies** the image, category tag, years, title and one result.
 """, '<ul class="project-list" style="grid-template-columns:minmax(0,420px)">' + grab(W, r'<li class="project-card".*?</li>') + '</ul>')
 
 comp('PageHeader', 'Layout', 300, """
@@ -444,7 +444,7 @@ A11Y = {
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
- 'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
+ 'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',

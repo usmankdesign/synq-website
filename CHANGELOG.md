@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.22.0 · 2026-12-27
+- One gap between every eyebrow and its heading (16px), and one eyebrow size (14px), on every page. Page rules for paragraphs were overriding both on the case studies and the homepage FAQ, and split headings were pushed down at tablet widths. New check: `tools/rhythm.py` measures them in the browser on every page and fails on any other value.
+- Every pill has a light border: tags, badges, filters, form choices and the labels on black.
+- Case studies: the title is the size of a section heading, the service pills are smaller with a line icon each, and Workwize shows its own color image in place of the five swatches.
+- Homepage cases: no logos on the images, client reviews at 16px, more space between the rows.
+- "From teams we've worked with": 16px quotes, four lines at most, always a word-for-word part of the review.
+- Homepage services have their own copy (`src/data/home-services.ts`).
+- The Work page's address is `/projects`; `/work` redirects. Its cards have no logos on the images.
+- The team is the real team from Outcraft, with portraits, titles and labels. The row stands still, starts on the heading's left edge and moves only by drag, swipe, scroll or arrow keys (`src/scripts/lib/drag-scroll.ts`).
+- New pictures in "How startups work with us".
+
 ## 9.21.0 · 2026-12-27
 - Homepage services are back in their approved layout (name, summary and tags, opening to three pictures and a list), now with the six services and pictures from our case studies. `layout="wide"` and the `--service-wide-*` tokens are gone.
 - Reviews are word for word and in full, as published by Outcraft, with the reviewer's own portrait where there is one (`photo` on `<Avatar>`). The review in a homepage case card is semibold.

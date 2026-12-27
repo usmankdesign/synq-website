@@ -232,6 +232,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--space-48-80` | `clamp(48px,38.8563px + 2.8572vw,80px)` |
 | `--space-64-96` | `clamp(64px,54.8563px + 2.8572vw,96px)` |
 | `--space-offscreen` | `-9999px` |
+| `--space-row-gap` | `var(--space-24-40)` |
 
 ### Size: controls and icons to 120px, layout from 240px in steps of 80
 
@@ -569,6 +570,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
 | `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
 | `--ring-control-active` | `inset 0 0 0 1px var(--color-black)` |
+| `--ring-control-inverse` | `inset 0 0 0 1px var(--color-white-a3)` |
 | `--ring-dot` | `0 0 0 1px var(--color-black)` |
 | `--ring-halo` | `0 0 0 4px var(--color-black-a1)` |
 | `--ring-halo-accent` | `0 0 0 4px var(--color-yellow-a3)` |
@@ -775,7 +777,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--review-card-name-size` | `var(--text-heading-6-size)` |
-| `--review-card-quote-size` | `var(--text-lead-size)` |
+| `--review-card-quote-lines` | `4` |
+| `--review-card-quote-size` | `var(--text-body-size)` |
 | `--review-card-width` | `var(--size-320-480)` |
 | `--review-card-width-compact` | `var(--size-320-capped)` |
 
@@ -783,8 +786,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--team-reel-duration` | `var(--motion-loop-marquee-slow)` |
 | `--team-reel-gap` | `var(--space-16-24)` |
+| `--team-reel-inset` | `max(var(--layout-gutter),calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter)))` |
 
 ### Team card
 
@@ -880,11 +883,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tag-height` | `var(--size-32)` |
 | `--tag-height-lg` | `var(--size-40)` |
 | `--tag-height-sm` | `var(--size-24)` |
+| `--tag-icon-size` | `var(--size-16)` |
 | `--tag-list-gap` | `var(--space-8)` |
 | `--tag-padding-x` | `var(--space-8-12)` |
 | `--tag-padding-x-lg` | `var(--space-16)` |
 | `--tag-padding-x-sm` | `var(--space-12)` |
 | `--tag-radius` | `var(--radius-chip)` |
+| `--tag-ring` | `var(--ring-control)` |
 
 ### Badge
 
@@ -894,6 +899,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--badge-height` | `var(--size-24)` |
 | `--badge-padding-x` | `var(--space-8)` |
 | `--badge-radius` | `var(--radius-badge)` |
+| `--badge-ring` | `var(--ring-control)` |
 
 ### Toggle
 

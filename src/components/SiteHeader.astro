@@ -11,7 +11,7 @@ const svc = (id: string) => (home ? { 'data-svc': id } : { 'data-x': id });
 const { current, currentAria = true, bookHref = 'intro.html' } = Astro.props;
 import Button from './Button.astro';
 const nav = [["work", "Work"], ["services", "Services"], ["stories", "Testimonials"], ["why", "Why Synq"], ["how", "Process"], ["faq", "FAQ"], ["contact", "Contact"]];
-const page = (id: string) => (id === 'work' ? (home ? '#work' : 'work.html') : sec(id));
+const page = (id: string) => (id === 'work' ? (home ? '#work' : 'projects.html') : sec(id));
 ---
 <header class="site-header" id="hdr"><div class="container">
 <a class="site-header-logo" href={home ? '#top' : 'index.html'} aria-label="Synq home"><img src="img/synq-black.svg" alt="Synq" width="92" height="28"></a>

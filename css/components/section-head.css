@@ -7,7 +7,7 @@
 .section-head{margin-bottom:var(--section-head-gap)}
 .section-head>p{margin:0;color:var(--color-text-secondary)}
 .section-head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
-.section-head--split>.section-title{grid-column:1/span 7}
+.section-head--split>.section-title{grid-column:1/span 7;align-self:start}
 .section-head--split>p{grid-column:9/span 4}
 .section-head--between{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-16-24)}
 .section-head--between>p{max-width:var(--section-head-lede-width)}

@@ -1,11 +1,10 @@
 ---
-// Team reel: the team as portrait cards in a slow marquee, on a black section. See design-system/components/team-reel.md.
-// Data: src/data/team.json. A member without a confirmed name shows the role as the title.
-// The cards repeat once with aria-hidden so the loop is seamless; screen readers hear each person once.
+// Team reel: the team as one still row of portrait cards on a black section. It starts on the heading's left edge and
+// moves only by drag, swipe, scroll or arrow keys. See design-system/components/team-reel.md. Data: src/data/team.json.
 import data from '../data/team.json';
 import '../../css/components/team-reel.css';
 interface Props { class?: string }
 const { class: extra } = Astro.props;
-const cards = [...data.members.map(m => ({ m, hidden: false })), ...data.members.map(m => ({ m, hidden: true }))];
 ---
-<div class={['team-reel', extra].filter(Boolean).join(' ')} aria-label="The Synq team"><div class="team-reel-track">{cards.map(({ m, hidden }) => <figure class="team-card" aria-hidden={hidden ? 'true' : undefined}><div class="team-card-photo"><img src={m.image} alt="" loading="lazy"></div><figcaption><b>{m.name ?? m.role}</b>{m.name && <span>{m.role}</span>}{m.note && <small>{m.note}</small>}</figcaption></figure>)}</div></div>
+<div class={['team-reel', extra].filter(Boolean).join(' ')} role="region" aria-label="The Synq team" tabindex="0" data-drag-scroll><ul class="team-reel-track">{data.members.map(m => <li class="team-card"><div class="team-card-photo"><img src={m.image} alt="" loading="lazy" draggable="false"></div><div class="team-card-text"><b>{m.name}</b><span>{m.role}</span></div><ul class="tag-list">{m.tags.map(t => <li class="tag tag--inverse">{t}</li>)}</ul></li>)}</ul></div>
+<script>import { dragScroll } from '../scripts/lib/drag-scroll'; document.querySelectorAll<HTMLElement>('[data-drag-scroll]').forEach(dragScroll);</script>

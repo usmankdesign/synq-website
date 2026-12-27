@@ -7,7 +7,8 @@
   5. functional.py       44 behaviour checks
   6. states.py           589 hover and focus states
   7. a11y.py             axe (WCAG 2.2 AA) and focus checks
-  8. seo_audit.py        metadata, structured data, links, sitemap and topics (warnings never block)
+  8. rhythm.py           the rendered gap between every eyebrow and its heading, and the eyebrow's size
+  9. seo_audit.py        metadata, structured data, links, sitemap and topics (warnings never block)
 
 usage: python3 tools/check.py [baseline_ref]   (default: the latest approved-* tag)
 The baseline is checked out to /tmp/basesite (built too when it is an Astro project) and
@@ -38,8 +39,9 @@ if ref is None:
     l = run(sys.executable, 'tools/lint_tokens.py'); print('lint:', l.stdout.strip().splitlines()[-1])
     site = build('.'); print('build: dist/')
     a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout.strip().splitlines()[-1])
+    y = run(sys.executable, 'tools/rhythm.py', site); print('rhythm:', y.stdout.strip().splitlines()[-1])
     q = run(sys.executable, 'tools/seo_audit.py', site); print('search:', q.stdout.strip().splitlines()[-1])
-    ok = l.returncode == 0 and a.returncode == 0 and q.returncode == 0
+    ok = l.returncode == 0 and y.returncode == 0 and a.returncode == 0 and q.returncode == 0
     print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 print(f'baseline: {ref}')
 stamp = '/tmp/basesite/.ref'
@@ -65,6 +67,8 @@ a = run(sys.executable, 'tools/a11y.py', site); print('accessibility:', a.stdout
 if a.returncode: print(a.stdout)
 t = run('npx', 'tsc', '--noEmit', '-p', 'tsconfig.json'); print('types:', 'clean' if t.returncode == 0 else 'errors'); ok &= t.returncode == 0
 if t.returncode: print(t.stdout[-3000:])
+y = run(sys.executable, 'tools/rhythm.py', site); print('rhythm:', y.stdout.strip().splitlines()[-1]); ok &= y.returncode == 0
+if y.returncode: print(y.stdout[-3000:])
 sw = run(sys.executable, 'tools/sweep.py', site, '20'); print('responsive:', sw.stdout.strip().splitlines()[-1]); ok &= sw.returncode == 0
 if sw.returncode: print(sw.stdout[-3000:])
 pf = run(sys.executable, 'tools/perf.py', site); print('performance:', pf.stdout.strip().splitlines()[-1]); ok &= pf.returncode == 0

@@ -45,7 +45,7 @@ Baseline tag for future work: `approved-2.0.0`.
 | Home (`index.html`) | `pages/home.css` | `pages/home.js` | Migrated |
 | Intro (`intro.html`) | `pages/intro.css` | `pages/intro.js` | Migrated |
 | Contact (`contact.html`) | `pages/contact.css` | `pages/contact.js` | Migrated |
-| Work (`work.html`) | `pages/work.css` | `pages/work.js` | Migrated |
+| Work (`projects.html`) | `pages/work.css` | `pages/work.js` | Migrated |
 | Case study (`case-compound.html`) | `pages/case-study.css` | `pages/case-study.js` | Migrated |
 
 ## 1.0.0 (superseded)

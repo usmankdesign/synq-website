@@ -5,11 +5,12 @@ import Page from '../layouts/Page.astro';
 import sharp from 'sharp';
 import Avatar from './Avatar.astro';
 import Cta from './Cta.astro';
+import Icon from './Icon.astro';
 import PageHeader from './PageHeader.astro';
 import ProjectCard from './ProjectCard.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/case-study.css';
-interface Shot { src: string; alt: string; caption?: string }
+interface Shot { src: string; alt: string; caption?: string; whole?: boolean }   // whole: shown uncropped, e.g. a color palette
 interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; tools?: string[]; images?: Shot[][] }   // images: rows; one image is a .fig, two are a .duo
 interface Props { study: {
   slug: string; updated: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
@@ -30,10 +31,13 @@ const ld = {
       keywords: s.services.join(', '), isPartOf: { '@id': 'https://synq.design/#site' }, author: { '@id': 'https://synq.design/#org' }, publisher: { '@id': 'https://synq.design/#org' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://synq.design/work' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://synq.design/projects' },
       { '@type': 'ListItem', position: 3, name: s.client, item: url } ] },
   ],
 };
+// The line icon before each service pill.
+const ICONS: Record<string, string> = { Strategy: 'target', Brand: 'palette', Website: 'globe', Webflow: 'code', SEO: 'search', 'Product design': 'layout', Guidelines: 'book' };
+const icon = (service: string) => { if (!ICONS[service]) throw new Error(`No icon for service: ${service}`); return ICONS[service]; };
 const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figure: r[0] } : { pair: r });
 ---
 <Page current="work" currentAria={false}>
@@ -58,11 +62,11 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 <PageHeader class="csh" labelledby="cs-h">
-<ol class="crumb" aria-label="Breadcrumb"><li><a href="work.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
+<ol class="crumb" aria-label="Breadcrumb"><li><a href="projects.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
 <div class="g">
 <div>
 <h1 class="page-header-title" id="cs-h">{s.title}</h1>
-<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ul class="chp tag-list" aria-label="Services">{s.services.map(x => <li class="tag tag--lg tag--muted">{x}</li>)}</ul></div>
+<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ul class="chp tag-list" aria-label="Services">{s.services.map(x => <li class="tag tag--muted"><Icon name={icon(x)} />{x}</li>)}</ul></div>
 </div>
 <div class="mpn"><dl class="meta">
 {s.details.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -93,9 +97,9 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 {x.swatches && <div class="sw" role="group" aria-label="Brand colors">{x.swatches.map(([name, hex, ink]) => <span style={`background:${hex};color:${ink}`}>{name}<br>{hex.toUpperCase()}</span>)}</div>}
 {x.points && <ul class="pts">{x.points.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ul>}
 {rows(x.images).map(({ figure: f, pair }) => f
-  ? <figure class="fig"><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div>{f.caption && <figcaption>{f.caption}</figcaption>}</figure>
+  ? <figure class:list={['fig', f.whole && 'fig--whole']}><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div>{f.caption && <figcaption>{f.caption}</figcaption>}</figure>
   : <div class="duo">{pair!.map(i => <div class="f"><img src={i.src} alt={i.alt} loading="lazy"></div>)}</div>)}
-{x.tools && <div class="stk" role="group" aria-label="Tools">{x.tools.map(t => <span>{t}</span>)}</div>}
+{x.tools && <div class="stk tag-list" role="group" aria-label="Tools">{x.tools.map(t => <span class="tag tag--lg tag--muted">{t}</span>)}</div>}
 </article>)}
 
 <article class="blk" id="results"><p class="eyebrow">Results</p>
@@ -112,7 +116,7 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 </div></div></section>
 
 <section class="mw" aria-labelledby="mw-h"><div class="container">
-<div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="work.html">See all work</a></div>
+<div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="projects.html">See all work</a></div>
 <ul class="project-list">{s.more.map(i => <ProjectCard project={projects[i]} />)}</ul>
 </div></section>
 <Cta />

@@ -3,8 +3,8 @@
 //   1. copies img/ and llms.txt, and writes resized photos with srcset, sizes, lazy loading and fetch priority
 //      from src/data/image-plan.json (measured by tools/image_plan.py);
 //   2. writes sitemap.xml from the built pages;
-//   3. production (default): rewrites internal links to clean URLs (/work, /#faq), as Cloudflare serves them;
-//      SITE_TARGET=artifact: keeps work.html links and makes asset paths relative, for the Claude artifact.
+//   3. production (default): rewrites internal links to clean URLs (/projects, /#faq), as Cloudflare serves them;
+//      SITE_TARGET=artifact: keeps projects.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

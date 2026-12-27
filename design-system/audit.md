@@ -21,7 +21,7 @@ B was recovered from the snapshot saved immediately before the 24 December redes
 | Home | `index.html` | Hero with image pills, slideshow and proof card · About Synq statement · Selected work · How we help (services) · Testimonials · One senior team · Why Synq · Synq vs the alternatives · How startups work with us · FAQ · CTA |
 | Intro call | `intro.html` | Booking hero with cal.com embed (`usmanqureshi/30min`), trust strip |
 | Contact | `contact.html` | Two-step project enquiry, client quotes, trust strip |
-| Work | `work.html` | Filterable project grid, CTA |
+| Work | `projects.html` | Filterable project grid, CTA |
 | Case study | `case-compound.html` | Compound: overview, details panel, results, testimonial, CTA |
 
 Viewports audited: 1440, 1024, 768, 390 and 320px.

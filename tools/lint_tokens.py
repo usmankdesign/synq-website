@@ -168,7 +168,7 @@ CLOSED = {
     'letter-spacing': ['0', 'n0p01', 'n0p02', 'n0p03', 'n0p04', 'n0p05', 'n0p06'],
     'border-width': ['thin', 'thick'],
 }
-ROLE_TOKENS = {'space': ('section', 'section-footer', 'grid-column-gap', 'heading-gap', 'title-gap', 'content-gap', 'card-gap', 'eyebrow-gap'),
+ROLE_TOKENS = {'space': ('section', 'section-footer', 'grid-column-gap', 'heading-gap', 'title-gap', 'content-gap', 'card-gap', 'row-gap', 'eyebrow-gap'),
                'radius': ('badge', 'chip', 'control', 'control-sm', 'surface', 'surface-sm'), 'opacity': ('disabled',)}
 for n, v in TOK.items():
     for cat, steps in CLOSED.items():

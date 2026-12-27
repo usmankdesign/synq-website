@@ -9,7 +9,8 @@ Use these first: they hold the decisions that repeat across pages.
 | `--space-section` | `clamp(64px,54.8563px + 2.8572vw,96px)` | Top and bottom padding of a page section |
 | `--space-section-footer` | `clamp(64px,54.8563px + 2.8572vw,96px)` | Top padding of the footer |
 | `--space-grid-column-gap` | `clamp(16px,13.7141px + 0.7143vw,24px)` | Gap between grid columns |
-| `--space-eyebrow-gap` | `16px` | Eyebrow to heading |
+| `--space-eyebrow-gap` | `16px` | Eyebrow to heading; `tools/rhythm.py` measures it on every page |
+| `--space-row-gap` | `clamp(24px,19.4282px + 1.4286vw,40px)` | Between full-width rows of cards, such as the homepage cases |
 | `--space-heading-gap` | `clamp(16px,13.7141px + 0.7143vw,24px)` | Heading to the text under it (heading-1 to heading-3) |
 | `--space-title-gap` | `8px` | Card title to its text (heading-5, heading-6) |
 | `--space-content-gap` | `clamp(32px,27.4282px + 1.4286vw,48px)` | Section head to content |

@@ -33,7 +33,7 @@ design-system/          this documentation
 .github/workflows/      CI: the checks on every push
 ```
 
-`npm run build` writes the static site to `dist/` (flat files: `work.html`) and copies `css/`, `js/`, `img/` and `llms.txt` into it. `npm run preview` serves it.
+`npm run build` writes the static site to `dist/` (flat files: `projects.html`) and copies `css/`, `js/`, `img/` and `llms.txt` into it. `npm run preview` serves it.
 
 ## Cascade order
 
@@ -98,7 +98,7 @@ One command runs everything against the latest approved baseline:
 python3 tools/check.py            # or: python3 tools/check.py approved-3.0.0
 ```
 
-It runs, in order: `lint_tokens.py` (system rules), the Astro build, `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `dom_compare.py` (the DOM the browser builds), `functional.py` (44 behaviour checks), `states.py` (589 hover and focus states) `a11y.py` (axe, WCAG 2.2 AA, plus keyboard focus on every control), `tsc` (strict types), `sweep.py` (no overflow at any width from 280 to 1920px) and `perf.py` (page weight and lab Core Web Vitals within `tools/budget.json`). The same checks run on GitHub on every push (`.github/workflows/design-system.yml`). It passes when the lint and accessibility are clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
+It includes `rhythm.py`, which measures every eyebrow on every page in the browser: its size and its gap to the heading, so a page rule cannot override the system unnoticed. It runs, in order: `lint_tokens.py` (system rules), the Astro build, `snap.py` + `diff.py` (5 pages x 5 widths against the baseline), `dom_compare.py` (the DOM the browser builds), `functional.py` (44 behaviour checks), `states.py` (589 hover and focus states) `a11y.py` (axe, WCAG 2.2 AA, plus keyboard focus on every control), `tsc` (strict types), `sweep.py` (no overflow at any width from 280 to 1920px) and `perf.py` (page weight and lab Core Web Vitals within `tools/budget.json`). The same checks run on GitHub on every push (`.github/workflows/design-system.yml`). It passes when the lint and accessibility are clean and behaviour is unchanged; review every screenshot and state difference. When something moved, `python3 tools/layout_diff.py /tmp/basesite . <page> <width>` names the elements that changed size.
 
 `snap.py` captures every animation at its end state and freezes the clock, timers and slideshow, so two runs of the same build match. Requires Python 3 and Playwright with Chromium.
 

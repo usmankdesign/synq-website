@@ -2,6 +2,15 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.22.0 consistency
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Eyebrow gap and size are the same everywhere | Usman, 2026-12-27: "why the gap between heading and eyebrow is not same?" A fix to the system, with a new check | Case studies, homepage FAQ, and split headings between 901 and 1100px |
+| Light border on every pill | Usman's reference picture, 2026-12-27 | Every page with tags, filters or form choices |
+| Case study title at heading 2, smaller service pills with icons, Workwize color image uncropped in place of swatches | Usman, 2026-12-27 | Case studies |
+| Homepage: case cards without logos and 40px apart, 16px reviews, rewritten services, still team row with the real team, new pictures in "How startups work with us" | Usman, 2026-12-27 | Homepage |
+| Work page at `/projects`, cards without logos | Usman, 2026-12-27 | Work page and "More work" |
+
 ## 9.21.0 homepage content
 | Change | Reason | Screenshot diff |
 |---|---|---|

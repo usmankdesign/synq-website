@@ -7,7 +7,7 @@ import TrustStrip from '../components/TrustStrip.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/work.css';
 
-const URL = 'https://synq.design/work';
+const URL = 'https://synq.design/projects';
 // Only published case studies are listed; projects without a page of their own link to the contact form.
 const published = projects.filter(p => p.href.startsWith('projects/'));
 const ld = {
@@ -31,14 +31,14 @@ const ld = {
 <title>Work and case studies | Synq</title>
 <meta name="claude:search" content="Synq work page: case studies for funded fintech, AI and SaaS startups, filterable by industry, with results and a call to start a project.">
 <meta name="description" content="Case studies from Synq: brand, product, websites and code for funded fintech, AI and SaaS startups, from seed to Series B.">
-<link rel="canonical" href="https://synq.design/work">
+<link rel="canonical" href="https://synq.design/projects">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Work and case studies | Synq">
 <meta property="og:description" content="Case studies from Synq: brand, product, websites and code for funded fintech, AI and SaaS startups, from seed to Series B.">
-<meta property="og:url" content="https://synq.design/work">
+<meta property="og:url" content="https://synq.design/projects">
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
