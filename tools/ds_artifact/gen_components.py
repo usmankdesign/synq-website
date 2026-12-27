@@ -15,7 +15,8 @@ def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group
 D = ROOT + '/dist'
 W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
+# Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
 def preview(group, height, body, style='', script='', bg='var(--color-bg-page)', width=None):
     return (f'<!-- @dsCard group="{group}" height={height}' + (f' width={width}' if width else '') + f' -->\n{FONT}\n'
@@ -207,21 +208,19 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Responsive** two columns (`--service-showcase-columns`) down to 900px; below that the stage hides and each open row shows its own image. Deliverables are two columns down to 480px.
 
-**Wide** `<ServiceShowcase layout="wide">` is the homepage's version: one full-width list on hairlines, with the number and name at heading-3 size and no card or stage. The open row is an image beside the summary, a bulleted list and a text link to the service; below 760px the image sits on top. Data: `src/data/home-services.ts`, which picks six services from `services.json`.
-
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`; wide: `--service-wide-*` (name, number width, image height).
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `role`, `company`, `quote`, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt` for small spaces, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
 
-**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first, then the person, no tags.
+**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
 
@@ -272,9 +271,9 @@ Figures or credentials as a definition list: a hairline above each, the value la
 
 comp('Avatar', 'Content', 110, """
 # Avatar
-A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
+A person's own portrait beside their name, or their initials on a grey tile when we have none. Never use a stock photo as a real person's face.
 
-**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 40px, `inverse` on a black card.
+**Markup** `<Avatar initials="MB" photo="img/client-michael-burmi.webp"? size="sm"? inverse? />`. The photo is square, 200px or larger, and cropped to the tile. Default 56px, `sm` 40px, `inverse` on a black card.
 
 **Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
 """, '<div style="display:flex;gap:12px;align-items:center"><span class="avatar" aria-hidden="true">MB</span><span class="avatar avatar--sm" aria-hidden="true">AS</span></div>')

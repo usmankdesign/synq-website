@@ -2,6 +2,14 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.21.0 homepage content
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Services back to the layout approved before 9.20.0, with six services | Usman, 2026-12-27: "I only meant to use the services not their layout" | Homepage, services section |
+| Full reviews with portraits; real project pictures and facts in the case cards, testimonials and "How startups work with us" | Usman asked for actual reviews, client photos and case images on 2026-12-27 | Homepage; portraits also on Contact, Services and the case studies |
+| Testimonial cards are 640px tall on every desktop width, and their quote is body size at 1200px and below | Full reviews need the room | Homepage, testimonials |
+| Below 900px a service's text keeps clear of the plus button | The longer summaries ran under it | Homepage, services |
+
 ## 9.20.0 homepage cases and services
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -186,6 +194,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
+| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 

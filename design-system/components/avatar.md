@@ -1,7 +1,7 @@
 # Avatar
-A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
+A person's own portrait beside their name, or their initials on a grey tile when we have none. Never use a stock photo as a real person's face.
 
-**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 40px, `inverse` on a black card.
+**Markup** `<Avatar initials="MB" photo="img/client-michael-burmi.webp"? size="sm"? inverse? />`. The photo is square, 200px or larger, and cropped to the tile. Default 56px, `sm` 40px, `inverse` on a black card.
 
 **Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
 

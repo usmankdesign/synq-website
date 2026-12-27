@@ -1,21 +1,22 @@
 // The homepage's six services: a selection from src/data/services.json, so the homepage and the Services page say the
-// same thing. Ids keep the homepage's own #svc-* links (top bar, older links) working; `page` is the row on /services.
+// same thing. Ids keep the homepage's own #svc-* links (top bar, older links) working. Images: three from our case
+// studies per service, the first one large.
 import data from './services.json';
 
 const PICKS = [
-  { id: 'svc-engineering', page: 'custom-development', link: 'Explore custom development', image: 'img/workwize-laptop.webp' },
-  { id: 'svc-brand', page: 'brand-identity', link: 'Explore brand identity', image: 'img/aliando-business-cards.webp' },
-  { id: 'svc-websites', page: 'website-design', name: 'Websites', link: 'Explore website design', image: 'img/ai-penguin-homepage.webp' },
-  { id: 'svc-product', page: 'product-design', link: 'Explore product design', image: 'img/compound-app.webp' },
-  { id: 'svc-motion', page: 'motion-design', name: 'Motion and video', link: 'Explore motion design', image: 'img/workwize-ui-scenes.webp' },
-  { id: 'svc-migrations', page: 'website-migrations', link: 'Explore website migrations', image: 'img/workwize-pages.webp' },
+  { id: 'svc-engineering', service: 'custom-development', images: ['img/workwize-laptop.webp', 'img/workwize-web-guidelines.webp', 'img/ai-penguin-spec.webp'] },
+  { id: 'svc-brand', service: 'brand-identity', images: ['img/aliando-business-cards.webp', 'img/ai-penguin-bus-stop.webp', 'img/workwize-t-shirt.webp'] },
+  { id: 'svc-websites', service: 'website-design', name: 'Websites', images: ['img/ai-penguin-mobile.webp', 'img/workwize-tablet.webp', 'img/aliando-cover.webp'] },
+  { id: 'svc-product', service: 'product-design', images: ['img/compound-app.webp', 'img/workwize-ui.webp', 'img/workwize-app-listing.webp'] },
+  { id: 'svc-motion', service: 'motion-design', name: 'Motion and video', images: ['img/aliando-story.webp', 'img/workwize-ui-scenes.webp', 'img/ai-penguin-stories.webp'] },
+  { id: 'svc-migrations', service: 'website-migrations', images: ['img/workwize-pages.webp', 'img/workwize-blog.webp', 'img/workwize-pricing.webp'] },
 ];
 
 export function homeServices() {
   const all = data.practices.flatMap(p => p.services);
-  return PICKS.map(({ id, page, name, link, image }) => {
-    const s = all.find(x => x.id === page);
-    if (!s) throw new Error(`Unknown service: ${page}`);
-    return { id, name: name ?? s.name, summary: s.summary, deliverables: s.deliverables, images: [image], cta: link, href: `services.html#${page}` };
+  return PICKS.map(({ id, service, name, images }) => {
+    const s = all.find(x => x.id === service);
+    if (!s) throw new Error(`Unknown service: ${service}`);
+    return { id, name: name ?? s.name, summary: s.summary, tags: s.tags, deliverables: s.deliverables, images, cta: s.cta };
   });
 }

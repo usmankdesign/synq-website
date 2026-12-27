@@ -16,7 +16,7 @@ interface Props { study: {
   title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
   cover: Shot; stats: { value: string; unit?: string; label: string }[];
   overview: { lead: string; body: string }; sections: Section[];
-  results: { title: string; rows: string[][]; body: string; images?: Shot[][]; quote?: { text: string; name: string; initials: string; role: string } };
+  results: { title: string; rows: string[][]; body: string; images?: Shot[][]; quote?: { text: string; name: string; initials: string; photo?: string; role: string } };
   more: number[] } }
 const { study: s } = Astro.props;
 const cover = await sharp(s.cover.src).metadata();
@@ -106,7 +106,7 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <p>{s.results.body}</p>
 {rows(s.results.images).map(({ figure: f }) => f && <figure class="fig"><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div></figure>)}
 {s.results.quote && <figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{s.results.quote.text}</blockquote>
-<figcaption><Avatar initials={s.results.quote.initials} inverse /><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>}
+<figcaption><Avatar initials={s.results.quote.initials} photo={s.results.quote.photo} inverse /><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>}
 </article>
 </div>
 </div></div></section>

@@ -29,7 +29,7 @@
 .review-card-tags{margin-top:auto;padding-top:var(--space-16-24)}
 @media (max-width:760px){.review-card{width:var(--review-card-width-compact)}}
 .review-card--panel{width:auto;margin:0;gap:var(--space-16-24);padding:var(--space-16-24);border-radius:var(--card-radius-inset)}
-.review-card--panel .review-card-quote{margin:0}
+.review-card--panel .review-card-quote{margin:0;font-weight:var(--font-weight-semibold)}
 @media (max-width:620px){.review-strip-head{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.review-strip-track{animation:none;overflow-x:auto;width:auto}}
 }

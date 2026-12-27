@@ -1,7 +1,10 @@
-/* Avatar: a person's initials on a grey tile, used beside a name when there is no portrait. Never a stock photo.
+/* Avatar: a person's own portrait, or their initials on a grey tile when we have none. Never a stock photo.
+   <span class="avatar" aria-hidden="true"><img src="img/client-..." alt=""></span>
    <span class="avatar" aria-hidden="true">MB</span>   variants: avatar--sm, avatar--inverse */
 @layer components {
 .avatar{display:grid;place-items:center;flex:none;width:var(--avatar-size);height:var(--avatar-size);border-radius:var(--avatar-radius);background:var(--avatar-bg);color:var(--avatar-color);font-size:var(--avatar-font-size);font-weight:var(--font-weight-semibold);line-height:var(--line-height-1)}
+.avatar{overflow:hidden}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .avatar--sm{width:var(--avatar-size-sm);height:var(--avatar-size-sm);border-radius:var(--avatar-radius-sm);font-size:var(--avatar-font-size-sm)}
 .avatar--inverse{background:var(--avatar-inverse-bg);color:var(--avatar-inverse-color)}
 }
