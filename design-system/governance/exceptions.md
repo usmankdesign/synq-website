@@ -2,6 +2,12 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.27.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Every text link has the moving 1px underline in black; the browser underline and the grey "Syncs with" links are gone | One link style (Usman, 28 Dec 2026) | Links only: services, FAQ, policies, contact, intro, Webflow to Astro |
+| "See work" and the case study breadcrumb use the same link; "See work" has no arrow | Same | Homepage hero, case studies: those links only |
+
 ## 9.26.0 image quality, services icons, reviews
 | Change | Reason | Screenshot diff |
 |---|---|---|

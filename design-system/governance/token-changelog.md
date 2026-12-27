@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.27.0
+**Removed, component:** `--service-syncs-link-color`, `--qa-link-color`. **Removed, primitive:** `--underline-offset-4`. Text links use `--color-link` and `--color-link-hover` only.
+
 ## 9.26.0
 **Added, component:** `--icon-tile-*` (11), `--motion-clip-*` (8). **Removed, component:** `--service-dot-*` (4).
 

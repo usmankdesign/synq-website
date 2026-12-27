@@ -107,14 +107,14 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 comp('Link', 'Actions', 90, """
 # Link
-Text links: `.link` for a standalone call to action, `.link-inline` inside a sentence.
+The one text link, standalone or inside a sentence: `<TextLink href>` or class `.link`.
 
-**`.link`** a 1px underline drawn with a background that retracts on hover ("Read the case study", "Read reviews on Clutch"). **`.link-inline`** the native underline, 4px offset ("Privacy policy").
+**Underline** 1px, drawn with a background, always visible at rest; on hover it retracts to the right. It works across lines. Links inside written content (`.prose`, `.accordion-panel`, `.qa-answer`) get the same style without a class.
 
-**Hover** both turn `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
+**Hover** the text turns `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
 
-**Do** keep the label short and literal. **Don't** append arrows, or use `.link` mid-sentence.
-""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link-inline" href="#">Privacy policy</a></p>')
+**Do** keep the label short and literal. **Don't** append arrows, use the browser's underline, or give a link its own colour. Header, footer and "On this page" menus are navigation, not text links. `tools/consistency.py` checks every link on every page.
+""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link" href="#">Privacy policy</a></p>')
 
 comp('SectionHead', 'Layout', 260, """
 # SectionHead
@@ -169,7 +169,7 @@ Questions with their answers always visible, for FAQ pages that people scan and 
 
 **Writing** lead with a one-sentence direct answer that names Synq and the specific number (price, weeks, hours), then the detail. Write the question the way a founder would ask it. Link sources for outside facts.
 
-**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-link-color`, `--qa-list-indent`.
+**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-list-indent`.
 """, '<div class="qa-list"><article class="qa" id="d-cost"><h3 class="qa-question">How much does Synq cost?</h3><div class="qa-answer"><p>Launch Sprints start at $9,500 for two weeks of fixed scope. Website Builds start at $24,000 and take four to six weeks.</p></div></article>'
  '<article class="qa"><h3 class="qa-question">Do we own the code and design files?</h3><div class="qa-answer"><p>Yes. The repository, Figma files, design system and documentation are yours from day one. <a href="#">See the FAQ</a>.</p></div></article></div>')
 
@@ -210,7 +210,7 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-toggle-hover-bg`, `--service-border`.
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
@@ -266,7 +266,7 @@ comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link-inline`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
