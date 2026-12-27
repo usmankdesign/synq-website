@@ -1,5 +1,6 @@
 ---
 import ContactCard from '../components/ContactCard.astro';
+import StatList from '../components/StatList.astro';
 import Avatar from '../components/Avatar.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
@@ -17,7 +18,9 @@ import TrustStrip from '../components/TrustStrip.astro';
 import '../../css/pages/home.css';
 const review = (id: string) => { const r = reviews.reviews.find(x => x.id === id); if (!r) throw new Error(`Unknown review: ${id}`); return r; };
 // project dates come from the case study, so the card and the page never disagree
-const years = (id: string) => { const c = [caseStudies.compound, caseStudies.workwize, caseStudies.aiPenguin].find(x => x.slug === `projects/${id}`); if (!c) throw new Error(`Unknown case study: ${id}`); return c.years.replace(' to ', '–'); };
+const years = (id: string) => { const c = [caseStudies.workwize, caseStudies.aiPenguin, caseStudies.aliando].find(x => x.slug === `projects/${id}`); if (!c) throw new Error(`Unknown case study: ${id}`); return c.years.replace(' to ', '–'); };
+// Aliando has no published review, so its card shows two results from the case study; the 90 days are in the title
+const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.value + (s.unit ?? ''), label: s.label }));
 ---
 <Page home>
 <Fragment slot="head">
@@ -106,14 +109,8 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <!-- ============ Work: asymmetric case grid ============ -->
 <section class="work" id="work" aria-labelledby="wk-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>Case studies</p>
-<div class="hd section-head section-head--between reveal"><h2 class="section-title" id="wk-h">Selected work</h2><p>Programs led by Synq's founder for fintech, AI and SaaS teams, with the results clients reported after launch.</p></div>
+<div class="hd section-head section-head--between reveal"><h2 class="section-title" id="wk-h">Selected work</h2><p>Programs led by Synq's founder for SaaS, AI and cloud teams, with the results clients reported after launch.</p></div>
 <div class="cases">
-<article class="case card card--flush reveal">
-<a class="media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/compound-app.webp" alt="" loading="lazy"></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">3+ year partnership</span></div><span class="yr">{years('compound')}</span></div>
-<div class="tx"><h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, website and design system, then rolled the new brand out globally. Investors grew by 58% within 12 months of the launch, and Forbes and Bloomberg featured the company.</p></div><a class="rd link" href="projects/compound.html">Read the case study</a>
-<div class="out"><ReviewCard review={review('compound')} panel /></div></div>
-</article>
 <article class="case card card--flush reveal">
 <a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/workwize-cover.webp" alt="" loading="lazy"></a>
 <div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">SaaS</span><span class="tag">Series A</span><span class="tag">Full brand system</span></div><span class="yr">{years('workwize')}</span></div>
@@ -125,6 +122,12 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Brand</span><span class="tag">Guidelines</span><span class="tag">Website</span></div><span class="yr">{years('ai-penguin')}</span></div>
 <div class="tx"><h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">One idea, clear thinking applied, became the position, the identity, the guidelines and a website that set this AI consultancy apart from a crowded category.</p></div><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('ai-penguin')} panel /></div></div>
+</article>
+<article class="case card card--flush reveal">
+<a class="media" href="projects/aliando.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/aliando-photo-symbol.webp" alt="" loading="lazy"></a>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Aliando</b><span class="tag tag--soft">Enterprise</span><span class="tag">Brand</span><span class="tag">Guidelines</span></div><span class="yr">{years('aliando')}</span></div>
+<div class="tx"><h3>Two cloud companies, one new brand, ready to launch in 90 days</h3><p class="ds">When Henson Group and myCloudDoor merged into one Microsoft cloud partner, we gave the new company its position, its identity and the guidelines to run it in every region.</p></div><a class="rd link" href="projects/aliando.html">Read the case study</a>
+<div class="out"><StatList panel items={aliandoResults} label="Results" /></div></div>
 </article>
 </div>
 <div class="more reveal"><span>Also Spintr, Artisting, 89transfers, DBtune and ASCA Technologies.</span><a class="button" href="projects.html">See all work</a></div>
@@ -218,9 +221,9 @@ const years = (id: string) => { const c = [caseStudies.compound, caseStudies.wor
 <section class="how" id="how" aria-labelledby="hw-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How startups work with us</p>
 <div class="hd section-head section-head--split reveal"><h2 class="section-title" id="hw-h">Start with one sprint.<span>Or build the whole system.</span></h2><p>Some teams start with a two-week sprint. Others have us build their brand and website, then run it with them as a partner. Most grow from one stage to the next.</p></div>
-<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/ai-penguin-cover.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em class="tag tag--sm">2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/aliando-posters.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em class="tag tag--sm">4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/workwize-stories.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
+<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/workwize-team-at-work.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em class="tag tag--sm">2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/aliando-team-photo.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em class="tag tag--sm">4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/workwize-team.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
 <div class="hcb"><div class="hci"><div class="hcl"><span>03 Run</span><em class="tag tag--sm">Monthly</em></div><h3>Run it with a partner</h3><p>An ongoing senior pod for brand, product and web, with agent workflows your team approves. For example: weekly releases, launch campaigns or a site your team edits with AI.</p></div></div></article></div>
 </div></section>
 <section class="faq" id="faq" aria-labelledby="fq-h"><div class="container grid">

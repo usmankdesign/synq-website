@@ -2,6 +2,7 @@
    below it. Default: display-size values in four columns (two below 900px, one below 480px). --sm: heading-5 values in two columns
    for credentials beside other content.
    <dl class="stat-list [stat-list--sm]"><div class="stat-list-item"><dt class="stat-list-label">Label</dt><dd class="stat-list-value">Value</dd></div></dl>
+   --panel (with --sm): a white panel inside a case card, without the hairlines.
    The label comes first in the markup so it reads "label: value"; the value shows on top. */
 @layer components {
 .stat-list{display:grid;grid-template-columns:var(--stat-list-columns);gap:var(--stat-list-gap);margin:0}
@@ -11,6 +12,8 @@
 .stat-list--sm{grid-template-columns:var(--stat-list-columns-sm);gap:var(--stat-list-gap-sm)}
 .stat-list--sm .stat-list-value{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
 .stat-list--sm .stat-list-item{padding-top:var(--stat-list-padding-top-sm)}
+.stat-list--panel{padding:var(--space-16-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised)}
+.stat-list--panel .stat-list-item{padding-top:0;border-top:0}
 @media (max-width:900px){.stat-list{grid-template-columns:var(--stat-list-columns-sm)}}
 @media (max-width:480px){.stat-list,.stat-list--sm{grid-template-columns:var(--stat-list-columns-stacked)}}
 }

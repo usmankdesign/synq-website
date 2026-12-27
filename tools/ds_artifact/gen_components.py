@@ -264,9 +264,9 @@ The idea behind the name Synq in one picture. Two lanes over the same four stage
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
 
-**Markup** `<StatList items={[{ value, label }]} size? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
 
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))

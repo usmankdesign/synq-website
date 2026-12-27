@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.25.0 · 2026-12-28
+- Homepage case cards are Workwize, AI Penguin and Aliando, in that order; Compound keeps its case study, its place on the Work page and its review. The hero slides follow the same list and order.
+- The Aliando card shows two results from its case study, because there is no published review from Aliando (`<StatList panel>`).
+- "How startups work with us" shows people from our projects: Workwize at work, Aliando's team and the Workwize team.
+- 9.24.0 is recorded as the approved baseline.
+
 ## 9.24.0 · 2026-12-28
 - Pictures inside cards have 16px of space on every side (was 8px): the homepage case cards, the open "How startups work with us" and testimonial cards, and the Work page cards. Text beside or under them keeps its place.
 - Pictures in cards have no border; 9.23.0 had added a hairline.

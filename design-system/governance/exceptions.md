@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.25.0 homepage cases
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Case cards and hero slides: Workwize, AI Penguin, Aliando | Usman asked to remove Compound and set this order | Homepage |
+| Aliando's card shows results where the others show a review | No review from Aliando exists, and none is invented | Homepage |
+| People in the three "How startups work with us" pictures | Usman asked for it | Homepage |
+
 ## 9.24.0 card pictures
 | Change | Reason | Screenshot diff |
 |---|---|---|
