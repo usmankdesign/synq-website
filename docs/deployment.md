@@ -23,12 +23,22 @@ Set as **secrets** in Production (and Preview if previews should deliver too). N
 
 | Name | For |
 |---|---|
+| `CONTACT_MAIL` | **in use.** A service binding (Settings > Bindings), not a secret: hands each enquiry to the `contact-mail` Worker, which emails the studio inbox. See below |
 | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | email delivery of form leads through Resend (`CONTACT_TO` takes a comma-separated list) |
-| `CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO` | email delivery through Cloudflare Email Service instead of Resend. The token needs only "Email Sending Write"; the address in `CONTACT_TO` must be verified in Email Routing; synq.design must be onboarded to Email Sending |
+| `CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO` | email delivery through Cloudflare Email Service instead of Resend. The token needs only "Email Sending: Edit"; the address in `CONTACT_TO` must be verified in Email Routing; synq.design must be onboarded to Email Sending |
 | `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID` | a HubSpot form submission per lead |
 | `TURNSTILE_SECRET` | optional bot check with Cloudflare Turnstile |
 
 With none set, `/api/contact` answers 503 and the page shows the email fallback, so no lead is silently lost.
+
+## Contact form email
+
+`/contact` → `functions/api/contact.ts` (Pages) → service binding `CONTACT_MAIL` → Worker `contact-mail` (`workers/contact-mail/`) → Cloudflare Email Sending → the studio inbox. No key or token is stored.
+
+- Pages Functions can't use an email binding, which is why a Worker sends the message. It has no public address.
+- The Worker's settings are in `workers/contact-mail/wrangler.jsonc`. The recipient, `CONTACT_TO`, is set only in Cloudflare and must be a verified destination address in Email Routing (sending to those is free).
+- Email is sent from `enquiries@forms.synq.design`. The `forms` subdomain has its own SPF, DKIM and DMARC records, so mail for `synq.design` itself is unaffected. Replies go to the person who filled in the form.
+- The Worker isn't deployed by the Pages build. After changing it, deploy it separately.
 
 ## Domain
 
