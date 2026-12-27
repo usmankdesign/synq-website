@@ -1,7 +1,7 @@
 # Tag
 Short, non-interactive label for an industry, a stage or a feature.
 
-**Variants** base (30px, white: on Mist cards), `.tag--sm` (26px, project cards), `.tag--lg` (36px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
 **Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
 

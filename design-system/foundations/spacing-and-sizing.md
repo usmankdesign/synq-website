@@ -1,35 +1,35 @@
 # Spacing and sizing
-Every space is on a 4px grid (2px steps below 16). Spaces that should grow with the screen are **fluid pairs**: `--space-24-32` is 24px on a 390px phone and 32px from 1440px, interpolating in between. Both ends are on the grid.
+The scale was designed first and the pages follow it: 14 steps on a 4px grid (2px only for hairline gaps), and 10 fluid pairs that move between two steps, from a 320px phone to a 1440px screen. The set is closed: `tools/lint_tokens.py` fails on any other step.
 
 ## Rhythm roles
 Use these first: they hold the decisions that repeat across pages.
 
 | Token | Value | Use |
 |---|---|---|
-| `--space-section` | `clamp(56px,6vw,88px)` | Top and bottom padding of a page section |
-| `--space-section-footer` | `clamp(56px,6vw,88px)` | Top padding of the footer |
-| `--space-grid-column-gap` | `clamp(14px,10.67px + 0.926vw,24px)` | Gap between grid columns |
-| `--space-eyebrow-gap` | `clamp(14px,11.33px + 0.463vw,18px)` | Eyebrow to heading |
-| `--section-head-gap` | `clamp(40px,4vw,56px)` | Section head to content |
-| `--page-header-padding-top` | `clamp(40px,4.4vw,64px)` | Above an inner page header |
-| `--page-header-padding-bottom` | `clamp(28px,3vw,44px)` | Below an inner page header |
-| `--layout-gutter` | `clamp(20px,3vw,48px)` | Page side padding |
+| `--space-section` | `clamp(64px,54.8563px + 2.8572vw,96px)` | Top and bottom padding of a page section |
+| `--space-section-footer` | `clamp(64px,54.8563px + 2.8572vw,96px)` | Top padding of the footer |
+| `--space-grid-column-gap` | `clamp(16px,13.7141px + 0.7143vw,24px)` | Gap between grid columns |
+| `--space-eyebrow-gap` | `16px` | Eyebrow to heading |
+| `--space-heading-gap` | `clamp(16px,13.7141px + 0.7143vw,24px)` | Heading to the text under it (heading-1 to heading-3) |
+| `--space-title-gap` | `8px` | Card title to its text (heading-5, heading-6) |
+| `--space-content-gap` | `clamp(32px,27.4282px + 1.4286vw,48px)` | Section head to content |
+| `--space-card-gap` | `clamp(12px,10.8563px + 0.3572vw,16px)` | Between cards in a grid or stack |
+| `--page-header-padding-top` | `clamp(40px,33.1422px + 2.1429vw,64px)` | Above an inner page header |
+| `--page-header-padding-bottom` | `clamp(24px,19.4282px + 1.4286vw,40px)` | Below an inner page header |
+| `--layout-gutter` | `clamp(20px,12.0000px + 2.5000vw,48px)` | Page side padding |
 
 ## Grid steps
-`--space-n44` -44px, `--space-n36` -36px, `--space-n14` -14px, `--space-n10` -10px, `--space-n2` -2px, `--space-0` 0px, `--space-2` 2px, `--space-4` 4px, `--space-6` 6px, `--space-8` 8px, `--space-10` 10px, `--space-12` 12px, `--space-14` 14px, `--space-16` 16px, `--space-18` 18px, `--space-20` 20px, `--space-24` 24px, `--space-28` 28px, `--space-32` 32px, `--space-80` 80px, `--space-88` 88px, `--space-96` 96px.
+`--space-n48` -48px, `--space-n32` -32px, `--space-n12` -12px, `--space-n8` -8px, `--space-n2` -2px, `--space-0` 0px, `--space-2` 2px, `--space-4` 4px, `--space-8` 8px, `--space-12` 12px, `--space-16` 16px, `--space-20` 20px, `--space-24` 24px, `--space-32` 32px, `--space-64` 64px, `--space-80` 80px, `--space-96` 96px.
 
-## Fluid pairs (42)
-Name: `--space-<at 390px>-<from 1440px>`. Prefer a pair already in use; add one only on the grid.
+## Fluid pairs (10)
+Name: `--space-<at 320px>-<from 1440px>`. Do not add pairs; pick the nearest.
 
-`--space-4-8`, `--space-8-10`, `--space-8-12`, `--space-10-14`, `--space-12-16`, `--space-14-18`, `--space-14-20`, `--space-14-24`, `--space-16-20`, `--space-16-24`, `--space-16-40`, `--space-18-24`, `--space-18-28`, `--space-20-24`, `--space-20-28`, `--space-20-32`, `--space-20-36`, `--space-20-56`, `--space-24-28`, `--space-24-32`, `--space-24-36`, `--space-24-40`, `--space-24-44`, `--space-28-32`, `--space-28-36`, `--space-28-40`, `--space-28-44`, `--space-32-48`, `--space-32-56`, `--space-32-72`, `--space-32-88`, `--space-40-48`, `--space-40-56`, `--space-40-64`, `--space-40-72`, `--space-48-72`, `--space-48-80`, `--space-48-88`, `--space-56-88`, `--space-64-104`, `--space-64-120`, `--space-72-112`.
+`--space-8-12`, `--space-12-16`, `--space-16-20`, `--space-16-24`, `--space-24-32`, `--space-24-40`, `--space-32-48`, `--space-40-64`, `--space-48-80`, `--space-64-96`.
 
-## Sizes (43)
-Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. The 4px grid to 64px, 4px steps to 200px, then 10px steps. Fluid sizes follow the pair pattern (`--size-320-460`).
+## Sizes (25)
+Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. Icons 12, 16, 20, 24. Controls 24, 32, 40, 48, 56. Media and layout from 240 in steps of 80. Fluid sizes follow the pair pattern (`--size-320-480`).
 
-`--size-1`, `--size-2`, `--size-4`, `--size-6`, `--size-8`, `--size-10`, `--size-12`, `--size-14`, `--size-16`, `--size-18`, `--size-20`, `--size-22`, `--size-24`, `--size-26`, `--size-28`, `--size-30`, `--size-32`, `--size-36`, `--size-40`, `--size-44`, `--size-48`, `--size-52`, `--size-56`, `--size-60`, `--size-64`, `--size-72`, `--size-76`, `--size-92`, `--size-120`, `--size-240`, `--size-300`, `--size-340`, `--size-380`, `--size-440`, `--size-520`, `--size-560`, `--size-570`, `--size-620`, `--size-640`, `--size-820`, `--size-860`, `--size-880`, `--size-960`.
-
-## Offsets
-Positioning nudges for absolutely placed things (badges, decorative marks): `--offset-n9999`, `--offset-n10`, `--offset-n8`, `--offset-1`, `--offset-2`, `--offset-4`, `--offset-6`, `--offset-12`, `--offset-14`, `--offset-16`, `--offset-18`, `--offset-20`, `--offset-24`, `--offset-64`, `--offset-96`, `--offset-104`, `--offset-24-36`.
+`--size-1`, `--size-2`, `--size-4`, `--size-6`, `--size-8`, `--size-12`, `--size-16`, `--size-20`, `--size-24`, `--size-32`, `--size-40`, `--size-48`, `--size-56`, `--size-64`, `--size-80`, `--size-96`, `--size-120`, `--size-240`, `--size-320`, `--size-400`, `--size-480`, `--size-560`, `--size-640`, `--size-880`, `--size-960`.
 
 ## Rules
 - Space with tokens only; `tools/lint_tokens.py` fails on any px value in a stylesheet.

@@ -47,6 +47,6 @@
 .aside-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:start}
 .aside-split-aside{grid-column:1/span 4}
 .aside-split-main{grid-column:6/span 7}
-@media (min-width:901px){.aside-split-aside{position:sticky;top:var(--offset-96)}}
-@media (max-width:900px){.aside-split-aside,.aside-split-main{grid-column:1/-1}.aside-split-main{margin-top:var(--space-28-32)}}
+@media (min-width:901px){.aside-split-aside{position:sticky;top:var(--space-96)}}
+@media (max-width:900px){.aside-split-aside,.aside-split-main{grid-column:1/-1}.aside-split-main{margin-top:var(--space-24-32)}}
 }

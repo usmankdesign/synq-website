@@ -125,6 +125,13 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 |---|---|---|
 | Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
 
+## 9.16.0 closed scales
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Spacing, sizes, corners, shadows, line heights, motion and text widths move to the nearest step of the new scales | Usman asked for the system to be redone from designed scales and the site to follow it | Every page, every width: a few pixels per element |
+| Small buttons are 40px with 14px text (header, case facts, service panels, comparison table) | One small size instead of four mixes | Header on every page, Services, homepage |
+| The homepage hero keeps 80px above it; other pages keep 64px | It is the only page that opens with a full-width media card | Homepage |
+
 ## 9.15.0 type scale
 | Change | Reason | Screenshot diff |
 |---|---|---|

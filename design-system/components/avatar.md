@@ -1,7 +1,7 @@
 # Avatar
 A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
 
-**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 44px, `inverse` on a black card.
+**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 40px, `inverse` on a black card.
 
 **Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
 

@@ -1,6 +1,5 @@
 @layer components {
-.eyebrow{margin-bottom:var(--space-eyebrow-gap)!important}
-.eyebrow{display:flex;align-items:center;gap:var(--space-10);margin:0 0 var(--space-18-28);font-size:var(--text-caption-size);letter-spacing:var(--letter-spacing-n0p01);color:var(--color-text-secondary)}
+.eyebrow{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-eyebrow-gap);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .eyebrow i{display:none}
 .eyebrow.eyebrow--inverse{color:var(--color-text-inverse-secondary)}
 .eyebrow.eyebrow--inverse i{box-shadow:none}

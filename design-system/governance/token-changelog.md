@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.16.0 · 2026-12-27
+
+**Closed scales:** `--space-*`, `--size-*`, `--radius-*`, `--shadow-*`, `--duration-*`, `--opacity-*`, `--line-height-*`, `--letter-spacing-*` hold only the steps listed in `tools/lint_tokens.py`. **Removed:** `--offset-*` (use space), `--shadow-elevation-*` and `--shadow-ring-*` (use `--elevation-*` and `--ring-*`), `--radius-card`, `--measure-2xl`, `--container-md`, and every off-scale step. **Added, semantic:** `--space-heading-gap`, `--space-title-gap`, `--space-content-gap`, `--space-card-gap`, `--ring-*` (12), `--motion-stagger*`, `--motion-loop-*`, `--motion-instant`, `--motion-none`. **Changed:** `--measure-*` in steps of 8ch, `--measure-title-*` in steps of 4ch; all fluid tokens run on a straight line from 320 to 1440px. Old steps moved to the nearest new one.
+
 ## 9.15.0 · 2026-12-27
 
 **Changed, primitive:** `--font-size-*` is a designed scale of 10 steps (was 36 collected from the pages): 1 to 3 are text in 2px steps, 4 to 10 are headings on a 4px grid. **Added, semantic:** `--text-heading-6-*`. **Changed, semantic:** every `--text-*` role points at one step; heading sizes snap to 4px in `css/components/typography.css`. **Removed:** `--font-size-11` to `-35`, `--font-size-body`, and the roles `display-xl`, `display-sm`, `heading-1-compact`, `heading-1-wide`, `body-lg`, `body-sm`, `label`, `micro`, `button`. Component size tokens point at roles only.

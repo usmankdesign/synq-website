@@ -3,7 +3,7 @@
    Outside the cascade layers because tokens.css is too: a layered rule could not override it. */
 @supports (width:round(1px,1px)){:root{--text-display-size:round(var(--font-size-10),var(--space-4));--text-heading-1-size:round(var(--font-size-9),var(--space-4));--text-heading-2-size:round(var(--font-size-8),var(--space-4));--text-heading-3-size:round(var(--font-size-7),var(--space-4));--text-heading-4-size:round(var(--font-size-6),var(--space-4));--text-heading-5-size:round(var(--font-size-5),var(--space-4))}}
 @layer components {
-.card--highlight{margin:0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-tertiary)}
+.card--highlight{margin:0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary)}
 .section-title{margin:0;font-size:var(--text-heading-2-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing)}
 .section-title span,.text-display span,.text-heading-1 span,.text-heading-2 span{display:block;color:var(--color-text-disabled)}
 /* .headline-inline: the grey second sentence follows on the same line instead of its own ("and AI. All in sync."). */

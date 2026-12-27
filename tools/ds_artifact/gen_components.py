@@ -35,19 +35,19 @@ Pill-shaped action in four forms: outline (default), solid black, white on dark 
 
 **Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
 
-**Tokens** `--button-height` (50px), `--button-padding-x`, `--button-gap`, `--button-radius` (18px), `--text-button-size`; compact: `--button-height-compact`, `--button-radius-compact`.
+**Tokens** `--button-height` (48px), `--button-padding-x`, `--button-gap`, `--button-radius` (16px), `--text-body-size`; `.button--sm`: `--button-height-compact` (40px), `--button-radius-compact` (12px), `--text-caption-size`.
 
 **States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Gold (`--color-accent-strong`); every button shows the black focus ring.
 
 **Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
 """, '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
- '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-card);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
+ '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
 
 comp('Tag', 'Content', 150, """
 # Tag
 Short, non-interactive label for an industry, a stage or a feature.
 
-**Variants** base (30px, white: on Mist cards), `.tag--sm` (26px, project cards), `.tag--lg` (36px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
 **Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
 
@@ -56,7 +56,7 @@ Short, non-interactive label for an industry, a stage or a feature.
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
  '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag tag--sm">Small</span><span class="tag tag--lg tag--muted">Strategy</span><span class="tag tag--pill tag--muted">Positioning</span></div>'
- '<div class="tag-list" style="padding:12px;border-radius:var(--radius-card);background:var(--color-surface-muted)"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span></div>')
+ '<div class="tag-list" style="padding:12px;border-radius:var(--radius-24);background:var(--color-surface-muted)"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span></div>')
 
 comp('Badge', 'Content', 72, """
 # Badge
@@ -64,7 +64,7 @@ Tiny yellow marker that flags something new ("New" in the top bar).
 
 **Markup** `<span class="badge">New</span>`; `.badge--inverse` for a black badge on light rows.
 
-**Tokens** `--badge-height` (22px), `--badge-padding-x`, `--badge-radius` (`--radius-badge`, 8px), `--badge-bg` (`--color-accent`), text `--color-text-on-accent`.
+**Tokens** `--badge-height` (24px), `--badge-padding-x`, `--badge-radius` (`--radius-badge`, 8px), `--badge-bg` (`--color-accent`), text `--color-text-on-accent`.
 
 **Do** use one per view, with one word. **Don't** use it as a status indicator or a counter.
 """, '<div style="display:flex;gap:12px;align-items:center"><span class="badge">New</span><span class="badge badge--inverse">Beta</span></div>')
@@ -75,14 +75,14 @@ Outlined plus that opens a row and turns into a black close (x) while the row is
 
 **Behaviour** the toggle never acts alone: put it inside a `.toggle-host` (the clickable row, which carries `.is-open` and `aria-expanded`). At rest: outline only (`--ring-control`). Host hover: white fill. Host open: black fill, white icon, rotated 45 degrees.
 
-**Markup** `<span class="toggle" aria-hidden="true"><i></i><i></i></span>`; `.toggle--lg` (44px) for service rows, base (32px) for accordions.
+**Markup** `<span class="toggle" aria-hidden="true"><i></i><i></i></span>`; `.toggle--lg` (48px) for service rows, base (32px) for accordions.
 
 **Tokens** `--toggle-size`, `--toggle-size-lg`, `--toggle-radius`, `--toggle-radius-lg`, `--toggle-icon`, `--toggle-bar`.
 
 **Don't** fill the toggle at rest or colour it yellow.
 """, '<div style="display:flex;gap:24px;align-items:center">'
- '<div class="toggle-host demo-row" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--color-surface-muted)"><span>Click me</span><span class="toggle" aria-hidden="true"><i></i><i></i></span></div>'
- '<div class="toggle-host demo-row is-open" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--color-surface-muted)"><span>Open</span><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span></div></div>',
+ '<div class="toggle-host demo-row" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:16px;background:var(--color-surface-muted)"><span>Click me</span><span class="toggle" aria-hidden="true"><i></i><i></i></span></div>'
+ '<div class="toggle-host demo-row is-open" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:16px;background:var(--color-surface-muted)"><span>Open</span><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span></div></div>',
  script=TOGGLE_JS)
 
 comp('Accordion', 'Content', 320, """
@@ -93,7 +93,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **From data** `<AccordionList items={[{ id, q, a }]} />` renders the same markup with an `id` per item, `aria-controls` and a labelled `region` panel; answers may hold paragraphs, lists and links. Used for every FAQ (homepage, FAQ page, services page). Answers stay in the page while closed, so search and AI crawlers read them.\n\n**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item and makes closed panels `inert`; a link to an item's `id` (`/faq#cost`) opens it. The panel height animates with `--motion-slow`. Several items may be open at once.
 
-**Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-heading-6-size`), `--accordion-answer-size`.
+**Tokens** `--accordion-gap`, `--accordion-radius` (16px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-heading-6-size`), `--accordion-answer-size`.
 
 **Do** phrase each trigger as the visitor's question. **Don't** nest accordions or put links in the trigger.
 """, '<div class="accordion-list">'
@@ -208,7 +208,7 @@ A practice's services as an accordion list beside a sticky image stage that foll
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
 **Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
-""", '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-card)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
+""", '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
 comp('ReviewStrip', 'Content', 420, """
@@ -231,7 +231,7 @@ The team as tall portrait cards in a slow marquee on a black section: photo, nam
 **Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
 
 **Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
-""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-card);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
+""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
 
 comp('RowList', 'Content', 420, """
 # Row list
@@ -268,7 +268,7 @@ comp('Avatar', 'Content', 110, """
 # Avatar
 A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
 
-**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 44px, `inverse` on a black card.
+**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 40px, `inverse` on a black card.
 
 **Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
 """, '<div style="display:flex;gap:12px;align-items:center"><span class="avatar" aria-hidden="true">MB</span><span class="avatar avatar--sm" aria-hidden="true">AS</span></div>')
@@ -284,7 +284,7 @@ Short points as hairline rows, usually inside a card. Used for "Where AI helps" 
 
 comp('Card', 'Layout', 200, """
 # Card
-The rounded surface everything sits on: Mist by default, 26px corners.
+The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
@@ -295,7 +295,7 @@ The rounded surface everything sits on: Mist by default, 26px corners.
 **The consumer supplies** the content and its own inner layout.
 """, '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'
  '<article class="card card--inverse"><h3 class="text-heading-5">Fast to launch</h3><p class="text-body" style="margin-top:8px;color:var(--color-text-inverse-secondary)">Most websites go live in four to six weeks.</p></article>'
- '<div style="padding:12px;border-radius:var(--radius-card);background:var(--color-surface-muted)"><article class="card card--raised card--sm"><h3 class="text-heading-5">Raised on Mist</h3></article></div></div>')
+ '<div style="padding:12px;border-radius:var(--radius-24);background:var(--color-surface-muted)"><article class="card card--raised card--sm"><h3 class="text-heading-5">Raised on Mist</h3></article></div></div>')
 
 FORM = grab(C, r'<div class="field"><label for="f-name">.*?</div>') + grab(C, r'<div class="field"><label for="f-email">.*?</div>')
 comp('Field', 'Forms', 230, """
@@ -306,7 +306,7 @@ Label, control and message for a form input, select or textarea.
 
 **States** hover: hairline border; focus: black border, no glow; `.is-invalid` on the field: red border and the error message shows.
 
-**Tokens** fields are 52px high on white (`--color-surface-raised`) inside a Mist card, radius 16px; label `--text-label-size`; error `--color-text-danger`.
+**Tokens** fields are 48px high on white (`--color-surface-raised`) inside a Mist card, radius 16px; label `--text-caption-size`; error `--color-text-danger`.
 
 **Do** write the error as the fix ("Add a valid email."). **Don't** use placeholder text as the label.
 """, '<div class="card" style="max-width:460px">' + FORM.replace('<div class="field"><label for="f-email">', '<div class="field is-invalid"><label for="f-email">') + '</div>', bg='var(--color-bg-page)')
@@ -329,8 +329,8 @@ Plain-text label above a section heading with a small square marker.
 
 **Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
-**Rules** sentence case, never capitals; 13 to 14.5px (`--text-label-size`); 18px to the heading (`--space-eyebrow-gap`, locked).
-""", '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-card);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
+**Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
+""", '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-24);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """
 # TextStyles
@@ -390,10 +390,10 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 
 **Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
 
-**Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (28 to 44px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
+**Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
-""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-lg)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
+""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-md)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
 
 comp('CTA', 'Layout', 420, """
 # CTA
@@ -415,7 +415,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
 A11Y = {
- 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; the `.status-dot` is `aria-hidden`. 48px high (44px compact): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
+ 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; the `.status-dot` is `aria-hidden`. 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
  'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',
  'Toggle': 'Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.',

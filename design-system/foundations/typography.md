@@ -14,16 +14,16 @@ Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-l
 
 | Class | Size | Line height | Tracking | Weight | Use |
 |---|---|---|---|---|---|
-| `.text-display` | 40 to 88px | 0.96 | -0.06em | 400 | Homepage hero, the closing call to action, About h1 |
+| `.text-display` | 40 to 88px | 1 | -0.06em | 400 | Homepage hero, the closing call to action, About h1 |
 | `.text-heading-1` | 32 to 72px | 1 | -0.06em | 400 | Page h1 and the largest figures |
 | `.text-heading-2` | 32 to 60px | 1 | -0.05em | 400 | Every section heading (`.section-title`), on white or black; a `<span>` sets the grey second line |
-| `.text-heading-3` | 28 to 48px | 1.1 | -0.05em | 400 | Headings inside a section: service rows, case study blocks, statement copy, figures |
+| `.text-heading-3` | 28 to 48px | 1.1 | -0.04em | 400 | Headings inside a section: service rows, case study blocks, statement copy, figures |
 | `.text-heading-4` | 24 to 32px | 1.1 | -0.04em | 400 | Large card titles, figures in cards |
 | `.text-heading-5` | 20 to 24px | 1.2 | -0.03em | 400 | Card and row titles |
 | `.text-heading-6` | 20px | 1.2 | -0.03em | 400 | Small card titles, FAQ questions, names |
-| `.text-lead` | 18px | 1.45 | -0.02em | 400 | Ledes, quotes |
-| `.text-body` | 16px | 1.55 | -0.01em | 400 | Default text, descriptions, buttons |
-| `.text-caption` | 14px | 1.35 | -0.01em | 400 | Navigation, eyebrows, labels, tags, meta lines |
+| `.text-lead` | 18px | 1.5 | -0.02em | 400 | Ledes, quotes |
+| `.text-body` | 16px | 1.5 | -0.01em | 400 | Default text, descriptions, buttons |
+| `.text-caption` | 14px | 1.4 | -0.01em | 400 | Navigation, eyebrows, labels, tags, meta lines |
 
 ## Scale
 10 sizes and no others. Text moves in 2px steps (14, 16, 18) and is the same on every screen. Headings sit on a 4px grid: they grow with the screen and snap to a multiple of 4 at every width (`round()` in `css/components/typography.css`; browsers without it get the unsnapped size). Roles point at these; components and pages use roles, and `tools/lint_tokens.py` fails on anything else.
@@ -34,15 +34,15 @@ Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-l
 | `--font-size-2` | 16px | 16px | `16px` |
 | `--font-size-3` | 18px | 18px | `18px` |
 | `--font-size-4` | 20px | 20px | `20px` |
-| `--font-size-5` | 20px | 24px | `clamp(20px,18.86px + 0.357vw,24px)` |
-| `--font-size-6` | 24px | 32px | `clamp(24px,21.71px + 0.714vw,32px)` |
-| `--font-size-7` | 28px | 48px | `clamp(28px,22.29px + 1.786vw,48px)` |
-| `--font-size-8` | 32px | 60px | `clamp(32px,24.00px + 2.500vw,60px)` |
-| `--font-size-9` | 32px | 72px | `clamp(32px,20.57px + 3.571vw,72px)` |
-| `--font-size-10` | 40px | 88px | `clamp(40px,26.29px + 4.286vw,88px)` |
+| `--font-size-5` | 20px | 24px | `clamp(20px,18.8563px + 0.3572vw,24px)` |
+| `--font-size-6` | 24px | 32px | `clamp(24px,21.7141px + 0.7143vw,32px)` |
+| `--font-size-7` | 28px | 48px | `clamp(28px,22.2845px + 1.7858vw,48px)` |
+| `--font-size-8` | 32px | 60px | `clamp(32px,24.0000px + 2.5000vw,60px)` |
+| `--font-size-9` | 32px | 72px | `clamp(32px,20.5704px + 3.5715vw,72px)` |
+| `--font-size-10` | 40px | 88px | `clamp(40px,26.2845px + 4.2858vw,88px)` |
 
 ## Line height and tracking
-Line heights: `--line-height-0p6` 0.6, `--line-height-0p96` 0.96, `--line-height-1` 1, `--line-height-1p1` 1.1, `--line-height-1p2` 1.2, `--line-height-1p35` 1.35, `--line-height-1p45` 1.45, `--line-height-1p55` 1.55.
+Line heights: `--line-height-1` 1, `--line-height-1p1` 1.1, `--line-height-1p2` 1.2, `--line-height-1p4` 1.4, `--line-height-1p5` 1.5.
 
 Tracking: `--letter-spacing-n0p06` -0.06em, `--letter-spacing-n0p05` -0.05em, `--letter-spacing-n0p04` -0.04em, `--letter-spacing-n0p03` -0.03em, `--letter-spacing-n0p02` -0.02em, `--letter-spacing-n0p01` -0.01em, `--letter-spacing-0` 0.
 
@@ -51,16 +51,15 @@ Line length is a token too, so copy wraps the same way on every page. Titles: `-
 
 | Token | Value | Typical use |
 |---|---|---|
-| `--measure-title-xs` | 11ch | Contact h1 |
-| `--measure-title-sm` | 15ch | Case study and Intro h1, block headings |
-| `--measure-title-md` | 18ch | Work h1 |
-| `--measure-title-lg` | 22ch | Card and section headings |
-| `--measure-xs` | 30ch | Short captions, addresses |
-| `--measure-sm` | 36ch | Ledes, quotes, short card copy |
-| `--measure-md` | 40ch | Lead paragraphs |
-| `--measure-lg` | 46ch | Card descriptions, page ledes |
-| `--measure-xl` | 52ch | Centred section ledes |
-| `--measure-2xl` | 62ch | Long-form paragraphs, FAQ answers |
+| `--measure-title-xs` | 12ch | Narrow h1 (Contact) |
+| `--measure-title-sm` | 16ch | Case study and Intro h1 |
+| `--measure-title-md` | 20ch | Work h1, card headings |
+| `--measure-title-lg` | 24ch | Headings inside a section |
+| `--measure-xs` | 32ch | Short captions, addresses |
+| `--measure-sm` | 40ch | Ledes, quotes, short card copy |
+| `--measure-md` | 48ch | Card descriptions, page ledes |
+| `--measure-lg` | 56ch | Centred section ledes |
+| `--measure-xl` | 64ch | Long-form paragraphs, FAQ answers |
 
 ## Rules
 - No all-caps labels and no letter-spaced eyebrows.

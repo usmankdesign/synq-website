@@ -130,25 +130,21 @@ typ = {'fonts': [], 'families': {'sans': '"Geist", ui-sans-serif, system-ui, -ap
 static = lambda v: re.fullmatch(r'-?[\d.]+px|0', resolve(v).strip())
 space = [{'name': k, 'value': resolve(v), 'usage': ''} for k, v in D.items() if re.fullmatch(r'space-\d+', k) and static(v)]
 space.sort(key=lambda t: float(t['value'].rstrip('px') or 0))
-SNOTE = {'space-0': 'No gap.', 'space-2': 'Underline offset of text links.', 'space-4': 'Tight inner gaps (pill padding, icon to text).', 'space-6': 'Gap inside tag lists and between tags.',
- 'space-8': 'Gap between buttons, between accordion items; badge padding.', 'space-10': 'Gap between an icon and its label; small tag padding.', 'space-12': 'Inner padding of compact controls.',
- 'space-14': 'Large tag padding.', 'space-16': 'Base gap; inset of select arrows.', 'space-18': 'Card inner rhythm on small screens.', 'space-20': 'Gaps in card grids on phones.',
- 'space-24': 'Gaps in card grids; card padding on phones.', 'space-28': 'Card padding between phone and desktop.', 'space-32': 'Card padding at desktop.',
- 'space-80': 'Scroll padding under the sticky header.', 'space-88': 'Footer padding at desktop.', 'space-96': 'Section padding at desktop.'}
-for t in space: t['usage'] = SNOTE.get(t['name'], 'Step of the 4px grid.') + ' Fluid pairs such as --space-24-32 (24px on phones to 32px at 1440px) build on these steps.'
+SNOTE = {'space-0': 'No gap.', 'space-2': 'Hairline gaps.', 'space-4': 'Icon to text in a pill.', 'space-8': 'Card title to text; between buttons, tags and list rows.', 'space-12': 'Inner padding of tags and small controls.',
+ 'space-16': 'Eyebrow to heading; card gap at desktop.', 'space-20': 'Button padding.', 'space-24': 'Heading to text; card padding.', 'space-32': 'Large card padding.', 'space-40': 'Page header bottom.', 'space-48': 'Section head to content.',
+ 'space-64': 'Page header top.', 'space-80': 'Scroll padding under the header.', 'space-96': 'Section padding at desktop.'}
+for t in space: t['usage'] = SNOTE.get(t['name'], 'Step of the 4px grid.') + ' Fluid pairs such as --space-24-32 (24px on phones to 32px from 1440px) build on these steps.'
 radius = []
-RN = {'radius-2': 'Toggle bars and hairline ends.', 'radius-4': 'Tiny marks.', 'radius-8': 'Badges and small tags (radius-badge).', 'radius-12': 'Tags, chips and the small toggle (radius-chip).',
- 'radius-14': 'Compact controls and the large toggle (radius-control-sm).', 'radius-16': 'Form fields and the header button.', 'radius-18': 'Buttons, the nav pill and accordion items (radius-control).',
- 'radius-24': 'Large inner panels.', 'radius-card': 'Every card, panel, image and section band (26px). Nested corners use card-radius minus the inset.',
- 'radius-pill': 'Pills, the booking badge, service tags.', 'radius-round': 'Dots, avatars and circular icons.'}
+RN = {'radius-4': 'Bars and tiny marks.', 'radius-8': 'Badges and small tags (radius-badge).', 'radius-12': 'Tags, chips and 40px controls (radius-chip).',
+ 'radius-16': 'Buttons, fields, the navigation, accordion items and media inside a card (radius-control).', 'radius-24': 'Cards, panels and large images (radius-surface).',
+ 'radius-pill': 'Status pills.', 'radius-round': 'Dots, avatars and circular icons.'}
 for k, v in D.items():
     if k.startswith('radius-') and re.fullmatch(r'[\d.]+(px|%)', resolve(v)):
         radius.append({'name': k, 'value': resolve(v), 'usage': RN.get(k, 'Radius step.')})
 radius.sort(key=lambda t: (t['value'].endswith('%'), float(re.sub(r'[^\d.]', '', t['value']))))
 def hexrgba(s): return re.sub(r'\s+', ' ', resolve(s))
 shadow = []
-SHN = {'shadow-elevation-1': 'A 1px hairline under the sticky header.', 'shadow-elevation-2': 'The nav indicator pill and small floating controls.', 'shadow-elevation-3': 'Floating hero proof card.',
- 'shadow-elevation-4': 'Raised previews.', 'shadow-elevation-5': 'Dropdowns and overlays.', 'shadow-elevation-7': 'Large floating media on dark.'}
+SHN = {'shadow-1': 'Raised: the nav indicator and stacked previews.', 'shadow-2': 'Overlay: logo plates on photos.', 'shadow-3': 'Float: the hero proof card and the comparison column.'}
 for k, v in D.items():
     if k.startswith('shadow-') and 'transparent' not in v:
         val = hexrgba(v)
