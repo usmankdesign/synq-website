@@ -172,7 +172,7 @@ la = ['# Layout\n',
       '3. **Content**: cards, lists or a grid template.\n',
       '\nInner pages open with the **page header** component (`.page-header`, `--center`, `--tall`) instead of the homepage hero. See [components/page-header.md](../components/page-header.md).\n',
       '\n## Layering\n', table(['Token', 'Value'], [(code(n), T[n]) for n in names(r'--z-')]),
-      '\n## Intentional compositions\n', 'A few homepage sections keep their own proportions because their layout is the design: the case study card (1.12 : 1), the team headline (2.1 : 1, so "Senior craft raises the ceiling." stays on one line), the collaboration block (1.3 : 1), the Why Synq top row (0.95 : 1.15) and the run block (1 : 1.05). They are listed in [governance/exceptions.md](../governance/exceptions.md). Use a grid token for anything new.\n']
+      '\n## Intentional compositions\n', 'A few homepage sections keep their own proportions because their layout is the design: the team headline (2.1 : 1, so "Senior craft raises the ceiling." stays on one line), the collaboration block (1.3 : 1), the Why Synq top row (0.95 : 1.15) and the run block (1 : 1.05). They are listed in [governance/exceptions.md](../governance/exceptions.md). Use a grid token for anything new.\n']
 write('layout.md', ''.join(la))
 
 # ---------------------------------------------------------------- responsive
