@@ -6,6 +6,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - New page `/webflow-to-astro`: when to move and when to stay, what is rebuilt, process, price, questions and sources. Linked from the migrations service and the FAQ; the navigation is unchanged.
 - Placeholder reviews ("Doe" names, "Series X", "00 to 00 employees"), stock portraits beside review names and placeholder addresses removed. Reviews are now three real ones, quoted word for word and credited to Outcraft.
 - Components: `<Avatar>` (initials) and `<LineList>` added; `<ReviewStrip>` moved off the homepage; `<TeamReel>` shows the role for members without a confirmed name.
+- Fixed: with reduced motion on, the homepage intro text, its buttons and the slideshow stayed invisible.
 - Contact endpoint: can deliver through Cloudflare Email Service (`CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO`).
 
 ## 9.9.1 · 2026-12-26
