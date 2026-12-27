@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.14.0 · 2026-12-27
+- New guide `/guide-ai-website-editing`: how synq.design is run with AI agents (the setup, the checks behind each rule, five mistakes and what a person decides). Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
+- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug; confirmed against that build).
+- `tools/ds_artifact/gen_tokens.py` fails when a component stylesheet is missing from the design system bundle.
+
 ## 9.13.0 · 2026-12-27
 - Homepage work section: three cases (Compound, Workwize, AI Penguin), each opening its case study. The text panel is the wider column on every card; before, only cards with the picture on the right had it. Headings wrap at the same width, so the cards are the same height. Spintr moved to the "Also" line.
 - The Compound picture opens its case study instead of the contact form.
