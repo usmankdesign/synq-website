@@ -6,7 +6,7 @@
 .project-card .project-card-media{position:relative;aspect-ratio:4/3;border-radius:var(--card-radius-inset);overflow:hidden;background:var(--color-surface-placeholder)}
 .project-card .project-card-media img.project-card-image{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--motion-slower) var(--motion-ease)}
 .project-card:hover .project-card-media img.project-card-image{transform:scale(1.04)}
-.project-card .project-card-body{display:flex;flex-direction:column;flex:1;padding:var(--space-16-20) var(--space-12-16) var(--space-12-16)}
+.project-card .project-card-body{display:flex;flex-direction:column;flex:1;padding:var(--space-16-20) var(--space-8) var(--space-8)}
 .project-card .project-card-meta{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap;padding-bottom:var(--space-16);border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .project-card .project-card-meta b{font-weight:var(--font-weight-regular);color:var(--color-text-primary)}
 .project-card .project-card-meta time{margin-left:auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary)}

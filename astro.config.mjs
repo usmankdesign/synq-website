@@ -71,7 +71,13 @@ const synq = () => ({
           }
           result += html.slice(last, m.index) + tag; last = m.index + m[0].length;
         }
-        writeFileSync(join(out, f), result + html.slice(last));
+        let page = result + html.slice(last);
+        // a preloaded photo must name the same candidates as its <img>, or the browser downloads it twice
+        for (const m of page.matchAll(/<link rel="preload" as="image" href="(img\/[^"]+\.webp)"/g)) {
+          const row = rows.find(r => r.src === m[1]);
+          if (row) page = page.replace(m[0], `${m[0]} imagesrcset="${(await variantsFor(m[1])).srcset}" imagesizes="${sizesFor(row.width)}"`);
+        }
+        writeFileSync(join(out, f), page);
       }
 
       // 2. sitemap

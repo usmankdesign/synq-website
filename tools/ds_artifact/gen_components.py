@@ -52,7 +52,7 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 
 **Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). A 16px line icon can sit before the label: `<li class="tag tag--muted"><Icon name="globe" />Website</li>`, as on the case studies.
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
 
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
@@ -218,13 +218,15 @@ comp('ReviewStrip', 'Content', 420, """
 # Review strip
 Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it that the strip shows, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
-**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
+**Client logo** `<ClientLogo>` stands in for the company name, in black, at `--client-logo-height` (`--client-logo-height-stacked` for a two-line logo). Without a logo file the name is text.
 
-**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes, `--review-card-quote-lines`).
+**Behaviour** The track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways. A quote longer than `--review-card-quote-lines` gets a "Read more" button (`src/scripts/lib/review-strip.ts`). It opens the full review, one at a time, and the strip waits until it is closed.
+
+**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes, `--review-card-quote-lines`), `--client-logo-*`.
 """, '<div style="max-width:100%;overflow:hidden">' + grab(S, r'<div class="review-strip">.*?</article></div></div>') + '</div>')
 
 comp('TeamReel', 'Content', 520, """
@@ -293,9 +295,7 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
-**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (8px) on every side, with `--card-radius-inset` corners. A title and the text under it share one width in every sibling card.
-
-**Pictures** `.card-media` on the frame of a picture in a card adds a hairline over its edge, so a light picture keeps its shape on a light card.
+**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (16px) on every side, with `--card-radius-inset` corners and no border. A title and the text under it share one width in every sibling card.
 
 **Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
@@ -447,7 +447,7 @@ A11Y = {
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
- 'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
+ 'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',

@@ -13,7 +13,7 @@ Soft, generous corners and a flat page. Depth comes from Mist panels and white c
 | `--radius-pill` | 999px | Pills |
 | `--radius-round` | 50% | Circles |
 
-Nested corners stay concentric: a picture inside a card is inset by `--card-media-inset` (8px) on every side and has `--card-radius-inset` (24 outside, 16 inside). Radius scale: `--radius-4` 4px, `--radius-8` 8px, `--radius-12` 12px, `--radius-16` 16px, `--radius-24` 24px. Buttons: 16 at 48px high, 12 at 40px high.
+A picture inside a card is inset by `--card-media-inset` (16px) on every side, has `--card-radius-inset` corners (24 outside, 16 inside) and no border. Radius scale: `--radius-4` 4px, `--radius-8` 8px, `--radius-12` 12px, `--radius-16` 16px, `--radius-24` 24px. Buttons: 16 at 48px high, 12 at 40px high.
 
 ## Borders
 | Token | Value |

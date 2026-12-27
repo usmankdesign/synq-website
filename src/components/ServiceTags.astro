@@ -1,0 +1,9 @@
+---
+// The services in a project as pills, each with its solid icon from src/data/service-icons.ts.
+// <ServiceTags items={['Identity', 'Website']} />  tone="muted" on a white surface. The icon is decorative; the label is the text.
+import Icon from './Icon.astro';
+import { serviceIcon } from '../data/service-icons';
+interface Props { items: string[]; tone?: 'default' | 'muted'; class?: string }
+const { items, tone = 'default', class: extra } = Astro.props;
+---
+<ul class:list={['tag-list', extra]} aria-label="Services">{items.map(x => <li class:list={['tag', tone === 'muted' && 'tag--muted']}><Icon name={serviceIcon(x)} />{x}</li>)}</ul>
