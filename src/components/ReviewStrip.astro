@@ -1,12 +1,15 @@
 ---
 // Review strip: client reviews in a marquee on a Mist panel. See design-system/components/review-strip.md.
-// Data: src/data/reviews.json (placeholders until real reviews are confirmed). href: the "Read reviews on Clutch" link.
-// The cards repeat once with aria-hidden so the loop is seamless; screen readers hear each review once.
+// Data: src/data/reviews.json (real, verbatim reviews; the link goes to the profile they belong to).
+// The set repeats until half the track is wider than the page, then the whole track repeats once, so the loop is
+// seamless; copies are aria-hidden, so screen readers hear each review once.
 import data from '../data/reviews.json';
+import Avatar from './Avatar.astro';
 import '../../css/components/review-strip.css';
-interface Props { href?: string; class?: string }
-const { href = 'contact.html', class: extra } = Astro.props;
-const cards = [...data.reviews.map(r => ({ r, hidden: false })), ...data.reviews.map(r => ({ r, hidden: true }))];
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+const copies = 2 * Math.ceil(6 / data.reviews.length);
+const cards = Array.from({ length: copies }, (_, n) => data.reviews.map(r => ({ r, hidden: n > 0 }))).flat();
 ---
-<div class={['review-strip', extra].filter(Boolean).join(' ')}><div class="review-strip-head"><p class="review-strip-title">{data.heading}</p><a class="link" href={href}>Read reviews on <img src="img/logos/clutch.svg" alt="Clutch"></a></div>
-<div class="review-strip-track">{cards.map(({ r, hidden }) => <article class="review-card card card--raised" aria-hidden={hidden ? 'true' : undefined}><div class="review-card-person"><img class="review-card-photo" src={r.image} alt="" loading="lazy"><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role} at <span class="review-card-company"><Fragment set:html={r.logo} />{r.company}</span></small></div></div><p class="review-card-quote">{r.quote}</p><div class="review-card-tags tag-list">{r.tags.map(t => <span class="tag tag--muted">{t}</span>)}</div></article>)}</div></div>
+<div class={['review-strip', extra].filter(Boolean).join(' ')}><div class="review-strip-head"><p class="review-strip-title">{data.heading}</p><a class="link" href={data.source.href} target="_blank" rel="noopener">{data.source.before} <img src="img/logos/clutch.svg" alt="Clutch"></a></div>
+<div class="review-strip-track">{cards.map(({ r, hidden }) => <article class="review-card card card--raised" aria-hidden={hidden ? 'true' : undefined}><div class="review-card-person"><Avatar initials={r.initials} /><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role} at <span class="review-card-company">{r.company}</span></small></div></div><p class="review-card-quote">“{r.quote}”</p><div class="review-card-tags tag-list">{r.tags.map(t => <span class="tag tag--muted">{t}</span>)}</div></article>)}</div></div>

@@ -1,5 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
+import Avatar from '../components/Avatar.astro';
+import reviews from '../data/reviews.json';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import TrustStrip from '../components/TrustStrip.astro';
@@ -45,9 +47,9 @@ const ld = {
 <p class="sub page-header-lede">We'll help you map the right scope, team, timeline and next step.</p>
 <p class="tk">Prefer to talk?</p>
 <div class="bt"><a class="button button--primary" href="intro.html">Book a 30-minute call<span class="status-dot" aria-hidden="true"></span></a><a class="button" href="mailto:hello@synq.design">Email hello@synq.design</a></div>
-<div class="qt card card--sm" aria-roledescription="carousel" aria-label="What founders say"><div class="vw" id="qv"><figure class="is-active" aria-hidden="false"><blockquote>“Synq feels like part of the team, not a vendor. They ship the way an in-house team would, only faster.”</blockquote><figcaption><img src="img/portrait-beanie.webp" alt="" width="44" height="44" loading="lazy"><div><b>Alex Doe</b><span>Head of Brand, Northwind</span></div></figcaption></figure><figure aria-hidden="true"><blockquote>“We got one senior team for design and code. They iterated daily and never needed managing.”</blockquote><figcaption><img src="img/team.webp" alt="" width="44" height="44" loading="lazy"><div><b>Jordan Doe</b><span>Co-founder, Brightpath</span></div></figcaption></figure><figure aria-hidden="true"><blockquote>“The new site went live in four weeks and our demo requests jumped the same month. No handoff gaps at all.”</blockquote><figcaption><img src="img/portrait-exec.webp" alt="" width="44" height="44" loading="lazy"><div><b>Sam Doe</b><span>Founder and CEO, Ledgerly</span></div></figcaption></figure></div>
+<div class="qt card card--sm" aria-roledescription="carousel" aria-label="What clients say"><div class="vw" id="qv">{reviews.reviews.map((r, i) => <figure class={i === 0 ? 'is-active' : undefined} aria-hidden={i === 0 ? 'false' : 'true'}><blockquote>“{r.quote}”</blockquote><figcaption><Avatar initials={r.initials} size="sm" /><div><b>{r.name}</b><span>{r.role}, {r.company}</span></div></figcaption></figure>)}</div>
 <div class="ctl"><div class="dt" id="qd"></div><div class="ar"><button class="ib" type="button" id="qp" aria-label="Previous quote"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 4.5 7l4 4"/></svg></button><button class="ib" type="button" id="qn" aria-label="Next quote"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 3 4 4-4 4"/></svg></button></div></div></div>
-<div class="cl"><img src="img/logos/clutch.svg" alt="Clutch" width="70" height="20"><span class="st" aria-hidden="true"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span><b>5.0</b><span>rated by founders and product leads</span></div>
+<div class="cl"><img src="img/logos/clutch.svg" alt="Clutch" width="70" height="20"><span class="st" aria-hidden="true"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span><b>5.0</b><span>on Clutch for Outcraft, our founder's studio</span></div>
 </div>
 
 <form class="fm" id="fm" data-step="1" action="/api/contact" method="post" novalidate aria-labelledby="fm-h">

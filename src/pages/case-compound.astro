@@ -3,8 +3,11 @@ import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Avatar from '../components/Avatar.astro';
+import reviews from '../data/reviews.json';
 import projects from '../data/projects.json';
 import '../../css/pages/case-study.css';
+const review = reviews.reviews.find(r => r.id === 'compound')!;
 ---
 <Page current="work" currentAria={false}>
 <Fragment slot="head">
@@ -20,7 +23,7 @@ import '../../css/pages/case-study.css';
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Compound Real Estate Bonds case study | Synq">
-<meta property="og:description" content="One senior team for brand, website and product, shipped in production code. Seed to Series B. Fixed pricing, US hours.">
+<meta property="og:description" content="A clearer brand, one Webflow system and an investment calculator for a regulated bond product, with 58% more investors after launch.">
 <meta property="og:url" content="https://synq.design/case-compound">
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,9 +39,6 @@ import '../../css/pages/case-study.css';
 <div class="mpn"><dl class="meta">
 <div><dt>Client</dt><dd>Compound Real Estate Bonds</dd></div>
 <div><dt>Industry</dt><dd>Fintech, real estate investing</dd></div>
-<div><dt>Growth stage</dt><dd>Series X</dd></div>
-<div><dt>Company size</dt><dd>00 to 00 employees</dd></div>
-
 </dl><a class="button button--primary" href="https://www.compoundrealestatebonds.com" target="_blank" rel="noopener">See live website<span class="status-dot" aria-hidden="true"></span></a></div>
 </div>
 </PageHeader>
@@ -102,8 +102,8 @@ import '../../css/pages/case-study.css';
 <div><dt>1</dt><dd>Brand system across the website, product pages and campaigns</dd></div>
 </dl>
 <p>Investor sign-ups grew 58% in the months after launch. Marketing now sees which campaigns bring real leads, and the team publishes new bond pages in Webflow without waiting on design or code.</p>
-<figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>Add the client's quote here: one or two sentences on what changed for the business after working with Synq.</blockquote>
-<figcaption><span class="av" aria-hidden="true">CN</span><div><b>Client name</b><span>Title, Compound Real Estate Bonds</span></div><img src="img/logos/compound.svg" alt="Compound Real Estate Bonds" width="393" height="97"></figcaption></figure>
+<figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{review.quote}</blockquote>
+<figcaption><Avatar initials={review.initials} inverse /><div><b>{review.name}</b><span>{review.role}, {review.company}</span></div><img src="img/logos/compound.svg" alt="Compound Real Estate Bonds" width="393" height="97"></figcaption></figure>
 </article>
 </div>
 </div></div></section>

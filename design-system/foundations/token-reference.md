@@ -812,6 +812,21 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--prose-space` | `var(--space-14-18)` |
 | `--prose-width` | `var(--measure-2xl)` |
 
+### Avatar
+
+| Token | Value |
+|---|---|
+| `--avatar-bg` | `var(--color-surface-placeholder)` |
+| `--avatar-color` | `var(--color-text-primary)` |
+| `--avatar-font-size` | `var(--font-size-3)` |
+| `--avatar-font-size-sm` | `var(--font-size-2)` |
+| `--avatar-inverse-bg` | `var(--color-surface-inverse-raised)` |
+| `--avatar-inverse-color` | `var(--color-text-inverse)` |
+| `--avatar-radius` | `var(--radius-16)` |
+| `--avatar-radius-sm` | `var(--radius-14)` |
+| `--avatar-size` | `var(--size-56)` |
+| `--avatar-size-sm` | `var(--size-44)` |
+
 ### Contact card
 
 | Token | Value |
@@ -911,7 +926,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--review-card-name-size` | `var(--font-size-8)` |
-| `--review-card-photo-size` | `var(--size-56)` |
 | `--review-card-quote-size` | `var(--font-size-6)` |
 | `--review-card-width` | `var(--size-320-460)` |
 | `--review-card-width-compact` | `var(--size-300-capped)` |
@@ -982,6 +996,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-padding-top` | `var(--space-18-28)` |
 | `--stat-list-padding-top-sm` | `var(--space-14-18)` |
 | `--stat-list-value-size` | `var(--text-display-sm-size)` |
+
+### Line list
+
+| Token | Value |
+|---|---|
+| `--line-list-border` | `var(--color-border-default)` |
+| `--line-list-gap` | `var(--space-12)` |
+| `--line-list-inverse-border` | `var(--color-border-inverse-default)` |
+| `--line-list-size` | `var(--text-lead-size)` |
 
 ### Button
 

@@ -1,0 +1,7 @@
+---
+// Line list: short points as hairline rows inside a card. See design-system/components/line-list.md.
+import '../../css/components/line-list.css';
+interface Props { items: string[]; class?: string }
+const { items, class: extra } = Astro.props;
+---
+<ul class={['line-list', extra].filter(Boolean).join(' ')}>{items.map(t => <li>{t}</li>)}</ul>

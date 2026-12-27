@@ -125,6 +125,15 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 |---|---|---|
 | Footer Studio column lists About after Services | The new About page needs a way in; the top navigation is unchanged | Footer only, every page: one more link row in Studio |
 
+## 9.11.0 content changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Homepage review strip removed; the four stories show initials and real reviews, Spintr has no quote | The names were placeholders. Three real reviews are already in the stories, so the strip repeated them | Homepage, testimonials section: shorter by the strip |
+| Contact carousel, services strip and Compound quote show real reviews with initials | Same | Contact, services, Compound: cards only |
+| Compound facts lose "Series X" and "00 to 00 employees" | Placeholders | Compound: two fewer rows |
+| Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |
+| Footer addresses replaced by what happens in each place; the Clutch rating is credited to Outcraft | Placeholder addresses; the rating is Outcraft's | Footer, every page |
+
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
@@ -133,4 +142,4 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-The case study uses placeholders for growth stage ("Series X"), company size ("00 to 00 employees") and the testimonial. Several homepage testimonials use placeholder names ("Taylor Doe", "Alex Doe" and similar). These are content, not design exceptions; replace them when real details are confirmed.
+No placeholder names, reviews or addresses remain. Still to confirm with Usman: names and portraits of the team (the photos beside the roles are stock), a quote from Spintr, Compound's stage, size and dates, and the homepage figures (6, 150+, $500M+).

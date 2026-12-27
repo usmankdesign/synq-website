@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.11.0 · 2026-12-27
+
+**Added, component:** `--avatar-*` (10), `--line-list-*` (4). **Removed:** `--review-card-photo-size`.
+
 ## 9.9.0 · 2026-12-27
 
 **Added, semantic:** `--grid-cols-1`. **Added, component:** `--sync-track-*` (24), `--stat-list-*` (10). **Removed:** `--photo-scatter-*`, `--team-list-*`.

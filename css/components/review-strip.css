@@ -3,8 +3,8 @@
      <div class="review-strip-head"><p class="review-strip-title">More from the teams we work with</p><a class="link">Read reviews on <img alt="Clutch"></a></div>
      <div class="review-strip-track">
        <article class="review-card card card--raised">
-         <div class="review-card-person"><img class="review-card-photo"><div><b class="review-card-name">Name</b>
-           <small class="review-card-role">Role at <span class="review-card-company"><svg/>Company</span></small></div></div>
+         <div class="review-card-person"><span class="avatar">MB</span><div><b class="review-card-name">Name</b>
+           <small class="review-card-role">Role at <span class="review-card-company">Company</span></small></div></div>
          <p class="review-card-quote">Quote</p><div class="review-card-tags tag-list"><span class="tag tag--muted">...</span></div>
        </article>
        ... the same cards again with aria-hidden="true", so the loop is seamless ...
@@ -21,11 +21,9 @@
 .review-strip:hover .review-strip-track{animation-play-state:paused}
 .review-card{flex:none;width:var(--review-card-width);display:flex;flex-direction:column}
 .review-card-person{display:flex;align-items:center;gap:var(--space-12-16)}
-.review-card-photo{width:var(--review-card-photo-size);height:var(--review-card-photo-size);border-radius:var(--radius-round);object-fit:cover;flex:none;background:var(--color-surface-muted)}
 .review-card-name{display:block;font-weight:var(--font-weight-medium);font-size:var(--review-card-name-size);letter-spacing:var(--letter-spacing-n0p04);line-height:var(--line-height-1p1)}
 .review-card-role{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-6);row-gap:var(--space-2);margin-top:var(--space-4);font-size:var(--font-size-2);color:var(--color-text-tertiary);white-space:normal}
 .review-card-company{display:inline-flex;align-items:center;gap:var(--space-6);color:var(--color-text-primary);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-n0p03)}
-.review-card-company svg{width:var(--size-14);height:var(--size-14);flex:none}
 .review-card-quote{margin:var(--space-14-20) 0 0;font-weight:var(--font-weight-light);font-size:var(--review-card-quote-size);line-height:var(--line-height-1p45);letter-spacing:var(--letter-spacing-n0p02);color:var(--color-text-primary)}
 .review-card-tags{margin-top:auto;padding-top:var(--space-18-28)}
 @media (max-width:760px){.review-card{width:var(--review-card-width-compact)}}
