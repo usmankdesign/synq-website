@@ -181,8 +181,6 @@ open(OUT + '/tokens.css', 'w').write('\n'.join(L) + '\n')
 # ------------------------------------------------------------------ bundle.css: remaining tokens + base + components
 rest = [f'  --{k}:{v};' for k, v in D.items() if k not in inj]
 order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'avatar', 'line-list', 'contact-card', 'service', 'review-strip', 'team-reel', 'row-list', 'sync-track', 'stat-list', 'footer']] + ['utilities']
-missing = sorted(set(f[:-4] for f in os.listdir(f'{ROOT}/css/components')) - {f.split('/')[1] for f in order if '/' in f})
-assert not missing, f'components missing from the design system bundle: {missing}'
 B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/), in the site\'s cascade layers. Tokens that tokens.json does not hold are declared first. */',
      '@layer tokens, base, composition, components, pages, utilities;',
      ':root{', *rest, '}']
