@@ -3,14 +3,12 @@
 // Collapsed: number, name and the plus toggle; the whole row opens it. Open: summary, tags, "What we deliver"
 // (deliverables), price or timing, "Syncs with" links and the call to action. On phones the open row also shows
 // its image (the showcase stage carries it on wide screens). headingLevel: default 3.
-// layout="wide" (homepage): large number and name; open, the image stands beside the summary, a bulleted list and a link.
 import Tag from './Tag.astro';
 import Button from './Button.astro';
-import TextLink from './TextLink.astro';
 interface Related { id: string; name: string }
 interface Item { id: string; name: string; summary: string; tags?: string[]; deliverables: string[]; images?: string[]; meta?: string; cta: string; href?: string; more?: { label: string; href: string } }
-interface Props { service: Item; index: number; syncs?: Related[]; headingLevel?: 2 | 3 | 4; layout?: 'default' | 'wide' }
-const { service: s, index, syncs = [], headingLevel = 3, layout = 'default' } = Astro.props;
+interface Props { service: Item; index: number; syncs?: Related[]; headingLevel?: 2 | 3 | 4 }
+const { service: s, index, syncs = [], headingLevel = 3 } = Astro.props;
 const H = `h${headingLevel}`;
 const n = String(index + 1).padStart(2, '0');
 ---
@@ -18,14 +16,7 @@ const n = String(index + 1).padStart(2, '0');
 <H class="service-heading"><button class="service-trigger" type="button" id={`${s.id}-h`} aria-expanded="true" aria-controls={`${s.id}-panel`}><span class="service-number" aria-hidden="true">{n}</span><span class="service-name">{s.name}</span><span class="toggle service-toggle" aria-hidden="true"><i></i><i></i></span></button></H>
 <div class="service-panel" id={`${s.id}-panel`} role="region" aria-labelledby={`${s.id}-h`}>
 <div class="service-panel-inner">
-{layout === 'wide' ? <div class="service-body">
-{s.images && s.images[0] && <img class="service-image" src={s.images[0]} alt="" loading="lazy">}
-<div class="service-content">
-<p class="service-summary">{s.summary}</p>
-<ul class="service-points" aria-label={`What we deliver: ${s.name}`}>{s.deliverables.map(d => <li>{d}</li>)}</ul>
-<TextLink href={s.href ?? 'services.html'}>{s.cta}</TextLink>
-</div>
-</div> : <div class="service-body">
+<div class="service-body">
 <p class="service-summary">{s.summary}</p>
 {s.tags && s.tags.length > 0 && <ul class="tag-list" aria-label="Tools and focus">{s.tags.map(t => <li><Tag pill tone="muted">{t}</Tag></li>)}</ul>}
 {s.images && s.images[0] && <img class="service-image" src={s.images[0]} alt="" loading="lazy">}
@@ -39,7 +30,7 @@ const n = String(index + 1).padStart(2, '0');
 <Button href={s.href ?? 'intro.html'} variant="primary" size="sm">{s.cta}</Button>
 {syncs.length > 0 && <p class="service-syncs">Syncs with {syncs.map((r, i) => <Fragment>{i > 0 && (i === syncs.length - 1 ? ' and ' : ', ')}<a class="link-inline" href={`#${r.id}`}>{r.name}</a></Fragment>)}</p>}
 </div>
-</div>}
+</div>
 </div>
 </div>
 </article>

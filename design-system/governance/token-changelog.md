@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.21.0
+**Removed, component:** `--service-wide-*` (6): the homepage services are back in their own layout.
+
 ## 9.20.0
 **Added, component:** `--service-wide-image-height`, `--service-wide-name-size`, `--service-wide-name-line-height`, `--service-wide-name-letter-spacing`, `--service-wide-number-width`, `--service-wide-number-width-compact`: the wide service list on the homepage.
 

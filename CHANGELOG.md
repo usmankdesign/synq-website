@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.21.0 · 2026-12-27
+- Homepage services are back in their approved layout (name, summary and tags, opening to three pictures and a list), now with the six services and pictures from our case studies. `layout="wide"` and the `--service-wide-*` tokens are gone.
+- Reviews are word for word and in full, as published by Outcraft, with the reviewer's own portrait where there is one (`photo` on `<Avatar>`). The review in a homepage case card is semibold.
+- Homepage case cards, testimonials and "How startups work with us" show real project pictures and facts. The Spintr testimonial, which had no review, is replaced by Nexigence AI.
+- Project dates agree everywhere: Compound 2022 to 2026, Workwize 2024, AI Penguin 2025.
+- 9.18.0 and 9.20.0 are recorded as approved baselines.
+
 ## 9.20.0 · 2026-12-27
 - Homepage case cards show the project's dates at the top right (from the case study data) and the client's own review in place of the number strip.
 - Homepage services are six numbered rows (custom development, brand identity, websites, product design, motion and video, website migrations), the first open. An open row pairs a real project image with a summary, a bulleted list and a link to that service. The names, summaries and lists come from the Services page data.

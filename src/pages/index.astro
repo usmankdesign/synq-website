@@ -5,7 +5,6 @@ import ReviewCard from '../components/ReviewCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
 import TeamReel from '../components/TeamReel.astro';
-import ServiceShowcase from '../components/ServiceShowcase.astro';
 import caseStudies from '../data/case-studies.json';
 import { homeServices } from '../data/home-services';
 import Page from '../layouts/Page.astro';
@@ -112,21 +111,21 @@ const services = homeServices();
 <div class="hd section-head section-head--between reveal"><h2 class="section-title" id="wk-h">Selected work</h2><p>Programs led by Synq's founder for fintech, AI and SaaS teams, with the results clients reported after launch.</p></div>
 <div class="cases">
 <article class="case card card--flush reveal">
-<a class="media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ledgerly.webp" alt="" width="1200" height="800" loading="lazy"><span class="media-logo"><img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></span></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span><span class="tag">Webflow</span></div><span class="yr">{years('compound')}</span></div>
-<h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, product marketing site and design system so a regulated investment product reads as simple, credible and easy to start.</p><a class="rd link" href="projects/compound.html">Read the case study</a>
+<a class="media" href="projects/compound.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/compound-cover.webp" alt="" loading="lazy"><span class="media-logo"><img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></span></a>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Compound Real Estate Bonds</b><span class="tag tag--soft">Fintech</span><span class="tag">3+ year partnership</span></div><span class="yr">{years('compound')}</span></div>
+<h3>A brand system and Webflow build that grew investors by 58%</h3><p class="ds">We rebuilt Compound's identity, website and design system, then rolled the new brand out globally. Investors grew by 58% within 12 months of the launch, and Forbes and Bloomberg featured the company.</p><a class="rd link" href="projects/compound.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('compound')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
-<a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/backpack.webp" alt="" width="1200" height="960" loading="lazy"><span class="media-logo"><img src="img/logos/workwize.svg" alt="Workwize"></span></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">Series A</span><span class="tag">HR tech</span><span class="tag">B2B</span><span class="tag">SaaS</span></div><span class="yr">{years('workwize')}</span></div>
-<h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A sharper position, a new identity and a website and deck system that helped a fast-growing HR tech team tell one story to customers and investors.</p><a class="rd link" href="projects/workwize.html">Read the case study</a>
+<a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/workwize-cover.webp" alt="" loading="lazy"><span class="media-logo"><img src="img/logos/workwize.svg" alt="Workwize"></span></a>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">SaaS</span><span class="tag">Series A</span><span class="tag">Full brand system</span></div><span class="yr">{years('workwize')}</span></div>
+<h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A new position, identity and website for an IT logistics platform that works in more than 100 countries, delivered in 3 months. The Series A followed within 12 months of the launch.</p><a class="rd link" href="projects/workwize.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('workwize')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
-<a class="media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/report.webp" alt="" width="800" height="1200" loading="lazy"><span class="media-logo"><img src="img/logos/aipenguin.svg" alt="AI Penguin"></span></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Consulting</span><span class="tag">Portugal</span></div><span class="yr">{years('ai-penguin')}</span></div>
-<h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">We clarified what AI Penguin sells and to whom, then designed an identity and site that turns curious visitors into qualified conversations.</p><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
+<a class="media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ai-penguin-posters.webp" alt="" loading="lazy"><span class="media-logo"><img src="img/logos/aipenguin.svg" alt="AI Penguin"></span></a>
+<div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Brand</span><span class="tag">Guidelines</span><span class="tag">Website</span></div><span class="yr">{years('ai-penguin')}</span></div>
+<h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">One idea, clear thinking applied, became the position, the identity, the guidelines and a website that set this AI consultancy apart from a crowded category.</p><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('ai-penguin')} panel /></div></div>
 </article>
 </div>
@@ -137,7 +136,9 @@ const services = homeServices();
 <section class="svc" id="services" aria-labelledby="sv-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How we help</p>
 <div class="hd section-head section-head--split reveal"><h2 class="section-title" id="sv-h">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team. Astro and Next.js sites your team can run in Claude, with agent workflows you approve.</p></div>
-<ServiceShowcase services={services} label="Services" layout="wide" />
+<ul class="sl" id="sl">
+{services.map(s => <li class="si toggle-host" id={s.id} tabindex="0" aria-expanded="false"><h3>{s.name}</h3><div><p>{s.summary}</p><ul class="tag-list">{s.tags.map(x => <li class="tag tag--pill">{x}</li>)}</ul></div><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span><div class="sx"><div class="sxo"><div class="sxi"><div class="col" aria-hidden="true">{s.images.map(src => <img src={src} alt="" loading="lazy">)}</div><div class="sxc"><ul class="bl">{s.deliverables.map(d => <li>{d}</li>)}</ul><a class="button button--primary button--sm" href="#contact">{s.cta}</a></div></div></div></div></li>)}
+</ul>
 </div>
 </section>
 
@@ -146,26 +147,26 @@ const services = homeServices();
 <p class="eyebrow reveal"><i aria-hidden="true"></i>Testimonials</p>
 <div class="hd section-head section-head--center reveal"><h2 class="section-title" id="fs-h">Founder success stories</h2><p>What teams raised, launched and grew after projects led by Synq's founder, including at Outcraft.</p></div>
 <div class="acc reveal" id="acc"><article class="sty card card--flush" data-i="1"><button class="tap" type="button" aria-label="Open Compound Real Estate Bonds story" aria-expanded="false"></button>
-<div class="md"><img src="img/ledgerly.webp" alt="" loading="lazy"><div class="cap2"><b>+58%</b><span>Compound Real Estate Bonds</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('compound').initials} /><div><b>{review('compound').name}</b><small>{review('compound').role} at <img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></small></div></div>
+<div class="md"><img src="img/compound-app.webp" alt="" loading="lazy"><div class="cap2"><b>+58%</b><span>Compound Real Estate Bonds</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('compound').initials} photo={review('compound').photo} /><div><b>{review('compound').name}</b><small>{review('compound').role} at <img src="img/logos/compound.svg" alt="Compound Real Estate Bonds"></small></div></div>
 <p class="qt">“{review('compound').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span><span class="tag tag--dot">Landing pages</span></div>
 <div class="big"><b>+58%</b><span>more investors</span></div>
 <div class="ft"><span>Stage</span><em>Fintech</em></div></div></div></article><article class="sty card card--flush" data-i="2"><button class="tap" type="button" aria-label="Open AI Penguin story" aria-expanded="false"></button>
-<div class="md"><img src="img/report.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <img src="img/logos/aipenguin.svg" alt="AI Penguin"></small></div></div>
+<div class="md"><img src="img/ai-penguin-bottle.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} photo={review('ai-penguin').photo} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <img src="img/logos/aipenguin.svg" alt="AI Penguin"></small></div></div>
 <p class="qt">“{review('ai-penguin').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Positioning</span><span class="tag tag--dot">Identity</span><span class="tag tag--dot">Website</span></div>
 <div class="big"><b>+50%</b><span>engagement</span></div>
-<div class="ft"><span>Stage</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Spintr story" aria-expanded="false"></button>
-<div class="md"><img src="img/team.webp" alt="" loading="lazy"><div class="cap2"><b>Identity</b><span>Spintr</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><div><b>Spintr</b><small>Workplace platform, Sweden</small></div></div>
-<p class="qt">A flexible identity and brand visual language that scales from product UI to campaigns without losing its character.</p>
-<p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Brand identity</span><span class="tag tag--dot">Brand visuals</span><span class="tag tag--dot">Guidelines</span></div>
-<div class="big"><b>Identity</b><span>system shipped</span></div>
-<div class="ft"><span>Stage</span><em>SaaS</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
-<div class="md"><img src="img/backpack.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <img src="img/logos/workwize.svg" alt="Workwize"></small></div></div>
+<div class="ft"><span>Stage</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Nexigence AI story" aria-expanded="false"></button>
+<div class="md"><img src="img/nexigence-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+40%</b><span>Nexigence AI</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at {review('nexigence').company}</small></div></div>
+<p class="qt">“{review('nexigence').quote}”</p>
+<p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Branding</span><span class="tag tag--dot">Web design</span><span class="tag tag--dot">Webflow</span></div>
+<div class="big"><b>+40%</b><span>website traffic</span></div>
+<div class="ft"><span>Stage</span><em>AI software</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
+<div class="md"><img src="img/workwize-street-poster.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl">With Synq</span></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} photo={review('workwize').photo} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <img src="img/logos/workwize.svg" alt="Workwize"></small></div></div>
 <p class="qt">“{review('workwize').quote}”</p>
 <p class="mw">Made with Synq</p><div class="chips tag-list"><span class="tag tag--dot tag--dot-accent">Identity</span><span class="tag tag--dot">Website</span><span class="tag tag--dot">Pitch deck</span><span class="tag tag--dot">Investor assets</span></div>
 <div class="big"><b>$13M</b><span>raised</span></div>
@@ -219,9 +220,9 @@ const services = homeServices();
 <section class="how" id="how" aria-labelledby="hw-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How startups work with us</p>
 <div class="hd section-head section-head--split reveal"><h2 class="section-title" id="hw-h">Start with one sprint.<span>Or build the whole system.</span></h2><p>Some teams start with a two-week sprint. Others have us build their brand and website, then run it with them as a partner. Most grow from one stage to the next.</p></div>
-<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/phone.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em>2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/ledgerly.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
-<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em>4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/team.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
+<div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/ai-penguin-homepage.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em>2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/aliando-overview.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
+<div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em>4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/workwize-social-ads.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
 <div class="hcb"><div class="hci"><div class="hcl"><span>03 Run</span><em>Monthly</em></div><h3>Run it with a partner</h3><p>An ongoing senior pod for brand, product and web, with agent workflows your team approves. For example: weekly releases, launch campaigns or a site your team edits with AI.</p></div></div></article></div>
 </div></section>
 <section class="faq" id="faq" aria-labelledby="fq-h"><div class="container grid">
