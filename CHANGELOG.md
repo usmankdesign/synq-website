@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.16.1 · 2026-12-27
+- Homepage work section: picture and text are now equal halves on every case card (the text was the wider side), and case titles set in two lines on desktop.
+
 ## 9.16.0 · 2026-12-27
 - The design system's scales are designed, not collected from the pages. Spacing: 14 steps and 10 fluid pairs on a 4px grid (was 70 values). Sizes: 25 steps and 11 fluid sizes (was 57). Corners: 4, 8, 12, 16, 24 (was 9). Line heights: 5 (was 8). Shadows: 3 levels and named rings (was 22). Motion: every page uses a named role. Text widths in steps of 8 characters.
 - New rhythm roles: `--space-heading-gap`, `--space-title-gap`, `--space-content-gap`, `--space-card-gap`. The same gap follows the same kind of heading on every page.
