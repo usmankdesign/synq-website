@@ -80,8 +80,8 @@ const ld = {
       <Stack>
         <p class="text-body text-tertiary">{count(p.services.length)}</p>
         <h3 class="text-heading-3">{p.name}</h3>
-        <p class="text-body text-secondary">{p.index}</p>
       </Stack>
+      <p class="text-body text-secondary">{p.index}</p>
       <ul class="services-index-list">{p.services.map(s => <li><a class="link" href={`#${s.id}`}>{s.name}</a></li>)}</ul>
     </Stack>
   </Card>

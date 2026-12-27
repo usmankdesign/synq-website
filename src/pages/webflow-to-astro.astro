@@ -72,25 +72,21 @@ const ld = {
 </Section>
 
 <Section tone="muted" id="fit" labelledby="fit-h">
-<Stack gap="xl">
-<div><SectionHead eyebrow={data.fit.eyebrow} title={data.fit.title} titleGrey={data.fit.titleGrey} lede={data.fit.lede} id="fit-h" layout="split" /></div>
+<SectionHead eyebrow={data.fit.eyebrow} title={data.fit.title} titleGrey={data.fit.titleGrey} lede={data.fit.lede} id="fit-h" layout="split" />
 <div class="migration-fit">
 {data.fit.cards.map((c, i) => <Card size="lg" tone={i === 0 ? 'inverse' : 'raised'}><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
 </div>
-</Stack>
 </Section>
 
 <Section id="moves" labelledby="moves-h">
-<Stack gap="xl">
-<div><Eyebrow>{data.moves.eyebrow}</Eyebrow>
-<div class="section-head section-head--split"><h2 class="section-title" id="moves-h">{data.moves.title}<span>{data.moves.titleGrey}</span></h2><p set:html={data.moves.lede} /></div></div>
+<Eyebrow>{data.moves.eyebrow}</Eyebrow>
+<div class="section-head section-head--split"><h2 class="section-title" id="moves-h">{data.moves.title}<span>{data.moves.titleGrey}</span></h2><p set:html={data.moves.lede} /></div>
 <RowList items={data.moves.items} />
-</Stack>
 </Section>
 
 <Section tone="muted" id="process" labelledby="process-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.process.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="process-h">{data.process.title}</h2><p class="text-lead text-secondary">{data.process.intro}</p></Stack></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.process.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="process-h">{data.process.title}</h2><p class="text-body text-secondary">{data.process.intro}</p></Stack></Fragment>
 <RowList items={data.process.items} numbered html />
 </AsideSplit>
 </Section>

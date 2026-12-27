@@ -22,12 +22,12 @@
 .section--muted{background:var(--color-surface-muted)}
 .section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 
-.stack{display:flex;flex-direction:column;gap:var(--stack-gap)}
+.stack{--stack-gap:var(--stack-gap-md);display:flex;flex-direction:column;gap:var(--stack-gap)}
 .stack--sm{--stack-gap:var(--stack-gap-sm)}
 .stack--lg{--stack-gap:var(--stack-gap-lg)}
 .stack--xl{--stack-gap:var(--stack-gap-xl)}
 
-.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap)}
+.cluster{--cluster-gap:var(--cluster-gap-md);display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap)}
 .cluster--lg{--cluster-gap:var(--cluster-gap-lg)}
 .cluster--between{justify-content:space-between}
 .cluster--start{align-items:flex-start}

@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.23.0
+**Added, component:** `--card-media-inset` (space around a picture inside a card). **Renamed:** `--stack-gap` to `--stack-gap-md`, `--cluster-gap` to `--cluster-gap-md` (the plain names are now set by `.stack` and `.cluster` themselves, so nested ones do not inherit). **Removed:** `--card-radius-inner` (use `--card-radius-inset`). **Changed:** `--review-strip-gap` follows `--space-card-gap`.
+
 ## 9.22.0
 **Added, semantic:** `--space-row-gap` (between full-width rows of cards), `--ring-control-inverse` (the light border on black). **Added, component:** `--tag-ring`, `--tag-icon-size`, `--badge-ring`, `--review-card-quote-lines`, `--team-reel-inset`. **Changed, component:** `--review-card-quote-size` is body (was lead). **Removed, component:** `--team-reel-duration`.
 

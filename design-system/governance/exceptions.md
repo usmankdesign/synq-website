@@ -2,6 +2,23 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.23.0 one system for repeated blocks
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Homepage case cards: picture inset 8px on all sides; title and text share one width | Usman asked for both | Homepage |
+| Hero slider shows Compound, AI Penguin, Workwize and Aliando | Usman asked for the real cases | Homepage |
+| Text under section headings 16px, card gaps 16px, head to content 48px, card pictures inset, same line above every numbered list | Usman asked for one system everywhere; siblings differed | Homepage, About, Webflow to Astro, Services, Intro call, case studies |
+
+**Different on purpose** (measured by `tools/consistency.py`, or outside its scope)
+| Where | Why |
+|---|---|
+| Open and closed panels in "How startups work with us" and the stories | They are two states of one card |
+| The two halves of the 80/20 figure; the square inner corners of the joined sync bar | Each is one shape in parts |
+| About's title at display size; the homepage hero | One opening statement each |
+| Reading text in stories and case studies 18px, text under section headings 16px | Long reading and short introductions are different roles |
+| Full-width case rows use the row gap (24 to 40px), not the card gap (16px) | Usman asked for more space between them |
+| Case cards alternate the picture side; legal pages have their own text spacing | Approved layout; long-form text |
+
 ## 9.22.0 consistency
 | Change | Reason | Screenshot diff |
 |---|---|---|

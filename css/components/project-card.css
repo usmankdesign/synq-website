@@ -1,9 +1,9 @@
 @layer components {
 .project-list{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);list-style:none;margin:0;padding:0}
-.project-card{display:flex;flex-direction:column;border-radius:var(--card-radius);background:var(--color-surface-muted);padding:var(--space-8);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
+.project-card{display:flex;flex-direction:column;border-radius:var(--card-radius);background:var(--color-surface-muted);padding:var(--card-media-inset);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
 .project-card[hidden]{display:none}
 .project-card.is-filtered-out{opacity:var(--opacity-0);transform:translateY(var(--motion-distance-sm))}
-.project-card .project-card-media{position:relative;aspect-ratio:4/3;border-radius:var(--card-radius-inner);overflow:hidden;background:var(--color-surface-placeholder)}
+.project-card .project-card-media{position:relative;aspect-ratio:4/3;border-radius:var(--card-radius-inset);overflow:hidden;background:var(--color-surface-placeholder)}
 .project-card .project-card-media img.project-card-image{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--motion-slower) var(--motion-ease)}
 .project-card:hover .project-card-media img.project-card-image{transform:scale(1.04)}
 .project-card .project-card-body{display:flex;flex-direction:column;flex:1;padding:var(--space-16-20) var(--space-12-16) var(--space-12-16)}

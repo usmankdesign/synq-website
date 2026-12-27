@@ -236,7 +236,7 @@ The team as one row of tall portrait cards on a black section: photo, name, titl
 **Behaviour** it moves only when someone drags, swipes, scrolls sideways or uses the arrow keys. `src/scripts/lib/drag-scroll.ts` adds mouse dragging with a short glide (none with reduced motion) to any `[data-drag-scroll]` element; touch and trackpads scroll natively.
 
 **Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
-""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal".*?</ul></li></ul></div>').replace(' reelx reveal','') + '</div>')
+""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reveal".*?</ul></li></ul></div>').replace(' reveal','') + '</div>')
 
 comp('RowList', 'Content', 420, """
 # Row list
@@ -245,7 +245,7 @@ Named points as hairline rows: the name on the left (heading 4), the text on the
 **Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link-inline`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
-""", grab(AB, r'<ol class="row-list row-list--numbered about-start-list">.*?</ol>').replace(' about-start-list',''))
+""", grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
 
 comp('SyncTrack', 'Content', 520, """
 # Sync track
@@ -293,9 +293,11 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
-**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. Images inside a card use `--card-radius-inner` (radius minus the 8px inset) or `--card-radius-inset` (minus 6px).
+**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (8px) on every side, with `--card-radius-inset` corners. A title and the text under it share one width in every sibling card.
 
-**Tokens** `--card-radius`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
+**Pictures** `.card-media` on the frame of a picture in a card adds a hairline over its edge, so a light picture keeps its shape on a light card.
+
+**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
 """, '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'

@@ -28,7 +28,7 @@
 .itr .trust{border-top:0;border-radius:var(--card-radius);background:var(--color-surface-muted)}
 .ex{padding:var(--space-section) 0}
 .ex h2{margin:0 auto;max-width:var(--measure-title-sm);font-weight:var(--font-weight-regular);font-size:var(--text-heading-2-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing)}
-.ex .cs{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12-16)}
+.ex .cs{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap)}
 .ex .c{display:flex;flex-direction:column;min-height:var(--size-240-280)}
 .ex .c .ic{display:grid;place-items:center;width:var(--size-48);height:var(--size-48);border-radius:var(--radius-16);background:var(--color-surface-raised)}
 .ex .c .ic svg{width:var(--size-20);height:var(--size-20)}

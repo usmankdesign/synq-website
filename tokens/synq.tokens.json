@@ -4257,17 +4257,6 @@
   }
  },
  "cluster": {
-  "gap": {
-   "$value": "{space.8}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--space-8)",
-     "name": "--cluster-gap"
-    }
-   }
-  },
   "gap-lg": {
    "$value": "{space.12-16}",
    "$type": "dimension",
@@ -4276,6 +4265,17 @@
      "layer": "semantic",
      "css": "var(--space-12-16)",
      "name": "--cluster-gap-lg"
+    }
+   }
+  },
+  "gap-md": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-8)",
+     "name": "--cluster-gap-md"
     }
    }
   }
@@ -4412,17 +4412,6 @@
   }
  },
  "stack": {
-  "gap": {
-   "$value": "{space.16}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--space-16)",
-     "name": "--stack-gap"
-    }
-   }
-  },
   "gap-lg": {
    "$value": "{space.16-24}",
    "$type": "dimension",
@@ -4431,6 +4420,17 @@
      "layer": "semantic",
      "css": "var(--space-16-24)",
      "name": "--stack-gap-lg"
+    }
+   }
+  },
+  "gap-md": {
+   "$value": "{space.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-16)",
+     "name": "--stack-gap-md"
     }
    }
   },
@@ -6090,12 +6090,11 @@
    }
   },
   "strip-gap": {
-   "$value": "{space.12}",
-   "$type": "dimension",
+   "$value": "{space.card-gap}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-12)",
+     "css": "var(--space-card-gap)",
      "name": "--review-strip-gap"
     }
    }
@@ -7029,6 +7028,17 @@
   }
  },
  "card": {
+  "media-inset": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-8)",
+     "name": "--card-media-inset"
+    }
+   }
+  },
   "padding": {
    "$value": "{space.24-32}",
    "$type": "dimension",
@@ -7073,22 +7083,12 @@
     }
    }
   },
-  "radius-inner": {
-   "$value": "calc(var(--card-radius) - var(--space-8))",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "calc(var(--card-radius) - var(--space-8))",
-     "name": "--card-radius-inner"
-    }
-   }
-  },
   "radius-inset": {
-   "$value": "calc(var(--card-radius) - var(--space-8))",
+   "$value": "calc(var(--card-radius) - var(--card-media-inset))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "calc(var(--card-radius) - var(--space-8))",
+     "css": "calc(var(--card-radius) - var(--card-media-inset))",
      "name": "--card-radius-inset"
     }
    }
