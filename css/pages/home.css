@@ -157,6 +157,7 @@
 @media (prefers-reduced-motion:reduce){.hc,.hcb,.hci>*,.vt{transition:none}}
 .fs{padding:var(--space-section) 0}
 .fs>.container>.eyebrow{justify-content:center;text-align:center}
+.stories-reviews{margin-top:var(--space-16-24)}
 .acc{display:flex;gap:var(--space-8-12);height:var(--size-480-640)}
 .sty{position:relative;flex:0 0 var(--size-120-160);display:flex;transition:flex-grow var(--motion-slower) var(--ease-custom-0),flex-basis var(--motion-slower) var(--ease-custom-0);will-change:flex-grow}
 .sty.is-active{flex:1 1 0}

@@ -155,7 +155,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## 9.11.0 content changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| Homepage review strip removed; the four stories show initials and real reviews, Spintr has no quote | The names were placeholders. Three real reviews are already in the stories, so the strip repeated them | Homepage, testimonials section: shorter by the strip |
+| Homepage stories show initials and real reviews, Spintr has no quote. The review strip was removed in 9.11.0 and restored in 9.16.1 with six real reviews (initials in place of the stock portraits) | The names were placeholders; Usman wants the strip on the homepage (27 Dec 2026) | Homepage, testimonials section |
 | Contact carousel, services strip and Compound quote show real reviews with initials | Same | Contact, services, Compound: cards only |
 | Compound facts lose "Series X" and "00 to 00 employees" | Placeholders | Compound: two fewer rows |
 | Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |
