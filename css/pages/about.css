@@ -17,6 +17,6 @@
 .about-ai{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-12-16);margin-top:var(--space-32-48)}
 .about-ai-card{height:100%;box-sizing:border-box}
 .about-place-text{margin:var(--space-16-24) 0 0;max-width:var(--measure-lg)}
-@media (max-width:900px){.about-founder{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:900px){.about-place .aside-split-main{margin-top:0}.about-founder{grid-template-columns:var(--grid-cols-1)}}
 @media (max-width:760px){.about-ai{grid-template-columns:var(--grid-cols-1)}}
 }

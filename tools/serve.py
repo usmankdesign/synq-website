@@ -1,8 +1,8 @@
 """Serve a built site over HTTP the way Cloudflare Pages does, for the test tools.
-- /work and /work.html both serve work.html; unknown paths get 404.html with status 404.
+- /projects and /projects.html both serve projects.html, even beside a projects/ folder; unknown paths get 404.html with status 404.
 - _redirects apply, so /case-compound leads to /projects/compound.
 - POST /api/contact answers 200 JSON, so form flows can be tested without the real function.
-Usage in a tool:  with serve(site) as base: page.goto(f'{base}/work.html')"""
+Usage in a tool:  with serve(site) as base: page.goto(f'{base}/projects.html')"""
 import contextlib, functools, gzip, http.server, io, json, os, socketserver, threading
 
 def _rules(directory):
@@ -38,7 +38,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if to and to != '/' and to != asked:
             self.send_response(301); self.send_header('Location', to); self.send_header('Content-Length', '0'); self.end_headers(); return None
         path = self.translate_path(self.path.split('?')[0].split('#')[0])
-        if not os.path.exists(path) and os.path.exists(path + '.html'):
+        if (not os.path.exists(path) or os.path.isdir(path)) and not path.endswith('/') and os.path.exists(path + '.html'):
             self.path = self.path.split('?')[0] + '.html'
         elif not os.path.exists(path) and not os.path.isdir(path):
             nf = os.path.join(self.directory, '404.html')

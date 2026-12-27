@@ -1,11 +1,11 @@
 # Tag
-Short, non-interactive label for an industry, a stage or a feature.
+Short, non-interactive label for an industry, a stage or a feature. Every tag has a light one-pixel border inside its edge.
 
-**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). A 16px line icon can sit before the label: `<li class="tag tag--muted"><Icon name="globe" />Website</li>`, as on the case studies.
 
-**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
+**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 

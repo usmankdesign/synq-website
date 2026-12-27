@@ -2238,6 +2238,17 @@
     }
    }
   },
+  "row-gap": {
+   "$value": "{space.24-40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "var(--space-24-40)",
+     "name": "--space-row-gap"
+    }
+   }
+  },
   "card-gap": {
    "$value": "{space.12-16}",
    "$type": "dimension",
@@ -4553,6 +4564,16 @@
     }
    }
   },
+  "control-inverse": {
+   "$value": "inset 0 0 0 1px var(--color-white-a3)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 0 0 1px var(--color-white-a3)",
+     "name": "--ring-control-inverse"
+    }
+   }
+  },
   "dot": {
    "$value": "0 0 0 1px var(--color-black)",
    "$extensions": {
@@ -6154,12 +6175,23 @@
     }
    }
   },
-  "card-quote-size": {
-   "$value": "{text.lead-size}",
+  "card-quote-lines": {
+   "$value": 4,
+   "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-lead-size)",
+     "css": "4",
+     "name": "--review-card-quote-lines"
+    }
+   }
+  },
+  "card-quote-size": {
+   "$value": "{text.body-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-body-size)",
      "name": "--review-card-quote-size"
     }
    }
@@ -6187,16 +6219,6 @@
   }
  },
  "team": {
-  "reel-duration": {
-   "$value": "{motion.loop-marquee-slow}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--motion-loop-marquee-slow)",
-     "name": "--team-reel-duration"
-    }
-   }
-  },
   "reel-gap": {
    "$value": "{space.16-24}",
    "$type": "dimension",
@@ -6205,6 +6227,16 @@
      "layer": "component",
      "css": "var(--space-16-24)",
      "name": "--team-reel-gap"
+    }
+   }
+  },
+  "reel-inset": {
+   "$value": "max(var(--layout-gutter),calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter)))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "max(var(--layout-gutter),calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter)))",
+     "name": "--team-reel-inset"
     }
    }
   },
@@ -6788,6 +6820,17 @@
     }
    }
   },
+  "icon-size": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--tag-icon-size"
+    }
+   }
+  },
   "list-gap": {
    "$value": "{space.8}",
    "$type": "dimension",
@@ -6841,6 +6884,16 @@
      "name": "--tag-radius"
     }
    }
+  },
+  "ring": {
+   "$value": "{ring.control}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--ring-control)",
+     "name": "--tag-ring"
+    }
+   }
   }
  },
  "badge": {
@@ -6883,6 +6936,16 @@
      "layer": "component",
      "css": "var(--radius-badge)",
      "name": "--badge-radius"
+    }
+   }
+  },
+  "ring": {
+   "$value": "{ring.control}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--ring-control)",
+     "name": "--badge-ring"
     }
    }
   }

@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.22.0
+**Added, semantic:** `--space-row-gap` (between full-width rows of cards), `--ring-control-inverse` (the light border on black). **Added, component:** `--tag-ring`, `--tag-icon-size`, `--badge-ring`, `--review-card-quote-lines`, `--team-reel-inset`. **Changed, component:** `--review-card-quote-size` is body (was lead). **Removed, component:** `--team-reel-duration`.
+
 ## 9.21.0
 **Removed, component:** `--service-wide-*` (6): the homepage services are back in their own layout.
 
