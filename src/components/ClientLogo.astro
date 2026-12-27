@@ -1,0 +1,9 @@
+---
+// ClientLogo: a client's own logo in black at one optical size, or the company name as text when we have no logo file.
+// Data: `logo` and `company` of an entry in src/data/reviews.json. Never draw or approximate a logo.
+import '../../css/components/client-logo.css';
+interface Logo { src: string; alt: string; stacked?: boolean }
+interface Props { logo?: Logo; company: string }
+const { logo, company } = Astro.props;
+---
+{logo ? <img class:list={['client-logo', logo.stacked && 'client-logo--stacked']} src={logo.src} alt={logo.alt}> : <span class="review-card-company">{company}</span>}

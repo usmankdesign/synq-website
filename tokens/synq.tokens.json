@@ -4976,6 +4976,30 @@
    }
   }
  },
+ "client": {
+  "logo-height": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--client-logo-height"
+    }
+   }
+  },
+  "logo-height-stacked": {
+   "$value": "{size.24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-24)",
+     "name": "--client-logo-height-stacked"
+    }
+   }
+  }
+ },
  "qa": {
   "answer-color": {
    "$value": "{color.text-secondary}",
@@ -6819,6 +6843,16 @@
     }
    }
   },
+  "icon-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--tag-icon-color"
+    }
+   }
+  },
   "icon-size": {
    "$value": "{size.16}",
    "$type": "dimension",
@@ -7029,12 +7063,12 @@
  },
  "card": {
   "media-inset": {
-   "$value": "{space.8}",
+   "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-8)",
+     "css": "var(--space-16)",
      "name": "--card-media-inset"
     }
    }
@@ -7084,11 +7118,11 @@
    }
   },
   "radius-inset": {
-   "$value": "calc(var(--card-radius) - var(--card-media-inset))",
+   "$value": "{radius.control}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "calc(var(--card-radius) - var(--card-media-inset))",
+     "css": "var(--radius-control)",
      "name": "--card-radius-inset"
     }
    }
@@ -7410,6 +7444,16 @@
      "layer": "component",
      "css": "clamp(64px,45.7141px + 5.7143vw,128px)",
      "name": "--hero-proof-overlap"
+    }
+   }
+  },
+  "scrim": {
+   "$value": "linear-gradient(180deg,transparent 25%,var(--color-black-a8) calc(100% - var(--hero-proof-overlap)))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "linear-gradient(180deg,transparent 25%,var(--color-black-a8) calc(100% - var(--hero-proof-overlap)))",
+     "name": "--hero-scrim"
     }
    }
   },

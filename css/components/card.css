@@ -7,9 +7,7 @@
 .card--sm{padding:var(--card-padding-sm)}
 .card--lg{padding:var(--card-padding-lg)}
 .card--flush{padding:0;overflow:hidden}
-/* A picture inside a card is inset by --card-media-inset on every side, with the concentric --card-radius-inset.
-   .card-media on its frame adds a hairline, so a light picture keeps its edge on a light card. */
-.card-media::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:var(--ring-control);pointer-events:none}
+/* A picture inside a card is inset by --card-media-inset on every side, with --card-radius-inset corners. No border on pictures. */
 /* Titles in cards fill the text column, like the paragraph under them; balancing would give every card its own width. */
 .card :is(h2,h3,h4),.project-card h2{text-wrap:pretty}
 .card--raised{background:var(--color-surface-raised)}

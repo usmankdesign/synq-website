@@ -5,7 +5,7 @@ import Page from '../layouts/Page.astro';
 import sharp from 'sharp';
 import Avatar from './Avatar.astro';
 import Cta from './Cta.astro';
-import Icon from './Icon.astro';
+import ServiceTags from './ServiceTags.astro';
 import PageHeader from './PageHeader.astro';
 import ProjectCard from './ProjectCard.astro';
 import projects from '../data/projects.json';
@@ -35,9 +35,6 @@ const ld = {
       { '@type': 'ListItem', position: 3, name: s.client, item: url } ] },
   ],
 };
-// The line icon before each service pill.
-const ICONS: Record<string, string> = { Strategy: 'target', Brand: 'palette', Website: 'globe', Webflow: 'code', SEO: 'search', 'Product design': 'layout', Guidelines: 'book' };
-const icon = (service: string) => { if (!ICONS[service]) throw new Error(`No icon for service: ${service}`); return ICONS[service]; };
 const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figure: r[0] } : { pair: r });
 ---
 <Page current="work" currentAria={false}>
@@ -66,7 +63,7 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <div class="g">
 <div>
 <h1 class="page-header-title" id="cs-h">{s.title}</h1>
-<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ul class="chp tag-list" aria-label="Services">{s.services.map(x => <li class="tag tag--muted"><Icon name={icon(x)} />{x}</li>)}</ul></div>
+<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ServiceTags class="chp" tone="muted" items={s.services} /></div>
 </div>
 <div class="mpn"><dl class="meta">
 {s.details.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}

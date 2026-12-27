@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.24.0 · 2026-12-28
+- Pictures inside cards have 16px of space on every side (was 8px): the homepage case cards, the open "How startups work with us" and testimonial cards, and the Work page cards. Text beside or under them keeps its place.
+- Pictures in cards have no border; 9.23.0 had added a hairline.
+- New hero slides: the Compound app, the AI Penguin street poster, the Workwize posters and the Aliando billboard. No homepage section repeats a hero picture, so the Compound testimonial now shows the billboard. The hero scrim ends at the numbers card, which keeps captions readable, and a slide can move its crop up (`focus` in `src/data/hero-cases.ts`).
+- "From teams we've worked with": each card holds the full review, cut at four lines with a "Read more" button (`src/scripts/lib/review-strip.ts`). The strip pauses while a review is open.
+- Client logos beside the reviewers in that section (`<ClientLogo>`): Compound, Workwize and AI Penguin. The others show the company name until we have their logos.
+- Service pills in the testimonials and on the case studies share one set of solid icons (`<ServiceTags>`, `src/data/service-icons.ts`).
+- The first words in the awards row are semibold.
+- The preloaded hero picture names the same sizes as its `<img>`, so it is downloaded once. The script budget is 10 KB (was 8): "Read more" adds 1.5 KB.
+- 9.23.0 is recorded as the approved baseline.
+
 ## 9.23.0 · 2026-12-27
 - The homepage hero slideshow shows our real case studies: Compound, AI Penguin, Workwize and Aliando, one slide each, in place of five sample pictures. Design and behaviour are unchanged. Slides live in `src/data/hero-cases.ts`, which the captions, the slide buttons' labels and the desktop preload all read.
 - Homepage case cards: the picture has 8px of space on every side, as on the Work page, and the title and paragraph share one text width in all three cards. Titles in cards fill the text column instead of being balanced, which gave each card its own width.

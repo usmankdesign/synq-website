@@ -629,6 +629,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 ## 3. Component
 
 
+### Client logo
+
+| Token | Value |
+|---|---|
+| `--client-logo-height` | `var(--size-16)` |
+| `--client-logo-height-stacked` | `var(--size-24)` |
+
 ### Qa
 
 | Token | Value |
@@ -883,6 +890,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tag-height` | `var(--size-32)` |
 | `--tag-height-lg` | `var(--size-40)` |
 | `--tag-height-sm` | `var(--size-24)` |
+| `--tag-icon-color` | `var(--color-text-primary)` |
 | `--tag-icon-size` | `var(--size-16)` |
 | `--tag-list-gap` | `var(--space-8)` |
 | `--tag-padding-x` | `var(--space-8-12)` |
@@ -917,12 +925,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--card-media-inset` | `var(--space-8)` |
+| `--card-media-inset` | `var(--space-16)` |
 | `--card-padding` | `var(--space-24-32)` |
 | `--card-padding-lg` | `var(--space-24-32)` |
 | `--card-padding-sm` | `var(--space-16-24)` |
 | `--card-radius` | `var(--radius-24)` |
-| `--card-radius-inset` | `calc(var(--card-radius) - var(--card-media-inset))` |
+| `--card-radius-inset` | `var(--radius-control)` |
 | `--card-surface` | `var(--color-surface-muted)` |
 
 ### Field
@@ -999,6 +1007,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--hero-proof-overlap` | `clamp(64px,45.7141px + 5.7143vw,128px)` |
+| `--hero-scrim` | `linear-gradient(180deg,transparent 25%,var(--color-black-a8) calc(100% - var(--hero-proof-overlap)))` |
 | `--hero-side-padding-bottom` | `var(--space-8)` |
 | `--hero-title-descender` | `.06em` |
 

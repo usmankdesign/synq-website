@@ -4,7 +4,7 @@ The lint proves each value is a token; it cannot see that two sibling cards use 
 five widths and compares:
   siblings   every group of repeated blocks (cards, list items, articles): type, padding, margins, corners and gaps match
   columns    in a card, the title and the text under it have one width, and that width is the same in every sibling card
-  pictures   a picture inside a card is inset by --card-media-inset on every side it touches, with concentric corners
+  pictures   a picture inside a card is inset by --card-media-inset on every side it touches, with --card-radius-inset corners
   heads      every section title is heading-2, its lede is body text, and the content starts --space-content-gap below
   titles     the space under a heading: --space-heading-gap from heading-4 up, --space-title-gap in cards below that
   sections   the same left and right edges, and section padding is 0 or --space-section
@@ -34,7 +34,7 @@ JS = r"""() => {
   const out = [], box = e => e.getBoundingClientRect(), css = getComputedStyle, near = (a, b, t = 1) => Math.abs(a - b) <= t;
   const probe = document.createElement('div'); probe.style.position = 'absolute'; document.body.append(probe);
   const px = v => { probe.style.height = v; return box(probe).height; };
-  const T = { inset: px('var(--card-media-inset)'), cardGap: px('var(--space-card-gap)'), content: px('var(--space-content-gap)'), section: px('var(--space-section)'),
+  const T = { inset: px('var(--card-media-inset)'), cardGap: px('var(--space-card-gap)'), radius: px('var(--card-radius-inset)'), content: px('var(--space-content-gap)'), section: px('var(--space-section)'),
     heading: px('var(--space-heading-gap)'), title: px('var(--space-title-gap)'), h2: px('var(--text-heading-2-size)'), h4: px('var(--text-heading-4-size)'), h5: px('var(--text-heading-5-size)'), body: px('var(--text-body-size)') };
   probe.remove();
   const shown = e => e.checkVisibility() && box(e).width > 1 && box(e).height > 1;
@@ -91,7 +91,7 @@ JS = r"""() => {
     measured++;
     const off = Object.entries(sides).filter(([, v]) => v < 40 && !near(v, T.inset));
     if (off.length) add('pictures', name(c), off.map(([k, v]) => `${k} ${Math.round(v)}px`).join(', ') + ` (want ${T.inset})`);
-    const want = parseFloat(css(c).borderTopLeftRadius) - T.inset;
+    const want = T.radius;
     if (!near(parseFloat(css(f).borderTopLeftRadius), want)) add('pictures', name(c), `corner ${css(f).borderTopLeftRadius} (want ${want}px)`);
   }
 

@@ -5,8 +5,6 @@
  * a primitive only when no role describes the intent. Never hardcode a value.
  * Docs: design-system/foundations/tokens.md   JSON: tokens/tokens.json
  * ========================================================================= */
-@layer tokens, base, composition, components, pages, utilities;
-@layer tokens {
 :root{
   color-scheme:light;
 
@@ -516,6 +514,10 @@
 
   /* ======== 3. COMPONENT ======== */
 
+  /* Client logo */
+  --client-logo-height:var(--size-16);
+  --client-logo-height-stacked:var(--size-24);
+
   /* Qa */
   --qa-answer-color:var(--color-text-secondary);
   --qa-answer-gap:var(--space-12);
@@ -725,6 +727,7 @@
   --tag-height:var(--size-32);
   --tag-height-lg:var(--size-40);
   --tag-height-sm:var(--size-24);
+  --tag-icon-color:var(--color-text-primary);
   --tag-icon-size:var(--size-16);
   --tag-list-gap:var(--space-8);
   --tag-padding-x:var(--space-8-12);
@@ -750,12 +753,12 @@
   --toggle-size-lg:var(--size-48);
 
   /* Card */
-  --card-media-inset:var(--space-8);
+  --card-media-inset:var(--space-16);
   --card-padding:var(--space-24-32);
   --card-padding-lg:var(--space-24-32);
   --card-padding-sm:var(--space-16-24);
   --card-radius:var(--radius-24);
-  --card-radius-inset:calc(var(--card-radius) - var(--card-media-inset));
+  --card-radius-inset:var(--radius-control);
   --card-surface:var(--color-surface-muted);
 
   /* Field */
@@ -805,6 +808,7 @@
 
   /* Hero */
   --hero-proof-overlap:clamp(64px,45.7141px + 5.7143vw,128px);
+  --hero-scrim:linear-gradient(180deg,transparent 25%,var(--color-black-a8) calc(100% - var(--hero-proof-overlap)));
   --hero-side-padding-bottom:var(--space-8);
   --hero-title-descender:.06em;
 
@@ -845,5 +849,4 @@
   --dots-columns:repeat(24,var(--size-6));
   --dots-columns-md:repeat(16,var(--size-6));
   --dots-columns-sm:repeat(10,var(--size-4));
-}
 }

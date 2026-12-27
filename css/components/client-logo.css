@@ -1,0 +1,7 @@
+/* Client logo beside a reviewer's name: single-ink black, every client at the same optical size.
+   <img class="client-logo" src="img/logos/workwize.svg" alt="Workwize">
+   .client-logo--stacked: a mark with a second, smaller line under the name (Compound); taller, so the name matches the others. */
+@layer components {
+.client-logo{width:auto;height:var(--client-logo-height);filter:brightness(0)}
+.client-logo--stacked{height:var(--client-logo-height-stacked)}
+}

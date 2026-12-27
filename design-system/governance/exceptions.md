@@ -2,6 +2,15 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.24.0 card pictures
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Pictures in cards inset 16px, no border | Usman asked for double the padding and no borders on images | Homepage, Work |
+| Four new hero pictures; the Compound testimonial shows the billboard; the hero scrim ends at the numbers card | Usman asked for new hero images; no picture appears twice; captions stay readable on lighter pictures | Homepage |
+| Service pills carry one set of solid icons | Usman sent the reference for the testimonials; the case studies share the same pill | Homepage, case studies |
+| Reviews cut at four lines with "Read more", client logos beside the reviewers | Usman asked for both | Homepage and every page with the review strip |
+| First words in the awards row semibold | Usman asked for it | Homepage |
+
 ## 9.23.0 one system for repeated blocks
 | Change | Reason | Screenshot diff |
 |---|---|---|
