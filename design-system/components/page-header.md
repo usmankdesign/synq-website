@@ -5,7 +5,7 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 
 **Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
 
-**Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (28 to 44px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
+**Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
 

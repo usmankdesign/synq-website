@@ -16,6 +16,6 @@ const page = (id: string) => (id === 'work' ? (home ? '#work' : 'work.html') : s
 <header class="site-header" id="hdr"><div class="container">
 <a class="site-header-logo" href={home ? '#top' : 'index.html'} aria-label="Synq home"><img src="img/synq-black.svg" alt="Synq" width="92" height="28"></a>
 <ul class="site-nav" id="nav" {...(home ? { 'data-spy': '' } : {})}><span class="site-nav-indicator" aria-hidden="true"></span>{nav.map(([id, label]) => <li><a href={page(id)} data-s={id} class={current === id ? 'is-active' : undefined} aria-current={current === id && currentAria ? 'page' : undefined}>{label}</a></li>)}</ul>
-<div class="site-header-actions"><span class="availability"><i aria-hidden="true"></i>Q1 2027 open</span><Button href={bookHref} variant="primary" dot>Book a call</Button>
+<div class="site-header-actions"><span class="availability"><i aria-hidden="true"></i>Q1 2027 open</span><Button href={bookHref} variant="primary" size="sm" dot>Book a call</Button>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
 </div></header>

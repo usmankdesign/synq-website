@@ -108,12 +108,12 @@ c += ['\n## Rules\n',
 write('color.md', ''.join(c))
 
 # ---------------------------------------------------------------- typography
-ramp = sorted(names(r'--font-size-(\d+|body)$'), key=lambda n: (n.endswith('body'), int(re.sub(r'\D', '', n) or 0)))
-ROLE_USE = {'display-xl': 'Wordmark-scale line, one per page at most', 'display': 'Homepage hero', 'display-sm': 'Big statements on black',
-            'heading-1': 'Inner page h1 (`-compact` Work and Intro, `-wide` Contact)', 'heading-2': 'Section headings (`.section-title`); a `<span>` sets the grey second line',
-            'heading-3': 'Sub-sections, statement copy', 'heading-4': 'Card and block titles', 'heading-5': 'Small card titles', 'lead': 'Ledes, FAQ questions',
-            'body-lg': 'Long-form reading', 'body': 'Default text', 'body-sm': 'Card descriptions', 'label': 'Eyebrows, navigation, form labels',
-            'caption': 'Meta lines', 'micro': 'Tags, badges'}
+ramp = sorted(names(r'--font-size-\d+$'), key=lambda n: int(re.sub(r'\D', '', n)))
+ROLE_USE = {'display': 'Homepage hero, the closing call to action, About h1', 'heading-1': 'Page h1 and the largest figures',
+            'heading-2': 'Every section heading (`.section-title`), on white or black; a `<span>` sets the grey second line',
+            'heading-3': 'Headings inside a section: service rows, case study blocks, statement copy, figures', 'heading-4': 'Large card titles, figures in cards',
+            'heading-5': 'Card and row titles', 'heading-6': 'Small card titles, FAQ questions, names', 'lead': 'Ledes, quotes', 'body': 'Default text, descriptions, buttons',
+            'caption': 'Navigation, eyebrows, labels, tags, meta lines'}
 rrows = []
 for role in ROLE_USE:
     sz = T.get(f'--text-{role}-size')
@@ -124,18 +124,15 @@ for role in ROLE_USE:
 ty = ['# Typography\n',
       'One family, Geist, at three weights. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.\n',
       f'\n## Family and weights\n', table(['Token', 'Value'], [(code(n), code(T[n])) for n in names(r'--font-(family|weight)-')]),
-      '\n## Text styles (roles)\n', 'Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. Sizes are fluid: the first value at 390px, the second from 1440px.\n\n',
+      '\n## Text styles (roles)\n', 'Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. The first value is on the smallest phones, the second from 1440px.\n\n',
       table(['Class', 'Size', 'Line height', 'Tracking', 'Weight', 'Use'], rrows),
-      '\nVariants of a role keep its line height and tracking and change only the size: ' + ', '.join(code(n) for n in names(r'--text-[a-z0-9-]+-(compact|wide)-size$')) + '.\n',
-      '\n## Type ramp\n', f'{len(ramp)} fluid steps, clustered from the 70 sizes the approved site used. Roles point at these; pages should not.\n\n',
-      table(['Token', 'At 390px', 'From 1440px', 'CSS'], [(code(n), ends(T[n])[0] + 'px', ends(T[n])[1] + 'px', code(T[n])) for n in ramp]),
+      '\n## Scale\n', f'{len(ramp)} sizes and no others. Text moves in 2px steps (14, 16, 18) and is the same on every screen. Headings sit on a 4px grid: they grow with the screen and snap to a multiple of 4 at every width (`round()` in `css/components/typography.css`; browsers without it get the unsnapped size). Roles point at these; components and pages use roles, and `tools/lint_tokens.py` fails on anything else.\n\n',
+      table(['Token', 'Smallest', 'Largest (from 1440px)', 'CSS'], [(code(n), ends(T[n])[0].replace('px', '') + 'px', ends(T[n])[1].replace('px', '') + 'px', code(T[n])) for n in ramp]),
       '\n## Line height and tracking\n', 'Line heights: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--line-height-')) + '.\n\n',
       'Tracking: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--letter-spacing-')) + '.\n',
       '\n## Text measures\n', 'Line length is a token too, so copy wraps the same way on every page. Titles: `--measure-title-*`. Body: `--measure-*`.\n\n',
-      table(['Token', 'Value', 'Typical use'], [(code(n), T[n], u) for n, u in [('--measure-title-xs', 'Contact h1'), ('--measure-title-sm', 'Case study and Intro h1, block headings'),
-            ('--measure-title-md', 'Work h1'), ('--measure-title-lg', 'Card and section headings'), ('--measure-xs', 'Short captions, addresses'), ('--measure-sm', 'Ledes, quotes, short card copy'),
-            ('--measure-md', 'Lead paragraphs'), ('--measure-lg', 'Card descriptions, page ledes'), ('--measure-xl', 'Centred section ledes'), ('--measure-2xl', 'Long-form paragraphs, FAQ answers')]]),
-      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.\n- Body text is never below 13px (`--font-size-1`).\n']
+      table(['Token', 'Value', 'Typical use'], [(code(n), T[n], u) for n, u in [('--measure-title-xs', 'Narrow h1 (Contact)'), ('--measure-title-sm', 'Case study and Intro h1'), ('--measure-title-md', 'Work h1, card headings'), ('--measure-title-lg', 'Headings inside a section'), ('--measure-xs', 'Short captions, addresses'), ('--measure-sm', 'Ledes, quotes, short card copy'), ('--measure-md', 'Card descriptions, page ledes'), ('--measure-lg', 'Centred section ledes'), ('--measure-xl', 'Long-form paragraphs, FAQ answers')]]),
+      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.\n- Body text is never below 14px (`--font-size-1`).\n']
 write('typography.md', ''.join(ty))
 
 # ---------------------------------------------------------------- spacing and sizing
@@ -143,17 +140,16 @@ grid = sorted(names(r'--space-n?\d+$'), key=lambda n: float(re.sub(r'[^\d]', '',
 pairs = sorted(names(r'--space-\d+-\d+$'), key=lambda n: [int(x) for x in re.findall(r'\d+', n)])
 sizes = names(r'--size-\d+$')
 sp = ['# Spacing and sizing\n',
-      'Every space is on a 4px grid (2px steps below 16). Spaces that should grow with the screen are **fluid pairs**: `--space-24-32` is 24px on a 390px phone and 32px from 1440px, interpolating in between. Both ends are on the grid.\n',
+      'The scale was designed first and the pages follow it: 14 steps on a 4px grid (2px only for hairline gaps), and 10 fluid pairs that move between two steps, from a 320px phone to a 1440px screen. The set is closed: `tools/lint_tokens.py` fails on any other step.\n',
       '\n## Rhythm roles\n', 'Use these first: they hold the decisions that repeat across pages.\n\n',
       table(['Token', 'Value', 'Use'], [(code(n), code(res(T[n])), u) for n, u in [('--space-section', 'Top and bottom padding of a page section'), ('--space-section-footer', 'Top padding of the footer'),
-            ('--space-grid-column-gap', 'Gap between grid columns'), ('--space-eyebrow-gap', 'Eyebrow to heading'), ('--section-head-gap', 'Section head to content'),
+            ('--space-grid-column-gap', 'Gap between grid columns'), ('--space-eyebrow-gap', 'Eyebrow to heading'), ('--space-heading-gap', 'Heading to the text under it (heading-1 to heading-3)'), ('--space-title-gap', 'Card title to its text (heading-5, heading-6)'), ('--space-content-gap', 'Section head to content'), ('--space-card-gap', 'Between cards in a grid or stack'),
             ('--page-header-padding-top', 'Above an inner page header'), ('--page-header-padding-bottom', 'Below an inner page header'), ('--layout-gutter', 'Page side padding')] if n in T]),
       '\n## Grid steps\n', ', '.join(f'{code(n)} {T[n]}' for n in grid) + '.\n',
-      f'\n## Fluid pairs ({len(pairs)})\n', 'Name: `--space-<at 390px>-<from 1440px>`. Prefer a pair already in use; add one only on the grid.\n\n',
+      f'\n## Fluid pairs ({len(pairs)})\n', 'Name: `--space-<at 320px>-<from 1440px>`. Do not add pairs; pick the nearest.\n\n',
       ', '.join(code(n) for n in pairs) + '.\n',
-      f'\n## Sizes ({len(sizes)})\n', 'Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. The 4px grid to 64px, 4px steps to 200px, then 10px steps. Fluid sizes follow the pair pattern (`--size-320-460`).\n\n',
+      f'\n## Sizes ({len(sizes)})\n', 'Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. Icons 12, 16, 20, 24. Controls 24, 32, 40, 48, 56. Media and layout from 240 in steps of 80. Fluid sizes follow the pair pattern (`--size-320-480`).\n\n',
       ', '.join(code(n) for n in sizes) + '.\n',
-      '\n## Offsets\n', 'Positioning nudges for absolutely placed things (badges, decorative marks): ' + ', '.join(code(n) for n in names(r'--offset-')) + '.\n',
       '\n## Rules\n', '- Space with tokens only; `tools/lint_tokens.py` fails on any px value in a stylesheet.\n- Inside a component, use its component tokens (`--card-padding`); between sections, the rhythm roles.\n- Use `gap` for spacing between siblings, not margins on children.\n']
 write('spacing-and-sizing.md', ''.join(sp))
 
@@ -165,7 +161,7 @@ la = ['# Layout\n',
                                                                (code('--grid-columns'), T['--grid-columns'], 'Columns of `.grid`'), (code('--space-grid-column-gap'), res(T['--space-grid-column-gap']), 'Column gap')]),
       '\n```html\n<section class="..."><div class="wrap">\n  <div class="section-head">...</div>\n  <div class="grid">...</div>\n</div></section>\n```\n',
       '\n## Containers\n', 'Narrow blocks inside `.container`, for content that should not span the page.\n\n',
-      table(['Token', 'Value', 'Use'], [(code('--container-sm'), res(T['--container-sm']), 'Quote cards, the hero side column'), (code('--container-md'), res(T['--container-md']), 'The booking block on Intro'),
+      table(['Token', 'Value', 'Use'], [(code('--container-sm'), res(T['--container-sm']), 'Quote cards, the hero side column'),
                                         (code('--container-lg'), res(T['--container-lg']), 'Centred section heads')]),
       '\n## Grid templates\n', 'Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split on the 12-column grid (7 + 4 leaves one column of air).\n\n',
       table(['Token', 'Value'], [(code(n), code(T[n])) for n in splits]),
@@ -202,7 +198,7 @@ re_ = ['# Responsive\n',
        'The site is fluid from 1440px down to 280px. **Sizes** (type, space, radii, media) scale continuously through `clamp()` tokens, with no breakpoints involved. **Layout** (columns, stacking, what shows) changes at nine fixed tiers.\n',
        '\n## Tiers\n', 'Media queries use only these values: `max-width` at a tier, or `min-width` at a tier plus 1px (`min-width:1081px`). CSS cannot read custom properties inside media queries, so the tiers are a rule enforced by `tools/lint_tokens.py`.\n\n',
        table(['Tier', 'What changes', 'Rules per stylesheet'], rows),
-       '\n## Fluid tokens\n', 'Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 390px phone, the maximum from 1440px. Ramp steps and space pairs keep the curve of the approved design rather than a straight line, so tablet sizes match the approved site.\n',
+       '\n## Fluid tokens\n', 'Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 320px phone, the maximum from 1440px, on a straight line between the two. Headings also snap to 4px.\n',
        '\n## Testing widths\n', 'Visual regression captures 1440, 1024, 768, 390 and 320px (`tools/snap.py`). Check 280px by hand for new components: nothing should overflow.\n',
        '\n## Rules\n', '- Media queries change layout only; never a font size, space or colour (use a fluid token).\n- Desktop first: write the 1440px layout, then `max-width` overrides at the tiers.\n- Touch: `@media (hover:none)` removes hover-only reveals.\n- Reduced motion: `@media (prefers-reduced-motion:reduce)` puts everything at its end state (see [motion.md](motion.md)).\n']
 write('responsive.md', ''.join(re_))
@@ -213,7 +209,7 @@ sh = ['# Shape, borders and elevation\n',
       '\n## Radius roles\n', table(['Token', 'Value', 'Use'], [(code(n), res(T[n]), u) for n, u in [('--radius-surface', 'Cards and panels'), ('--radius-surface-sm', 'Small cards'),
             ('--radius-control', 'Buttons, navigation'), ('--radius-control-sm', 'Small controls'), ('--radius-chip', 'Tags, chips'), ('--radius-badge', 'Badges'),
             ('--radius-pill', 'Pills'), ('--radius-round', 'Circles')] if n in T]),
-      '\nNested corners stay concentric: `--card-radius-inner` (card minus 8px) and `--card-radius-inset` (minus 6px). Radius scale: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--radius-(\d+|card)$')) + '.\n',
+      '\nNested corners stay concentric: `--card-radius-inner` (card minus 8px) and `--card-radius-inset` (24 outside, 16 inside, 8px between). Radius scale: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--radius-\d+$')) + '. Buttons: 16 at 48px high, 12 at 40px high.\n',
       '\n## Borders\n', table(['Token', 'Value'], [(code(n), T[n]) for n in names(r'--border-width-')]),
       '\nOutlined controls use inset rings (`--ring-*`), which never shift layout on hover.\n',
       '\n## Elevation and rings\n', table(['Token', 'Value'], [(code(n), code(res(T[n]))) for n in names(r'--(elevation|ring)-')]),
@@ -233,7 +229,7 @@ mo = ['# Motion\n',
             ('--motion-ease', 'Every transition'), ('--motion-ease-in-out', 'Looping and symmetric movement')] if n in T]),
       '\n## Distances\n', table(['Token', 'Value', 'Use'], [(code(n), T[n], u) for n, u in [('--motion-distance-nudge', 'Icon nudge on hover'), ('--motion-distance-sm', 'Small entrances (cards, captions)'),
             ('--motion-distance-md', 'Menu items entering'), ('--motion-distance-lg', 'Section reveal on scroll (`.reveal`)')]]),
-      '\n## Durations\n', ', '.join(f'{code(n)} {T[n]}' for n in names(r'--duration-')) + '. Staggers and loops keep their exact timings.\n',
+      '\n## Durations\n', ', '.join(f'{code(n)} {T[n]}' for n in names(r'--duration-')) + '. Pages use the motion roles, never a duration.\n',
       '\n## Patterns\n', '- **Reveal on scroll**: add `.reveal`; `src/scripts/site.ts` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).\n- **Stagger**: set `--i` on children (`style="--i:2"`); delays are multiples of it.\n- **Hover**: colour and nudges only, `--motion-base`.\n',
       '\n## Reduced motion\n', 'Under `prefers-reduced-motion: reduce` every animation and transition sits at its end state and nothing is hidden waiting for one. Slideshows stop advancing. Test it: content must be complete with motion off.\n']
 write('motion.md', ''.join(mo))

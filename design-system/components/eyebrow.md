@@ -3,7 +3,7 @@ Plain-text label above a section heading with a small square marker.
 
 **Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
-**Rules** sentence case, never capitals; 13 to 14.5px (`--text-label-size`); 18px to the heading (`--space-eyebrow-gap`, locked).
+**Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
 
 **Accessibility** Plain text, read before the heading. The square marker is decorative (`aria-hidden`).
 

@@ -13,6 +13,11 @@ Checks every stylesheet in css/ except tokens.css:
   6. tone     - every neutral (ink-, chalk-, gray-) renders the tone its name says, on the
      grid       tone grid: multiples of 5, or 2.5 above 90 and below 10 (CIE L*, the lightness
                 contrast follows). Glass and yellow tints sit on a 10% opacity grid.
+  8. closed   - space, size, radius, shadow, duration, opacity, line height and tracking are closed scales:
+                only the listed steps may exist, and each renders the size its name says.
+  7. type     - css/ sets font-size from a role (--text-<role>-size) or a component token that points at one,
+                never from --font-size-N. Text steps (1-3) are multiples of 2px, heading steps (4-10)
+                multiples of 4px, and the scale never grows past 10 steps.
 usage: python3 tools/lint_tokens.py
 """
 import re, glob, os, sys
@@ -129,6 +134,58 @@ for sc in SCALES:
 for n in TOK:
     if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
         problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
+
+# type scale: 2px steps for text, a 4px grid for headings, one role per step
+for n, v in TOK.items():
+    m = re.match(r'--font-size-(.+)$', n)
+    if m:
+        step = int(m.group(1)) if m.group(1).isdigit() else 0
+        if not 1 <= step <= 10:
+            problems.append(('css/tokens.css', 'type', f'{n}: the type scale is --font-size-1 to --font-size-10')); continue
+        ends = re.match(r'clamp\(([\d.]+)px,.*,([\d.]+)px\)$', v.strip()) or re.match(r'([\d.]+)px$', v.strip())
+        unit = 2 if step <= 3 else 4
+        if not ends or any(float(x) % unit for x in ends.groups()):
+            problems.append(('css/tokens.css', 'type', f'{n}: {v.strip()} must start and end on a multiple of {unit}px'))
+    elif '--font-size-' in v and not re.match(r'--text-[a-z0-9-]+-size$', n):
+        problems.append(('css/tokens.css', 'type', f'{n} uses a scale step; point it at a role (--text-<role>-size)'))
+for f in sorted(glob.glob('css/**/*.css', recursive=True)):
+    if f.endswith('tokens.css'): continue
+    src = re.sub(r'/\*.*?\*/', '', open(f).read(), flags=re.S)
+    for d in re.findall(r'font(?:-size)?:[^;}]*--font-size-\d+[^;}]*', src):
+        problems.append((f, 'type', f'{d}: use a role (--text-<role>-size)'))
+
+# closed scales: the only primitives that may exist, so a one-off value cannot be added under a new name
+CLOSED = {
+    'space': [f'n{n}' for n in (2, 8, 12, 32, 48)] + [str(n) for n in (0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96)]
+             + ['8-12', '12-16', '16-20', '16-24', '24-32', '24-40', '32-48', '40-64', '48-80', '64-96', 'offscreen'],
+    'size': [str(n) for n in (1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 120, 240, 320, 400, 480, 560, 640, 880, 960)]
+            + ['96-120', '120-160', '160-200', '200-240', '240-280', '240-360', '280-360', '320-480', '400-560', '480-640', '320-capped'],
+    'radius': ['4', '8', '12', '16', '24', 'pill', 'round'],
+    'shadow': ['1', '2', '3'],
+    'duration': [str(n) for n in (0, 20, 60, 100, 200, 300, 400, 600, 800, 1200, 2400, 8000, 40000, 60000)],
+    'opacity': ['0', '0p4', '0p6', '0p9', '1'],
+    'line-height': ['1', '1p1', '1p2', '1p4', '1p5'],
+    'letter-spacing': ['0', 'n0p01', 'n0p02', 'n0p03', 'n0p04', 'n0p05', 'n0p06'],
+    'border-width': ['thin', 'thick'],
+}
+ROLE_TOKENS = {'space': ('section', 'section-footer', 'grid-column-gap', 'heading-gap', 'title-gap', 'content-gap', 'card-gap', 'eyebrow-gap'),
+               'radius': ('badge', 'chip', 'control', 'control-sm', 'surface', 'surface-sm'), 'opacity': ('disabled',)}
+for n, v in TOK.items():
+    for cat, steps in CLOSED.items():
+        if not n.startswith(f'--{cat}-'): continue
+        step = n[len(cat) + 3:]
+        if step in ROLE_TOKENS.get(cat, ()):
+            if not v.strip().startswith('var('): problems.append(('css/tokens.css', 'closed', f'{n} must point at a step of the {cat} scale'))
+        elif step not in steps:
+            problems.append(('css/tokens.css', 'closed', f'{n}: not a step of the {cat} scale ({", ".join(steps)})'))
+        elif cat in ('space', 'size') and re.match(r'^\d+(-\d+)?$', step):
+            px = [float(x) for x in re.findall(r'([\d.]+)px', v)]
+            want = [float(x) for x in step.split('-')]
+            if px[0] != want[0] or px[-1] != want[-1]: problems.append(('css/tokens.css', 'closed', f'{n} does not render the size its name says: {v}'))
+# components take their dimensions from the scales, never from a literal (em values are optical, relative to the text)
+for n, v in TOK.items():
+    if re.match(r'--(' + '|'.join(comp_prefixes) + r')-', n) and re.match(r'-?[\d.]+px$', v.strip()):
+        problems.append(('css/tokens.css', 'closed', f'{n}: {v.strip()} is a literal; use a step'))
 
 for f, kind, msg in problems:
     print(f'{kind:9} {f}: {msg}')

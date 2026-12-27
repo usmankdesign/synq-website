@@ -7,22 +7,21 @@ Motion explains what changed: a card opens, a row expands, a slide advances. One
 | `--motion-fast` | 200ms | Colour and opacity changes |
 | `--motion-base` | 300ms | Hovers |
 | `--motion-moderate` | 400ms | Small movements |
-| `--motion-slow` | 500ms | Accordions, panels |
+| `--motion-slow` | 600ms | Accordions, panels |
 | `--motion-slower` | 800ms | Layout changes (story cards) |
 | `--motion-entrance` | 1200ms | The hero headline reveal |
 | `--motion-ease` | cubic-bezier(.16,1,.3,1) | Every transition |
-| `--motion-ease-in-out` | cubic-bezier(.65,0,.15,1) | Looping and symmetric movement |
 
 ## Distances
 | Token | Value | Use |
 |---|---|---|
-| `--motion-distance-nudge` | 3px | Icon nudge on hover |
-| `--motion-distance-sm` | 10px | Small entrances (cards, captions) |
-| `--motion-distance-md` | 14px | Menu items entering |
+| `--motion-distance-nudge` | 4px | Icon nudge on hover |
+| `--motion-distance-sm` | 8px | Small entrances (cards, captions) |
+| `--motion-distance-md` | 16px | Menu items entering |
 | `--motion-distance-lg` | 24px | Section reveal on scroll (`.reveal`) |
 
 ## Durations
-`--duration-0` 0ms, `--duration-22` 22ms, `--duration-55` 55ms, `--duration-60` 60ms, `--duration-70` 70ms, `--duration-90` 90ms, `--duration-100` 100ms, `--duration-200` 200ms, `--duration-300` 300ms, `--duration-400` 400ms, `--duration-500` 500ms, `--duration-600` 600ms, `--duration-800` 800ms, `--duration-1000` 1000ms, `--duration-1200` 1200ms, `--duration-1400` 1400ms, `--duration-1600` 1600ms, `--duration-2400` 2400ms, `--duration-7000` 7000ms, `--duration-38000` 38000ms, `--duration-60000` 60000ms, `--duration-70000` 70000ms. Staggers and loops keep their exact timings.
+`--duration-0` 0ms, `--duration-20` 20ms, `--duration-60` 60ms, `--duration-100` 100ms, `--duration-200` 200ms, `--duration-300` 300ms, `--duration-400` 400ms, `--duration-600` 600ms, `--duration-800` 800ms, `--duration-1200` 1200ms, `--duration-2400` 2400ms, `--duration-8000` 8000ms, `--duration-40000` 40000ms, `--duration-60000` 60000ms. Pages use the motion roles, never a duration.
 
 ## Patterns
 - **Reveal on scroll**: add `.reveal`; `src/scripts/site.ts` adds `.is-visible` when it enters the viewport (rises `--motion-distance-lg`).

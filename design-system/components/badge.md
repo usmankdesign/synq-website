@@ -3,7 +3,7 @@ Tiny yellow marker that flags something new ("New" in the top bar).
 
 **Markup** `<span class="badge">New</span>`; `.badge--inverse` for a black badge on light rows.
 
-**Tokens** `--badge-height` (22px), `--badge-padding-x`, `--badge-radius` (`--radius-badge`, 8px), `--badge-bg` (`--color-accent`), text `--color-text-on-accent`.
+**Tokens** `--badge-height` (24px), `--badge-padding-x`, `--badge-radius` (`--radius-badge`, 8px), `--badge-bg` (`--color-accent`), text `--color-text-on-accent`.
 
 **Do** use one per view, with one word. **Don't** use it as a status indicator or a counter.
 
