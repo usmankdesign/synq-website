@@ -128,7 +128,7 @@
 .hc:focus-visible{box-shadow:var(--ring-selected)}
 .hcm{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:var(--color-surface-placeholder);transition:margin var(--motion-slower) var(--ease-custom-0),border-radius var(--motion-slower)}
 .hc.is-active .hcm{margin:var(--card-media-inset) var(--card-media-inset) 0;border-radius:var(--card-radius-inset)}
-.hcm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--motion-entrance) var(--motion-ease)}
+.hcm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform var(--motion-entrance) var(--motion-ease)}
 .hc.is-active .hcm img{transform:scale(1.03)}
 .hcm::after{content:"";position:absolute;inset:0;background:var(--effect-scrim-bottom);transition:opacity var(--motion-slow)}
 .hc.is-active .hcm::after{opacity:var(--opacity-0)}
