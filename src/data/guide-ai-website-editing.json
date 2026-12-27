@@ -1,0 +1,200 @@
+{
+  "updated": "2026-12-27",
+  "published": "2026-12-27",
+  "note": "First-hand guide. Counts were read from this repository on 2026-12-27 (CLAUDE.md, src/components, .github/workflows/quality.yml, tools/). The mistakes are recorded in CHANGELOG.md (9.9.1, 9.11.0, 9.13.0), tools/budget.json and git history. Outside pages were read on 2026-12-27. Review the counts whenever the setup changes.",
+  "hero": {
+    "eyebrow": "Guide",
+    "title": "How to let AI edit your website safely.",
+    "lede": "Give the agent approved parts to build with, written rules to follow, automated checks that can stop a bad change, and a preview that a person approves. That is how synq.design is run. Here is the setup, and the mistakes that shaped it."
+  },
+  "facts": [
+    {
+      "value": "46 lines",
+      "label": "In the instructions file the agent reads first"
+    },
+    {
+      "value": "36",
+      "label": "Shared components it builds pages from"
+    },
+    {
+      "value": "10 minutes",
+      "label": "Roughly how long the automated checks take"
+    },
+    {
+      "value": "1 person",
+      "label": "Who has to say yes before a change is merged"
+    }
+  ],
+  "setup": {
+    "eyebrow": "The setup",
+    "title": "Five parts,",
+    "titleGrey": "in this order.",
+    "lede": "Each part catches what the one before it misses. Leave one out and the work moves to whoever reviews the page.",
+    "items": [
+      {
+        "name": "Approved parts",
+        "text": "Buttons, cards, headers and spacing exist once, in code. The agent assembles pages from them, so a new page starts out looking like the rest of the site."
+      },
+      {
+        "name": "Written rules",
+        "text": "One short file in the repository says what is final, what needs a person's approval and how to add something new. Ours starts with this line: \"The approved design is final. Your job is to keep it consistent, not to reinterpret it.\""
+      },
+      {
+        "name": "Automated checks",
+        "text": "Scripts test each proposed change for design rules, accessibility, layout, speed and search. A failed check means we fix the change before anyone is asked to approve it."
+      },
+      {
+        "name": "A private preview",
+        "text": "Each change gets its own web address with the real page on it. You review what visitors would see, on your own phone, not a description of it."
+      },
+      {
+        "name": "A person's yes",
+        "text": "The agent proposes and a person decides. Publishing is one step, and so is going back, because every earlier version is kept."
+      }
+    ]
+  },
+  "rules": {
+    "eyebrow": "Rules and checks",
+    "title": "A rule asks. A check stops.",
+    "intro": "Instructions guide an agent, but they don't bind it. Anthropic's documentation says the same about Claude's instruction file: it is <a class=\"link-inline\" href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\" rel=\"noopener\">context, not enforced configuration</a>. So we back the rules that matter with a script.",
+    "items": [
+      {
+        "name": "Use only our colors, sizes and spacing",
+        "text": "A script fails if a stylesheet contains a color, size or duration that isn't in the design system."
+      },
+      {
+        "name": "Everyone can use the page",
+        "text": "An accessibility scan runs on every main page at desktop and phone widths, and each control is checked for a visible keyboard focus."
+      },
+      {
+        "name": "It works on every screen",
+        "text": "Pages are opened at widths from 280 to 1,920 pixels and must never scroll sideways."
+      },
+      {
+        "name": "It stays fast",
+        "text": "Every page has a weight limit, including 8 KB of compressed JavaScript. Going over fails the check."
+      },
+      {
+        "name": "Search engines can read it",
+        "text": "Titles, descriptions, internal links and structured data are checked, and no two pages may target the same topic."
+      },
+      {
+        "name": "Nothing moved by accident",
+        "text": "Screenshots of approved pages are compared at five widths. Differences don't fail automatically. A person looks at them, because some are intended."
+      }
+    ]
+  },
+  "mistakes": {
+    "eyebrow": "What went wrong",
+    "title": "Five mistakes,",
+    "titleGrey": "and what we changed.",
+    "lede": "We built and rebuilt this site with AI agents in December 2026. These got past us at first.",
+    "items": [
+      {
+        "name": "A redesign of a page that was already approved",
+        "text": "An early version reworked the homepage when it should have kept it. We went back to the approved one and wrote down exactly which version is final. If an agent is unsure, its instructions now say to stop and ask."
+      },
+      {
+        "name": "Text some visitors couldn't see",
+        "text": "People who turn off animations on their device got a homepage without its intro text. Our accessibility scan had passed, because it tested with animations finished. We fixed the page and added a check that loads every page with reduced motion on."
+      },
+      {
+        "name": "A logo address that led nowhere",
+        "text": "The hidden data that tells search engines who we are pointed to a logo file that didn't exist. Nobody sees that by looking at the page. A search audit now checks these files on every change."
+      },
+      {
+        "name": "Documentation that fell behind the site",
+        "text": "The website was right, but five components in our design system library were shown without their styles. The library is now generated from the same files as the site, and generating it fails if a component is left out."
+      },
+      {
+        "name": "A check that failed at random",
+        "text": "One speed measurement ranged from 105 to 259 milliseconds on the same unchanged page. A check like that teaches people to ignore failures, so it now warns. Limits that give the same answer every time still block."
+      }
+    ]
+  },
+  "split": {
+    "eyebrow": "Who does what",
+    "title": "Hand over the work.",
+    "titleGrey": "Keep the decisions.",
+    "cards": [
+      {
+        "name": "Give the agent",
+        "items": [
+          "Copy edits and new sections made from existing components",
+          "New pages that follow a template you have approved",
+          "The same fix across many pages",
+          "Redirects, page titles and other details people forget",
+          "A list of what changed, with a preview"
+        ]
+      },
+      {
+        "name": "Keep with a person",
+        "items": [
+          "What the company says, promises and charges",
+          "Any new visual idea",
+          "Client names, quotes and results",
+          "Passwords, payment details and access",
+          "The decision to publish"
+        ]
+      }
+    ]
+  },
+  "start": {
+    "eyebrow": "Where to start",
+    "title": "You don't need all of it on day one.",
+    "intro": "This order gives you something useful at each step.",
+    "items": [
+      {
+        "name": "Put the site in version control",
+        "text": "If the site lives in a repository, every change has an author, a preview and a way back. If it's on a visual platform, look at the agent and approval features it offers first."
+      },
+      {
+        "name": "Write one page of rules",
+        "text": "Say what is final, what needs approval and what the agent must never touch. Anthropic suggests keeping the file <a class=\"link-inline\" href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\" rel=\"noopener\">under 200 lines</a>. Rules you can check work better than \"stay on brand\"."
+      },
+      {
+        "name": "Turn on previews and approvals",
+        "text": "Make it impossible to publish without a second look. Do this before you let more people ask for changes."
+      },
+      {
+        "name": "Start with one small kind of change",
+        "text": "Copy edits are a good first test. Read every change yourself until the results stop surprising you."
+      },
+      {
+        "name": "Turn each mistake into a check",
+        "text": "When something slips through, fix the page, then add the check that would have caught it. This is what makes the setup better over time."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "cms",
+        "q": "Do we still need a CMS?",
+        "a": "<p>It depends on who edits. Matt Henderson, whose team <a class=\"link-inline\" href=\"https://hendersonmatthew.substack.com/p/why-we-migrated-our-marketing-site\" target=\"_blank\" rel=\"noopener\">moved about 2,500 pages out of a CMS</a>, still sees value in one for companies with many content editors and complex localization. <a class=\"link-inline\" href=\"https://www.warp.dev/blog/why-we-tore-down-our-no-code-site-and-went-back-to-code\" target=\"_blank\" rel=\"noopener\">Warp does both</a>: editors update content in a CMS, and design lives in code that agents can change. For a small team that publishes a few times a month, files in the repository can be enough.</p>"
+      },
+      {
+        "id": "platform",
+        "q": "Does this only work with Astro?",
+        "a": "<p>No. The five parts work with any site kept in code, and we'd use the same approach with Next.js. We chose Astro for this site because it's mostly content and sends visitors very little JavaScript. If you're on Webflow, our <a class=\"link-inline\" href=\"webflow-to-astro.html\">Webflow to Astro page</a> explains when moving is worth it and when to stay.</p>"
+      },
+      {
+        "id": "developer",
+        "q": "Do we need a developer?",
+        "a": "<p>To set this up, yes, or someone comfortable with code. For everyday edits, no: you describe the change, look at the preview and approve it. Keep a developer available for forms, integrations, payments and anything that handles customer data.</p>"
+      },
+      {
+        "id": "check-everything",
+        "q": "Can automated checks replace a review?",
+        "a": "<p>No. Checks find what can be measured, such as a broken link or a missing label. They can't tell you that a claim is wrong, a headline is dull or a page answers the wrong question. A person still has to read the page.</p>"
+      },
+      {
+        "id": "worth-it",
+        "q": "When is this not worth it?",
+        "a": "<p>When you have a few pages that change twice a year, or when your team is happy editing in a visual tool. The setup pays off when you publish often, when several people ask for changes, or when small inconsistencies keep creeping in.</p>"
+      }
+    ]
+  }
+}

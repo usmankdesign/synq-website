@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.15.0 · 2026-12-27
+- New guide `/guide-ai-website-editing`: how synq.design is run with AI agents (the setup, the checks behind each rule, five mistakes and what a person decides). Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
+- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug; confirmed against that build).
+- `tools/ds_artifact/gen_tokens.py` fails when a component stylesheet is missing from the design system bundle.
+
 ## 9.13.1 · 2026-12-27
 - The contact form delivers enquiries by email through Cloudflare, with no key to store: the endpoint hands each one to the `contact-mail` Worker (`workers/contact-mail/`) through a service binding. Mail is sent from `enquiries@forms.synq.design`, and replies go to the person who wrote. Setup is in `docs/deployment.md`.
 
