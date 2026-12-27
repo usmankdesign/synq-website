@@ -2,6 +2,16 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.28.0 · 2026-12-28
+- Menu: Work, Services, FAQ and Contact open their own pages from everywhere, the homepage included. Testimonials, Why Synq and Process stay homepage sections. The items live once in `src/data/nav.ts`; FAQ and Contact mark their menu item as current.
+- Services sections: headings take exactly two lines on desktop. The split section head gives its title 8 of 12 columns (was 7) and stacks from 1200px (was 900). "A brand your market remembers." became "A brand people remember.", the one line that could not fit.
+- Homepage case card pills say who the client is (stage, business model, market), as on DesignMe, instead of what we did (`<CaseTags>`).
+- Homepage numbers show our own projects and real clients instead of stock pictures.
+- Nexigence AI's reviewer has their photo wherever the review appears.
+- Booking calendar: the same 40px above it as at its sides. The testimonials label "Stage" reads "Industry" where it shows an industry.
+- Case study quotes: the client's photo fills its frame (it had been 20px in a 56px frame since photos were added); `tools/consistency.py` checks it.
+- 9.27.0 is recorded as the approved baseline.
+
 ## 9.27.0 · 2026-12-28
 - One text link everywhere: a 1px underline that retracts on hover, in black, turning Dark Gold. The site had several versions: `.link`, `.link-inline`, separate rules for policies, FAQ answers and accordions, and grey "Syncs with" links on the services page. `.link-inline` is gone; `.link` works inside sentences and across lines.
 - "See work" beside the hero numbers and the "Work" breadcrumb on the case studies use it too; "See work" loses its arrow, as the brand rules ask.

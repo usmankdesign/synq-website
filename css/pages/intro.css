@@ -5,9 +5,11 @@
 .ih .pv .li:hover{background:var(--color-accent);color:var(--color-text-primary)}
 .ih h1{max-width:var(--measure-title-sm);font-size:var(--text-heading-1-size);line-height:var(--text-heading-1-line-height);letter-spacing:var(--text-heading-1-letter-spacing)}
 @media (min-width:1081px){.ih h1{max-width:none}}
-.bk{scroll-margin-top:var(--space-96);max-width:var(--container-lg);margin:0 auto;padding:var(--space-8-12);border-radius:var(--card-radius);background:var(--color-surface-muted)}
+.bk{scroll-margin-top:var(--space-96);max-width:var(--booking-width);margin:0 auto;padding:var(--space-8-12);border-radius:var(--card-radius);background:var(--color-surface-muted)}
 .bk .em{position:relative;min-height:var(--size-560);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);overflow:hidden}
-.bk #cal-embed{position:relative;z-index:1;width:100%;min-height:var(--size-560)}
+.bk #cal-embed{position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:var(--size-560);padding-top:var(--booking-inset)}
+/* Cal.com keeps space at the sides of its box but none above it; under 768px it drops the box and brings its own space */
+@media (max-width:900px){.bk #cal-embed{padding-top:var(--space-0)}}
 .bk .sk{position:absolute;inset:0;display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-16-24);padding:var(--space-24-32);transition:opacity var(--motion-slow) var(--motion-ease)}
 .bk.is-ready .sk{opacity:var(--opacity-0);pointer-events:none}
 .bk .sk i{display:block;border-radius:var(--radius-12);background:var(--color-surface-muted);animation:skp var(--motion-entrance) ease-in-out infinite}

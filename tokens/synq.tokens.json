@@ -5043,6 +5043,29 @@
    }
   }
  },
+ "booking": {
+  "inset": {
+   "$value": "{size.40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-40)",
+     "name": "--booking-inset"
+    }
+   }
+  },
+  "width": {
+   "$value": "calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))",
+     "name": "--booking-width"
+    }
+   }
+  }
+ },
  "client": {
   "logo-height": {
    "$value": "{size.16}",

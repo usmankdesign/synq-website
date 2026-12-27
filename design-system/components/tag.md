@@ -3,7 +3,7 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 
 **Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Homepage case cards use `<CaseTags stage="Series A" market={['B2B', 'SaaS']} />`: who the client is (stage in yellow, then business model and market), never the services. Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
 
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 

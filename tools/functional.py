@@ -25,7 +25,7 @@ def run(site):
             R[name+':mnav.open']=pg.evaluate("!document.getElementById('mnav').hidden")
             pg.keyboard.press('Escape');R[name+':mnav.esc']=pg.evaluate("document.getElementById('mnav').hidden");c.close()
         c,pg=page('index')
-        pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('faq').scrollIntoView()");pg.wait_for_timeout(600)
+        pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('stories').scrollIntoView()");pg.wait_for_timeout(600)
         R['index:spy']=pg.evaluate("[...document.querySelectorAll('#nav a.on,#nav a.is-active')].map(a=>a.dataset.s).join()")
         pg.click(':is(.qa,.accordion)>button >> nth=0');R['index:faq.open']=pg.evaluate("(e=>e.classList.contains('open')||e.classList.contains('is-open'))(document.querySelector('.qa,.accordion'))")
         c.close()

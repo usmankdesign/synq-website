@@ -7,10 +7,10 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | Tier | What changes | Rules per stylesheet |
 |---|---|---|
 | 1360px | Header drops the second avatar | header (1) |
-| 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | home (3) |
+| 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | home (3), section-head (2) |
 | 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), intro (1), project-card (1) |
 | 1000px | Dense rows reflow | case-study (4), contact (3), footer (2), header (1), home (7) |
-| 900px | Two-column grids stack; section heads stack | about (2), composition (3), faq (1), footer (3), home (30), row-list (2), section-head (2), service (4), services (1), stat-list (1), sync-track (8) |
+| 900px | Two-column grids stack; section heads stack | about (2), composition (3), faq (1), footer (3), home (30), row-list (2), service (4), services (1), stat-list (1), sync-track (8) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | about (1), home (22), intro (6), review-strip (1), section-head (1), webflow-to-astro (1) |
 | 620px | Large phone: stacked actions, smaller media | case-study (3), contact (5), footer (1), home (7), project-card (1), review-strip (1), services (1), topbar (3), work (5) |
 | 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (8), service (1), stat-list (1), work (1) |

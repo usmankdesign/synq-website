@@ -2,6 +2,14 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.28.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Split section heads: title 8 columns, stacked from 1200px; one services heading reworded | Usman, 28 Dec 2026: two-line headings in the services sections | Homepage and services section heads |
+| Work, Services, FAQ and Contact menu links open pages; the homepage scroll highlight follows only its own sections | Usman, same day | Header on the homepage while scrolling; current item on FAQ and Contact |
+| Case card pills, hero number thumbnails, Sid's photo, "Industry" labels | Usman, same day | Homepage; review strips |
+| Calendar panel narrower, 40px above the calendar | Usman, same day | Book a call page |
+
 ## 9.27.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

@@ -1,4 +1,5 @@
 ---
+import CaseTags from '../components/CaseTags.astro';
 import ContactCard from '../components/ContactCard.astro';
 import StatList from '../components/StatList.astro';
 import Avatar from '../components/Avatar.astro';
@@ -90,8 +91,8 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 
 <div class="proof fadein" aria-label="Synq at a glance">
 <div class="st4">
-<div class="s"><div class="vz"><span class="stk" aria-hidden="true"><img src="img/ledgerly.webp" alt=""><img src="img/phone.webp" alt=""><img src="img/report.webp" alt=""></span><a class="see link" href="#work">See work</a></div><span class="n">10 yrs</span><p class="l">designing for startups since 2016</p></div>
-<div class="s"><div class="vz"><span class="mono" aria-hidden="true"><img src="img/portrait-beanie.webp" alt=""><img src="img/portrait-exec.webp" alt=""><img src="img/team.webp" alt=""><img src="img/backpack.webp" alt=""><span class="y">+</span></span></div><span class="n">8+</span><p class="l">startups shipped, seed to Series B</p></div>
+<div class="s"><div class="vz"><span class="stk" aria-hidden="true"><img src="img/workwize-business-card.webp" alt=""><img src="img/ai-penguin-app.webp" alt=""><img src="img/aliando-app-icon.webp" alt=""></span><a class="see link" href="#work">See work</a></div><span class="n">10 yrs</span><p class="l">designing for startups since 2016</p></div>
+<div class="s"><div class="vz"><span class="mono" aria-hidden="true">{['workwize', 'ai-penguin', 'compound', 'nexigence'].map(id => <img src={review(id).photo} alt="">)}<span class="y">+</span></span></div><span class="n">8+</span><p class="l">startups shipped, seed to Series B</p></div>
 <div class="s"><div class="vz"><span class="fund" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.2 8.6c-.5-1-1.7-1.6-3.2-1.6-1.9 0-3.2 1-3.2 2.4 0 3.3 6.5 1.7 6.5 5.1 0 1.5-1.4 2.5-3.3 2.5-1.6 0-2.9-.7-3.4-1.8M12 5v14" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><span class="n">$500M+</span><p class="l">raised by our clients</p></div>
 <div class="s"><div class="vz"><span class="clu"><img src="img/logos/clutch.svg" alt="Clutch" width="88" height="25"><span class="stars" aria-hidden="true"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span></span></div><span class="n">5.0</span><p class="l">on Clutch, for our founder's projects</p></div>
 </div>
@@ -113,19 +114,19 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <div class="cases">
 <article class="case card card--flush reveal">
 <a class="media" href="projects/workwize.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/workwize-cover.webp" alt="" loading="lazy"></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><span class="tag tag--soft">SaaS</span><span class="tag">Series A</span><span class="tag">Full brand system</span></div><span class="yr">{years('workwize')}</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Workwize</b><CaseTags stage="Series A" market={['B2B', 'SaaS', 'IT']} /></div><span class="yr">{years('workwize')}</span></div>
 <div class="tx"><h3>The identity, website and investor story behind Workwize's $13M Series A</h3><p class="ds">A new position, identity and website for an IT logistics platform that works in more than 100 countries, delivered in 3 months. The Series A followed within 12 months of the launch.</p></div><a class="rd link" href="projects/workwize.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('workwize')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
 <a class="media" href="projects/ai-penguin.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/ai-penguin-posters.webp" alt="" loading="lazy"></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><span class="tag tag--soft">AI</span><span class="tag">Brand</span><span class="tag">Guidelines</span><span class="tag">Website</span></div><span class="yr">{years('ai-penguin')}</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>AI Penguin</b><CaseTags stage="Series A" market={['B2B', 'AI', 'Consulting']} /></div><span class="yr">{years('ai-penguin')}</span></div>
 <div class="tx"><h3>Positioning and a new website that lifted engagement by 50%</h3><p class="ds">One idea, clear thinking applied, became the position, the identity, the guidelines and a website that set this AI consultancy apart from a crowded category.</p></div><a class="rd link" href="projects/ai-penguin.html">Read the case study</a>
 <div class="out"><ReviewCard review={review('ai-penguin')} panel /></div></div>
 </article>
 <article class="case card card--flush reveal">
 <a class="media" href="projects/aliando.html" tabindex="-1" aria-hidden="true"><img class="ph" src="img/aliando-photo-symbol.webp" alt="" loading="lazy"></a>
-<div class="body"><div class="meta"><div class="meta-tags"><b>Aliando</b><span class="tag tag--soft">Enterprise</span><span class="tag">Brand</span><span class="tag">Guidelines</span></div><span class="yr">{years('aliando')}</span></div>
+<div class="body"><div class="meta"><div class="meta-tags"><b>Aliando</b><CaseTags stage="Enterprise" market={['B2B', 'Cloud', 'AI']} /></div><span class="yr">{years('aliando')}</span></div>
 <div class="tx"><h3>Two cloud companies, one new brand, ready to launch in 90 days</h3><p class="ds">When Henson Group and myCloudDoor merged into one Microsoft cloud partner, we gave the new company its position, its identity and the guidelines to run it in every region.</p></div><a class="rd link" href="projects/aliando.html">Read the case study</a>
 <div class="out"><StatList panel items={aliandoResults} label="Results" /></div></div>
 </article>
@@ -153,19 +154,19 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <p class="qt">“{review('compound').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Brand system', 'Webflow', 'Design system', 'Landing pages']} />
 <div class="big"><b>+58%</b><span>more investors</span></div>
-<div class="ft"><span>Stage</span><em>Fintech</em></div></div></div></article><article class="sty card card--flush" data-i="2"><button class="tap" type="button" aria-label="Open AI Penguin story" aria-expanded="false"></button>
+<div class="ft"><span>Industry</span><em>Fintech</em></div></div></div></article><article class="sty card card--flush" data-i="2"><button class="tap" type="button" aria-label="Open AI Penguin story" aria-expanded="false"></button>
 <div class="md"><img src="img/ai-penguin-bottle.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} photo={review('ai-penguin').photo} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <ClientLogo logo={review('ai-penguin').logo} company={review('ai-penguin').company} /></small></div></div>
 <p class="qt">“{review('ai-penguin').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Positioning', 'Identity', 'Website']} />
 <div class="big"><b>+50%</b><span>engagement</span></div>
-<div class="ft"><span>Stage</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Nexigence AI story" aria-expanded="false"></button>
+<div class="ft"><span>Industry</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Nexigence AI story" aria-expanded="false"></button>
 <div class="md"><img src="img/nexigence-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+40%</b><span>Nexigence AI</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at <ClientLogo logo={review('nexigence').logo} company={review('nexigence').company} /></small></div></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} photo={review('nexigence').photo} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at <ClientLogo logo={review('nexigence').logo} company={review('nexigence').company} /></small></div></div>
 <p class="qt">“{review('nexigence').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Branding', 'Web design', 'Webflow']} />
 <div class="big"><b>+40%</b><span>website traffic</span></div>
-<div class="ft"><span>Stage</span><em>AI software</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
+<div class="ft"><span>Industry</span><em>AI software</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
 <div class="md"><img src="img/workwize-street-poster.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
 <div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} photo={review('workwize').photo} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <ClientLogo logo={review('workwize').logo} company={review('workwize').company} /></small></div></div>
 <p class="qt">“{review('workwize').quote}”</p>
