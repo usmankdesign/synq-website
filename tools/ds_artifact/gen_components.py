@@ -51,7 +51,7 @@ Short, non-interactive label for an industry, a stage or a feature.
 
 **Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
 
-**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-color`, `--tag-font-size` (`--text-micro-size`).
+**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
@@ -93,7 +93,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **From data** `<AccordionList items={[{ id, q, a }]} />` renders the same markup with an `id` per item, `aria-controls` and a labelled `region` panel; answers may hold paragraphs, lists and links. Used for every FAQ (homepage, FAQ page, services page). Answers stay in the page while closed, so search and AI crawlers read them.\n\n**Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item and makes closed panels `inert`; a link to an item's `id` (`/faq#cost`) opens it. The panel height animates with `--motion-slow`. Several items may be open at once.
 
-**Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
+**Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-heading-6-size`), `--accordion-answer-size`.
 
 **Do** phrase each trigger as the visitor's question. **Don't** nest accordions or put links in the trigger.
 """, '<div class="accordion-list">'
@@ -111,7 +111,7 @@ Text links: `.link` for a standalone call to action, `.link-inline` inside a sen
 **Hover** both turn `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
 
 **Do** keep the label short and literal. **Don't** append arrows, or use `.link` mid-sentence.
-""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body-sm text-secondary">We keep these details so we can reply. <a class="link-inline" href="#">Privacy policy</a></p>')
+""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link-inline" href="#">Privacy policy</a></p>')
 
 comp('SectionHead', 'Layout', 260, """
 # SectionHead
@@ -124,8 +124,8 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 **Tokens** `--section-head-gap` (space below, 36 to 56px), `--section-head-lede-width`, `--text-heading-2-*`.
 
 **Do** keep the first line a claim and the grey second line its consequence. **Don't** add a third line or put the lede above the heading.
-""", '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:44px">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
- '<div class="section-head section-head--center" style="margin-bottom:0"><p class="eyebrow"><i aria-hidden="true"></i>Testimonials</p><h2 class="section-title" style="font-size:36px">Founder success stories</h2><p>What founders raised, launched and grew after working with Synq.</p></div>')
+""", '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:var(--text-heading-3-size)">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
+ '<div class="section-head section-head--center" style="margin-bottom:0"><p class="eyebrow"><i aria-hidden="true"></i>Testimonials</p><h2 class="section-title" style="font-size:var(--text-heading-3-size)">Founder success stories</h2><p>What founders raised, launched and grew after working with Synq.</p></div>')
 
 comp('Composition', 'Layout', 470, """
 # Composition
@@ -150,9 +150,9 @@ Layout primitives that arrange components without styling them. A new page is co
 
 """, '<div class="stack stack--lg">'
  '<div class="cluster"><span class="tag tag--soft">Brand</span><span class="tag">Webflow</span><span class="tag">Fintech</span><a class="button button--primary button--sm" href="#">Book a call</a></div>'
- '<div class="grid-auto" style="--grid-auto-min:200px"><article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">Stack in a card</h3><p class="text-body-sm text-secondary">One even gap between children.</p></div></article>'
- '<article class="card card--inverse"><div class="stack stack--sm"><h3 class="text-heading-5">Auto grid</h3><p class="text-body-sm">Columns fill the row and collapse by themselves.</p></div></article>'
- '<article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">No media queries</h3><p class="text-body-sm text-secondary">Narrow the frame to see it wrap.</p></div></article></div>'
+ '<div class="grid-auto" style="--grid-auto-min:200px"><article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">Stack in a card</h3><p class="text-body text-secondary">One even gap between children.</p></div></article>'
+ '<article class="card card--inverse"><div class="stack stack--sm"><h3 class="text-heading-5">Auto grid</h3><p class="text-body">Columns fill the row and collapse by themselves.</p></div></article>'
+ '<article class="card"><div class="stack stack--sm"><h3 class="text-heading-5">No media queries</h3><p class="text-body text-secondary">Narrow the frame to see it wrap.</p></div></article></div>'
  '<div class="switcher" style="--switcher-threshold:520px"><div class="card card--sm">Switcher part one</div><div class="card card--sm">Part two</div></div>'
  '</div>')
 
@@ -257,7 +257,7 @@ The idea behind the name Synq in one picture. Two lanes over the same four stage
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: display-sm values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
 
 **Markup** `<StatList items={[{ value, label }]} size? label? />`.
 
@@ -293,8 +293,8 @@ The rounded surface everything sits on: Mist by default, 26px corners.
 **Tokens** `--card-radius`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
-""", '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body-sm text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'
- '<article class="card card--inverse"><h3 class="text-heading-5">Fast to launch</h3><p class="text-body-sm" style="margin-top:8px;color:var(--color-text-inverse-secondary)">Most websites go live in four to six weeks.</p></article>'
+""", '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'
+ '<article class="card card--inverse"><h3 class="text-heading-5">Fast to launch</h3><p class="text-body" style="margin-top:8px;color:var(--color-text-inverse-secondary)">Most websites go live in four to six weeks.</p></article>'
  '<div style="padding:12px;border-radius:var(--radius-card);background:var(--color-surface-muted)"><article class="card card--raised card--sm"><h3 class="text-heading-5">Raised on Mist</h3></article></div></div>')
 
 FORM = grab(C, r'<div class="field"><label for="f-name">.*?</div>') + grab(C, r'<div class="field"><label for="f-email">.*?</div>')
@@ -334,12 +334,12 @@ Plain-text label above a section heading with a small square marker.
 
 comp('TextStyles', 'Foundations', 560, """
 # TextStyles
-One class per typography role: `.text-display-xl`, `.text-display`, `.text-display-sm`, `.text-heading-1` to `.text-heading-5`, `.text-lead`, `.text-body-lg`, `.text-body`, `.text-body-sm`, `.text-label`, `.text-caption`, `.text-micro`.
+One class per typography role: `.text-display`, `.text-heading-1` to `.text-heading-6`, `.text-lead`, `.text-body`, `.text-caption`.
 
-Each sets size, line height, tracking and weight from `--text-<role>-*` tokens. Sizes are fluid between 390px and 1440px. Colour helpers: `.text-secondary`, `.text-tertiary`, `.text-muted`.
+Each sets size, line height, tracking and weight from `--text-<role>-*` tokens. Text is 14, 16 or 18px on every screen; headings grow with the screen on a 4px grid. Colour helpers: `.text-secondary`, `.text-tertiary`, `.text-muted`.
 
 **Rules** Geist only, weights 300 to 500; headings in regular weight with negative tracking; sentence case; never all caps.
-""", ''.join(f'<p class="text-{r}" style="margin:0 0 10px">{t}</p>' for r, t in [('display-sm', 'Design that turns'), ('heading-1', 'Work for funded teams'), ('heading-2', 'Selected work'), ('heading-3', 'Launch faster.'), ('heading-4', 'A brand system and Webflow build'), ('heading-5', 'One senior team'), ('lead', 'The design and engineering partner for fast-growing startups.'), ('body', 'Brand, product and web from one senior team.'), ('body-sm', 'Card descriptions and secondary copy.'), ('label', 'How we help'), ('caption', 'Fintech · 2022 to 2026'), ('micro', 'New')]))
+""", ''.join(f'<p class="text-{r}" style="margin:0 0 10px">{t}</p>' for r, t in [('display', 'Design that turns'), ('heading-1', 'Work for funded teams'), ('heading-2', 'Selected work'), ('heading-3', 'Launch faster.'), ('heading-4', 'A brand system and Webflow build'), ('heading-5', 'One senior team'), ('heading-6', 'Can Synq join our team?'), ('lead', 'The design and engineering partner for fast-growing startups.'), ('body', 'Brand, product and web from one senior team.'), ('caption', 'Fintech · 2022 to 2026')]))
 
 comp('TopBar', 'Navigation', 70, """
 # TopBar
@@ -393,7 +393,7 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (28 to 44px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
-""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-1-compact-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-lg)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
+""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-lg)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
 
 comp('CTA', 'Layout', 420, """
 # CTA
@@ -426,7 +426,7 @@ A11Y = {
  'Field': 'Every control has a visible `<label for>`; a placeholder is never the label. Errors are linked with `aria-describedby` and set `aria-invalid="true"`; hints use `.field-hint`, also linked with `aria-describedby`. Focus shows a black border on white.',
  'ChoiceGroup': 'Real checkbox or radio inputs, visually hidden, inside a `<fieldset>` with a `<legend>`. Arrow keys and Space work natively; focus shows a black ring on the chip.',
  'Eyebrow': 'Plain text, read before the heading. The square marker is decorative (`aria-hidden`).',
- 'TextStyles': 'Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 13px; secondary and tertiary text meet WCAG AA contrast on white and Mist.',
+ 'TextStyles': 'Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 14px; secondary and tertiary text meet WCAG AA contrast on white and Mist.',
  'TopBar': 'One link with one message. The short label replaces the long one on phones; both are the same sentence, so screen readers get the full one.',
  'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
  'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',

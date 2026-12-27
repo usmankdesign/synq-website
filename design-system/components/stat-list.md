@@ -1,5 +1,5 @@
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: display-sm values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
 
 **Markup** `<StatList items={[{ value, label }]} size? label? />`.
 

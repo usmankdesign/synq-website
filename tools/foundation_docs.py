@@ -108,12 +108,12 @@ c += ['\n## Rules\n',
 write('color.md', ''.join(c))
 
 # ---------------------------------------------------------------- typography
-ramp = sorted(names(r'--font-size-(\d+|body)$'), key=lambda n: (n.endswith('body'), int(re.sub(r'\D', '', n) or 0)))
-ROLE_USE = {'display-xl': 'Wordmark-scale line, one per page at most', 'display': 'Homepage hero', 'display-sm': 'Big statements on black',
-            'heading-1': 'Inner page h1 (`-compact` Work and Intro, `-wide` Contact)', 'heading-2': 'Section headings (`.section-title`); a `<span>` sets the grey second line',
-            'heading-3': 'Sub-sections, statement copy', 'heading-4': 'Card and block titles', 'heading-5': 'Small card titles', 'lead': 'Ledes, FAQ questions',
-            'body-lg': 'Long-form reading', 'body': 'Default text', 'body-sm': 'Card descriptions', 'label': 'Eyebrows, navigation, form labels',
-            'caption': 'Meta lines', 'micro': 'Tags, badges'}
+ramp = sorted(names(r'--font-size-\d+$'), key=lambda n: int(re.sub(r'\D', '', n)))
+ROLE_USE = {'display': 'Homepage hero, the closing call to action, About h1', 'heading-1': 'Page h1 and the largest figures',
+            'heading-2': 'Every section heading (`.section-title`), on white or black; a `<span>` sets the grey second line',
+            'heading-3': 'Headings inside a section: service rows, case study blocks, statement copy, figures', 'heading-4': 'Large card titles, figures in cards',
+            'heading-5': 'Card and row titles', 'heading-6': 'Small card titles, FAQ questions, names', 'lead': 'Ledes, quotes', 'body': 'Default text, descriptions, buttons',
+            'caption': 'Navigation, eyebrows, labels, tags, meta lines'}
 rrows = []
 for role in ROLE_USE:
     sz = T.get(f'--text-{role}-size')
@@ -124,18 +124,17 @@ for role in ROLE_USE:
 ty = ['# Typography\n',
       'One family, Geist, at three weights. Hierarchy comes from size and tracking, not weight: headlines are regular (400), tight (-0.06em) and set at a line height of 1. Sentence case everywhere; eyebrows are plain text, never all caps.\n',
       f'\n## Family and weights\n', table(['Token', 'Value'], [(code(n), code(T[n])) for n in names(r'--font-(family|weight)-')]),
-      '\n## Text styles (roles)\n', 'Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. Sizes are fluid: the first value at 390px, the second from 1440px.\n\n',
+      '\n## Text styles (roles)\n', 'Use a role, not a ramp step. Each role is four tokens (`--text-<role>-size`, `-line-height`, `-letter-spacing`, `-weight`) and a class `.text-<role>`. The first value is on the smallest phones, the second from 1440px.\n\n',
       table(['Class', 'Size', 'Line height', 'Tracking', 'Weight', 'Use'], rrows),
-      '\nVariants of a role keep its line height and tracking and change only the size: ' + ', '.join(code(n) for n in names(r'--text-[a-z0-9-]+-(compact|wide)-size$')) + '.\n',
-      '\n## Type ramp\n', f'{len(ramp)} fluid steps, clustered from the 70 sizes the approved site used. Roles point at these; pages should not.\n\n',
-      table(['Token', 'At 390px', 'From 1440px', 'CSS'], [(code(n), ends(T[n])[0] + 'px', ends(T[n])[1] + 'px', code(T[n])) for n in ramp]),
+      '\n## Scale\n', f'{len(ramp)} sizes and no others. Text moves in 2px steps (14, 16, 18) and is the same on every screen. Headings sit on a 4px grid: they grow with the screen and snap to a multiple of 4 at every width (`round()` in `css/components/typography.css`; browsers without it get the unsnapped size). Roles point at these; components and pages use roles, and `tools/lint_tokens.py` fails on anything else.\n\n',
+      table(['Token', 'Smallest', 'Largest (from 1440px)', 'CSS'], [(code(n), ends(T[n])[0].replace('px', '') + 'px', ends(T[n])[1].replace('px', '') + 'px', code(T[n])) for n in ramp]),
       '\n## Line height and tracking\n', 'Line heights: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--line-height-')) + '.\n\n',
       'Tracking: ' + ', '.join(f'{code(n)} {T[n]}' for n in names(r'--letter-spacing-')) + '.\n',
       '\n## Text measures\n', 'Line length is a token too, so copy wraps the same way on every page. Titles: `--measure-title-*`. Body: `--measure-*`.\n\n',
       table(['Token', 'Value', 'Typical use'], [(code(n), T[n], u) for n, u in [('--measure-title-xs', 'Contact h1'), ('--measure-title-sm', 'Case study and Intro h1, block headings'),
             ('--measure-title-md', 'Work h1'), ('--measure-title-lg', 'Card and section headings'), ('--measure-xs', 'Short captions, addresses'), ('--measure-sm', 'Ledes, quotes, short card copy'),
             ('--measure-md', 'Lead paragraphs'), ('--measure-lg', 'Card descriptions, page ledes'), ('--measure-xl', 'Centred section ledes'), ('--measure-2xl', 'Long-form paragraphs, FAQ answers')]]),
-      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.\n- Body text is never below 13px (`--font-size-1`).\n']
+      '\n## Rules\n', '- No all-caps labels and no letter-spaced eyebrows.\n- No arrows appended to button or link labels.\n- A headline\'s second line can be grey: wrap it in `<span>` inside `.section-title` or a heading role.\n- Body text is never below 14px (`--font-size-1`).\n']
 write('typography.md', ''.join(ty))
 
 # ---------------------------------------------------------------- spacing and sizing

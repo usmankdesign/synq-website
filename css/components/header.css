@@ -6,14 +6,14 @@
 .site-header.is-scrolled .container{height:var(--header-height-scrolled)}
 .site-header-logo{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 .site-header-logo img{display:block;height:var(--size-30);width:auto}
-.site-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);list-style:none;border-radius:var(--nav-radius);background:var(--nav-bg);font-size:var(--text-label-size)}
+.site-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);list-style:none;border-radius:var(--nav-radius);background:var(--nav-bg);font-size:var(--text-caption-size)}
 .site-nav li{position:relative;z-index:1}
 .site-nav a{display:block;padding:var(--space-8) var(--space-10-14);white-space:nowrap;border-radius:var(--nav-item-radius);text-decoration:none;color:var(--color-text-secondary);transition:color var(--motion-fast)}
 .site-nav a:hover,.site-nav a.is-active{color:var(--color-text-primary)}
 .site-nav a.is-active::after{content:"";position:absolute;left:50%;bottom:var(--offset-2);width:var(--size-4);height:var(--size-4);margin-left:var(--space-n2);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--shadow-ring-6)}
 .site-nav .site-nav-indicator{position:absolute;z-index:0;top:var(--offset-4);bottom:var(--offset-4);left:0;width:0;border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--shadow-elevation-2);opacity:var(--opacity-0);transition:transform var(--motion-moderate) var(--motion-ease),width var(--motion-moderate) var(--motion-ease),opacity var(--motion-fast)}
 .site-nav.is-hovered .site-nav-indicator{opacity:var(--opacity-1)}
-.site-header .site-header-actions{margin-left:auto;display:flex;align-items:center;gap:var(--space-14-18);font-size:var(--font-size-2)}
+.site-header .site-header-actions{margin-left:auto;display:flex;align-items:center;gap:var(--space-14-18);font-size:var(--text-caption-size)}
 .availability{display:inline-flex;align-items:center;gap:var(--space-8);color:var(--color-text-secondary);white-space:nowrap}
 .availability i{position:relative;width:var(--size-6);height:var(--size-6);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--shadow-ring-7)}
 .site-header .button{height:var(--button-height-compact);padding:0 var(--space-14-18);border-radius:var(--button-radius-compact)}
@@ -26,9 +26,9 @@
 .mobile-nav{position:fixed;inset:var(--offset-64) 0 0;z-index:var(--z-mobile-nav);background:var(--color-surface-raised);padding:var(--space-12) var(--layout-gutter) var(--space-32);display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
 .mobile-nav[hidden]{display:none}
 .mobile-nav .mobile-nav-links{display:flex;flex-direction:column}
-.mobile-nav a.mobile-nav-link{padding:var(--space-10-14) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--font-size-15);letter-spacing:var(--letter-spacing-n0p04);text-decoration:none;opacity:var(--opacity-0);transform:translateY(var(--motion-distance-md));animation:mIn var(--motion-slow) var(--motion-ease) forwards;animation-delay:calc(var(--i)*var(--duration-55) + var(--duration-60))}
+.mobile-nav a.mobile-nav-link{padding:var(--space-10-14) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-heading-3-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing);text-decoration:none;opacity:var(--opacity-0);transform:translateY(var(--motion-distance-md));animation:mIn var(--motion-slow) var(--motion-ease) forwards;animation-delay:calc(var(--i)*var(--duration-55) + var(--duration-60))}
 .mobile-nav .mobile-nav-footer{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12-16);padding-top:var(--space-18-28);opacity:var(--opacity-0);animation:mIn var(--motion-slow) var(--motion-ease) var(--motion-moderate) forwards}
-.mobile-nav .mobile-nav-email{font-size:var(--font-size-4)}
+.mobile-nav .mobile-nav-email{font-size:var(--text-body-size)}
 @keyframes mIn{to{opacity:var(--opacity-1);transform:none}}
 @media (max-width:1360px){.site-header .site-header-actions .availability{display:none}}
 @media (max-width:1080px){.site-nav{display:none}}

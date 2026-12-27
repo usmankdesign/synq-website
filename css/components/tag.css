@@ -2,7 +2,7 @@
 .tag-list{display:flex;flex-wrap:wrap;gap:var(--tag-list-gap);margin:0;padding:0;list-style:none}
 .tag{display:inline-flex;align-items:center;gap:var(--tag-gap);height:var(--tag-height);padding:0 var(--tag-padding-x);border-radius:var(--tag-radius);background:var(--tag-bg);color:var(--tag-color);font-size:var(--tag-font-size);line-height:1;white-space:nowrap}
 .tag--sm{height:var(--tag-height-sm);padding:0 var(--tag-padding-x-sm);border-radius:var(--radius-badge)}
-.tag--lg{height:var(--tag-height-lg);padding:0 var(--tag-padding-x-lg);font-size:var(--text-body-sm-size);color:var(--color-text-primary)}
+.tag--lg{height:var(--tag-height-lg);padding:0 var(--tag-padding-x-lg);font-size:var(--text-body-size);color:var(--color-text-primary)}
 .tag--muted{background:var(--color-surface-muted)}
 .tag--accent{background:var(--color-accent);color:var(--color-text-on-accent)}
 .tag--soft{background:var(--color-accent-soft);color:var(--color-text-accent-strong)}

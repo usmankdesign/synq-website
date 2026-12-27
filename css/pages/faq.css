@@ -1,7 +1,7 @@
 /* FAQ page: the homepage FAQ layout (AsideSplit): topics and the contact card in the sticky aside, the questions as
    accordions by topic. Below 900px the aside stacks above the questions, as on the homepage. Everything else is components. */
 @layer pages {
-.faq-nav-title{margin:0;font-size:var(--text-body-sm-size);font-weight:var(--font-weight-regular);color:var(--color-text-tertiary)}
+.faq-nav-title{margin:0;font-size:var(--text-body-size);font-weight:var(--font-weight-regular);color:var(--color-text-tertiary)}
 .faq-nav-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-10)}
 .faq-ask{margin-top:var(--space-28-40)}
 .faq-section{scroll-margin-top:var(--offset-96)}

@@ -13,6 +13,9 @@ Checks every stylesheet in css/ except tokens.css:
   6. tone     - every neutral (ink-, chalk-, gray-) renders the tone its name says, on the
      grid       tone grid: multiples of 5, or 2.5 above 90 and below 10 (CIE L*, the lightness
                 contrast follows). Glass and yellow tints sit on a 10% opacity grid.
+  7. type     - css/ sets font-size from a role (--text-<role>-size) or a component token that points at one,
+                never from --font-size-N. Text steps (1-3) are multiples of 2px, heading steps (4-10)
+                multiples of 4px, and the scale never grows past 10 steps.
 usage: python3 tools/lint_tokens.py
 """
 import re, glob, os, sys
@@ -129,6 +132,25 @@ for sc in SCALES:
 for n in TOK:
     if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
         problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
+
+# type scale: 2px steps for text, a 4px grid for headings, one role per step
+for n, v in TOK.items():
+    m = re.match(r'--font-size-(.+)$', n)
+    if m:
+        step = int(m.group(1)) if m.group(1).isdigit() else 0
+        if not 1 <= step <= 10:
+            problems.append(('css/tokens.css', 'type', f'{n}: the type scale is --font-size-1 to --font-size-10')); continue
+        ends = re.match(r'clamp\(([\d.]+)px,.*,([\d.]+)px\)$', v.strip()) or re.match(r'([\d.]+)px$', v.strip())
+        unit = 2 if step <= 3 else 4
+        if not ends or any(float(x) % unit for x in ends.groups()):
+            problems.append(('css/tokens.css', 'type', f'{n}: {v.strip()} must start and end on a multiple of {unit}px'))
+    elif '--font-size-' in v and not re.match(r'--text-[a-z0-9-]+-size$', n):
+        problems.append(('css/tokens.css', 'type', f'{n} uses a scale step; point it at a role (--text-<role>-size)'))
+for f in sorted(glob.glob('css/**/*.css', recursive=True)):
+    if f.endswith('tokens.css'): continue
+    src = re.sub(r'/\*.*?\*/', '', open(f).read(), flags=re.S)
+    for d in re.findall(r'font(?:-size)?:[^;}]*--font-size-\d+[^;}]*', src):
+        problems.append((f, 'type', f'{d}: use a role (--text-<role>-size)'))
 
 for f, kind, msg in problems:
     print(f'{kind:9} {f}: {msg}')

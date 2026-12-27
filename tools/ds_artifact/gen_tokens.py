@@ -108,13 +108,12 @@ def order(c):
 colors.sort(key=order)
 
 # ------------------------------------------------------------------ type
-ROLES = [('Display', ['display-xl', 'display', 'display-sm']), ('Headings', ['heading-1', 'heading-2', 'heading-3', 'heading-4', 'heading-5']),
-         ('Text', ['lead', 'body-lg', 'body', 'body-sm', 'label', 'caption', 'micro'])]
-RNOTE = {'display-xl': 'The footer and CTA wordmark scale. One per page at most.', 'display': 'The homepage hero headline ("Design that turns attention into revenue."), with inline image pills.',
- 'display-sm': 'Big statements on dark sections.', 'heading-1': 'The h1 of inner pages (Intro, Contact, Work, case studies).', 'heading-2': 'Section headings (.h2). A <span> inside sets the second line in color-text-disabled.',
- 'heading-3': 'Sub-section headings and statement copy.', 'heading-4': 'Card and block titles.', 'heading-5': 'Small card titles, FAQ questions at desktop.',
- 'lead': 'Ledes under headings and FAQ questions.', 'body-lg': 'Long-form reading on case studies.', 'body': 'Default paragraph text (17px).', 'body-sm': 'Card descriptions and secondary copy.',
- 'label': 'Eyebrows, navigation, form labels.', 'caption': 'Meta lines, footnotes and captions.', 'micro': 'Tags, badges, legal lines.'}
+ROLES = [('Display', ['display']), ('Headings', ['heading-1', 'heading-2', 'heading-3', 'heading-4', 'heading-5', 'heading-6']),
+         ('Text', ['lead', 'body', 'caption'])]
+RNOTE = {'display': 'The homepage hero headline, the closing call to action and the About h1.', 'heading-1': 'Page h1s and the largest figures.',
+ 'heading-2': 'Every section heading, on white or black. A <span> inside sets the second line in color-text-disabled.', 'heading-3': 'Headings inside a section: service rows, case study blocks, statement copy, figures.',
+ 'heading-4': 'Large card titles and figures in cards.', 'heading-5': 'Card and row titles.', 'heading-6': 'Small card titles, FAQ questions and names.',
+ 'lead': 'Ledes under headings and quotes.', 'body': 'Default text, descriptions and buttons.', 'caption': 'Navigation, eyebrows, labels, tags and meta lines.'}
 groups = []
 for gname, roles in ROLES:
     styles = []

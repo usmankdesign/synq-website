@@ -129,43 +129,17 @@
   --color-white-a11:rgba(255,255,255,.9);
   --color-white-a12:rgba(255,255,255,.95);
 
-  /* Font size: fluid type ramp (1 smallest, 35 largest) and body */
-  --font-size-1:clamp(13px,12.83px + 0.046vw,13.5px);
-  --font-size-2:clamp(13px,12.33px + 0.185vw,15px);
-  --font-size-3:clamp(14px,13.33px + 0.185vw,16px);
-  --font-size-4:clamp(15px,14.33px + 0.185vw,17px);
-  --font-size-5:clamp(15px,14.00px + 0.278vw,18px);
-  --font-size-6:clamp(17px,1.3vw,19px);
-  --font-size-7:clamp(17px,1.35vw,20px);
-  --font-size-8:clamp(19px,1.5vw,22px);
-  --font-size-9:clamp(20px,1.7vw,26px);
-  --font-size-10:clamp(22px,1.9vw,28px);
-  --font-size-11:clamp(24px,2vw,30px);
-  --font-size-12:clamp(26px,2.3vw,36px);
-  --font-size-13:clamp(30.5px,27.55px + 0.921vw,34px);
-  --font-size-14:clamp(28px,2.6vw,40px);
-  --font-size-15:clamp(30px,8.4vw,40px);
-  --font-size-16:clamp(28px,calc(12px + 2vw),48px);
-  --font-size-17:clamp(28px,calc(10px + 2.4vw),48px);
-  --font-size-18:clamp(36px,3.4vw,52px);
-  --font-size-19:clamp(30px,calc(10px + 2.8vw),56px);
-  --font-size-20:clamp(34px,calc(16px + 2.6vw),64px);
-  --font-size-21:clamp(30px,calc(12px + 3vw),66px);
-  --font-size-22:clamp(40px,3.9vw,60px);
-  --font-size-23:clamp(34px,4vw,72px);
-  --font-size-24:clamp(44px,4.2vw,64px);
-  --font-size-25:clamp(36px,calc(12px + 3.4vw),68px);
-  --font-size-26:clamp(44px,4.4vw,68px);
-  --font-size-27:clamp(44px,calc(10px + 4vw),84px);
-  --font-size-28:clamp(34px,calc(12px + 4vw),76px);
-  --font-size-29:clamp(42px,calc(12px + 4vw),76px);
-  --font-size-30:clamp(56px,5vw,80px);
-  --font-size-31:clamp(38px,calc(12px + 4.2vw),96px);
-  --font-size-32:clamp(52px,5.4vw,88px);
-  --font-size-33:clamp(52px,calc(14px + 5vw),104px);
-  --font-size-34:clamp(40px,calc(12px + 5.2vw),116px);
-  --font-size-35:clamp(46px,calc(14px + 6vw),140px);
-  --font-size-body:17px;
+  /* Font size: text 1 to 3 in 2px steps, headings 4 to 10 on a 4px grid */
+  --font-size-1:14px;
+  --font-size-2:16px;
+  --font-size-3:18px;
+  --font-size-4:20px;
+  --font-size-5:clamp(20px,18.86px + 0.357vw,24px);
+  --font-size-6:clamp(24px,21.71px + 0.714vw,32px);
+  --font-size-7:clamp(28px,22.29px + 1.786vw,48px);
+  --font-size-8:clamp(32px,24.00px + 2.500vw,60px);
+  --font-size-9:clamp(32px,20.57px + 3.571vw,72px);
+  --font-size-10:clamp(40px,26.29px + 4.286vw,88px);
 
   /* Font weight */
   --font-weight-light:300;
@@ -174,7 +148,6 @@
 
   /* Line height */
   --line-height-0p6:0.6;
-  --line-height-0p92:0.92;
   --line-height-0p96:0.96;
   --line-height-1:1;
   --line-height-1p1:1.1;
@@ -494,68 +467,45 @@
 
   /* Typography roles: size, line height, tracking, weight */
   --text-body-letter-spacing:var(--letter-spacing-n0p01);
-  --text-body-lg-letter-spacing:var(--letter-spacing-n0p01);
-  --text-body-lg-line-height:var(--line-height-1p55);
-  --text-body-lg-size:var(--font-size-6);
-  --text-body-lg-weight:var(--font-weight-regular);
   --text-body-line-height:var(--line-height-1p55);
-  --text-body-size:var(--font-size-body);
-  --text-body-sm-letter-spacing:var(--letter-spacing-n0p01);
-  --text-body-sm-line-height:var(--line-height-1p45);
-  --text-body-sm-size:var(--font-size-3);
-  --text-body-sm-weight:var(--font-weight-regular);
+  --text-body-size:var(--font-size-2);
   --text-body-weight:var(--font-weight-regular);
-  --text-button-size:var(--font-size-3);
   --text-caption-letter-spacing:var(--letter-spacing-n0p01);
   --text-caption-line-height:var(--line-height-1p35);
-  --text-caption-size:var(--font-size-2);
+  --text-caption-size:var(--font-size-1);
   --text-caption-weight:var(--font-weight-regular);
   --text-display-letter-spacing:var(--letter-spacing-n0p06);
-  --text-display-line-height:var(--line-height-0p92);
-  --text-display-size:var(--font-size-34);
-  --text-display-sm-letter-spacing:var(--letter-spacing-n0p06);
-  --text-display-sm-line-height:var(--line-height-0p96);
-  --text-display-sm-size:var(--font-size-33);
-  --text-display-sm-weight:var(--font-weight-regular);
+  --text-display-line-height:var(--line-height-0p96);
+  --text-display-size:var(--font-size-10);
   --text-display-weight:var(--font-weight-regular);
-  --text-display-xl-letter-spacing:var(--letter-spacing-n0p06);
-  --text-display-xl-line-height:var(--line-height-0p92);
-  --text-display-xl-size:var(--font-size-35);
-  --text-display-xl-weight:var(--font-weight-regular);
-  --text-heading-1-compact-size:var(--font-size-28);
-  --text-heading-1-letter-spacing:var(--letter-spacing-n0p05);
+  --text-heading-1-letter-spacing:var(--letter-spacing-n0p06);
   --text-heading-2-letter-spacing:var(--letter-spacing-n0p05);
-  --text-heading-3-letter-spacing:var(--letter-spacing-n0p04);
-  --text-heading-4-letter-spacing:var(--letter-spacing-n0p03);
+  --text-heading-3-letter-spacing:var(--letter-spacing-n0p05);
+  --text-heading-4-letter-spacing:var(--letter-spacing-n0p04);
   --text-heading-5-letter-spacing:var(--letter-spacing-n0p03);
+  --text-heading-6-letter-spacing:var(--letter-spacing-n0p03);
   --text-heading-1-line-height:var(--line-height-1);
   --text-heading-2-line-height:var(--line-height-1);
-  --text-heading-3-line-height:var(--line-height-1);
+  --text-heading-3-line-height:var(--line-height-1p1);
   --text-heading-4-line-height:var(--line-height-1p1);
-  --text-heading-5-line-height:var(--line-height-1p1);
-  --text-heading-1-size:var(--font-size-29);
-  --text-heading-2-size:var(--font-size-25);
-  --text-heading-3-size:var(--font-size-18);
-  --text-heading-4-size:var(--font-size-12);
-  --text-heading-5-size:var(--font-size-9);
+  --text-heading-5-line-height:var(--line-height-1p2);
+  --text-heading-6-line-height:var(--line-height-1p2);
+  --text-heading-1-size:var(--font-size-9);
+  --text-heading-2-size:var(--font-size-8);
+  --text-heading-3-size:var(--font-size-7);
+  --text-heading-4-size:var(--font-size-6);
+  --text-heading-5-size:var(--font-size-5);
+  --text-heading-6-size:var(--font-size-4);
   --text-heading-1-weight:var(--font-weight-regular);
   --text-heading-2-weight:var(--font-weight-regular);
   --text-heading-3-weight:var(--font-weight-regular);
   --text-heading-4-weight:var(--font-weight-regular);
   --text-heading-5-weight:var(--font-weight-regular);
-  --text-heading-1-wide-size:var(--font-size-29);
-  --text-label-letter-spacing:var(--letter-spacing-n0p01);
-  --text-label-line-height:var(--line-height-1p35);
-  --text-label-size:var(--font-size-2);
-  --text-label-weight:var(--font-weight-regular);
+  --text-heading-6-weight:var(--font-weight-regular);
   --text-lead-letter-spacing:var(--letter-spacing-n0p02);
   --text-lead-line-height:var(--line-height-1p45);
-  --text-lead-size:var(--font-size-7);
+  --text-lead-size:var(--font-size-3);
   --text-lead-weight:var(--font-weight-regular);
-  --text-micro-letter-spacing:var(--letter-spacing-0);
-  --text-micro-line-height:var(--line-height-1p35);
-  --text-micro-size:var(--font-size-1);
-  --text-micro-weight:var(--font-weight-regular);
 
   /* Layout: page, containers, measures, grid */
   --container-lg:var(--size-880);
@@ -657,7 +607,7 @@
   /* Qa */
   --qa-answer-color:var(--color-text-secondary);
   --qa-answer-gap:var(--space-10-14);
-  --qa-answer-size:var(--font-size-4);
+  --qa-answer-size:var(--text-body-size);
   --qa-answer-width:var(--measure-2xl);
   --qa-bg:var(--color-surface-muted);
   --qa-gap:var(--space-8);
@@ -667,13 +617,13 @@
   --qa-padding-y:var(--space-18-24);
   --qa-question-letter-spacing:var(--letter-spacing-n0p03);
   --qa-question-line-height:var(--line-height-1p35);
-  --qa-question-size:var(--text-lead-size);
+  --qa-question-size:var(--text-heading-6-size);
   --qa-radius:var(--radius-surface-sm);
 
   /* Prose */
   --prose-color:var(--color-text-secondary);
   --prose-h2-size:var(--text-heading-5-size);
-  --prose-h3-size:var(--text-lead-size);
+  --prose-h3-size:var(--text-heading-6-size);
   --prose-heading-color:var(--color-text-primary);
   --prose-heading-space:var(--space-40-56);
   --prose-line-height:var(--line-height-1p55);
@@ -685,8 +635,8 @@
   /* Avatar */
   --avatar-bg:var(--color-surface-placeholder);
   --avatar-color:var(--color-text-primary);
-  --avatar-font-size:var(--font-size-3);
-  --avatar-font-size-sm:var(--font-size-2);
+  --avatar-font-size:var(--text-body-size);
+  --avatar-font-size-sm:var(--text-caption-size);
   --avatar-inverse-bg:var(--color-surface-inverse-raised);
   --avatar-inverse-color:var(--color-text-inverse);
   --avatar-radius:var(--radius-16);
@@ -710,12 +660,12 @@
   --contact-card-social-size:var(--size-26);
   --contact-card-text-color:var(--color-text-secondary);
   --contact-card-text-line-height:var(--line-height-1p45);
-  --contact-card-text-size:var(--font-size-2);
+  --contact-card-text-size:var(--text-body-size);
   --contact-card-text-space:var(--space-14-20);
   --contact-card-text-width:var(--measure-sm);
-  --contact-card-title-letter-spacing:var(--letter-spacing-n0p04);
-  --contact-card-title-line-height:var(--line-height-1p1);
-  --contact-card-title-size:var(--font-size-10);
+  --contact-card-title-letter-spacing:var(--text-heading-5-letter-spacing);
+  --contact-card-title-line-height:var(--text-heading-5-line-height);
+  --contact-card-title-size:var(--text-heading-5-size);
   --contact-card-title-space:var(--space-14-24);
 
   /* Service */
@@ -725,7 +675,7 @@
   --service-deliverable-gap:var(--space-8-12);
   --service-deliverable-line-height:var(--line-height-1p35);
   --service-deliverable-padding:var(--space-12-16);
-  --service-deliverable-size:var(--font-size-2);
+  --service-deliverable-size:var(--text-body-size);
   --service-deliverables-column-gap:var(--space-20-32);
   --service-dot-color:var(--color-surface-inverse);
   --service-dot-lead-color:var(--color-accent);
@@ -746,12 +696,12 @@
   --service-media-radius:var(--radius-18);
   --service-media-rows:minmax(0,1fr) minmax(0,1fr);
   --service-meta-color:var(--color-text-tertiary);
-  --service-meta-size:var(--text-body-sm-size);
+  --service-meta-size:var(--text-body-size);
   --service-name-letter-spacing:var(--text-heading-5-letter-spacing);
   --service-name-line-height:var(--text-heading-5-line-height);
   --service-name-size:var(--text-heading-5-size);
   --service-number-color:var(--color-text-tertiary);
-  --service-number-size:var(--text-body-sm-size);
+  --service-number-size:var(--text-body-size);
   --service-number-width:var(--size-28);
   --service-padding-x:var(--space-20-32);
   --service-padding-y:var(--space-20-28);
@@ -777,11 +727,11 @@
   --review-strip-padding-top:var(--space-24-36);
   --review-strip-padding-x:var(--space-24-36);
   --review-strip-radius:var(--radius-card);
-  --review-strip-title-size:var(--font-size-7);
+  --review-strip-title-size:var(--text-heading-6-size);
 
   /* Review card */
-  --review-card-name-size:var(--font-size-8);
-  --review-card-quote-size:var(--font-size-6);
+  --review-card-name-size:var(--text-heading-6-size);
+  --review-card-quote-size:var(--text-lead-size);
   --review-card-width:var(--size-320-460);
   --review-card-width-compact:var(--size-300-capped);
 
@@ -790,8 +740,8 @@
   --team-reel-gap:var(--space-14-24);
 
   /* Team card */
-  --team-card-meta-size:var(--font-size-3);
-  --team-card-name-size:var(--font-size-7);
+  --team-card-meta-size:var(--text-body-size);
+  --team-card-name-size:var(--text-heading-6-size);
   --team-card-radius:var(--radius-card);
   --team-card-width:var(--size-260-370);
 
@@ -835,7 +785,7 @@
   --stat-list-item-gap:var(--space-8);
   --stat-list-padding-top:var(--space-18-28);
   --stat-list-padding-top-sm:var(--space-14-18);
-  --stat-list-value-size:var(--text-display-sm-size);
+  --stat-list-value-size:var(--text-heading-1-size);
 
   /* Line list */
   --line-list-border:var(--color-border-default);
@@ -858,7 +808,7 @@
   --tag-bg:var(--color-surface-raised);
   --tag-color:var(--color-text-secondary);
   --tag-dot-size:var(--size-6);
-  --tag-font-size:var(--text-micro-size);
+  --tag-font-size:var(--text-caption-size);
   --tag-gap:var(--space-6);
   --tag-height:var(--size-30);
   --tag-height-lg:var(--size-36);
@@ -902,9 +852,9 @@
   --quote-mark-height:.42em;
 
   /* Accordion */
-  --accordion-answer-size:var(--font-size-4);
+  --accordion-answer-size:var(--text-body-size);
   --accordion-bg:var(--color-surface-muted);
-  --accordion-font-size:var(--text-lead-size);
+  --accordion-font-size:var(--text-heading-6-size);
   --accordion-gap:var(--space-8);
   --accordion-letter-spacing:var(--letter-spacing-n0p03);
   --accordion-padding-x:var(--space-18-24);
@@ -933,7 +883,7 @@
 
   /* Footer */
   --footer-bg:var(--color-surface-inverse);
-  --footer-legal-size:.75em;
+  --footer-legal-size:var(--text-caption-size);
   --footer-location-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);
   --footer-text:var(--color-text-inverse);
 
@@ -952,12 +902,12 @@
   --page-header-lede-color:var(--color-text-secondary);
   --page-header-lede-gap:var(--space-14-20);
   --page-header-lede-line-height:var(--line-height-1p45);
-  --page-header-lede-size:var(--font-size-6);
+  --page-header-lede-size:var(--text-lead-size);
   --page-header-lede-width:var(--measure-sm);
   --page-header-padding-bottom:var(--space-28-44);
   --page-header-padding-top:var(--space-40-64);
-  --page-header-title-letter-spacing:var(--letter-spacing-n0p06);
-  --page-header-title-line-height:var(--line-height-1);
+  --page-header-title-letter-spacing:var(--text-heading-1-letter-spacing);
+  --page-header-title-line-height:var(--text-heading-1-line-height);
   --page-header-title-weight:var(--font-weight-regular);
 
   /* Inline media */

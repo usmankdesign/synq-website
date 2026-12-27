@@ -15,6 +15,6 @@
 .contact-card-title{margin:var(--contact-card-title-space) 0 0;font-size:var(--contact-card-title-size);line-height:var(--contact-card-title-line-height);letter-spacing:var(--contact-card-title-letter-spacing)}
 .contact-card-text{margin:var(--contact-card-text-space) 0 0;font-size:var(--contact-card-text-size);line-height:var(--contact-card-text-line-height);color:var(--contact-card-text-color);max-width:var(--contact-card-text-width)}
 .contact-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--contact-card-actions-gap-y) var(--contact-card-actions-gap-x);margin-top:var(--contact-card-actions-space)}
-.contact-card-email{margin:0;font-size:var(--contact-card-text-size);color:var(--contact-card-text-color)}
+.contact-card-email{margin:0;font-size:var(--text-caption-size);color:var(--contact-card-text-color)}
 @media (prefers-reduced-motion:reduce){.contact-card-social{transition:none}}
 }

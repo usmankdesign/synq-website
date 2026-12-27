@@ -7,7 +7,7 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 **Behaviour** `src/scripts/site.ts` toggles `.is-open` and `aria-expanded` on each item and makes closed panels `inert`; a link to an item's `id` (`/faq#cost`) opens it. The panel height animates with `--motion-slow`. Several items may be open at once.
 
-**Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-lead-size`), `--accordion-answer-size`.
+**Tokens** `--accordion-gap`, `--accordion-radius` (18px), `--accordion-bg` (Mist), `--accordion-padding-x`, `--accordion-padding-y`, `--accordion-font-size` (`--text-heading-6-size`), `--accordion-answer-size`.
 
 **Do** phrase each trigger as the visitor's question. **Don't** nest accordions or put links in the trigger.
 

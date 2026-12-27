@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.15.0 · 2026-12-27
+- One type scale for the whole site: 10 sizes instead of 36. Text moves in 2px steps (14, 16, 18). Headings sit on a 4px grid (20, 24, 32, 48, 60, 72, 88 on desktop) and snap to a multiple of 4 at every screen width.
+- Every section heading is the same size, on white and on black. Headings inside a section are one step smaller.
+- Roles are `display`, `heading-1` to `heading-6`, `lead`, `body`, `caption`. Removed: `display-xl`, `display-sm`, `heading-1-compact`, `heading-1-wide`, `body-lg`, `body-sm`, `label`, `micro`, `button`.
+- The lint fails on any size outside the scale.
+
 ## 9.14.0 · 2026-12-27
 - New case study: Aliando (`/projects/aliando`), with a card on Work (9 projects).
 - Case studies show every image of the project inside the existing case study layout: Workwize 35, AI Penguin 27, Aliando 26, Compound 3. Workwize and AI Penguin gain an Applications section.

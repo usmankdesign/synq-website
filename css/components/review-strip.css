@@ -15,14 +15,14 @@
 .review-strip{padding:var(--review-strip-padding-top) 0 var(--review-strip-padding-bottom);border-radius:var(--review-strip-radius);background:var(--review-strip-bg);overflow:hidden}
 .review-strip-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12-16);padding:0 var(--review-strip-padding-x);margin-bottom:var(--review-strip-head-space)}
 .review-strip-title{margin:0;font-size:var(--review-strip-title-size);letter-spacing:var(--letter-spacing-n0p03)}
-.review-strip-head a{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-2)}
+.review-strip-head a{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size)}
 .review-strip-head a img{height:var(--size-16);width:auto}
 .review-strip-track{display:flex;width:max-content;gap:var(--review-strip-gap);animation:mq var(--review-strip-duration) linear infinite;padding-left:var(--review-strip-gap)}
 .review-strip:hover .review-strip-track{animation-play-state:paused}
 .review-card{flex:none;width:var(--review-card-width);display:flex;flex-direction:column}
 .review-card-person{display:flex;align-items:center;gap:var(--space-12-16)}
 .review-card-name{display:block;font-weight:var(--font-weight-medium);font-size:var(--review-card-name-size);letter-spacing:var(--letter-spacing-n0p04);line-height:var(--line-height-1p1)}
-.review-card-role{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-6);row-gap:var(--space-2);margin-top:var(--space-4);font-size:var(--font-size-2);color:var(--color-text-tertiary);white-space:normal}
+.review-card-role{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-6);row-gap:var(--space-2);margin-top:var(--space-4);font-size:var(--text-caption-size);color:var(--color-text-tertiary);white-space:normal}
 .review-card-company{display:inline-flex;align-items:center;gap:var(--space-6);color:var(--color-text-primary);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-n0p03)}
 .review-card-quote{margin:var(--space-14-20) 0 0;font-weight:var(--font-weight-light);font-size:var(--review-card-quote-size);line-height:var(--line-height-1p45);letter-spacing:var(--letter-spacing-n0p02);color:var(--color-text-primary)}
 .review-card-tags{margin-top:auto;padding-top:var(--space-18-28)}

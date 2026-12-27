@@ -2,6 +2,10 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.15.0 · 2026-12-27
+
+**Changed, primitive:** `--font-size-*` is a designed scale of 10 steps (was 36 collected from the pages): 1 to 3 are text in 2px steps, 4 to 10 are headings on a 4px grid. **Added, semantic:** `--text-heading-6-*`. **Changed, semantic:** every `--text-*` role points at one step; heading sizes snap to 4px in `css/components/typography.css`. **Removed:** `--font-size-11` to `-35`, `--font-size-body`, and the roles `display-xl`, `display-sm`, `heading-1-compact`, `heading-1-wide`, `body-lg`, `body-sm`, `label`, `micro`, `button`. Component size tokens point at roles only.
+
 ## 9.11.0 · 2026-12-27
 
 **Added, component:** `--avatar-*` (10), `--line-list-*` (4). **Removed:** `--review-card-photo-size`.
