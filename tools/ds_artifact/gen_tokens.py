@@ -124,7 +124,7 @@ for gname, roles in ROLES:
         styles.append({'name': f'text-{r}', 'fontSize': px(s1440), 'lineHeight': lh, 'letterSpacing': ls if ls != '0' else '0em', 'fontWeight': wt,
                        'sample': 'Design that turns attention into revenue.' if gname != 'Text' else 'One senior team for brand, product and web.', 'usage': RNOTE[r] + fl})
     groups.append({'name': gname, 'family': 'sans', 'styles': styles})
-typ = {'fonts': [], 'families': {'sans': '"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'}, 'groups': groups}
+typ = {'fonts': [], 'families': {'sans': '"Messina Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'}, 'groups': groups}
 
 # ------------------------------------------------------------------ spacing, radius, shadow, others
 static = lambda v: re.fullmatch(r'-?[\d.]+px|0', resolve(v).strip())

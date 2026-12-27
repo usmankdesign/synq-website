@@ -338,7 +338,7 @@ One class per typography role: `.text-display`, `.text-heading-1` to `.text-head
 
 Each sets size, line height, tracking and weight from `--text-<role>-*` tokens. Text is 14, 16 or 18px on every screen; headings grow with the screen on a 4px grid. Colour helpers: `.text-secondary`, `.text-tertiary`, `.text-muted`.
 
-**Rules** Geist only, weights 300 to 500; headings in regular weight with negative tracking; sentence case; never all caps.
+**Rules** Messina Sans only, weights 300, 400 and 600; headings in regular weight with negative tracking; sentence case; never all caps.
 """, ''.join(f'<p class="text-{r}" style="margin:0 0 10px">{t}</p>' for r, t in [('display', 'Design that turns'), ('heading-1', 'Work for funded teams'), ('heading-2', 'Selected work'), ('heading-3', 'Launch faster.'), ('heading-4', 'A brand system and Webflow build'), ('heading-5', 'One senior team'), ('heading-6', 'Can Synq join our team?'), ('lead', 'The design and engineering partner for fast-growing startups.'), ('body', 'Brand, product and web from one senior team.'), ('caption', 'Fintech · 2022 to 2026')]))
 
 comp('TopBar', 'Navigation', 70, """

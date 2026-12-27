@@ -7,7 +7,7 @@ All design values live in `css/tokens.css`, the single source of truth. `tokens/
 | Foundation | Doc | Covers |
 |---|---|---|
 | Colour | [color.md](color.md) | Brand palette, transparency scale, text, link, surface, border, ornament and accent roles, contrast rules |
-| Typography | [typography.md](typography.md) | Geist, weights, 15 text styles, the fluid type ramp, line heights, tracking, text measures |
+| Typography | [typography.md](typography.md) | Messina Sans, weights, 15 text styles, the fluid type ramp, line heights, tracking, text measures |
 | Spacing and sizing | [spacing-and-sizing.md](spacing-and-sizing.md) | 4px grid, fluid pairs, rhythm roles, sizes, offsets |
 | Layout | [layout.md](layout.md) | Page container, containers, 12-column grid templates, section anatomy, layering, intentional compositions |
 | Responsive | [responsive.md](responsive.md) | Nine breakpoint tiers and what changes at each, fluid tokens, testing widths |
