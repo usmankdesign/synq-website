@@ -6,6 +6,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Work page: seven projects. Compound, Workwize, AI Penguin and Aliando open their case studies; Les Ramettes, Capmad and Nexigence AI are marked "Coming soon" and have no link (`<ProjectCard>` without an `href`). Spintr, ASCA Technologies, DBtune, 89transfers and Artisting, which had stock pictures, are gone. Filters and their counts come from the data.
 - Nexigence AI: the full review from Sid D., word for word, and the company's logo.
 - The SafeWorks review is removed: the company is not a client.
+- Salman Saleem is no longer in the team row, which now has five people; the homepage figure says 5 senior team members.
 - The footer and search data link to Synq's own LinkedIn, X and Instagram accounts.
 - AI Penguin is no longer called Series A. Usman's title is "Founder and design engineer".
 - 9.28.0 is recorded as the approved baseline.

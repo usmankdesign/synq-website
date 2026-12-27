@@ -8,6 +8,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Work page lists seven projects, three marked "Coming soon"; five earlier cards are gone | Usman's request, 2026-12-28 | Work page grid and filters, the homepage "Also" line |
 | Sid D.'s full review and the Nexigence logo replace a one-line quote and the company name as text | Sent by Usman, 2026-12-28 | Wherever that review shows: homepage, services, contact |
 | AI Penguin has no stage pill or fact; Usman's title changed | Corrections from Usman, 2026-12-28 | Homepage case card and team row, AI Penguin case study, About |
+| The team row shows five people, and the homepage figure "Senior team members" is 5 | Usman, 2026-12-28 | Homepage |
 | The SafeWorks review is gone; five reviews remain | Usman, 2026-12-28: not their client | Review strips on the homepage and services |
 
 ## 9.28.0 changes
