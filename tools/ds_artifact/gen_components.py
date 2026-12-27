@@ -200,9 +200,9 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 
 comp('Service', 'Content', 640, """
 # Service showcase
-A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
+A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, icon tile, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, each with a small icon tile), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `icon`, `deliverables` (`name`, `icon`), `image`, `syncs`, optional `video` (shown as a `<MotionClip>` over `image`), `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
 **Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 
@@ -210,15 +210,37 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
+comp('IconTile', 'Content', 160, """
+# Icon tile
+A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
+
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+
+**States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
+
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`.
+""", '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
+
+comp('MotionClip', 'Content', 480, """
+# Motion clip
+A silent, looping clip over its still image, with a round pause button. Used for the animated case thumbnail on the services page.
+
+**Markup** `<MotionClip video="img/name.mp4" poster="img/name.webp" label="Brand identity animation" />`. The parent sets the height. Give the still the clip's exact proportions.
+
+**Behaviour** (`src/scripts/lib/motion-clip.ts`) the still shows first. The clip downloads and plays only while a quarter of it is on screen, so it never slows the page load. The visitor's choice on the button wins. With reduced motion the still stays until play is pressed.
+
+**Tokens** `--motion-clip-radius`, `--motion-clip-bg`, `--motion-clip-inset`, `--motion-clip-button-*`, `--motion-clip-icon-size`.
+""", '<div class="motion-clip has-started is-playing" style="height:420px;max-width:560px">' + grab(S, r'<button class="motion-clip-button".*?</button>').replace(' hidden', '') + '</div>')
+
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
@@ -444,6 +466,8 @@ A11Y = {
  'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
  'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
+ 'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',
+ 'MotionClip': 'The clip is decorative and silent. It has a real pause button (WCAG 2.2.2) named "Pause" or "Play" plus the label, 40px, with a focus ring. Reduced motion starts paused.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',

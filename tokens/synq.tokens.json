@@ -4917,6 +4917,89 @@
      "name": "--motion-stagger-fine"
     }
    }
+  },
+  "clip-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--motion-clip-bg"
+    }
+   }
+  },
+  "clip-button-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--motion-clip-button-bg"
+    }
+   }
+  },
+  "clip-button-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--motion-clip-button-color"
+    }
+   }
+  },
+  "clip-button-hover-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--motion-clip-button-hover-bg"
+    }
+   }
+  },
+  "clip-button-size": {
+   "$value": "{size.40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-40)",
+     "name": "--motion-clip-button-size"
+    }
+   }
+  },
+  "clip-icon-size": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--motion-clip-icon-size"
+    }
+   }
+  },
+  "clip-inset": {
+   "$value": "{space.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-16)",
+     "name": "--motion-clip-inset"
+    }
+   }
+  },
+  "clip-radius": {
+   "$value": "{radius.surface}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-surface)",
+     "name": "--motion-clip-radius"
+    }
+   }
   }
  },
  "z": {
@@ -6088,6 +6171,124 @@
      "layer": "component",
      "css": "var(--space-16-20)",
      "name": "--service-trigger-gap"
+    }
+   }
+  }
+ },
+ "icon": {
+  "tile-active-bg": {
+   "$value": "{color.surface-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-inverse)",
+     "name": "--icon-tile-active-bg"
+    }
+   }
+  },
+  "tile-active-color": {
+   "$value": "{color.text-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-inverse)",
+     "name": "--icon-tile-active-color"
+    }
+   }
+  },
+  "tile-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--icon-tile-bg"
+    }
+   }
+  },
+  "tile-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--icon-tile-color"
+    }
+   }
+  },
+  "tile-icon-size": {
+   "$value": "{size.20}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-20)",
+     "name": "--icon-tile-icon-size"
+    }
+   }
+  },
+  "tile-icon-size-sm": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--icon-tile-icon-size-sm"
+    }
+   }
+  },
+  "tile-radius": {
+   "$value": "{radius.12}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-12)",
+     "name": "--icon-tile-radius"
+    }
+   }
+  },
+  "tile-radius-sm": {
+   "$value": "{radius.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-8)",
+     "name": "--icon-tile-radius-sm"
+    }
+   }
+  },
+  "tile-ring": {
+   "$value": "{ring.control}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--ring-control)",
+     "name": "--icon-tile-ring"
+    }
+   }
+  },
+  "tile-size": {
+   "$value": "{size.40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-40)",
+     "name": "--icon-tile-size"
+    }
+   }
+  },
+  "tile-size-sm": {
+   "$value": "{size.32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-32)",
+     "name": "--icon-tile-size-sm"
     }
    }
   }

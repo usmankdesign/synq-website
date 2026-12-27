@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.26.0
+**Added, component:** `--icon-tile-*` (11), `--motion-clip-*` (8). **Removed, component:** `--service-dot-*` (4).
+
 ## 9.24.0
 **Changed, component:** `--card-media-inset` 8 to 16px; `--card-radius-inset` is `--radius-control` (16px, the same value as before) instead of a calculation from the inset. **Added, component:** `--client-logo-height`, `--client-logo-height-stacked`, `--tag-icon-color`, `--hero-scrim`.
 

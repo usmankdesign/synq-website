@@ -765,6 +765,35 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-toggle-hover-bg` | `var(--color-surface-muted)` |
 | `--service-trigger-gap` | `var(--space-16-20)` |
 
+### Icon tile
+
+| Token | Value |
+|---|---|
+| `--icon-tile-active-bg` | `var(--color-surface-inverse)` |
+| `--icon-tile-active-color` | `var(--color-text-inverse)` |
+| `--icon-tile-bg` | `var(--color-surface-muted)` |
+| `--icon-tile-color` | `var(--color-text-primary)` |
+| `--icon-tile-icon-size` | `var(--size-20)` |
+| `--icon-tile-icon-size-sm` | `var(--size-16)` |
+| `--icon-tile-radius` | `var(--radius-12)` |
+| `--icon-tile-radius-sm` | `var(--radius-8)` |
+| `--icon-tile-ring` | `var(--ring-control)` |
+| `--icon-tile-size` | `var(--size-40)` |
+| `--icon-tile-size-sm` | `var(--size-32)` |
+
+### Motion clip
+
+| Token | Value |
+|---|---|
+| `--motion-clip-bg` | `var(--color-surface-muted)` |
+| `--motion-clip-button-bg` | `var(--color-surface-raised)` |
+| `--motion-clip-button-color` | `var(--color-text-primary)` |
+| `--motion-clip-button-hover-bg` | `var(--color-surface-muted)` |
+| `--motion-clip-button-size` | `var(--size-40)` |
+| `--motion-clip-icon-size` | `var(--size-16)` |
+| `--motion-clip-inset` | `var(--space-16)` |
+| `--motion-clip-radius` | `var(--radius-surface)` |
+
 ### Review strip
 
 | Token | Value |

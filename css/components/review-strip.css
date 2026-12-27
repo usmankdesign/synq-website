@@ -1,6 +1,6 @@
 /* Review strip: client reviews in a slow marquee on a Mist panel, with a heading and a "Read reviews on Clutch" link.
    <div class="review-strip">
-     <div class="review-strip-head"><p class="review-strip-title">More from the teams we work with</p><a class="link">Read reviews on <img alt="Clutch"></a></div>
+     <div class="review-strip-head"><p class="review-strip-title">More from the teams we work with</p><p class="review-strip-source">Rated 5.0 on <img alt="Clutch"></p></div>
      <div class="review-strip-track">
        <article class="review-card card card--raised">
          <div class="review-card-person"><span class="avatar">MB</span><div><b class="review-card-name">Name</b>
@@ -18,8 +18,8 @@
 .review-strip{padding:var(--review-strip-padding-top) 0 var(--review-strip-padding-bottom);border-radius:var(--review-strip-radius);background:var(--review-strip-bg);overflow:hidden}
 .review-strip-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12-16);padding:0 var(--review-strip-padding-x);margin-bottom:var(--review-strip-head-space)}
 .review-strip-title{margin:0;font-size:var(--review-strip-title-size);letter-spacing:var(--letter-spacing-n0p03)}
-.review-strip-head a{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
-.review-strip-head a img{height:var(--size-16);width:auto}
+.review-strip-source{margin:0;display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.review-strip-source img{height:var(--size-16);width:auto}
 .review-strip-track{display:flex;width:max-content;gap:var(--review-strip-gap);animation:mq var(--review-strip-duration) linear infinite;padding-left:var(--review-strip-gap)}
 .review-strip:is(:hover,:focus-within,.is-paused) .review-strip-track{animation-play-state:paused}
 .review-card{flex:none;width:var(--review-card-width);display:flex;flex-direction:column}
