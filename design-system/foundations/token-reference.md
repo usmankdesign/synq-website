@@ -380,7 +380,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offset-24` | `24px` |
 | `--offset-64` | `64px` |
 | `--offset-96` | `96px` |
-| `--offset-104` | `104px` |
 | `--offset-24-36` | `clamp(24px,2.6vw,36px)` |
 
 ### Radius
@@ -1005,6 +1004,16 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--line-list-gap` | `var(--space-12)` |
 | `--line-list-inverse-border` | `var(--color-border-inverse-default)` |
 | `--line-list-size` | `var(--text-lead-size)` |
+
+### Gallery
+
+| Token | Value |
+|---|---|
+| `--gallery-caption-gap` | `var(--space-12)` |
+| `--gallery-caption-size` | `var(--font-size-2)` |
+| `--gallery-gap` | `var(--space-12-16)` |
+| `--gallery-placeholder` | `var(--color-surface-placeholder)` |
+| `--gallery-radius` | `var(--radius-card)` |
 
 ### Button
 

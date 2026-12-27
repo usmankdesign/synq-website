@@ -1,22 +1,26 @@
 ---
 // A full case study page: header with details, cover, results, story with "On this page", quote, more work and CTA.
-// Data: src/data/case-studies.json. Styles: css/pages/case-study.css. See design-system/components/case-study.md.
+// Data: src/data/case-studies.json. Styles: css/pages/case-study.css. Every chapter has its text on the grid and its images in a full-width <Gallery>.
 import Page from '../layouts/Page.astro';
+import sharp from 'sharp';
+import Avatar from './Avatar.astro';
+import Gallery from './Gallery.astro';
 import Cta from './Cta.astro';
 import PageHeader from './PageHeader.astro';
 import ProjectCard from './ProjectCard.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/case-study.css';
-interface Shot { src: string; alt: string }
-interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; pair?: Shot[]; figure?: Shot & { caption: string } }
+interface Shot { src: string; alt: string; caption?: string }
+interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; tools?: string[]; gallery?: Shot[][] }
 interface Props { study: {
   slug: string; updated: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
   title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
-  cover: Shot & { width: number; height: number }; stats: { value: string; unit?: string; label: string }[];
+  cover: Shot; stats: { value: string; unit?: string; label: string }[];
   overview: { lead: string; body: string }; sections: Section[];
-  results: { title: string; rows: string[][]; body: string; quote: { text: string; name: string; initials: string; role: string } };
+  results: { title: string; rows: string[][]; body: string; gallery?: Shot[][]; quote?: { text: string; name: string; initials: string; role: string } };
   more: number[] } }
 const { study: s } = Astro.props;
+const cover = await sharp(s.cover.src).metadata();
 const url = `https://synq.design/${s.slug}`;
 const toc = [['overview', 'Overview'], ...s.sections.map(x => [x.id, x.label]), ['results', 'Results']];
 const ld = {
@@ -67,42 +71,49 @@ const ld = {
 </PageHeader>
 
 <section aria-label="Project cover"><div class="container">
-<figure class="cov"><div class="f"><img id="covimg" src={s.cover.src} alt={s.cover.alt} width={s.cover.width} height={s.cover.height}></div></figure>
+<figure class="cov"><div class="f"><img id="covimg" src={s.cover.src} alt={s.cover.alt} width={cover.width} height={cover.height}></div></figure>
 <ul class="res" aria-label="Results">
 {s.stats.map((x, i) => <li class:list={['card', i === 0 && 'card--inverse card--highlight']}><strong>{x.value}{x.unit && <i>{x.unit}</i>}</strong><span>{x.label}</span></li>)}
 </ul>
 </div></section>
 
-<section class="st" aria-label="Case study"><div class="container"><div class="g">
+<section class="st" aria-label="Case study"><div class="container">
+<div class="chapter chapter--intro"><div class="g">
 <nav aria-label="On this page"><ul class="toc" id="toc">
 {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
 </ul></nav>
-<div>
 <article class="blk" id="overview"><p class="eyebrow">Overview</p>
 <p class="lead">{s.overview.lead}</p>
 <p>{s.overview.body}</p>
 </article>
+</div></div>
 
-{s.sections.map(x => <article class="blk" id={x.id}><p class="eyebrow">{x.label}</p>
+{s.sections.map(x => <article class="chapter" id={x.id}><div class="g">
+<p class="eyebrow">{x.label}</p>
+<div class="blk">
 <h2>{x.title}</h2>
 {x.body.map(p => <p>{p}</p>)}
 {x.swatches && <div class="sw" role="group" aria-label="Brand colors">{x.swatches.map(([name, hex, ink]) => <span style={`background:${hex};color:${ink}`}>{name}<br>{hex.toUpperCase()}</span>)}</div>}
 {x.points && <ul class="pts">{x.points.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ul>}
-{x.pair && <div class="duo">{x.pair.map(i => <div class="f"><img src={i.src} alt={i.alt}></div>)}</div>}
-{x.figure && <figure class="fig"><div class="f"><img src={x.figure.src} alt={x.figure.alt}></div><figcaption>{x.figure.caption}</figcaption></figure>}
+{x.tools && <div class="stk" role="group" aria-label="Tools">{x.tools.map(t => <span>{t}</span>)}</div>}
+</div></div>
+{x.gallery && <Gallery class="chapter-gallery" rows={x.gallery} />}
 </article>)}
 
-<article class="blk" id="results"><p class="eyebrow">Results</p>
+<article class="chapter" id="results"><div class="g">
+<p class="eyebrow">Results</p>
+<div class="blk">
 <h2>{s.results.title}</h2>
 <dl class="rr">
 {s.results.rows.map(([v, l]) => <div><dt>{v}</dt><dd>{l}</dd></div>)}
 </dl>
 <p>{s.results.body}</p>
-<figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{s.results.quote.text}</blockquote>
-<figcaption><span class="av" aria-hidden="true">{s.results.quote.initials}</span><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>
+{s.results.quote && <figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{s.results.quote.text}</blockquote>
+<figcaption><Avatar initials={s.results.quote.initials} inverse /><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>}
+</div></div>
+{s.results.gallery && <Gallery class="chapter-gallery" rows={s.results.gallery} />}
 </article>
-</div>
-</div></div></section>
+</div></section>
 
 <section class="mw" aria-labelledby="mw-h"><div class="container">
 <div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="work.html">See all work<span class="status-dot" aria-hidden="true"></span></a></div>

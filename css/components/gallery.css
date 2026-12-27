@@ -1,0 +1,10 @@
+/* Project gallery: rows of images at their own proportions. Each image grows by its width-to-height ratio, so the images
+   in a row share one height and nothing is cropped. One, two or three images a row; rows keep their shape at every width.
+   <div class="gallery"><div class="gallery-row"><figure class="gallery-item" style="--gallery-item-ratio:1.6953"><img class="gallery-image" ...></figure></div></div> */
+@layer components {
+.gallery{display:grid;gap:var(--gallery-gap)}
+.gallery-row{display:flex;align-items:flex-start;gap:var(--gallery-gap)}
+.gallery-item{flex:var(--gallery-item-ratio) 1 0;min-width:0;margin:0}
+.gallery-image{display:block;width:100%;height:auto;aspect-ratio:var(--gallery-item-ratio);border-radius:var(--gallery-radius);background:var(--gallery-placeholder)}
+.gallery-caption{margin-top:var(--gallery-caption-gap);font-size:var(--gallery-caption-size);color:var(--color-text-tertiary)}
+}

@@ -1,5 +1,204 @@
 {
-  "note": "Case studies rendered by src/components/CaseStudy.astro. Facts and images come from Usman's published Outcraft case studies (approved for use on Synq, 2026-12-27). Quotes are verbatim excerpts: never reword them.",
+  "note": "Case studies rendered by src/components/CaseStudy.astro. Facts and images come from Usman's published Outcraft case studies (approved for use on Synq, 2026-12-27). Every image is original project work: a gallery is a list of rows, and the images in a row share one height. Quotes are verbatim excerpts: never reword them.",
+  "compound": {
+    "slug": "projects/compound",
+    "updated": "2026-12-27",
+    "client": "Compound Real Estate Bonds",
+    "logo": "img/logos/compound.svg",
+    "seo": {
+      "title": "Compound Real Estate Bonds case study | Synq",
+      "description": "How Synq rebuilt the brand, Webflow website, investment calculator and tracking for Compound Real Estate Bonds, growing investors by 58% after launch.",
+      "summary": "Synq case study: brand system, Webflow website, investment calculator, analytics and SEO for Compound Real Estate Bonds, a regulated real estate bond product."
+    },
+    "title": "A brand system and Webflow build that grew investors by 58%",
+    "industry": "Fintech",
+    "years": "2022 to 2026",
+    "services": [
+      "Strategy",
+      "Brand",
+      "Website",
+      "Webflow",
+      "SEO"
+    ],
+    "details": [
+      [
+        "Client",
+        "Compound Real Estate Bonds"
+      ],
+      [
+        "Industry",
+        "Fintech, real estate investing"
+      ]
+    ],
+    "live": "https://www.compoundrealestatebonds.com",
+    "cover": {
+      "src": "img/compound-cover.webp",
+      "alt": "Compound Real Estate Bonds app on a phone, showing a balance and lifetime interest"
+    },
+    "stats": [
+      {
+        "value": "+58",
+        "unit": "%",
+        "label": "more investors in the months after the new site launched"
+      },
+      {
+        "value": "3+ yrs",
+        "label": "as Compound's design and front-end partner"
+      },
+      {
+        "value": "1",
+        "label": "brand system across the website, product pages and campaigns"
+      }
+    ],
+    "overview": {
+      "lead": "Compound Real Estate Bonds offers fixed-rate bonds backed by real estate. The product was strong. The brand and site made it look riskier and harder to start than it was.",
+      "body": "We came in as one senior team for brand, website and code. Over three years we refined the identity, rebuilt the site in Webflow, shipped an investment calculator and fixed the tracking that marketing relied on."
+    },
+    "sections": [
+      {
+        "id": "challenge",
+        "label": "Challenge",
+        "title": "Make a regulated product feel simple, without losing trust.",
+        "body": [
+          "Investors compare Compound with platforms like Fundrise and Groundfloor in minutes. The old site buried the yield, mixed visual styles page to page and loaded slowly, so first-time visitors left before they understood the offer."
+        ],
+        "points": [
+          [
+            "Unclear offer",
+            "Rates, terms and risk sat deep in long pages instead of up front."
+          ],
+          [
+            "Inconsistent brand",
+            "Colours and type drifted between the site, ads and documents."
+          ],
+          [
+            "Heavy pages",
+            "Large images and fonts pushed load times and hosting costs up."
+          ],
+          [
+            "Broken attribution",
+            "Ad clicks and leads didn't connect, so spend was hard to judge."
+          ]
+        ]
+      },
+      {
+        "id": "approach",
+        "label": "Approach",
+        "title": "An institutional brand, a site that explains itself, and data you can trust.",
+        "body": [
+          "We started with the brand: a deeper, more institutional green, a warm sand accent and a serif display face paired with Inter for clarity. Every page was then rebuilt on one Webflow system, so marketing can launch pages without breaking the look."
+        ],
+        "swatches": [
+          [
+            "Deep",
+            "#001410",
+            "#fff"
+          ],
+          [
+            "Pine",
+            "#0a504f",
+            "#fff"
+          ],
+          [
+            "Growth",
+            "#2bb86a",
+            "#000"
+          ],
+          [
+            "Sand",
+            "#d4c48a",
+            "#000"
+          ],
+          [
+            "Paper",
+            "#f2f1ef",
+            "#000"
+          ]
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/compound-billboard.webp",
+              "alt": "Compound billboard design on a New York building reading Invest in Real Estate, Earn a Fixed 8.50% APY, Withdraw Anytime"
+            },
+            {
+              "src": "img/compound-app.webp",
+              "alt": "Compound investor app on a phone, held above a jar of coins"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "built",
+        "label": "What we built",
+        "title": "Everything an investor needs to say yes, on one fast site.",
+        "body": [],
+        "points": [
+          [
+            "Brand system",
+            "Palette, type, a stripe-rings pattern and rules for web, ads and documents."
+          ],
+          [
+            "Webflow website",
+            "A modular CMS site on a 12-column grid that the team runs without developers."
+          ],
+          [
+            "Investment calculator",
+            "A live income calculator at 8.5% APY that shows returns as you type."
+          ],
+          [
+            "Analytics and attribution",
+            "Consent-aware Meta Pixel, clean lead events and reliable Google Ads click tracking."
+          ],
+          [
+            "SEO and AI search",
+            "A competitive audit, structured content and a help centre built to be cited by AI answers."
+          ],
+          [
+            "Performance",
+            "WebP images, a subsetted WOFF2 display font and compressed documents for faster pages."
+          ]
+        ],
+        "tools": [
+          "Figma",
+          "Webflow",
+          "Google Tag Manager",
+          "GA4",
+          "Meta Pixel",
+          "Google Ads"
+        ]
+      }
+    ],
+    "results": {
+      "title": "Our collaboration with Compound influenced the following results",
+      "rows": [
+        [
+          "+58%",
+          "More investors in the months after launch"
+        ],
+        [
+          "3+",
+          "Years as Compound's design and front-end partner"
+        ],
+        [
+          "1",
+          "Brand system across the website, product pages and campaigns"
+        ]
+      ],
+      "body": "Investor sign-ups grew 58% in the months after launch. Marketing now sees which campaigns bring real leads, and the team publishes new bond pages in Webflow without waiting on design or code.",
+      "quote": {
+        "text": "We were impressed with their design capabilities and workflow. The project was delivered on time and as per plan.",
+        "name": "Michael Burmi",
+        "initials": "MB",
+        "role": "Chief Strategy Officer, Compound Banc"
+      }
+    },
+    "more": [
+      1,
+      2,
+      3
+    ]
+  },
   "workwize": {
     "slug": "projects/workwize",
     "updated": "2026-12-27",
@@ -13,19 +212,49 @@
     "title": "The identity, website and investor story behind Workwize's $13M Series A",
     "industry": "B2B SaaS",
     "years": "2024 to 2025",
-    "services": ["Strategy", "Brand", "Website", "Product design"],
+    "services": [
+      "Strategy",
+      "Brand",
+      "Website",
+      "Product design"
+    ],
     "details": [
-      ["Client", "Workwize"],
-      ["Industry", "IT asset management"],
-      ["Growth stage", "Series A"],
-      ["Company size", "51 to 200 employees"]
+      [
+        "Client",
+        "Workwize"
+      ],
+      [
+        "Industry",
+        "IT asset management"
+      ],
+      [
+        "Growth stage",
+        "Series A"
+      ],
+      [
+        "Company size",
+        "51 to 200 employees"
+      ]
     ],
     "live": "https://www.goworkwize.com",
-    "cover": { "src": "img/workwize-cover.webp", "alt": "Workwize homepage on a laptop, headlined The All-In-One Remote Equipment Platform", "width": 1920, "height": 1133 },
+    "cover": {
+      "src": "img/workwize-cover.webp",
+      "alt": "Workwize homepage on a laptop, headlined The All-In-One Remote Equipment Platform"
+    },
     "stats": [
-      { "value": "$13", "unit": "M", "label": "Series A raised within 12 months of the launch" },
-      { "value": "3 months", "label": "to deliver the brand, the website and the user experience" },
-      { "value": "100+", "label": "countries served by the platform, now under one brand" }
+      {
+        "value": "$13",
+        "unit": "M",
+        "label": "Series A raised within 12 months of the launch"
+      },
+      {
+        "value": "3 months",
+        "label": "to deliver the brand, the website and the user experience"
+      },
+      {
+        "value": "100+",
+        "label": "countries served by the platform, now under one brand"
+      }
     ],
     "overview": {
       "lead": "Workwize helps companies buy, deliver, manage and collect IT equipment for people who work anywhere. The platform had outgrown its brand, which still described a list of features.",
@@ -33,61 +262,304 @@
     },
     "sections": [
       {
-        "id": "challenge", "label": "Challenge",
+        "id": "challenge",
+        "label": "Challenge",
         "title": "A product people understood in a demo, and nowhere before it.",
-        "body": ["Workwize solves a messy problem: getting laptops to new hires in more than 100 countries, then getting them back. Each new capability had arrived with its own message. Buyers saw useful parts and had to work out the whole for themselves."],
+        "body": [
+          "Workwize solves a messy problem: getting laptops to new hires in more than 100 countries, then getting them back. Each new capability had arrived with its own message. Buyers saw useful parts and had to work out the whole for themselves."
+        ],
         "points": [
-          ["No single idea", "Procurement, deployment and retrieval were each explained well, but never as one product."],
-          ["Several buyers", "IT, HR and operations teams all have a say, and each one looks for different proof."],
-          ["A dry category", "IT logistics is easy to make look like freight. The people unboxing the laptop were missing."],
-          ["A growing team", "Marketing needed to publish pages at the pace of the product, without waiting for a developer."]
+          [
+            "No single idea",
+            "Procurement, deployment and retrieval were each explained well, but never as one product."
+          ],
+          [
+            "Several buyers",
+            "IT, HR and operations teams all have a say, and each one looks for different proof."
+          ],
+          [
+            "A dry category",
+            "IT logistics is easy to make look like freight. The people unboxing the laptop were missing."
+          ],
+          [
+            "A growing team",
+            "Marketing needed to publish pages at the pace of the product, without waiting for a developer."
+          ]
         ]
       },
       {
-        "id": "approach", "label": "Approach",
+        "id": "approach",
+        "label": "Approach",
         "title": "Sell the operating system, not the shipment.",
-        "body": ["We moved Workwize from equipment vendor to the system a distributed company runs on. One line held the position together: \"One Platform, Every Border.\" If a page, a slide or a screen didn't support it, it was cut."],
-        "figure": { "src": "img/workwize-guidelines.webp", "alt": "Pages from the Workwize visual identity guidelines: logo, color palette, letterhead and app icon", "caption": "The guidelines cover logo, color, type, patterns and applications, so new work starts from rules." }
+        "body": [
+          "We moved Workwize from equipment vendor to the system a distributed company runs on. One line held the position together: \"One Platform, Every Border.\" If a page, a slide or a screen didn't support it, it was cut."
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/workwize-guidelines.webp",
+              "alt": "Pages from the Workwize visual identity guidelines: logo, color palette, letterhead and app icon",
+              "caption": "The guidelines cover logo, color, type, patterns and applications, so new work starts from rules."
+            }
+          ]
+        ]
       },
       {
-        "id": "identity", "label": "Identity",
+        "id": "identity",
+        "label": "Identity",
         "title": "A mark that moves, and a palette that covers every team.",
-        "body": ["The W is cut from slanted strokes that lean forward, like something already on its way. Navy and blue carry the trust an IT buyer looks for. Sky, green and four brighter accents bring in the people on the receiving end. Okta Neue holds up in a dashboard table and on a poster."],
-        "swatches": [["Dark blue", "#122750", "#fff"], ["Workwize blue", "#217af7", "#000"], ["Sky blue", "#9decff", "#000"], ["Green", "#21d59b", "#000"], ["Yellow", "#f9d254", "#000"]],
-        "pair": [
-          { "src": "img/workwize-type.webp", "alt": "Okta Neue typeface specimen in white on Workwize blue" },
-          { "src": "img/workwize-product-story.webp", "alt": "A person at a desk with a product card reading New Hire Synced" }
+        "body": [
+          "The W is cut from slanted strokes that lean forward, like something already on its way. Navy and blue carry the trust an IT buyer looks for. Sky, green and four brighter accents bring in the people on the receiving end. Okta Neue holds up in a dashboard table and on a poster."
         ],
-        "figure": { "src": "img/workwize-posters.webp", "alt": "Three Workwize posters in blue, green and white on a concrete wall", "caption": "One system, three tones: the message, the person and the product." }
+        "gallery": [
+          [
+            {
+              "src": "img/workwize-logo.webp",
+              "alt": "Workwize logo with its clear space marked out"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-type.webp",
+              "alt": "Okta Neue typeface specimen in white on Workwize blue"
+            },
+            {
+              "src": "img/workwize-type-scale.webp",
+              "alt": "Workwize type hierarchy, from folio and header to body copy"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-palette.webp",
+              "alt": "Workwize color palette: dark blue, Workwize blue, sky blue, green, purple, red, yellow and four grays"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-product-story.webp",
+              "alt": "A person at a desk with a product card reading New Hire Synced"
+            },
+            {
+              "src": "img/workwize-new-hire.webp",
+              "alt": "A smiling employee with a card reading New hiring"
+            }
+          ]
+        ]
       },
       {
-        "id": "website", "label": "Website",
-        "title": "Pages for the buyer in the room, not the feature list.",
-        "body": ["The sitemap starts from who is visiting and what they need to get done. IT, HR and operations teams each have their own route in, and use cases follow the life of a device from procurement to redeployment. Simplified product screens do the explaining that stock photos can't."],
-        "figure": { "src": "img/workwize-sitemap.webp", "alt": "Workwize sitemap grouping solutions by use case and by team", "caption": "The sitemap: solutions by use case and by team." },
-        "points": [
-          ["Routes by team", "Separate paths for IT, HR and operations, each with its own proof."],
-          ["Product visuals", "Clean interface scenes that show a task being finished, not a crowded dashboard."],
-          ["Modular CMS", "The team publishes market pages, integrations and case studies without a developer."],
-          ["Blog system", "A thumbnail set that keeps every article on brand without a new design each time."]
+        "id": "applications",
+        "label": "Applications",
+        "title": "One system, from the street to the feed.",
+        "body": [
+          "A brand gets tested where nobody from the design team is watching: a hiring post, a sales email, a poster by the station. Each format has its own layout, and all of them share the same slanted strokes, colors and type."
         ],
-        "pair": [
-          { "src": "img/workwize-pricing.webp", "alt": "Workwize pricing page on a phone" },
-          { "src": "img/workwize-ui.webp", "alt": "Workwize interface scene listing devices with repair and replace actions" }
+        "gallery": [
+          [
+            {
+              "src": "img/workwize-posters.webp",
+              "alt": "Three Workwize posters in blue, green and white on a concrete wall",
+              "caption": "One system, three tones: the message, the person and the product."
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-business-card.webp",
+              "alt": "Blue Workwize business card on a stone ledge"
+            },
+            {
+              "src": "img/workwize-street-poster.webp",
+              "alt": "A person walking past a dark blue Workwize poster reading Remote equipment tool that will save you hours"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-social-ads.webp",
+              "alt": "Six Workwize social ads in blue, green, sky blue and lilac"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-stories.webp",
+              "alt": "Three Workwize story ads on phones: a person, the logo and a chart"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-app-listing.webp",
+              "alt": "Workwize app store listing and LinkedIn header"
+            },
+            {
+              "src": "img/workwize-x-profile.webp",
+              "alt": "Workwize profile on X with the symbol as its picture"
+            },
+            {
+              "src": "img/workwize-t-shirt.webp",
+              "alt": "Navy T-shirt with the Workwize logo"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-linkedin.webp",
+              "alt": "Workwize LinkedIn page with a branded header image"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "website",
+        "label": "Website",
+        "title": "Pages for the buyer in the room, not the feature list.",
+        "body": [
+          "The sitemap starts from who is visiting and what they need to get done. IT, HR and operations teams each have their own route in, and use cases follow the life of a device from procurement to redeployment. Simplified product screens do the explaining that stock photos can't."
+        ],
+        "points": [
+          [
+            "Routes by team",
+            "Separate paths for IT, HR and operations, each with its own proof."
+          ],
+          [
+            "Product visuals",
+            "Clean interface scenes that show a task being finished, not a crowded dashboard."
+          ],
+          [
+            "Modular CMS",
+            "The team publishes market pages, integrations and case studies without a developer."
+          ],
+          [
+            "Blog system",
+            "A thumbnail set that keeps every article on brand without a new design each time."
+          ]
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/workwize-sitemap.webp",
+              "alt": "Workwize sitemap grouping solutions by use case and by team",
+              "caption": "The sitemap: solutions by use case and by team."
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-wireframes.webp",
+              "alt": "Gray wireframes of the Workwize website pages, shown at an angle"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-laptop.webp",
+              "alt": "Workwize deployment page on a laptop, headlined Distribute and Install IT Assets Without Complex Logistics"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-pricing.webp",
+              "alt": "Workwize pricing page on a phone"
+            },
+            {
+              "src": "img/workwize-testimonial.webp",
+              "alt": "Customer quote card on the Workwize website"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-deployment-page.webp",
+              "alt": "Workwize deployment page with a device panel and customer logos"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-tablet.webp",
+              "alt": "Workwize procurement page on a tablet held in two hands"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-pages.webp",
+              "alt": "Finished Workwize website pages, shown at an angle"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-navigation.webp",
+              "alt": "Workwize website menus for company and solutions, with an icon and a line of text for each link"
+            },
+            {
+              "src": "img/workwize-sections.webp",
+              "alt": "Workwize page sections: global distribution, how it works, onboarding and demo form"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-ui-scenes.webp",
+              "alt": "Simplified Workwize interface scenes for onboarding, suppliers and equipment retrieval"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-ui.webp",
+              "alt": "Workwize interface scene listing devices with repair and replace actions"
+            },
+            {
+              "src": "img/workwize-team-at-work.webp",
+              "alt": "Two colleagues at a shared desk with laptops"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-blog.webp",
+              "alt": "Workwize blog on a laptop between black rocks"
+            }
+          ],
+          [
+            {
+              "src": "img/workwize-blog-thumbnails.webp",
+              "alt": "Six blog thumbnails from the Workwize thumbnail system"
+            },
+            {
+              "src": "img/workwize-web-guidelines.webp",
+              "alt": "Workwize website guidelines for grid, navigation and typography"
+            }
+          ]
         ]
       }
     ],
     "results": {
       "title": "One story for customers and investors.",
       "rows": [
-        ["$13M", "Series A raised within 12 months of the launch"],
-        ["3", "Months to deliver the brand, the website and the user experience"],
-        ["100+", "Countries served by the platform, now under one brand"]
+        [
+          "$13M",
+          "Series A raised within 12 months of the launch"
+        ],
+        [
+          "3",
+          "Months to deliver the brand, the website and the user experience"
+        ],
+        [
+          "100+",
+          "Countries served by the platform, now under one brand"
+        ]
       ],
       "body": "Workwize announced the round in January 2025. The marketing team reported a substantial increase in website traffic and demo requests after the relaunch, and publishes new pages without a developer.",
-      "quote": { "text": "They maintained stellar communication and met all deadlines.", "name": "Andre Stoorvogel", "initials": "AS", "role": "Marketing Lead, Workwize" }
+      "quote": {
+        "text": "They maintained stellar communication and met all deadlines.",
+        "name": "Andre Stoorvogel",
+        "initials": "AS",
+        "role": "Marketing Lead, Workwize"
+      },
+      "gallery": [
+        [
+          {
+            "src": "img/workwize-team.webp",
+            "alt": "The Workwize team together on a street in Amsterdam"
+          }
+        ]
+      ]
     },
-    "more": [0, 2, 3]
+    "more": [
+      0,
+      2,
+      3
+    ]
   },
   "aiPenguin": {
     "slug": "projects/ai-penguin",
@@ -102,18 +574,48 @@
     "title": "Positioning and a new website that lifted engagement by 50%",
     "industry": "AI consulting",
     "years": "2024 to 2025",
-    "services": ["Strategy", "Brand", "Guidelines", "Website"],
-    "details": [
-      ["Client", "AI Penguin"],
-      ["Industry", "Artificial intelligence"],
-      ["Growth stage", "Series A"],
-      ["Company size", "11 to 50 employees"]
+    "services": [
+      "Strategy",
+      "Brand",
+      "Guidelines",
+      "Website"
     ],
-    "cover": { "src": "img/ai-penguin-cover.webp", "alt": "AI Penguin services page on a laptop, headlined Unlock AI-Powered Growth", "width": 1920, "height": 1133 },
+    "details": [
+      [
+        "Client",
+        "AI Penguin"
+      ],
+      [
+        "Industry",
+        "Artificial intelligence"
+      ],
+      [
+        "Growth stage",
+        "Series A"
+      ],
+      [
+        "Company size",
+        "11 to 50 employees"
+      ]
+    ],
+    "cover": {
+      "src": "img/ai-penguin-cover.webp",
+      "alt": "AI Penguin services page on a laptop, headlined Unlock AI-Powered Growth"
+    },
     "stats": [
-      { "value": "+50", "unit": "%", "label": "deeper website engagement after the new brand launched" },
-      { "value": "1 idea", "label": "behind every page, deck and post: clear thinking, applied" },
-      { "value": "7", "label": "page templates that the whole website is built from" }
+      {
+        "value": "+50",
+        "unit": "%",
+        "label": "deeper website engagement after the new brand launched"
+      },
+      {
+        "value": "1 idea",
+        "label": "behind every page, deck and post: clear thinking, applied"
+      },
+      {
+        "value": "7",
+        "label": "page templates that the whole website is built from"
+      }
     ],
     "overview": {
       "lead": "AI Penguin designs custom AI solutions for businesses. The expertise was real, but in a market where every consultancy had added AI to its name, it was hard to see from the outside.",
@@ -121,60 +623,568 @@
     },
     "sections": [
       {
-        "id": "challenge", "label": "Challenge",
+        "id": "challenge",
+        "label": "Challenge",
         "title": "Stand out in a category that had started to look the same.",
-        "body": ["Buyers comparing AI consultancies were reading the same promises on the same dark, glowing websites. AI Penguin had to look credible to a cautious executive and still be remembered the next day."],
+        "body": [
+          "Buyers comparing AI consultancies were reading the same promises on the same dark, glowing websites. AI Penguin had to look credible to a cautious executive and still be remembered the next day."
+        ],
         "points": [
-          ["Crowded claims", "Every competitor said it was an AI company. Few said what a client would get."],
-          ["Borrowed visuals", "Neural meshes and glowing orbs had stopped meaning anything to buyers."],
-          ["A playful name", "Penguin is memorable, but a cartoon mascot would have cost the firm its authority."],
-          ["Complex services", "Strategy, custom development and implementation needed one simple explanation."]
+          [
+            "Crowded claims",
+            "Every competitor said it was an AI company. Few said what a client would get."
+          ],
+          [
+            "Borrowed visuals",
+            "Neural meshes and glowing orbs had stopped meaning anything to buyers."
+          ],
+          [
+            "A playful name",
+            "Penguin is memorable, but a cartoon mascot would have cost the firm its authority."
+          ],
+          [
+            "Complex services",
+            "Strategy, custom development and implementation needed one simple explanation."
+          ]
         ]
       },
       {
-        "id": "approach", "label": "Approach",
+        "id": "approach",
+        "label": "Approach",
         "title": "Sell the thinking, not the technology.",
-        "body": ["We positioned AI Penguin as a partner for making good decisions about AI, summed up in three words: \"Clear Thinking, Applied.\" It gave the team a reason to drop the jargon, and gave us a test for the design: if it didn't make something clearer, it went."],
-        "figure": { "src": "img/ai-penguin-guidelines.webp", "alt": "Pages from the AI Penguin brand guidelines: logo colors, patterns, palette, tote bag and typeface", "caption": "The brand guidelines, from logo rules to photography." }
+        "body": [
+          "We positioned AI Penguin as a partner for making good decisions about AI, summed up in three words: \"Clear Thinking, Applied.\" It gave the team a reason to drop the jargon, and gave us a test for the design: if it didn't make something clearer, it went."
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/ai-penguin-guidelines.webp",
+              "alt": "Pages from the AI Penguin brand guidelines: logo colors, patterns, palette, tote bag and typeface",
+              "caption": "The brand guidelines, from logo rules to photography."
+            }
+          ]
+        ]
       },
       {
-        "id": "identity", "label": "Identity",
+        "id": "identity",
+        "label": "Identity",
         "title": "A penguin in two strokes, with no cartoon in sight.",
-        "body": ["Two curved shapes form the bird, simple enough for a browser tab and strong enough for a billboard. The same curves scale up into patterns and image frames, so a layout reads as AI Penguin before the logo appears. Black and white keep it serious, Penguin Purple makes it theirs, and Switzer keeps long text easy to read."],
-        "swatches": [["Penguin Purple", "#7573ff", "#000"], ["Black", "#000000", "#fff"], ["Pink", "#fdcff3", "#000"], ["Green", "#06d59a", "#000"], ["Yellow", "#e3f058", "#000"], ["Orange", "#ff7d2e", "#000"]],
-        "pair": [
-          { "src": "img/ai-penguin-app.webp", "alt": "AI Penguin symbol and wordmark in white on a purple phone screen" },
-          { "src": "img/ai-penguin-type.webp", "alt": "Switzer typeface specimen in white on black" }
+        "body": [
+          "Two curved shapes form the bird, simple enough for a browser tab and strong enough for a billboard. The same curves scale up into patterns and image frames, so a layout reads as AI Penguin before the logo appears. Black and white keep it serious, Penguin Purple makes it theirs, and Switzer keeps long text easy to read."
         ],
-        "figure": { "src": "img/ai-penguin-posters.webp", "alt": "Three AI Penguin posters in white, black and purple on a concrete wall", "caption": "The curves of the mark become the layout." }
+        "gallery": [
+          [
+            {
+              "src": "img/ai-penguin-logo.webp",
+              "alt": "AI Penguin logo with its clear space measured by the symbol"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-app.webp",
+              "alt": "AI Penguin symbol and wordmark in white on a purple phone screen"
+            },
+            {
+              "src": "img/ai-penguin-sticker.webp",
+              "alt": "AI Penguin logo on a white sticker"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-palette.webp",
+              "alt": "AI Penguin color palette: Penguin Purple, black, yellow, green, orange and pink"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-type.webp",
+              "alt": "Switzer typeface specimen in white on black"
+            },
+            {
+              "src": "img/ai-penguin-type-scale.webp",
+              "alt": "AI Penguin type hierarchy, from folio and header to body copy"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-banners.webp",
+              "alt": "Two AI Penguin banners, one pink with the curved pattern and one black with a photo",
+              "caption": "The curves of the mark become patterns and picture frames."
+            }
+          ]
+        ]
       },
       {
-        "id": "website", "label": "Website",
-        "title": "A website that answers questions before the first call.",
-        "body": ["The site is planned around what a buyer asks: what do you do, have you done it before and how would it work for us. Seven templates cover every page, and articles sit beside the services, so the team's own thinking does part of the selling."],
-        "figure": { "src": "img/ai-penguin-sitemap.webp", "alt": "AI Penguin sitemap with the sections of each page template", "caption": "Every template, planned section by section before design." },
-        "points": [
-          ["Plain-word services", "Each service says what it is, who it helps and what happens next."],
-          ["Articles built in", "Article and category templates let the team publish as its thinking develops."],
-          ["Custom icons", "One line-icon set gives abstract services a shape people can follow."],
-          ["Documented design", "Color steps, type and spacing are written down, so new pages stay consistent."]
+        "id": "applications",
+        "label": "Applications",
+        "title": "Recognizable with the logo covered.",
+        "body": [
+          "We tried the system on everything a consultancy puts its name to, from a bus shelter to a LinkedIn header. The curves, the purple and a short sentence are enough to tell who is talking."
         ],
-        "pair": [
-          { "src": "img/ai-penguin-mobile.webp", "alt": "AI Penguin website on a phone held in one hand" },
-          { "src": "img/ai-penguin-social.webp", "alt": "AI Penguin social post reading Harness AI to Optimize Decision Making" }
+        "gallery": [
+          [
+            {
+              "src": "img/ai-penguin-posters.webp",
+              "alt": "Three AI Penguin posters in white, black and purple on a concrete wall",
+              "caption": "The curves of the mark become the layout."
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-bus-stop.webp",
+              "alt": "AI Penguin poster in a bus shelter"
+            },
+            {
+              "src": "img/ai-penguin-poster.webp",
+              "alt": "Black AI Penguin poster with a photo cropped into the curved shape"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-stories.webp",
+              "alt": "Three AI Penguin story ads on phones in green, white and pink"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-tote.webp",
+              "alt": "Black tote bag with the purple AI Penguin pattern, hanging on a fence"
+            },
+            {
+              "src": "img/ai-penguin-bottle.webp",
+              "alt": "Hand holding a black water bottle with the AI Penguin symbol"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-linkedin.webp",
+              "alt": "AI Penguin LinkedIn page with a branded header image"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-x-profile.webp",
+              "alt": "AI Penguin profile on X with a patterned header"
+            },
+            {
+              "src": "img/ai-penguin-social.webp",
+              "alt": "AI Penguin social post reading Harness AI to Optimize Decision Making"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "website",
+        "label": "Website",
+        "title": "A website that answers questions before the first call.",
+        "body": [
+          "The site is planned around what a buyer asks: what do you do, have you done it before and how would it work for us. Seven templates cover every page, and articles sit beside the services, so the team's own thinking does part of the selling."
+        ],
+        "points": [
+          [
+            "Plain-word services",
+            "Each service says what it is, who it helps and what happens next."
+          ],
+          [
+            "Articles built in",
+            "Article and category templates let the team publish as its thinking develops."
+          ],
+          [
+            "Custom icons",
+            "One line-icon set gives abstract services a shape people can follow."
+          ],
+          [
+            "Documented design",
+            "Color steps, type and spacing are written down, so new pages stay consistent."
+          ]
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/ai-penguin-sitemap.webp",
+              "alt": "AI Penguin sitemap with the sections of each page template",
+              "caption": "Every template, planned section by section before design."
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-homepage.webp",
+              "alt": "AI Penguin homepage on a laptop, headlined Harness AI to Optimize Decision-Making, Reduce Costs, and Unlock New Growth Opportunities"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-mobile.webp",
+              "alt": "AI Penguin website on a phone held in one hand"
+            },
+            {
+              "src": "img/ai-penguin-labels.webp",
+              "alt": "AI Penguin interface labels reading AI Expertise, Proven Innovation and Tailored Solutions"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-pages.webp",
+              "alt": "AI Penguin about, services and contact pages side by side"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-icons.webp",
+              "alt": "Six AI Penguin line icons above the website navigation"
+            },
+            {
+              "src": "img/ai-penguin-photography.webp",
+              "alt": "A person wearing a virtual reality headset in blue and purple light"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-spec.webp",
+              "alt": "AI Penguin page sections with spacing measurements for the build"
+            }
+          ],
+          [
+            {
+              "src": "img/ai-penguin-web-styles.webp",
+              "alt": "AI Penguin website styles: color steps, corner radius and typography"
+            }
+          ]
         ]
       }
     ],
     "results": {
       "title": "Visitors who go further in.",
       "rows": [
-        ["+50%", "Deeper website engagement after the new brand launched"],
-        ["7", "Page templates that the whole website is built from"],
-        ["1", "Brand system across the website, social, print and outdoor"]
+        [
+          "+50%",
+          "Deeper website engagement after the new brand launched"
+        ],
+        [
+          "7",
+          "Page templates that the whole website is built from"
+        ],
+        [
+          "1",
+          "Brand system across the website, social, print and outdoor"
+        ]
       ],
       "body": "Engagement on the website grew by half after the new brand launched. The team also has a brand it can run by itself across proposals, decks, LinkedIn and events.",
-      "quote": { "text": "They quickly understood our ambition to build a more polished and credible AI consultancy brand.", "name": "João Filgueiras", "initials": "JF", "role": "Founder, AI Penguin" }
+      "quote": {
+        "text": "They quickly understood our ambition to build a more polished and credible AI consultancy brand.",
+        "name": "João Filgueiras",
+        "initials": "JF",
+        "role": "Founder, AI Penguin"
+      }
     },
-    "more": [0, 1, 4]
+    "more": [
+      0,
+      1,
+      3
+    ]
+  },
+  "aliando": {
+    "slug": "projects/aliando",
+    "updated": "2026-12-27",
+    "client": "Aliando",
+    "logo": "img/logos/aliando.svg",
+    "seo": {
+      "title": "Aliando case study: post-merger brand identity | Synq",
+      "description": "How two Microsoft cloud partners became Aliando: one position, one identity and a full set of guidelines, ready for launch within 90 days of the merger.",
+      "summary": "Synq case study: positioning, brand identity, applications and guidelines for Aliando, the Microsoft cloud partner formed by the merger of Henson Group and myCloudDoor."
+    },
+    "title": "Two cloud companies, one new brand, ready to launch in 90 days",
+    "industry": "Cloud and AI services",
+    "years": "2025",
+    "services": [
+      "Strategy",
+      "Brand",
+      "Guidelines"
+    ],
+    "details": [
+      [
+        "Client",
+        "Aliando"
+      ],
+      [
+        "Industry",
+        "Cloud, data and AI"
+      ],
+      [
+        "Growth stage",
+        "Enterprise"
+      ],
+      [
+        "Company size",
+        "201 to 500 employees"
+      ]
+    ],
+    "live": "https://aliando.com",
+    "cover": {
+      "src": "img/aliando-cover.webp",
+      "alt": "Aliando website on a laptop, headlined Your Partner in Innovation"
+    },
+    "stats": [
+      {
+        "value": "90 days",
+        "label": "from the merger to a complete brand, ready to launch"
+      },
+      {
+        "value": "175",
+        "label": "countries where the new brand was rolled out"
+      },
+      {
+        "value": "+35",
+        "unit": "%",
+        "label": "website traffic after the rebrand"
+      }
+    ],
+    "overview": {
+      "lead": "In July 2025, Henson Group and myCloudDoor merged into one Microsoft cloud partner. Both had loyal clients and a name people knew. The new company had neither yet.",
+      "body": "We gave it a position, an identity, a set of applications and the guidelines to run them, inside the 90 days the merger allowed."
+    },
+    "sections": [
+      {
+        "id": "challenge",
+        "label": "Challenge",
+        "title": "Become one company without losing either set of clients.",
+        "body": [
+          "A merger makes clients nervous. They wonder who will answer the phone, and whether the people they trusted are still there. Aliando had to look like a step up for both sides, not a takeover of one by the other."
+        ],
+        "points": [
+          [
+            "Two reputations",
+            "Each company had spent years earning trust under a name that was about to disappear."
+          ],
+          [
+            "A fixed date",
+            "The brand had to be ready 90 days after the merger, with no room for a second attempt."
+          ],
+          [
+            "Careful buyers",
+            "Enterprise IT leaders read proposals closely and notice when a supplier looks improvised."
+          ],
+          [
+            "Many regions",
+            "Teams in different countries needed to start using the brand at the same time."
+          ]
+        ]
+      },
+      {
+        "id": "approach",
+        "label": "Approach",
+        "title": "Make the merger the reason to choose them.",
+        "body": [
+          "Most merged companies hope nobody asks about it. We did the opposite. The position, \"Two Partners, One Force,\" tells clients what they gain: more people, more regions and one team across the Microsoft stack. The logo, the layouts and the launch messages all start from that line."
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/aliando-overview.webp",
+              "alt": "Aliando brand overview: logo, type, posters, phone and laptop on a blue background",
+              "caption": "The whole system at a glance."
+            }
+          ]
+        ]
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "title": "Two circles that close into one ring.",
+        "body": [
+          "The symbol starts as two overlapping circles, one for each company, and turns them into a single ring. Dark blue gives it the weight an enterprise buyer expects. Brighter blues, gold and orange keep it from feeling cold. Montenna sets the headlines and Avenir Next does the reading."
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/aliando-logo.webp",
+              "alt": "Aliando logo on a soft blue gradient"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-logo-construction.webp",
+              "alt": "White Aliando symbol and logo with construction lines on blue"
+            },
+            {
+              "src": "img/aliando-app-icon.webp",
+              "alt": "Aliando app icon on a sky blue phone screen"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-palette.webp",
+              "alt": "Aliando color palette: Aliando blue, sky blue, gold, orange, dark blue and four grays"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-symbol-colors.webp",
+              "alt": "Aliando symbol in white on orange, blue, dark blue and gold circles"
+            },
+            {
+              "src": "img/aliando-pattern.webp",
+              "alt": "Aliando brand pattern built from rings and solid circles"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-type.webp",
+              "alt": "Aliando typography statement naming Montenna for headings and Avenir Next for body copy"
+            },
+            {
+              "src": "img/aliando-type-scale.webp",
+              "alt": "Aliando type hierarchy, from folio and header to body copy"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-team-photo.webp",
+              "alt": "Two colleagues laughing at a laptop, in black and white"
+            },
+            {
+              "src": "img/aliando-photo-symbol.webp",
+              "alt": "A person at a desk with the white Aliando symbol over the photo"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "applications",
+        "label": "Applications",
+        "title": "At home in a proposal and on a building.",
+        "body": [
+          "Aliando meets its clients in capability statements, at Microsoft events, on LinkedIn and across a table. We designed for those places first. The ring scales from a business card to a facade, and the gradients carry the color when there is no photo."
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/aliando-building.webp",
+              "alt": "Aliando billboard design on the corner of a New York building"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-banner.webp",
+              "alt": "Dark blue Aliando banner reading Offer comprehensive suite of solutions for businesses"
+            },
+            {
+              "src": "img/aliando-street-poster.webp",
+              "alt": "A person walking past an Aliando poster on a gold wall"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-posters.webp",
+              "alt": "Four Aliando posters on a street wall as a cyclist rides past"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-business-cards.webp",
+              "alt": "Two Aliando business cards on a dark ridged surface"
+            },
+            {
+              "src": "img/aliando-event-poster.webp",
+              "alt": "Framed Aliando poster reading Intelligent Data, Smarter Business"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-billboard.webp",
+              "alt": "Aliando billboard reading Empowering businesses with cutting-edge cloud technologies and exceptional services"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-tote.webp",
+              "alt": "White tote bag with the Aliando ring"
+            },
+            {
+              "src": "img/aliando-t-shirt.webp",
+              "alt": "Folded dark blue T-shirt with the Aliando logo and ring"
+            },
+            {
+              "src": "img/aliando-tape.webp",
+              "alt": "Roll of packing tape printed with the Aliando logo"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "guidelines",
+        "label": "Guidelines",
+        "title": "A working kit for every regional team.",
+        "body": [
+          "Rules only help if people can use them on a busy Tuesday. Next to the guidelines, the teams received templates they can rearrange: pitch decks, capability statements for each practice, proposal responses, an event kit and social posts."
+        ],
+        "points": [
+          [
+            "Pitch decks",
+            "Modules for sales, technical and executive audiences."
+          ],
+          [
+            "Capability statements",
+            "One frame that adapts to Azure, data and AI, cybersecurity and SAP."
+          ],
+          [
+            "Proposal responses",
+            "A template that works beside Microsoft branding."
+          ],
+          [
+            "Events and social",
+            "Kits for conferences and roadshows, and posts that flex by region."
+          ]
+        ],
+        "gallery": [
+          [
+            {
+              "src": "img/aliando-guidelines.webp",
+              "alt": "Pages from the Aliando visual identity guidelines",
+              "caption": "The visual identity guidelines."
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-story.webp",
+              "alt": "Aliando story ad on a phone reading Unlock the power of possibility with Aliando Data and AI"
+            },
+            {
+              "src": "img/aliando-social.webp",
+              "alt": "Aliando social post about a comprehensive suite of solutions"
+            }
+          ],
+          [
+            {
+              "src": "img/aliando-x-profile.webp",
+              "alt": "Aliando profile on X with a branded header image"
+            }
+          ]
+        ]
+      }
+    ],
+    "results": {
+      "title": "One name, in use everywhere.",
+      "rows": [
+        [
+          "90",
+          "Days from the merger to a complete brand, ready to launch"
+        ],
+        [
+          "175",
+          "Countries where the new brand was rolled out"
+        ],
+        [
+          "+35%",
+          "Website traffic after the rebrand"
+        ]
+      ],
+      "body": "Aliando launched on schedule with its identity, guidelines and applications complete. The brand has since appeared across Microsoft partner channels, the industry press and the company's own roadshows, and did not need a round of corrections after launch."
+    },
+    "more": [
+      0,
+      1,
+      2
+    ]
   }
 }

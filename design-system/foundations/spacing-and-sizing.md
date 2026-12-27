@@ -29,7 +29,7 @@ Fixed dimensions of things (icons, avatars, controls, media): `--size-<px>`. The
 `--size-1`, `--size-2`, `--size-4`, `--size-6`, `--size-8`, `--size-10`, `--size-12`, `--size-14`, `--size-16`, `--size-18`, `--size-20`, `--size-22`, `--size-24`, `--size-26`, `--size-28`, `--size-30`, `--size-32`, `--size-36`, `--size-40`, `--size-44`, `--size-48`, `--size-52`, `--size-56`, `--size-60`, `--size-64`, `--size-72`, `--size-76`, `--size-92`, `--size-120`, `--size-240`, `--size-300`, `--size-340`, `--size-380`, `--size-440`, `--size-520`, `--size-560`, `--size-570`, `--size-620`, `--size-640`, `--size-820`, `--size-860`, `--size-880`, `--size-960`.
 
 ## Offsets
-Positioning nudges for absolutely placed things (badges, decorative marks): `--offset-n9999`, `--offset-n10`, `--offset-n8`, `--offset-1`, `--offset-2`, `--offset-4`, `--offset-6`, `--offset-12`, `--offset-14`, `--offset-16`, `--offset-18`, `--offset-20`, `--offset-24`, `--offset-64`, `--offset-96`, `--offset-104`, `--offset-24-36`.
+Positioning nudges for absolutely placed things (badges, decorative marks): `--offset-n9999`, `--offset-n10`, `--offset-n8`, `--offset-1`, `--offset-2`, `--offset-4`, `--offset-6`, `--offset-12`, `--offset-14`, `--offset-16`, `--offset-18`, `--offset-20`, `--offset-24`, `--offset-64`, `--offset-96`, `--offset-24-36`.
 
 ## Rules
 - Space with tokens only; `tools/lint_tokens.py` fails on any px value in a stylesheet.

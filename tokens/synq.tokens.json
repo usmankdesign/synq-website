@@ -3980,20 +3980,6 @@
     }
    }
   },
-  "104": {
-   "$value": {
-    "value": 104.0,
-    "unit": "px"
-   },
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "primitive",
-     "css": "104px",
-     "name": "--offset-104"
-    }
-   }
-  },
   "24-36": {
    "$value": "clamp(24px,2.6vw,36px)",
    "$type": "dimension",
@@ -8274,6 +8260,62 @@
      "layer": "component",
      "css": "var(--text-lead-size)",
      "name": "--line-list-size"
+    }
+   }
+  }
+ },
+ "gallery": {
+  "caption-gap": {
+   "$value": "{space.12}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-12)",
+     "name": "--gallery-caption-gap"
+    }
+   }
+  },
+  "caption-size": {
+   "$value": "{font-size.2}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--font-size-2)",
+     "name": "--gallery-caption-size"
+    }
+   }
+  },
+  "gap": {
+   "$value": "{space.12-16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-12-16)",
+     "name": "--gallery-gap"
+    }
+   }
+  },
+  "placeholder": {
+   "$value": "{color.surface-placeholder}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-placeholder)",
+     "name": "--gallery-placeholder"
+    }
+   }
+  },
+  "radius": {
+   "$value": "{radius.card}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-card)",
+     "name": "--gallery-radius"
     }
    }
   }
