@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.37.2 · 2026-12-28
+- The Workwize logo icon in reviews is Workwize Blue (#217AF7), as in the client's own brand guide (`img/workwize-logo.webp`), instead of their dark blue.
+- 9.37.1 is recorded as the approved baseline.
+
 ## 9.37.1 · 2026-12-28
 - Client logos in reviews stand in a rounded tile (24px, 8px corners) instead of a circle. The logo icon sits in the middle with the same margin for every client.
 - Logo files and drawings carry their content's hash in the address. Cloudflare lets browsers keep them for four hours, so after 9.36.0 a returning visitor saw the old, uncentered icons run over the edge of the circle.

@@ -28,6 +28,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
+| Workwize logo icon in Workwize Blue instead of dark blue | Usman, 2026-12-28 | Every Workwize review |
 | Client logos in reviews stand in a rounded tile instead of a circle | Usman, 2026-12-28 | Every review |
 | "Design, engineering and growth partner for AI and tech startups" everywhere; hero pill without a dot; Clutch stars in Clutch's red (the color lives in the logo file, not in a token); white icon tiles under "What it leads to" | Usman, 2026-12-28 | Homepage, About, Work, contact page, footer, Process page |
 | Smaller photo and name in the homepage case cards, logo icons centered in their circles and closer to the name, eight questions on the Process page | Usman, 2026-12-28 | Homepage case cards; every review; Process page |
