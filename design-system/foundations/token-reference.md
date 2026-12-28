@@ -838,6 +838,65 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--team-card-radius` | `var(--radius-24)` |
 | `--team-card-width` | `var(--size-240-360)` |
 
+### Art
+
+| Token | Value |
+|---|---|
+| `--art-beam` | `var(--color-accent-soft)` |
+| `--art-bg` | `var(--color-surface-muted)` |
+| `--art-box` | `var(--color-border-default)` |
+| `--art-face` | `var(--color-surface-raised)` |
+| `--art-glass` | `var(--color-surface-translucent-hover)` |
+| `--art-ink` | `var(--color-surface-inverse)` |
+| `--art-ink-line` | `var(--color-surface-inverse)` |
+| `--art-lift` | `var(--size-48)` |
+| `--art-line` | `var(--color-ornament-separator)` |
+| `--art-lit` | `var(--color-accent)` |
+| `--art-lit-side` | `var(--color-accent-strong)` |
+| `--art-loop-default` | `var(--motion-loop-drift)` |
+| `--art-loop-long` | `calc(var(--motion-loop-pulse)*6)` |
+| `--art-pulse` | `var(--color-surface-inverse)` |
+| `--art-radius` | `var(--radius-surface)` |
+| `--art-side` | `var(--color-surface-placeholder)` |
+| `--art-stroke` | `var(--border-width-thin)` |
+| `--art-stroke-glow` | `var(--size-12)` |
+| `--art-stroke-lg` | `var(--border-width-thick)` |
+| `--art-text` | `var(--color-text-primary)` |
+| `--art-text-size` | `var(--text-body-size)` |
+| `--art-text-size-lg` | `var(--text-heading-6-size)` |
+
+### Process step
+
+| Token | Value |
+|---|---|
+| `--process-step-bar` | `var(--color-surface-placeholder)` |
+| `--process-step-bar-done` | `var(--color-surface-inverse)` |
+| `--process-step-bar-height` | `var(--size-4)` |
+| `--process-step-border` | `var(--color-border-default)` |
+| `--process-step-columns` | `var(--size-120) minmax(0,1fr)` |
+| `--process-step-gap` | `var(--space-64-96)` |
+| `--process-step-name-size` | `var(--text-heading-3-size)` |
+
+### Statement
+
+| Token | Value |
+|---|---|
+| `--statement-border` | `var(--color-border-default)` |
+| `--statement-columns` | `var(--size-40) minmax(0,1fr)` |
+| `--statement-from` | `var(--color-text-tertiary)` |
+| `--statement-padding` | `var(--space-24-32)` |
+| `--statement-size` | `var(--text-heading-4-size)` |
+
+### Layer
+
+| Token | Value |
+|---|---|
+| `--layer-bar-color` | `var(--color-accent)` |
+| `--layer-bar-width` | `var(--size-4)` |
+| `--layer-border` | `var(--color-border-inverse-default)` |
+| `--layer-indent` | `var(--space-24)` |
+| `--layer-padding` | `var(--space-24)` |
+
 ### Row list
 
 | Token | Value |

@@ -1,0 +1,36 @@
+---
+// The hero drawing of the process page: four disciplines run side by side and reach each of the six steps at the same moment.
+// Pulses move at their own pace between two gates (a different easing per track) and always arrive together.
+import Art from './Art.astro';
+import Solid from './Solid.astro';
+import { iso } from '../../lib/iso';
+interface Props { steps: string[]; label: string }
+const { steps, label } = Astro.props;
+const v = iso({ turn: 23, tilt: 35, scale: 1, x: 190, y: 150 });
+const TRACKS = ['Design', 'Engineering', 'Growth', 'AI'];
+const START = 140, STEP = 190, D = 296, W = START + STEP * steps.length;
+const ty = (i: number) => 58 + i * 60;
+const gx = (i: number) => START + (i + .5) * STEP;
+const base = v.plate(0, 0, 0, W, D, 16, 28);
+const gates = steps.map((name, i) => {
+  const [lx, ly] = v.at([gx(i), 40, 16 + 118 + 40]);
+  return { name, n: String(i + 1).padStart(2, '0'), shape: v.gate(gx(i), 24, 16, D - 48, 118, 10, 20), lx, ly, at: (i + .5) / steps.length };
+});
+---
+<Art label={label} loop="long" class="art--board">
+<svg class="art-pan" viewBox="0 14 1440 636" aria-hidden="true">
+<Solid shape={base} />
+{steps.map((_, i) => i > 0 && <path class="art-line art-line--dash" d={v.line([START + i * STEP, 20, 16], [START + i * STEP, D - 20, 16])} />)}
+{TRACKS.map((t, i) => <g>
+<path class="art-line" d={v.line([START, ty(i), 16], [W, ty(i), 16])} />
+<path class={`art-glow art-run art-run--${i + 1}`} pathLength="1200" d={v.line([START, ty(i), 16], [W, ty(i), 16])} />
+<path class={`art-pulse art-run art-run--${i + 1}`} pathLength="1200" d={v.line([START, ty(i), 16], [W, ty(i), 16])} />
+<text class="art-text" transform={v.onGround(24, ty(i) + 6, 16)}>{t}</text></g>)}
+{gates.map((g, i) => <g style={`--at:${g.at.toFixed(4)}`}>
+<Solid shape={g.shape} tone="glass" />
+<g class:list={['art-flash', i === steps.length - 1 && 'is-rest']}><Solid shape={g.shape} tone="lit" /></g>
+<g transform={`translate(${g.lx} ${g.ly})`}><g class="art-pill"><rect x="-62" y="-20" width="124" height="40" rx="12" /><text text-anchor="middle" y="6"><tspan class="art-number">{g.n}</tspan><tspan dx="6">{g.name}</tspan></text></g>
+<g class:list={['art-flash art-pill art-pill--ink', i === steps.length - 1 && 'is-rest']}><rect x="-62" y="-20" width="124" height="40" rx="12" /><text text-anchor="middle" y="6"><tspan class="art-number">{g.n}</tspan><tspan dx="6">{g.name}</tspan></text></g></g>
+</g>)}
+</svg>
+</Art>

@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.30.0
+**Added, component:** `--art-*`, `--process-step-*`, `--statement-*`, `--layer-*`.
+
 ## 9.28.0
 **Added, component:** `--booking-inset`, `--booking-width`.
 

@@ -1,0 +1,7 @@
+---
+// Solid: one drawn object of an illustration, its wall under its face. tone: paper (white) | ink (black) | lit (yellow) | glass.
+import type { Shape } from '../../lib/iso';
+interface Props { shape: Shape; tone?: 'paper' | 'ink' | 'lit' | 'glass' }
+const { shape, tone = 'paper' } = Astro.props;
+---
+<g class={`art-solid art-solid--${tone}`}><path class="art-side" d={shape.side} /><path class="art-face" d={shape.face} /></g>

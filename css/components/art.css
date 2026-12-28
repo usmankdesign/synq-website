@@ -1,0 +1,109 @@
+/* Art: animated line illustrations drawn with src/lib/iso.ts, one orthographic viewpoint for the whole site.
+   <div class="art [art--inverse] [art--long]"><div class="art-figure"><div class="art-stage" role="img" aria-label="...">
+     <svg aria-hidden="true">...</svg></div><button class="motion-clip-button art-button">...</button></div></div>
+   Without .has-motion every part rests in its finished state. The script adds .has-motion, .is-playing (wanted) and
+   .is-onscreen; parts move only with all three. Timing: every part shares one loop (--art-loop) and starts at --at (0 to 1).
+   Solids: --paper white, --ink black, --lit Bright Yellow, --glass see-through. */
+@layer components {
+.art{position:relative;overflow:hidden;border-radius:var(--art-radius);background:var(--art-bg);--art-loop:var(--art-loop-default)}
+.art--long{--art-loop:var(--art-loop-long)}
+.art--inverse{background:none;border-radius:0;overflow:visible}
+.art-stage svg{display:block;width:100%;height:auto;--dx:0;--dy:0}
+.art-button svg{width:var(--motion-clip-icon-size);height:var(--motion-clip-icon-size)}
+.art-figure{position:relative}
+.art-button{z-index:1}
+
+.art-side,.art-face{stroke:var(--art-line);stroke-width:var(--art-stroke);stroke-linejoin:round}
+.art-side{fill:var(--art-side)}
+.art-face{fill:var(--art-face)}
+.art-solid--glass .art-side{fill:none}
+.art-solid--glass .art-face{fill:var(--art-glass)}
+.art-solid--ink .art-side,.art-solid--ink .art-face{fill:var(--art-ink);stroke:var(--art-ink-line)}
+.art-solid--lit .art-side{fill:var(--art-lit-side);stroke:var(--art-ink)}
+.art-solid--lit .art-face{fill:var(--art-lit);stroke:var(--art-ink)}
+.art-line{fill:none;stroke:var(--art-line);stroke-width:var(--art-stroke)}
+.art-line--dash{stroke-dasharray:3 6}
+.art-line--ink{stroke:var(--art-ink)}
+.art-box{fill:var(--art-box)}
+.art-box--ink,.art-box--pick{fill:var(--art-ink)}
+.art-text{fill:var(--art-text);font-size:var(--art-text-size);letter-spacing:var(--text-body-letter-spacing)}
+.art-text--lg{font-size:var(--art-text-size-lg);letter-spacing:var(--text-heading-6-letter-spacing)}
+.art-text--halo{paint-order:stroke;stroke:var(--art-bg);stroke-width:var(--art-stroke-glow);stroke-linejoin:round}
+.art-text--lit{fill:var(--color-text-on-accent)}
+.art-pill rect{fill:var(--art-face);stroke:var(--art-line);stroke-width:var(--art-stroke)}
+.art-pill text{fill:var(--art-text);font-size:var(--art-text-size);letter-spacing:var(--text-body-letter-spacing)}
+.art-number{fill:var(--color-text-tertiary)}
+.art-pill--ink rect{fill:var(--art-ink);stroke:var(--art-ink)}
+.art-pill--ink text{fill:var(--color-text-inverse)}
+.art-pill--ink .art-number{fill:var(--color-text-accent-on-dark)}
+.art-badge{fill:var(--art-ink)}
+.art-tick{fill:none;stroke:var(--art-lit);stroke-width:var(--art-stroke-lg);stroke-linecap:round;stroke-linejoin:round}
+.art-beam{fill:var(--art-beam);stroke:var(--art-ink);stroke-width:var(--art-stroke)}
+.art-pulse,.art-glow{fill:none;stroke-linecap:round;opacity:var(--opacity-0)}
+.art-pulse{stroke:var(--art-pulse);stroke-width:var(--art-stroke-lg)}
+.art-glow{stroke:var(--art-lit);stroke-width:var(--art-stroke-glow)}
+
+/* at rest: the finished drawing */
+.art-flash:not(.is-rest),.art-passes:not(.is-rest),.art-loose,.art-scan{opacity:var(--opacity-0)}
+.art-travel{transform:translate(calc(var(--dx)*var(--rest)),calc(var(--dy)*var(--rest)))}
+.art-chosen{transform:translateY(calc(var(--art-lift)*-1))}
+.art-passed{opacity:var(--opacity-0p6)}
+
+/* in motion */
+.has-motion :is(.art-run,.art-flash,.art-gather,.art-loose,.art-settled,.art-rise,.art-chosen,.art-passed,.art-picked,.art-drop,.art-grow,.art-pan,.art-travel,.art-passes,.art-beat,.art-pop,.art-scan,.art-orbit,.art-fall){animation:var(--art-name) var(--art-loop) var(--art-ease,var(--motion-ease-linear)) calc(var(--art-loop)*var(--at,0)) infinite both;animation-play-state:paused}
+.has-motion.is-playing.is-onscreen :is(.art-run,.art-flash,.art-gather,.art-loose,.art-settled,.art-rise,.art-chosen,.art-passed,.art-picked,.art-drop,.art-grow,.art-pan,.art-travel,.art-passes,.art-beat,.art-pop,.art-scan,.art-orbit,.art-fall){animation-play-state:running}
+.art-run{--art-name:art-run;--at:0;stroke-dasharray:70 1400}
+.art-run--1{--art-ease:var(--ease-custom-0)}
+.art-run--3{--art-ease:var(--ease-standard)}
+.art-flash{--art-name:art-flash}
+.art-gather{--art-name:art-gather;--art-ease:var(--ease-custom-0)}
+.art-loose{--art-name:art-loose}
+.art-settled{--art-name:art-settled}
+.art-rise{--art-name:art-rise;--art-ease:var(--ease-standard)}
+.art-chosen{--art-name:art-chosen;--at:0;--art-ease:var(--ease-standard)}
+.art-passed{--art-name:art-passed;--at:0}
+.art-picked{--art-name:art-picked;--at:0}
+.art-drop{--art-name:art-drop;--art-ease:var(--ease-standard)}
+.art-grow{--art-ease:var(--ease-standard);--at:0}
+.art-grow--1{--art-name:art-grow-1}.art-grow--2{--art-name:art-grow-2}.art-grow--3{--art-name:art-grow-3}.art-grow--4{--art-name:art-grow-4}
+.art-travel{--art-name:art-travel}
+.art-passes{--art-name:art-passes}
+.art-beat{--art-name:art-beat}
+.art-pop{--art-name:art-pop;--art-ease:var(--ease-standard);transform-box:fill-box;transform-origin:center}
+.art-scan{--art-name:art-scan;--art-ease:var(--ease-custom-0)}
+.art-orbit{--art-name:art-orbit;stroke-dasharray:90 1110}
+.art-fall{--art-name:art-fall;--art-loop:calc(var(--art-loop-default)/4);--at:var(--lag);stroke-dasharray:24 200}
+
+@keyframes art-run{0%{stroke-dashoffset:70;opacity:0}1%{opacity:1}8.333%{stroke-dashoffset:-30}25%{stroke-dashoffset:-230}41.667%{stroke-dashoffset:-430}58.333%{stroke-dashoffset:-630}75%{stroke-dashoffset:-830}91.667%{stroke-dashoffset:-1030}99%{opacity:1}100%{stroke-dashoffset:-1200;opacity:0}}
+@keyframes art-flash{0%{opacity:0}2%,14%{opacity:1}22%,100%{opacity:0}}
+@keyframes art-gather{0%,14%{transform:translate(var(--dx),var(--dy))}38%,86%{transform:none}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes art-loose{0%,20%{opacity:1}36%,88%{opacity:0}96%,100%{opacity:1}}
+@keyframes art-settled{0%,38%{opacity:0}44%,82%{opacity:1}86%,100%{opacity:0}}
+@keyframes art-rise{0%{transform:translateY(var(--art-lift));opacity:0}10%,78%{transform:none;opacity:1}84%,100%{transform:translateY(var(--art-lift));opacity:0}}
+@keyframes art-chosen{0%,46%{transform:none}54%,92%{transform:translateY(calc(var(--art-lift)*-1))}100%{transform:none}}
+@keyframes art-passed{0%,46%{opacity:1}54%,92%{opacity:.6}100%{opacity:1}}
+@keyframes art-picked{0%,46%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@keyframes art-drop{0%{transform:translateY(calc(var(--art-lift)*-2));opacity:0}9%,64%{transform:none;opacity:1}70%,100%{transform:none;opacity:0}}
+@keyframes art-travel{0%{transform:none;opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes art-passes{0%,48%{opacity:0}52%,100%{opacity:1}}
+@keyframes art-beat{0%,14.6%{opacity:.4}16.6%,24%{opacity:1}30%,48%{opacity:.4}50%,57%{opacity:1}63%,81%{opacity:.4}83.3%,90%{opacity:1}96%,100%{opacity:.4}}
+@keyframes art-pop{0%{transform:scale(0)}6%,62%{transform:none}66%,100%{transform:scale(0)}}
+@keyframes art-scan{0%{transform:none;opacity:0}4%{opacity:1}52%{opacity:1}58%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes art-orbit{0%{stroke-dashoffset:90;opacity:1}100%{stroke-dashoffset:-1110;opacity:1}}
+@keyframes art-grow-1{0%,2%{transform:translateY(calc(var(--art-lift)*-1));opacity:0}12%,90%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes art-grow-2{0%,20%{transform:translateY(calc(var(--art-lift)*-1));opacity:0}30%,90%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes art-grow-3{0%,38%{transform:translateY(calc(var(--art-lift)*-1));opacity:0}48%,90%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes art-grow-4{0%,56%{transform:translateY(calc(var(--art-lift)*-1));opacity:0}66%,90%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes art-pan{0%{transform:none;opacity:0}3%{opacity:1}8.333%{transform:translateX(-9.5%)}91.667%{transform:translateX(-70.2%)}98%{opacity:1}100%{transform:translateX(-70.6%);opacity:0}}
+@keyframes art-fall{0%{stroke-dashoffset:24;opacity:0}20%{opacity:1}60%{opacity:1}90%,100%{stroke-dashoffset:-100;opacity:0}}
+.art--inverse{--art-pulse:var(--art-lit);--art-line:var(--color-ornament-inverse);display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-grid-column-gap);align-items:center}
+/* phones: the board is wider than the screen and the view follows the pulses from gate to gate */
+.art-pan{--art-name:none}
+@media (max-width:900px){.art--inverse{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:760px){
+.art-pan{--art-name:art-pan}
+.art--board .art-pan{width:340%;max-width:none}
+.art--board .art-pan{transform:translateX(-70.2%)}
+}
+@media (max-width:620px){.art--step{--art-text-size:var(--text-heading-5-size)}}
+}

@@ -1,0 +1,90 @@
+---
+// The six step drawings of the process page, on one viewpoint and one 4 by 3 canvas. step: 1 to 6.
+import Art from './Art.astro';
+import Solid from './Solid.astro';
+import { iso, type P3 } from '../../lib/iso';
+interface Props { step: number; label: string }
+const { step, label } = Astro.props;
+const v = iso({ scale: 1, x: 320, y: 240 });
+const r = (n: number) => Math.round(n * 1000) / 1000;
+
+// 1: five loose sheets gather into one brief
+const sheets = (['Goals', 'Numbers', 'Customers', 'Market', 'Your site'] as const).map((name, i) => {
+  const loose: P3 = ([[-112, 85, 0], [43, -175, 0], [152, -7, 0], [83, 143, 0], [-101, -34, 60]] as P3[])[i]!;
+  return { name, shape: v.plate(-105, -75, i * 15, 210, 150, 7, 12), text: v.onGround(-88, -42, i * 15 + 7), move: v.move(loose), z: i * 15 + 7, at: i * .02 };
+});
+// 2: five directions stand up, one is chosen
+const LAYOUTS = [
+  [[14, 14, 92, 10], [14, 34, 60, 10], [14, 58, 132, 50]],
+  [[14, 14, 132, 46], [14, 70, 60, 8], [86, 70, 60, 38], [14, 86, 48, 8]],
+  [[14, 14, 72, 12], [14, 34, 96, 12], [14, 62, 40, 46], [60, 62, 40, 46], [106, 62, 40, 46]],
+  [[14, 14, 60, 94], [84, 14, 62, 10], [84, 34, 62, 10], [84, 80, 40, 28]],
+  [[50, 14, 60, 10], [34, 32, 92, 10], [14, 58, 62, 50], [84, 58, 62, 50]],
+];
+const cards = LAYOUTS.map((boxes, i) => { const y = -170 + i * 78; return { boxes, y, shape: v.panel(-80, y, 0, 160, 122, 6, 10), face: v.onPanel(-80, y + 6, 122), at: i * .05 }; });
+// 3: parts drop onto one base
+const TILES: [number, number, number, number, 'paper' | 'ink' | 'lit'][] = [
+  [-140, -110, 280, 34, 'paper'], [-140, -66, 160, 92, 'ink'], [30, -66, 110, 40, 'paper'], [30, -16, 50, 42, 'lit'], [90, -16, 50, 42, 'paper'],
+  [-140, 36, 86, 74, 'paper'], [-44, 36, 86, 74, 'paper'], [52, 36, 88, 74, 'paper'] ];
+const tiles = TILES.map(([x, y, w, d, tone], i) => ({ tone, shape: v.plate(x, y, 14, w, d, 12, 8), x, y, w, d, at: i * .035 }));
+// 4: changes pass a check, then join the site
+const belt = v.plate(-250, -52, 0, 500, 104, 12, 18);
+const block = v.plate(-262, -30, 12, 60, 60, 34, 8);
+const post = (y: number) => v.gate(-6, y, 12, 14, 110, 14, 3);
+const beam = v.plate(-6, -74, 122, 14, 148, 16, 3);
+// 5: one light passes over every screen
+const screens = [
+  { x: -215, y: -40, w: 250, h: 166, boxes: [[16, 16, 60, 8], [190, 14, 44, 12], [16, 46, 150, 14], [16, 68, 104, 14], [16, 100, 218, 50]] },
+  { x: 25, y: 20, w: 112, h: 146, boxes: [[12, 14, 34, 7], [12, 36, 84, 10], [12, 52, 58, 10], [12, 76, 88, 56]] },
+  { x: 135, y: 80, w: 62, h: 118, boxes: [[10, 12, 20, 6], [10, 30, 42, 8], [10, 44, 30, 8], [10, 64, 42, 42]] },
+].map((s, i) => ({ ...s, shape: v.panel(s.x, s.y, 12, s.w, s.h, 8, 12), face: v.onPanel(s.x, s.y + 8, 12 + s.h), tick: v.at([s.x + s.w, s.y + 8, 12 + s.h]), at: r(.12 + i * .16) }));
+// 6: measure, change, check, round and round, and the site grows
+const ring = v.curve(t => [180 * Math.cos(t * 2 * Math.PI), 180 * Math.sin(t * 2 * Math.PI), 0], 96, true);
+const stops = ['Measure', 'Improve', 'Check'].map((name, i) => {
+  const deg = [180, 300, 60][i]!, a = deg * Math.PI / 180, x = 180 * Math.cos(a), y = 180 * Math.sin(a), [lx, ly] = v.at([x, y, 0]);
+  return { name, shape: v.plate(x - 26, y - 26, 0, 52, 52, 14, 14), lx, ly, at: deg / 360, front: x + y >= 0 };
+});
+const layers = [0, 1, 2, 3].map(i => ({ shape: v.plate(-64, -52, i * 22, 128, 104, 14, 12) }));
+---
+<Art label={label} class="art--step">
+<svg viewBox="50 37 540 405" aria-hidden="true">
+{step === 1 && <g transform="translate(0 24)">
+<path class="art-line art-line--dash" d={v.plate(-125, -95, 0, 250, 190, 0, 24).face} />
+{sheets.map((s, i) => <g class="art-gather" style={`${s.move};--at:${s.at}`}><Solid shape={s.shape} />
+<g class="art-loose"><text class="art-text" transform={s.text}>{s.name}</text><path class="art-line" d={v.line([-88, -20, s.z], [40, -20, s.z])} /><path class="art-line" d={v.line([-88, 2, s.z], [74, 2, s.z])} /><path class="art-line" d={v.line([-88, 24, s.z], [10, 24, s.z])} /></g>
+{i === 4 && <g class="art-settled"><Solid shape={s.shape} tone="lit" /><text class="art-text art-text--lg" transform={v.onGround(-88, -36, s.z)}>One brief</text><path class="art-line art-line--ink" d={v.line([-88, -12, s.z], [70, -12, s.z])} /><path class="art-line art-line--ink" d={v.line([-88, 12, s.z], [20, 12, s.z])} /></g>}</g>)}
+</g>}
+{step === 2 && <g transform="translate(0 40)">
+<Solid shape={v.plate(-110, -200, -14, 220, 400, 14, 24)} />
+{cards.map((c, i) => <g class="art-rise" style={`--at:${c.at}`}><g class={i === 2 ? 'art-chosen' : 'art-passed'}>
+<Solid shape={c.shape} />{i === 2 && <g class="art-picked"><Solid shape={c.shape} tone="lit" /></g>}
+<g transform={c.face}>{c.boxes.map(([x, y, w, h]) => <rect class={i === 2 ? 'art-box art-box--pick' : 'art-box'} x={x} y={y} width={w} height={h} rx="4" />)}</g></g></g>)}
+</g>}
+{step === 3 && <g transform="translate(0 6)">
+<Solid shape={v.plate(-170, -140, 0, 340, 280, 14, 28)} />
+{tiles.map(t => <path class="art-line art-line--dash" d={v.plate(t.x, t.y, 14, t.w, t.d, 0, 8).face} />)}
+{tiles.map(t => <g class="art-drop" style={`--at:${t.at}`}><Solid shape={t.shape} tone={t.tone} /></g>)}
+</g>}
+{step === 4 && <Fragment>
+<Solid shape={belt} />
+<path class="art-line" d={v.line([-236, 0, 12], [236, 0, 12])} />
+<Solid shape={post(-74)} />
+{[0, 1, 2].map(i => <g class="art-travel" style={`${v.move([452, 0, 0])};--at:${r(i / 3)};--rest:${[.08, .5, .92][i]}`}><Solid shape={block} /><g class:list={['art-passes', i > 0 && 'is-rest']}><Solid shape={block} tone="lit" /></g></g>)}
+<Solid shape={post(60)} /><Solid shape={beam} tone="ink" />
+<g class="art-beat" transform={`translate(${v.at([0, 0, 176]).join(' ')})`}><circle class="art-badge" r="22" /><path class="art-tick" d="M-8 0l6 6 11-12" /></g>
+</Fragment>}
+{step === 5 && <g transform="translate(10 60)">
+<Solid shape={v.plate(-240, -70, 0, 470, 190, 12, 24)} />
+{screens.map(s => <g><Solid shape={s.shape} /><g transform={s.face}>{s.boxes.map(([x, y, w, h], j) => <rect class={j === 1 && s.boxes.length === 5 ? 'art-box art-box--ink' : 'art-box'} x={x} y={y} width={w} height={h} rx="3" />)}</g>
+<g transform={`translate(${s.tick[0]} ${s.tick[1]})`}><g class="art-pop" style={`--at:${s.at}`}><circle class="art-badge" r="18" /><path class="art-tick" d="M-7 0l5 5 9-10" /></g></g></g>)}
+<g class="art-scan" style={v.move([440, 0, 0])}><path class="art-beam" d={v.gate(-224, -52, 12, 154, 200, 1, 2).face} /></g>
+</g>}
+{step === 6 && <g transform="translate(0 14)">
+<path class="art-line" d={ring} />
+<path class="art-glow art-orbit" pathLength="1200" d={ring} /><path class="art-pulse art-orbit" pathLength="1200" d={ring} />
+{stops.filter(s => !s.front).map(s => <g style={`--at:${r(s.at)}`}><Solid shape={s.shape} /><g class="art-flash"><Solid shape={s.shape} tone="lit" /></g><text class="art-text art-text--halo" text-anchor="middle" x={s.lx} y={s.ly + 46}>{s.name}</text></g>)}
+{layers.map((l, i) => <g class={`art-grow art-grow--${i + 1}`}><Solid shape={l.shape} tone={i === 3 ? 'lit' : 'paper'} /></g>)}
+{stops.filter(s => s.front).map(s => <g style={`--at:${r(s.at)}`}><Solid shape={s.shape} /><g class="art-flash"><Solid shape={s.shape} tone="lit" /></g><text class="art-text art-text--halo" text-anchor="middle" x={s.lx} y={s.ly + 46}>{s.name}</text></g>)}
+</g>}
+</svg>
+</Art>
