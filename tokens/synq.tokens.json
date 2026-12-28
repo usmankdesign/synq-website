@@ -9253,13 +9253,14 @@
     }
    }
   },
-  "card-border": {
-   "$value": "{color.border-default}",
+  "card-gap": {
+   "$value": "{space.24}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-border-default)",
-     "name": "--link-card-border"
+     "css": "var(--space-24)",
+     "name": "--link-card-gap"
     }
    }
   },
@@ -9270,27 +9271,6 @@
      "layer": "component",
      "css": "var(--text-heading-6-size)",
      "name": "--link-card-name-size"
-    }
-   }
-  },
-  "card-padding": {
-   "$value": "{space.16-20}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--space-16-20)",
-     "name": "--link-card-padding"
-    }
-   }
-  },
-  "card-radius": {
-   "$value": "{radius.surface-sm}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--radius-surface-sm)",
-     "name": "--link-card-radius"
     }
    }
   },
