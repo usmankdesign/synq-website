@@ -1,8 +1,8 @@
 /**
  * POST /api/contact: the project form on /contact (Cloudflare Pages Function).
  *
- * The form posts twice: stage "details" (name, email, company) as soon as step 1 is done, so a lead is kept
- * even if the visitor stops, then stage "project" with everything. Each submission is validated, checked
+ * A finished form posts once, as stage "project" with everything. A visitor who completes step 1 and then stops is
+ * posted once as stage "details" when they leave, so the lead is kept. Each submission is validated, checked
  * against the honeypot, and delivered to every configured destination:
  *
  *   CONTACT_MAIL                    email through the contact-mail Worker (service binding, no key; see workers/)
@@ -26,6 +26,10 @@ type Ctx = { request: Request; env: Env };
 
 const LIMITS: Record<string, number> = { name: 120, email: 254, company: 160, website: 300, message: 5000, budget: 60, timeline: 60, heard: 160 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// the email's rows, in reading order
+const LABELS: [string, string][] = [['name', 'Name'], ['email', 'Email'], ['company', 'Company'], ['website', 'Website'], ['services', 'Needs'],
+  ['budget', 'Budget'], ['timeline', 'Start'], ['message', 'Message'], ['heard', 'Heard about us from']];
+const STARTED = 'They filled in their details but left before sending the project questions.';
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -57,13 +61,15 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
 
   const jobs: Promise<boolean>[] = [];
   if (env.CONTACT_MAIL || (env.CONTACT_TO && (env.RESEND_API_KEY || (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID)))) {
-    const filled = Object.entries(lead).filter(([, v]) => v);
-    const rows = filled.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
+    const values: Record<string, string> = lead;
+    const filled = LABELS.map(([k, label]) => [label, values[k] ?? ''] as const).filter(([, v]) => v);
+    const note = stage === 'details' ? STARTED : '';
+    const rows = filled.map(([k, v]) => `<tr><th align="left" valign="top">${esc(k)}</th><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
     const line = (v: string) => v.replace(/[\r\n]+/g, ' ');
     const mail = {
       to: (env.CONTACT_TO ?? '').split(',').map(a => a.trim()).filter(Boolean), reply_to: lead.email,
-      subject: line(`${stage === 'project' ? 'New project' : 'New lead (step 1)'}: ${lead.name}${lead.company ? ', ' + lead.company : ''}`),
-      html: `<table cellpadding="6">${rows}</table>`, text: filled.map(([k, v]) => `${k}: ${v}`).join('\n'),
+      subject: line(`${stage === 'project' ? 'New inquiry' : 'Inquiry started'}: ${lead.name}${lead.company ? ', ' + lead.company : ''}`),
+      html: `${note && `<p>${note}</p>`}<table cellpadding="6">${rows}</table>`, text: (note && note + '\n\n') + filled.map(([k, v]) => `${k}: ${v}`).join('\n'),
     };
     const send = (url: string, token: string, from: string) => fetch(url, {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, ...mail }),
