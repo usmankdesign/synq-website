@@ -19,7 +19,9 @@ export const schedule = (root: HTMLElement): void => {
   plans.forEach(plan => {
     const line = $('.schedule-line', plan);
     if (!line) return;
-    const rest = (): void => { line.textContent = line.dataset.hint ?? ''; };
+    // On a narrow screen the line is where a step is explained, so the last step tapped stays there.
+    const narrow = matchMedia('(max-width:1000px)');
+    const rest = (): void => { if (!narrow.matches) line.textContent = line.dataset.hint ?? ''; };
     $$('.schedule-step', plan).forEach(step => {
       const bar = $('.schedule-bar', step);
       const card = $('.schedule-card', step), up = step.classList.contains('schedule-step--up');
@@ -34,10 +36,16 @@ export const schedule = (root: HTMLElement): void => {
         step.classList.remove('is-dismissed');
         const name = document.createElement('strong');
         name.textContent = bar?.dataset.name ?? '';
-        line.replaceChildren(name, ` ${bar?.dataset.line ?? ''}`);
+        const keep = document.createElement('span');
+        keep.className = 'schedule-line-keep';
+        keep.textContent = bar?.dataset.keep ?? '';
+        line.replaceChildren(name, ` ${bar?.dataset.line ?? ''} `, keep);
+        $$('.schedule-step', plan).forEach(s => s.classList.toggle('is-active', s === step));
       };
       step.addEventListener('pointerenter', show);
       step.addEventListener('focusin', show);
+      // Safari on a phone doesn't focus a button that is tapped.
+      step.addEventListener('click', show);
       step.addEventListener('pointerleave', rest);
       step.addEventListener('focusout', rest);
     });

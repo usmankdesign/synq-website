@@ -6080,6 +6080,16 @@
     }
    }
   },
+  "label-edge": {
+   "$value": "var(--border-width-thin) 0 0 var(--color-border-default)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--border-width-thin) 0 0 var(--color-border-default)",
+     "name": "--schedule-label-edge"
+    }
+   }
+  },
   "label-width": {
    "$value": "{size.240}",
    "$type": "dimension",
@@ -6088,6 +6098,17 @@
      "layer": "component",
      "css": "var(--size-240)",
      "name": "--schedule-label-width"
+    }
+   }
+  },
+  "label-width-compact": {
+   "$value": "{size.96}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-96)",
+     "name": "--schedule-label-width-compact"
     }
    }
   },
@@ -6193,6 +6214,17 @@
      "layer": "component",
      "css": "calc(2*var(--schedule-stripe)*1.4142)",
      "name": "--schedule-stripe-step"
+    }
+   }
+  },
+  "unit-width": {
+   "$value": "{size.120}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-120)",
+     "name": "--schedule-unit-width"
     }
    }
   }

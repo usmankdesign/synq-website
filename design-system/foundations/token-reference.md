@@ -761,7 +761,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--schedule-card-radius` | `var(--radius-surface-sm)` |
 | `--schedule-card-shadow` | `var(--elevation-overlay)` |
 | `--schedule-card-width` | `var(--size-320)` |
+| `--schedule-label-edge` | `var(--border-width-thin) 0 0 var(--color-border-default)` |
 | `--schedule-label-width` | `var(--size-240)` |
+| `--schedule-label-width-compact` | `var(--size-96)` |
 | `--schedule-lane-padding` | `var(--space-20)` |
 | `--schedule-line` | `var(--color-border-default)` |
 | `--schedule-padding` | `var(--space-16-24)` |
@@ -772,6 +774,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--schedule-stripe` | `var(--size-6)` |
 | `--schedule-stripe-duration` | `var(--motion-loop-pulse)` |
 | `--schedule-stripe-step` | `calc(2*var(--schedule-stripe)*1.4142)` |
+| `--schedule-unit-width` | `var(--size-120)` |
 
 ### Plan
 
