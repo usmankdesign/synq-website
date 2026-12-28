@@ -2,6 +2,19 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.38.0 · 2026-12-28
+Launch check of the whole site.
+- Closing call to action: "Thirty minutes" instead of "Twenty minutes", as the booking page and Cal.com say.
+- US spelling everywhere (optimization, inquiry, colors, center).
+- Sharing: every case study has its own picture (1200 x 630, cut from its cover at build time) and is an `article`; every page names the picture's size and alt text.
+- Structured data: every page carries the Synq organization record, so a search engine or AI assistant that reads one page knows who publishes it. The homepage has a `WebPage` with a date. Synq is an `Organization`; `ProfessionalService` is for a local business with a street address.
+- Work page description names the clients.
+- The 404 page finds its logos and drawings at any address depth.
+- The contact endpoint answers 403 instead of an error when a sender hides its origin.
+- The Claude-only page summary stays out of the live pages.
+- `tools/seo_audit.py` checks that share pictures exist and that the 404 page has no relative paths.
+- 9.37.2 is recorded as the approved baseline.
+
 ## 9.37.2 · 2026-12-28
 - The Workwize logo icon in reviews is Workwize Blue (#217AF7), as in the client's own brand guide (`img/workwize-logo.webp`), instead of their dark blue.
 - 9.37.1 is recorded as the approved baseline.

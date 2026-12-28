@@ -28,6 +28,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
+| "Thirty minutes" in the closing call to action; US spelling (Conversion optimization, inquiry, colors, center) | Launch check Usman asked for, 2026-12-28 | Every page with the closing call to action; footer; Services; privacy; terms; Compound case |
 | Workwize logo icon in Workwize Blue instead of dark blue | Usman, 2026-12-28 | Every Workwize review |
 | Client logos in reviews stand in a rounded tile instead of a circle | Usman, 2026-12-28 | Every review |
 | "Design, engineering and growth partner for AI and tech startups" everywhere; hero pill without a dot; Clutch stars in Clutch's red (the color lives in the logo file, not in a token); white icon tiles under "What it leads to" | Usman, 2026-12-28 | Homepage, About, Work, contact page, footer, Process page |

@@ -108,6 +108,10 @@ def audit(root, topics):
             hits = sorted(set(m.group(0) for m in re.finditer(pattern, text)))
             if hits: warns.append(f'{n}: {label}: {", ".join(hits)}')
 
+    if '404' in pages:                   # it answers at any address, so a relative path would miss
+        for src in pages['404'].assets:
+            if not re.match(r'(https?:|data:|/)', src): fails.append(f'404: relative path {src}'); break
+
     for n in indexable:
         p, t, d = pages[n], pages[n].title.strip(), pages[n].meta.get('description', '').strip()
         if not t: fails.append(f'{n}: no title')
@@ -122,6 +126,8 @@ def audit(root, topics):
         if d and not 70 <= len(d) <= 160: warns.append(f'{n}: meta description is {len(d)} characters (aim for 70 to 160)')
         for k in ('og:title', 'og:description', 'og:image', 'og:url'):
             if not p.meta.get(k): warns.append(f'{n}: no {k}')
+        share = p.meta.get('og:image', '')
+        if share.startswith(SITE) and not os.path.exists(os.path.join(root, share[len(SITE) + 1:])): fails.append(f'{n}: share picture {share} is missing')
         og = p.meta.get('og:description', '')
         if og and og in seen: warns.append(f'{n}: same og:description as {seen[og]}')
         seen[og] = n

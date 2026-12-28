@@ -42,6 +42,9 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <meta property="og:description" content="Design, engineering, growth and AI, all in sync. One senior team for AI and tech startups, from seed to Series B. Fixed pricing, US hours.">
 <meta property="og:url" content="https://synq.design/">
 <meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <link rel="preload" as="image" href={heroCases[0].image} media="(min-width: 1025px)">
@@ -49,14 +52,15 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":["Organization","ProfessionalService"],"@id":"https://synq.design/#org","name":"Synq","url":"https://synq.design/","logo":{"@type":"ImageObject","url":"https://synq.design/logo.png","width":1200,"height":600},"email":"hello@synq.design",
+  {"@type":"Organization","@id":"https://synq.design/#org","name":"Synq","url":"https://synq.design/","logo":{"@type":"ImageObject","url":"https://synq.design/logo.png","width":1200,"height":600},"email":"hello@synq.design",
    "description":"Design, engineering and growth partner for AI and tech startups, from seed to Series B. One senior team keeps design, engineering, growth and AI in sync, from the first idea to production code and the months after launch.",
    "slogan":"Design, engineering, growth and AI. All in sync.","foundingDate":"2026","areaServed":["US","GB","EU","Worldwide"],
    "knowsAbout":["Brand identity","Website design","Astro","Next.js","Webflow","Product design","SaaS UX","Design systems","Design engineering","Conversion rate optimization","Search engine optimization","Generative engine optimization","AI workflows"],
-   "founder":{"@type":"Person","@id":"https://synq.design/#founder","url":"https://synq.design/about","name":"Usman Qureshi","jobTitle":"Founder and design engineer","award":["LogoLounge Award 2024","LogoLounge Award 2025"],"sameAs":["https://www.behance.net/usmankqureshi"]},
+   "founder":{"@type":"Person","@id":"https://synq.design/#founder","url":"https://synq.design/about","name":"Usman Qureshi","jobTitle":"Founder and design engineer","award":["LogoLounge Award 2024","LogoLounge Award 2025"],"sameAs":["https://www.linkedin.com/in/usmankqureshi","https://www.behance.net/usmankqureshi"]},
    "sameAs":["https://www.linkedin.com/company/synqdesign","https://x.com/synq_design","https://www.instagram.com/synq_design"],
    "hasOfferCatalog":{"@id":"https://synq.design/#offers"}},
   {"@type":"WebSite","@id":"https://synq.design/#site","url":"https://synq.design/","name":"Synq","publisher":{"@id":"https://synq.design/#org"},"inLanguage":"en"},
+  {"@type":"WebPage","@id":"https://synq.design/#page","url":"https://synq.design/","name":"Synq — Design, engineering and growth for AI and tech startups","dateModified":"2026-12-28","inLanguage":"en","isPartOf":{"@id":"https://synq.design/#site"},"about":{"@id":"https://synq.design/#org"},"primaryImageOfPage":"https://synq.design/og.png"},
   {"@type":"OfferCatalog","@id":"https://synq.design/#offers","name":"Engagements","itemListElement":[
    {"@type":"Offer","name":"Launch Sprint","description":"Two-week fixed-scope sprint: landing page, brand refresh or clickable MVP prototype.","priceSpecification":{"@type":"PriceSpecification","minPrice":9500,"priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Launch Sprint","provider":{"@id":"https://synq.design/#org"}}},
    {"@type":"Offer","name":"Partner","description":"Monthly design and engineering pod: a senior designer and a design engineer on two parallel workstreams.","priceSpecification":{"@type":"UnitPriceSpecification","price":14000,"priceCurrency":"USD","unitCode":"MON"},"itemOffered":{"@type":"Service","name":"Design and engineering partner retainer","provider":{"@id":"https://synq.design/#org"}}},
