@@ -9,6 +9,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Team figures on the homepage are cards with an icon pill: new component `<StatCards>`.
 - The 80/20 strip fills from the left when it comes into view while its figures count up, then its stripes keep moving.
 - Process page: six more questions, twelve in all.
+- Process page: the five layers are flatter, so the drawing is about a third less tall. "Step by step" starts 192px under the beliefs again, as a new chapter.
 - `tools/check.py --part=NAME`: GitHub runs the five parts of the suite side by side instead of one after another.
 - 9.34.0 is recorded as the approved baseline.
 

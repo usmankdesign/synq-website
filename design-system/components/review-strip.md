@@ -1,11 +1,11 @@
 # Review strip
 Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `mark` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
-**Client logo** `<ClientLogo>` stands in for the company name, in the client's original colors, at `--client-logo-height` (`--client-logo-height-stacked` for a two-line logo). Without a logo file the name is text.
+**Client logo** `<ClientLogo mark company>` ends every "role at company" line: the icon of the client's logo in its own colors, in a white circle of one size (`--client-logo-size`), then the company name in our own type. The circle keeps it readable on white and on Mist. The icon is cut from the client's own logo file (`img/logos/<client>-mark.svg`), never drawn. Without a logo file the circle holds the company's first letter.
 
 **Behaviour** The track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways. A quote longer than `--review-card-quote-lines` gets a "Read more" button (`src/scripts/lib/review-strip.ts`). It opens the full review, one at a time, and the strip waits until it is closed.
 

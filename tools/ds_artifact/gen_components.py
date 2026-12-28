@@ -360,7 +360,7 @@ Up to three figures as raised cards on a black section: a pill with an icon, the
 **Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/count-up.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
 
 **Tokens** `--stat-card-bg`, `--stat-card-gap`, `--stat-card-text-width`, `--stat-card-value-size`.
-""", grab(W, r'<ul class="stat-cards.*?</ul>'), bg='var(--color-surface-inverse)')
+""", grab(I, r'<ul class="stat-cards.*?</ul>').replace(' reveal', ''), bg='var(--color-surface-inverse)')
 
 comp('Avatar', 'Content', 110, """
 # Avatar

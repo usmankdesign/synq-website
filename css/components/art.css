@@ -82,6 +82,6 @@
 .art--board .art-stage{overflow:hidden}
 .art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-1%*clamp(0,var(--art-t)*76 - 4.6,66.667)))}
 }
-@media (max-width:620px){.art:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-32)}}
+@media (max-width:620px){.art:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-32)}.art--inverse:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-48)}}
 @media (max-width:620px){.art{--art-text-size:var(--text-lead-size)}.art--board{--art-text-size:var(--text-body-size)}}
 }
