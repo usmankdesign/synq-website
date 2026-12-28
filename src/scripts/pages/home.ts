@@ -5,11 +5,12 @@
  *   dots     dot field that starts once in view (#dots)
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
- *   counts   count-up stats (#cst3)
+ *   strip    80/20 strip fill and figures (.split)
  *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
+import { countUp } from '../lib/count-up';
 
 const RM = reducedMotion();
 const fine = finePointer();
@@ -140,25 +141,13 @@ if (!RM) {
   }
 }
 
-// count-up stats
+// AI and team strip: fills from the left while the figures count up, once it is on screen
 {
-  const w = byId('cst3');
-  if (w && !RM) {
-    const nums = $$('.n3', w);
-    const io = new IntersectionObserver(e => {
-      if (!e[0]?.isIntersecting) return;
-      io.disconnect();
-      nums.forEach(n => {
-        const to = Number(n.dataset.to), pre = n.dataset.pre || '', suf = n.dataset.suf || '', t0 = performance.now(), d = 1600;
-        const f = (t: number) => {
-          const k = Math.min(1, (t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 4)));
-          n.textContent = pre + v + suf;
-          if (k < 1) requestAnimationFrame(f);
-        };
-        requestAnimationFrame(f);
-      });
-    }, { threshold: .5 });
-    io.observe(w);
+  const w = $('.split');
+  const bar = w && $('.bar', w);
+  if (w && bar && !RM) {
+    w.classList.add('is-waiting');
+    countUp(w, () => w.classList.remove('is-waiting'));
   }
 }
 

@@ -3428,6 +3428,16 @@
     }
    }
   },
+  "hatch-step": {
+   "$value": "calc(var(--size-8)*1.4142)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "calc(var(--size-8)*1.4142)",
+     "name": "--effect-hatch-step"
+    }
+   }
+  },
   "mask-edge-fade": {
    "$value": "linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)",
    "$extensions": {
@@ -5089,25 +5099,36 @@
   }
  },
  "client": {
-  "logo-height": {
+  "logo-gap": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-8)",
+     "name": "--client-logo-gap"
+    }
+   }
+  },
+  "logo-icon-size": {
    "$value": "{size.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--size-16)",
-     "name": "--client-logo-height"
+     "name": "--client-logo-icon-size"
     }
    }
   },
-  "logo-height-stacked": {
+  "logo-size": {
    "$value": "{size.24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--size-24)",
-     "name": "--client-logo-height-stacked"
+     "name": "--client-logo-size"
     }
    }
   }
@@ -7262,6 +7283,47 @@
      "layer": "component",
      "css": "var(--text-heading-1-size)",
      "name": "--stat-list-value-size"
+    }
+   }
+  },
+  "card-bg": {
+   "$value": "{color.surface-inverse-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-inverse-raised)",
+     "name": "--stat-card-bg"
+    }
+   }
+  },
+  "card-gap": {
+   "$value": "{space.40-64}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-40-64)",
+     "name": "--stat-card-gap"
+    }
+   }
+  },
+  "card-text-width": {
+   "$value": "{measure.xs}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-xs)",
+     "name": "--stat-card-text-width"
+    }
+   }
+  },
+  "card-value-size": {
+   "$value": "{text.heading-2-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-2-size)",
+     "name": "--stat-card-value-size"
     }
    }
   }

@@ -14,6 +14,7 @@ import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
 import ClientLogo from '../components/ClientLogo.astro';
+import StatCards from '../components/StatCards.astro';
 import ServiceTags from '../components/ServiceTags.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import '../../css/pages/home.css';
@@ -150,25 +151,25 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <div class="hd section-head section-head--center reveal"><h2 class="section-title" id="fs-h">Founder success stories</h2><p>What teams raised, launched and grew after projects led by Synq's founder.</p></div>
 <div class="acc reveal" id="acc"><article class="sty card card--flush" data-i="1"><button class="tap" type="button" aria-label="Open Compound Real Estate Bonds story" aria-expanded="false"></button>
 <div class="md"><img src="img/compound-billboard.webp" alt="" loading="lazy"><div class="cap2"><b>+58%</b><span>Compound Real Estate Bonds</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('compound').initials} photo={review('compound').photo} /><div><b>{review('compound').name}</b><small>{review('compound').role} at <ClientLogo logo={review('compound').logo} company={review('compound').company} /></small></div></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('compound').initials} photo={review('compound').photo} /><div><b>{review('compound').name}</b><small>{review('compound').role} at <ClientLogo mark={review('compound').mark} company={review('compound').company} /></small></div></div>
 <p class="qt">“{review('compound').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Brand system', 'Webflow', 'Design system', 'Landing pages']} />
 <div class="big"><b>+58%</b><span>more investors</span></div>
 <div class="ft"><span>Industry</span><em>Fintech</em></div></div></div></article><article class="sty card card--flush" data-i="2"><button class="tap" type="button" aria-label="Open AI Penguin story" aria-expanded="false"></button>
 <div class="md"><img src="img/ai-penguin-bottle.webp" alt="" loading="lazy"><div class="cap2"><b>+50%</b><span>AI Penguin</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} photo={review('ai-penguin').photo} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <ClientLogo logo={review('ai-penguin').logo} company={review('ai-penguin').company} /></small></div></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('ai-penguin').initials} photo={review('ai-penguin').photo} /><div><b>{review('ai-penguin').name}</b><small>{review('ai-penguin').role} at <ClientLogo mark={review('ai-penguin').mark} company={review('ai-penguin').company} /></small></div></div>
 <p class="qt">“{review('ai-penguin').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Positioning', 'Identity', 'Website']} />
 <div class="big"><b>+50%</b><span>engagement</span></div>
 <div class="ft"><span>Industry</span><em>AI consulting</em></div></div></div></article><article class="sty card card--flush" data-i="3"><button class="tap" type="button" aria-label="Open Nexigence AI story" aria-expanded="false"></button>
 <div class="md"><img src="img/nexigence-cover.webp" alt="" loading="lazy"><div class="cap2"><b>+40%</b><span>Nexigence AI</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} photo={review('nexigence').photo} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at <ClientLogo logo={review('nexigence').logo} company={review('nexigence').company} /></small></div></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('nexigence').initials} photo={review('nexigence').photo} /><div><b>{review('nexigence').name}</b><small>{review('nexigence').role} at <ClientLogo mark={review('nexigence').mark} company={review('nexigence').company} /></small></div></div>
 <p class="qt">“{review('nexigence').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Branding', 'Web design', 'Webflow']} />
 <div class="big"><b>+40%</b><span>website traffic</span></div>
 <div class="ft"><span>Industry</span><em>AI software</em></div></div></div></article><article class="sty card card--flush is-active" data-i="0"><button class="tap" type="button" aria-label="Open Workwize story" aria-expanded="true"></button>
 <div class="md"><img src="img/workwize-street-poster.webp" alt="" loading="lazy"><div class="cap2"><b>$13M</b><span>Workwize</span></div><span class="play" aria-hidden="true"><Icon name="play" /></span><span class="lbl tag tag--accent">With Synq</span></div>
-<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} photo={review('workwize').photo} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <ClientLogo logo={review('workwize').logo} company={review('workwize').company} /></small></div></div>
+<div class="pn2"><div class="pi"><div class="per"><Avatar initials={review('workwize').initials} photo={review('workwize').photo} /><div><b>{review('workwize').name}</b><small>{review('workwize').role} at <ClientLogo mark={review('workwize').mark} company={review('workwize').company} /></small></div></div>
 <p class="qt">“{review('workwize').quote}”</p>
 <p class="mw">Made with Synq</p><ServiceTags class="chips" items={['Identity', 'Website', 'Pitch deck', 'Investor assets']} />
 <div class="big"><b>$13M</b><span>raised</span></div>
@@ -180,11 +181,11 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <p>A small, senior team of designers and design engineers. <b>No juniors, no handoffs, no account managers</b> between you and the work.</p></div></div>
 <TeamReel class="reveal" />
 <div class="container"><div class="ft3 reveal"><span>Brand, product, motion and engineering in one team, working US hours.</span><a class="button button--inverse" href="#contact">Meet the team</a></div></div>
-<div class="container"><div class="cst3 reveal" id="cst3">
-<div><span class="n3" data-to="5">5</span><p>Senior team members</p></div>
-<div><span class="n3" data-to="150" data-suf="+">150+</span><p>Projects shipped since 2016</p></div>
-<div><span class="n3" data-to="500" data-pre="$" data-suf="M+">$500M+</span><p>Raised by teams we've worked with</p></div>
-</div></div>
+<div class="container"><StatCards class="crew-stats reveal" items={[
+{ label: 'Senior', icon: 'users', to: 5, text: 'senior people on the team. No juniors, no handoffs.' },
+{ label: 'Proven', icon: 'ranking', to: 150, suffix: '+', text: 'projects shipped since 2016, across brand, product and web.' },
+{ label: 'Funded', icon: 'trend-up', to: 500, prefix: '$', suffix: 'M+', text: "raised by teams we've worked with, Workwize's $13M included." },
+]} /></div>
 </section>
 
 <!-- ============ Results figures ============ -->
@@ -201,8 +202,8 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 
 <div class="bar" role="img" aria-label="80 percent AI tools, 20 percent your Synq team"><b></b></div>
 <div class="lg2">
-<div><span class="pc2">80%</span><span class="who">AI <span class="swap ai" aria-hidden="true"><img src="img/ai/claude.svg" alt="" data-on><img src="img/ai/openai.svg" alt=""><img src="img/ai/googlegemini.svg" alt=""><img src="img/ai/perplexity.svg" alt=""></span> tools</span><small>Fast drafts, endless options.</small></div>
-<div><span class="pc2">20%</span><span class="who">Your <span class="swap me" aria-hidden="true"><img src="img/portrait-beanie.webp" alt="" data-on><img src="img/portrait-exec.webp" alt=""><img src="img/team.webp" alt=""><img src="img/backpack.webp" alt=""></span> Synq team</span><small>Taste, judgment, ownership.</small></div>
+<div><span class="pc2" data-to="80" data-suf="%">80%</span><span class="who">AI <span class="swap ai" aria-hidden="true"><img src="img/ai/claude.svg" alt="" data-on><img src="img/ai/openai.svg" alt=""><img src="img/ai/googlegemini.svg" alt=""><img src="img/ai/perplexity.svg" alt=""></span> tools</span><small>Fast drafts, endless options.</small></div>
+<div><span class="pc2" data-to="20" data-suf="%">20%</span><span class="who">Your <span class="swap me" aria-hidden="true"><img src="img/portrait-beanie.webp" alt="" data-on><img src="img/portrait-exec.webp" alt=""><img src="img/team.webp" alt=""><img src="img/backpack.webp" alt=""></span> Synq team</span><small>Taste, judgment, ownership.</small></div>
 </div></div>
 </div>
 </div></section>

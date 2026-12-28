@@ -2,6 +2,16 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.35.0 · 2026-12-28
+- "Trusted by teams at": all logos are the same quiet grey again and turn black on hover. Original colors are for reviews.
+- Reviews: `<ClientLogo>` is the icon of the client's logo in a circle of one size, then the company name in our own type. The same in the review strip, the testimonials and the homepage case cards.
+- Logo files are revalidated on every visit. A visitor's browser could keep last week's white Compound and AI Penguin logos for days after they changed.
+- Team figures on the homepage are cards with an icon pill: new component `<StatCards>`.
+- The 80/20 strip fills from the left when it comes into view while its figures count up, then its stripes keep moving.
+- Process page: six more questions, twelve in all.
+- `tools/check.py --part=NAME`: GitHub runs the five parts of the suite side by side instead of one after another.
+- 9.34.0 is recorded as the approved baseline.
+
 ## 9.34.0 · 2026-12-28
 - Process page: more space under the "Step by step" header and less under "How we work inside"; both now use the new `--space-content-gap-lg`. The list of five layers is centred on the drawing beside it.
 - Step panels are back to six columns, with the drawings at 87.5% inside them. On phones the drawings fill the panel.

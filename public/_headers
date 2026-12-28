@@ -13,8 +13,10 @@
 /img/w/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Original photos and logos keep their names: cache a day, revalidate after.
-/img/*
+# Original photos and logos keep their names, so a changed file must show at once: always revalidate (a small 304).
+/img/*.svg
+  Cache-Control: public, max-age=0, must-revalidate
+/img/*.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /api/*

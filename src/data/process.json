@@ -213,8 +213,28 @@
   },
   "faq": {
     "eyebrow": "Before you start",
-    "title": "Questions about how we use AI.",
+    "title": "Questions about how we work.",
     "items": [
+      {
+        "id": "start",
+        "q": "What do you need from us to start?",
+        "a": "<p>A 30-minute call, your goals and your numbers, and access to what you already have, such as your current site, brand files and analytics. If something is missing, we start without it and write down what we assumed.</p>"
+      },
+      {
+        "id": "team",
+        "q": "Who will we work with?",
+        "a": "<p>The people who do the work. A small senior team designs and builds your project, and you talk to them directly. There are no juniors, handoffs or account managers in between.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How much of our time does it take?",
+        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
+      },
+      {
+        "id": "direction",
+        "q": "What if we don't like the first direction?",
+        "a": "<p>That is what week one is for. You see a few directions as real pages, tell us what feels wrong, and we change it before anything is built on top.</p>"
+      },
       {
         "id": "generated",
         "q": "Is your work made by AI?",
@@ -231,9 +251,9 @@
         "a": "<p>It gets caught before you see it, or before it goes live. Scripts test every page for layout, speed, accessibility and links, a person reviews each change, and a mistake that slips through becomes a new check.</p>"
       },
       {
-        "id": "time",
-        "q": "How much of our time does it take?",
-        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
+        "id": "scope",
+        "q": "Can the scope change after we start?",
+        "a": "<p>Yes. The price is fixed for the scope we agree in writing. If you want to add something, we write down what it changes in time and cost, and you decide before we begin it.</p>"
       },
       {
         "id": "smaller",
@@ -241,9 +261,19 @@
         "a": "<p>Yes. A Launch Sprint follows the same steps in two weeks, for one thing that matters now, such as a landing page or a pitch deck. Sprints start at $9,500. <a class=\"link\" href=\"/faq\">See all prices and engagements</a>.</p>"
       },
       {
+        "id": "own-team",
+        "q": "Can you work with our own designers and developers?",
+        "a": "<p>Yes. We work in your repository and your Figma, on one design system both teams can use, and share progress in Slack during US working hours.</p>"
+      },
+      {
         "id": "webflow",
         "q": "Does the process change if we use Webflow?",
         "a": "<p>The steps stay the same. We build in Webflow when your team needs visual editing, and in Astro when you want a site in code that your team can run with AI. <a class=\"link\" href=\"/webflow-to-astro\">Compare the two</a>.</p>"
+      },
+      {
+        "id": "after",
+        "q": "What happens after launch?",
+        "a": "<p>The code, the Figma files, the design system and the docs are yours, and your team can make changes with AI. If you want us to stay, the Partner engagement is $14,000 per month, runs month to month and can stop at any time.</p>"
       }
     ]
   },

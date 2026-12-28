@@ -28,7 +28,8 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| Client logos in their original colors, no gray or white filter | Usman, 2026-12-28 | Trust strip, review strips, testimonials, case study quotes |
+| Client logos in their original colors in reviews; the "Trusted by teams at" strip stays one quiet grey | Usman, 2026-12-28 (twice: "I only asked you to use colored logos for reviews") | Reviews, testimonials, case study quotes; trust strip |
+| Reviews show the logo icon in a circle of one size and the company name in our type; team figures as cards; the 80/20 strip fills on scroll and keeps moving; twelve questions on the Process page | Usman, 2026-12-28 | Every review; homepage; Process page |
 | Nexigence AI opens a case study, with a new picture and fifth place on the Work page | Usman, 2026-12-28 | Work page, homepage "Also" line and founder story |
 | Cloudwiise review added | Usman, 2026-12-28 | Review strips on the homepage and services |
 

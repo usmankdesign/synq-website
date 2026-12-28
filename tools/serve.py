@@ -3,7 +3,7 @@
 - _redirects apply, so /case-compound leads to /projects/compound.
 - POST /api/contact answers 200 JSON, so form flows can be tested without the real function.
 Usage in a tool:  with serve(site) as base: page.goto(f'{base}/projects.html')"""
-import contextlib, functools, gzip, http.server, io, json, os, socketserver, threading
+import fnmatch, contextlib, functools, gzip, http.server, io, json, os, socketserver, threading
 
 def _rules(directory):
     """Parse a Cloudflare _headers file into [(path pattern, [(name, value)])]."""
@@ -26,7 +26,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         path = self.path.split('?')[0]
         for pat, hs in _rules(self.directory):
-            if path == pat or (pat.endswith('*') and path.startswith(pat[:-1])):
+            if fnmatch.fnmatchcase(path, pat):
                 for k, v in hs:
                     if k.lower() == 'strict-transport-security' or 'upgrade-insecure' in v: v = v.replace('; upgrade-insecure-requests', '')
                     if k.lower() != 'strict-transport-security': self.send_header(k, v)

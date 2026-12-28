@@ -1,7 +1,9 @@
-/* Client logo beside a reviewer's name: in the client's own colors, every client at the same optical size.
-   <img class="client-logo" src="img/logos/workwize.svg" alt="Workwize">
-   .client-logo--stacked: a mark with a second, smaller line under the name (Compound); taller, so the name matches the others. */
+/* Client logo beside a reviewer's name: the icon of the client's logo, in its own colors, in a white circle of one size, then the
+   company name in our own type. Reads on white and on Mist.
+   <span class="client-logo"><span class="client-logo-mark" aria-hidden="true"><img src="img/logos/workwize-mark.svg" alt=""></span>Workwize</span>
+   Without a logo file the circle holds the company's first letter. */
 @layer components {
-.client-logo{width:auto;height:var(--client-logo-height)}
-.client-logo--stacked{height:var(--client-logo-height-stacked)}
+.client-logo{display:inline-flex;align-items:center;gap:var(--client-logo-gap);color:var(--color-text-primary);font-weight:var(--font-weight-semibold);white-space:nowrap}
+.client-logo-mark{display:grid;place-items:center;flex:none;width:var(--client-logo-size);height:var(--client-logo-size);border-radius:var(--radius-round);background:var(--color-surface-raised);box-shadow:var(--ring-control);line-height:1}
+.client-logo-mark img{display:block;width:var(--client-logo-icon-size);height:var(--client-logo-icon-size);object-fit:contain}
 }

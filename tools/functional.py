@@ -46,6 +46,9 @@ def run(site):
             R['process:scroll']=pg.evaluate("""async()=>{const a=document.querySelectorAll('.art--scroll')[1];if(!a)return true;
               const y=a.closest('.process-step').querySelector('.process-step-text').getBoundingClientRect().top+scrollY-innerHeight/2,at=async d=>{scrollTo({top:y+d,behavior:'instant'});await new Promise(r=>setTimeout(r,600));return +getComputedStyle(a).getPropertyValue('--art-t')};
               const before=await at(-100),early=await at(100),late=await at(300),back=await at(100);return before===0&&early>0&&late>early&&Math.abs(back-early)<.01}""");c.close()
+        # the 80/20 strip fills when it comes into view, and the figures end on their real values
+        c,pg=page('index');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('.split').scrollIntoView({block:'center'})");pg.wait_for_timeout(3600)
+        R['index:strip']=pg.evaluate("(s=>!s.classList.contains('is-waiting')&&[...s.querySelectorAll('.pc2')].map(e=>e.textContent).join()==='80%,20%')(document.querySelector('.split'))");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")

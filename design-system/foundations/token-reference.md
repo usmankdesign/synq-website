@@ -429,6 +429,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--effect-blur-glass` | `blur(12px)` |
 | `--effect-hatch` | `repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8))` |
+| `--effect-hatch-step` | `calc(var(--size-8)*1.4142)` |
 | `--effect-mask-edge-fade` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)` |
 | `--effect-mask-edge-fade-sm` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)` |
 | `--effect-raised-dark` | `linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))` |
@@ -641,8 +642,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--client-logo-height` | `var(--size-16)` |
-| `--client-logo-height-stacked` | `var(--size-24)` |
+| `--client-logo-gap` | `var(--space-8)` |
+| `--client-logo-icon-size` | `var(--size-16)` |
+| `--client-logo-size` | `var(--size-24)` |
 
 ### Qa
 
@@ -951,6 +953,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-padding-top` | `var(--space-16-24)` |
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
+
+### Stat card
+
+| Token | Value |
+|---|---|
+| `--stat-card-bg` | `var(--color-surface-inverse-raised)` |
+| `--stat-card-gap` | `var(--space-40-64)` |
+| `--stat-card-text-width` | `var(--measure-xs)` |
+| `--stat-card-value-size` | `var(--text-heading-2-size)` |
 
 ### Line list
 
