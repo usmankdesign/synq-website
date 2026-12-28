@@ -1,0 +1,125 @@
+{
+  "updated": "2026-12-29",
+  "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Results match src/data/case-studies.json. Subjects follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own.",
+  "hero": {
+    "eyebrow": "Website design",
+    "title": ["Website design for", "AI and tech startups."],
+    "lede": "A marketing site that explains what you do, earns trust and brings in calls. One senior team plans it, designs it and builds it, live in four to six weeks.",
+    "art": "A website taking shape. A page plan on the left feeds a browser window, where dashed boxes turn into a finished page with a headline, a yellow button, a picture and three cards. The same page then appears on a phone, and four checks are ticked off."
+  },
+  "compare": {
+    "eyebrow": "Inside a project",
+    "title": "Drag from wireframe",
+    "titleGrey": "to finished website.",
+    "lede": "These pages are from the Workwize website. We agree on the plan and the message in gray first, then design. It keeps the expensive decisions cheap to change.",
+    "before": { "src": "img/workwize-wireframes.webp", "alt": "Gray wireframes of the Workwize website pages, shown at an angle", "label": "Wireframes" },
+    "after": { "src": "img/workwize-pages.webp", "alt": "Finished Workwize website pages, shown at an angle", "label": "Finished pages" },
+    "control": "Show more wireframes or more finished pages",
+    "notes": [
+      { "name": "Order comes before color", "text": "What a buyer needs to read first, second and third is settled while everything is still gray." },
+      { "name": "Real words from the start", "text": "Wireframes carry real headlines, not placeholder text, so you can judge the message and not only the layout." },
+      { "name": "Sections your team can reuse", "text": "Each section is built once as a reusable part. The Workwize team now publishes new pages without a developer." }
+    ],
+    "link": { "href": "projects/workwize.html", "label": "Read the Workwize case study" }
+  },
+  "schedule": {
+    "eyebrow": "The timeline",
+    "title": "What happens in each week,",
+    "titleGrey": "and what we need from you.",
+    "lede": "Most of the work is ours. You choose a direction early, look at a preview every Friday and approve the launch.",
+    "note": "A typical plan. The dates for your project are in your written scope.",
+    "plans": [
+      {
+        "id": "website", "name": "Full website", "unit": "Week", "count": 6,
+        "rows": [
+          { "name": "You", "tone": "accent", "bars": [{ "name": "Choose a direction", "from": 1, "to": 1 }, { "name": "Look at the preview every Friday", "from": 2, "to": 5 }, { "name": "Approve the launch", "from": 6, "to": 6 }] },
+          { "name": "Strategy", "tone": "muted", "bars": [{ "name": "Goals and page plan", "from": 1, "to": 1 }, { "name": "Wireframes and copy", "from": 2, "to": 3 }] },
+          { "name": "Design", "tone": "plain", "bars": [{ "name": "Homepage design", "from": 1, "to": 1 }, { "name": "Design system", "from": 2, "to": 2 }, { "name": "Every page, on every screen size", "from": 3, "to": 4 }] },
+          { "name": "Build", "tone": "ink", "bars": [{ "name": "Pages go up on your preview link", "from": 2, "to": 4 }, { "name": "Checks, polish and launch", "from": 5, "to": 6 }] }
+        ]
+      },
+      {
+        "id": "landing", "name": "Landing page", "unit": "Day", "count": 10,
+        "rows": [
+          { "name": "You", "tone": "accent", "bars": [{ "name": "Kickoff", "from": 1, "to": 1 }, { "name": "Choose a direction", "from": 4, "to": 5 }, { "name": "Approve", "from": 10, "to": 10 }] },
+          { "name": "Strategy", "tone": "muted", "bars": [{ "name": "Message and page plan", "from": 1, "to": 3 }] },
+          { "name": "Design", "tone": "plain", "bars": [{ "name": "Page design", "from": 3, "to": 6 }] },
+          { "name": "Build", "tone": "ink", "bars": [{ "name": "Page goes up on your preview link", "from": 5, "to": 8 }, { "name": "Checks and launch", "from": 9, "to": 10 }] }
+        ]
+      }
+    ]
+  },
+  "speed": {
+    "eyebrow": "How long it takes",
+    "title": "Quick to start.",
+    "titleGrey": "Clear about every date.",
+    "lede": "You know the scope, the price and the launch date before any work begins.",
+    "items": [
+      { "icon": "note", "value": "48 hours", "text": "From the first call to a written scope and a fixed price." },
+      { "icon": "eye", "value": "10 days", "text": "Working days, at most, until the first version is on your preview link." },
+      { "icon": "layout-page", "value": "2 weeks", "text": "For a single landing page, from kickoff to launch." },
+      { "icon": "rocket-launch", "value": "4 to 6 weeks", "text": "For a full marketing website, from kickoff to launch." }
+    ]
+  },
+  "work": {
+    "eyebrow": "Recent websites",
+    "title": "Sites that did",
+    "titleGrey": "what they were built for.",
+    "lede": "Three of the websites behind our case studies, with the results the clients reported.",
+    "projects": [{ "name": "Workwize", "image": "img/workwize-cover.webp" }, { "name": "AI Penguin", "image": "img/ai-penguin-cover.webp" }, { "name": "Nexigence AI", "image": "img/nexigence-laptop.webp" }],
+    "link": { "href": "projects.html", "label": "See all projects" }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One price, agreed",
+    "titleGrey": "before we start.",
+    "lede": "All prices are in US dollars. Your exact quote arrives in writing within 48 hours of the first call.",
+    "listLabel": "What's included",
+    "plans": [
+      { "id": "sprint", "name": "Launch Sprint", "from": "From", "price": "$9,500", "per": "two weeks", "text": "One landing or campaign page, designed, built and live.", "cta": "Plan a landing page",
+        "items": ["Message and page plan", "Design for every screen size", "Built in production code", "Search and share setup", "Speed and accessibility checks"] },
+      { "id": "website", "name": "Website Build", "from": "From", "price": "$24,000", "per": "four to six weeks", "text": "A full marketing website, from the page plan to launch day.", "cta": "Plan your website", "featured": true,
+        "items": ["Page plan, wireframes and copy direction", "A design system in Figma and code", "Built in Astro or Webflow", "SEO, AI search setup and redirects", "Handover docs, and you own everything"] },
+      { "id": "partner", "name": "Partner", "price": "$14,000", "per": "per month", "text": "A senior designer and a design engineer who keep improving your site.", "cta": "Talk about monthly work",
+        "items": ["New pages and campaigns", "Tests that improve conversion", "Several pieces of work side by side", "A preview link every Friday", "Month to month, pause or stop anytime"] }
+    ]
+  },
+  "checks": {
+    "eyebrow": "Before launch",
+    "title": "Six checks every site passes",
+    "titleGrey": "before it goes live.",
+    "lede": "Automated tests cover every page. Then a senior person goes through the site by hand.",
+    "items": [
+      { "icon": "gauge", "name": "Page speed", "text": "Pictures, fonts and scripts are kept light, and loading is measured on every page." },
+      { "icon": "accessibility", "name": "Accessibility", "text": "Contrast, keyboard use and labels are tested, so everyone can use the site." },
+      { "icon": "sitemap", "name": "Search structure", "text": "Headings, page titles, structured data and a sitemap, for Google and for AI answers." },
+      { "icon": "signpost", "name": "Redirects", "text": "On a redesign, every old address leads to the right new page, so you keep your traffic." },
+      { "icon": "devices", "name": "Phones and tablets", "text": "Each page is looked at on small, medium and large screens, not only made to fit." },
+      { "icon": "chart-line", "name": "Forms and tracking", "text": "We send a test lead through every form and check that it reaches your inbox and reports." }
+    ]
+  },
+  "explore": {
+    "title": "Goes well with a new website",
+    "items": [
+      { "icon": "pen", "name": "Brand identity", "text": "Positioning, logo and guidelines to settle before the website.", "href": "services.html#brand-identity" },
+      { "icon": "rocket-launch", "name": "Astro development", "text": "A fast site in code that you own and your team can change with AI.", "href": "services.html#astro-development" },
+      { "icon": "blocks", "name": "Webflow development", "text": "A site your marketing team edits visually, without a developer.", "href": "services.html#webflow-development" },
+      { "icon": "magnifier", "name": "SEO and AEO", "text": "Get found on Google and quoted by ChatGPT and Perplexity.", "href": "services.html#seo-aeo" },
+      { "icon": "trend-up", "name": "Conversion optimization", "text": "Find where visitors drop off, test a fix and keep what wins.", "href": "services.html#conversion-optimization" },
+      { "icon": "transfer", "name": "Webflow to Astro", "text": "When moving your site to code makes sense, and when it doesn't.", "href": "webflow-to-astro.html" }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about website design.",
+    "items": [
+      { "id": "included", "q": "What does a website project include?", "a": "<p>The page plan, copy direction, design, build and launch. One senior team does all of it, so the site that goes live is the one you approved. You also get the design system, the code and handover docs.</p>" },
+      { "id": "cost", "q": "How much does a startup website cost?", "a": "<p>A Synq Website Build starts at $24,000 for a full marketing website. A single landing page fits a Launch Sprint, from $9,500. The price depends on the number of page types, the content, and the forms and tools to connect. It's fixed in writing before we start.</p>" },
+      { "id": "time", "q": "How long does it take?", "a": "<p>Four to six weeks for a full website and two weeks for a landing page. Work usually starts within a week of the first call, and the first version is on a preview link within 10 working days.</p>" },
+      { "id": "copy", "q": "Do you help with the words?", "a": "<p>Yes. We set the message, the page order and the headlines as part of the design, because layout and words only work together. If you have a writer, we work with them. If you don't, we draft and you correct what only you know.</p>" },
+      { "id": "redesign", "q": "Can you redesign the site we already have?", "a": "<p>Yes. We look at what already works, keep the pages that bring you traffic and redirect every address that changes. Your current site stays live until the new one is ready.</p>" },
+      { "id": "platform", "q": "Which platform will you build it on?", "a": "<p>It depends on who edits it. Astro suits a fast, content-led site that your team changes with AI. Webflow suits teams that prefer to edit pages visually. We recommend one on the first call and explain why.</p>" },
+      { "id": "edit", "q": "Can our team update it after launch?", "a": "<p>Yes. Pages are made of reusable sections, so your team can add new ones without a designer. Webflow sites are edited visually, and Astro sites with AI and your approval. If you'd rather have us do it, the Partner engagement runs month to month.</p>" }
+    ]
+  }
+}

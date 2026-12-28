@@ -638,6 +638,50 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--booking-inset` | `var(--size-40)` |
 | `--booking-width` | `calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))` |
 
+### Compare
+
+| Token | Value |
+|---|---|
+| `--compare-handle-color` | `var(--color-text-inverse)` |
+| `--compare-handle-radius` | `var(--radius-control)` |
+| `--compare-handle-size` | `var(--size-48)` |
+| `--compare-inset` | `var(--space-16)` |
+| `--compare-line-color` | `var(--color-surface-inverse)` |
+| `--compare-line-width` | `var(--size-2)` |
+| `--compare-notes-gap` | `var(--space-32)` |
+| `--compare-radius` | `var(--radius-surface)` |
+| `--compare-ratio` | `16/9` |
+| `--compare-ratio-compact` | `1/1` |
+
+### Schedule
+
+| Token | Value |
+|---|---|
+| `--schedule-bar-accent-bg` | `var(--color-accent)` |
+| `--schedule-bar-bg` | `var(--color-surface-raised)` |
+| `--schedule-bar-height` | `var(--size-64)` |
+| `--schedule-bar-ink-bg` | `var(--color-surface-inverse)` |
+| `--schedule-bar-inset` | `var(--space-16)` |
+| `--schedule-bar-muted-bg` | `var(--color-surface-placeholder)` |
+| `--schedule-bar-radius` | `var(--radius-chip)` |
+| `--schedule-bg` | `var(--color-surface-raised)` |
+| `--schedule-label-width` | `var(--size-120)` |
+| `--schedule-line` | `var(--color-border-subtle)` |
+| `--schedule-padding` | `var(--space-16-24)` |
+| `--schedule-radius` | `var(--radius-surface)` |
+| `--schedule-switch-bg` | `var(--color-surface-muted)` |
+
+### Plan
+
+| Token | Value |
+|---|---|
+| `--plan-bg` | `var(--color-surface-inverse-raised)` |
+| `--plan-color` | `var(--color-text-inverse)` |
+| `--plan-featured-bg` | `var(--color-surface-raised)` |
+| `--plan-featured-color` | `var(--color-text-primary)` |
+| `--plan-price-gap` | `var(--space-32)` |
+| `--plan-price-size` | `var(--text-heading-3-size)` |
+
 ### Client logo
 
 | Token | Value |

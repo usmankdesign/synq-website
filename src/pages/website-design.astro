@@ -1,0 +1,132 @@
+---
+// Website design: the service page. All copy is in src/data/website-design.json.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import AutoGrid from '../components/AutoGrid.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import IconTile from '../components/IconTile.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CompareSlider from '../components/CompareSlider.astro';
+import Schedule from '../components/Schedule.astro';
+import PlanCards from '../components/PlanCards.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import LinkRows from '../components/LinkRows.astro';
+import WebsiteArt from '../components/art/WebsiteArt.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/website-design.json';
+import projects from '../data/projects.json';
+import '../../css/pages/website-design.css';
+
+const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
+const URL = 'https://synq.design/website-design';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Website design | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: 'Website design', serviceType: 'Website design', description: data.hero.lede, url: URL,
+      provider: { '@id': 'https://synq.design/#org' }, areaServed: ['US', 'GB', 'EU'], audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
+      offers: [
+        { '@type': 'Offer', name: 'Launch Sprint', priceSpecification: { '@type': 'PriceSpecification', minPrice: 9500, priceCurrency: 'USD' } },
+        { '@type': 'Offer', name: 'Website Build', priceSpecification: { '@type': 'PriceSpecification', minPrice: 24000, priceCurrency: 'USD' } },
+        { '@type': 'Offer', name: 'Partner', priceSpecification: { '@type': 'UnitPriceSpecification', price: 14000, priceCurrency: 'USD', unitText: 'month' } } ] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://synq.design/services' },
+      { '@type': 'ListItem', position: 3, name: 'Website design', item: URL } ] },
+  ],
+};
+---
+<Page current="services">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website design for AI and tech startups | Synq</title>
+<meta name="description" content="A startup website planned, designed and built by one senior team. Full sites from $24,000 in four to six weeks, landing pages from $9,500 in two.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Website design for AI and tech startups | Synq">
+<meta property="og:description" content="See the plan week by week, the price before you start and the websites we have built for startups.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Fragment>
+
+<PageHeader variant="center" labelledby="wd-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="wd-h" lines={data.hero.title} />
+<p class="page-header-lede website-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#pricing">See pricing</Button></Cluster>
+<WebsiteArt label={data.hero.art} />
+</PageHeader>
+
+<div class="container"><TrustStrip /></div>
+
+<Section id="inside" labelledby="inside-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="inside-h" layout="split" />
+<CompareSlider before={data.compare.before} after={data.compare.after} control={data.compare.control} notes={data.compare.notes} />
+<Cluster class="website-more"><TextLink href={data.compare.link.href}>{data.compare.link.label}</TextLink></Cluster>
+</Section>
+
+<Section tone="muted" id="timeline" labelledby="timeline-h">
+<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="split" />
+<Schedule plans={data.schedule.plans} label="Choose a project" note={data.schedule.note} />
+</Section>
+
+<Section id="speed" labelledby="speed-h">
+<SectionHead eyebrow={data.speed.eyebrow} title={data.speed.title} titleGrey={data.speed.titleGrey} lede={data.speed.lede} id="speed-h" layout="split" />
+<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
+</Section>
+
+<Section space="continue" id="work" labelledby="work-h">
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
+<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
+<Cluster class="website-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
+</Section>
+
+<Section tone="inverse" id="pricing" labelledby="pricing-h">
+<SectionHead eyebrow={data.pricing.eyebrow} title={data.pricing.title} titleGrey={data.pricing.titleGrey} lede={data.pricing.lede} id="pricing-h" layout="split" inverse />
+<PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
+</Section>
+
+<Section id="checks" labelledby="checks-h">
+<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
+<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+</Section>
+
+<Section space="flush-top" id="reviews"><ReviewStrip /></Section>
+
+<Section space="flush-top" id="keep-exploring" labelledby="explore-h">
+<SectionHead title={data.explore.title} id="explore-h" />
+<LinkRows items={data.explore.items} />
+</Section>
+
+<Section space="continue" id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

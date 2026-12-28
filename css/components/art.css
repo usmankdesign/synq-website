@@ -80,6 +80,7 @@
 /* phones: the board is wider than the screen and the view follows the lit platform */
 @media (max-width:760px){
 .art--board .art-stage{overflow:hidden}
+.art--website svg{width:170%;max-width:none;margin-left:-35%}
 .art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-1%*clamp(0,var(--art-t)*76 - 4.6,66.667)))}
 }
 @media (max-width:620px){.art:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-32)}.art--inverse:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-64)}}

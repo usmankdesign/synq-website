@@ -1,0 +1,18 @@
+---
+// Plan cards: our engagements side by side on a black section: name, price, one line, a button and what's included.
+// See design-system/components/plan-cards.md. featured: the plan this page is about, as a white card.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import '../../css/components/plan-cards.css';
+interface Plan { id: string; name: string; from?: string; price: string; per: string; text: string; cta: string; items: string[]; featured?: boolean }
+interface Props { plans: Plan[]; listLabel: string; href?: string }
+const { plans, listLabel, href = 'intro.html' } = Astro.props;
+---
+<ul class="plan-cards">{plans.map(p => <li class:list={['plan', p.featured && 'plan--featured']}>
+<h3 class="plan-name">{p.name}</h3>
+<p class="plan-price">{p.from && <span>{p.from}</span>}<b>{p.price}</b><span>{p.per}</span></p>
+<p class="plan-text">{p.text}</p>
+<Button href={href} variant={p.featured ? 'primary' : 'inverse'}>{p.cta}</Button>
+<p class="plan-label" id={`plan-${p.id}`}>{listLabel}</p>
+<ul class="plan-items" aria-labelledby={`plan-${p.id}`}>{p.items.map(i => <li><Icon name="check" />{i}</li>)}</ul>
+</li>)}</ul>

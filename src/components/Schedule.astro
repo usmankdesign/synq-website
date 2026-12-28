@@ -1,0 +1,19 @@
+---
+// Schedule: a project week by week, one lane for each kind of work, with a switch between plans.
+// See design-system/components/schedule.md. Bars sit on a grid of weeks or days; below 1000px each lane is a list.
+import '../../css/components/schedule.css';
+interface Bar { name: string; from: number; to: number }
+interface Plan { id: string; name: string; unit: string; count: number; rows: { name: string; tone: string; bars: Bar[] }[] }
+interface Props { plans: Plan[]; label: string; note?: string }
+const { plans, label, note } = Astro.props;
+const when = (p: Plan, b: Bar) => b.from === b.to ? `${p.unit} ${b.from}` : `${p.unit}s ${b.from} to ${b.to}`;
+---
+<div class="schedule">
+<div class="schedule-switch" role="group" aria-label={label}>{plans.map((p, i) => <button class="schedule-option" type="button" aria-pressed={String(i === 0)} aria-controls={`schedule-${p.id}`}>{p.name}</button>)}</div>
+{plans.map((p, i) => <div class="schedule-plan" id={`schedule-${p.id}`} style={`--schedule-count:${p.count}`} hidden={i > 0}>
+<div class="schedule-head" aria-hidden="true">{Array.from({ length: p.count }, (_, n) => <span>{p.unit} {n + 1}</span>)}</div>
+{p.rows.map(r => <div class="schedule-lane"><h3 class="schedule-name">{r.name}</h3><ul class="schedule-track">{r.bars.map(b => <li class={`schedule-bar schedule-bar--${r.tone}`} style={`--from:${b.from};--span:${b.to - b.from + 1}`}><span class="schedule-bar-name">{b.name}</span><span class="schedule-bar-when">{when(p, b)}</span></li>)}</ul></div>)}
+</div>)}
+{note && <p class="schedule-note">{note}</p>}
+</div>
+<script>import { schedule } from '../scripts/lib/schedule'; document.querySelectorAll<HTMLElement>('.schedule').forEach(schedule);</script>
