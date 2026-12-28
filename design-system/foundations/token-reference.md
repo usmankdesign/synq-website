@@ -643,6 +643,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--client-logo-gap` | `var(--space-4)` |
+| `--client-logo-radius` | `var(--radius-8)` |
 | `--client-logo-size` | `var(--size-24)` |
 
 ### Clutch stars

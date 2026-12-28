@@ -94,12 +94,15 @@ const synq = () => ({
 
       // 3. links and asset paths
       const names = pages.map(f => f.replace(/\.html$/, ''));
+      const hashOf = p => createHash('sha1').update(readFileSync(join(out, p))).digest('hex').slice(0, 8);
       for (const f of pages) {
         let html = readFileSync(join(out, f), 'utf8');
         if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/')
           .replace(/href="\/([a-z0-9/-]*)(#[^"]*)?"/g, (all, n, hash = '') => (n === '' || names.includes(n)) ? `href="${n || 'index'}.html${hash}"` : all);
         else html = html.replace(/href="([a-z0-9/-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
-          names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
+          names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all)
+          // logos and drawings keep their file names, so the address carries the content's hash: a browser never shows an old one with new CSS
+          .replace(/\bsrc="(img\/[^"?]+\.svg)"/g, (all, p) => `src="${p}?v=${hashOf(p)}"`);
         // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact
         const depth = f.split('/').length - 1;
         if (depth) {

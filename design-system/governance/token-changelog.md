@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.37.1
+**Added, component:** `--client-logo-radius` (8).
+
 ## 9.37.0
 **Added, component:** `--clutch-stars-height`, `--clutch-stars-height-sm`, `--icon-tile-raised-bg`.
 
