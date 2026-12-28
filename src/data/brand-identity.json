@@ -3,7 +3,10 @@
  "note": "Subjects and order follow another studio's service page (Usman, 2026-12-29); the words and pictures are our own. Facts about clients come from src/data/case-studies.json and reviews.json. The four-week plan and the content of the full brand system wait for Usman's confirmation.",
  "hero": {
   "eyebrow": "Brand identity",
-  "title": ["Brand identity ready for", "your next stage of growth."],
+  "title": [
+   "Brand identity ready for",
+   "your next stage of growth."
+  ],
   "lede": "Strategy, visual identity and guidelines, designed as one system. For AI and tech startups that need to look as good as what they have built."
  },
  "weeks": {
@@ -14,11 +17,114 @@
   "label": "Steps of a brand project",
   "keep": "What you keep",
   "steps": [
-   { "id": "discovery", "when": "Week 1", "name": "Discovery", "icon": "compass", "text": "We talk to the founders first: what the company stands for, who it is for and what your competitors already look like.", "keep": ["Brand review", "Competitor overview", "Positioning draft", "Priorities"], "image": { "src": "img/workwize-team-mark.webp", "alt": "The Workwize team in front of a row of canal houses, with the white Workwize symbol over the photo", "caption": "The team behind the brand, Workwize" }, "link": { "href": "projects/workwize.html", "label": "See the Workwize case study" } },
-   { "id": "directions", "when": "Weeks 1 to 2", "name": "Style directions", "icon": "swatches", "text": "You see clear, different directions for color, type and image, each one tried on real layouts. You choose the one we take further.", "keep": ["Style directions", "Color and type tests", "Chosen direction"], "image": { "src": "img/nexigence-colors.webp", "alt": "Rows of colored dots showing which Nexigence colors work together", "caption": "Color combinations, Nexigence AI" }, "link": { "href": "projects/nexigence.html", "label": "See the Nexigence AI case study" } },
-   { "id": "logo", "when": "Week 2", "name": "Logo", "icon": "pen", "text": "We draw the logo for the smallest place it has to work, a browser tab, and test it all the way up to a billboard.", "keep": ["Logo and symbol", "App icon", "Spacing rules"], "image": { "src": "img/ai-penguin-logo.webp", "alt": "AI Penguin logo with guides that show the clear space around it", "caption": "Logo and clear space, AI Penguin" }, "link": { "href": "projects/ai-penguin.html", "label": "See the AI Penguin case study" } },
-   { "id": "system", "when": "Week 3", "name": "Brand system", "icon": "palette", "text": "The chosen direction becomes a full system: colors, type, patterns, icons and images that work in the product and in marketing.", "keep": ["Color palette", "Typography", "Patterns and icons", "Image style"], "image": { "src": "img/workwize-palette.webp", "alt": "Workwize color palette: dark blue, Workwize blue, sky blue, green, purple, red, yellow and four grays", "caption": "Color palette, Workwize" }, "link": { "href": "projects/workwize.html", "label": "See the Workwize case study" } },
-   { "id": "handoff", "when": "Week 4", "name": "Handoff", "icon": "book-open", "text": "You get the guidelines, the templates and every source file, with a walkthrough so your team can use them from the first day.", "keep": ["Brand guidelines", "Templates", "Source files", "Team walkthrough"], "image": { "src": "img/aliando-guidelines.webp", "alt": "Pages from the Aliando visual identity guidelines", "caption": "Visual identity guidelines, Aliando" }, "link": { "href": "projects/aliando.html", "label": "See the Aliando case study" } }
+   {
+    "id": "discovery",
+    "when": "Week 1",
+    "name": "Discovery",
+    "icon": "compass",
+    "text": "We talk to the founders first: what the company stands for, who it is for and what your competitors already look like.",
+    "keep": [
+     "Brand review",
+     "Competitor overview",
+     "Positioning draft",
+     "Priorities"
+    ],
+    "image": {
+     "src": "img/workwize-team-mark.webp",
+     "alt": "The Workwize team in front of a row of canal houses, with the white Workwize symbol over the photo",
+     "caption": "The team behind the brand, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "directions",
+    "when": "Weeks 1 to 2",
+    "name": "Style directions",
+    "icon": "swatches",
+    "text": "You see clear, different directions for color, type and image, each one tried on real layouts. You choose the one we take further.",
+    "keep": [
+     "Style directions",
+     "Color and type tests",
+     "Chosen direction"
+    ],
+    "image": {
+     "src": "img/nexigence-colors.webp",
+     "alt": "Rows of colored dots showing which Nexigence colors work together",
+     "caption": "Color combinations, Nexigence AI"
+    },
+    "link": {
+     "href": "projects/nexigence.html",
+     "label": "See the Nexigence AI case study"
+    }
+   },
+   {
+    "id": "logo",
+    "when": "Week 2",
+    "name": "Logo",
+    "icon": "pen",
+    "text": "We draw the logo for the smallest place it has to work, a browser tab, and test it all the way up to a billboard.",
+    "keep": [
+     "Logo and symbol",
+     "App icon",
+     "Spacing rules"
+    ],
+    "image": {
+     "src": "img/ai-penguin-logo.webp",
+     "alt": "AI Penguin logo with guides that show the clear space around it",
+     "caption": "Logo and clear space, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   },
+   {
+    "id": "system",
+    "when": "Week 3",
+    "name": "Brand system",
+    "icon": "palette",
+    "text": "The chosen direction becomes a full system: colors, type, patterns, icons and images that work in the product and in marketing.",
+    "keep": [
+     "Color palette",
+     "Typography",
+     "Patterns and icons",
+     "Image style"
+    ],
+    "image": {
+     "src": "img/workwize-palette.webp",
+     "alt": "Workwize color palette: dark blue, Workwize blue, sky blue, green, purple, red, yellow and four grays",
+     "caption": "Color palette, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "handoff",
+    "when": "Week 4",
+    "name": "Handoff",
+    "icon": "book-open",
+    "text": "You get the guidelines, the templates and every source file, with a walkthrough so your team can use them from the first day.",
+    "keep": [
+     "Brand guidelines",
+     "Templates",
+     "Source files",
+     "Team walkthrough"
+    ],
+    "image": {
+     "src": "img/aliando-guidelines.webp",
+     "alt": "Pages from the Aliando visual identity guidelines",
+     "caption": "Visual identity guidelines, Aliando"
+    },
+    "link": {
+     "href": "projects/aliando.html",
+     "label": "See the Aliando case study"
+    }
+   }
   ]
  },
  "case": {
@@ -27,26 +133,83 @@
   "titleGrey": "became Aliando.",
   "lede": "A brand is a chain of decisions, and each one needs a reason. These are the reasons behind the identity of a newly merged cloud company.",
   "start": [
-   { "icon": "handshake", "name": "Two reputations", "text": "Each company had earned trust under a name that was about to disappear." },
-   { "icon": "calendar", "name": "A fixed date", "text": "The brand had to be ready 90 days after the merger." },
-   { "icon": "users", "name": "Careful buyers", "text": "Enterprise IT leaders notice when a supplier looks improvised." },
-   { "icon": "share", "name": "Many regions", "text": "Teams in different countries had to start using it at the same time." }
+   {
+    "icon": "handshake",
+    "name": "Two reputations",
+    "text": "Each company had earned trust under a name that was about to disappear."
+   },
+   {
+    "icon": "calendar",
+    "name": "A fixed date",
+    "text": "The brand had to be ready 90 days after the merger."
+   },
+   {
+    "icon": "users",
+    "name": "Careful buyers",
+    "text": "Enterprise IT leaders notice when a supplier looks improvised."
+   },
+   {
+    "icon": "share",
+    "name": "Many regions",
+    "text": "Teams in different countries had to start using it at the same time."
+   }
   ],
-  "gallery": [
-   { "src": "img/aliando-logo-construction.webp", "alt": "White Aliando symbol and logo with construction lines on blue", "caption": "Symbol and logo" },
-   { "src": "img/aliando-symbol-colors.webp", "alt": "Aliando symbol in white on orange, blue, dark blue and gold circles", "caption": "Color" },
-   { "src": "img/aliando-type.webp", "alt": "Aliando typography statement naming Montenna for headings and Avenir Next for body copy", "caption": "Typography" },
-   { "src": "img/aliando-story.webp", "alt": "Aliando story ad on a phone reading Unlock the power of possibility with Aliando Data and AI", "caption": "In use" }
+  "decisions": [
+   {
+    "icon": "megaphone",
+    "name": "Position",
+    "question": "Should the merger stay in the background?",
+    "answer": "No. The line “Two Partners, One Force” turns it into the reason to choose them.",
+    "image": {
+     "src": "img/aliando-overview.webp",
+     "alt": "Aliando brand overview: logo, type, posters, phone and laptop on a blue background"
+    }
+   },
+   {
+    "icon": "pen",
+    "name": "Symbol",
+    "question": "How can one mark belong to both companies?",
+    "answer": "Two overlapping circles, one for each company, close into a single ring.",
+    "image": {
+     "src": "img/aliando-logo-construction.webp",
+     "alt": "White Aliando symbol and logo with construction lines on blue"
+    }
+   },
+   {
+    "icon": "palette",
+    "name": "Color",
+    "question": "How does it look dependable without feeling cold?",
+    "answer": "Dark blue gives it weight. Brighter blues, gold and orange add warmth.",
+    "image": {
+     "src": "img/aliando-palette.webp",
+     "alt": "Aliando color palette: Aliando blue, sky blue, gold, orange, dark blue and four grays"
+    }
+   },
+   {
+    "icon": "article",
+    "name": "Typography",
+    "question": "What works in a headline and in a long proposal?",
+    "answer": "Montenna for headlines and Avenir Next for reading.",
+    "image": {
+     "src": "img/aliando-type-scale.webp",
+     "alt": "Aliando type hierarchy, from folio and header to body copy"
+    }
+   },
+   {
+    "icon": "book-open",
+    "name": "Guidelines",
+    "question": "How do regional teams use it without a designer?",
+    "answer": "Templates for decks, proposals, events and social posts, next to the rules.",
+    "image": {
+     "src": "img/aliando-guidelines.webp",
+     "alt": "Pages from the Aliando visual identity guidelines"
+    }
+   }
   ],
-  "heads": ["Decision", "The question", "What we decided"],
-  "rows": [
-   { "icon": "megaphone", "name": "Position", "question": "Should the merger stay in the background?", "answer": "No. “Two Partners, One Force” makes it the reason to choose them." },
-   { "icon": "pen", "name": "Symbol", "question": "How can one mark belong to both companies?", "answer": "Two overlapping circles, one for each company, close into a single ring." },
-   { "icon": "palette", "name": "Color", "question": "How does it look dependable without feeling cold?", "answer": "Dark blue for weight, with brighter blues, gold and orange next to it." },
-   { "icon": "article", "name": "Typography", "question": "What works in a headline and in a long proposal?", "answer": "Montenna for headlines and Avenir Next for reading." },
-   { "icon": "book-open", "name": "Guidelines", "question": "How do regional teams use it without a designer?", "answer": "Templates for decks, proposals, events and social posts, next to the rules." }
-  ],
-  "link": { "href": "projects/aliando.html", "label": "Read the Aliando case study" }
+  "link": {
+   "href": "projects/aliando.html",
+   "label": "Read the Aliando case study"
+  }
  },
  "work": {
   "eyebrow": "Recent brands",
@@ -54,11 +217,23 @@
   "titleGrey": "recent brand identities.",
   "lede": "Brands for AI and SaaS companies, in use on websites, in products and on the street.",
   "projects": [
-   { "name": "Workwize", "image": "img/workwize-posters.webp" },
-   { "name": "AI Penguin", "image": "img/ai-penguin-banners.webp" },
-   { "name": "Nexigence AI", "image": "img/nexigence-banner.webp" }
+   {
+    "name": "Workwize",
+    "image": "img/workwize-posters.webp"
+   },
+   {
+    "name": "AI Penguin",
+    "image": "img/ai-penguin-banners.webp"
+   },
+   {
+    "name": "Nexigence AI",
+    "image": "img/nexigence-banner.webp"
+   }
   ],
-  "link": { "href": "projects.html", "label": "See all projects" }
+  "link": {
+   "href": "projects.html",
+   "label": "See all projects"
+  }
  },
  "sprints": {
   "eyebrow": "Two ways to start",
@@ -67,8 +242,42 @@
   "lede": "Take the short one to launch with the essentials, or the full one when the brand has to carry a team, a product and a sales process.",
   "listLabel": "What's included",
   "plans": [
-   { "id": "sprint", "name": "Fast brand sprint", "from": "From", "price": "$2,500", "per": "two weeks", "text": "The essentials for a launch, a raise or a quick refresh.", "cta": "Plan a brand sprint", "items": ["One discovery session", "Short positioning and message", "Style directions to choose from", "Logo, colors and typography", "Short guidelines", "Social profile images", "Source files"] },
-   { "id": "system", "name": "Full brand system", "price": "Fixed quote", "per": "about four weeks", "text": "Strategy, identity and guidelines for a growing team.", "cta": "Get a quote", "featured": true, "items": ["Discovery with founders and team", "Full positioning and messaging", "Style directions to choose from", "Logo, patterns, icons and image style", "Full brand guidelines", "Templates for decks, social and sales", "Design tokens for your product and website"] }
+   {
+    "id": "sprint",
+    "name": "Fast brand sprint",
+    "from": "From",
+    "price": "$2,500",
+    "per": "two weeks",
+    "text": "The essentials for a launch, a raise or a quick refresh.",
+    "cta": "Plan a brand sprint",
+    "items": [
+     "One discovery session",
+     "Short positioning and message",
+     "Style directions to choose from",
+     "Logo, colors and typography",
+     "Short guidelines",
+     "Social profile images",
+     "Source files"
+    ]
+   },
+   {
+    "id": "system",
+    "name": "Full brand system",
+    "price": "Fixed quote",
+    "per": "about four weeks",
+    "text": "Strategy, identity and guidelines for a growing team.",
+    "cta": "Get a quote",
+    "featured": true,
+    "items": [
+     "Discovery with founders and team",
+     "Full positioning and messaging",
+     "Style directions to choose from",
+     "Logo, patterns, icons and image style",
+     "Full brand guidelines",
+     "Templates for decks, social and sales",
+     "Design tokens for your product and website"
+    ]
+   }
   ]
  },
  "proof": {
@@ -77,12 +286,68 @@
   "titleGrey": "after the launch.",
   "lede": "Results from the companies we have designed for, as published in their case studies.",
   "items": [
-   { "clutch": true, "value": "5.0 of 5", "text": "Client rating on Clutch, for our founder's projects." },
-   { "company": "Aliando", "mark": "img/client-aliando-mark.webp", "value": "90 days", "text": "From a merger to a complete brand, ready to launch." },
-   { "company": "Workwize", "mark": "img/logos/workwize-mark.svg", "value": "$13M", "text": "Series A raised within 12 months of the brand and website launch." },
-   { "company": "AI Penguin", "mark": "img/logos/aipenguin-mark.svg", "value": "+50%", "text": "Deeper website engagement after the new brand launched." },
-   { "company": "Nexigence AI", "mark": "img/logos/nexigence-mark.svg", "value": "+25%", "text": "More consultation requests with the new brand and website." },
-   { "company": "Compound", "mark": "img/logos/compound-mark.svg", "value": "+58%", "text": "More investors in the months after the new site launched." }
+   {
+    "value": "5.0",
+    "text": "Client rating on Clutch, for our founder's projects.",
+    "rating": true,
+    "href": "#reviews",
+    "label": "5.0 on Clutch: read the reviews"
+   },
+   {
+    "company": "Aliando",
+    "mark": "img/client-aliando-mark.webp",
+    "value": "90 days",
+    "text": "From a merger to a complete brand, ready to launch.",
+    "to": 90,
+    "pre": "",
+    "suf": " days",
+    "href": "projects/aliando.html",
+    "label": "Aliando: 90 days. From a merger to a complete brand, ready to launch. Read the case study"
+   },
+   {
+    "company": "Workwize",
+    "mark": "img/logos/workwize-mark.svg",
+    "value": "$13M",
+    "text": "Series A raised within 12 months of the brand and website launch.",
+    "to": 13,
+    "pre": "$",
+    "suf": "M",
+    "href": "projects/workwize.html",
+    "label": "Workwize: $13M. Series A raised within 12 months of the brand and website launch. Read the case study"
+   },
+   {
+    "company": "AI Penguin",
+    "mark": "img/logos/aipenguin-mark.svg",
+    "value": "+50%",
+    "text": "Deeper website engagement after the new brand launched.",
+    "to": 50,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/ai-penguin.html",
+    "label": "AI Penguin: +50%. Deeper website engagement after the new brand launched. Read the case study"
+   },
+   {
+    "company": "Nexigence AI",
+    "mark": "img/logos/nexigence-mark.svg",
+    "value": "+25%",
+    "text": "More consultation requests with the new brand and website.",
+    "to": 25,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/nexigence.html",
+    "label": "Nexigence AI: +25%. More consultation requests with the new brand and website. Read the case study"
+   },
+   {
+    "company": "Compound",
+    "mark": "img/logos/compound-mark.svg",
+    "value": "+58%",
+    "text": "More investors in the months after the new site launched.",
+    "to": 58,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/compound.html",
+    "label": "Compound: +58%. More investors in the months after the new site launched. Read the case study"
+   }
   ]
  },
  "reviews": {
@@ -95,28 +360,93 @@
   "eyebrow": "Related services",
   "title": "What comes after the brand?",
   "lede": "Take the new identity into your website, product and pitch with the same team.",
-  "link": { "href": "intro.html", "label": "Discuss the full scope" },
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
   "items": [
-   { "icon": "layout-page", "name": "Website design", "text": "A website that explains the product and carries the new brand.", "href": "website-design.html" },
-   { "icon": "layout-dashboard", "name": "Product design", "text": "The same colors, type and components inside your product.", "href": "services.html#product-design" },
-   { "icon": "slides", "name": "Pitch deck design", "text": "An investor deck that tells the story in the new identity.", "href": "services.html#pitch-deck-design" },
-   { "icon": "film", "name": "Motion design", "text": "Logo animation, product videos and launch clips.", "href": "services.html#motion-design" },
-   { "icon": "framer", "name": "Framer development", "text": "Fast, polished sites your marketing team can edit.", "href": "services.html#framer-development" },
-   { "icon": "blocks", "name": "Webflow development", "text": "CMS websites built from the new brand system.", "href": "services.html#webflow-development" }
+   {
+    "icon": "layout-page",
+    "name": "Website design",
+    "text": "A website that explains the product and carries the new brand.",
+    "href": "website-design.html"
+   },
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "The same colors, type and components inside your product.",
+    "href": "services.html#product-design"
+   },
+   {
+    "icon": "slides",
+    "name": "Pitch deck design",
+    "text": "An investor deck that tells the story in the new identity.",
+    "href": "services.html#pitch-deck-design"
+   },
+   {
+    "icon": "film",
+    "name": "Motion design",
+    "text": "Logo animation, product videos and launch clips.",
+    "href": "services.html#motion-design"
+   },
+   {
+    "icon": "framer",
+    "name": "Framer development",
+    "text": "Fast, polished sites your marketing team can edit.",
+    "href": "services.html#framer-development"
+   },
+   {
+    "icon": "blocks",
+    "name": "Webflow development",
+    "text": "CMS websites built from the new brand system.",
+    "href": "services.html#webflow-development"
+   }
   ]
  },
  "faq": {
   "eyebrow": "Before you start",
   "title": "Your brand questions.",
   "items": [
-   { "id": "included", "q": "What does a brand identity project include?", "a": "<p>Positioning, a logo, colors, typography, patterns, an image style and guidelines that explain how to use them. Most teams also ask for templates, such as social posts, sales pages and a pitch deck.</p>" },
-   { "id": "refresh", "q": "Do we need a refresh or a new brand?", "a": "<p>A refresh is enough when people know your name and the logo still works, but the look has become uneven. Start again when the company has changed: a new market, a merger or a product your name no longer describes. We tell you which one we would choose after the first call.</p>" },
-   { "id": "time", "q": "How long does it take?", "a": "<p>Two weeks for a fast brand sprint and about four weeks for a full brand system. The dates are in your written scope before we start.</p>" },
-   { "id": "cost", "q": "How much does a brand identity cost?", "a": "<p>A fast brand sprint starts at $2,500. A full brand system gets a fixed quote after the first call, because it depends on how much strategy, how many templates and how many teams it has to serve.</p>" },
-   { "id": "size", "q": "Do you only work with startups?", "a": "<p>Most of our clients are AI and tech startups. We also work with larger companies: Aliando has more than 200 people and works in many countries.</p>" },
-   { "id": "guidelines", "q": "Will we get brand guidelines?", "a": "<p>Yes, with every project. The sprint ends with a short set that covers the logo, colors and type. The full system adds layouts, patterns, images, examples and templates.</p>" },
-   { "id": "after", "q": "Can you design the website and pitch deck too?", "a": "<p>Yes. The same team can take the brand into your website, product and deck. It saves a second round of explaining, and the result looks like one company.</p>" },
-   { "id": "team", "q": "Can you work with our own designers?", "a": "<p>Yes. We share files from the first week, agree on who does what and hand over a system that your designers can build on.</p>" }
+   {
+    "id": "included",
+    "q": "What does a brand identity project include?",
+    "a": "<p>Positioning, a logo, colors, typography, patterns, an image style and guidelines that explain how to use them. Most teams also ask for templates, such as social posts, sales pages and a pitch deck.</p>"
+   },
+   {
+    "id": "refresh",
+    "q": "Do we need a refresh or a new brand?",
+    "a": "<p>A refresh is enough when people know your name and the logo still works, but the look has become uneven. Start again when the company has changed: a new market, a merger or a product your name no longer describes. We tell you which one we would choose after the first call.</p>"
+   },
+   {
+    "id": "time",
+    "q": "How long does it take?",
+    "a": "<p>Two weeks for a fast brand sprint and about four weeks for a full brand system. The dates are in your written scope before we start.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does a brand identity cost?",
+    "a": "<p>A fast brand sprint starts at $2,500. A full brand system gets a fixed quote after the first call, because it depends on how much strategy, how many templates and how many teams it has to serve.</p>"
+   },
+   {
+    "id": "size",
+    "q": "Do you only work with startups?",
+    "a": "<p>Most of our clients are AI and tech startups. We also work with larger companies: Aliando has more than 200 people and works in many countries.</p>"
+   },
+   {
+    "id": "guidelines",
+    "q": "Will we get brand guidelines?",
+    "a": "<p>Yes, with every project. The sprint ends with a short set that covers the logo, colors and type. The full system adds layouts, patterns, images, examples and templates.</p>"
+   },
+   {
+    "id": "after",
+    "q": "Can you design the website and pitch deck too?",
+    "a": "<p>Yes. The same team can take the brand into your website, product and deck. It saves a second round of explaining, and the result looks like one company.</p>"
+   },
+   {
+    "id": "team",
+    "q": "Can you work with our own designers?",
+    "a": "<p>Yes. We share files from the first week, agree on who does what and hand over a system that your designers can build on.</p>"
+   }
   ]
  }
 }

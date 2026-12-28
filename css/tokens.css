@@ -655,14 +655,25 @@
   --step-tabs-radius:var(--radius-surface);
   --step-tabs-tab-width:var(--size-120);
 
-  /* Decision table */
-  --decision-table-border:var(--color-border-default);
-  --decision-table-padding:var(--space-16-20);
+  /* Decision card */
+  --decision-card-bg:var(--color-surface-muted);
+  --decision-card-inset:var(--space-16);
+  --decision-card-media-radius:var(--radius-surface-sm);
+  --decision-card-question-size:var(--text-heading-5-size);
+  --decision-card-radius:var(--radius-surface);
+
+  /* Result card */
+  --result-card-bg:var(--color-surface-muted);
+  --result-card-gap:var(--space-40-64);
+  --result-card-value-size:var(--text-heading-2-size);
 
   /* Client logo */
   --client-logo-gap:var(--space-4);
+  --client-logo-gap-lg:var(--space-12);
   --client-logo-radius:var(--radius-8);
+  --client-logo-radius-lg:var(--radius-12);
   --client-logo-size:var(--size-24);
+  --client-logo-size-lg:var(--size-40);
 
   /* Clutch stars */
   --clutch-stars-height:var(--size-16);

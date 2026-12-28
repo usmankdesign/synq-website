@@ -1,0 +1,15 @@
+/* Result cards: link cards on a white section, three in a row, with the client on top and one large figure at the bottom.
+   --rating is the one black card: the Clutch logo, the score and the stars. Two in a row below 1000px, one below 620px. */
+@layer components {
+.result-cards{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.result-card{--link-card-bg:var(--result-card-bg);--link-card-gap:var(--result-card-gap);box-sizing:border-box}
+.result-card-value{display:flex;align-items:center;gap:var(--space-16);margin-top:auto;margin-bottom:var(--space-title-gap);font-size:var(--result-card-value-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing);font-variant-numeric:tabular-nums}
+.result-card .link-card-arrow{background:var(--color-surface-raised)}
+.link-card.result-card--rating{--link-card-bg:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.result-card--rating .link-card-text{color:var(--color-text-inverse-secondary)}
+.result-card--rating .link-card-arrow{background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
+.result-card-clutch{display:block;width:auto;height:var(--size-24)}
+@media (hover:hover){.result-card:hover .link-card-arrow{background:var(--color-surface-inverse)}.result-card--rating:hover .link-card-arrow{background:var(--color-surface-raised);color:var(--color-text-primary)}}
+@media (max-width:1000px){.result-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:620px){.result-cards{grid-template-columns:var(--grid-cols-1)}}
+}

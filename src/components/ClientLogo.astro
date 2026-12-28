@@ -2,8 +2,9 @@
 // ClientLogo: the client's logo icon in a rounded tile, every client at the same size, and the company name in our own type.
 // Data: `mark` and `company` of an entry in src/data/reviews.json. The icon is cut from the client's own logo and keeps its colors
 // (img/logos/<client>-mark.svg); never draw, recolor or approximate one. Without a logo file the tile shows the company's first letter.
+// size lg: the head of a result card.
 import '../../css/components/client-logo.css';
-interface Props { mark?: string; company: string }
-const { mark, company } = Astro.props;
+interface Props { mark?: string; company: string; size?: 'md' | 'lg' }
+const { mark, company, size = 'md' } = Astro.props;
 ---
-<span class="client-logo"><span class="client-logo-mark" aria-hidden="true">{mark ? <img src={mark} alt="" width="48" height="48"> : company[0]}</span>{company}</span>
+<span class:list={['client-logo', size === 'lg' && 'client-logo--lg']}><span class="client-logo-mark" aria-hidden="true">{mark ? <img src={mark} alt="" width="48" height="48"> : company[0]}</span>{company}</span>

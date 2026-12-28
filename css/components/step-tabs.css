@@ -2,7 +2,7 @@
    All panels share one grid cell, so the card keeps its height when the step changes. Below 760px the tabs swipe sideways. */
 @layer components {
 .step-tabs{overflow:hidden;border-radius:var(--step-tabs-radius);background:var(--step-tabs-bg)}
-.step-tabs-list{position:relative;display:flex;margin:0 var(--step-tabs-inset);padding:var(--step-tabs-inset) 0 var(--space-20);border-bottom:var(--border-width-thin) solid var(--step-tabs-line);overflow-x:auto;scrollbar-width:none}
+.step-tabs-list{position:relative;display:flex;padding:var(--step-tabs-inset) var(--step-tabs-inset) var(--space-20);overflow-x:auto;scrollbar-width:none}
 .step-tabs-list::-webkit-scrollbar{display:none}
 .step-tab{flex:1 0 var(--step-tabs-tab-width);display:flex;flex-direction:column;padding:0;border:0;background:none;color:var(--color-text-secondary);font:inherit;text-align:left;cursor:pointer;transition:color var(--motion-base)}
 .step-tab:last-child{flex:none}
@@ -16,13 +16,12 @@
 .step-tab-icon svg{display:block;width:var(--size-20);height:var(--size-20)}
 .step-tab[aria-selected="true"] .step-tab-icon{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 @media (hover:hover){.step-tab:not([aria-selected="true"]):hover .step-tab-icon{background:var(--color-surface-raised)}}
-.step-tab:focus-visible{outline:none}
-.step-tab:focus-visible .step-tab-icon{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
-.step-tab-name{padding-right:var(--space-16);font-weight:var(--font-weight-semibold);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.step-tab:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--space-4);border-radius:var(--radius-8)}
+.step-tab-name{padding-right:var(--space-16);white-space:nowrap;font-weight:var(--font-weight-semibold);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .step-tab:last-child .step-tab-name{padding-right:0}
 .step-tab-when{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.step-tabs-panels{display:grid}
-.step-panel{grid-area:1/1;display:grid;grid-template-columns:var(--grid-split-7-5);align-items:center;gap:var(--step-tabs-gap);padding:var(--step-tabs-inset);visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
+.step-tabs-panels{display:grid;margin:0 var(--step-tabs-inset);border-top:var(--border-width-thin) solid var(--step-tabs-line)}
+.step-panel{grid-area:1/1;display:grid;grid-template-columns:var(--grid-split-7-5);align-items:center;gap:var(--step-tabs-gap);padding:var(--step-tabs-inset) 0;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
 .step-panel.is-active{visibility:visible;opacity:var(--opacity-1)}
 .step-panel-media{margin:0}
 .step-panel-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
