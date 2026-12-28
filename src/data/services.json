@@ -1,128 +1,19 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "practices": [
     {
       "id": "design",
       "name": "Design",
       "index": "Product, mobile app, website and motion design, brand identity and pitch decks.",
       "eyebrow": "Design",
-      "title": "A brand your market remembers.",
+      "title": "A brand people remember.",
       "titleGrey": "A system your team can run.",
       "lede": "Positioning, identity, product UI and websites designed as one token-based system, so marketing and product never drift apart.",
       "services": [
         {
-          "id": "product-design",
-          "name": "Product design",
-          "summary": "Onboarding, dashboards and AI interfaces that are simple to use and straightforward to build.",
-          "tags": [
-            "Web apps",
-            "Dashboards",
-            "AI UX"
-          ],
-          "deliverables": [
-            "Onboarding and activation flows",
-            "Dashboards and data-heavy UI",
-            "AI and agent interfaces",
-            "Design systems in Figma and code",
-            "Clickable MVP prototypes",
-            "Usability testing and iteration"
-          ],
-          "cta": "Plan your product work",
-          "syncs": [
-            "custom-development",
-            "ux-audit"
-          ],
-          "images": [
-            "img/phone.webp",
-            "img/report.webp",
-            "img/team.webp"
-          ]
-        },
-        {
-          "id": "mobile-app-design",
-          "name": "Mobile app design",
-          "summary": "iOS and Android apps designed with the same system as your web product, ready for your engineers or ours.",
-          "tags": [
-            "iOS",
-            "Android"
-          ],
-          "deliverables": [
-            "App audit and priorities",
-            "Onboarding and core flows",
-            "iOS and Android UI",
-            "Mobile design system",
-            "App store screenshots",
-            "Front-end build with your team"
-          ],
-          "cta": "Plan your app",
-          "syncs": [
-            "product-design",
-            "custom-development"
-          ],
-          "images": [
-            "img/phone.webp",
-            "img/headphones.webp",
-            "img/portrait-beanie.webp"
-          ]
-        },
-        {
-          "id": "website-design",
-          "name": "Website design",
-          "summary": "Multi-page marketing sites planned around the questions your buyers ask, designed for every screen from phone to desktop.",
-          "tags": [
-            "Sitemap",
-            "Copy direction",
-            "Responsive"
-          ],
-          "deliverables": [
-            "Site structure and page plan",
-            "Messaging and copy direction",
-            "Wireframes and page design",
-            "Layouts for every screen size",
-            "Landing pages and launch sites",
-            "Live previews, not static mockups"
-          ],
-          "cta": "Plan your website",
-          "syncs": [
-            "astro-development",
-            "seo-aeo"
-          ],
-          "images": [
-            "img/ledgerly.webp",
-            "img/backpack.webp",
-            "img/portrait-exec.webp"
-          ]
-        },
-        {
-          "id": "motion-design",
-          "name": "Motion design",
-          "summary": "Product and website motion that shows how things work, used where it explains rather than decorates.",
-          "tags": [
-            "Product motion",
-            "Launch"
-          ],
-          "deliverables": [
-            "Product animations",
-            "Website interactions",
-            "Launch videos",
-            "Social motion",
-            "Explainers",
-            "Reduced-motion versions"
-          ],
-          "cta": "Plan your motion work",
-          "syncs": [
-            "website-design",
-            "brand-identity"
-          ],
-          "images": [
-            "img/headphones.webp",
-            "img/team.webp",
-            "img/phone.webp"
-          ]
-        },
-        {
           "id": "brand-identity",
           "name": "Brand identity",
+          "icon": "pen",
           "summary": "Positioning, identity and a token-based brand system that product and marketing both use from week one.",
           "tags": [
             "Positioning",
@@ -130,50 +21,142 @@
             "Guidelines"
           ],
           "deliverables": [
-            "Positioning and messaging",
-            "Logo and visual identity",
-            "Token-based brand system",
-            "Guidelines and templates",
-            "Social and launch assets",
-            "Brand refresh in a two-week sprint"
+            { "name": "Positioning and messaging", "icon": "compass" },
+            { "name": "Logo and visual identity", "icon": "palette" },
+            { "name": "Token-based brand system", "icon": "components" },
+            { "name": "Guidelines and templates", "icon": "book-open" },
+            { "name": "Social and launch assets", "icon": "share" },
+            { "name": "Brand refresh in a two-week sprint", "icon": "lightning" }
           ],
           "cta": "Plan your brand project",
           "syncs": [
             "website-design",
             "pitch-deck-design"
           ],
-          "images": [
-            "img/ledgerly.webp",
-            "img/report.webp",
-            "img/portrait-beanie.webp"
-          ]
+          "image": "img/ai-penguin-animation.webp",
+          "video": "img/ai-penguin-animation.mp4"
+        },
+        {
+          "id": "product-design",
+          "name": "Product design",
+          "icon": "layout-dashboard",
+          "summary": "Onboarding, dashboards and AI interfaces that are simple to use and straightforward to build.",
+          "tags": [
+            "Web apps",
+            "Dashboards",
+            "AI UX"
+          ],
+          "deliverables": [
+            { "name": "Onboarding and activation flows", "icon": "signpost" },
+            { "name": "Dashboards and data-heavy UI", "icon": "chart-bar" },
+            { "name": "AI and agent interfaces", "icon": "sparkle" },
+            { "name": "Design systems in Figma and code", "icon": "components" },
+            { "name": "Clickable MVP prototypes", "icon": "cursor" },
+            { "name": "Usability testing and iteration", "icon": "users" }
+          ],
+          "cta": "Plan your product work",
+          "syncs": [
+            "custom-development",
+            "ux-audit"
+          ],
+          "image": "img/workwize-product-story.webp"
+        },
+        {
+          "id": "mobile-app-design",
+          "name": "Mobile app design",
+          "icon": "phone",
+          "summary": "iOS and Android apps designed with the same system as your web product, ready for your engineers or ours.",
+          "tags": [
+            "iOS",
+            "Android"
+          ],
+          "deliverables": [
+            { "name": "App audit and priorities", "icon": "checklist" },
+            { "name": "Onboarding and core flows", "icon": "path" },
+            { "name": "iOS and Android UI", "icon": "phone" },
+            { "name": "Mobile design system", "icon": "components" },
+            { "name": "App store screenshots", "icon": "storefront" },
+            { "name": "Front-end build with your team", "icon": "code" }
+          ],
+          "cta": "Plan your app",
+          "syncs": [
+            "product-design",
+            "custom-development"
+          ],
+          "image": "img/ai-penguin-mobile.webp"
+        },
+        {
+          "id": "website-design",
+          "name": "Website design",
+          "icon": "window",
+          "summary": "Multi-page marketing sites planned around the questions your buyers ask, designed for every screen from phone to desktop.",
+          "tags": [
+            "Sitemap",
+            "Copy direction",
+            "Responsive"
+          ],
+          "deliverables": [
+            { "name": "Site structure and page plan", "icon": "sitemap" },
+            { "name": "Messaging and copy direction", "icon": "chat" },
+            { "name": "Wireframes and page design", "icon": "layout-page" },
+            { "name": "Layouts for every screen size", "icon": "devices" },
+            { "name": "Landing pages and launch sites", "icon": "rocket-launch" },
+            { "name": "Live previews, not static mockups", "icon": "eye" }
+          ],
+          "cta": "Plan your website",
+          "syncs": [
+            "astro-development",
+            "seo-aeo"
+          ],
+          "image": "img/workwize-tablet.webp"
+        },
+        {
+          "id": "motion-design",
+          "name": "Motion design",
+          "icon": "film",
+          "summary": "Product and website motion that shows how things work, used where it explains rather than decorates.",
+          "tags": [
+            "Product motion",
+            "Launch"
+          ],
+          "deliverables": [
+            { "name": "Product animations", "icon": "cube" },
+            { "name": "Website interactions", "icon": "cursor" },
+            { "name": "Launch videos", "icon": "video" },
+            { "name": "Social motion", "icon": "megaphone" },
+            { "name": "Explainers", "icon": "lightbulb" },
+            { "name": "Reduced-motion versions", "icon": "accessibility" }
+          ],
+          "cta": "Plan your motion work",
+          "syncs": [
+            "website-design",
+            "brand-identity"
+          ],
+          "image": "img/workwize-stories.webp"
         },
         {
           "id": "pitch-deck-design",
           "name": "Pitch deck design",
+          "icon": "slides",
           "summary": "Investor and sales decks that tell the story behind the product. We built the investor story behind Workwize's $13M Series A.",
           "tags": [
             "Fundraising",
             "Sales"
           ],
           "deliverables": [
-            "Investor narrative and structure",
-            "Investor pitch deck",
-            "Sales and partner decks",
-            "Investor collateral",
-            "Product graphics and charts",
-            "Editable presentation templates"
+            { "name": "Investor narrative and structure", "icon": "story" },
+            { "name": "Investor pitch deck", "icon": "slides" },
+            { "name": "Sales and partner decks", "icon": "handshake" },
+            { "name": "Investor collateral", "icon": "folder" },
+            { "name": "Product graphics and charts", "icon": "chart-bar" },
+            { "name": "Editable presentation templates", "icon": "pencil" }
           ],
           "cta": "Plan your deck",
           "syncs": [
             "brand-identity",
             "motion-design"
           ],
-          "images": [
-            "img/report.webp",
-            "img/portrait-exec.webp",
-            "img/ledgerly.webp"
-          ]
+          "image": "img/aliando-guidelines.webp"
         }
       ]
     },
@@ -189,46 +172,44 @@
         {
           "id": "framer-development",
           "name": "Framer development",
+          "icon": "framer",
           "summary": "Marketing sites your team edits visually in Framer, built from reusable sections so new pages take minutes, not tickets.",
           "tags": [
             "Framer",
             "CMS"
           ],
           "deliverables": [
-            "Site structure and reusable sections",
-            "CMS for blog and case studies",
-            "Motion and interactions",
-            "SEO and structured data",
-            "Analytics and conversion tracking",
-            "Handover your team can run"
+            { "name": "Site structure and reusable sections", "icon": "sitemap" },
+            { "name": "CMS for blog and case studies", "icon": "database" },
+            { "name": "Motion and interactions", "icon": "film" },
+            { "name": "SEO and structured data", "icon": "magnifier" },
+            { "name": "Analytics and conversion tracking", "icon": "chart-line" },
+            { "name": "Handover your team can run", "icon": "graduation" }
           ],
           "cta": "Plan your Framer site",
           "meta": "Full sites from $24,000, in four to six weeks",
           "syncs": [
             "website-design",
-            "conversion-optimisation"
+            "conversion-optimization"
           ],
-          "images": [
-            "img/backpack.webp",
-            "img/ledgerly.webp",
-            "img/team.webp"
-          ]
+          "image": "img/ai-penguin-homepage.webp"
         },
         {
           "id": "webflow-development",
           "name": "Webflow development",
+          "icon": "blocks",
           "summary": "Webflow sites built on a clean class system and CMS, so marketing ships pages without a developer. We built the Compound Real Estate Bonds site this way.",
           "tags": [
             "Webflow",
             "CMS"
           ],
           "deliverables": [
-            "Webflow architecture and class system",
-            "CMS collections and templates",
-            "SEO, AEO and structured data",
-            "Forms, analytics and CRM connections",
-            "Editor training for your team",
-            "Handover docs your team can run"
+            { "name": "Webflow architecture and class system", "icon": "sitemap" },
+            { "name": "CMS collections and templates", "icon": "database" },
+            { "name": "SEO, AEO and structured data", "icon": "magnifier" },
+            { "name": "Forms, analytics and CRM connections", "icon": "plugs" },
+            { "name": "Editor training for your team", "icon": "graduation" },
+            { "name": "Handover docs your team can run", "icon": "book-open" }
           ],
           "cta": "Plan your Webflow site",
           "meta": "Full sites from $24,000, in four to six weeks",
@@ -236,15 +217,12 @@
             "website-design",
             "seo-aeo"
           ],
-          "images": [
-            "img/ledgerly.webp",
-            "img/report.webp",
-            "img/portrait-exec.webp"
-          ]
+          "image": "img/compound-app.webp"
         },
         {
           "id": "astro-development",
           "name": "Astro development",
+          "icon": "rocket-launch",
           "summary": "Fast, content-led sites that ship as static HTML on Cloudflare or Vercel, easy for search engines and AI crawlers to read, and editable in Claude.",
           "tags": [
             "Astro",
@@ -252,12 +230,12 @@
             "Vercel"
           ],
           "deliverables": [
-            "Astro build on Cloudflare or Vercel",
-            "Design system in code",
-            "SEO, AEO, sitemap and llms.txt",
-            "A CMS or git-based editing",
-            "Editable in Claude with AI",
-            "Handover docs your team can run"
+            { "name": "Astro build on Cloudflare or Vercel", "icon": "cloud" },
+            { "name": "Design system in code", "icon": "components" },
+            { "name": "SEO, AEO, sitemap and llms.txt", "icon": "magnifier" },
+            { "name": "A CMS or git-based editing", "icon": "database" },
+            { "name": "Editable in Claude with AI", "icon": "sparkle" },
+            { "name": "Handover docs your team can run", "icon": "book-open" }
           ],
           "cta": "Plan your Astro site",
           "meta": "Full sites from $24,000, in four to six weeks",
@@ -265,15 +243,12 @@
             "website-design",
             "ai-workflows"
           ],
-          "images": [
-            "img/team.webp",
-            "img/backpack.webp",
-            "img/phone.webp"
-          ]
+          "image": "img/workwize-laptop.webp"
         },
         {
           "id": "custom-development",
           "name": "Custom development",
+          "icon": "code",
           "summary": "From Figma to production inside your repository, with components your team keeps building on.",
           "tags": [
             "React",
@@ -282,78 +257,71 @@
             "Storybook"
           ],
           "deliverables": [
-            "React, Next.js and TypeScript",
-            "Component libraries in Storybook",
-            "Design tokens synced from Figma",
-            "Accessible, fast front ends",
-            "CMS and API integrations",
-            "Weekly releases to a preview URL"
+            { "name": "React, Next.js and TypeScript", "icon": "code" },
+            { "name": "Component libraries in Storybook", "icon": "components" },
+            { "name": "Design tokens synced from Figma", "icon": "swatches" },
+            { "name": "Accessible, fast front ends", "icon": "accessibility" },
+            { "name": "CMS and API integrations", "icon": "plugs" },
+            { "name": "Weekly releases to a preview URL", "icon": "rocket-launch" }
           ],
           "cta": "Plan your build",
           "syncs": [
             "product-design",
             "ai-mvp-cleanup"
           ],
-          "images": [
-            "img/team.webp",
-            "img/headphones.webp",
-            "img/phone.webp"
-          ]
+          "image": "img/workwize-ui.webp"
         },
         {
           "id": "ai-mvp-cleanup",
           "name": "AI MVP cleanup",
+          "icon": "magic-wand",
           "summary": "Turn a prototype built with AI coding tools into a product that scales and that your team can keep building on.",
           "tags": [
             "Prototype to product",
             "React"
           ],
           "deliverables": [
-            "Review of the prototype's UI and code",
-            "A consistent design system",
-            "Components in React, Next.js and TypeScript",
-            "Accessible, fast front ends",
-            "Code in your own repository",
-            "Docs your team can run"
+            { "name": "Review of the prototype's UI and code", "icon": "checklist" },
+            { "name": "A consistent design system", "icon": "swatches" },
+            { "name": "Components in React, Next.js and TypeScript", "icon": "components" },
+            { "name": "Accessible, fast front ends", "icon": "accessibility" },
+            { "name": "Code in your own repository", "icon": "repository" },
+            { "name": "Docs your team can run", "icon": "book-open" }
           ],
           "cta": "Plan your cleanup",
           "syncs": [
             "product-design",
             "custom-development"
           ],
-          "images": [
-            "img/report.webp",
-            "img/phone.webp",
-            "img/team.webp"
-          ]
+          "image": "img/ai-penguin-spec.webp"
         },
         {
           "id": "website-migrations",
           "name": "Website migrations",
+          "icon": "transfer",
           "summary": "Move to a new platform without losing the search traffic you have earned: every URL mapped, redirected and checked.",
           "tags": [
             "SEO",
             "Redirects"
           ],
           "deliverables": [
-            "Inventory of every URL",
-            "One-to-one 301 redirects",
-            "Content, CMS and media moved",
-            "Metadata and structured data kept",
-            "Search parity check before launch",
-            "Monitoring after launch"
+            { "name": "Inventory of every URL", "icon": "list" },
+            { "name": "One-to-one 301 redirects", "icon": "transfer" },
+            { "name": "Content, CMS and media moved", "icon": "image" },
+            { "name": "Metadata and structured data kept", "icon": "tag" },
+            { "name": "Search parity check before launch", "icon": "checks" },
+            { "name": "Monitoring after launch", "icon": "pulse" }
           ],
           "cta": "Plan your migration",
-          "more": { "label": "How a Webflow to Astro migration works", "href": "webflow-to-astro.html" },
+          "more": {
+            "label": "How a Webflow to Astro migration works",
+            "href": "webflow-to-astro.html"
+          },
           "syncs": [
             "seo-aeo",
             "astro-development"
           ],
-          "images": [
-            "img/backpack.webp",
-            "img/report.webp",
-            "img/ledgerly.webp"
-          ]
+          "image": "img/workwize-sitemap.webp"
         }
       ]
     },
@@ -367,8 +335,9 @@
       "lede": "Search, AI answers, conversion and the workflows behind them, measured and improved every month after launch.",
       "services": [
         {
-          "id": "conversion-optimisation",
-          "name": "Conversion optimisation",
+          "id": "conversion-optimization",
+          "name": "Conversion optimization",
+          "icon": "trend-up",
           "summary": "Find where visitors drop off, test the fixes and keep the versions that win.",
           "tags": [
             "CRO",
@@ -376,27 +345,24 @@
             "Analytics"
           ],
           "deliverables": [
-            "Conversion audit",
-            "Tracking and analytics cleanup",
-            "Ranked test backlog",
-            "Page variants and A/B tests",
-            "Winning versions shipped",
-            "Results log"
+            { "name": "Conversion audit", "icon": "magnifier" },
+            { "name": "Tracking and analytics cleanup", "icon": "chart-bar" },
+            { "name": "Ranked test backlog", "icon": "ranking" },
+            { "name": "Page variants and A/B tests", "icon": "test" },
+            { "name": "Winning versions shipped", "icon": "rocket-launch" },
+            { "name": "Results log", "icon": "notebook" }
           ],
           "cta": "Plan your conversion work",
           "syncs": [
             "ux-audit",
             "website-design"
           ],
-          "images": [
-            "img/report.webp",
-            "img/ledgerly.webp",
-            "img/backpack.webp"
-          ]
+          "image": "img/workwize-pricing.webp"
         },
         {
           "id": "seo-aeo",
           "name": "SEO and AEO",
+          "icon": "magnifier",
           "summary": "Make your site easy for Google to rank and for ChatGPT, Perplexity and Google AI Overviews to find, trust and cite.",
           "tags": [
             "SEO",
@@ -404,74 +370,64 @@
             "Structured data"
           ],
           "deliverables": [
-            "Technical SEO audit",
-            "Map of the questions buyers ask",
-            "Answer-first pages",
-            "Structured data and llms.txt",
-            "Fixes shipped to the live site",
-            "Monthly visibility report"
+            { "name": "Technical SEO audit", "icon": "gauge" },
+            { "name": "Map of the questions buyers ask", "icon": "question" },
+            { "name": "Answer-first pages", "icon": "article" },
+            { "name": "Structured data and llms.txt", "icon": "code" },
+            { "name": "Fixes shipped to the live site", "icon": "wrench" },
+            { "name": "Monthly visibility report", "icon": "chart-line" }
           ],
           "cta": "Plan your search work",
           "syncs": [
             "website-migrations",
             "astro-development"
           ],
-          "images": [
-            "img/portrait-exec.webp",
-            "img/report.webp",
-            "img/team.webp"
-          ]
+          "image": "img/workwize-blog.webp"
         },
         {
           "id": "ux-audit",
           "name": "UX audit",
+          "icon": "checklist",
           "summary": "A senior review of your product or website, with findings ranked by impact and one screen redesigned to show the fix.",
           "tags": [
             "Product",
             "Website"
           ],
           "deliverables": [
-            "Findings ranked by impact",
-            "Annotated screens",
-            "One redesigned screen",
-            "Plan for the next sprint"
+            { "name": "Findings ranked by impact", "icon": "ranking" },
+            { "name": "Annotated screens", "icon": "note" },
+            { "name": "One redesigned screen", "icon": "phone" },
+            { "name": "Plan for the next sprint", "icon": "calendar" }
           ],
           "cta": "Book a UX audit",
           "syncs": [
             "product-design",
-            "conversion-optimisation"
+            "conversion-optimization"
           ],
-          "images": [
-            "img/phone.webp",
-            "img/portrait-beanie.webp",
-            "img/report.webp"
-          ]
+          "image": "img/workwize-wireframes.webp"
         },
         {
           "id": "ai-workflows",
           "name": "AI workflows",
+          "icon": "robot",
           "summary": "Agent workflows your team approves, for publishing, updating and reporting on your site and brand.",
           "tags": [
             "Claude",
             "Agents"
           ],
           "deliverables": [
-            "Map of repeatable work",
-            "Agent workflows you approve",
-            "Connections to your tools",
-            "A pilot on real work",
-            "Handover and training"
+            { "name": "Map of repeatable work", "icon": "repeat" },
+            { "name": "Agent workflows you approve", "icon": "robot" },
+            { "name": "Connections to your tools", "icon": "plugs" },
+            { "name": "A pilot on real work", "icon": "play-circle" },
+            { "name": "Handover and training", "icon": "graduation" }
           ],
           "cta": "Plan your workflows",
           "syncs": [
             "astro-development",
             "seo-aeo"
           ],
-          "images": [
-            "img/team.webp",
-            "img/headphones.webp",
-            "img/report.webp"
-          ]
+          "image": "img/ai-penguin-icons.webp"
         }
       ]
     }
@@ -486,10 +442,10 @@
   ],
   "hero": {
     "title": [
-      "Design, engineering, growth",
-      "and AI."
+      "Design, engineering,",
+      "growth and AI"
     ],
-    "titleGrey": "All in sync.",
+    "titleGrey": "in sync.",
     "lede": [
       "One senior team runs your brand, product, code and growth as one system,",
       "so every launch makes the next one faster."

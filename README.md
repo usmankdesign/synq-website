@@ -1,6 +1,6 @@
 # synq.design
 
-Website and design system for **Synq**, the design, engineering and growth partner for fast-growing startups. Astro + strict TypeScript, static output, deployed on Cloudflare Pages.
+Website and design system for **Synq**, the design, engineering and growth partner for AI and tech startups. Astro + strict TypeScript, static output, deployed on Cloudflare Pages.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ npm run check            # every quality gate (needs Python 3 with Playwright an
 | URL | Source |
 |---|---|
 | `/` | `src/pages/index.astro` |
-| `/work` | `src/pages/work.astro` |
+| `/projects` | `src/pages/projects.astro` |
 | `/projects/compound`, `/projects/workwize`, `/projects/ai-penguin`, `/projects/aliando` | `src/pages/projects/*.astro` on `src/components/CaseStudy.astro`, content in `src/data/case-studies.json` |
 | `/intro` (cal.com booking) | `src/pages/intro.astro` |
 | `/contact` (two-step enquiry, posts to `/api/contact`) | `src/pages/contact.astro`, `functions/api/contact.ts` |

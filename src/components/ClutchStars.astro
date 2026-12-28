@@ -1,0 +1,7 @@
+---
+// ClutchStars: five stars in Clutch's own red, always beside the Clutch logo and the rating as text (the stars are decorative).
+import '../../css/components/clutch-stars.css';
+interface Props { size?: 'md' | 'sm' }
+const { size = 'md' } = Astro.props;
+---
+<img class:list={['clutch-stars', size === 'sm' && 'clutch-stars--sm']} src="img/logos/clutch-stars.svg" alt="" width="88" height="16">

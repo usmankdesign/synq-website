@@ -5,22 +5,26 @@ import Page from '../layouts/Page.astro';
 import sharp from 'sharp';
 import Avatar from './Avatar.astro';
 import Cta from './Cta.astro';
+import ServiceTags from './ServiceTags.astro';
 import PageHeader from './PageHeader.astro';
+import PageTitle from './PageTitle.astro';
 import ProjectCard from './ProjectCard.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/case-study.css';
-interface Shot { src: string; alt: string; caption?: string }
+interface Shot { src: string; alt: string; caption?: string; whole?: boolean }   // whole: shown uncropped, e.g. a color palette
 interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; tools?: string[]; images?: Shot[][] }   // images: rows; one image is a .fig, two are a .duo
 interface Props { study: {
   slug: string; updated: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
-  title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
+  title: string; heading: string[]; industry: string; years: string; services: string[]; details: string[][]; live?: string;
   cover: Shot; stats: { value: string; unit?: string; label: string }[];
   overview: { lead: string; body: string }; sections: Section[];
-  results: { title: string; rows: string[][]; body: string; images?: Shot[][]; quote?: { text: string; name: string; initials: string; role: string } };
+  results: { title: string; rows: string[][]; body: string; images?: Shot[][]; quote?: { text: string; name: string; initials: string; photo?: string; role: string } };
   more: number[] } }
 const { study: s } = Astro.props;
 const cover = await sharp(s.cover.src).metadata();
 const url = `https://synq.design/${s.slug}`;
+// The share picture is cut from the cover at build time (astro.config.mjs): LinkedIn, Slack and others need a 1200 x 630 JPEG.
+const share = `https://synq.design/img/share/${s.slug.split('/').pop()}.jpg`;
 const toc = [['overview', 'Overview'], ...s.sections.map(x => [x.id, x.label]), ['results', 'Results']];
 const ld = {
   '@context': 'https://schema.org',
@@ -30,7 +34,7 @@ const ld = {
       keywords: s.services.join(', '), isPartOf: { '@id': 'https://synq.design/#site' }, author: { '@id': 'https://synq.design/#org' }, publisher: { '@id': 'https://synq.design/#org' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://synq.design/work' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://synq.design/projects' },
       { '@type': 'ListItem', position: 3, name: s.client, item: url } ] },
   ],
 };
@@ -47,26 +51,29 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <link rel="canonical" href={url}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content={s.seo.title}>
 <meta property="og:description" content={s.seo.description}>
 <meta property="og:url" content={url}>
-<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image" content={share}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={s.cover.alt}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 <PageHeader class="csh" labelledby="cs-h">
-<ol class="crumb" aria-label="Breadcrumb"><li><a href="work.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
+<ol class="crumb" aria-label="Breadcrumb"><li><a class="link" href="projects.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
 <div class="g">
 <div>
-<h1 class="page-header-title" id="cs-h">{s.title}</h1>
-<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ul class="chp tag-list" aria-label="Services">{s.services.map(x => <li class="tag tag--lg tag--muted">{x}</li>)}</ul></div>
+<PageTitle id="cs-h" class="text-heading-2" lines={s.heading} />
+<div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ServiceTags class="chp" tone="muted" items={s.services} /></div>
 </div>
 <div class="mpn"><dl class="meta">
 {s.details.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-</dl>{s.live && <a class="button button--primary button--sm" href={s.live} target="_blank" rel="noopener">See live website<span class="status-dot" aria-hidden="true"></span></a>}</div>
+</dl>{s.live && <a class="button button--primary button--sm" href={s.live} target="_blank" rel="noopener">See live website</a>}</div>
 </div>
 </PageHeader>
 
@@ -93,9 +100,9 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 {x.swatches && <div class="sw" role="group" aria-label="Brand colors">{x.swatches.map(([name, hex, ink]) => <span style={`background:${hex};color:${ink}`}>{name}<br>{hex.toUpperCase()}</span>)}</div>}
 {x.points && <ul class="pts">{x.points.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ul>}
 {rows(x.images).map(({ figure: f, pair }) => f
-  ? <figure class="fig"><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div>{f.caption && <figcaption>{f.caption}</figcaption>}</figure>
+  ? <figure class:list={['fig', f.whole && 'fig--whole']}><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div>{f.caption && <figcaption>{f.caption}</figcaption>}</figure>
   : <div class="duo">{pair!.map(i => <div class="f"><img src={i.src} alt={i.alt} loading="lazy"></div>)}</div>)}
-{x.tools && <div class="stk" role="group" aria-label="Tools">{x.tools.map(t => <span>{t}</span>)}</div>}
+{x.tools && <div class="stk tag-list" role="group" aria-label="Tools">{x.tools.map(t => <span class="tag tag--lg tag--muted">{t}</span>)}</div>}
 </article>)}
 
 <article class="blk" id="results"><p class="eyebrow">Results</p>
@@ -106,13 +113,13 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <p>{s.results.body}</p>
 {rows(s.results.images).map(({ figure: f }) => f && <figure class="fig"><div class="f"><img src={f.src} alt={f.alt} loading="lazy"></div></figure>)}
 {s.results.quote && <figure class="tq card card--inverse"><span class="qm" aria-hidden="true">“</span><blockquote>{s.results.quote.text}</blockquote>
-<figcaption><Avatar initials={s.results.quote.initials} inverse /><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img class="is-mono" src={s.logo} alt=""></figcaption></figure>}
+<figcaption><Avatar initials={s.results.quote.initials} photo={s.results.quote.photo} inverse /><div><b>{s.results.quote.name}</b><span>{s.results.quote.role}</span></div><img src={s.logo} alt=""></figcaption></figure>}
 </article>
 </div>
 </div></div></section>
 
 <section class="mw" aria-labelledby="mw-h"><div class="container">
-<div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="work.html">See all work<span class="status-dot" aria-hidden="true"></span></a></div>
+<div class="hd section-head section-head--between"><h2 id="mw-h">More work</h2><a class="button" href="projects.html">See all work</a></div>
 <ul class="project-list">{s.more.map(i => <ProjectCard project={projects[i]} />)}</ul>
 </div></section>
 <Cta />

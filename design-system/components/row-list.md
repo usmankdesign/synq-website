@@ -1,7 +1,7 @@
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link-inline`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 

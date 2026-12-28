@@ -18,24 +18,37 @@ def run(site):
             R[name+':header.hide']=pg.evaluate("document.getElementById('hdr').classList.contains('hide')||document.getElementById('hdr').classList.contains('is-hidden')")
             R[name+':reveal.in']=pg.evaluate("document.querySelectorAll('.rv.in,.reveal.is-visible').length>0||document.querySelectorAll('.rv,.reveal').length==0")
             R[name+':clock']=pg.evaluate("[...document.querySelectorAll('.loc .tm,.location-card .location-card-time')].every(t=>/\\d:\\d\\d/.test(t.textContent))")
-            pg.hover('#nav a >> nth=1');pg.wait_for_timeout(200)
+            pg.hover('#nav a >> nth=1');pg.wait_for_timeout(50)  # read before the header slides away from under the pointer (about 200ms)
             R[name+':nav.has']=pg.evaluate("document.getElementById('nav').classList.contains('has')||document.getElementById('nav').classList.contains('is-hovered')")
             c.close()
             c,pg=page(name,390);pg.click('.mb,.menu-button');pg.wait_for_timeout(200)
             R[name+':mnav.open']=pg.evaluate("!document.getElementById('mnav').hidden")
             pg.keyboard.press('Escape');R[name+':mnav.esc']=pg.evaluate("document.getElementById('mnav').hidden");c.close()
         c,pg=page('index')
-        pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('faq').scrollIntoView()");pg.wait_for_timeout(600)
+        pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('stories').scrollIntoView()");pg.wait_for_timeout(600)
         R['index:spy']=pg.evaluate("[...document.querySelectorAll('#nav a.on,#nav a.is-active')].map(a=>a.dataset.s).join()")
         pg.click(':is(.qa,.accordion)>button >> nth=0');R['index:faq.open']=pg.evaluate("(e=>e.classList.contains('open')||e.classList.contains('is-open'))(document.querySelector('.qa,.accordion'))")
         c.close()
         # a #svc-* deep link opens its service row (older builds also did this from footer links with data-svc)
         c=b.new_context(viewport={'width':1440,'height':900});c.route('**/*',local_only);pg=c.new_page()
         pg.on('pageerror',lambda e:errs.append('index#svc: '+str(e)));pg.goto(url(site,'index.html')+'#svc-product');pg.wait_for_timeout(1500)
-        R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open').length")
+        R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open,#services .service.is-open').length")
         c.close()
         c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
-        R['work:filter']=pg.evaluate("[...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length");c.close()
+        # the filter shows as many projects as its button counts, whatever the number is this release
+        R['work:filter']=pg.evaluate("(n=>n>0&&n===+document.querySelector('.flt button[data-f=fintech] span').textContent)([...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length)");c.close()
+        if os.path.exists(site+'/process.html'):
+            c,pg=page('process');pg.wait_for_timeout(300)
+# every drawing with a button plays, and one press stops them all, however many there are this release
+            clocked="(on=>(a=>a.length>0&&a.every(e=>e.classList.contains('is-playing')===on))([...document.querySelectorAll('.art')].filter(e=>e.querySelector('.art-button'))))"
+            R['process:playing']=pg.evaluate(clocked+'(true)');pg.click('.art-button >> nth=0');R['process:paused']=pg.evaluate(clocked+'(false)')
+            # a drawing without a button follows the scroll: further down is further along, and scrolling back returns it
+            R['process:scroll']=pg.evaluate("""async()=>{const a=document.querySelectorAll('.art--scroll')[1];if(!a)return true;
+              const y=a.closest('.process-step').querySelector('.process-step-text').getBoundingClientRect().top+scrollY-innerHeight/2,at=async d=>{scrollTo({top:y+d,behavior:'instant'});await new Promise(r=>setTimeout(r,600));return +getComputedStyle(a).getPropertyValue('--art-t')};
+              const before=await at(-100),early=await at(100),late=await at(300),back=await at(100);return before===0&&early>0&&late>early&&Math.abs(back-early)<.01}""");c.close()
+        # the 80/20 strip fills when it comes into view, and the figures end on their real values
+        c,pg=page('index');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('.split').scrollIntoView({block:'center'})");pg.wait_for_timeout(3600)
+        R['index:strip']=pg.evaluate("(s=>!s.classList.contains('is-waiting')&&[...s.querySelectorAll('.pc2')].map(e=>e.textContent).join()==='80%,20%')(document.querySelector('.split'))");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")

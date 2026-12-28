@@ -1,0 +1,44 @@
+---
+// The stack on the process page: one plate per layer, with a symbol for what lives there. A signal runs down from plate to
+// plate and back to the top on the left. Drawn on black; the list beside it (LayerList) lights the same layer.
+// The plates are seen from low down, so the stack stays flat. The canvas ends where the drawing ends, so centring it centres what you see.
+import { iso, type P3 } from '../../lib/iso';
+interface Props { names: string[] }
+const { names } = Astro.props;
+const N = names.length, GAP = 75, S = 94, H = 10, R = 10, TILT = 20;
+const v = iso({ turn: 45, tilt: TILT, scale: 1, x: 196, y: 0 });
+// How far a plate's rounded corner reaches from its centre on screen, and so where the drawing starts and ends
+const reach = (S * Math.SQRT2 - R * (Math.SQRT2 - 1)) * Math.sin(TILT * Math.PI / 180);
+const topEdge = v.at([0, 0, (N - 1) * GAP + H])[1] - reach - 1, height = v.at([0, 0, 0])[1] + reach + 1 - topEdge;
+const poly = (z: number, ...p: [number, number][]) => v.line(...p.map(([x, y]) => [x, y, z] as P3));
+// The ground turned to face the viewer: a runs right, b towards the viewer
+const turned = (a: number, b: number, z: number): P3 => [(a + b) * Math.SQRT1_2, (b - a) * Math.SQRT1_2, z];
+const flat = (z: number, ...p: [number, number][]) => v.line(...p.map(([a, b]) => turned(a, b, z)));
+const symbols = [
+  // knowledge: written pages
+  (z: number) => [v.plate(-34, -44, z, 68, 88, 0, 6).face, ...[-26, -12, 2, 16, 30].map((y, i) => poly(z, [-22, y], [[22, 14, 22, 6, 18][i]!, y]))],
+  // agents: a core with its connections
+  (z: number) => [v.plate(-28, -28, z, 56, 56, 0, 8).face, v.plate(-13, -13, z, 26, 26, 0, 4).face, ...[-14, 0, 14].flatMap(k => [poly(z, [k, -28], [k, -46]), poly(z, [k, 28], [k, 46]), poly(z, [-28, k], [-46, k]), poly(z, [28, k], [46, k])])],
+  // code: brackets
+  (z: number) => [flat(z, [-26, -24], [-52, 0], [-26, 24]), flat(z, [26, -24], [52, 0], [26, 24]), flat(z, [10, -32], [-10, 32])],
+  // people: a head and shoulders
+  (z: number) => [v.curve(t => turned(15 * Math.cos(t * 6.283), -28 + 26 * Math.sin(t * 6.283), z), 32, true), v.curve(t => turned(32 * Math.cos(Math.PI * (1 + t)), 48 + 38 * Math.sin(Math.PI * (1 + t)), z), 24) + 'Z'],
+  // learning: a loop
+  (z: number) => [v.curve(t => turned(38 * Math.cos(.35 + 2.4 * t), 38 * Math.sin(.35 + 2.4 * t), z), 24), v.curve(t => turned(38 * Math.cos(3.5 + 2.4 * t), 38 * Math.sin(3.5 + 2.4 * t), z), 24), flat(z, [22, 12], [36, 13], [44, 28]), flat(z, [-22, -12], [-36, -13], [-44, -28])],
+];
+const layers = names.map((name, i) => { const z = (N - 1 - i) * GAP; return { name, z, i, at: i / N, plate: v.plate(-S, -S, z, S * 2, S * 2, H, R), inner: v.plate(-S + 16, -S + 16, z + H, S * 2 - 32, S * 2 - 32, 0, 8).face, symbol: symbols[i]!(z + H), right: v.at([S - 6, -S + 6, z + H / 2]), left: v.at([-S + 6, S - 6, z + H / 2]) }; }).reverse();
+const posts: [number, number][] = [[-S + 24, S - 24], [S - 24, -S + 24]];
+const top = layers[N - 1]!, foot = layers[0]!;
+---
+<svg viewBox={`0 ${topEdge.toFixed(1)} 520 ${height.toFixed(1)}`} aria-hidden="true">
+<path class="art-line art-line--dash" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
+<path class="art-pulse" style={`--at:.86;--for:.13;--dash:.08`} pathLength="1" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
+{layers.map((l, k) => <g>
+<g class="art-node" style={`--at:${l.at};--hold:${l.i === N - 1 ? 1 : 1 / N};--for:.03`}>
+<path class="art-side" d={l.plate.side} /><path class="art-face" d={l.plate.face} /><path class="art-line art-line--dash" d={l.inner} />
+{l.symbol.map((d, j) => <path class={j === 0 && d.endsWith('Z') ? 'art-paper' : 'art-line'} d={d} />)}
+<g class="art-lit">{l.symbol.map(d => <path class="art-line art-line--lit" d={d} />)}</g>
+<path class="art-line" d={`M${l.right[0] + 6} ${l.right[1]}H392`} /><text class="art-text" x="404" y={l.right[1] + 5}>{l.name}</text></g>
+{k < N - 1 && posts.map(([x, y], j) => <g><path class="art-line art-line--dash" d={v.line([x, y, l.z + H], [x, y, l.z + GAP])} /><path class="art-pulse" style={`--at:${((l.i) / N - .05 + j * .008).toFixed(3)};--for:.05;--dash:.3`} pathLength="1" d={v.line([x, y, l.z + GAP], [x, y, l.z + H])} /></g>)}
+</g>)}
+</svg>

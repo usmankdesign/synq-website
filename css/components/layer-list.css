@@ -1,0 +1,10 @@
+/* Layer list: named layers on black, the lit one marked by a Bright Yellow bar in step with the drawing beside it.
+   <ol class="layer-list"><li class="layer art-node" style="--at:0;--hold:.2"><i class="layer-bar art-lit" aria-hidden="true"></i><h3 class="layer-name">Name</h3><p class="layer-text">Text</p></li></ol> */
+@layer components {
+.layer-list{margin:0;padding:0;list-style:none}
+.layer{position:relative;padding:var(--layer-padding) 0 var(--layer-padding) var(--layer-indent);border-top:var(--border-width-thin) solid var(--layer-border)}
+.layer:last-child{border-bottom:var(--border-width-thin) solid var(--layer-border)}
+.layer-bar{position:absolute;left:0;top:var(--layer-padding);bottom:var(--layer-padding);width:var(--layer-bar-width);border-radius:var(--radius-pill);background:var(--layer-bar-color)}
+.layer-name{margin:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);font-weight:var(--text-heading-6-weight)}
+.layer-text{margin:var(--space-title-gap) 0 0;max-width:var(--measure-sm);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
+}

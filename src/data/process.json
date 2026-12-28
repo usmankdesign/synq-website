@@ -1,0 +1,295 @@
+{
+  "updated": "2026-12-28",
+  "note": "How Synq works. Timings, price and what the client gets match src/data/faq.json; results match src/data/case-studies.json. Sections and subjects follow another studio's process page (Usman, 2026-12-28); the wording and the drawings are our own.",
+  "hero": {
+    "eyebrow": "Our AI process",
+    "title": [
+      "AI does the groundwork.",
+      "People make every decision."
+    ],
+    "lede": "AI agents help us research, design, code and test, inside a design system and rules we write down. Senior people choose what to build, and nothing goes live until one of them approves it.",
+    "art": "Six platforms in two staggered rows, one for each step: find, explore, system, build, launch and improve. One after the other they rise and show their name and dates, and four lines, for design, engineering, growth and AI, carry the work to the next platform."
+  },
+  "beliefs": {
+    "eyebrow": "What we believe",
+    "title": "Six things we believe about AI and design.",
+    "items": [
+      {
+        "lead": "The decisions stay with people.",
+        "text": "AI takes on the research, first drafts, variants, code and checks. A senior person decides what is worth keeping."
+      },
+      {
+        "lead": "Taste counts for more now.",
+        "text": "Anyone can generate a page in minutes, so most of them look alike. Knowing what to keep and what to cut is the real work."
+      },
+      {
+        "lead": "Look at many, finish one.",
+        "text": "Trying an idea costs little now, so we try a lot of them early. Then we choose one direction and finish it with care."
+      },
+      {
+        "lead": "A written system beats a good day.",
+        "text": "Tokens, components and checks are on paper, so page twenty is as careful as page one."
+      },
+      {
+        "lead": "Small changes, seen early.",
+        "text": "You follow the work on a preview link and get an update every Friday. Nothing big lands at the end as a surprise."
+      },
+      {
+        "lead": "Done means your team can run it.",
+        "text": "You leave with the code, the design system and the docs, and your team can make the next change without us."
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "Step by step",
+    "title": "Six steps from first call",
+    "titleGrey": "to a site your team can run.",
+    "lede": "Projects differ, but the order stays the same. A two-week sprint follows these steps on a smaller scope.",
+    "items": [
+      {
+        "id": "find",
+        "when": "First 48 hours",
+        "name": "Find the real problem",
+        "text": "We start with a call about your goals, your numbers and the people who buy from you. Within 48 hours you have a written scope, a timeline and a fixed price.",
+        "ai": "Reads your site, your numbers and your competitors' sites, and sorts what it finds.",
+        "people": "Talk to you, and decide which problem is worth solving first.",
+        "get": [
+          "Written scope",
+          "Timeline",
+          "Fixed price"
+        ],
+        "art": "Five sources, goals, numbers, customers, market and your site, flow into one brief, which leads to a scope, a timeline and a price."
+      },
+      {
+        "id": "explore",
+        "when": "Week 1",
+        "name": "Try many directions, keep one",
+        "text": "We try many directions quickly and bring you the few that hold up. You judge them as real pages, not mood boards, and choose one.",
+        "ai": "Drafts layouts, copy and image ideas in numbers, so a weak idea costs nothing.",
+        "people": "Set the direction, cut what doesn't fit and design the ones worth showing.",
+        "get": [
+          "Positioning",
+          "Design direction",
+          "Homepage design"
+        ],
+        "art": "A brief branches into six different page layouts. One in the middle is selected and becomes the one direction."
+      },
+      {
+        "id": "system",
+        "when": "Week 2",
+        "name": "Make the design a system",
+        "text": "The chosen design becomes colors, type, spacing and components with clear rules. Every later page is built from them, and the first version is deployed within 10 working days.",
+        "ai": "Writes component variants and their docs, and flags whatever breaks the rules.",
+        "people": "Set the rules and review every component.",
+        "get": [
+          "Design tokens",
+          "Component library",
+          "First deploy"
+        ],
+        "art": "Rules for color, type, space and corners feed a sheet of components: buttons, a field, a switch, a list row and a card."
+      },
+      {
+        "id": "build",
+        "when": "Weeks 2 to 5",
+        "name": "Build in small, checked changes",
+        "text": "Pages go up on a private preview link as they are built. Each change is small enough to review properly, and every Friday you see what moved.",
+        "ai": "Writes code from the approved system and takes care of the repetitive parts.",
+        "people": "Review every change before it joins the site.",
+        "get": [
+          "Preview link",
+          "Friday update",
+          "Your own repository"
+        ],
+        "art": "Three changes branch off one line. Each is checked, then fills in its part of a page on the preview link, until the page is live.",
+        "link": {
+          "href": "services.html#astro-development",
+          "label": "Astro development"
+        }
+      },
+      {
+        "id": "launch",
+        "when": "Weeks 4 to 6",
+        "name": "Check, polish and launch",
+        "text": "Automated checks cover every page: screen sizes, speed, accessibility, links and search. Then we go through the site by hand, and it goes live.",
+        "ai": "Runs the checks on every page and lists what fails.",
+        "people": "Test by hand, polish the details and approve the launch.",
+        "get": [
+          "Launch checklist",
+          "Redirects",
+          "Search setup"
+        ],
+        "art": "A light scans a desktop, a tablet and a phone screen. Speed, accessibility, links and search are ticked off, and the site goes live."
+      },
+      {
+        "id": "improve",
+        "when": "After launch",
+        "name": "Hand over a site your team can run",
+        "text": "The code, the design system and the docs are yours. Your team can change pages and content with AI, and if you want us to stay, we work as your partner month to month.",
+        "ai": "Drafts the changes your team asks for, on your design system, and watches the numbers.",
+        "people": "Your team decides and approves. We help with what comes next, for as long as you need us.",
+        "get": [
+          "Handover docs",
+          "A site your team can edit",
+          "Monthly partner option"
+        ],
+        "art": "Measure, decide, change and check form a loop around a website whose results climb with every round.",
+        "link": {
+          "href": "services.html#ai-workflows",
+          "label": "AI workflows"
+        }
+      }
+    ],
+    "noteText": "Timings are typical for a full website, which takes four to six weeks. Your written scope has your own dates."
+  },
+  "system": {
+    "eyebrow": "How we work inside",
+    "title": "We run Synq",
+    "titleGrey": "the same way.",
+    "lede": "Our own studio runs on five layers, from written knowledge down to a loop that learns. This website is built on them.",
+    "art": "Five plates stacked in the air: knowledge, agents, code, people and learning. A signal runs down from one to the next and back up to the top.",
+    "items": [
+      {
+        "short": "Knowledge",
+        "name": "Everything is written down",
+        "text": "Brand, tone, design rules and project decisions live in plain files that people and agents read before they start."
+      },
+      {
+        "short": "Agents",
+        "name": "Agents with a clear job",
+        "text": "Drafting, audits and reports are set tasks with instructions, not one long chat."
+      },
+      {
+        "short": "Code",
+        "name": "Code for exact work",
+        "text": "Anything that has to be right every time, such as contrast, spacing or links, is measured by a script."
+      },
+      {
+        "short": "People",
+        "name": "A person says yes",
+        "text": "Every visible change waits for someone to look at it and approve it."
+      },
+      {
+        "short": "Learning",
+        "name": "Fixes become rules",
+        "text": "When something goes wrong we fix it, then add a rule or a check so it doesn't come back."
+      }
+    ]
+  },
+  "results": {
+    "eyebrow": "What it leads to",
+    "title": "Quicker first versions.",
+    "items": [
+      {
+        "value": "90 days",
+        "text": "From merger to a launch-ready brand for Aliando.",
+        "href": "projects/aliando.html",
+        "link": "Aliando case study",
+        "icon": "calendar"
+      },
+      {
+        "value": "3 months",
+        "text": "For a new position, identity and website for Workwize.",
+        "href": "projects/workwize.html",
+        "link": "Workwize case study",
+        "icon": "rocket-launch"
+      },
+      {
+        "value": "+50%",
+        "text": "Website engagement for AI Penguin after the relaunch.",
+        "href": "projects/ai-penguin.html",
+        "link": "AI Penguin case study",
+        "icon": "pulse"
+      },
+      {
+        "value": "+58%",
+        "text": "More investors for Compound Real Estate Bonds after launch.",
+        "href": "projects/compound.html",
+        "link": "Compound case study",
+        "icon": "trend-up"
+      }
+    ],
+    "titleGrey": "The same careful finish.",
+    "lede": "Being fast only helps when the work lasts. These timelines and results come from our case studies."
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about how we work.",
+    "items": [
+      {
+        "id": "start",
+        "q": "What do you need from us to start?",
+        "a": "<p>A 30-minute call, your goals and your numbers, and access to what you already have, such as your current site, brand files and analytics. If something is missing, we start without it and write down what we assumed.</p>"
+      },
+      {
+        "id": "team",
+        "q": "Who will we work with?",
+        "a": "<p>The people who do the work. A small senior team designs and builds your project, and you talk to them directly. There are no juniors, handoffs or account managers in between.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How much of our time does it take?",
+        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
+      },
+      {
+        "id": "direction",
+        "q": "What if we don't like the first direction?",
+        "a": "<p>That is what week one is for. You see a few directions as real pages, tell us what feels wrong, and we change it before anything is built on top.</p>"
+      },
+      {
+        "id": "generated",
+        "q": "Is your work made by AI?",
+        "a": "<p>No. AI helps with research, drafts, code and checks. The direction, the design decisions and the final version are the work of senior people, and one of them approves everything you see.</p>"
+      },
+      {
+        "id": "scope",
+        "q": "Can the scope change after we start?",
+        "a": "<p>Yes. The price is fixed for the scope we agree in writing. If you want to add something, we write down what it changes in time and cost, and you decide before we begin it.</p>"
+      },
+      {
+        "id": "own-team",
+        "q": "Can you work with our own designers and developers?",
+        "a": "<p>Yes. We work in your repository and your Figma, on one design system both teams can use, and share progress in Slack during US working hours.</p>"
+      },
+      {
+        "id": "after",
+        "q": "What happens after launch?",
+        "a": "<p>The code, the Figma files, the design system and the docs are yours, and your team can make changes with AI. If you want us to stay, the Partner engagement is $14,000 per month, runs month to month and can stop at any time.</p>"
+      }
+    ]
+  },
+  "explore": {
+    "title": "Keep exploring",
+    "items": [
+      {
+        "icon": "sparkle",
+        "name": "AI workflows",
+        "text": "Agents that draft pages, content and reports for your team to approve.",
+        "href": "services.html#ai-workflows"
+      },
+      {
+        "icon": "code",
+        "name": "Astro development",
+        "text": "A site in code that you own and your team can change with AI.",
+        "href": "services.html#astro-development"
+      },
+      {
+        "icon": "wrench",
+        "name": "AI MVP cleanup",
+        "text": "Built it fast with AI? We add the structure, states and polish it skipped.",
+        "href": "services.html#ai-mvp-cleanup"
+      },
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "When moving your site to code makes sense, and when it doesn't.",
+        "href": "webflow-to-astro.html"
+      },
+      {
+        "icon": "tag",
+        "name": "Pricing",
+        "text": "What sprints, full projects and monthly work cost, and how long they take.",
+        "href": "faq.html#pricing"
+      }
+    ]
+  }
+}

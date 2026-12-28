@@ -1,0 +1,8 @@
+---
+// Layer list: the named layers beside <SystemStack>. A Bright Yellow bar marks the layer that is lit in the drawing: both read
+// --at from the loop of the <Art> around them. See design-system/components/layer-list.md.
+import '../../css/components/layer-list.css';
+interface Props { items: { name: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ol class="layer-list">{items.map((it, i) => <li class="layer art-node" style={`--at:${i / items.length};--hold:${i === items.length - 1 ? 1 : 1 / items.length};--for:.03`}><i class="layer-bar art-lit" aria-hidden="true"></i><h3 class="layer-name">{it.name}</h3><p class="layer-text">{it.text}</p></li>)}</ol>

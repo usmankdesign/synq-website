@@ -2,7 +2,7 @@
 
 Version 5.0.0 · December 2026 · Source of truth: `css/tokens.css`
 
-The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." It was reverse-engineered from that site, not designed in advance, so every token, component and rule here describes something that already exists on a page. The system adapts to the approved design, never the other way round.
+The Synq design system is the codified form of the **approved synq.design website**: the version Usman finalised between 17 and 24 December 2026, with the homepage "Design that turns attention into revenue." Its scales were redesigned in 9.16.0, and since then the pages follow the system, not the other way round.
 
 > **Claude design system:** the same system, browsable with live component previews, guidelines and assets: https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm (generated from this repository by `tools/ds_artifact/`).
 
@@ -10,7 +10,7 @@ The Synq design system is the codified form of the **approved synq.design websit
 
 ## Principles
 
-1. **The approved site is the spec.** If the documentation and the pages disagree, the pages win and the documentation is fixed.
+1. **The system is the spec.** Scales and rhythm are designed first and every page follows them; a page that disagrees is a bug, and the checks measure the rendered page, not only the tokens.
 2. **Standardise, don't redesign.** Small inconsistencies (a near-duplicate font size, a 1px breakpoint gap) may be unified when there is a clear system reason. Layouts, copy, imagery and visual direction never change without Usman's approval.
 3. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration, easing, line length and grid template in `css/` comes from a token, and pages use colour roles, never the palette. `tools/lint_tokens.py` enforces it. The only literals left are icon rotation angles.
 4. **Three token layers.** Primitives hold raw values, semantic tokens hold intent, component tokens hold one component's decisions.

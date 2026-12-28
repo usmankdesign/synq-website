@@ -1,0 +1,87 @@
+/* Art: animated outline illustrations. Iso drawings are made with src/lib/iso.ts, flat ones are plain SVG.
+   <div class="art [art--plain] [art--inverse] [art--long | art--scroll]"><div class="art-figure"><div class="art-stage" role="img" aria-label="...">
+     <svg aria-hidden="true">...</svg></div><button class="motion-clip-button art-button">...</button></div></div>
+   --plain    no panel, on the page itself (hero).
+   --inverse  on black, with a list beside it (slot aside).
+   Lines: .art-line grey, --ink black, --dash. Shapes: .art-paper (white, grey outline; --ink black outline), .art-fill (grey; --ink, --lit).
+   Time: one clock per drawing, --art-t, runs from 0 to 1. A moving part gives its start as --at (0 to 1) and reads the clock:
+     .art-in fades in | .art-out fades out | .art-draw draws its line | .art-pulse a dash that travels the line (all lines: pathLength="1")
+     .art-shift moves in from --dx, --dy | .art-rise grows from its foot | .art-node is lit from --at for --hold.
+   At rest (no script, reduced motion) the clock stands near the end, so every drawing shows its finished state.
+   --scroll   the clock follows the scroll position instead of running (process-steps.ts); no button, since nothing moves by itself.
+   The script adds .has-motion, .is-playing (wanted) and .is-onscreen; the clock runs only with all three. */
+@property --art-t{syntax:"<number>";inherits:true;initial-value:.9}
+@layer components {
+.art{position:relative;overflow:hidden;border-radius:var(--art-radius);background:var(--art-bg);--art-loop:var(--art-loop-default);--art-end:clamp(0,(1 - var(--art-t))*25,1)}
+.art--long{--art-loop:var(--art-loop-long)}
+.art--scroll{transition:--art-t var(--motion-base) var(--motion-ease-linear)}
+.art--plain,.art--inverse{background:none;border-radius:0;overflow:visible}
+.art-stage svg{display:block;width:100%;height:auto}
+.art-button svg{width:var(--motion-clip-icon-size);height:var(--motion-clip-icon-size)}
+.art-figure{position:relative}
+.art-button{z-index:1}
+.has-motion{animation:art-clock var(--art-loop) var(--motion-ease-linear) infinite paused}
+.has-motion.is-playing.is-onscreen{animation-play-state:running}
+@keyframes art-clock{from{--art-t:0}to{--art-t:1}}
+
+.art-line,.art-draw,.art-pulse{fill:none;stroke:var(--art-line);stroke-width:var(--art-stroke);stroke-linecap:round;stroke-linejoin:round}
+.art-line--dash{stroke-dasharray:3 5}
+.art-line--faint{stroke:var(--art-faint)}
+.art-line--ink,.art-draw{stroke:var(--art-ink)}
+.art-paper{fill:var(--art-face);stroke:var(--art-line);stroke-width:var(--art-stroke);stroke-linejoin:round}
+.art-paper--ink{stroke:var(--art-ink)}
+.art-fill{fill:var(--art-box)}
+.art-fill--ink{fill:var(--art-ink)}
+.art-fill--lit{fill:var(--art-lit);stroke:var(--art-ink);stroke-width:var(--art-stroke)}
+.art-side,.art-face{stroke:var(--art-line);stroke-width:var(--art-stroke);stroke-linejoin:round}
+.art-side{fill:var(--art-side)}
+.art-face{fill:var(--art-face)}
+/* a tick on black, a pale bar on black, the cursor, the light that scans the screens */
+.art-tick{fill:none;stroke:var(--art-lit);stroke-width:var(--art-stroke-lg);stroke-linecap:round;stroke-linejoin:round}
+.art-check{stroke-width:var(--art-stroke-lg)}
+.art-tint{fill:var(--art-face)}
+.art-beam{fill:var(--art-lit);opacity:var(--opacity-0p6)}
+.art-line--lit{stroke:var(--art-lit)}
+.art-cursor{stroke:var(--art-face);stroke-width:var(--art-stroke)}
+.art-text{fill:var(--art-text-muted);font-size:var(--art-text-size);letter-spacing:var(--text-caption-letter-spacing)}
+.art-text--ink{fill:var(--art-text)}
+.art-text--halo{paint-order:stroke;stroke:var(--art-halo);stroke-width:var(--art-stroke-glow);stroke-linejoin:round}
+.art-text--display{fill:var(--art-text);font-size:var(--art-text-size-lg)}
+
+/* parts read the clock: --p runs 0 to 1 over --for, --e is the same with an eased start and stop */
+.art-in,.art-out,.art-draw,.art-pulse,.art-shift,.art-rise,.art-node{--p:clamp(0,(var(--art-t) - var(--at,0))/var(--for,.05),1);--e:calc(var(--p)*var(--p)*(3 - 2*var(--p)))}
+.art-in{opacity:calc(var(--e)*var(--art-end))}
+.art-out{opacity:calc(1 - var(--e)*var(--art-end)*var(--fade,1))}
+.art-draw{stroke-width:var(--art-stroke-lg);stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--e));opacity:calc(var(--art-end)*min(1,var(--p)*50))}
+.art-pulse{--for:.1;stroke:var(--art-pulse);stroke-width:var(--art-stroke-pulse);stroke-dasharray:var(--dash,.16) 2;stroke-dashoffset:calc(var(--dash,.16) - var(--p)*(1 + var(--dash,.16)));opacity:min(1,var(--p)*50,(1 - var(--p))*50)}
+.art-shift{transform:translate(calc((1 - var(--e))*var(--dx,0px)),calc((1 - var(--e))*var(--dy,0px)))}
+.art-rise{transform:scaleY(calc(var(--e)*var(--art-end)));transform-box:fill-box;transform-origin:bottom}
+/* the light crosses the screens in the first third; the signal goes round the loop with the clock */
+.art-scan{--p:clamp(0,var(--art-t)*3,1);transform:translateX(calc(var(--p)*100% + var(--p)*var(--size-480)));opacity:min(1,var(--p)*20,(1 - var(--p))*20)}
+.art-pulse--loop{--dash:.08;stroke-dasharray:.08 .92;stroke-dashoffset:calc(0 - var(--art-t));opacity:var(--opacity-1)}
+/* a node goes from grey to black while it is lit; its parts follow --on */
+.art-node{--on:min(var(--p),clamp(0,(var(--at) + var(--hold,.16) - var(--art-t))*25,1))}
+.art-node :is(.art-side,.art-face,.art-line,.art-paper){stroke:color-mix(in srgb,var(--art-ink) calc(var(--on)*100%),var(--art-line))}
+.art-node .art-text:not(.art-text--ink){fill:color-mix(in srgb,var(--art-text) calc(var(--on)*100%),var(--art-text-muted))}
+.art-label .art-text:not(.art-text--ink){fill:var(--art-text-muted)}
+/* on the board the lit platform rises and shows its label; the others are quiet */
+.art-lift{transform:translateY(calc(var(--on)*var(--art-lift)*-1))}
+.art-lit,.art-label{opacity:var(--on)}
+
+.art--inverse{--art-ink:var(--color-text-inverse);--art-face:var(--color-surface-inverse);--art-side:var(--color-surface-inverse);--art-halo:var(--color-surface-inverse);--art-line:var(--color-ornament-inverse);--art-box:var(--color-ornament-inverse);--art-pulse:var(--art-lit);--art-text:var(--color-text-inverse);--art-text-muted:var(--color-text-inverse-secondary);display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-grid-column-gap);align-items:center}
+.art--inverse .art-fill--lit{stroke:none}
+.art--inverse .art-stage{order:1}
+@media (max-width:900px){.art--inverse{grid-template-columns:var(--grid-cols-1)}}
+/* step drawings sit a little smaller in their panel; on phones they fill it, so the labels stay readable */
+@media (min-width:621px){.art--step svg{transform:scale(var(--art-step-scale))}}
+/* the board: the hero drawing on its own Mist panel, under the text */
+.art--board{margin-top:var(--space-content-gap)}
+.art--board .art-figure{padding-block:var(--space-32-48)}
+/* phones: the board is wider than the screen and the view follows the lit platform */
+@media (max-width:760px){
+.art--board .art-stage{overflow:hidden}
+.art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-1%*clamp(0,var(--art-t)*76 - 4.6,66.667)))}
+}
+@media (max-width:620px){.art:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-32)}.art--inverse:not(.art--scroll,.art--board) .art-figure{padding-bottom:var(--space-64)}}
+@media (max-width:620px){.art{--art-text-size:var(--text-lead-size)}.art--board{--art-text-size:var(--text-body-size)}}
+}

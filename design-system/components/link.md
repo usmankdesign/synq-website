@@ -1,11 +1,11 @@
 # Link
-Text links: `.link` for a standalone call to action, `.link-inline` inside a sentence.
+The one text link, standalone or inside a sentence: `<TextLink href>` or class `.link`.
 
-**`.link`** a 1px underline drawn with a background that retracts on hover ("Read the case study", "Read reviews on Clutch"). **`.link-inline`** the native underline, 4px offset ("Privacy policy").
+**Underline** 1px, drawn with a background, always visible at rest; on hover it retracts to the right. It works across lines. Links inside written content (`.prose`, `.accordion-panel`, `.qa-answer`) get the same style without a class.
 
-**Hover** both turn `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
+**Hover** the text turns `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
 
-**Do** keep the label short and literal. **Don't** append arrows, or use `.link` mid-sentence.
+**Do** keep the label short and literal. **Don't** append arrows, use the browser's underline, or give a link its own colour. Header, footer and "On this page" menus are navigation, not text links. `tools/consistency.py` checks every link on every page.
 
 **Disabled** `aria-disabled="true"` with no `href`: grey, not clickable. Use it only for a destination that is coming soon.
 

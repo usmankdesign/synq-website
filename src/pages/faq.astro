@@ -3,6 +3,7 @@
 // generated from the same data (src/data/faq.json), so markup and visible text never drift apart.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
 import Stack from '../components/Stack.astro';
@@ -31,7 +32,7 @@ const ld = {
   ],
 };
 ---
-<Page>
+<Page current="faq">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -47,6 +48,9 @@ const ld = {
 <meta property="og:description" content="Pricing from $9,500, scope in 48 hours, websites in four to six weeks, and you own everything from day one.">
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
@@ -54,8 +58,8 @@ const ld = {
 
 <PageHeader variant="center" labelledby="faq-h">
 <Eyebrow marker={false}>FAQ</Eyebrow>
-<h1 class="page-header-title text-heading-1" id="faq-h">Questions founders ask before hiring Synq.</h1>
-<p class="page-header-lede">Cost, timelines, stack, ownership and how we work with startups from seed to Series B. Updated <time datetime={faq.updated}>{updatedLabel}</time>.</p>
+<PageTitle id="faq-h" lines={['Questions founders ask', 'before hiring Synq.']} />
+<p class="page-header-lede">Cost, timelines, stack, ownership and how we work with AI and tech startups. Updated <time datetime={faq.updated}>{updatedLabel}</time>.</p>
 </PageHeader>
 
 <Section space="flush-top" labelledby="faq-topics">

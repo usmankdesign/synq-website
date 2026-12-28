@@ -2,10 +2,189 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.39.0 · 2026-12-29
+- New guide `/guide-ai-website-editing`: how to let AI agents edit a marketing site safely (a five-part setup, the checks to add, six ways it fails, what a person decides). Written for the reader's own site, with sourced examples from Sentry, Whitespectre, Warp and others. Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
+- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug).
+
+## 9.38.2 · 2026-12-29
+- Homepage numbers card on phones: the "+" circle beside the client photos stays round. The five circles are 32px there instead of 40px, so they fit.
+- 9.38.1 is recorded as the approved baseline.
+
+## 9.38.1 · 2026-12-29
+- Comparison table on phones and tablets: the black Synq panel is placed on its grid column, so its content sits inside it at every width. Before, its position was worked out from the desktop columns and was off by up to 20px on phones.
+- On phones each icon sits above its text, the row labels stay in place while swiping, and a swipe lands on a whole column.
+- 9.38.0 is recorded as the approved baseline.
+
+## 9.38.0 · 2026-12-28
+Launch check of the whole site.
+- Closing call to action: "Thirty minutes" instead of "Twenty minutes", as the booking page and Cal.com say.
+- US spelling everywhere (optimization, inquiry, colors, center).
+- Sharing: every case study has its own picture (1200 x 630, cut from its cover at build time) and is an `article`; every page names the picture's size and alt text.
+- Structured data: every page carries the Synq organization record, so a search engine or AI assistant that reads one page knows who publishes it. The homepage has a `WebPage` with a date. Synq is an `Organization`; `ProfessionalService` is for a local business with a street address.
+- Work page description names the clients.
+- The 404 page finds its logos and drawings at any address depth.
+- The contact endpoint answers 403 instead of an error when a sender hides its origin.
+- The Claude-only page summary stays out of the live pages.
+- `tools/seo_audit.py` checks that share pictures exist and that the 404 page has no relative paths.
+- 9.37.2 is recorded as the approved baseline.
+
+## 9.37.2 · 2026-12-28
+- The Workwize logo icon in reviews is Workwize Blue (#217AF7), as in the client's own brand guide (`img/workwize-logo.webp`), instead of their dark blue.
+- 9.37.1 is recorded as the approved baseline.
+
+## 9.37.1 · 2026-12-28
+- Client logos in reviews stand in a rounded tile (24px, 8px corners) instead of a circle. The logo icon sits in the middle with the same margin for every client.
+- Logo files and drawings carry their content's hash in the address. Cloudflare lets browsers keep them for four hours, so after 9.36.0 a returning visitor saw the old, uncentered icons run over the edge of the circle.
+- 9.37.0 is recorded as the approved baseline.
+
+## 9.37.0 · 2026-12-28
+- Positioning: Synq says what it is, a design, engineering and growth partner for AI and tech startups, instead of listing what it designs. Homepage hero, statement and questions, About, Work, Services, FAQ, page titles and descriptions, structured data, llms.txt and the share picture.
+- Homepage hero pill: no dot. "Q1 2027" stands in a yellow chip.
+- Clutch stars are red, the red of Clutch's own logo: new component `<ClutchStars>` on the homepage, the contact page and in the footer.
+- "What it leads to" on the Process page: icons on white tiles (`<IconTile raised>`).
+- Favicon and home screen icon have their content's hash in the address, so browsers fetch a new one at once.
+- 9.36.0 is recorded as the approved baseline.
+
+## 9.36.0 · 2026-12-28
+- Process page: eight questions instead of twelve.
+- Homepage case cards: the client's photo is 48px instead of 56 and the name 18px instead of 20. The review strip keeps its sizes.
+- Client logo circles: every icon is centered on its center of mass and keeps the same margin to the circle. Icon and circle are one box, so they cannot drift apart. The company name stands 4px from the circle instead of 8.
+- 9.35.0 is recorded as the approved baseline.
+
+## 9.35.0 · 2026-12-28
+- "Trusted by teams at": all logos are the same quiet grey again and turn black on hover. Original colors are for reviews.
+- Reviews: `<ClientLogo>` is the icon of the client's logo in a circle of one size, then the company name in our own type. The same in the review strip, the testimonials and the homepage case cards.
+- Logo files are revalidated on every visit. A visitor's browser could keep last week's white Compound and AI Penguin logos for days after they changed.
+- Team figures on the homepage are cards with an icon pill: new component `<StatCards>`.
+- The 80/20 strip fills from the left when it comes into view while its figures count up, then its stripes keep moving.
+- Process page: six more questions, twelve in all.
+- Process page: the five layers are flatter, so the drawing is about a third less tall. "Step by step" starts 192px under the beliefs again, as a new chapter.
+- `tools/check.py --part=NAME`: GitHub runs the five parts of the suite side by side instead of one after another.
+- 9.34.0 is recorded as the approved baseline.
+
+## 9.34.0 · 2026-12-28
+- Process page: more space under the "Step by step" header and less under "How we work inside"; both now use the new `--space-content-gap-lg`. The list of five layers is centred on the drawing beside it.
+- Step panels are back to six columns, with the drawings at 87.5% inside them. On phones the drawings fill the panel.
+- Sections on the same white background are 128px apart on the Process page, instead of 192: `<Section space="continue">`.
+- "What we believe" stands in two lines: `<AsideSplit columns="wide-aside">` gives the title and the list six columns each.
+- Favicon, home screen icon and web app icons: the dark gold "S" on yellow.
+- "Keep exploring" has its own id: it shared `explore` with the second step, so links to it could land in the wrong place. The search audit now fails on duplicate ids.
+- 9.33.0 is recorded as the approved baseline.
+
+## 9.33.0 · 2026-12-28
+- Process page hero: the six platforms stand in two staggered rows and the drawing goes through the steps by itself. The current platform rises and shows its name and dates; the others are quiet. The drawing sits on its own grey panel under the text and the buttons.
+- Step drawings on the Process page are a column smaller, and the scroll draws them: each one follows how far its step has been read, forwards and back, and is complete before the next step starts. New `loop="scroll"` on `<Art>`.
+- The Claude design system carries the styles of every component; `gen_tokens.py` stops when one is missing.
+- 9.32.0 is recorded as the approved baseline.
+
+## 9.32.0 · 2026-12-28
+- Process page, second version: a centered hero with the six steps drawn on top, six beliefs with their reasons, five layers, results with icons, a "Keep exploring" section and questions about AI. More space between the sections; smaller step names and result numbers.
+- Illustrations redrawn in outlines, with more detail, on one clock per drawing. While the six steps scroll, the picture stands still and changes with the step.
+- New component `<LinkRows>`: pages to read next, each with an icon.
+- New component `<PageTitle>`: the title of every page except the homepage stands in two lines of nearly the same length. Work, Services, Contact and the case study pages have slightly shorter titles for it; cards and search titles keep theirs.
+- Pills on a white background are light grey everywhere.
+- New favicon, home screen icon and web app icons from the Synq "S".
+- 9.31.0 is recorded as the approved baseline.
+
+## 9.31.0 · 2026-12-28
+- New case study `/projects/nexigence`: research, identity, guidelines and Webflow website for Nexigence AI, on the case study template. Its Work card opens it and is no longer "Coming soon".
+- New testimonial from Ash Philips, Managing Director of Cloudwiise, with photo and logo.
+- Client logos show their original colors everywhere. On black panels, Compound, Workwize, AI Penguin and Nexigence use a version with light lettering (`img/logos/*-on-dark.svg`) instead of a white filter.
+- Sid D.'s title is "Co-Founder and COO".
+- 9.30.0 is recorded as the approved baseline.
+
+## 9.30.0 · 2026-12-28
+- New page `/process`: six steps from the first call to a site the client's team can run, each with what AI does, what people do and what the client gets; six working rules, the four layers behind the work, results and questions. The Process menu item opens it from every page; the FAQ and the footer link to it.
+- New components: `<Art>` with eight animated illustrations drawn in code (`src/lib/iso.ts`), `<ProcessStep>`, `<StatementList>`, `<LayerList>`. The drawings move only on screen, one button pauses them all, and with reduced motion they show the finished picture.
+
+- 9.29.0 is recorded as the approved baseline.
+
+## 9.29.0 · 2026-12-28
+- Work page: seven projects. Compound, Workwize, AI Penguin and Aliando open their case studies; Les Ramettes, Capmad and Nexigence AI are marked "Coming soon" and have no link (`<ProjectCard>` without an `href`). Spintr, ASCA Technologies, DBtune, 89transfers and Artisting, which had stock pictures, are gone. Filters and their counts come from the data.
+- Nexigence AI: the full review from Sid D., word for word, and the company's logo.
+- The SafeWorks review is removed: the company is not a client.
+- Salman Saleem is no longer in the team row, which now has five people; the homepage figure says 5 senior team members.
+- The footer and search data link to Synq's own LinkedIn, X and Instagram accounts.
+- AI Penguin is no longer called Series A. Usman's title is "Founder and design engineer".
+- 9.28.0 is recorded as the approved baseline.
+
+## 9.28.0 · 2026-12-28
+- Menu: Work, Services, FAQ and Contact open their own pages from everywhere, the homepage included. Testimonials, Why Synq and Process stay homepage sections. The items live once in `src/data/nav.ts`; FAQ and Contact mark their menu item as current.
+- Services sections: headings take exactly two lines on desktop. The split section head gives its title 8 of 12 columns (was 7) and stacks from 1200px (was 900). "A brand your market remembers." became "A brand people remember.", the one line that could not fit.
+- Homepage case card pills say who the client is (stage, business model, market), as on DesignMe, instead of what we did (`<CaseTags>`).
+- Homepage numbers show our own projects and real clients instead of stock pictures.
+- Nexigence AI's reviewer has their photo wherever the review appears.
+- Booking calendar: the same 40px above it as at its sides. The testimonials label "Stage" reads "Industry" where it shows an industry.
+- Case study quotes: the client's photo fills its frame (it had been 20px in a 56px frame since photos were added); `tools/consistency.py` checks it.
+- 9.27.0 is recorded as the approved baseline.
+
+## 9.27.0 · 2026-12-28
+- One text link everywhere: a 1px underline that retracts on hover, in black, turning Dark Gold. The site had several versions: `.link`, `.link-inline`, separate rules for policies, FAQ answers and accordions, and grey "Syncs with" links on the services page. `.link-inline` is gone; `.link` works inside sentences and across lines.
+- "See work" beside the hero numbers and the "Work" breadcrumb on the case studies use it too; "See work" loses its arrow, as the brand rules ask.
+- `tools/consistency.py` checks every text link on every page, so a second style fails the build checks.
+- 9.26.0 is recorded as the approved baseline.
+
+## 9.26.0 · 2026-12-28
+- Photos are sharp again. The project pictures had been scaled down and compressed twice; they are now the full-size originals (up to 2760px wide), resized at quality 88 with full colour detail (was 78).
+- Resized photos carry a content hash in their name. `img/w` is cached for a year, so a changed photo used to keep showing its old copy to returning visitors.
+- Hero slides use landscape pictures at least 2000px wide: the AI Penguin and Aliando websites on a laptop replace two pictures that were too small for the slide.
+- Services page: every service and deliverable has a solid icon in a small tile (`<IconTile>`, Phosphor Icons, MIT), the pictures are our own project work instead of stock, and Brand identity comes first, with an animated case thumbnail (`<MotionClip>`).
+- The homepage service lists have no dots.
+- The site no longer names the founder's other studio: in reviews its name is replaced by "they" or "them", and ratings say "for our founder's projects". The footer's "See all reviews" opens our own reviews.
+- The page weight limit is 560 KB on phones and 620 KB on desktop (was 520 and 540), to make room for the sharper photos; load times stay within their limits.
+- 9.25.0 is recorded as the approved baseline.
+
+## 9.25.0 · 2026-12-28
+- Homepage case cards are Workwize, AI Penguin and Aliando, in that order; Compound keeps its case study, its place on the Work page and its review. The hero slides follow the same list and order.
+- The Aliando card shows two results from its case study, because there is no published review from Aliando (`<StatList panel>`).
+- "How startups work with us" shows people from our projects: Workwize at work, Aliando's team and the Workwize team.
+- 9.24.0 is recorded as the approved baseline.
+
+## 9.24.0 · 2026-12-28
+- Pictures inside cards have 16px of space on every side (was 8px): the homepage case cards, the open "How startups work with us" and testimonial cards, and the Work page cards. Text beside or under them keeps its place.
+- Pictures in cards have no border; 9.23.0 had added a hairline.
+- New hero slides: the Compound app, the AI Penguin street poster, the Workwize posters and the Aliando billboard. No homepage section repeats a hero picture, so the Compound testimonial now shows the billboard. The hero scrim ends at the numbers card, which keeps captions readable, and a slide can move its crop up (`focus` in `src/data/hero-cases.ts`).
+- "From teams we've worked with": each card holds the full review, cut at four lines with a "Read more" button (`src/scripts/lib/review-strip.ts`). The strip pauses while a review is open.
+- Client logos beside the reviewers in that section (`<ClientLogo>`): Compound, Workwize and AI Penguin. The others show the company name until we have their logos.
+- Service pills in the testimonials and on the case studies share one set of solid icons (`<ServiceTags>`, `src/data/service-icons.ts`).
+- The first words in the awards row are semibold.
+- The preloaded hero picture names the same sizes as its `<img>`, so it is downloaded once. The script budget is 10 KB (was 8): "Read more" adds 1.5 KB.
+- 9.23.0 is recorded as the approved baseline.
+
+## 9.23.0 · 2026-12-27
+- The homepage hero slideshow shows our real case studies: Compound, AI Penguin, Workwize and Aliando, one slide each, in place of five sample pictures. Design and behaviour are unchanged. Slides live in `src/data/hero-cases.ts`, which the captions, the slide buttons' labels and the desktop preload all read.
+- Homepage case cards: the picture has 8px of space on every side, as on the Work page, and the title and paragraph share one text width in all three cards. Titles in cards fill the text column instead of being balanced, which gave each card its own width.
+- One system for repeated things. Section text under a title is 16px everywhere (three were 18px). The team section uses the standard section head and its 48px gap (was 96px). Cards sit 16px apart everywhere (some were 12px). The picture in the open "How startups work with us" card is inset like every other card picture. Every numbered row list starts with the same line. Webflow to Astro no longer doubles the space under two section heads and card titles: a nested `.stack` or `.cluster` inherited its parent's gap, fixed in `composition.css`.
+- New check `tools/consistency.py`: compares every repeated block with its siblings, as rendered, on every page at five widths. It runs in `tools/check.py`, so in CI too.
+- Only the first hero slide and the next one are downloaded; the homepage is about a fifth lighter.
+- 9.22.0 is recorded as the approved baseline.
+
+## 9.22.0 · 2026-12-27
+- One gap between every eyebrow and its heading (16px), and one eyebrow size (14px), on every page. Page rules for paragraphs were overriding both on the case studies and the homepage FAQ, and split headings were pushed down at tablet widths. New check: `tools/rhythm.py` measures them in the browser on every page and fails on any other value.
+- Every pill has a light border: tags, badges, filters, form choices and the labels on black.
+- Case studies: the title is the size of a section heading, the service pills are smaller with a line icon each, and Workwize shows its own color image in place of the five swatches.
+- Homepage cases: no logos on the images, client reviews at 16px, more space between the rows.
+- "From teams we've worked with": 16px quotes, four lines at most, always a word-for-word part of the review.
+- Homepage services have their own copy (`src/data/home-services.ts`).
+- The Work page's address is `/projects`; `/work` redirects. Its cards have no logos on the images.
+- The team is the real team from Outcraft, with portraits, titles and labels. The row stands still, starts on the heading's left edge and moves only by drag, swipe, scroll or arrow keys (`src/scripts/lib/drag-scroll.ts`).
+- New pictures in "How startups work with us".
+
+## 9.21.0 · 2026-12-27
+- Homepage services are back in their approved layout (name, summary and tags, opening to three pictures and a list), now with the six services and pictures from our case studies. `layout="wide"` and the `--service-wide-*` tokens are gone.
+- Reviews are word for word and in full, as published by Outcraft, with the reviewer's own portrait where there is one (`photo` on `<Avatar>`). The review in a homepage case card is semibold.
+- Homepage case cards, testimonials and "How startups work with us" show real project pictures and facts. The Spintr testimonial, which had no review, is replaced by Nexigence AI.
+- Project dates agree everywhere: Compound 2022 to 2026, Workwize 2024, AI Penguin 2025.
+- 9.18.0 and 9.20.0 are recorded as approved baselines.
+
+## 9.20.0 · 2026-12-27
+- Homepage case cards show the project's dates at the top right (from the case study data) and the client's own review in place of the number strip.
+- Homepage services are six numbered rows (custom development, brand identity, websites, product design, motion and video, website migrations), the first open. An open row pairs a real project image with a summary, a bulleted list and a link to that service. The names, summaries and lists come from the Services page data.
+- New: `<ReviewCard>` (shared by the review strip and the case cards, `panel` variant) and `layout="wide"` for `<ServiceShowcase>`. The homepage's own services list, its styles and its script are gone.
+
 ## 9.19.0 · 2026-12-27
-- New guide `/guide-ai-website-editing`: how synq.design is run with AI agents (the setup, the checks behind each rule, five mistakes and what a person decides). Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
-- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug; confirmed against that build).
-- `tools/ds_artifact/gen_tokens.py` fails when a component stylesheet is missing from the design system bundle.
+- Every button has a raised surface: a thin border darker than its fill, a soft fill from light to dark, and a light line inside the top edge. It covers black, white and outline buttons, the ones on black sections, the menu button and the review arrows. New tokens: `--effect-raised-dark`, `--effect-raised-light`, `--ring-bevel-dark`, `--ring-bevel-light`.
+- The yellow dot is gone from every button; `<Button>` no longer takes `dot`.
 
 ## 9.18.0 · 2026-12-27
 - The website's font is Messina Sans (was Geist), self-hosted, in light, regular and semibold. The family has no medium, so names and other emphasis are semibold: `--font-weight-medium` is now `--font-weight-semibold` (600).

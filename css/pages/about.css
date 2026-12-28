@@ -1,7 +1,6 @@
 /* About page: page header, sync track, numbers on Mist, founder, how we work, the first two weeks, working with AI,
    where we work. Page CSS only lays out components, with grid, measure and space tokens. */
 @layer pages {
-.about-header .page-header-title{max-width:var(--measure-title-lg)}
 .about-sync{margin-top:var(--space-32-48)}
 .about-numbers-title{margin:0 0 var(--space-32-48);max-width:var(--measure-title-md)}
 .about-founder{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}
@@ -11,12 +10,10 @@
 .about-founder-body .section-title{margin:0;max-width:var(--measure-title-md)}
 .about-founder-story{margin-top:var(--space-heading-gap);max-width:var(--measure-lg)}
 .about-founder-credentials{margin-top:var(--space-32-48)}
-.about-start-intro{margin:var(--space-16-24) 0 0}
-.about-start-list{border-top:0}
-.about-start-list .row-list-item:first-child{padding-top:0}
-.about-ai{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-12-16);margin-top:var(--space-32-48)}
+.about-start-intro{margin:var(--space-heading-gap) 0 0}
+.about-ai{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap)}
 .about-ai-card{height:100%;box-sizing:border-box}
-.about-place-text{margin:var(--space-16-24) 0 0;max-width:var(--measure-lg)}
-@media (max-width:900px){.about-founder{grid-template-columns:var(--grid-cols-1)}}
+.about-place-text{margin:var(--space-heading-gap) 0 0;max-width:var(--measure-lg)}
+@media (max-width:900px){.about-place .aside-split-main{margin-top:0}.about-founder{grid-template-columns:var(--grid-cols-1)}}
 @media (max-width:760px){.about-ai{grid-template-columns:var(--grid-cols-1)}}
 }

@@ -2,12 +2,14 @@
    (a <span> inside it sets a second line in grey) and an optional lede <p> or action.
    Layouts: .section-head--split (heading left, lede right on the 12-column grid),
    .section-head--between (heading left, lede or button right), .section-head--center.
+   .section-head--gap-lg: more space below, before content without a panel or cards of its own.
    .section-head--inverse: on a black section (grey line and lede in the inverse text roles). */
 @layer components {
 .section-head{margin-bottom:var(--section-head-gap)}
+.section-head--gap-lg{--section-head-gap:var(--space-content-gap-lg)}
 .section-head>p{margin:0;color:var(--color-text-secondary)}
 .section-head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
-.section-head--split>.section-title{grid-column:1/span 7}
+.section-head--split>.section-title{grid-column:1/span 8;align-self:start}
 .section-head--split>p{grid-column:9/span 4}
 .section-head--between{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-16-24)}
 .section-head--between>p{max-width:var(--section-head-lede-width)}
@@ -16,6 +18,6 @@
 .section-head--center>.eyebrow{margin-bottom:calc(var(--space-eyebrow-gap) - var(--space-heading-gap));justify-content:center}
 .section-head--inverse .section-title span{color:var(--color-text-inverse-tertiary)}
 .section-head--inverse>p{color:var(--color-text-inverse-secondary)}
-@media (max-width:900px){.section-head--split>.section-title,.section-head--split>p{grid-column:1/-1}.section-head--split>p{margin-top:var(--space-heading-gap)}}
+@media (max-width:1200px){.section-head--split>.section-title,.section-head--split>p{grid-column:1/-1}.section-head--split>p{margin-top:var(--space-heading-gap)}}
 @media (max-width:760px){.section-head--between{flex-direction:column;align-items:flex-start}}
 }

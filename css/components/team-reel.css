@@ -1,21 +1,25 @@
-/* Team reel: the team as portrait cards in a slow marquee, on a black (inverse) section.
-   <div class="team-reel" aria-label="The Synq team"><div class="team-reel-track">
-     <figure class="team-card"><div class="team-card-photo"><img></div>
-       <figcaption><b>Name</b><span>Role</span><small>Note</small></figcaption></figure>
-     ... the same cards again with aria-hidden="true", so the loop is seamless ...
-   </div></div>
-   The edges fade; hover pauses the loop; reduced motion stops it and lets the track scroll. */
+/* Team reel: the team as one row of portrait cards on a black (inverse) section. The row stands still: it starts on the
+   heading's left edge, runs off the right edge of the page, and moves only when someone drags, swipes, scrolls it or
+   uses the arrow keys.
+   <div class="team-reel" role="region" aria-label="The Synq team" tabindex="0" data-drag-scroll><ul class="team-reel-track">
+     <li class="team-card"><div class="team-card-photo"><img></div>
+       <div class="team-card-text"><b>Name</b><span>Title</span></div><ul class="tag-list"><li class="tag tag--inverse">...</li></ul></li>
+   </ul></div>
+   Dragging with a mouse comes from src/scripts/lib/drag-scroll.ts; touch and trackpads scroll natively. */
 @layer components {
-.team-reel{overflow:hidden;-webkit-mask:var(--effect-mask-edge-fade-sm);mask:var(--effect-mask-edge-fade-sm)}
-.team-reel-track{display:flex;gap:var(--team-reel-gap);width:max-content;animation:mq var(--team-reel-duration) linear infinite}
-.team-reel:hover .team-reel-track{animation-play-state:paused}
-.team-card{margin:0;flex:none;width:var(--team-card-width)}
+.team-reel{overflow-x:auto;overflow-y:hidden;padding-inline:var(--team-reel-inset);scrollbar-width:none;overscroll-behavior-x:contain}
+.team-reel::-webkit-scrollbar{display:none}
+.team-reel:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:var(--focus-ring-offset-n4)}
+.team-reel-track{display:flex;gap:var(--team-reel-gap);width:max-content;margin:0;padding:0;list-style:none}
+.team-reel.is-draggable{cursor:grab}
+.team-reel.is-dragging{cursor:grabbing;user-select:none}
+.team-card{display:flex;flex-direction:column;flex:none;width:var(--team-card-width)}
 .team-card-photo{position:relative;aspect-ratio:4/5;border-radius:var(--team-card-radius);overflow:hidden;background:var(--color-surface-media)}
 .team-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--motion-entrance) var(--motion-ease)}
 .team-card:hover img{transform:scale(1.04)}
-.team-card figcaption{margin-top:var(--space-16-20)}
-.team-card figcaption b{display:block;font-weight:var(--font-weight-semibold);font-size:var(--team-card-name-size);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-inverse)}
-.team-card figcaption>span{display:block;margin-top:var(--space-8);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-secondary)}
-.team-card figcaption small{display:block;margin-top:var(--space-4);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-tertiary)}
-@media (prefers-reduced-motion:reduce){.team-reel-track{animation:none}.team-reel{overflow-x:auto;overflow-y:hidden}}
+.team-card-text{margin-top:var(--space-16-20)}
+.team-card-text b{display:block;font-weight:var(--font-weight-semibold);font-size:var(--team-card-name-size);letter-spacing:var(--letter-spacing-n0p04);color:var(--color-text-inverse)}
+.team-card-text span{display:block;margin-top:var(--space-title-gap);font-size:var(--team-card-meta-size);color:var(--color-text-inverse-secondary)}
+.team-card .tag-list{margin-top:var(--space-16)}
+@media (prefers-reduced-motion:reduce){.team-card img{transition:none}}
 }

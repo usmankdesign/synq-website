@@ -37,7 +37,7 @@ css/
   pages/*.css               page compositions only
 functions/api/contact.ts    contact form endpoint (Cloudflare Pages Function)
 workers/contact-mail/       Worker that emails the enquiries, called by the endpoint
-public/                     copied as is: _headers, _redirects, robots.txt, favicon, og.png
+public/                     copied as is: _headers, _redirects, robots.txt, icons (favicon.svg, favicon.ico, apple-touch-icon, icon-*, site.webmanifest), og.png
 img/                        photos and logos (resized variants are generated at build)
 design-system/              design system docs (foundations, components, governance)
 tokens/                     token exports: tokens.json, synq.tokens.json (W3C DTCG)
@@ -71,7 +71,7 @@ Photos keep their `<img>` elements (selectors and the swap animation depend on t
 
 ## SEO and discovery
 
-Each page sets its own title, description, canonical URL, Open Graph and Twitter tags; the homepage carries JSON-LD (WebSite, the founder as Person, Service offers with prices, FAQPage). Production builds use clean URLs (`/work`), `sitemap.xml` is generated from the built pages, `robots.txt` points to it, `llms.txt` summarises the studio for AI assistants, and `404.html` is served with status 404.
+Each page sets its own title, description, canonical URL, Open Graph and Twitter tags; the homepage carries JSON-LD (WebSite, the founder as Person, Service offers with prices, FAQPage). Production builds use clean URLs (`/projects`), `sitemap.xml` is generated from the built pages, `robots.txt` points to it, `llms.txt` summarises the studio for AI assistants, and `404.html` is served with status 404.
 
 ## Security
 

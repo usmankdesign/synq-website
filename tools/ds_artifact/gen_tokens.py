@@ -48,7 +48,7 @@ NOTES = {
  'color-text-on-accent': 'Text on a yellow fill (badges, accent tags): black.',
  'color-text-accent-strong': 'Dark Gold text on a soft-yellow tag.',
  'color-text-danger': 'Error messages and invalid field borders.',
- 'color-link': 'Resting colour of .link and .link-inline.',
+ 'color-link': 'Resting colour of .link, the one text link.',
  'color-link-hover': 'Hover colour of text links on light surfaces: the same Dark Gold as the black button hover.',
  'color-link-inverse-hover': 'Hover colour of text links on black: yellow.',
  'color-bg-page': 'The page background.',
@@ -175,9 +175,9 @@ open(OUT + '/tokens.css', 'w').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ bundle.css: remaining tokens + base + components
 rest = [f'  --{k}:{v};' for k, v in D.items() if k not in inj]
-order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'avatar', 'line-list', 'contact-card', 'service', 'review-strip', 'team-reel', 'row-list', 'sync-track', 'stat-list', 'footer']] + ['utilities']
-missing = sorted(set(f[:-4] for f in os.listdir(f'{ROOT}/css/components')) - {f.split('/')[1] for f in order if '/' in f})
-assert not missing, f'components missing from the design system bundle: {missing}'
+order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'avatar', 'clutch-stars', 'line-list', 'client-logo', 'icon-tile', 'motion-clip', 'contact-card', 'service', 'review-strip', 'team-reel', 'row-list', 'sync-track', 'stat-list', 'stat-cards', 'art', 'process-step', 'statement-list', 'layer-list', 'link-rows', 'footer']] + ['utilities']
+missing = {f[:-4] for f in os.listdir(ROOT + '/css/components')} - {o.split('/')[-1] for o in order}
+assert not missing, f'add to order: {missing}'
 B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/), in the site\'s cascade layers. Tokens that tokens.json does not hold are declared first. */',
      '@layer tokens, base, composition, components, pages, utilities;',
      ':root{', *rest, '}']

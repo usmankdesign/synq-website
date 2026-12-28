@@ -2,6 +2,57 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.38.1
+**Added, component:** `--comparison-label-width-compact` (120), `--comparison-column-width-compact` (136). **Changed, component:** `--comparison-columns-compact` uses them.
+
+## 9.37.1
+**Added, component:** `--client-logo-radius` (8).
+
+## 9.37.0
+**Added, component:** `--clutch-stars-height`, `--clutch-stars-height-sm`, `--icon-tile-raised-bg`.
+
+## 9.36.0
+**Added, component:** `--review-card-panel-avatar-size`, `--review-card-panel-avatar-radius`, `--review-card-panel-name-size`. **Changed, component:** `--client-logo-gap` 8 to 4. **Removed, component:** `--client-logo-icon-size` (the icon file carries its own margin).
+
+## 9.35.0
+**Added, semantic:** `--effect-hatch-step` (one repeat of the hatch, for moving it). **Added, component:** `--client-logo-size`, `--client-logo-icon-size`, `--client-logo-gap`, `--stat-card-*` (4). **Removed, component:** `--client-logo-height`, `--client-logo-height-stacked`.
+
+## 9.34.0
+**Added, semantic:** `--space-content-gap-lg` (section head to content without a panel or cards). **Added, component:** `--art-step-scale`, `--section-space-continue`.
+
+## 9.33.0
+**Added, component:** `--art-lift`.
+
+## 9.32.0
+**Added, component:** `--link-row-*` (3), `--process-step-min-height`, `--process-step-bar-current`, `--art-faint`, `--art-halo`, `--art-stroke-pulse`, `--art-text-muted`. **Changed, component:** `--process-step-name-size` heading-3 to heading-4, `--statement-size` heading-4 to heading-5, `--process-step-bar-height` 4 to 2px, `--layer-padding` 24 to 20px, `--art-side`, `--art-stroke-glow`, `--art-text-size` body to caption, `--art-text-size-lg` heading-6 to heading-4. **Removed, component:** `--art-beam`, `--art-glass`, `--art-ink-line`, `--art-lift`, `--art-lit-side`, `--process-step-bar-done`.
+
+## 9.30.0
+**Added, component:** `--art-*`, `--process-step-*`, `--statement-*`, `--layer-*`.
+
+## 9.28.0
+**Added, component:** `--booking-inset`, `--booking-width`.
+
+## 9.27.0
+**Removed, component:** `--service-syncs-link-color`, `--qa-link-color`. **Removed, primitive:** `--underline-offset-4`. Text links use `--color-link` and `--color-link-hover` only.
+
+## 9.26.0
+**Added, component:** `--icon-tile-*` (11), `--motion-clip-*` (8). **Removed, component:** `--service-dot-*` (4).
+
+## 9.24.0
+**Changed, component:** `--card-media-inset` 8 to 16px; `--card-radius-inset` is `--radius-control` (16px, the same value as before) instead of a calculation from the inset. **Added, component:** `--client-logo-height`, `--client-logo-height-stacked`, `--tag-icon-color`, `--hero-scrim`.
+
+## 9.23.0
+**Added, component:** `--card-media-inset` (space around a picture inside a card). **Renamed:** `--stack-gap` to `--stack-gap-md`, `--cluster-gap` to `--cluster-gap-md` (the plain names are now set by `.stack` and `.cluster` themselves, so nested ones do not inherit). **Removed:** `--card-radius-inner` (use `--card-radius-inset`). **Changed:** `--review-strip-gap` follows `--space-card-gap`.
+
+## 9.22.0
+**Added, semantic:** `--space-row-gap` (between full-width rows of cards), `--ring-control-inverse` (the light border on black). **Added, component:** `--tag-ring`, `--tag-icon-size`, `--badge-ring`, `--review-card-quote-lines`, `--team-reel-inset`. **Changed, component:** `--review-card-quote-size` is body (was lead). **Removed, component:** `--team-reel-duration`.
+
+## 9.21.0
+**Removed, component:** `--service-wide-*` (6): the homepage services are back in their own layout.
+
+## 9.20.0
+**Added, component:** `--service-wide-image-height`, `--service-wide-name-size`, `--service-wide-name-line-height`, `--service-wide-name-letter-spacing`, `--service-wide-number-width`, `--service-wide-number-width-compact`: the wide service list on the homepage.
+
 ## 9.16.0 · 2026-12-27
 
 **Closed scales:** `--space-*`, `--size-*`, `--radius-*`, `--shadow-*`, `--duration-*`, `--opacity-*`, `--line-height-*`, `--letter-spacing-*` hold only the steps listed in `tools/lint_tokens.py`. **Removed:** `--offset-*` (use space), `--shadow-elevation-*` and `--shadow-ring-*` (use `--elevation-*` and `--ring-*`), `--radius-card`, `--measure-2xl`, `--container-md`, and every off-scale step. **Added, semantic:** `--space-heading-gap`, `--space-title-gap`, `--space-content-gap`, `--space-card-gap`, `--ring-*` (12), `--motion-stagger*`, `--motion-loop-*`, `--motion-instant`, `--motion-none`. **Changed:** `--measure-*` in steps of 8ch, `--measure-title-*` in steps of 4ch; all fluid tokens run on a straight line from 320 to 1440px. Old steps moved to the nearest new one.

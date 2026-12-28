@@ -1,5 +1,5 @@
 """Write components/<Comp>/README.md + preview.html for the Claude design-system artifact.
-Markup is taken from the live pages (work.html, index.html) so previews show the real components.
+Markup is taken from the live pages (projects.html, index.html) so previews show the real components.
 usage: gen_components.py <out> <blobs.json>"""
 import re, os, sys, json
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../..'
@@ -13,9 +13,10 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/work.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">'
+# Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
 WIDE = {'TopBar', 'Header', 'Footer', 'CTA', 'TrustStrip'}
 def preview(group, height, body, style='', script='', bg='var(--color-bg-page)', width=None):
     return (f'<!-- @dsCard group="{group}" height={height}' + (f' width={width}' if width else '') + f' -->\n{FONT}\n'
@@ -33,25 +34,27 @@ Pill-shaped action in four forms: outline (default), solid black, white on dark 
 
 **Use** `.button.button--primary` for the one primary action in a view ("Book a call"), `.button` (outline) for secondary actions, `.button.button--inverse` for the primary action on a black section, `.button.button--sm` inside dense homepage cards.
 
-**Markup** `<a class="button button--primary" href="intro.html">Book a call<span class="status-dot" aria-hidden="true"></span></a>`. The consumer supplies the label and, optionally, the yellow `.status-dot` status mark (it grows on hover).
+**Markup** `<a class="button button--primary" href="intro.html">Book a call</a>`. The consumer supplies the label only.
 
 **Tokens** `--button-height` (48px), `--button-padding-x`, `--button-gap`, `--button-radius` (16px), `--text-body-size`; `.button--sm`: `--button-height-compact` (40px), `--button-radius-compact` (12px), `--text-caption-size`.
 
+**Surface** every form has a thin border darker than its fill, a soft fill from light at the top to dark at the bottom (`--effect-raised-dark`, `--effect-raised-light`) and a one pixel light line inside the top edge (`--ring-bevel-dark`, `--ring-bevel-light`). Hover changes `background-color` only, so the surface stays.
+
 **States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Gold (`--color-accent-strong`); every button shows the black focus ring.
 
-**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
-""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
- '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call<span class="status-dot" aria-hidden="true"></span></a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
+**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** add a status dot, append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
+""", '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call</a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
+ '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call</a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
 
 comp('Tag', 'Content', 150, """
 # Tag
-Short, non-interactive label for an industry, a stage or a feature.
+Short, non-interactive label for an industry, a stage or a feature. Every tag has a light one-pixel border inside its edge.
 
-**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study services), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`).
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Homepage case cards use `<CaseTags stage="Series A" market={['B2B', 'SaaS']} />`: who the client is (stage in yellow, then business model and market), never the services. Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
 
-**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
+**Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
@@ -104,24 +107,26 @@ Stack of questions on Mist panels; one click opens the answer below its question
 
 comp('Link', 'Actions', 90, """
 # Link
-Text links: `.link` for a standalone call to action, `.link-inline` inside a sentence.
+The one text link, standalone or inside a sentence: `<TextLink href>` or class `.link`.
 
-**`.link`** a 1px underline drawn with a background that retracts on hover ("Read the case study", "Read reviews on Clutch"). **`.link-inline`** the native underline, 4px offset ("Privacy policy").
+**Underline** 1px, drawn with a background, always visible at rest; on hover it retracts to the right. It works across lines. Links inside written content (`.prose`, `.accordion-panel`, `.qa-answer`) get the same style without a class.
 
-**Hover** both turn `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
+**Hover** the text turns `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
 
-**Do** keep the label short and literal. **Don't** append arrows, or use `.link` mid-sentence.
-""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link-inline" href="#">Privacy policy</a></p>')
+**Do** keep the label short and literal. **Don't** append arrows, use the browser's underline, or give a link its own colour. Header, footer and "On this page" menus are navigation, not text links. `tools/consistency.py` checks every link on every page.
+""", '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link" href="#">Privacy policy</a></p>')
 
 comp('SectionHead', 'Layout', 260, """
 # SectionHead
 The block that opens a section: optional eyebrow, a heading and an optional lede or action.
 
-**Layouts** `.section-head--split` (heading over 7 columns left, lede over 4 columns right; stacks under 900px), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
+**Layouts** `.section-head--split` (heading over 8 columns left, lede over 4 columns right; stacks from 1200px down), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
-**Tokens** `--section-head-gap` (space below, 36 to 56px), `--section-head-lede-width`, `--text-heading-2-*`.
+**Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
+
+**Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.
 
 **Do** keep the first line a claim and the grey second line its consequence. **Don't** add a third line or put the lede above the heading.
 """, '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:var(--text-heading-3-size)">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
@@ -132,7 +137,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -166,7 +171,7 @@ Questions with their answers always visible, for FAQ pages that people scan and 
 
 **Writing** lead with a one-sentence direct answer that names Synq and the specific number (price, weeks, hours), then the detail. Write the question the way a founder would ask it. Link sources for outside facts.
 
-**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-link-color`, `--qa-list-indent`.
+**Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-list-indent`.
 """, '<div class="qa-list"><article class="qa" id="d-cost"><h3 class="qa-question">How much does Synq cost?</h3><div class="qa-answer"><p>Launch Sprints start at $9,500 for two weeks of fixed scope. Website Builds start at $24,000 and take four to six weeks.</p></div></article>'
  '<article class="qa"><h3 class="qa-question">Do we own the code and design files?</h3><div class="qa-answer"><p>Yes. The repository, Figma files, design system and documentation are yours from day one. <a href="#">See the FAQ</a>.</p></div></article></div>')
 
@@ -197,9 +202,9 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 
 comp('Service', 'Content', 640, """
 # Service showcase
-A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, first one with the yellow dot), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
+A practice's services as an accordion list beside a sticky image stage that follows the open row. The list is a white card of hairline rows on a Mist section: number, icon tile, name and the plus toggle. An open row shows the summary, tags, "What we deliver" (the deliverables, each with a small icon tile), a real price or timeline, the call to action and "Syncs with" links to related services. The stage shows the open service's image with its name as a caption.
 
-**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `deliverables`, `images`, `syncs`, optional `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
+**Markup** `<Section tone="muted"><ServiceShowcase services={practice.services} syncs={s => [{ id, name }]} label="Design services" /></Section>`. Rows are `<Service>` (rendered by the showcase). Data lives in `src/data/services.json` (`id`, `name`, `summary`, `tags`, `icon`, `deliverables` (`name`, `icon`), `image`, `syncs`, optional `video` (shown as a `<MotionClip>` over `image`), `meta`, `href` and `more` (`label`, `href`: a text link to the page about this service), `cta`). The `id` is the deep link (`/services#webflow-development`); the footer's service links point at it.
 
 **Behaviour** (`src/scripts/site.ts`) one open row per showcase, the first open by default; clicking an open row closes it. A link or deep link to a row's `id` opens it instantly and scrolls to it. Without scripts every row is open and the stage shows the first image, so all text is in the page for readers and search.
 
@@ -207,40 +212,122 @@ A practice's services as an accordion list beside a sticky image stage that foll
 
 **Writing** the summary says what the client gets in one sentence; deliverables are nouns, four to six; `meta` only for a real price or timeline; "Syncs with" names two services that share this one's system.
 
-**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-dot-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-syncs-link-color`, `--service-toggle-hover-bg`, `--service-border`.
+**Tokens** `--service-showcase-columns`, `--service-list-bg`, `--service-list-radius`, `--service-padding-x`, `--service-padding-y`, `--service-trigger-gap`, `--service-number-*`, `--service-name-*`, `--service-summary-*`, `--service-deliverable-*`, `--service-stage-height`, `--service-stage-radius`, `--service-image-*`, `--service-meta-*`, `--service-label-gap`, `--service-toggle-hover-bg`, `--service-border`.
 """, '<div style="background:var(--color-surface-muted);padding:24px;border-radius:var(--radius-24)">' + grab(S, r'<div class="service-showcase">.*?</figure>\s*</div>\s*</div>') + '</div>',
  script="document.querySelectorAll('.service-showcase').forEach(sc=>{const rows=[...sc.querySelectorAll('.service')];const figs=[...sc.querySelectorAll('.service-stage-item')];const set=(r,o)=>{r.classList.toggle('is-open',o);r.querySelector('.service-trigger').setAttribute('aria-expanded',String(o))};rows.forEach((r,i)=>{set(r,i===0);r.querySelector('.service-trigger').addEventListener('click',()=>{if(r.classList.contains('is-open')){set(r,false);return}rows.forEach(x=>set(x,x===r));figs.forEach(f=>f.classList.toggle('is-active',f.dataset.index===r.dataset.index))})});sc.classList.add('is-ready')})")
 
+comp('IconTile', 'Content', 160, """
+# Icon tile
+A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
+
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+
+**States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
+
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`.
+""", '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
+
+comp('MotionClip', 'Content', 480, """
+# Motion clip
+A silent, looping clip over its still image, with a round pause button. Used for the animated case thumbnail on the services page.
+
+**Markup** `<MotionClip video="img/name.mp4" poster="img/name.webp" label="Brand identity animation" />`. The parent sets the height. Give the still the clip's exact proportions.
+
+**Behaviour** (`src/scripts/lib/motion-clip.ts`) the still shows first. The clip downloads and plays only while a quarter of it is on screen, so it never slows the page load. The visitor's choice on the button wins. With reduced motion the still stays until play is pressed.
+
+**Tokens** `--motion-clip-radius`, `--motion-clip-bg`, `--motion-clip-inset`, `--motion-clip-button-*`, `--motion-clip-icon-size`.
+""", '<div class="motion-clip has-started is-playing" style="height:420px;max-width:560px">' + grab(S, r'<button class="motion-clip-button".*?</button>').replace(' hidden', '') + '</div>')
+
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
-Client reviews in a slow marquee on a Mist panel, under a heading with a "Read reviews on Clutch" link. Each card has the person's initials (`<Avatar>`), the name, role and company, the quote and two muted tags. Used on the services page.
+Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `role`, `company`, `quote`, `tags`, and the profile the link opens). Only real reviews, quoted word for word, and the link names the company they were written about.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `mark` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
-**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways.
+**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person (photo 48px, name 18px), no tags.
 
-**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes).
+**Client logo** `<ClientLogo mark company>` ends every "role at company" line: the icon of the client's logo in its own colors, in a white rounded tile of one size (`--client-logo-size`, `--client-logo-radius`), then the company name in our own type. The tile keeps it readable on white and on Mist. The icon is cut from the client's own logo file (`img/logos/<client>-mark.svg`), never drawn. Its square `viewBox` is centered on the icon's center of mass and is three times as wide as the distance from there to its farthest point, so every icon sits in the middle with the same margin. Without a logo file the tile holds the company's first letter.
+
+**Behaviour** The track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways. A quote longer than `--review-card-quote-lines` gets a "Read more" button (`src/scripts/lib/review-strip.ts`). It opens the full review, one at a time, and the strip waits until it is closed.
+
+**Tokens** `--review-strip-*` (panel, padding, gap, duration, title size), `--review-card-*` (width, compact width, name and quote sizes, `--review-card-quote-lines`), `--client-logo-*`.
 """, '<div style="max-width:100%;overflow:hidden">' + grab(S, r'<div class="review-strip">.*?</article></div></div>') + '</div>')
 
 comp('TeamReel', 'Content', 520, """
 # Team reel
-The team as tall portrait cards in a slow marquee on a black section: photo, name, role and a short note. It is the homepage team strip, now also on the About page.
+The team as one row of tall portrait cards on a black section: photo, name, title and two labels. The row stands still, starts on the heading's left edge and runs off the right edge of the page.
 
-**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `note`, `image`). A member without a confirmed name shows the role as the title and no note.
+**Markup** `<Section tone="inverse" container={false}><div class="container"><SectionHead ... inverse /></div><TeamReel /></Section>`. Data: `src/data/team.json` (`name`, `role`, `tags`, `image`). Real team members only.
 
-**Behaviour** CSS only: the track loops with the shared `mq` keyframes over `--team-reel-duration`; the edges fade; hover pauses it; reduced motion stops it and lets the track scroll.
+**Behaviour** it moves only when someone drags, swipes, scrolls sideways or uses the arrow keys. `src/scripts/lib/drag-scroll.ts` adds mouse dragging with a short glide (none with reduced motion) to any `[data-drag-scroll]` element; touch and trackpads scroll natively.
 
-**Tokens** `--team-reel-gap`, `--team-reel-duration`, `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
-""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reelx reveal" aria-label="The Synq team">.*?</figure></div></div>').replace(' reelx reveal','') + '</div>')
+**Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
+""", '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reveal".*?</ul></li></ul></div>').replace(' reveal','') + '</div>')
+
+ART_JS = "document.querySelectorAll('.art:not(.art--scroll)').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
+comp('Art', 'Content', 940, """
+# Art
+Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
+
+**Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black; its canvas ends where the drawing ends, so the list beside it is centred on the drawing). A new one is an inline SVG inside `<Art label="...">`.
+
+**Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Bright Yellow fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
+
+**Shapes** `.art-line` (`--dash`, `--faint`, `--ink`, `--lit`), `.art-paper` (`--ink`), `.art-fill` (`--ink`, `--lit`), `.art-text` (`--ink`, `--halo`, `--display`). `src/lib/iso.ts` turns 3D points into SVG paths at build time for the board and the stack.
+
+**Motion** each drawing runs on one clock, `--art-t` from 0 to 1. A moving part says when it starts (`--at`), how long it takes (`--for`) and when it ends (`--hold`): `.art-in`, `.art-out`, `.art-draw`, `.art-pulse`, `.art-shift`, `.art-rise`, `.art-node`, `.art-lit`, `.art-scan`. Pausing stops the clock, so every part stops together.
+
+**At rest** without JavaScript, or with reduced motion, the clock stands at .9 and each drawing shows its finished state.
+
+**On phones** the board is wider than the screen and the view follows the step that is lit. Panels keep a strip free under the drawing for the pause button.
+""", grab(PR, r'<div class="art art--long art--board">.*?</button>\s*</div>\s*</div>') + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--scroll art--step">.*?</svg>\s*</div>\s*</div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
+
+comp('ProcessStep', 'Content', 640, """
+# Process step
+One step of how we work: when it happens, what it is, what AI does, what people do and what the client gets, beside its drawing.
+
+**Markup** `<ol class="process-steps"><ProcessStep step number total /></ol>`, data in `src/data/process.json` (`when`, `name`, `text`, `ai`, `people`, `get`, `art`).
+
+**Layout** text in columns 1 to 5, the drawing's panel in 7 to 12. The drawing itself fills `--art-step-scale` of the panel (all of it on phones, so its labels stay readable). From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); the scroll draws it, forwards and back, and it is complete at three quarters of the step. With reduced motion, or without the script, every drawing is finished. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
+
+**Without JavaScript** each step keeps its own drawing beside it.
+""", '<ol class="process-steps">' + grab(PR, r'<li class="process-step is-active">.*?</div></div>\s*</li>') + '</ol>', script=ART_JS)
+
+comp('StatementList', 'Content', 420, """
+# Statement list
+A few short principles, one under the other. Three to six: the principle in black, its reason in grey.
+
+**Markup** `<StatementList items={[{ lead, text }]} />`, usually in `<AsideSplit>` with its heading beside it.
+
+**Type** both parts share heading-5 and run on in one paragraph.
+""", grab(PR, r'<ol class="statement-list">.*?</ol>'))
+
+comp('LayerList', 'Content', 460, """
+# Layer list
+The named layers of `<SystemStack>`, as a list on black. A Bright Yellow bar marks the layer that is lit in the drawing.
+
+**Markup** `<Art tone="inverse" label="..."><SystemStack names /><LayerList slot="aside" items={[{ name, text }]} /></Art>`. Both read their start (`--at`) from the same loop, so they never drift apart.
+""", '<div class="art art--inverse" style="display:block;color:var(--color-text-inverse)">' + grab(PR, r'<ol class="layer-list">.*?</ol>') + '</div>', bg='var(--color-surface-inverse)')
+
+comp('LinkRows', 'Content', 420, """
+# Link rows
+Pages to read next, one hairline row each: icon, name, one sentence, arrow. The whole row is one link. Three to six rows, at the end of a page.
+
+**Markup** `<LinkRows items={[{ icon, name, text, href }]} />`. `icon` is a name from `src/icons/service/`.
+
+**Hover** the icon tile turns black, as on the services, and the arrow moves 4px. The row is a navigation item, like a menu entry, so it has no text underline.
+
+**Tokens** `--link-row-border`, `--link-row-name-size`, `--link-row-padding`.
+""", grab(PR, r'<ul class="link-rows">.*?</ul>'))
 
 comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link-inline`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
-""", grab(AB, r'<ol class="row-list row-list--numbered about-start-list">.*?</ol>').replace(' about-start-list',''))
+""", grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
 
 comp('SyncTrack', 'Content', 520, """
 # Sync track
@@ -257,18 +344,29 @@ The idea behind the name Synq in one picture. Two lanes over the same four stage
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
 
-**Markup** `<StatList items={[{ value, label }]} size? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
 
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
+comp('StatCards', 'Content', 330, """
+# Stat cards
+Up to three figures as raised cards on a black section: a pill with an icon, the number, and one short line about it. Used under the team on the homepage.
+
+**Markup** `<StatCards items={[{ label, icon, to, prefix?, suffix?, text }]} />` inside a black section. `icon` is a name in `src/icons/service`. `text` finishes the sentence the number starts and stays within two lines. Real figures only. On a white section use `<StatList>` or `<Card>`.
+
+**Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/count-up.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
+
+**Tokens** `--stat-card-bg`, `--stat-card-gap`, `--stat-card-text-width`, `--stat-card-value-size`.
+""", grab(I, r'<ul class="stat-cards.*?</ul>').replace(' reveal', ''), bg='var(--color-surface-inverse)')
+
 comp('Avatar', 'Content', 110, """
 # Avatar
-A person's initials on a grey tile, beside their name, when there is no portrait of them. Never use a stock photo as a real person's face.
+A person's own portrait beside their name, or their initials on a grey tile when we have none. Never use a stock photo as a real person's face.
 
-**Markup** `<Avatar initials="MB" size="sm"? inverse? />`. Default 56px, `sm` 40px, `inverse` on a black card.
+**Markup** `<Avatar initials="MB" photo="img/client-michael-burmi.webp"? size="sm"? inverse? />`. The photo is square, 200px or larger, and cropped to the tile. Default 56px, `sm` 40px, `inverse` on a black card.
 
 **Tokens** `--avatar-size`, `--avatar-radius`, `--avatar-font-size` (each with `-sm`), `--avatar-bg`, `--avatar-color`, `--avatar-inverse-bg`, `--avatar-inverse-color`.
 """, '<div style="display:flex;gap:12px;align-items:center"><span class="avatar" aria-hidden="true">MB</span><span class="avatar avatar--sm" aria-hidden="true">AS</span></div>')
@@ -288,9 +386,9 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Variants** padding `.card` (24 to 32px), `.card--sm` (20 to 28px), `.card--lg` (24 to 36px), `.card--flush` (no padding; clips images to the corners). Surface `.card--raised` (white: on a Mist section), `.card--inverse` (black, white text).
 
-**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. Images inside a card use `--card-radius-inner` (radius minus the 8px inset) or `--card-radius-inset` (minus 6px).
+**Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (16px) on every side, with `--card-radius-inset` corners and no border. A title and the text under it share one width in every sibling card.
 
-**Tokens** `--card-radius`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
+**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
 """, '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'
@@ -354,7 +452,7 @@ comp('Header', 'Navigation', 150, """
 # Header
 Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
 **Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
 
@@ -366,7 +464,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
@@ -375,11 +473,13 @@ comp('ProjectCard', 'Content', 520, """
 # ProjectCard
 Card for one case study in the Work grid and under "More work".
 
-**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (image with a white logo chip `.project-card-logo`), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
+**Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (the image alone, no logo on it), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
+
+**Coming soon** a project without an `href` in `projects.json` gets `.project-card--soon`: "Coming soon" stands where the years go, and there is no link, arrow or hover effect.
 
 **Behaviour** hover lifts the image and turns the arrow button black; `data-c` holds the filter keys the Work page filter reads.
 
-**The consumer supplies** the image, client logo, category tag, years, title and one result.
+**The consumer supplies** the image, category tag, years, title and one result.
 """, '<ul class="project-list" style="grid-template-columns:minmax(0,420px)">' + grab(W, r'<li class="project-card".*?</li>') + '</ul>')
 
 comp('PageHeader', 'Layout', 300, """
@@ -388,12 +488,14 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 
 **Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
-**Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
+**Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><PageTitle id="wh-h" lines={[...]} /><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`.
+
+**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
-""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-md)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
+""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size)">Work for fintech, AI<br>and SaaS startups.</h1><p class="page-header-lede" style="max-width:var(--measure-md)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
 
 comp('CTA', 'Layout', 420, """
 # CTA
@@ -406,7 +508,7 @@ Full-bleed black closing section with a photo, the closing headline and two acti
 
 comp('Footer', 'Navigation', 720, """
 # Footer
-Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row.
+Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row. The rating's stars are `<ClutchStars />`: five stars in the red of Clutch's own logo, from `img/logos/clutch-stars.svg`, always beside the Clutch logo and the score as text (`size="sm"` beside caption text).
 
 **Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
@@ -415,7 +517,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
 A11Y = {
- 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; the `.status-dot` is `aria-hidden`. 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
+ 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
  'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',
  'Toggle': 'Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.',
@@ -437,10 +539,18 @@ A11Y = {
  'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
  'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
+ 'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',
+ 'MotionClip': 'The clip is decorative and silent. It has a real pause button (WCAG 2.2.2) named "Pause" or "Play" plus the label, 40px, with a focus ring. Reduced motion starts paused.',
+ 'StatCards': 'A list; each number and its line read as one sentence. The pill icon is decorative.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
+ 'Art': 'The drawing is one image with a text description (`role="img"`, `aria-label` that says what happens in it); the SVG is `aria-hidden`. One 40px button on any drawing pauses or plays all of them on the page (WCAG 2.2.2). Reduced motion starts at rest. Nothing is told by the drawing alone: the text beside it says the same.',
+ 'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`. Drawings of other steps are hidden from everyone (`visibility`) while the picture stands still.',
+ 'StatementList': 'An `<ol>`; the numbers are `aria-hidden` because the list announces position. Both colors meet AA contrast.',
+ 'LayerList': 'An `<ol>` with real headings. The yellow bar is `aria-hidden` and only repeats what the drawing shows.',
+ 'LinkRows': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The row is the target, at least 72px tall.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
- 'TeamReel': 'The cards appear twice so the marquee loops; the second set is `aria-hidden`, so each person is read once, and the reel is labelled "The Synq team". Photos are decorative (empty `alt`) because the caption names the person. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
- 'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion; `prefers-reduced-motion` stops it and the track scrolls.',
+ 'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
+ 'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
@@ -449,7 +559,7 @@ A11Y = {
 }
 STATES = {
  'Button': ('**States** disabled (`disabled`, 42% opacity, no hover) and loading (`.is-loading` with `aria-busy="true"`: the label hides, a spinner in the label colour turns; slower under reduced motion).',
-            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="button button--primary" disabled>Book a call<span class="status-dot" aria-hidden="true"></span></button><button class="button" disabled>Disabled</button><button class="button button--primary is-loading" aria-busy="true">Sending</button><button class="button is-loading" aria-busy="true">Saving</button></div>'),
+            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="button button--primary" disabled>Book a call</button><button class="button" disabled>Disabled</button><button class="button button--primary is-loading" aria-busy="true">Sending</button><button class="button is-loading" aria-busy="true">Saving</button></div>'),
  'Field': ('**More states** `.field-hint` (helper text), `.is-valid` with `.field-success` (black border and a confirmation line), `disabled` on the control with `.is-disabled` on the field (dimmed label, tinted control).',
            '<div class="card" style="max-width:460px;margin-top:16px"><div class="field is-valid"><label for="d-co">Company</label><input id="d-co" value="Compound" aria-describedby="d-co-ok"><span class="field-success" id="d-co-ok">Looks good.</span></div><div class="field"><label for="d-site">Website</label><input id="d-site" aria-describedby="d-site-h" placeholder="yourcompany.com"><span class="field-hint" id="d-site-h">We review it before the call.</span></div><div class="field is-disabled"><label for="d-b">Budget</label><input id="d-b" disabled value="Set after the call"></div></div>'),
  'ChoiceGroup': ('**Disabled** the `disabled` attribute on the input: the chip dims and does not respond.',

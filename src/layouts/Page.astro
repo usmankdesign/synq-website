@@ -6,6 +6,11 @@ import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import MobileNav from '../components/MobileNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+// Icons get their content's hash in the name, so a new icon shows at once: browsers keep an old favicon for as long as its address stays
+// the same. The same files stand in public/ under their plain names for search engines and apps that ask for /favicon.ico.
+import iconSvg from '../assets/icons/favicon.svg?url&no-inline';
+import iconIco from '../assets/icons/favicon.ico?url&no-inline';
+import iconApple from '../assets/icons/apple-touch-icon.png?url&no-inline';
 // Global styles, in cascade order. Each component imports its own stylesheet; each page imports its page stylesheet.
 import '../../css/tokens.css';
 import '../../css/fonts.css';
@@ -36,12 +41,17 @@ import '../../css/components/prose.css';          // also imported by Prose
 import '../../css/components/avatar.css';         // also imported by Avatar
 import '../../css/components/contact-card.css';   // also imported by ContactCard
 import '../../css/components/service.css';        // also imported by ServiceShowcase
+import '../../css/components/icon-tile.css';      // also imported by IconTile
+import '../../css/components/motion-clip.css';    // also imported by MotionClip
+import '../../css/components/clutch-stars.css';   // also imported by ClutchStars
+import '../../css/components/client-logo.css';    // also imported by ClientLogo
 import '../../css/components/review-strip.css';   // also imported by ReviewStrip
 import '../../css/components/team-reel.css';      // also imported by TeamReel
 import '../../css/components/row-list.css';       // also imported by RowList
 import '../../css/components/sync-track.css';     // also imported by SyncTrack
 import '../../css/components/line-list.css';      // also imported by LineList
 import '../../css/components/stat-list.css';      // also imported by StatList
+import '../../css/components/stat-cards.css';     // also imported by StatCards
 import '../../css/components/footer.css';
 import '../../css/utilities.css';
 import fontLatin from '../assets/fonts/licensed/MessinaSans-Regular.woff2?url';
@@ -52,6 +62,13 @@ interface Props {
   bookHref?: string;           // where "Book a call" goes (Intro books on the page itself)
 }
 const { home = false, current, currentAria = true, bookHref = 'intro.html' } = Astro.props;
+// Search engines and AI assistants read one page at a time, so every page says who publishes it. The homepage has the full record.
+const org = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': 'https://synq.design/#org', name: 'Synq', url: 'https://synq.design/', logo: 'https://synq.design/logo.png',
+    description: 'Design, engineering and growth partner for AI and tech startups.', email: 'hello@synq.design',
+    sameAs: ['https://www.linkedin.com/company/synqdesign', 'https://x.com/synq_design', 'https://www.instagram.com/synq_design'] },
+  { '@type': 'WebSite', '@id': 'https://synq.design/#site', name: 'Synq', url: 'https://synq.design/', publisher: { '@id': 'https://synq.design/#org' } },
+] });
 const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<symbol id=\"ne\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M6 4.5h5.5V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"pl\" viewBox=\"0 0 16 16\"><path d=\"M8 3v10M3 8h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></symbol>\n<symbol id=\"mk\" viewBox=\"0 0 32 32\"><rect x=\"2\" y=\"2\" width=\"13\" height=\"28\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"2\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\"/><rect x=\"17\" y=\"17\" width=\"13\" height=\"13\" rx=\"6.5\" fill=\"currentColor\" opacity=\".4\"/></symbol>\n</defs></svg>";
 ---
 <!DOCTYPE html>
@@ -59,8 +76,11 @@ const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-h
 <head>
 <style is:inline>@layer tokens,base,composition,components,pages,utilities;</style>
 <slot name="head" />
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+{!home && <script type="application/ld+json" is:inline set:html={org}></script>}
+<link rel="icon" href={iconIco} sizes="32x32">
+<link rel="icon" href={iconSvg} type="image/svg+xml">
+<link rel="apple-touch-icon" href={iconApple}>
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin>
 </head>
 <body>

@@ -1,0 +1,69 @@
+---
+import Page from '../layouts/Page.astro';
+import Cta from '../components/Cta.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import projects from '../data/projects.json';
+import '../../css/pages/work.css';
+
+const URL = 'https://synq.design/projects';
+// Structured data lists only published case studies; a project without an href shows "Coming soon" and no link.
+const published = projects.filter(p => p.href);
+const KINDS = [['fintech', 'Fintech'], ['ai', 'AI'], ['saas', 'SaaS'], ['brand', 'Brand'], ['websites', 'Websites'], ['product', 'Product']] as const;
+const filters = [
+  { id: 'all', label: 'All', count: projects.length },
+  ...KINDS.map(([id, label]) => ({ id, label, count: projects.filter(p => p.categories.split(' ').includes(id)).length })).filter(f => f.count),
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': URL + '#page', url: URL, name: 'Work and case studies | Synq', inLanguage: 'en', dateModified: '2026-12-28',
+      isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' },
+      mainEntity: { '@type': 'ItemList', itemListElement: published.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title,
+        url: 'https://synq.design/' + p.href!.replace(/\.html$/, '') })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: URL } ] },
+  ],
+};
+---
+<Page current="work">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and case studies | Synq</title>
+<meta name="claude:search" content="Synq work page: case studies for AI and tech startups, filterable by industry, with results and a call to start a project.">
+<meta name="description" content="Brand and website case studies from Synq: Workwize, AI Penguin, Aliando, Nexigence AI and Compound, with the results each client reported.">
+<link rel="canonical" href="https://synq.design/projects">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Work and case studies | Synq">
+<meta property="og:description" content="Case studies from Synq, the design, engineering and growth partner for AI and tech startups, from seed to Series B.">
+<meta property="og:url" content="https://synq.design/projects">
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+<PageHeader class="wkh" variant="center" labelledby="wh-h">
+<p class="eyebrow">Case studies</p>
+<PageTitle id="wh-h" lines={['Our work for AI', 'and tech startups.']} />
+<p class="sub page-header-lede">Design, engineering and growth for founders from seed to Series B. These are the projects we can talk about.</p>
+<div class="flt" role="group" aria-label="Filter projects">{filters.map(f => <button type="button" data-f={f.id} aria-pressed={String(f.id === 'all')}>{f.label}<span>{f.count}</span></button>)}</div>
+</PageHeader>
+<section class="wg" aria-label="Projects"><div class="container">
+<ul class="project-list" id="wl">{projects.map(p => <ProjectCard project={p} />)}</ul>
+<p class="wn" id="wn" aria-live="polite">More case studies are on the way.</p>
+</div></section>
+<section class="wtr" aria-label="Clients"><div class="container"><TrustStrip /></div></section>
+<Cta />
+<script>import '../scripts/pages/work.ts';</script>
+</Page>

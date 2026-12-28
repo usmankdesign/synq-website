@@ -13,7 +13,7 @@ Soft, generous corners and a flat page. Depth comes from Mist panels and white c
 | `--radius-pill` | 999px | Pills |
 | `--radius-round` | 50% | Circles |
 
-Nested corners stay concentric: `--card-radius-inner` (card minus 8px) and `--card-radius-inset` (24 outside, 16 inside, 8px between). Radius scale: `--radius-4` 4px, `--radius-8` 8px, `--radius-12` 12px, `--radius-16` 16px, `--radius-24` 24px. Buttons: 16 at 48px high, 12 at 40px high.
+A picture inside a card is inset by `--card-media-inset` (16px) on every side, has `--card-radius-inset` corners (24 outside, 16 inside) and no border. Radius scale: `--radius-4` 4px, `--radius-8` 8px, `--radius-12` 12px, `--radius-16` 16px, `--radius-24` 24px. Buttons: 16 at 48px high, 12 at 40px high.
 
 ## Borders
 | Token | Value |
@@ -30,8 +30,11 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.125)` |
 | `--elevation-overlay` | `0 8px 24px -8px rgba(0,0,0,.3)` |
 | `--elevation-raised` | `0 1px 2px rgba(0,0,0,.05),0 4px 12px -4px rgba(0,0,0,.2)` |
+| `--ring-bevel-dark` | `inset 0 1px 0 rgba(255,255,255,.2)` |
+| `--ring-bevel-light` | `inset 0 1px 0 #fff` |
 | `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.1)` |
 | `--ring-control-active` | `inset 0 0 0 1px #000` |
+| `--ring-control-inverse` | `inset 0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-dot` | `0 0 0 1px #000` |
 | `--ring-halo` | `0 0 0 4px rgba(0,0,0,.05)` |
 | `--ring-halo-accent` | `0 0 0 4px rgba(255,235,105,.2)` |

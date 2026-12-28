@@ -12,22 +12,23 @@
    .flow        vertical rhythm for running text (margins between siblings)
    .center      a centred column no wider than --center-max (a reading measure)
    .aside-split the homepage FAQ layout on the 12-column grid: .aside-split-aside in columns 1-4 (sticky from 901px),
-                .aside-split-main in columns 6-12; one column below 900px. <AsideSplit> in code.
+                .aside-split-main in columns 6-12 (--wide-aside: 1-6 and 7-12); one column below 900px. <AsideSplit> in code.
    .container and .grid (the 12-column grid) live in layout.css. */
 @layer composition {
 .section{padding-block:var(--section-space)}
 .section--compact{padding-block:var(--section-space-compact)}
+.section--continue{padding-top:var(--section-space-continue)}
 .section--flush-top{padding-top:0}
 .section--flush-bottom{padding-bottom:0}
 .section--muted{background:var(--color-surface-muted)}
 .section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 
-.stack{display:flex;flex-direction:column;gap:var(--stack-gap)}
+.stack{--stack-gap:var(--stack-gap-md);display:flex;flex-direction:column;gap:var(--stack-gap)}
 .stack--sm{--stack-gap:var(--stack-gap-sm)}
 .stack--lg{--stack-gap:var(--stack-gap-lg)}
 .stack--xl{--stack-gap:var(--stack-gap-xl)}
 
-.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap)}
+.cluster{--cluster-gap:var(--cluster-gap-md);display:flex;flex-wrap:wrap;align-items:center;gap:var(--cluster-gap)}
 .cluster--lg{--cluster-gap:var(--cluster-gap-lg)}
 .cluster--between{justify-content:space-between}
 .cluster--start{align-items:flex-start}
@@ -47,6 +48,8 @@
 .aside-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:start}
 .aside-split-aside{grid-column:1/span 4}
 .aside-split-main{grid-column:6/span 7}
+.aside-split--wide-aside>.aside-split-aside{grid-column:1/span 6}
+.aside-split--wide-aside>.aside-split-main{grid-column:7/span 6}
 @media (min-width:901px){.aside-split-aside{position:sticky;top:var(--space-96)}}
-@media (max-width:900px){.aside-split-aside,.aside-split-main{grid-column:1/-1}.aside-split-main{margin-top:var(--space-24-32)}}
+@media (max-width:900px){.aside-split>.aside-split-aside,.aside-split>.aside-split-main{grid-column:1/-1}.aside-split-main{margin-top:var(--space-24-32)}}
 }

@@ -8,13 +8,24 @@ on:
     branches: [main]
   pull_request:
 
+# A newer push to the same pull request stops the older run.
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  check:
+  # The five parts of tools/check.py, at the same time on their own machines. Together they are the whole suite.
+  part:
+    name: ${{ matrix.part }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [static, layout, visual, behaviour, speed]
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0          # tags, for the approved baseline
+          fetch-depth: 0          # the approved baseline commit
 
       - uses: actions/setup-node@v4
         with:
@@ -31,25 +42,21 @@ jobs:
           pip install playwright pillow
           python -m playwright install --with-deps chromium
 
-      - name: Lint the design system
-        run: python tools/lint_tokens.py
-
-      - name: Types
-        run: npx tsc --noEmit
-
-      - name: Build
-        run: npx astro build
-
-      - name: Accessibility
-        run: python tools/a11y.py dist
-
-      - name: All gates and the approved baseline
-        run: python tools/check.py
+      - name: Check
+        run: python tools/check.py --part=${{ matrix.part }}
 
       - name: Keep the screenshots
-        if: always()
+        if: always() && matrix.part == 'visual'
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
           path: /tmp/after
           retention-days: 14
+
+  # One result for the whole suite: passes only when every part passed.
+  check:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.part.result }}" = success

@@ -1,0 +1,114 @@
+---
+// The six step drawings of the process page: flat outlines on one 560 by 460 canvas, read from top to bottom. step: 1 to 6.
+import Art from './Art.astro';
+interface Props { step: number; label: string }
+const { step, label } = Astro.props;
+type Box = [number, number, number, number];
+const at = (n: number, len?: number) => `--at:${Math.round(n * 1000) / 1000}${len ? `;--for:${len}` : ''}`;
+// A line from (x, y) to (tx, ty) that runs down, along a shared level and down again, with rounded corners
+const bus = (x: number, y: number, tx: number, ty: number, level: number) => {
+  if (x === tx) return `M${x} ${y}V${ty}`;
+  const r = 14, d = Math.sign(tx - x);
+  return `M${x} ${y}V${level - r}Q${x} ${level} ${x + d * r} ${level}H${tx - d * r}Q${tx} ${level} ${tx} ${level + r}V${ty}`;
+};
+// 1: five sources feed one brief
+const SOURCES = ['Goals', 'Numbers', 'Customers', 'Market', 'Your site'].map((name, i) => ({ name, x: 20 + i * 108, cx: 62 + i * 108 }));
+const CHIPS = ['Scope', 'Timeline', 'Price'].map((name, i) => ({ name, x: 86 + i * 136, cx: 144 + i * 136 }));
+// 2: six directions, one is picked
+const LAYOUTS: Box[][] = [
+  [[12, 24, 60, 7], [12, 36, 40, 5], [12, 52, 124, 40]],
+  [[12, 24, 124, 34], [12, 66, 36, 26], [56, 66, 36, 26], [100, 66, 36, 26]],
+  [[12, 24, 50, 68], [74, 24, 62, 7], [74, 37, 46, 5], [74, 76, 30, 16]],
+  [[34, 26, 80, 7], [44, 39, 60, 5], [54, 54, 40, 12], [12, 78, 124, 14]],
+  [[12, 24, 72, 9], [12, 40, 52, 5], [12, 54, 30, 12], [92, 24, 44, 42], [12, 76, 124, 16]],
+  [[12, 24, 28, 68], [50, 24, 86, 20], [50, 52, 38, 40], [98, 52, 38, 40]],
+];
+const THUMBS = LAYOUTS.map((boxes, i) => ({ boxes, x: 42 + (i % 3) * 164, y: 108 + Math.floor(i / 3) * 122, at: .1 + i * .045, pick: i === 4 }));
+// 3: rules on the left, parts made from them on the right
+const RULES = ['Color', 'Type', 'Space', 'Corners'].map((name, i) => ({ name, y: 24 + i * 98, cy: 67 + i * 98, at: .06 + i * .17 }));
+// 4: three changes, checked one by one, fill the page
+const CHANGES = [{ code: [[0, 60], [12, 84], [12, 48], [0, 30]] }, { code: [[0, 44], [12, 66], [24, 52], [0, 24]] }, { code: [[0, 72], [12, 40], [12, 78], [0, 36]] }].map((c, i) => ({ ...c, y: 78 + i * 116, cy: 122 + i * 116, at: .08 + i * .26 }));
+const PAGE: Box[] = [[404, 124, 116, 76], [404, 210, 116, 72], [404, 292, 116, 84]];
+// 5: three screens, four checks
+const CHECKS = ['Speed', 'Accessibility', 'Links', 'Search'].map((name, i) => ({ name, x: i % 2 ? 300 : 60, y: 314 + Math.floor(i / 2) * 54, at: .36 + i * .1 }));
+// 6: measure, decide, change, check, and round again
+const LOOP = 'M280 66H420Q476 66 476 122V334Q476 390 420 390H140Q84 390 84 334V122Q84 66 140 66Z';
+const STOPS = [{ name: 'Measure', x: 280, y: 66 }, { name: 'Decide', x: 476, y: 218 }, { name: 'Change', x: 280, y: 390 }, { name: 'Check', x: 84, y: 218 }].map((s, i) => ({ ...s, at: i * .25 }));
+const BARS = [28, 40, 54, 74];
+const tick = (x: number, y: number) => `M${x - 5} ${y}l4 4 7-8`;
+---
+<Art label={label} loop="scroll" class="art--step">
+<svg viewBox="0 0 560 460" aria-hidden="true">
+{step === 1 && <g>
+{SOURCES.map((s, i) => <g><text class="art-text" text-anchor="middle" x={s.cx} y="34">{s.name}</text><rect class="art-paper" x={s.x} y="48" width="84" height="64" rx="8" /><path class="art-line" d={bus(s.cx, 112, 280, 196, 156)} /></g>)}
+<circle class="art-line" cx="62" cy="80" r="20" /><circle class="art-line" cx="62" cy="80" r="12" /><circle class="art-fill--ink" cx="62" cy="80" r="4" />
+{[14, 24, 18, 32, 38].map((h, i) => <rect class={i === 4 ? 'art-fill--ink' : 'art-fill'} x={144 + i * 11} y={100 - h} width="7" height={h} rx="2" />)}
+{[258, 278, 298].map((x, i) => <g><circle class={i === 1 ? 'art-paper art-paper--ink' : 'art-paper'} cx={x} cy="72" r="8" /><path class={i === 1 ? 'art-line art-line--ink' : 'art-line'} d={`M${x - 12} 98c0-16 24-16 24 0`} /></g>)}
+<path class="art-line" d="M386 60V100M358 80H414" />{[[370, 70], [400, 92], [376, 91]].map(([x, y]) => <circle class="art-fill" cx={x} cy={y} r="4" />)}<circle class="art-fill--ink" cx="402" cy="68" r="4" />
+<path class="art-line" d="M452 62H536" /><circle class="art-fill" cx="460" cy="55" r="2" /><circle class="art-fill" cx="467" cy="55" r="2" /><rect class="art-fill" x="462" y="70" width="40" height="6" rx="2" /><rect class="art-fill" x="462" y="80" width="26" height="4" rx="2" /><rect class="art-fill--ink" x="462" y="92" width="18" height="8" rx="3" /><rect class="art-line" x="508" y="70" width="18" height="30" rx="3" />
+{SOURCES.map((s, i) => <path class="art-pulse" style={at(.03 + i * .05, .14)} pathLength="1" d={bus(s.cx, 112, 280, 196, 156)} />)}
+<path class="art-paper art-paper--ink" d="M196 196H342L364 218V344Q364 352 356 352H204Q196 352 196 344Z" /><path class="art-line art-line--ink" d="M342 196V212Q342 218 348 218H364" />
+<text class="art-text art-text--ink" x="214" y="228">The brief</text>
+{[72, 104, 58, 88].map((w, i) => <g><rect class="art-line" x="214" y={246 + i * 24} width="12" height="12" rx="3" /><g class="art-in" style={at(.2 + i * .06)}><rect class="art-fill--ink" x="214" y={246 + i * 24} width="12" height="12" rx="3" /><path class="art-tick" d={`M216.500 ${252.5 + i * 24}l2.500 2.500 4.500-5`} /></g><rect class="art-fill" x="236" y={249 + i * 24} width={w} height="6" rx="2" /></g>)}
+{CHIPS.map((c, i) => <g><path class="art-line" d={bus(280, 352, c.cx, 398, 375)} /><path class="art-draw" style={at(.48 + i * .08, .08)} pathLength="1" d={bus(280, 352, c.cx, 398, 375)} /><rect class="art-paper" x={c.x} y="398" width="116" height="38" rx="12" /><rect class="art-fill--lit art-in" style={at(.55 + i * .08)} x={c.x} y="398" width="116" height="38" rx="12" /><text class="art-text art-text--ink" text-anchor="middle" x={c.cx} y="422">{c.name}</text></g>)}
+</g>}
+{step === 2 && <g>
+<rect class="art-paper art-paper--ink" x="226" y="20" width="108" height="38" rx="12" /><text class="art-text art-text--ink" text-anchor="middle" x="280" y="44">The brief</text>
+{[0, 1, 2].map(i => <g><path class="art-line" d={bus(280, 58, 116 + i * 164, 108, 83)} /><path class="art-pulse" style={at(.02 + i * .03, .1)} pathLength="1" d={bus(280, 58, 116 + i * 164, 108, 83)} /></g>)}
+{THUMBS.map(t => <g class={t.pick ? undefined : 'art-out'} style={t.pick ? undefined : `${at(.56)};--fade:.6`}><g transform={`translate(${t.x} ${t.y})`}><rect class="art-paper" width="148" height="104" rx="8" /><path class="art-line" d="M0 14H148" /><circle class="art-fill" cx="9" cy="7" r="2" /><circle class="art-fill" cx="16" cy="7" r="2" /><circle class="art-fill" cx="23" cy="7" r="2" />
+<g class="art-in" style={at(t.at)}>{t.boxes.map(([x, y, w, h], j) => h > 13 && j !== 2 ? <g><rect class="art-line" x={x} y={y} width={w} height={h} rx="3" /><path class="art-line art-line--faint" d={`M${x + 3} ${y + h - 3}L${x + w - 3} ${y + 3}`} /></g> : <rect class="art-fill" x={x} y={y} width={w} height={h} rx="3" />)}</g>
+{t.pick && <g class="art-in" style={at(.5)}><rect class="art-fill--lit" x="12" y="54" width="30" height="12" rx="3" /><rect class="art-fill--ink" x="12" y="24" width="72" height="9" rx="3" /><rect class="art-line art-line--ink" x="-6" y="-6" width="160" height="116" rx="4" />{[[-6, -6], [154, -6], [-6, 110], [154, 110]].map(([x, y]) => <rect class="art-paper art-paper--ink" x={x! - 4} y={y! - 4} width="8" height="8" rx="2" />)}</g>}</g></g>)}
+<g class="art-shift" style={`${at(.4, .1)};--dx:150px;--dy:70px`}><g class="art-in" style={at(.38, .03)}><path class="art-fill--ink art-cursor" d="M340 306l7 24 5-9 10-3Z" /></g></g>
+<path class="art-draw" style={at(.58, .08)} pathLength="1" d="M280 340V392" /><g class="art-in" style={at(.64)}><rect class="art-fill--lit" x="198" y="392" width="164" height="38" rx="12" /><text class="art-text art-text--ink" text-anchor="middle" x="280" y="416">One direction</text></g>
+</g>}
+{step === 3 && <g>
+{RULES.map(r => <g><rect class="art-paper" x="24" y={r.y} width="124" height="86" rx="8" /><text class="art-text" x="36" y={r.y + 74}>{r.name}</text>
+<path class="art-line" d={`M148 ${r.cy}H212`} /><path class="art-pulse" style={at(r.at, .1)} pathLength="1" d={`M148 ${r.cy}H212`} /></g>)}
+<circle class="art-fill--ink" cx="48" cy="50" r="12" /><circle class="art-fill--lit" cx="78" cy="50" r="12" /><circle class="art-fill" cx="108" cy="50" r="12" />
+<text class="art-text art-text--display" x="36" y="164">Aa</text><path class="art-line art-line--dash" d="M84 141H136M84 164H136" />
+{([[36, 8], [56, 16], [84, 32]] as const).map(([x, w]) => <g><rect class="art-fill" x={x} y="242" width={w} height="22" rx="2" /><path class="art-line art-line--ink" d={`M${x} 234v4M${x + w} 234v4M${x} 236h${w}`} /></g>)}
+<path class="art-line art-line--ink" d="M36 364V348Q36 330 54 330H84" /><path class="art-line art-line--dash" d="M54 364V330M36 348H84" /><circle class="art-fill--ink" cx="54" cy="348" r="3" />
+<rect class="art-paper art-paper--ink" x="212" y="24" width="324" height="380" rx="12" /><path class="art-line" d="M212 58H536" /><text class="art-text art-text--ink" x="228" y="47">Components</text>
+{[293, 374, 455].map(x => <path class="art-line art-line--faint" d={`M${x} 58V404`} />)}{[144, 230, 316].map(y => <path class="art-line art-line--faint" d={`M212 ${y}H536`} />)}
+<g class="art-in" style={at(.14)}><rect class="art-fill--ink" x="232" y="81" width="116" height="40" rx="12" /><rect class="art-tint" x="262" y="98" width="56" height="6" rx="2" /><rect class="art-paper art-paper--ink" x="364" y="81" width="116" height="40" rx="12" /><rect class="art-fill--ink" x="394" y="98" width="56" height="6" rx="2" /></g>
+<g class="art-in" style={at(.31)}><rect class="art-paper" x="232" y="165" width="176" height="44" rx="12" /><path class="art-line art-line--ink" d="M248 177V197" /><rect class="art-fill" x="256" y="184" width="84" height="6" rx="2" /><rect class="art-fill--lit" x="430" y="173" width="50" height="28" rx="14" /><circle class="art-fill--ink" cx="466" cy="187" r="9" /></g>
+<g class="art-in" style={at(.48)}>{[0, 1, 2].map(i => <circle class="art-paper" cx={248 + i * 22} cy="273" r="16" />)}<rect class="art-fill" x="320" y="262" width="72" height="7" rx="2" /><rect class="art-fill" x="320" y="277" width="104" height="5" rx="2" /><rect class="art-paper" x="452" y="259" width="64" height="28" rx="8" /><rect class="art-fill" x="466" y="270" width="36" height="6" rx="2" /></g>
+<g class="art-in" style={at(.65)}><rect class="art-paper art-paper--ink" x="232" y="332" width="284" height="56" rx="8" /><rect class="art-line" x="240" y="340" width="60" height="40" rx="4" /><path class="art-line" d="M240 372l18-16 14 12 10-8 18 14" /><circle class="art-line" cx="284" cy="351" r="4" /><rect class="art-fill--ink" x="314" y="344" width="86" height="8" rx="2" /><rect class="art-fill" x="314" y="360" width="124" height="5" rx="2" /><rect class="art-fill" x="314" y="370" width="96" height="5" rx="2" /><rect class="art-fill--lit" x="460" y="348" width="44" height="24" rx="8" /></g>
+</g>}
+{step === 4 && <g>
+<path class="art-line" d="M48 48V428" /><circle class="art-paper art-paper--ink" cx="48" cy="40" r="8" /><text class="art-text" x="68" y="45">Approved design</text>
+<path class="art-draw" style={at(.02, .8)} pathLength="1" d="M48 48V428" /><circle class="art-fill--ink" cx="48" cy="428" r="8" /><text class="art-text" x="68" y="433">Live on your domain</text>
+{CHANGES.map((c, i) => <g><path class="art-line" d={`M48 ${c.cy - 32}Q48 ${c.cy} 72 ${c.cy}H100`} /><path class="art-pulse" style={`${at(c.at, .07)};--dash:.3`} pathLength="1" d={`M48 ${c.cy - 32}Q48 ${c.cy} 72 ${c.cy}H100`} /><circle class="art-paper" cx="48" cy={c.cy - 32} r="5" />
+<rect class="art-paper" x="100" y={c.y} width="224" height="92" rx="8" /><rect class="art-line art-line--ink art-in" style={at(c.at + .12)} x="100" y={c.y} width="224" height="92" rx="8" /><text class="art-text" x="116" y={c.y + 24}>Change {i + 1}</text>
+{c.code.map(([x, w], j) => <rect class={j === 1 ? 'art-fill--ink art-in' : 'art-fill art-in'} style={at(c.at + .05 + j * .015)} x={116 + x!} y={c.y + 36 + j * 12} width={w} height="5" rx="2" />)}
+<circle class="art-line art-line--dash" cx="286" cy={c.cy} r="17" /><g class="art-in" style={at(c.at + .14)}><circle class="art-fill--lit" cx="286" cy={c.cy} r="17" /><path class="art-line art-line--ink art-check" d={tick(286, c.cy)} /></g>
+<path class="art-line art-line--dash" d={`M324 ${c.cy}H392`} /><path class="art-pulse" style={`${at(c.at + .16, .06)};--dash:.3`} pathLength="1" d={`M324 ${c.cy}H392`} /></g>)}
+<text class="art-text" x="392" y="66">Preview link</text><rect class="art-paper art-paper--ink" x="392" y="78" width="140" height="310" rx="10" /><path class="art-line" d="M392 108H532" />{[406, 415, 424].map(x => <circle class="art-fill" cx={x} cy="93" r="3" />)}<rect class="art-line" x="436" y="87" width="84" height="12" rx="6" />
+{PAGE.map(([x, y, w, h]) => <rect class="art-line art-line--dash" x={x} y={y} width={w} height={h} rx="6" />)}
+<g class="art-in" style={at(.3)}><rect class="art-paper" x="404" y="124" width="116" height="76" rx="6" /><rect class="art-fill--ink" x="414" y="138" width="78" height="8" rx="2" /><rect class="art-fill" x="414" y="153" width="60" height="5" rx="2" /><rect class="art-fill--lit" x="414" y="172" width="38" height="16" rx="5" /></g>
+<g class="art-in" style={at(.56)}><rect class="art-paper" x="404" y="210" width="116" height="72" rx="6" /><path class="art-line" d="M404 270l32-28 24 20 20-14 40 26" /><circle class="art-line" cx="494" cy="230" r="7" /></g>
+<g class="art-in" style={at(.82)}>{[0, 1].map(k => <g><rect class="art-paper" x={404 + k * 61} y="292" width="55" height="84" rx="6" /><rect class="art-fill" x={412 + k * 61} y="302" width="39" height="28" rx="4" /><rect class="art-fill" x={412 + k * 61} y="340" width="32" height="5" rx="2" /><rect class="art-fill" x={412 + k * 61} y="351" width="24" height="5" rx="2" /></g>)}</g>
+</g>}
+{step === 5 && <g>
+<rect class="art-paper" x="40" y="28" width="248" height="164" rx="10" /><path class="art-line" d="M40 52H288M136 192L128 218H200L192 192M112 218H216" />{[54, 63, 72].map(x => <circle class="art-fill" cx={x} cy="40" r="3" />)}
+<rect class="art-fill--ink" x="58" y="72" width="104" height="9" rx="3" /><rect class="art-fill" x="58" y="89" width="84" height="5" rx="2" /><rect class="art-fill--lit" x="58" y="106" width="44" height="18" rx="6" /><rect class="art-line" x="186" y="68" width="86" height="60" rx="6" /><path class="art-line" d="M186 120l24-20 18 14 14-10 30 22" />{[0, 1, 2].map(k => <rect class="art-line" x={58 + k * 73} y="142" width="68" height="36" rx="6" />)}
+<rect class="art-paper" x="320" y="48" width="112" height="152" rx="10" /><rect class="art-fill--ink" x="334" y="70" width="70" height="8" rx="3" /><rect class="art-fill" x="334" y="85" width="54" height="5" rx="2" /><rect class="art-fill--lit" x="334" y="98" width="34" height="14" rx="5" /><rect class="art-line" x="334" y="122" width="84" height="30" rx="6" /><rect class="art-line" x="334" y="158" width="84" height="30" rx="6" /><circle class="art-fill" cx="376" cy="58" r="2" />
+<rect class="art-paper" x="460" y="72" width="68" height="132" rx="12" /><path class="art-line" d="M484 82H504" /><rect class="art-fill--ink" x="470" y="96" width="42" height="7" rx="2" /><rect class="art-fill" x="470" y="109" width="32" height="5" rx="2" /><rect class="art-fill--lit" x="470" y="121" width="48" height="13" rx="5" /><rect class="art-line" x="470" y="142" width="48" height="24" rx="5" /><rect class="art-line" x="470" y="172" width="48" height="22" rx="5" />
+{[[164, 218], [376, 200], [494, 204]].map(([x, y], i) => <g><path class="art-line" d={bus(x!, y!, 280, 268, 243)} /><path class="art-pulse" style={at(.1 + i * .08, .12)} pathLength="1" d={bus(x!, y!, 280, 268, 243)} /></g>)}
+<g class="art-scan"><rect class="art-beam" x="-26" y="20" width="26" height="194" /><path class="art-line art-line--ink" d="M0 16V218" /></g>
+<rect class="art-paper art-paper--ink" x="40" y="268" width="488" height="124" rx="12" />
+{CHECKS.map((c, i) => <g><rect class="art-line" x={c.x} y={c.y - 12} width="18" height="18" rx="5" /><g class="art-in" style={at(c.at)}><rect class="art-fill--ink" x={c.x} y={c.y - 12} width="18" height="18" rx="5" /><path class="art-tick" d={`M${c.x + 5} ${c.y - 3}l3 3 6-6`} /></g><text class="art-text art-text--ink" x={c.x + 30} y={c.y + 2}>{c.name}</text><rect class="art-fill" x={c.x + 144} y={c.y - 5} width="60" height="4" rx="2" /><path class="art-draw" style={at(c.at - .06, .1)} pathLength="1" d={`M${c.x + 145} ${c.y - 3}h${[56, 58, 58, 54][i]}`} /></g>)}
+<path class="art-draw" style={at(.78, .04)} pathLength="1" d="M280 392V408" /><g class="art-in" style={at(.82)}><rect class="art-fill--lit" x="222" y="408" width="116" height="38" rx="12" /><text class="art-text art-text--ink" text-anchor="middle" x="280" y="432">Live</text></g>
+</g>}
+{step === 6 && <g>
+<path class="art-line" d={LOOP} /><path class="art-pulse art-pulse--loop" pathLength="1" d={LOOP} />
+<rect class="art-paper art-paper--ink" x="166" y="130" width="228" height="176" rx="12" /><path class="art-line" d="M166 156H394" />{[180, 189, 198].map(x => <circle class="art-fill" cx={x} cy="143" r="3" />)}<rect class="art-line" x="212" y="137" width="120" height="12" rx="6" />
+{[190, 218, 246].map(y => <path class="art-line art-line--faint" d={`M184 ${y}H376`} />)}<path class="art-line" d="M184 282H376" />
+{BARS.map((h, i) => <g><rect class="art-line art-line--dash" x={196 + i * 45} y={282 - h} width="30" height={h} rx="4" /><rect class={i === 3 ? 'art-fill--lit art-rise' : 'art-fill art-rise'} style={at(.06 + i * .22, .08)} x={196 + i * 45} y={282 - h} width="30" height={h} rx="4" /></g>)}
+<path class="art-draw" style={at(.06, .76)} pathLength="1" d="M211 240L256 226L301 210L346 190" />{BARS.map((h, i) => <circle class="art-paper art-paper--ink art-in" style={at(.08 + i * .22)} cx={211 + i * 45} cy={[240, 226, 210, 190][i]} r="4" />)}
+{STOPS.map((s, i) => <g class="art-node" style={`${at(s.at, .02)};--hold:${i === 3 ? 1 : .25}`}><rect class="art-paper" x={s.x - 28} y={s.y - 28} width="56" height="56" rx="12" /><rect class="art-fill--lit art-lit" x={s.x - 28} y={s.y - 28} width="56" height="56" rx="12" />
+{i === 0 && <path class="art-line" d="M266 78V68M276 78V58M286 78V64M296 78V52" />}{i === 1 && <g><circle class="art-line" cx="476" cy="210" r="7" /><path class="art-line" d="M462 234c0-18 28-18 28 0" /></g>}{i === 2 && <path class="art-line" d="M266 400l2-8 20-20 6 6-20 20ZM284 376l6 6" />}{i === 3 && <path class="art-line" d="M74 219l7 7 13-15" />}
+<text class="art-text art-text--halo" text-anchor="middle" x={s.x} y={i === 0 ? 116 : s.y + 48}>{s.name}</text></g>)}
+</g>}
+</svg>
+</Art>

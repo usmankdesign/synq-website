@@ -5,11 +5,13 @@
  *   dots     dot field that starts once in view (#dots)
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
- *   counts   count-up stats (#cst3)
+ *   counts   stat cards count up ([data-count-up])
+ *   strip    80/20 strip fill and figures (.split)
  *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
+import { countUp } from '../lib/count-up';
 
 const RM = reducedMotion();
 const fine = finePointer();
@@ -23,27 +25,32 @@ $$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
   const reel = byId('reel'), bars = byId('rbars'), cap = byId('rcap'), pp = byId('rpp');
   if (reel && bars && cap && pp) {
     const figs = $$('figure', reel);
-    const CAP = [['Art direction', 'Leadership portrait'], ['Product launch', 'Consumer tech'], ['Product UI', 'Consumer app'], ['Website', 'Startup team'], ['Campaign', 'Outdoor brand']];
     const DUR = 5200;
     let cur = 0, t0 = performance.now(), elapsed = 0, paused = RM;
     figs.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show visual ' + (i + 1));
+      b.setAttribute('aria-label', 'Show ' + (figs[i]?.dataset.title ?? 'slide ' + (i + 1)));
       b.innerHTML = '<i></i>';
       b.addEventListener('click', () => go(i));
       bars.appendChild(b);
     });
     const bs = [...bars.children] as HTMLElement[];
     const fill = (b: HTMLElement) => $('i', b);
+    // a hidden slide's picture is not downloaded, so each slide is shown one step before its turn
+    const load = (i: number) => { const f = figs[i]; if (f?.hidden) { f.hidden = false; void f.offsetWidth; } };
     function go(i: number): void {
       figs[cur]?.classList.remove('is-active');
       bs[cur]?.style.removeProperty('--p');
       fill(bs[cur]!)?.style.removeProperty('--p');
       cur = (i + figs.length) % figs.length;
+      load(cur);
       figs[cur]?.classList.add('is-active');
-      const [title, sub] = CAP[cur] ?? ['', ''];
-      cap!.innerHTML = '<b>' + title + '</b>' + sub;
+      load((cur + 1) % figs.length);
+      const { title = '', sub = '' } = figs[cur]?.dataset ?? {};
+      const name = document.createElement('b');
+      name.textContent = title;
+      cap!.replaceChildren(name, sub);
       elapsed = 0;
       bs.forEach((b, k) => fill(b)?.style.setProperty('--p', k < cur ? '100%' : '0%'));
     }
@@ -135,25 +142,16 @@ if (!RM) {
   }
 }
 
-// count-up stats
+// stat cards
+$$('[data-count-up]').forEach(e => countUp(e));
+
+// AI and team strip: fills from the left while the figures count up, once it is on screen
 {
-  const w = byId('cst3');
-  if (w && !RM) {
-    const nums = $$('.n3', w);
-    const io = new IntersectionObserver(e => {
-      if (!e[0]?.isIntersecting) return;
-      io.disconnect();
-      nums.forEach(n => {
-        const to = Number(n.dataset.to), pre = n.dataset.pre || '', suf = n.dataset.suf || '', t0 = performance.now(), d = 1600;
-        const f = (t: number) => {
-          const k = Math.min(1, (t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 4)));
-          n.textContent = pre + v + suf;
-          if (k < 1) requestAnimationFrame(f);
-        };
-        requestAnimationFrame(f);
-      });
-    }, { threshold: .5 });
-    io.observe(w);
+  const w = $('.split');
+  const bar = w && $('.bar', w);
+  if (w && bar && !RM) {
+    w.classList.add('is-waiting');
+    countUp(w, () => w.classList.remove('is-waiting'));
   }
 }
 
@@ -197,7 +195,7 @@ if (!RM) {
   if (w) {
     const cards = $$('.hc', w);
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const fit = () => { const W = w.clientWidth, g = 12; w.style.setProperty('--pw', Math.max(300, (W - 2 * g) * 2.3 / 4.3) + 'px'); };
+    const fit = () => { const W = w.clientWidth, g = parseFloat(getComputedStyle(w).columnGap) || 0; w.style.setProperty('--pw', Math.max(300, (W - 2 * g) * 2.3 / 4.3) + 'px'); };
     fit(); addEventListener('resize', fit);
     const set = (x: HTMLElement | null) => cards.forEach(c => c.classList.toggle('is-active', c === x));
     cards.forEach(c => {

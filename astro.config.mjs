@@ -3,17 +3,18 @@
 //   1. copies img/ and llms.txt, and writes resized photos with srcset, sizes, lazy loading and fetch priority
 //      from src/data/image-plan.json (measured by tools/image_plan.py);
 //   2. writes sitemap.xml from the built pages;
-//   3. production (default): rewrites internal links to clean URLs (/work, /#faq), as Cloudflare serves them;
-//      SITE_TARGET=artifact: keeps work.html links and makes asset paths relative, for the Claude artifact.
+//   3. production (default): rewrites internal links to clean URLs (/projects, /#faq), as Cloudflare serves them;
+//      SITE_TARGET=artifact: keeps projects.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { loadFonts } from './tools/fonts.mjs';
 
 const SITE = 'https://synq.design';
 const ARTIFACT = process.env.SITE_TARGET === 'artifact';
-const STEPS = [160, 320, 480, 640, 800, 1024, 1280, 1600];      // srcset candidates below each photo's own width
+const STEPS = [160, 320, 480, 640, 800, 1024, 1280, 1600, 2048];      // srcset candidates below each photo's own width
 const TIERS = [[390, 390], [768, 768], [1024, 1024], [1440, 1440]];
 
 const synq = () => ({
@@ -33,15 +34,19 @@ const synq = () => ({
         if (variants.has(src)) return variants.get(src);
         const file = join(out, src);
         const { width: w, height: h } = await sharp(file).metadata();
-        const name = src.replace(/^img\//, '').replace(/\.webp$/, '');
+        // the content hash is in the name: img/w is cached for a year, so a changed photo needs a new address
+        const name = src.replace(/^img\//, '').replace(/\.webp$/, '') + '-' + createHash('sha1').update(readFileSync(file)).update('q88').digest('hex').slice(0, 8);
         mkdirSync(join(out, 'img/w'), { recursive: true });
         const set = [];
-        for (const s of STEPS.filter(s => s < w * .9)) {
+        const steps = STEPS.filter(s => s < w * .9);
+        await Promise.all(steps.map(async s => {
           const v = `img/w/${name}-${s}.webp`;
-          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 78 }).toFile(join(out, v));
-          set.push(`${v} ${s}w`);
-        }
-        set.push(`${src} ${w}w`);
+          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 88, smartSubsample: true }).toFile(join(out, v));
+        }));
+        for (const s of steps) set.push(`img/w/${name}-${s}.webp ${s}w`);
+        const full = `img/w/${name}-${w}.webp`;
+        cpSync(file, join(out, full));
+        set.push(`${full} ${w}w`);
         const r = { w, h, srcset: set.join(', ') };
         variants.set(src, r);
         return r;
@@ -71,8 +76,20 @@ const synq = () => ({
           }
           result += html.slice(last, m.index) + tag; last = m.index + m[0].length;
         }
-        writeFileSync(join(out, f), result + html.slice(last));
+        let page = result + html.slice(last);
+        // a preloaded photo must name the same candidates as its <img>, or the browser downloads it twice
+        for (const m of page.matchAll(/<link rel="preload" as="image" href="(img\/[^"]+\.webp)"/g)) {
+          const row = rows.find(r => r.src === m[1]);
+          if (row) page = page.replace(m[0], `${m[0]} imagesrcset="${(await variantsFor(m[1])).srcset}" imagesizes="${sizesFor(row.width)}"`);
+        }
+        writeFileSync(join(out, f), page);
       }
+
+      // share pictures of the case studies: the cover, cut to 1200 x 630
+      const studies = JSON.parse(readFileSync(join(root, 'src/data/case-studies.json'), 'utf8'));
+      mkdirSync(join(out, 'img/share'), { recursive: true });
+      await Promise.all((Array.isArray(studies) ? studies : studies.studies ?? Object.values(studies)).filter(s => s.cover).map(s =>
+        sharp(join(root, s.cover.src)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(out, `img/share/${s.slug.split('/').pop()}.jpg`))));
 
       // 2. sitemap
       // lastmod is the page's own dateModified (JSON-LD), so it only changes when the content does; pages without one leave it out.
@@ -83,14 +100,18 @@ const synq = () => ({
 
       // 3. links and asset paths
       const names = pages.map(f => f.replace(/\.html$/, ''));
+      const hashOf = p => createHash('sha1').update(readFileSync(join(out, p))).digest('hex').slice(0, 8);
       for (const f of pages) {
         let html = readFileSync(join(out, f), 'utf8');
         if (ARTIFACT) html = html.replace(/(["(])\/assets\//g, '$1assets/')
           .replace(/href="\/([a-z0-9/-]*)(#[^"]*)?"/g, (all, n, hash = '') => (n === '' || names.includes(n)) ? `href="${n || 'index'}.html${hash}"` : all);
         else html = html.replace(/href="([a-z0-9/-]+)\.html(#[^"]*)?"/g, (all, n, hash = '') =>
-          names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all);
-        // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact
-        const depth = f.split('/').length - 1;
+          names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all)
+          // logos and drawings keep their file names, so the address carries the content's hash: a browser never shows an old one with new CSS
+          .replace(/\bsrc="(img\/[^"?]+\.svg)"/g, (all, p) => `src="${p}?v=${hashOf(p)}"`);
+        if (!ARTIFACT) html = html.replace(/<meta name="claude:search"[^>]*>\n?/g, '');   // only the Claude copy uses it
+        // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact. The 404 page answers at any depth.
+        const depth = f.split('/').length - 1 || (f === '404.html' && !ARTIFACT ? 1 : 0);
         if (depth) {
           const base = ARTIFACT ? '../'.repeat(depth) : '/';
           html = html.replace(/\b(src|href)="(?![a-z]+:|[#/]|\.\.\/)([^"]+)"/g, (all, a, p) => `${a}="${base}${p}"`)

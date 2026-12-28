@@ -1,11 +1,13 @@
 # SectionHead
 The block that opens a section: optional eyebrow, a heading and an optional lede or action.
 
-**Layouts** `.section-head--split` (heading over 7 columns left, lede over 4 columns right; stacks under 900px), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
+**Layouts** `.section-head--split` (heading over 8 columns left, lede over 4 columns right; stacks from 1200px down), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
-**Tokens** `--section-head-gap` (space below, 36 to 56px), `--section-head-lede-width`, `--text-heading-2-*`.
+**Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
+
+**Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.
 
 **Do** keep the first line a claim and the grey second line its consequence. **Don't** add a third line or put the lede above the heading.
 

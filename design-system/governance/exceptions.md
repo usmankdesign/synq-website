@@ -2,6 +2,141 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.34.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page: header gaps of "Step by step" and "How we work inside", six-column step panels with smaller drawings, layers list centred on its drawing, "What we believe" in two lines | Usman's requests, 2026-12-28 | Process page |
+| Process page: 128px between white sections instead of 192 | Usman, 2026-12-28 | Process page |
+| Favicon in yellow with a dark gold "S" | Usman's file, 2026-12-28 | None on the pages |
+
+## 9.33.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page hero drawing in two staggered rows, one label at a time | Usman's request, 2026-12-28 | Process page hero |
+| The hero drawing on a grey panel under the text and buttons, instead of on white above them | Usman's request, 2026-12-28 | Process page hero |
+| Step drawings one column smaller (5 of 12), drawn by the scroll and without a pause button | Usman's request, 2026-12-28 | Process page steps |
+
+## 9.32.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page redone: hero, beliefs, still picture beside scrolling steps, outline drawings, icons, "Keep exploring", more space between sections | Usman's requests, 2026-12-28 | Whole page |
+| Page titles in two nearly equal lines, except the homepage; shorter wording on Work, Services, Contact and case studies | Usman, 2026-12-28 | Header of every inner page |
+| Pills on white are light grey | Usman, 2026-12-28 | "You get" on the Process page; the others already were |
+| New favicon and home screen icon | Usman, 2026-12-28 | None on the pages |
+| The rows in "Keep exploring" are links without an underline, with an arrow at the end of the row | They are navigation items, like menus, and the whole row is the target | Process page |
+
+## 9.31.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Client photos in the homepage numbers card are 32px on phones, so the "+" stays round | Phone check after Usman's comparison table report, 2026-12-29 | Home, 480px and narrower |
+| Comparison table on phones: panel on its column, icons above text, swipe lands on a column | Usman: "on mobile why its looking like this? fix it like a pro", 2026-12-29 | Home, 1000px and narrower |
+| "Thirty minutes" in the closing call to action; US spelling (Conversion optimization, inquiry, colors, center) | Launch check Usman asked for, 2026-12-28 | Every page with the closing call to action; footer; Services; privacy; terms; Compound case |
+| Workwize logo icon in Workwize Blue instead of dark blue | Usman, 2026-12-28 | Every Workwize review |
+| Client logos in reviews stand in a rounded tile instead of a circle | Usman, 2026-12-28 | Every review |
+| "Design, engineering and growth partner for AI and tech startups" everywhere; hero pill without a dot; Clutch stars in Clutch's red (the color lives in the logo file, not in a token); white icon tiles under "What it leads to" | Usman, 2026-12-28 | Homepage, About, Work, contact page, footer, Process page |
+| Smaller photo and name in the homepage case cards, logo icons centered in their circles and closer to the name, eight questions on the Process page | Usman, 2026-12-28 | Homepage case cards; every review; Process page |
+| Client logos in their original colors in reviews; the "Trusted by teams at" strip stays one quiet grey | Usman, 2026-12-28 (twice: "I only asked you to use colored logos for reviews") | Reviews, testimonials, case study quotes; trust strip |
+| Reviews show the logo icon in a circle of one size and the company name in our type; team figures as cards; the 80/20 strip fills on scroll and keeps moving; twelve questions on the Process page | Usman, 2026-12-28 | Every review; homepage; Process page |
+| Nexigence AI opens a case study, with a new picture and fifth place on the Work page | Usman, 2026-12-28 | Work page, homepage "Also" line and founder story |
+| Cloudwiise review added | Usman, 2026-12-28 | Review strips on the homepage and services |
+
+## 9.30.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| New page `/process`; the Process menu item opens it instead of the homepage section | Usman's request, 2026-12-28 | Header, footer Studio column, one FAQ answer |
+
+## 9.29.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Work page lists seven projects, three marked "Coming soon"; five earlier cards are gone | Usman's request, 2026-12-28 | Work page grid and filters, the homepage "Also" line |
+| Sid D.'s full review and the Nexigence logo replace a one-line quote and the company name as text | Sent by Usman, 2026-12-28 | Wherever that review shows: homepage, services, contact |
+| AI Penguin has no stage pill or fact; Usman's title changed | Corrections from Usman, 2026-12-28 | Homepage case card and team row, AI Penguin case study, About |
+| The team row shows five people, and the homepage figure "Senior team members" is 5 | Usman, 2026-12-28 | Homepage |
+| The SafeWorks review is gone; five reviews remain | Usman, 2026-12-28: not their client | Review strips on the homepage and services |
+
+## 9.28.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Split section heads: title 8 columns, stacked from 1200px; one services heading reworded | Usman, 28 Dec 2026: two-line headings in the services sections | Homepage and services section heads |
+| Work, Services, FAQ and Contact menu links open pages; the homepage scroll highlight follows only its own sections | Usman, same day | Header on the homepage while scrolling; current item on FAQ and Contact |
+| Case card pills, hero number thumbnails, Sid's photo, "Industry" labels | Usman, same day | Homepage; review strips |
+| Calendar panel narrower, 40px above the calendar | Usman, same day | Book a call page |
+
+## 9.27.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Every text link has the moving 1px underline in black; the browser underline and the grey "Syncs with" links are gone | One link style (Usman, 28 Dec 2026) | Links only: services, FAQ, policies, contact, intro, Webflow to Astro |
+| "See work" and the case study breadcrumb use the same link; "See work" has no arrow | Same | Homepage hero, case studies: those links only |
+
+## 9.26.0 image quality, services icons, reviews
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Full-size project pictures everywhere; two hero slides changed | Usman, 2026-12-28: the image quality went down | Every page with project pictures; homepage hero |
+| No dots in the homepage service lists | Usman asked for it on 2026-12-28 | Homepage, services |
+| Icon tiles on every service and deliverable; project pictures instead of stock; Brand identity first, with an animated case thumbnail | Usman asked for icons on all services as on DesignMe's services page, and for the animated thumbnail, on 2026-12-28 | Services page; footer order of the design links |
+| The other studio's name is gone; reviews say they/them | Usman asked for it on 2026-12-28 | Reviews, ratings and the footer |
+
+## 9.25.0 homepage cases
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Case cards and hero slides: Workwize, AI Penguin, Aliando | Usman asked to remove Compound and set this order | Homepage |
+| Aliando's card shows results where the others show a review | No review from Aliando exists, and none is invented | Homepage |
+| People in the three "How startups work with us" pictures | Usman asked for it | Homepage |
+
+## 9.24.0 card pictures
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Pictures in cards inset 16px, no border | Usman asked for double the padding and no borders on images | Homepage, Work |
+| Four new hero pictures; the Compound testimonial shows the billboard; the hero scrim ends at the numbers card | Usman asked for new hero images; no picture appears twice; captions stay readable on lighter pictures | Homepage |
+| Service pills carry one set of solid icons | Usman sent the reference for the testimonials; the case studies share the same pill | Homepage, case studies |
+| Reviews cut at four lines with "Read more", client logos beside the reviewers | Usman asked for both | Homepage and every page with the review strip |
+| First words in the awards row semibold | Usman asked for it | Homepage |
+
+## 9.23.0 one system for repeated blocks
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Homepage case cards: picture inset 8px on all sides; title and text share one width | Usman asked for both | Homepage |
+| Hero slider shows Compound, AI Penguin, Workwize and Aliando | Usman asked for the real cases | Homepage |
+| Text under section headings 16px, card gaps 16px, head to content 48px, card pictures inset, same line above every numbered list | Usman asked for one system everywhere; siblings differed | Homepage, About, Webflow to Astro, Services, Intro call, case studies |
+
+**Different on purpose** (measured by `tools/consistency.py`, or outside its scope)
+| Where | Why |
+|---|---|
+| Open and closed panels in "How startups work with us" and the stories | They are two states of one card |
+| The two halves of the 80/20 figure; the square inner corners of the joined sync bar | Each is one shape in parts |
+| About's title at display size; the homepage hero | One opening statement each |
+| Reading text in stories and case studies 18px, text under section headings 16px | Long reading and short introductions are different roles |
+| Full-width case rows use the row gap (24 to 40px), not the card gap (16px) | Usman asked for more space between them |
+| Case cards alternate the picture side; legal pages have their own text spacing | Approved layout; long-form text |
+
+## 9.22.0 consistency
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Eyebrow gap and size are the same everywhere | Usman, 2026-12-27: "why the gap between heading and eyebrow is not same?" A fix to the system, with a new check | Case studies, homepage FAQ, and split headings between 901 and 1100px |
+| Light border on every pill | Usman's reference picture, 2026-12-27 | Every page with tags, filters or form choices |
+| Case study title at heading 2, smaller service pills with icons, Workwize color image uncropped in place of swatches | Usman, 2026-12-27 | Case studies |
+| Homepage: case cards without logos and 40px apart, 16px reviews, rewritten services, still team row with the real team, new pictures in "How startups work with us" | Usman, 2026-12-27 | Homepage |
+| Work page at `/projects`, cards without logos | Usman, 2026-12-27 | Work page and "More work" |
+
+## 9.21.0 homepage content
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Services back to the layout approved before 9.20.0, with six services | Usman, 2026-12-27: "I only meant to use the services not their layout" | Homepage, services section |
+| Full reviews with portraits; real project pictures and facts in the case cards, testimonials and "How startups work with us" | Usman asked for actual reviews, client photos and case images on 2026-12-27 | Homepage; portraits also on Contact, Services and the case studies |
+| Testimonial cards are 640px tall on every desktop width, and their quote is body size at 1200px and below | Full reviews need the room | Homepage, testimonials |
+| Below 900px a service's text keeps clear of the plus button | The longer summaries ran under it | Homepage, services |
+
+## 9.20.0 homepage cases and services
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Case cards: dates at the top right, the client's review instead of the number strip | Usman asked for it on 2026-12-27, with a reference picture | Homepage, three case cards |
+| Services: six numbered rows with one image each instead of four rows with three images; the first row is open on load | Usman asked for the same services as DesignMe's homepage on 2026-12-27; wording, images and styling are Synq's own | Homepage, services section and everything below it moves |
+
+## 9.19.0 buttons
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Buttons lose the yellow dot and get a border, a soft fill and a top highlight, so each is 16px narrower | Usman asked for this style on 2026-12-27, with a reference picture | Every page, buttons only |
+
 ## 9.18.0 font
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -164,7 +299,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Contact carousel, services strip and Compound quote show real reviews with initials | Same | Contact, services, Compound: cards only |
 | Compound facts lose "Series X" and "00 to 00 employees" | Placeholders | Compound: two fewer rows |
 | Team cards without a confirmed name show the role; Usman's card uses the real portrait | Placeholders | Homepage and About: team reel |
-| Footer addresses replaced by what happens in each place; the Clutch rating is credited to Outcraft | Placeholder addresses; the rating is Outcraft's | Footer, every page |
+| Footer addresses replaced by what happens in each place; the Clutch rating is credited to our founder's projects | Placeholder addresses | Footer, every page |
 
 ## 9.10.0 additions
 | Change | Reason | Screenshot diff |
@@ -175,9 +310,9 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | The Service component is the same row as a system component. Move the homepage list onto `<Service>` the next time that section changes (it also has a cursor-following image the component does not), with a screenshot diff |
+| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-No placeholder names, reviews or addresses remain. Still to confirm with Usman: names and portraits of the team (the photos beside the roles are stock), a quote from Spintr, Compound's stage, size and dates, and the homepage figures (6, 150+, $500M+).
+No placeholder names, reviews or addresses remain. Still to confirm with Usman: the full review from Wemade, and Compound's stage, size and dates.

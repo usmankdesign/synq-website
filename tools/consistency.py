@@ -1,0 +1,188 @@
+"""Check that every repeated thing on the site is the same everywhere, as the browser really renders it.
+
+The lint proves each value is a token; it cannot see that two sibling cards use different ones. This opens every page at
+five widths and compares:
+  siblings   every group of repeated blocks (cards, list items, articles): type, padding, margins, corners and gaps match
+  columns    in a card, the title and the text under it have one width, and that width is the same in every sibling card
+  pictures   a picture inside a card is inset by --card-media-inset on every side it touches, with --card-radius-inset corners
+  heads      every section title is heading-2, its lede is body text, and the content starts --space-content-gap below
+             (--space-content-gap-lg after <SectionHead gap="lg">)
+  titles     the space under a heading: --space-heading-gap from heading-4 up, --space-title-gap in cards below that
+  sections   the same left and right edges, and section padding is 0 or --space-section
+             (--section-space-continue above <Section space="continue">)
+  links      every text link has the one link style: 1px moving underline, --color-link, no browser underline
+  avatars    a client photo fills its frame
+  grids      cards in a grid are --space-card-gap apart
+Deliberate differences are listed in ON_PURPOSE with the reason, and in design-system/governance/exceptions.md.
+usage: python3 tools/consistency.py [site_dir]        (default: dist)"""
+import os, sys
+from concurrent.futures import ProcessPoolExecutor
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rhythm import WIDTHS, pages
+from serve import local_only, serve
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
+
+# (kind, text that the finding contains, reason)
+ON_PURPOSE = [
+    ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
+    ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
+    ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),
+    ('siblings', '.sync-track', 'the joined bar has square inner corners by design'),
+    ('siblings', '.prose', 'long-form text: the first heading has no space above it'),
+]
+
+JS = r"""() => {
+  const out = [], box = e => e.getBoundingClientRect(), css = getComputedStyle, near = (a, b, t = 1) => Math.abs(a - b) <= t;
+  const probe = document.createElement('div'); probe.style.position = 'absolute'; document.body.append(probe);
+  const px = v => { probe.style.height = v; return box(probe).height; };
+  const T = { inset: px('var(--card-media-inset)'), cardGap: px('var(--space-card-gap)'), radius: px('var(--card-radius-inset)'), content: px('var(--space-content-gap)'), contentLg: px('var(--space-content-gap-lg)'), section: px('var(--space-section)'), sectionContinue: px('var(--section-space-continue)'),
+    heading: px('var(--space-heading-gap)'), title: px('var(--space-title-gap)'), h2: px('var(--text-heading-2-size)'), h4: px('var(--text-heading-4-size)'), h5: px('var(--text-heading-5-size)'), body: px('var(--text-body-size)') };
+  probe.remove();
+  const shown = e => e.checkVisibility() && box(e).width > 1 && box(e).height > 1;
+  const name = e => e.tagName.toLowerCase() + [...e.classList].filter(c => !/^(is-|reveal$)/.test(c)).map(c => '.' + c).join('');
+  const text = e => e.textContent.trim().replace(/\s+/g, ' ').slice(0, 32);
+  const add = (kind, where, what) => out.push([kind, where, what]);
+  const main = document.querySelector('main');
+  let measured = 0;
+
+  // siblings and columns
+  const PROPS = ['fontSize', 'lineHeight', 'letterSpacing', 'fontWeight', 'textWrap', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'marginBottom', 'borderTopLeftRadius', 'maxWidth', 'columnGap', 'rowGap', 'textAlign'];
+  const steps = (e, root) => { const p = []; for (let x = e; x !== root; x = x.parentElement) p.unshift(x.tagName.toLowerCase() + (x.classList[0] && !/^(is-|reveal$)/.test(x.classList[0]) ? '.' + x.classList[0] : '')); return p.join(' > '); };
+  for (const parent of main.querySelectorAll('*')) {
+    const groups = {};
+    for (const c of parent.children) if (/^(LI|ARTICLE|FIGURE|DIV)$/.test(c.tagName) && shown(c)) (groups[c.tagName + '.' + (c.classList[0] || '')] ??= []).push(c);
+    for (const [k, all] of Object.entries(groups)) {
+      if (all.length < 2 || k === 'DIV.' && !all[0].children.length) continue;
+      const seen = {};
+      all.forEach((item, i) => {
+        const own = {};
+        for (const d of [item, ...item.querySelectorAll('*')]) {
+          if (!shown(d) || d.closest('svg')) continue;
+          const key = steps(d, item); if (own[key]) continue; own[key] = 1; measured++;
+          const s = css(d);
+          for (const p of PROPS) {
+            // the first and last item of a list may drop the space towards the edge
+            if (d === item && /padding|marginBottom/.test(p) && (i === 0 || i === all.length - 1) && !item.matches('.card')) continue;
+            if (d === item && /font|lineHeight|letter/.test(p)) continue;              // a wrapper's own type shows only through its children
+            (seen[key + ' ' + p] ??= new Set()).add(s[p]);
+          }
+        }
+      });
+      for (const [what, v] of Object.entries(seen)) if (v.size > 1) add('siblings', name(parent) + ' > ' + k.toLowerCase(), what + ': ' + [...v].join(' / '));
+    }
+  }
+  const cards = [...main.querySelectorAll('.card, .project-card')].filter(shown);
+  const columns = new Map();
+  for (const c of cards) {
+    const h = [...c.querySelectorAll('h2, h3, h4')].find(shown); if (!h) continue;
+    const p = h.nextElementSibling; if (!p || !p.matches('p') || !shown(p) || box(p).top < box(h).bottom - 1) continue;
+    measured++;
+    const lines = Math.round(box(h).height / parseFloat(css(h).lineHeight));
+    if (lines > 1 && !near(box(h).width, box(p).width)) add('columns', name(c), `"${text(h)}" is ${Math.round(box(h).width)}px wide, its text ${Math.round(box(p).width)}px`);
+    const key = c.parentElement; if (!columns.has(key)) columns.set(key, []); if (!c.matches('.hc, .sty')) columns.get(key).push([c, box(p).width]);
+  }
+  for (const [k, v] of columns) { const w = v.map(x => x[1]); if (w.length && Math.max(...w) - Math.min(...w) > 1) add('columns', name(k), 'text widths differ between cards: ' + w.map(Math.round).join(' / ')); }
+
+  // pictures in cards: found by size, so a new card cannot skip it
+  for (const c of cards) {
+    if (c.matches('.hc:not(.is-active), .sty:not(.is-active)') && innerWidth > 900) continue;     // a closed panel is all picture
+    const img = [...c.querySelectorAll('img')].find(i => shown(i) && box(i).width > 160); if (!img) continue;
+    let f = img; while (f.parentElement !== c && (parseFloat(css(f).borderTopLeftRadius) === 0)) f = f.parentElement;
+    const a = box(c), b = box(f), sides = { left: b.left - a.left, top: b.top - a.top, right: a.right - b.right, bottom: a.bottom - b.bottom };
+    measured++;
+    const off = Object.entries(sides).filter(([, v]) => v < 40 && !near(v, T.inset));
+    if (off.length) add('pictures', name(c), off.map(([k, v]) => `${k} ${Math.round(v)}px`).join(', ') + ` (want ${T.inset})`);
+    const want = T.radius;
+    if (!near(parseFloat(css(f).borderTopLeftRadius), want)) add('pictures', name(c), `corner ${css(f).borderTopLeftRadius} (want ${want}px)`);
+  }
+
+  // section heads
+  for (const h of main.querySelectorAll('.section-head')) {
+    if (!shown(h)) continue; measured++;
+    const t = h.querySelector('h2'), p = h.querySelector(':scope > p:not(.eyebrow)'), where = `"${text(t || h)}"`;
+    if (p && parseFloat(css(p).fontSize) !== T.body) add('heads', where, `lede is ${css(p).fontSize} (want ${T.body}px)`);
+    let n = h; while (n && !n.nextElementSibling && !n.matches('section')) n = n.parentElement; n = n && !n.matches('section') && n.nextElementSibling;
+    if (n && shown(n)) { const g = box(n).top - box(h).bottom, want = h.classList.contains('section-head--gap-lg') ? T.contentLg : T.content; if (!near(g, want)) add('heads', where, `content starts ${Math.round(g)}px below (want ${want})`); }
+  }
+  for (const t of main.querySelectorAll('.section-title')) if (shown(t)) {
+    measured++; const s = parseFloat(css(t).fontSize); if (!near(s, T.h2, .1) && !t.closest('.mw')) add('heads', `"${text(t)}"`, `title is ${s}px (want ${T.h2})`);
+    const n = t.nextElementSibling; if (n && n.matches('p') && shown(n) && parseFloat(css(n).fontSize) !== T.body) add('heads', `"${text(t)}"`, `lede is ${css(n).fontSize} (want ${T.body}px)`);
+  }
+
+  // the space under headings
+  for (const h of main.querySelectorAll('h1, h2, h3, h4')) {
+    const p = h.nextElementSibling; if (!shown(h) || !p || !p.matches('p') || !shown(p) || h.closest('.prose')) continue;
+    const g = box(p).top - box(h).bottom; if (g < 0 || box(p).left > box(h).right) continue;
+    measured++; const s = parseFloat(css(h).fontSize), small = s <= T.h5 + .1, want = small ? T.title : T.heading;
+    if (!h.closest('.section-head--split, .row-list') && !near(g, want)) add('titles', `"${text(h)}"`, `${Math.round(g)}px to the text (want ${want})`);
+  }
+
+  // sections: edges and padding
+  const edges = {};
+  for (const s of main.querySelectorAll('section')) {
+    if (!shown(s) || s.matches('.page-header, .hero, .cta, .faq-section')) continue; measured++;
+    for (const side of ['paddingTop', 'paddingBottom']) { const v = parseFloat(css(s)[side]), want = side === 'paddingTop' && s.matches('.section--continue') ? T.sectionContinue : T.section; if (v && !near(v, want)) add('sections', name(s), `${side} ${v}px (want 0 or ${want})`); }
+  }
+  for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
+  if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
+
+  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row)
+  const linkColor = (() => { const a = document.createElement('a'); a.className = 'link'; main.append(a); const c = css(a).color; a.remove(); return c; })();
+  for (const a of main.querySelectorAll('a')) {
+    if (!a.textContent.trim() || a.matches('.button, .avail, .link-row, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc')) continue; measured++;
+    const s = css(a), wrong = [];
+    if (!s.backgroundImage.startsWith('linear-gradient') || s.backgroundSize !== '100% 1px') wrong.push('no moving underline');
+    if (s.textDecorationLine !== 'none') wrong.push('browser underline');
+    if (s.color !== linkColor) wrong.push(`colour ${s.color} (want ${linkColor})`);
+    if (wrong.length) add('links', `"${text(a)}"`, wrong.join(', '));
+  }
+
+  // a client photo fills its avatar
+  for (const i of main.querySelectorAll('.avatar img')) {
+    if (!shown(i)) continue; measured++;
+    const a = box(i), b = box(i.parentElement);
+    if (!near(a.width, b.width) || !near(a.height, b.height)) add('avatars', name(i.parentElement), `photo ${Math.round(a.width)}x${Math.round(a.height)} in a ${Math.round(b.width)}x${Math.round(b.height)} frame`);
+  }
+
+  // grids of cards
+  for (const g of new Set(cards.map(c => c.parentElement))) {
+    const kids = [...g.children].filter(e => shown(e) && e.matches('.card, .project-card')); if (kids.length < 2 || !/flex|grid/.test(css(g).display)) continue; measured++;
+    const row = kids[1], a = box(kids[0]), b = box(row), gap = b.left >= a.right - 1 ? b.left - a.right : b.top - a.bottom;
+    if (g.matches('.cases')) continue;                                                            // full-width rows use --space-row-gap
+    if (!near(gap, T.cardGap) && gap > 0) add('grids', name(g), `cards are ${Math.round(gap)}px apart (want ${T.cardGap})`);
+  }
+  return { out, measured };
+}"""
+
+
+def measure(job):
+    base, w, names = job; rows, n = [], 0
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_context(viewport={'width': w, 'height': 900}, reduced_motion='reduce').new_page()
+        pg.route('**/*', local_only)
+        for page in names:
+            pg.goto(f'{base}/{page}', wait_until='load')
+            pg.add_style_tag(content='.reveal{transform:none!important}')
+            r = pg.evaluate(JS); n += r['measured']
+            rows += [(page, w, *x) for x in r['out']]
+        b.close()
+    return rows, n
+
+
+if __name__ == '__main__':
+    bad, purpose, seen = {}, set(), 0
+    with serve(SITE) as base, ProcessPoolExecutor(3) as pool:
+        names = sorted(pages(SITE))
+        for rows, n in pool.map(measure, [(base, w, names) for w in WIDTHS]):
+            seen += n
+            for page, w, kind, where, what in rows:
+                why = next((r for k, t, r in ON_PURPOSE if k == kind and t in where), None)
+                if why: purpose.add((kind, where.split(' > ')[0], why)); continue
+                bad.setdefault((kind, where, page), []).append((w, what))
+    for (kind, where, page), rows in sorted(bad.items()):
+        print(f'{kind:9} {page:26} {where}'); [print(f'            {w}px: {what}') for w, what in rows[:6]]
+    print(f'consistency: {seen} things measured, {len(bad)} problems, {len(purpose)} differences on purpose')
+    sys.exit(1 if bad else 0)

@@ -232,6 +232,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--space-48-80` | `clamp(48px,38.8563px + 2.8572vw,80px)` |
 | `--space-64-96` | `clamp(64px,54.8563px + 2.8572vw,96px)` |
 | `--space-offscreen` | `-9999px` |
+| `--space-row-gap` | `var(--space-24-40)` |
 
 ### Size: controls and icons to 120px, layout from 240px in steps of 80
 
@@ -299,7 +300,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--focus-ring-offset-n4` | `-4px` |
 | `--focus-ring-offset-2` | `2px` |
-| `--underline-offset-4` | `4px` |
 
 ### Shadow: 3 levels
 
@@ -429,8 +429,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--effect-blur-glass` | `blur(12px)` |
 | `--effect-hatch` | `repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8))` |
+| `--effect-hatch-step` | `calc(var(--size-8)*1.4142)` |
 | `--effect-mask-edge-fade` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)` |
 | `--effect-mask-edge-fade-sm` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)` |
+| `--effect-raised-dark` | `linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))` |
+| `--effect-raised-light` | `linear-gradient(180deg,transparent,var(--color-black-a1))` |
 | `--effect-scrim-bottom` | `linear-gradient(180deg,transparent 50%,var(--color-black-a8))` |
 | `--effect-scrim-bottom-lg` | `linear-gradient(180deg,transparent 45%,var(--color-black-a9))` |
 | `--effect-scrim-bottom-sm` | `linear-gradient(180deg,transparent 55%,var(--color-black-a8))` |
@@ -518,14 +521,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--center-max` | `var(--measure-xl)` |
-| `--cluster-gap` | `var(--space-8)` |
 | `--cluster-gap-lg` | `var(--space-12-16)` |
+| `--cluster-gap-md` | `var(--space-8)` |
 | `--flow-space` | `var(--space-16)` |
 | `--row-gap` | `var(--space-12)` |
 | `--section-space` | `var(--space-section)` |
 | `--section-space-compact` | `var(--space-48-80)` |
-| `--stack-gap` | `var(--space-16)` |
+| `--section-space-continue` | `var(--space-24-32)` |
 | `--stack-gap-lg` | `var(--space-16-24)` |
+| `--stack-gap-md` | `var(--space-16)` |
 | `--stack-gap-sm` | `var(--space-8)` |
 | `--stack-gap-xl` | `var(--space-32-48)` |
 | `--switcher-gap` | `var(--space-16-24)` |
@@ -537,6 +541,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--space-card-gap` | `var(--space-12-16)` |
 | `--space-content-gap` | `var(--space-32-48)` |
+| `--space-content-gap-lg` | `var(--space-64-96)` |
 | `--space-eyebrow-gap` | `var(--space-16)` |
 | `--space-grid-column-gap` | `var(--space-16-24)` |
 | `--space-heading-gap` | `var(--space-16-24)` |
@@ -563,8 +568,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--elevation-hairline` | `0 var(--border-width-thin) 0 var(--color-border-default)` |
 | `--elevation-overlay` | `var(--shadow-2)` |
 | `--elevation-raised` | `var(--shadow-1)` |
+| `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
+| `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
 | `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
 | `--ring-control-active` | `inset 0 0 0 1px var(--color-black)` |
+| `--ring-control-inverse` | `inset 0 0 0 1px var(--color-white-a3)` |
 | `--ring-dot` | `0 0 0 1px var(--color-black)` |
 | `--ring-halo` | `0 0 0 4px var(--color-black-a1)` |
 | `--ring-halo-accent` | `0 0 0 4px var(--color-yellow-a3)` |
@@ -623,6 +631,28 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 ## 3. Component
 
 
+### Booking
+
+| Token | Value |
+|---|---|
+| `--booking-inset` | `var(--size-40)` |
+| `--booking-width` | `calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))` |
+
+### Client logo
+
+| Token | Value |
+|---|---|
+| `--client-logo-gap` | `var(--space-4)` |
+| `--client-logo-radius` | `var(--radius-8)` |
+| `--client-logo-size` | `var(--size-24)` |
+
+### Clutch stars
+
+| Token | Value |
+|---|---|
+| `--clutch-stars-height` | `var(--size-16)` |
+| `--clutch-stars-height-sm` | `var(--size-12)` |
+
 ### Qa
 
 | Token | Value |
@@ -633,7 +663,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--qa-answer-width` | `var(--measure-xl)` |
 | `--qa-bg` | `var(--color-surface-muted)` |
 | `--qa-gap` | `var(--space-8)` |
-| `--qa-link-color` | `var(--color-text-primary)` |
 | `--qa-list-indent` | `var(--space-16-24)` |
 | `--qa-padding-x` | `var(--space-16-24)` |
 | `--qa-padding-y` | `var(--space-16-24)` |
@@ -747,10 +776,39 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--service-summary-color` | `var(--color-text-secondary)` |
 | `--service-summary-size` | `var(--text-body-size)` |
 | `--service-summary-width` | `var(--measure-md)` |
-| `--service-syncs-link-color` | `var(--color-text-secondary)` |
 | `--service-toggle-clearance` | `var(--size-56)` |
 | `--service-toggle-hover-bg` | `var(--color-surface-muted)` |
 | `--service-trigger-gap` | `var(--space-16-20)` |
+
+### Icon tile
+
+| Token | Value |
+|---|---|
+| `--icon-tile-active-bg` | `var(--color-surface-inverse)` |
+| `--icon-tile-active-color` | `var(--color-text-inverse)` |
+| `--icon-tile-bg` | `var(--color-surface-muted)` |
+| `--icon-tile-color` | `var(--color-text-primary)` |
+| `--icon-tile-icon-size` | `var(--size-20)` |
+| `--icon-tile-icon-size-sm` | `var(--size-16)` |
+| `--icon-tile-radius` | `var(--radius-12)` |
+| `--icon-tile-radius-sm` | `var(--radius-8)` |
+| `--icon-tile-raised-bg` | `var(--color-surface-raised)` |
+| `--icon-tile-ring` | `var(--ring-control)` |
+| `--icon-tile-size` | `var(--size-40)` |
+| `--icon-tile-size-sm` | `var(--size-32)` |
+
+### Motion clip
+
+| Token | Value |
+|---|---|
+| `--motion-clip-bg` | `var(--color-surface-muted)` |
+| `--motion-clip-button-bg` | `var(--color-surface-raised)` |
+| `--motion-clip-button-color` | `var(--color-text-primary)` |
+| `--motion-clip-button-hover-bg` | `var(--color-surface-muted)` |
+| `--motion-clip-button-size` | `var(--size-40)` |
+| `--motion-clip-icon-size` | `var(--size-16)` |
+| `--motion-clip-inset` | `var(--space-16)` |
+| `--motion-clip-radius` | `var(--radius-surface)` |
 
 ### Review strip
 
@@ -758,7 +816,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--review-strip-bg` | `var(--color-surface-muted)` |
 | `--review-strip-duration` | `var(--motion-loop-marquee-slow)` |
-| `--review-strip-gap` | `var(--space-12)` |
+| `--review-strip-gap` | `var(--space-card-gap)` |
 | `--review-strip-head-space` | `var(--space-16-24)` |
 | `--review-strip-padding-bottom` | `var(--space-24-40)` |
 | `--review-strip-padding-top` | `var(--space-24-32)` |
@@ -771,7 +829,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--review-card-name-size` | `var(--text-heading-6-size)` |
-| `--review-card-quote-size` | `var(--text-lead-size)` |
+| `--review-card-panel-avatar-radius` | `var(--radius-12)` |
+| `--review-card-panel-avatar-size` | `var(--size-48)` |
+| `--review-card-panel-name-size` | `var(--text-lead-size)` |
+| `--review-card-quote-lines` | `4` |
+| `--review-card-quote-size` | `var(--text-body-size)` |
 | `--review-card-width` | `var(--size-320-480)` |
 | `--review-card-width-compact` | `var(--size-320-capped)` |
 
@@ -779,8 +841,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--team-reel-duration` | `var(--motion-loop-marquee-slow)` |
 | `--team-reel-gap` | `var(--space-16-24)` |
+| `--team-reel-inset` | `max(var(--layout-gutter),calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter)))` |
 
 ### Team card
 
@@ -790,6 +852,67 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--team-card-name-size` | `var(--text-heading-6-size)` |
 | `--team-card-radius` | `var(--radius-24)` |
 | `--team-card-width` | `var(--size-240-360)` |
+
+### Art
+
+| Token | Value |
+|---|---|
+| `--art-bg` | `var(--color-surface-muted)` |
+| `--art-box` | `var(--color-border-default)` |
+| `--art-face` | `var(--color-surface-raised)` |
+| `--art-faint` | `var(--color-border-default)` |
+| `--art-halo` | `var(--color-surface-muted)` |
+| `--art-ink` | `var(--color-surface-inverse)` |
+| `--art-lift` | `var(--size-12)` |
+| `--art-line` | `var(--color-ornament-separator)` |
+| `--art-lit` | `var(--color-accent)` |
+| `--art-loop-default` | `var(--motion-loop-drift)` |
+| `--art-loop-long` | `calc(var(--motion-loop-pulse)*6)` |
+| `--art-pulse` | `var(--color-surface-inverse)` |
+| `--art-radius` | `var(--radius-surface)` |
+| `--art-side` | `var(--color-surface-muted)` |
+| `--art-step-scale` | `.875` |
+| `--art-stroke` | `var(--border-width-thin)` |
+| `--art-stroke-glow` | `var(--size-8)` |
+| `--art-stroke-lg` | `var(--border-width-thick)` |
+| `--art-stroke-pulse` | `var(--size-4)` |
+| `--art-text` | `var(--color-text-primary)` |
+| `--art-text-muted` | `var(--color-text-secondary)` |
+| `--art-text-size` | `var(--text-caption-size)` |
+| `--art-text-size-lg` | `var(--text-heading-4-size)` |
+
+### Process step
+
+| Token | Value |
+|---|---|
+| `--process-step-bar` | `var(--color-surface-placeholder)` |
+| `--process-step-bar-current` | `var(--color-surface-inverse)` |
+| `--process-step-bar-height` | `var(--size-2)` |
+| `--process-step-border` | `var(--color-border-default)` |
+| `--process-step-columns` | `var(--size-120) minmax(0,1fr)` |
+| `--process-step-gap` | `var(--space-64-96)` |
+| `--process-step-min-height` | `var(--size-560)` |
+| `--process-step-name-size` | `var(--text-heading-4-size)` |
+
+### Statement
+
+| Token | Value |
+|---|---|
+| `--statement-border` | `var(--color-border-default)` |
+| `--statement-columns` | `var(--size-40) minmax(0,1fr)` |
+| `--statement-from` | `var(--color-text-tertiary)` |
+| `--statement-padding` | `var(--space-24-32)` |
+| `--statement-size` | `var(--text-heading-5-size)` |
+
+### Layer
+
+| Token | Value |
+|---|---|
+| `--layer-bar-color` | `var(--color-accent)` |
+| `--layer-bar-width` | `var(--size-4)` |
+| `--layer-border` | `var(--color-border-inverse-default)` |
+| `--layer-indent` | `var(--space-24)` |
+| `--layer-padding` | `var(--space-20)` |
 
 ### Row list
 
@@ -842,6 +965,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
 
+### Stat card
+
+| Token | Value |
+|---|---|
+| `--stat-card-bg` | `var(--color-surface-inverse-raised)` |
+| `--stat-card-gap` | `var(--space-40-64)` |
+| `--stat-card-text-width` | `var(--measure-xs)` |
+| `--stat-card-value-size` | `var(--text-heading-2-size)` |
+
 ### Line list
 
 | Token | Value |
@@ -855,7 +987,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--button-dot-size` | `var(--size-8)` |
 | `--button-gap` | `var(--space-8)` |
 | `--button-height` | `var(--size-48)` |
 | `--button-height-compact` | `var(--size-40)` |
@@ -877,11 +1008,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tag-height` | `var(--size-32)` |
 | `--tag-height-lg` | `var(--size-40)` |
 | `--tag-height-sm` | `var(--size-24)` |
+| `--tag-icon-color` | `var(--color-text-primary)` |
+| `--tag-icon-size` | `var(--size-16)` |
 | `--tag-list-gap` | `var(--space-8)` |
 | `--tag-padding-x` | `var(--space-8-12)` |
 | `--tag-padding-x-lg` | `var(--space-16)` |
 | `--tag-padding-x-sm` | `var(--space-12)` |
 | `--tag-radius` | `var(--radius-chip)` |
+| `--tag-ring` | `var(--ring-control)` |
 
 ### Badge
 
@@ -891,6 +1025,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--badge-height` | `var(--size-24)` |
 | `--badge-padding-x` | `var(--space-8)` |
 | `--badge-radius` | `var(--radius-badge)` |
+| `--badge-ring` | `var(--ring-control)` |
 
 ### Toggle
 
@@ -908,12 +1043,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--card-media-inset` | `var(--space-16)` |
 | `--card-padding` | `var(--space-24-32)` |
 | `--card-padding-lg` | `var(--space-24-32)` |
 | `--card-padding-sm` | `var(--space-16-24)` |
 | `--card-radius` | `var(--radius-24)` |
-| `--card-radius-inner` | `calc(var(--card-radius) - var(--space-8))` |
-| `--card-radius-inset` | `calc(var(--card-radius) - var(--space-8))` |
+| `--card-radius-inset` | `var(--radius-control)` |
 | `--card-surface` | `var(--color-surface-muted)` |
 
 ### Field
@@ -943,6 +1078,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--accordion-padding-x` | `var(--space-16-24)` |
 | `--accordion-padding-y` | `var(--space-16-20)` |
 | `--accordion-radius` | `var(--radius-surface-sm)` |
+
+### Link
+
+| Token | Value |
+|---|---|
+| `--link-row-border` | `var(--color-border-default)` |
+| `--link-row-name-size` | `var(--text-heading-6-size)` |
+| `--link-row-padding` | `var(--space-16-20)` |
 
 ### Section head
 
@@ -990,6 +1133,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--hero-proof-overlap` | `clamp(64px,45.7141px + 5.7143vw,128px)` |
+| `--hero-scrim` | `linear-gradient(180deg,transparent 25%,var(--color-black-a8) calc(100% - var(--hero-proof-overlap)))` |
 | `--hero-side-padding-bottom` | `var(--space-8)` |
 | `--hero-title-descender` | `.06em` |
 
@@ -1035,8 +1179,10 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--comparison-column-width-compact` | `calc(var(--size-120) + var(--space-16))` |
 | `--comparison-columns` | `minmax(200px,1.25fr) repeat(4,minmax(150px,1fr))` |
-| `--comparison-columns-compact` | `minmax(128px,1.1fr) repeat(4,minmax(124px,1fr))` |
+| `--comparison-columns-compact` | `var(--comparison-label-width-compact) repeat(4,var(--comparison-column-width-compact))` |
+| `--comparison-label-width-compact` | `var(--size-120)` |
 
 ### Dots
 

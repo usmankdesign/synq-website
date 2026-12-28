@@ -1,8 +1,9 @@
 ---
-// Guide: how synq.design is run with AI agents. All copy is in src/data/guide-ai-website-editing.json, with its sources;
+// Guide: letting AI agents edit a marketing site safely, for the reader's own site. All copy is in src/data/guide-ai-website-editing.json, with its sources;
 // JSON-LD (Article, BreadcrumbList) is generated from the same data.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -43,16 +44,19 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to let AI edit your website safely | Synq</title>
-<meta name="description" content="How we run synq.design with AI agents: the five-part setup, the checks behind each rule, five mistakes we made, and what a person still decides.">
+<meta name="description" content="How to let AI agents change your marketing site without breaking it: a five-part setup, the checks to add, six ways it fails and what a person still decides.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="How to let AI edit your website safely | Synq">
-<meta property="og:description" content="The setup behind our own site, with the mistakes that shaped it: approved parts, written rules, automated checks, a preview and a person's yes.">
+<meta property="og:description" content="Approved parts, written rules, automated checks, a preview and a person's yes, with examples from teams that already work this way.">
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
@@ -60,20 +64,20 @@ const ld = {
 
 <PageHeader labelledby="guide-h">
 <Eyebrow marker={false}>{data.hero.eyebrow} by Synq, updated <time datetime={data.updated}>{updated}</time></Eyebrow>
-<h1 class="page-header-title text-heading-1" id="guide-h">{data.hero.title}</h1>
+<PageTitle id="guide-h" lines={['How to let AI edit', 'your website safely.']} />
 <p class="page-header-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="#start" variant="primary">See where to start</Button><Button href="#mistakes">Read the mistakes</Button></Cluster>
+<Cluster class="page-header-actions"><Button href="#start" variant="primary">See where to start</Button><Button href="#mistakes">See what goes wrong</Button></Cluster>
 </PageHeader>
 
 <Section space="flush-top" labelledby="facts-h">
-<h2 class="sr-only" id="facts-h">The setup in numbers</h2>
-<StatList items={data.facts} />
+<h2 class="sr-only" id="facts-h">What teams report</h2>
+<Stack gap="lg"><StatList items={data.facts} /><p class="text-caption text-secondary" set:html={data.factsSource} /></Stack>
 </Section>
 
 <Section tone="muted" id="setup" labelledby="setup-h">
 <Stack gap="xl">
 <div><SectionHead eyebrow={data.setup.eyebrow} title={data.setup.title} titleGrey={data.setup.titleGrey} lede={data.setup.lede} id="setup-h" layout="split" /></div>
-<RowList items={data.setup.items} numbered />
+<RowList items={data.setup.items} numbered html />
 </Stack>
 </Section>
 
@@ -87,7 +91,7 @@ const ld = {
 <Section tone="muted" id="mistakes" labelledby="mistakes-h">
 <Stack gap="xl">
 <div><SectionHead eyebrow={data.mistakes.eyebrow} title={data.mistakes.title} titleGrey={data.mistakes.titleGrey} lede={data.mistakes.lede} id="mistakes-h" layout="split" /></div>
-<RowList items={data.mistakes.items} numbered />
+<RowList items={data.mistakes.items} numbered html />
 </Stack>
 </Section>
 

@@ -1,0 +1,54 @@
+---
+// The hero drawing of the process page: six platforms in two staggered rows, one per step, each with what the step makes.
+// It goes through the steps by itself: the current platform rises and shows its name, then four lines (design,
+// engineering, growth and AI) carry the work to the next one.
+import Art from './Art.astro';
+import { iso, type Shape } from '../../lib/iso';
+interface Props { steps: { name: string; when: string }[]; label: string }
+const { steps, label } = Astro.props;
+const N = steps.length, W = 1344, H = 368, SCALE = 1.25, STEP = 170, TOP = 186;   // STEP: from one platform to the next; the lower row stands half of it lower
+const v = iso({ turn: 45, tilt: 30, scale: SCALE, x: 0, y: 0 });
+const S = 64, Z = 10;   // half a platform, and its height
+const solid = (s: Shape) => `<path class="art-side" d="${s.side}"/><path class="art-face" d="${s.face}"/>`;
+const line = (d: string, c = '') => `<path class="art-line ${c}" d="${d}"/>`;
+const lit = (s: Shape) => `<g class="art-lit"><path class="art-fill--lit" d="${s.side}"/><path class="art-fill--lit" d="${s.face}"/></g>`;
+const rows = (x: number, y: number, z: number, ws: number[]) => ws.map((w, i) => line(v.line([x, y + i * 9, z], [x + w, y + i * 9, z]))).join('');
+const objects = [
+  // 1 loose notes gathered into one brief
+  [0, 1, 2].map(i => solid(v.plate(-34 + i * 4, -28 + i * 3, Z + i * 13, 60, 50, 3, 4))).join('') + lit(v.plate(-22, -19, Z + 39, 60, 50, 3, 4)) + rows(-13, -8, Z + 42, [28, 42, 36, 18]),
+  // 2 three directions stand up, one is picked
+  [-34, -4].map((y, i) => solid(v.panel(-36, y, Z, 66, 48, 3, 4)) + line(v.line([-28, y + 3, Z + 38], [4 + i * 10, y + 3, Z + 38])) + line(v.line([-28, y + 3, Z + 30], [20, y + 3, Z + 30]))).join('')
+    + solid(v.panel(-36, 26, Z, 66, 48, 3, 4)) + lit(v.panel(-36, 26, Z, 66, 48, 3, 4)) + line(v.line([-28, 29, Z + 38], [2, 29, Z + 38])) + `<path class="art-line" d="${v.panel(-28, 26, Z + 8, 50, 20, 3, 2).face}"/>`,
+  // 3 a grid of parts on one base
+  [0, 1, 2].flatMap(r => [0, 1, 2].map(c => { const h = [4, 14, 4, 4, 26, 14, 14, 4, 4][r * 3 + c]!; const s = v.plate(-42 + c * 29, -42 + r * 29, Z, 25, 25, h, 4); return solid(s) + (r === 1 && c === 1 ? lit(s) : ''); })).join(''),
+  // 4 code on a screen, built up block by block
+  solid(v.plate(-44, -40, Z, 88, 26, 14, 3)) + solid(v.plate(-44, -40, Z + 14, 56, 26, 14, 3)) + lit(v.plate(-44, -40, Z + 28, 26, 26, 14, 3)) + solid(v.panel(-40, 18, Z, 80, 56, 3, 5))
+    + line(v.line([-24, 21, Z + 38], [-32, 21, Z + 29], [-24, 21, Z + 20])) + line(v.line([24, 21, Z + 38], [32, 21, Z + 29], [24, 21, Z + 20])) + line(v.line([5, 21, Z + 41], [-5, 21, Z + 17])),
+  // 5 every screen size, checked
+  solid(v.panel(-46, -16, Z, 84, 60, 3, 5)) + line(v.line([-46, -13, Z + 50], [38, -13, Z + 50])) + line(v.line([-36, -13, Z + 38], [4, -13, Z + 38])) + line(v.line([-36, -13, Z + 30], [-10, -13, Z + 30]))
+    + solid(v.panel(14, 20, Z, 28, 48, 3, 5)) + lit(v.panel(14, 20, Z, 28, 48, 3, 5)) + line(v.line([21, 23, Z + 22], [26, 23, Z + 15], [35, 23, Z + 30])),
+  // 6 results that climb
+  `<path class="art-line art-line--dash" d="${v.curve(t => [44 * Math.cos(t * 6.283), 44 * Math.sin(t * 6.283), Z], 40, true)}"/>` + [16, 30, 46, 66].map((h, i) => { const s = v.plate(-44 + i * 23, -10, Z, 17, 20, h, 3); return solid(s) + (i === 3 ? lit(s) : ''); }).join(''),
+];
+const base = v.plate(-S, -S, 0, S * 2, S * 2, Z, 8), inner = v.plate(-S + 10, -S + 10, Z, S * 2 - 20, S * 2 - 20, 0, 6).face;
+const CLEAR = [88, 98, 82, 108, 118, 88];   // how far each pole ends above the middle of its platform
+const nodes = steps.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), x: W / 2 + (i - (N - 1) / 2) * STEP, y: TOP + (i % 2) * STEP / 2, at: i / N, object: objects[i]!, clear: CLEAR[i]! }));
+const upperFirst = [...nodes].sort((a, b) => a.y - b.y);
+const REACH = STEP / Math.SQRT1_2 / SCALE;
+const TRACKS = [-24, -8, 8, 24];
+// line k from platform i to the next: down to the right, then up to the right
+const track = (i: number, o: number) => i % 2 ? v.line([o, 0, 0], [o, -REACH, 0]) : v.line([0, o, 0], [REACH, o, 0]);
+const grid = Array.from({ length: 31 }, (_, i) => i * 64 - 300);
+---
+<Art label={label} loop="long" class="art--board">
+<svg class="art-pan" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+<defs><radialGradient id="art-fade"><stop offset=".45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="art-ground"><ellipse cx={W / 2} cy={TOP + STEP / 4} rx={W / 2} ry="190" fill="url(#art-fade)" /></mask></defs>
+<g mask="url(#art-ground)">{grid.map(x => <g><path class="art-line art-line--faint" d={`M${x} 40L${x + 656} 368`} /><path class="art-line art-line--faint" d={`M${x} 368L${x + 656} 40`} /></g>)}</g>
+{nodes.slice(1).map((n, i) => <g transform={`translate(${nodes[i]!.x} ${nodes[i]!.y})`}>{TRACKS.map((o, k) => <><path class="art-line" d={track(i, o)} /><path class="art-pulse" style={`--at:${(n.at - .075 + k * .006).toFixed(3)};--for:.07;--dash:.2`} pathLength="1" d={track(i, o)} /></>)}</g>)}
+{upperFirst.map(n => <g class="art-node" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
+<g transform={`translate(${n.x} ${n.y})`}><g class="art-lift"><path class="art-side" d={base.side} /><path class="art-face" d={base.face} /><path class="art-line art-line--dash" d={inner} /><g set:html={n.object} /></g></g></g>)}
+{nodes.map(n => <g class="art-node art-label" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
+<path class="art-line" d={`M${n.x} 60V${n.y - n.clear}`} /><circle class="art-fill--ink" cx={n.x} cy="60" r="3" />
+<text class="art-text" text-anchor="middle" x={n.x} y="20">{n.n}&#160;&#160;<tspan class="art-text--ink">{n.name}</tspan></text><text class="art-text" text-anchor="middle" x={n.x} y="42">{n.when}</text></g>)}
+</svg>
+</Art>
