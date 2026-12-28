@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.38.1
+**Added, component:** `--comparison-label-width-compact` (120), `--comparison-column-width-compact` (136). **Changed, component:** `--comparison-columns-compact` uses them.
+
 ## 9.37.1
 **Added, component:** `--client-logo-radius` (8).
 

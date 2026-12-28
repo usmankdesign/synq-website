@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.38.1 · 2026-12-29
+- Comparison table on phones and tablets: the black Synq panel is placed on its grid column, so its content sits inside it at every width. Before, its position was worked out from the desktop columns and was off by up to 20px on phones.
+- On phones each icon sits above its text, the row labels stay in place while swiping, and a swipe lands on a whole column.
+- 9.38.0 is recorded as the approved baseline.
+
 ## 9.38.0 · 2026-12-28
 Launch check of the whole site.
 - Closing call to action: "Thirty minutes" instead of "Twenty minutes", as the booking page and Cal.com say.
