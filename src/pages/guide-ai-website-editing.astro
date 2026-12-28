@@ -75,38 +75,32 @@ const ld = {
 </Section>
 
 <Section tone="muted" id="setup" labelledby="setup-h">
-<Stack gap="xl">
-<div><SectionHead eyebrow={data.setup.eyebrow} title={data.setup.title} titleGrey={data.setup.titleGrey} lede={data.setup.lede} id="setup-h" layout="split" /></div>
+<SectionHead eyebrow={data.setup.eyebrow} title={data.setup.title} titleGrey={data.setup.titleGrey} lede={data.setup.lede} id="setup-h" layout="split" />
 <RowList items={data.setup.items} numbered html />
-</Stack>
 </Section>
 
 <Section id="rules" labelledby="rules-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.rules.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="rules-h">{data.rules.title}</h2><p class="text-lead text-secondary" set:html={data.rules.intro} /></Stack></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.rules.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="rules-h">{data.rules.title}</h2><p class="text-body text-secondary" set:html={data.rules.intro} /></Stack></Fragment>
 <RowList items={data.rules.items} />
 </AsideSplit>
 </Section>
 
 <Section tone="muted" id="mistakes" labelledby="mistakes-h">
-<Stack gap="xl">
-<div><SectionHead eyebrow={data.mistakes.eyebrow} title={data.mistakes.title} titleGrey={data.mistakes.titleGrey} lede={data.mistakes.lede} id="mistakes-h" layout="split" /></div>
+<SectionHead eyebrow={data.mistakes.eyebrow} title={data.mistakes.title} titleGrey={data.mistakes.titleGrey} lede={data.mistakes.lede} id="mistakes-h" layout="split" />
 <RowList items={data.mistakes.items} numbered html />
-</Stack>
 </Section>
 
 <Section id="split" labelledby="split-h">
-<Stack gap="xl">
-<div><SectionHead eyebrow={data.split.eyebrow} title={data.split.title} titleGrey={data.split.titleGrey} id="split-h" /></div>
+<SectionHead eyebrow={data.split.eyebrow} title={data.split.title} titleGrey={data.split.titleGrey} id="split-h" />
 <AutoGrid>
 {data.split.cards.map((c, i) => <Card size="lg" tone={i === 1 ? 'inverse' : 'default'}><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
 </AutoGrid>
-</Stack>
 </Section>
 
 <Section tone="muted" id="start" labelledby="start-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.start.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="start-h">{data.start.title}</h2><p class="text-lead text-secondary">{data.start.intro}</p></Stack></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.start.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="start-h">{data.start.title}</h2><p class="text-body text-secondary">{data.start.intro}</p></Stack></Fragment>
 <RowList items={data.start.items} numbered html />
 </AsideSplit>
 </Section>
