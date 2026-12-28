@@ -1,6 +1,7 @@
 // The solid icon that stands for each service, wherever a service pill appears.
 // One service, one icon: add a new service here before using it in <ServiceTags>.
 const ICONS: Record<string, string> = {
+  Research: 'search',
   Strategy: 'target', Positioning: 'target',
   Brand: 'pen-nib', Branding: 'pen-nib', Identity: 'pen-nib', 'Brand system': 'pen-nib',
   Guidelines: 'book',

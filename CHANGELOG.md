@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.31.0 · 2026-12-28
+- New case study `/projects/nexigence`: research, identity, guidelines and Webflow website for Nexigence AI, on the case study template. Its Work card opens it and is no longer "Coming soon".
+- New testimonial from Ash Philips, Managing Director of Cloudwiise, with photo and logo.
+- Client logos show their original colors everywhere. On black panels, Compound, Workwize, AI Penguin and Nexigence use a version with light lettering (`img/logos/*-on-dark.svg`) instead of a white filter.
+- Sid D.'s title is "Co-Founder and COO".
+- 9.30.0 is recorded as the approved baseline.
+
 ## 9.30.0 · 2026-12-28
 - New page `/process`: six steps from the first call to a site the client's team can run, each with what AI does, what people do and what the client gets; six working rules, the four layers behind the work, results and questions. The Process menu item opens it from every page; the FAQ and the footer link to it.
 - New components: `<Art>` with eight animated illustrations drawn in code (`src/lib/iso.ts`), `<ProcessStep>`, `<StatementList>`, `<LayerList>`. The drawings move only on screen, one button pauses them all, and with reduced motion they show the finished picture.

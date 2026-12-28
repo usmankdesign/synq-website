@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.31.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Client logos in their original colors, no gray or white filter | Usman, 2026-12-28 | Trust strip, review strips, testimonials, case study quotes |
+| Nexigence AI opens a case study, with a new picture and fifth place on the Work page | Usman, 2026-12-28 | Work page, homepage "Also" line and founder story |
+| Cloudwiise review added | Usman, 2026-12-28 | Review strips on the homepage and services |
+
 ## 9.30.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

@@ -244,7 +244,7 @@ Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
-**Client logo** `<ClientLogo>` stands in for the company name, in black, at `--client-logo-height` (`--client-logo-height-stacked` for a two-line logo). Without a logo file the name is text.
+**Client logo** `<ClientLogo>` stands in for the company name, in the client's original colors, at `--client-logo-height` (`--client-logo-height-stacked` for a two-line logo). Without a logo file the name is text.
 
 **Behaviour** The track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways. A quote longer than `--review-card-quote-lines` gets a "Read more" button (`src/scripts/lib/review-strip.ts`). It opens the full review, one at a time, and the strip waits until it is closed.
 
@@ -436,7 +436,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are single-ink black SVGs (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs in their original colors (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
