@@ -20,7 +20,6 @@ import PlanCards from '../components/PlanCards.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import LinkRows from '../components/LinkRows.astro';
-import WebsiteArt from '../components/art/WebsiteArt.astro';
 import AccordionList from '../components/AccordionList.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Cta from '../components/Cta.astro';
@@ -29,7 +28,6 @@ import projects from '../data/projects.json';
 import '../../css/pages/website-design.css';
 
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
-type Hue = 'yellow' | 'pink' | 'orange' | 'blue';
 const URL = 'https://synq.design/website-design';
 const ld = {
   '@context': 'https://schema.org',
@@ -77,7 +75,6 @@ const ld = {
 <PageTitle id="wd-h" lines={data.hero.title} />
 <p class="page-header-lede website-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#timeline">See how it works</Button></Cluster>
-<WebsiteArt label={data.hero.art} />
 </PageHeader>
 
 <div class="container"><TrustStrip /></div>
@@ -89,7 +86,7 @@ const ld = {
 
 <Section id="speed" labelledby="speed-h">
 <SectionHead eyebrow={data.speed.eyebrow} title={data.speed.title} titleGrey={data.speed.titleGrey} lede={data.speed.lede} id="speed-h" layout="split" />
-<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} tone={r.tone as Hue} /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
+<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
 </Section>
 
 <Section space="continue" id="work" labelledby="work-h">
@@ -105,10 +102,13 @@ const ld = {
 
 <Section id="checks" labelledby="checks-h">
 <SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} tone={c.tone as Hue} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
-<Section space="flush-top" id="reviews"><ReviewStrip /></Section>
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
 
 <Section space="flush-top" id="keep-exploring" labelledby="explore-h">
 <SectionHead title={data.explore.title} id="explore-h" />

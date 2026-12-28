@@ -522,17 +522,16 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--color-accent` | `var(--color-yellow-9)` |
 | `--color-accent-blue` | `var(--color-blue-9)` |
-| `--color-accent-blue-line` | `var(--color-blue-10)` |
-| `--color-accent-blue-soft` | `var(--color-blue-a6)` |
+| `--color-accent-blue-line` | `var(--color-blue-6)` |
+| `--color-accent-blue-soft` | `var(--color-blue-4)` |
 | `--color-accent-blue-strong` | `var(--color-blue-12)` |
-| `--color-accent-line` | `var(--color-yellow-10)` |
 | `--color-accent-orange` | `var(--color-orange-9)` |
-| `--color-accent-orange-line` | `var(--color-orange-10)` |
-| `--color-accent-orange-soft` | `var(--color-orange-a6)` |
+| `--color-accent-orange-line` | `var(--color-orange-6)` |
+| `--color-accent-orange-soft` | `var(--color-orange-4)` |
 | `--color-accent-orange-strong` | `var(--color-orange-12)` |
 | `--color-accent-pink` | `var(--color-pink-9)` |
-| `--color-accent-pink-line` | `var(--color-pink-10)` |
-| `--color-accent-pink-soft` | `var(--color-pink-a6)` |
+| `--color-accent-pink-line` | `var(--color-pink-8)` |
+| `--color-accent-pink-soft` | `var(--color-pink-6)` |
 | `--color-accent-pink-strong` | `var(--color-pink-12)` |
 | `--color-accent-soft` | `var(--color-yellow-a6)` |
 | `--color-accent-strong` | `var(--color-yellow-12)` |
@@ -757,7 +756,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--schedule-bar-radius` | `var(--radius-chip)` |
+| `--schedule-bar-radius` | `var(--radius-badge)` |
 | `--schedule-bg` | `var(--color-surface-raised)` |
 | `--schedule-card-radius` | `var(--radius-surface-sm)` |
 | `--schedule-card-shadow` | `var(--elevation-overlay)` |
@@ -771,6 +770,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--schedule-row-gap` | `var(--space-8)` |
 | `--schedule-row-height` | `var(--size-40)` |
 | `--schedule-stripe` | `var(--size-6)` |
+| `--schedule-stripe-duration` | `var(--motion-loop-pulse)` |
+| `--schedule-stripe-step` | `calc(2*var(--schedule-stripe)*1.4142)` |
 
 ### Plan
 

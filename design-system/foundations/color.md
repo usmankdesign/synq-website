@@ -123,17 +123,16 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 |---|---|---|
 | `--color-accent` | `#FFEB69` | Bright Yellow: status dots, highlights, the one accent per view |
 | `--color-accent-blue` | `#A0E1E1` |  |
-| `--color-accent-blue-line` | `#86D1D1` |  |
-| `--color-accent-blue-soft` | `rgba(160,225,225,.6)` |  |
+| `--color-accent-blue-line` | `#c6eded` |  |
+| `--color-accent-blue-soft` | `#def4f4` |  |
 | `--color-accent-blue-strong` | `#21231E` |  |
-| `--color-accent-line` | `#F5DC3D` |  |
 | `--color-accent-orange` | `#FFC091` |  |
-| `--color-accent-orange-line` | `#F5AC74` |  |
-| `--color-accent-orange-soft` | `rgba(255,192,145,.6)` |  |
+| `--color-accent-orange-line` | `#ffd9bd` |  |
+| `--color-accent-orange-soft` | `#ffe9d8` |  |
 | `--color-accent-orange-strong` | `#27092F` |  |
 | `--color-accent-pink` | `#FFD8EF` |  |
-| `--color-accent-pink-line` | `#F7C0E0` |  |
-| `--color-accent-pink-soft` | `rgba(255,216,239,.6)` |  |
+| `--color-accent-pink-line` | `#ffdef1` |  |
+| `--color-accent-pink-soft` | `#ffe8f5` |  |
 | `--color-accent-pink-strong` | `#2D0A09` |  |
 | `--color-accent-soft` | `rgba(255,235,105,.6)` | Soft yellow fill behind Dark Gold text |
 | `--color-accent-strong` | `#3A341C` | Dark Gold: hover of black buttons and links |

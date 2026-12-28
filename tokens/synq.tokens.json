@@ -2357,23 +2357,23 @@
    }
   },
   "accent-blue-line": {
-   "$value": "{color.blue.10}",
+   "$value": "{color.blue.6}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-blue-10)",
+     "css": "var(--color-blue-6)",
      "name": "--color-accent-blue-line"
     }
    }
   },
   "accent-blue-soft": {
-   "$value": "{color.blue.a6}",
+   "$value": "{color.blue.4}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-blue-a6)",
+     "css": "var(--color-blue-4)",
      "name": "--color-accent-blue-soft"
     }
    }
@@ -2389,17 +2389,6 @@
     }
    }
   },
-  "accent-line": {
-   "$value": "{color.yellow.10}",
-   "$type": "color",
-   "$extensions": {
-    "design.synq": {
-     "layer": "semantic",
-     "css": "var(--color-yellow-10)",
-     "name": "--color-accent-line"
-    }
-   }
-  },
   "accent-orange": {
    "$value": "{color.orange.9}",
    "$type": "color",
@@ -2412,23 +2401,23 @@
    }
   },
   "accent-orange-line": {
-   "$value": "{color.orange.10}",
+   "$value": "{color.orange.6}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-orange-10)",
+     "css": "var(--color-orange-6)",
      "name": "--color-accent-orange-line"
     }
    }
   },
   "accent-orange-soft": {
-   "$value": "{color.orange.a6}",
+   "$value": "{color.orange.4}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-orange-a6)",
+     "css": "var(--color-orange-4)",
      "name": "--color-accent-orange-soft"
     }
    }
@@ -2456,23 +2445,23 @@
    }
   },
   "accent-pink-line": {
-   "$value": "{color.pink.10}",
+   "$value": "{color.pink.8}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-pink-10)",
+     "css": "var(--color-pink-8)",
      "name": "--color-accent-pink-line"
     }
    }
   },
   "accent-pink-soft": {
-   "$value": "{color.pink.a6}",
+   "$value": "{color.pink.6}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-pink-a6)",
+     "css": "var(--color-pink-6)",
      "name": "--color-accent-pink-soft"
     }
    }
@@ -6041,11 +6030,11 @@
  },
  "schedule": {
   "bar-radius": {
-   "$value": "{radius.chip}",
+   "$value": "{radius.badge}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-chip)",
+     "css": "var(--radius-badge)",
      "name": "--schedule-bar-radius"
     }
    }
@@ -6184,6 +6173,26 @@
      "layer": "component",
      "css": "var(--size-6)",
      "name": "--schedule-stripe"
+    }
+   }
+  },
+  "stripe-duration": {
+   "$value": "{motion.loop-pulse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--motion-loop-pulse)",
+     "name": "--schedule-stripe-duration"
+    }
+   }
+  },
+  "stripe-step": {
+   "$value": "calc(2*var(--schedule-stripe)*1.4142)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(2*var(--schedule-stripe)*1.4142)",
+     "name": "--schedule-stripe-step"
     }
    }
   }

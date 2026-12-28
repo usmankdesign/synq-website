@@ -5,7 +5,8 @@
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import '../../css/components/schedule.css';
-type Hue = 'yellow' | 'pink' | 'orange' | 'blue';
+type Hue = 'pink' | 'orange' | 'blue';
+const tone = (hue: string) => hue === 'neutral' ? undefined : hue as Hue;
 interface Step { name: string; icon: string; start: number; end: number; row: number; text: string; keep: string[]; milestone?: boolean; ink?: boolean; image?: { src: string; caption: string } }
 interface Lane { name: string; text: string; icon: string; hue: string; steps: Step[] }
 interface Plan { id: string; name: string; time: string; summary: string; unit: string; count: number; lanes: Lane[] }
@@ -23,7 +24,7 @@ const side = (p: Plan, s: Step) => s.start > p.count * .55 && 'schedule-step--en
 <div class="schedule-top"><p class="schedule-title">{p.name}</p><p class="schedule-summary">{p.summary}</p></div>
 <div class="schedule-head" aria-hidden="true">{units(p).map(n => <span>{p.unit} {n}</span>)}</div>
 {p.lanes.map((l, li) => <div class={`schedule-lane schedule-lane--${l.hue}`}>
-<div class="schedule-label"><IconTile name={`service/${l.icon}`} tone={l.hue as Hue} /><div><h3 class="schedule-name">{l.name}</h3><p class="schedule-text">{l.text}</p></div></div>
+<div class="schedule-label"><IconTile name={`service/${l.icon}`} tone={tone(l.hue)} /><div><h3 class="schedule-name">{l.name}</h3><p class="schedule-text">{l.text}</p></div></div>
 <ul class="schedule-track">{l.steps.map((s, si) => <li class:list={['schedule-step', s.milestone && 'schedule-step--milestone', s.ink && 'schedule-step--ink', side(p, s), li > 2 && 'schedule-step--up']} style={`--start:${s.start};--length:${(s.end - s.start).toFixed(2)};--row:${s.row - 1}`}>
 <button class="schedule-bar" type="button" aria-describedby={`${p.id}-${li}-${si}`} data-line={s.text} data-name={`${l.name}: ${s.name}.`}><span class="schedule-icon" aria-hidden="true"><Icon name={`service/${s.icon}`} /></span><span class="schedule-bar-name">{s.name}</span></button>
 <div class="schedule-card" id={`${p.id}-${li}-${si}`}><div class="schedule-card-body">
@@ -33,7 +34,7 @@ const side = (p: Plan, s: Step) => s.start > p.count * .55 && 'schedule-step--en
 <p class="schedule-line" aria-hidden="true" data-hint={hint}>{hint}</p>
 </div>
 <ol class="schedule-list">{units(p).filter(n => startingIn(p, n).length).map(n => <li class="schedule-week"><h3 class="schedule-week-name">{p.unit} {n}</h3>
-{startingIn(p, n).map(({ lane, step }) => <details class:list={['schedule-item', `schedule-lane--${lane.hue}`, step.ink && 'schedule-item--ink']}><summary><IconTile name={`service/${step.icon}`} tone={lane.hue as Hue} /><span class="schedule-item-name">{step.name}<span class="schedule-text">{lane.name}, {when(p, step).toLowerCase()}</span></span><span class="schedule-plus" aria-hidden="true"></span></summary>
+{startingIn(p, n).map(({ lane, step }) => <details class:list={['schedule-item', `schedule-lane--${lane.hue}`, step.ink && 'schedule-item--ink']}><summary><IconTile name={`service/${step.icon}`} tone={tone(lane.hue)} /><span class="schedule-item-name">{step.name}<span class="schedule-text">{lane.name}, {when(p, step).toLowerCase()}</span></span><span class="schedule-plus" aria-hidden="true"></span></summary>
 <div class="schedule-item-body"><p class="schedule-text">{step.text}</p><p class="schedule-keep">{keep}</p><ul class="schedule-tags">{step.keep.map(k => <li>{k}</li>)}</ul></div></details>)}</li>)}</ol>
 </div>)}
 {note && <p class="schedule-note">{note}</p>}
