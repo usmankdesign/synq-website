@@ -1,0 +1,11 @@
+/* Decision table: hairline rows with an icon tile and a name, the question and the answer. One column below 900px, where each text gets its label. */
+@layer components {
+.decision-table{border-top:var(--border-width-thin) solid var(--decision-table-border);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.decision-table-row{display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8) var(--space-grid-column-gap);padding:var(--decision-table-padding) 0;border-bottom:var(--border-width-thin) solid var(--decision-table-border)}
+.decision-table-row--head{padding:var(--space-16) 0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.decision-table-name{display:flex;align-items:center;gap:var(--space-16);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.decision-table-text{color:var(--color-text-secondary)}
+.decision-table-text--answer{color:var(--color-text-primary)}
+.decision-table-label{display:none}
+@media (max-width:900px){.decision-table-row{grid-template-columns:var(--grid-cols-1);gap:var(--space-16)}.decision-table-row--head{display:none}.decision-table-label{display:block;margin-bottom:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}}
+}

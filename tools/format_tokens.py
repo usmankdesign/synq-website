@@ -6,7 +6,7 @@ src = open('css/tokens.css').read()
 D = {}
 for m in re.finditer(r'(--[a-z0-9-]+)\s*:\s*((?:[^;"]|"[^"]*")+);', src): D.setdefault(m.group(1), m.group(2).strip())
 
-COMPONENTS = ['booking', 'schedule', 'plan', 'client-logo', 'clutch-stars', 'qa', 'prose', 'avatar', 'contact-card', 'service', 'icon-tile', 'motion-clip', 'review-strip', 'review-card', 'team-reel', 'team-card', 'art', 'process-step', 'statement', 'layer', 'row-list', 'sync-track', 'stat-list', 'stat-card', 'line-list', 'button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'accordion', 'link', 'section-head',
+COMPONENTS = ['booking', 'schedule', 'plan', 'step-tabs', 'decision-table', 'client-logo', 'clutch-stars', 'qa', 'prose', 'avatar', 'contact-card', 'service', 'icon-tile', 'motion-clip', 'review-strip', 'review-card', 'team-reel', 'team-card', 'art', 'process-step', 'statement', 'layer', 'row-list', 'sync-track', 'stat-list', 'stat-card', 'line-list', 'button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'accordion', 'link', 'section-head',
               'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
 SEM_RX = r'--(stack|cluster|row|switcher|flow|section-space|center)(-|$)|--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow|heading|title|content|card)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
 COMP_RX = r'--(' + '|'.join(re.escape(c) for c in COMPONENTS) + r')-'

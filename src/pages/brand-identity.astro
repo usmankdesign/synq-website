@@ -1,0 +1,130 @@
+---
+// Brand identity: the service page. All copy is in src/data/brand-identity.json.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import IconTile from '../components/IconTile.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StepTabs from '../components/StepTabs.astro';
+import DecisionTable from '../components/DecisionTable.astro';
+import ClientLogo from '../components/ClientLogo.astro';
+import ClutchStars from '../components/ClutchStars.astro';
+import PlanCards from '../components/PlanCards.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import LinkCards from '../components/LinkCards.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/brand-identity.json';
+import projects from '../data/projects.json';
+import '../../css/pages/brand-identity.css';
+
+const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
+const URL = 'https://synq.design/brand-identity';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Brand identity | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: 'Brand identity', serviceType: 'Brand identity design', description: data.hero.lede, url: URL,
+      provider: { '@id': 'https://synq.design/#org' }, areaServed: ['US', 'GB', 'EU'], audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
+      offers: [{ '@type': 'Offer', name: 'Fast brand sprint', priceSpecification: { '@type': 'PriceSpecification', minPrice: 2500, priceCurrency: 'USD' } }] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://synq.design/services' },
+      { '@type': 'ListItem', position: 3, name: 'Brand identity', item: URL } ] },
+  ],
+};
+---
+<Page current="services">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand identity for AI and tech startups | Synq</title>
+<meta name="description" content="Strategy, logo, visual identity and guidelines for AI and tech startups. See the plan week by week, real brands and the two ways to start.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Brand identity for AI and tech startups | Synq">
+<meta property="og:description" content="Strategy, visual identity and guidelines, designed as one system. See the plan week by week and the brands we have designed.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Fragment>
+
+<PageHeader variant="center" labelledby="bi-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="bi-h" lines={data.hero.title} />
+<p class="page-header-lede brand-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#weeks">See how it works</Button></Cluster>
+</PageHeader>
+
+<div class="container"><TrustStrip /></div>
+
+<Section tone="muted" id="weeks" labelledby="weeks-h">
+<SectionHead eyebrow={data.weeks.eyebrow} title={data.weeks.title} titleGrey={data.weeks.titleGrey} lede={data.weeks.lede} id="weeks-h" layout="center" />
+<StepTabs steps={data.weeks.steps} label={data.weeks.label} keep={data.weeks.keep} />
+</Section>
+
+<Section id="inside" labelledby="inside-h">
+<SectionHead eyebrow={data.case.eyebrow} title={data.case.title} titleGrey={data.case.titleGrey} lede={data.case.lede} id="inside-h" layout="split" />
+<div class="brand-start">{data.case.start.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<div class="brand-gallery">{data.case.gallery.map(g => <figure><img src={g.src} alt={g.alt} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}</div>
+<DecisionTable rows={data.case.rows} heads={data.case.heads as [string, string, string]} label="Decisions behind the Aliando brand" />
+<Cluster class="brand-more"><TextLink href={data.case.link.href}>{data.case.link.label}</TextLink></Cluster>
+</Section>
+
+<Section space="continue" id="work" labelledby="work-h">
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
+<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
+<Cluster class="brand-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
+</Section>
+
+<Section tone="inverse" id="sprints" labelledby="sprints-h">
+<SectionHead eyebrow={data.sprints.eyebrow} title={data.sprints.title} titleGrey={data.sprints.titleGrey} lede={data.sprints.lede} id="sprints-h" layout="split" inverse />
+<PlanCards plans={data.sprints.plans} listLabel={data.sprints.listLabel} />
+</Section>
+
+<Section id="results" labelledby="results-h">
+<SectionHead eyebrow={data.proof.eyebrow} title={data.proof.title} titleGrey={data.proof.titleGrey} lede={data.proof.lede} id="results-h" layout="split" />
+<div class="brand-proof">{data.proof.items.map(p => <Card><Stack gap="lg"><div class="brand-proof-source">{p.company ? <ClientLogo mark={p.mark} company={p.company} /> : <ClutchStars />}</div><Stack gap="sm"><h3 class="text-heading-4">{p.value}</h3><p class="text-body text-secondary">{p.text}</p></Stack></Stack></Card>)}</div>
+</Section>
+
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Section tone="muted" id="keep-exploring" labelledby="explore-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
+<LinkCards items={data.explore.items} />
+</AsideSplit>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

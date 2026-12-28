@@ -645,6 +645,20 @@
   --plan-price-gap:var(--space-32);
   --plan-price-size:var(--text-heading-3-size);
 
+  /* Step tabs */
+  --step-tabs-bg:var(--color-surface-raised);
+  --step-tabs-gap:var(--space-32);
+  --step-tabs-inset:var(--space-16);
+  --step-tabs-line:var(--color-border-default);
+  --step-tabs-line-active:var(--color-border-strong);
+  --step-tabs-name-size:var(--text-heading-4-size);
+  --step-tabs-radius:var(--radius-surface);
+  --step-tabs-tab-width:var(--size-160-200);
+
+  /* Decision table */
+  --decision-table-border:var(--color-border-default);
+  --decision-table-padding:var(--space-16-20);
+
   /* Client logo */
   --client-logo-gap:var(--space-4);
   --client-logo-radius:var(--radius-8);

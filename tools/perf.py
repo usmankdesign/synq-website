@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 SITE = args[0] if args else os.path.join(ROOT, 'dist')
 OTHER = sys.argv[sys.argv.index('--compare') + 1] if '--compare' in sys.argv else None
-PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'website-design', 'process', 'about', 'privacy', 'terms']
+PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'website-design', 'brand-identity', 'process', 'about', 'privacy', 'terms']
 BUDGET = json.load(open(os.path.join(ROOT, 'tools/budget.json')))
 OBSERVE = """() => { window.__v = { lcp: 0, cls: 0, tbt: 0 };
   new PerformanceObserver(l => { for (const e of l.getEntries()) window.__v.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });

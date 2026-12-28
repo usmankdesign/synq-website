@@ -8,7 +8,7 @@ interface Plan { id: string; name: string; from?: string; price: string; per: st
 interface Props { plans: Plan[]; listLabel: string; href?: string }
 const { plans, listLabel, href = 'intro.html' } = Astro.props;
 ---
-<ul class="plan-cards">{plans.map(p => <li class:list={['plan', p.featured && 'plan--featured']}>
+<ul class:list={['plan-cards', plans.length === 2 && 'plan-cards--two']}>{plans.map(p => <li class:list={['plan', p.featured && 'plan--featured']}>
 <h3 class="plan-name">{p.name}</h3>
 <p class="plan-price">{p.from && <span>{p.from}</span>}<b>{p.price}</b><span>{p.per}</span></p>
 <p class="plan-text">{p.text}</p>
