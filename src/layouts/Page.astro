@@ -6,6 +6,11 @@ import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import MobileNav from '../components/MobileNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+// Icons get their content's hash in the name, so a new icon shows at once: browsers keep an old favicon for as long as its address stays
+// the same. The same files stand in public/ under their plain names for search engines and apps that ask for /favicon.ico.
+import iconSvg from '../assets/icons/favicon.svg?url&no-inline';
+import iconIco from '../assets/icons/favicon.ico?url&no-inline';
+import iconApple from '../assets/icons/apple-touch-icon.png?url&no-inline';
 // Global styles, in cascade order. Each component imports its own stylesheet; each page imports its page stylesheet.
 import '../../css/tokens.css';
 import '../../css/fonts.css';
@@ -38,6 +43,7 @@ import '../../css/components/contact-card.css';   // also imported by ContactCar
 import '../../css/components/service.css';        // also imported by ServiceShowcase
 import '../../css/components/icon-tile.css';      // also imported by IconTile
 import '../../css/components/motion-clip.css';    // also imported by MotionClip
+import '../../css/components/clutch-stars.css';   // also imported by ClutchStars
 import '../../css/components/client-logo.css';    // also imported by ClientLogo
 import '../../css/components/review-strip.css';   // also imported by ReviewStrip
 import '../../css/components/team-reel.css';      // also imported by TeamReel
@@ -63,9 +69,9 @@ const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-h
 <head>
 <style is:inline>@layer tokens,base,composition,components,pages,utilities;</style>
 <slot name="head" />
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href={iconIco} sizes="32x32">
+<link rel="icon" href={iconSvg} type="image/svg+xml">
+<link rel="apple-touch-icon" href={iconApple}>
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin>
 </head>

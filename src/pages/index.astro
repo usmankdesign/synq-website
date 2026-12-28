@@ -3,6 +3,7 @@ import CaseTags from '../components/CaseTags.astro';
 import ContactCard from '../components/ContactCard.astro';
 import StatList from '../components/StatList.astro';
 import Avatar from '../components/Avatar.astro';
+import ClutchStars from '../components/ClutchStars.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
@@ -29,16 +30,16 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synq — Design, engineering and growth partner for startups</title>
+<title>Synq — Design, engineering and growth for AI and tech startups</title>
 <meta name="claude:search" content="Synq homepage, work-first and image-led: a cinematic hero reel of project visuals under a large Messina Sans headline, an editorial studio statement with inline images, an asymmetric grid of case studies with results and a custom cursor, a services list with hover image previews, results figures, a dark design-to-code section, three engagement cards, the founder, FAQ and a full-bleed image call to action. Black and white with Bright Yellow and Dark Gold accents.">
-<meta name="description" content="Synq is a design, engineering and growth partner for fast-growing startups. One senior team keeps design, code, growth and AI in sync.">
+<meta name="description" content="Synq is a design, engineering and growth partner for AI and tech startups. One senior team keeps design, code, growth and AI in sync.">
 <link rel="canonical" href="https://synq.design/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
-<meta property="og:title" content="Synq — Design, engineering and growth partner for startups">
-<meta property="og:description" content="Design, engineering, growth and AI, all in sync. One senior team for startups from seed to Series B. Fixed pricing, US hours.">
+<meta property="og:title" content="Synq — Design, engineering and growth partner for AI and tech startups">
+<meta property="og:description" content="Design, engineering, growth and AI, all in sync. One senior team for AI and tech startups, from seed to Series B. Fixed pricing, US hours.">
 <meta property="og:url" content="https://synq.design/">
 <meta property="og:image" content="https://synq.design/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +50,7 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
  "@context":"https://schema.org",
  "@graph":[
   {"@type":["Organization","ProfessionalService"],"@id":"https://synq.design/#org","name":"Synq","url":"https://synq.design/","logo":{"@type":"ImageObject","url":"https://synq.design/logo.png","width":1200,"height":600},"email":"hello@synq.design",
-   "description":"Design, engineering and growth partner for venture-backed startups from seed to Series B. One senior team keeps design, engineering, growth and AI in sync: brand identity, product design and websites, built in production code and improved after launch.",
+   "description":"Design, engineering and growth partner for AI and tech startups, from seed to Series B. One senior team keeps design, engineering, growth and AI in sync, from the first idea to production code and the months after launch.",
    "slogan":"Design, engineering, growth and AI. All in sync.","foundingDate":"2026","areaServed":["US","GB","EU","Worldwide"],
    "knowsAbout":["Brand identity","Website design","Astro","Next.js","Webflow","Product design","SaaS UX","Design systems","Design engineering","Conversion rate optimization","Search engine optimization","Generative engine optimization","AI workflows"],
    "founder":{"@type":"Person","@id":"https://synq.design/#founder","url":"https://synq.design/about","name":"Usman Qureshi","jobTitle":"Founder and design engineer","award":["LogoLounge Award 2024","LogoLounge Award 2025"],"sameAs":["https://www.behance.net/usmankqureshi"]},
@@ -62,10 +63,10 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
    {"@type":"Offer","name":"Website Build","description":"Full marketing website in four to six weeks: strategy, design, Astro build, CMS, analytics, SEO and AI-search readiness.","priceSpecification":{"@type":"PriceSpecification","minPrice":24000,"priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Startup website design and development","provider":{"@id":"https://synq.design/#org"}}}
   ]},
   {"@type":"FAQPage","@id":"https://synq.design/#faq","mainEntity":[
-   {"@type":"Question","name":"What is a design, engineering and growth partner?","acceptedAnswer":{"@type":"Answer","text":"A design, engineering and growth partner is one external team that designs your brand, website and product, builds them in production code and keeps improving them after launch. Nothing is handed from a design agency to a developer to a growth agency, which is where context and time usually get lost."}},
+   {"@type":"Question","name":"What is a design, engineering and growth partner?","acceptedAnswer":{"@type":"Answer","text":"A design, engineering and growth partner is one external team that works like part of yours. It sets the direction, ships it in production code and keeps improving it after launch. Nothing is handed from a design agency to a developer to a growth agency, which is where context and time usually get lost."}},
    {"@type":"Question","name":"How much does Synq cost?","acceptedAnswer":{"@type":"Answer","text":"Launch Sprints start at $9,500 for two weeks of fixed scope. The Partner retainer is $14,000 per month for a senior designer and a design engineer. Full website builds start at $24,000 and take four to six weeks."}},
    {"@type":"Question","name":"How fast can you start and ship?","acceptedAnswer":{"@type":"Answer","text":"You get a written scope and fixed quote within 48 hours of the first call. Work usually starts within a week, and the first deploy to a live preview URL happens within 10 working days."}},
-   {"@type":"Question","name":"Which startups do you work with?","acceptedAnswer":{"@type":"Answer","text":"Venture-backed B2B, SaaS, AI and fintech startups from seed to Series B, usually when they are launching, raising, repositioning or scaling past what a single in-house designer can cover."}},
+   {"@type":"Question","name":"Which startups do you work with?","acceptedAnswer":{"@type":"Answer","text":"AI and tech startups from seed to Series B, including B2B, SaaS and fintech companies, usually when they are launching, raising, repositioning or scaling past what a single in-house designer can cover."}},
    {"@type":"Question","name":"What tech stack do you build in?","acceptedAnswer":{"@type":"Answer","text":"Marketing sites are built in Astro and deployed to Cloudflare or Vercel, or in Webflow when your team needs no-code editing. Product work is React, Next.js and Tailwind inside your own repository."}},
    {"@type":"Question","name":"Do we own the code and design files?","acceptedAnswer":{"@type":"Answer","text":"Yes. The repository, Figma files, design system and documentation are yours from day one and live in your accounts."}},
    {"@type":"Question","name":"How is this different from a design subscription?","acceptedAnswer":{"@type":"Answer","text":"Design subscriptions usually handle one request at a time and stop at design or no-code. Synq runs parallel workstreams and ships production code, with a named senior team rather than a request queue."}},
@@ -77,10 +78,10 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 </Fragment>
 <!-- ============ Hero: headline + cinematic reel ============ -->
 <section class="hero" aria-labelledby="h1"><div class="container">
-<a class="avail" href="#contact"><span class="pd" aria-hidden="true"></span>Now booking projects for Q1 2027</a>
+<a class="avail" href="#contact">Now booking projects for <span class="tag tag--sm tag--accent">Q1 2027</span></a>
 <div class="grid top">
 <h1 id="h1"><span><i>Design <em class="hp" aria-hidden="true"><img src="img/portrait-beanie.webp" alt=""></em> that turns</i></span><span><i>attention into <em class="hp" aria-hidden="true"><img src="img/team.webp" alt=""></em> revenue.</i></span></h1>
-<div class="side fadein"><p>The design, engineering and growth partner for fast-growing startups. One senior team, all in sync.</p>
+<div class="side fadein"><p>The design, engineering and growth partner for AI and tech startups. One senior team, all in sync.</p>
 <div class="btns"><a class="button button--primary" href="intro.html">Book a call</a><a class="button" href="#work">See the work</a></div></div>
 </div>
 <div class="reel fadein" id="reel" aria-roledescription="carousel" aria-label="Selected client work">
@@ -95,7 +96,7 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <div class="s"><div class="vz"><span class="stk" aria-hidden="true"><img src="img/workwize-business-card.webp" alt=""><img src="img/ai-penguin-app.webp" alt=""><img src="img/aliando-app-icon.webp" alt=""></span><a class="see link" href="#work">See work</a></div><span class="n">10 yrs</span><p class="l">designing for startups since 2016</p></div>
 <div class="s"><div class="vz"><span class="mono" aria-hidden="true">{['workwize', 'ai-penguin', 'compound', 'nexigence'].map(id => <img src={review(id).photo} alt="">)}<span class="y">+</span></span></div><span class="n">8+</span><p class="l">startups shipped, seed to Series B</p></div>
 <div class="s"><div class="vz"><span class="fund" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.2 8.6c-.5-1-1.7-1.6-3.2-1.6-1.9 0-3.2 1-3.2 2.4 0 3.3 6.5 1.7 6.5 5.1 0 1.5-1.4 2.5-3.3 2.5-1.6 0-2.9-.7-3.4-1.8M12 5v14" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><span class="n">$500M+</span><p class="l">raised by our clients</p></div>
-<div class="s"><div class="vz"><span class="clu"><img src="img/logos/clutch.svg" alt="Clutch" width="88" height="25"><span class="stars" aria-hidden="true"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span></span></div><span class="n">5.0</span><p class="l">on Clutch, for our founder's projects</p></div>
+<div class="s"><div class="vz"><span class="clu"><img src="img/logos/clutch.svg" alt="Clutch" width="88" height="25"><ClutchStars /></span></div><span class="n">5.0</span><p class="l">on Clutch, for our founder's projects</p></div>
 </div>
 <TrustStrip />
 </div>
@@ -104,7 +105,7 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <!-- ============ Statement with inline images ============ -->
 <section class="stmt" aria-label="About Synq"><div class="container grid">
 <p class="eyebrow eyebrow--full reveal"><i aria-hidden="true"></i>About Synq</p>
-<p class="big reveal">We design <span class="pic" aria-hidden="true"><img src="img/headphones.webp" alt="" width="675" height="1200" loading="lazy"></span> brands, products <span class="pic" aria-hidden="true"><img src="img/report.webp" alt="" width="800" height="1200" loading="lazy"></span> and websites, build them in production code and grow them after launch. <span class="m">One senior team keeps design, engineering, growth and AI in sync, so nothing gets lost between the agency, the freelancer and the launch.</span></p>
+<p class="big reveal">We're a design, <span class="pic" aria-hidden="true"><img src="img/headphones.webp" alt="" width="675" height="1200" loading="lazy"></span> engineering <span class="pic" aria-hidden="true"><img src="img/report.webp" alt="" width="800" height="1200" loading="lazy"></span> and growth partner for AI and tech startups. <span class="m">One senior team keeps it all in sync, so nothing gets lost between the agency, the freelancer and the launch.</span></p>
 <div class="meta reveal"><div><b>2× LogoLounge</b>2024, 2025</div><div><b>Gardner Design</b>Iconic Branding 2026</div><div><b>Behance</b>curated galleries</div><div><b>Since 2016</b>designing for startups</div></div>
 </div></section>
 
@@ -222,7 +223,7 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 </div></section>
 <section class="how" id="how" aria-labelledby="hw-h"><div class="container">
 <p class="eyebrow reveal"><i aria-hidden="true"></i>How startups work with us</p>
-<div class="hd section-head section-head--split reveal"><h2 class="section-title" id="hw-h">Start with one sprint.<span>Or build the whole system.</span></h2><p>Some teams start with a two-week sprint. Others have us build their brand and website, then run it with them as a partner. Most grow from one stage to the next.</p></div>
+<div class="hd section-head section-head--split reveal"><h2 class="section-title" id="hw-h">Start with one sprint.<span>Or build the whole system.</span></h2><p>Some teams start with a two-week sprint. Others bring us in for the whole build, then keep us on as their partner. Most grow from one stage to the next.</p></div>
 <div class="hcs reveal" id="hcs"><article class="hc card card--flush" tabindex="0" data-k="0"><div class="hcm"><img src="img/workwize-team-at-work.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run a launch sprint</span></div>
 <div class="hcb"><div class="hci"><div class="hcl"><span>01 Start</span><em class="tag tag--sm">2 weeks</em></div><h3>Run a launch sprint</h3><p>A fixed two-week sprint on one thing that matters now, shipped as working code. For example: a new landing page, a pitch deck before a raise or one product flow.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="1"><div class="hcm"><img src="img/aliando-team-photo.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Build your system</span></div>
 <div class="hcb"><div class="hci"><div class="hcl"><span>02 Build</span><em class="tag tag--sm">4 to 6 weeks</em></div><h3>Build your system</h3><p>Senior designers and engineers join your team and build the brand, website and design system your next stage runs on. For example: a token-based brand, a full Astro site or a component library in code.</p></div></div></article><article class="hc card card--flush" tabindex="0" data-k="2"><div class="hcm"><img src="img/workwize-team.webp" alt="" loading="lazy"><span class="vt" aria-hidden="true">Run it with a partner</span></div>
@@ -232,10 +233,10 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <div class="l reveal"><p class="eyebrow">Still got questions?</p><h2 class="section-title" id="fq-h">Read the FAQs</h2><p>Straight answers on cost, speed, stack and ownership.</p>
 <ContactCard /></div>
 <div class="list accordion-list">
-<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">What is a design, engineering and growth partner?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>A design, engineering and growth partner is one external team that designs your brand, website and product, builds them in production code and keeps improving them after launch. Nothing is handed from a design agency to a developer to a growth agency, which is where context and time usually get lost.</p></div></div></div>
+<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">What is a design, engineering and growth partner?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>A design, engineering and growth partner is one external team that works like part of yours. It sets the direction, ships it in production code and keeps improving it after launch. Nothing is handed from a design agency to a developer to a growth agency, which is where context and time usually get lost.</p></div></div></div>
 <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">How much does Synq cost?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Launch Sprints start at $9,500 for two weeks of fixed scope. The Partner retainer is $14,000 per month for a senior designer and a design engineer. Full website builds start at $24,000 and take four to six weeks.</p></div></div></div>
 <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">How fast can you start and ship?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>You get a written scope and fixed quote within 48 hours of the first call. Work usually starts within a week, and the first deploy to a live preview URL happens within 10 working days.</p></div></div></div>
-<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Which startups do you work with?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Venture-backed B2B, SaaS, AI and fintech startups from seed to Series B, usually when they are launching, raising, repositioning or scaling past what a single in-house designer can cover.</p></div></div></div>
+<div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Which startups do you work with?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>AI and tech startups from seed to Series B, including B2B, SaaS and fintech companies, usually when they are launching, raising, repositioning or scaling past what a single in-house designer can cover.</p></div></div></div>
 <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">What tech stack do you build in?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Marketing sites are built in Astro and deployed to Cloudflare or Vercel, or in Webflow when your team needs no-code editing. Product work is React, Next.js and Tailwind inside your own repository.</p></div></div></div>
 <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">Do we own the code and design files?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Yes. The repository, Figma files, design system and documentation are yours from day one and live in your accounts.</p></div></div></div>
 <div class="accordion toggle-host"><button type="button" class="accordion-trigger" aria-expanded="false">How is this different from a design subscription?<span class="toggle" aria-hidden="true"><i></i><i></i></span></button><div class="accordion-panel"><div><p>Design subscriptions usually handle one request at a time and stop at design or no-code. Synq runs parallel workstreams and ships production code, with a named senior team rather than a request queue.</p></div></div></div>

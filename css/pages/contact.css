@@ -23,9 +23,7 @@
 .ib:hover{background:var(--effect-raised-dark) var(--color-surface-inverse);border-color:var(--color-border-strong);box-shadow:var(--ring-bevel-dark);color:var(--color-text-inverse)}
 .ib svg{width:var(--size-16);height:var(--size-16)}
 .cl{display:flex;align-items:center;gap:var(--space-8-12);margin-top:var(--space-16-20);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.cl img{height:var(--size-20);width:auto}
-.cl .st{display:flex;gap:var(--space-2)}
-.cl .st svg{width:var(--size-12);height:var(--size-12);fill:var(--color-icon-primary)}
+.cl img:not(.clutch-stars){height:var(--size-20);width:auto}
 .cl b{font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
 .fm{position:sticky;top:var(--space-96);border-radius:var(--card-radius);background:var(--color-surface-muted)}
 .fm .in{border-radius:var(--card-radius);padding:var(--space-24-40)}

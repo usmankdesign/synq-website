@@ -28,6 +28,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
+| "Design, engineering and growth partner for AI and tech startups" everywhere; hero pill without a dot; Clutch stars in Clutch's red (the color lives in the logo file, not in a token); white icon tiles under "What it leads to" | Usman, 2026-12-28 | Homepage, About, Work, contact page, footer, Process page |
 | Smaller photo and name in the homepage case cards, logo icons centered in their circles and closer to the name, eight questions on the Process page | Usman, 2026-12-28 | Homepage case cards; every review; Process page |
 | Client logos in their original colors in reviews; the "Trusted by teams at" strip stays one quiet grey | Usman, 2026-12-28 (twice: "I only asked you to use colored logos for reviews") | Reviews, testimonials, case study quotes; trust strip |
 | Reviews show the logo icon in a circle of one size and the company name in our type; team figures as cards; the 80/20 strip fills on scroll and keeps moving; twelve questions on the Process page | Usman, 2026-12-28 | Every review; homepage; Process page |
