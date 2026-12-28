@@ -28,6 +28,11 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
     ('titles', 'website-design.html', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"You"', 'a lane name and its caption in the schedule read as one label, like a list row'),
+    ('titles', '"Strategy"', 'the same lane label in the schedule'),
+    ('titles', '"Design"', 'the same lane label in the schedule'),
+    ('titles', '"Build"', 'the same lane label in the schedule'),
+    ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
     ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),

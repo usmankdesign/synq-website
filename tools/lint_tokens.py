@@ -24,7 +24,7 @@ import re, glob, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 
 TIERS = [1360, 1200, 1080, 1000, 900, 760, 620, 480, 360]
-PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red)(-[a-z0-9-]*)?\)')
+PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|orange|blue|pink)(-[a-z0-9-]*)?\)')
 LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch)\b|#[0-9a-fA-F]{3,8}\b|rgba?\(|cubic-bezier\(')
 
 tok = open('css/tokens.css').read()
@@ -96,7 +96,7 @@ def _rgb(name, bg=(255, 255, 255), seen=0):
     return tuple(c * a + k * (1 - a) for c, k in zip((r, g, b), bg))
 def _ratio(a, b):
     ya, yb = _Y(a), _Y(b); return (max(ya, yb) + .05) / (min(ya, yb) + .05)
-SCALES = ['gray', 'yellow', 'red']
+SCALES = ['gray', 'yellow', 'red', 'orange', 'blue', 'pink']
 for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
     steps = [f'--color-{sc}{"" if sc.endswith("-a") else "-"}{i}' for i in range(1, 13)]
     missing = [s for s in steps if s not in TOK]
@@ -120,7 +120,9 @@ for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
             d = max(abs(x - y) for x, y in zip(_rgb(s), _rgb(a)))
             if d > 2.5: problems.append(('css/tokens.css', 'scale', f'{a} renders {d:.0f}/255 away from {s} on white'))
 ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xF4, 0xF4, 0xF4), '--color-gray-12': (0, 0, 0),
-          '--color-yellow-9': (0xFF, 0xEB, 0x69), '--color-yellow-12': (0x3A, 0x34, 0x1C), '--color-red-11': (0xC4, 0x32, 0x1E)}
+          '--color-yellow-9': (0xFF, 0xEB, 0x69), '--color-yellow-12': (0x3A, 0x34, 0x1C), '--color-red-11': (0xC4, 0x32, 0x1E),
+          '--color-orange-9': (0xFF, 0xC0, 0x91), '--color-orange-12': (0x27, 0x09, 0x2F), '--color-blue-9': (0xA0, 0xE1, 0xE1), '--color-blue-12': (0x21, 0x23, 0x1E),
+          '--color-pink-9': (0xFF, 0xD8, 0xEF), '--color-pink-12': (0x2D, 0x0A, 0x09)}
 for n, want in ANCHOR.items():
     if n in TOK and tuple(round(x) for x in _rgb(n)) != want:
         problems.append(('css/tokens.css', 'anchor', f'{n} must stay the brand colour {"#%02X%02X%02X" % want}'))
@@ -132,8 +134,8 @@ for sc in SCALES:
             if r < 4.5: problems.append(('css/tokens.css', 'contrast', f'{sc}-{st} on {sc}-{bg} is {r:.2f}:1, under 4.5:1'))
 # only the scales above may hold colour primitives
 for n in TOK:
-    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
-        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
+    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|orange|blue|pink|black|white)-a?\d+$', n):
+        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red, orange, blue, pink and overlay scales'))
 
 # type scale: 2px steps for text, a 4px grid for headings, one role per step
 for n, v in TOK.items():

@@ -67,7 +67,8 @@ USE = {
  '--color-mask-opaque': 'The opaque stop of a CSS mask', '--color-accent': 'Bright Yellow: status dots, highlights, the one accent per view',
  '--color-accent-soft': 'Soft yellow fill behind Dark Gold text', '--color-accent-strong': 'Dark Gold: hover of black buttons and links', '--color-focus-ring': 'Keyboard focus ring',
 }
-brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-2'), ('Bright Yellow', '--color-yellow-9'), ('Dark Gold', '--color-yellow-12'), ('Error red', '--color-red-11')]
+brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-2'), ('Bright Yellow', '--color-yellow-9'), ('Dark Gold', '--color-yellow-12'), ('Error red', '--color-red-11'),
+         ('Bright Orange', '--color-orange-9'), ('Dark Purple', '--color-orange-12'), ('Bright Blue', '--color-blue-9'), ('Dark Charcoal', '--color-blue-12'), ('Bright Pink', '--color-pink-9'), ('Dark Maroon', '--color-pink-12')]
 STEP = [  # step -> job (same for every scale) and where Synq uses it
  (1, 'Page background', 'White page, white card on Mist'), (2, 'Subtle background', 'Mist panels and cards; hover tint on white'),
  (3, 'UI element background', 'Nav pill, disabled field fill, hairlines inside cards'), (4, 'Hovered element', 'Mist hover, image placeholder'),
@@ -89,6 +90,7 @@ c = ['# Colour\n',
      '- `gray-a1` to `gray-a12`: the same steps as transparent black. They render exactly the solid step on white and stay right on Mist and over photos. Borders, text and hovers use these.\n'
      '- `yellow-1` to `yellow-12`: Bright Yellow is step 9, Dark Gold step 12; steps 1 to 8 are its tints. `yellow-a1` to `yellow-a12` are the alpha twins.\n'
      '- `red-1` to `red-12`, `red-a1` to `red-a12`: feedback. The error red is step 11; the other steps follow the Radix red scale.\n'
+     '- `orange-1` to `orange-12`, `blue-1` to `blue-12`, `pink-1` to `pink-12` and their alpha twins: the extended palette. Step 9 is the bright color, step 12 its dark partner for text and icons on it.\n'
      '- `black-a1` to `black-a12`, `white-a1` to `white-a12`: overlays at fixed opacities (5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95%), for scrims, shadows and everything on black, exactly as in Radix.\n\n'
      '**Contrast is built in.** Steps 11 and 12 pass 4.5:1 on steps 1 to 3 of the same scale; `tools/lint_tokens.py` checks every scale is complete, every step is a clear step from the last, every alpha twin matches its solid step, and the brand anchors stay exact.\n\n',
      '\n## What each step is for\n',
@@ -101,6 +103,7 @@ for title, rx in roles:
 c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
+      '- **The extended palette tells kinds of things apart**: the lanes of a schedule, a row of icons. Each bright color carries text and icons in its own dark partner only, always with a label, never as the only signal. Buttons, links and section backgrounds stay black, white and Mist.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
       '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a scale step (`--color-gray-a10`); `tools/lint_tokens.py` fails on a step outside `tokens.css`. A new need maps to a step by its job; scales never grow past 12.\n',
       '- **Contrast.** Body (`gray-12`), secondary (`gray-a11`) and tertiary text (`gray-a10`) meet WCAG AA on white and Mist. Tertiary on black is `white-a7` (5.3:1). Disabled (`gray-a8`) is for disabled controls and the grey second line of headlines, an accepted exception.\n',

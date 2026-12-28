@@ -15,7 +15,6 @@ import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
 import IconTile from '../components/IconTile.astro';
 import TrustStrip from '../components/TrustStrip.astro';
-import CompareSlider from '../components/CompareSlider.astro';
 import Schedule from '../components/Schedule.astro';
 import PlanCards from '../components/PlanCards.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -30,6 +29,7 @@ import projects from '../data/projects.json';
 import '../../css/pages/website-design.css';
 
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
+type Hue = 'yellow' | 'pink' | 'orange' | 'blue';
 const URL = 'https://synq.design/website-design';
 const ld = {
   '@context': 'https://schema.org',
@@ -54,14 +54,14 @@ const ld = {
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website design for AI and tech startups | Synq</title>
-<meta name="description" content="A startup website planned, designed and built by one senior team. Full sites from $24,000 in four to six weeks, landing pages from $9,500 in two.">
+<title>Website design for complex tech products | Synq</title>
+<meta name="description" content="Websites that make AI and tech products easy to understand and trust. Full sites from $24,000 in four to six weeks, landing pages from $9,500 in two.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
-<meta property="og:title" content="Website design for AI and tech startups | Synq">
+<meta property="og:title" content="Website design for complex tech products | Synq">
 <meta property="og:description" content="See the plan week by week, the price before you start and the websites we have built for startups.">
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
@@ -76,26 +76,20 @@ const ld = {
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="wd-h" lines={data.hero.title} />
 <p class="page-header-lede website-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#pricing">See pricing</Button></Cluster>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#timeline">See how it works</Button></Cluster>
 <WebsiteArt label={data.hero.art} />
 </PageHeader>
 
 <div class="container"><TrustStrip /></div>
 
-<Section id="inside" labelledby="inside-h">
-<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="inside-h" layout="split" />
-<CompareSlider before={data.compare.before} after={data.compare.after} control={data.compare.control} notes={data.compare.notes} />
-<Cluster class="website-more"><TextLink href={data.compare.link.href}>{data.compare.link.label}</TextLink></Cluster>
-</Section>
-
 <Section tone="muted" id="timeline" labelledby="timeline-h">
-<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="split" />
-<Schedule plans={data.schedule.plans} label="Choose a project" note={data.schedule.note} />
+<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
+<Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
 <Section id="speed" labelledby="speed-h">
 <SectionHead eyebrow={data.speed.eyebrow} title={data.speed.title} titleGrey={data.speed.titleGrey} lede={data.speed.lede} id="speed-h" layout="split" />
-<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
+<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} tone={r.tone as Hue} /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
 </Section>
 
 <Section space="continue" id="work" labelledby="work-h">
@@ -111,7 +105,7 @@ const ld = {
 
 <Section id="checks" labelledby="checks-h">
 <SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} tone={c.tone as Hue} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
 <Section space="flush-top" id="reviews"><ReviewStrip /></Section>

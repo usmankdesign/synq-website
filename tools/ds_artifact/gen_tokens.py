@@ -86,7 +86,7 @@ for k, v in D.items():
         val = hexify(v)
         if not val: continue
     note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', k)
+    sm = re.match(r'color-(gray|yellow|red|orange|blue|pink|black|white)-(a?)(\d+)$', k)
     if sm:
         sc, al, n = sm.group(1), sm.group(2), int(sm.group(3))
         job = next(j for st, j, u in STEP if st == n)
@@ -102,8 +102,8 @@ def order(c):
     if n in BRAND: return (0, BRAND.index(n), n)
     stem = n.split('-')[1]
     if '{' in c['value'] and stem in ROLE_ORDER: return (1, ROLE_ORDER.index(stem), n)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', n)
-    if sm: return (2, ['gray', 'yellow', 'red', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
+    sm = re.match(r'color-(gray|yellow|red|orange|blue|pink|black|white)-(a?)(\d+)$', n)
+    if sm: return (2, ['gray', 'yellow', 'red', 'orange', 'blue', 'pink', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
     return (3, 0, n)   # scales last, in step order
 colors.sort(key=order)
 
