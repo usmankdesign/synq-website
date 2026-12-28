@@ -1,5 +1,5 @@
 import { $, $$, byId, reducedMotion } from './dom';
-/** Step tabs: one panel at a time, chosen with a tab, the arrow keys or the two buttons. Tabs up to the open one read as reached. */
+/** Step tabs: one panel at a time, chosen with a tab, the arrow keys or the two buttons. The line runs up to the open tab. */
 export const stepTabs = (root: HTMLElement): void => {
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root), list = $('[role="tablist"]', root), count = $('[data-current]', root);
   const moves = $$<HTMLButtonElement>('[data-move]', root);
@@ -9,7 +9,7 @@ export const stepTabs = (root: HTMLElement): void => {
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === open));
       tab.tabIndex = i === open ? 0 : -1;
-      tab.classList.toggle('is-reached', i <= open);
+      tab.classList.toggle('is-done', i < open);
       byId(tab.getAttribute('aria-controls') ?? '')?.classList.toggle('is-active', i === open);
     });
     if (count) count.textContent = String(open + 1);
