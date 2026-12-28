@@ -1,7 +1,8 @@
 ---
-// Statement list: short principles in large type that fill in as you scroll. See design-system/components/statement-list.md.
+// Statement list: short principles in large type, the point in black and its reason in grey, that fill in as you scroll.
+// See design-system/components/statement-list.md.
 import '../../css/components/statement-list.css';
-interface Props { items: string[] }
+interface Props { items: { lead: string; text: string }[] }
 const { items } = Astro.props;
 ---
-<ol class="statement-list">{items.map((t, i) => <li class="statement"><span class="statement-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p class="statement-text">{t}</p></li>)}</ol>
+<ol class="statement-list">{items.map((t, i) => <li class="statement"><span class="statement-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p class="statement-text"><strong class="statement-lead">{t.lead}</strong> {t.text}</p></li>)}</ol>

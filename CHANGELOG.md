@@ -2,6 +2,15 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.32.0 · 2026-12-28
+- Process page, second version: a centered hero with the six steps drawn on top, six beliefs with their reasons, five layers, results with icons, a "Keep exploring" section and questions about AI. More space between the sections; smaller step names and result numbers.
+- Illustrations redrawn in outlines, with more detail, on one clock per drawing. While the six steps scroll, the picture stands still and changes with the step.
+- New component `<LinkRows>`: pages to read next, each with an icon.
+- New component `<PageTitle>`: the title of every page except the homepage stands in two lines of nearly the same length. Work, Services, Contact and the case study pages have slightly shorter titles for it; cards and search titles keep theirs.
+- Pills on a white background are light grey everywhere.
+- New favicon, home screen icon and web app icons from the Synq "S".
+- 9.31.0 is recorded as the approved baseline.
+
 ## 9.31.0 · 2026-12-28
 - New case study `/projects/nexigence`: research, identity, guidelines and Webflow website for Nexigence AI, on the case study template. Its Work card opens it and is no longer "Coming soon".
 - New testimonial from Ash Philips, Managing Director of Cloudwiise, with photo and logo.

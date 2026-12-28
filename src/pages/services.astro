@@ -4,6 +4,7 @@
 // OfferCatalog of Service items) is generated from the same data, so markup and visible text never drift apart.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -67,7 +68,7 @@ const ld = {
 
 <PageHeader labelledby="services-h" class="services-header">
 <Eyebrow marker={false}>Services</Eyebrow>
-<h1 class="page-header-title text-heading-1 headline-inline services-title" id="services-h">{data.hero.title[0]}<br> {data.hero.title[1]} <span>{data.hero.titleGrey}</span></h1>
+<PageTitle id="services-h" lines={data.hero.title} grey={data.hero.titleGrey} />
 <p class="page-header-lede">{data.hero.lede[0]}<br class="services-break"> {data.hero.lede[1]}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="projects.html">See the work</Button></Cluster>
 </PageHeader>

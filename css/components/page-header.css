@@ -7,11 +7,12 @@
    </div></section>
    --center  centred text, for headers that stand alone (Work, Intro).
    --tall    a full section's bottom padding, for headers that carry content below them (Contact).
-   The page sets the title size and width with a text style and a --measure-title-* token. */
+   The title is the <PageTitle> component: two lines of nearly the same length, never a narrow column of words. */
 @layer components {
 .page-header{padding:var(--page-header-padding-top) 0 var(--page-header-padding-bottom)}
 .page-header--tall{padding-bottom:var(--space-section)}
-.page-header-title{margin:0;font-weight:var(--page-header-title-weight);line-height:var(--page-header-title-line-height);letter-spacing:var(--page-header-title-letter-spacing)}
+.page-header-title{margin:0;font-weight:var(--page-header-title-weight);line-height:var(--page-header-title-line-height);text-wrap:balance;letter-spacing:var(--page-header-title-letter-spacing)}
+@media (max-width:760px){.page-header-break{display:none}}
 .page-header-lede{margin:var(--page-header-lede-gap) 0 0;max-width:var(--page-header-lede-width);font-size:var(--page-header-lede-size);line-height:var(--page-header-lede-line-height);color:var(--page-header-lede-color)}
 .page-header-actions{margin-top:var(--page-header-actions-gap)}
 .page-header--center{text-align:center}

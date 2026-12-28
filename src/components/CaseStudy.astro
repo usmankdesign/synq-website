@@ -7,6 +7,7 @@ import Avatar from './Avatar.astro';
 import Cta from './Cta.astro';
 import ServiceTags from './ServiceTags.astro';
 import PageHeader from './PageHeader.astro';
+import PageTitle from './PageTitle.astro';
 import ProjectCard from './ProjectCard.astro';
 import projects from '../data/projects.json';
 import '../../css/pages/case-study.css';
@@ -14,7 +15,7 @@ interface Shot { src: string; alt: string; caption?: string; whole?: boolean }  
 interface Section { id: string; label: string; title: string; body: string[]; points?: string[][]; swatches?: string[][]; tools?: string[]; images?: Shot[][] }   // images: rows; one image is a .fig, two are a .duo
 interface Props { study: {
   slug: string; updated: string; client: string; logo: string; seo: { title: string; description: string; summary: string };
-  title: string; industry: string; years: string; services: string[]; details: string[][]; live?: string;
+  title: string; heading: string[]; industry: string; years: string; services: string[]; details: string[][]; live?: string;
   cover: Shot; stats: { value: string; unit?: string; label: string }[];
   overview: { lead: string; body: string }; sections: Section[];
   results: { title: string; rows: string[][]; body: string; images?: Shot[][]; quote?: { text: string; name: string; initials: string; photo?: string; role: string } };
@@ -62,7 +63,7 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <ol class="crumb" aria-label="Breadcrumb"><li><a class="link" href="projects.html">Work</a></li><li aria-current="page">{s.client}</li></ol>
 <div class="g">
 <div>
-<h1 class="page-header-title" id="cs-h">{s.title}</h1>
+<PageTitle id="cs-h" class="text-heading-2" lines={s.heading} />
 <div class="cmeta"><p class="ln">{s.industry}<i aria-hidden="true"></i>{s.years}</p><ServiceTags class="chp" tone="muted" items={s.services} /></div>
 </div>
 <div class="mpn"><dl class="meta">

@@ -37,7 +37,7 @@ css/
   pages/*.css               page compositions only
 functions/api/contact.ts    contact form endpoint (Cloudflare Pages Function)
 workers/contact-mail/       Worker that emails the enquiries, called by the endpoint
-public/                     copied as is: _headers, _redirects, robots.txt, favicon, og.png
+public/                     copied as is: _headers, _redirects, robots.txt, icons (favicon.svg, favicon.ico, apple-touch-icon, icon-*, site.webmanifest), og.png
 img/                        photos and logos (resized variants are generated at build)
 design-system/              design system docs (foundations, components, governance)
 tokens/                     token exports: tokens.json, synq.tokens.json (W3C DTCG)

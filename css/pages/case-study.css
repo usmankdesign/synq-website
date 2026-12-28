@@ -2,7 +2,7 @@
 .crumb{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-24-40);padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary)}
 .crumb li+li::before{content:"/";margin-right:var(--space-8);color:var(--color-ornament-separator)}
 .csh .g{display:grid;grid-template-columns:var(--grid-split-7-4);gap:var(--space-48-80);align-items:end}
-.csh h1{font-size:var(--text-heading-2-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing);max-width:var(--measure-title-md)}
+.csh h1{font-size:var(--text-heading-2-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing)}
 .cmeta{margin-top:var(--space-16-24)}
 .cmeta .ln{display:flex;align-items:center;gap:var(--space-8);margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary)}
 .cmeta .ln i{width:var(--size-4);height:var(--size-4);border-radius:var(--radius-round);background:var(--color-ornament-separator)}
