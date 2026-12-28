@@ -27,6 +27,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
+    ('titles', 'website-design.html', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
     ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),
