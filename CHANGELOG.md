@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.36.0 · 2026-12-28
+- Process page: eight questions instead of twelve.
+- Homepage case cards: the client's photo is 48px instead of 56 and the name 18px instead of 20. The review strip keeps its sizes.
+- Client logo circles: every icon is centered on its center of mass and keeps the same margin to the circle. Icon and circle are one box, so they cannot drift apart. The company name stands 4px from the circle instead of 8.
+- 9.35.0 is recorded as the approved baseline.
+
 ## 9.35.0 · 2026-12-28
 - "Trusted by teams at": all logos are the same quiet grey again and turn black on hover. Original colors are for reviews.
 - Reviews: `<ClientLogo>` is the icon of the client's logo in a circle of one size, then the company name in our own type. The same in the review strip, the testimonials and the homepage case cards.

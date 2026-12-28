@@ -5100,24 +5100,13 @@
  },
  "client": {
   "logo-gap": {
-   "$value": "{space.8}",
+   "$value": "{space.4}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-8)",
+     "css": "var(--space-4)",
      "name": "--client-logo-gap"
-    }
-   }
-  },
-  "logo-icon-size": {
-   "$value": "{size.16}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-16)",
-     "name": "--client-logo-icon-size"
     }
    }
   },
@@ -6426,6 +6415,38 @@
      "layer": "component",
      "css": "var(--text-heading-6-size)",
      "name": "--review-card-name-size"
+    }
+   }
+  },
+  "card-panel-avatar-radius": {
+   "$value": "{radius.12}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-12)",
+     "name": "--review-card-panel-avatar-radius"
+    }
+   }
+  },
+  "card-panel-avatar-size": {
+   "$value": "{size.48}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-48)",
+     "name": "--review-card-panel-avatar-size"
+    }
+   }
+  },
+  "card-panel-name-size": {
+   "$value": "{text.lead-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-lead-size)",
+     "name": "--review-card-panel-name-size"
     }
    }
   },
