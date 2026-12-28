@@ -1,0 +1,6 @@
+/* Clutch rating stars: five stars in the red of Clutch's own logo. The color lives in the file, as in every logo.
+   <img class="clutch-stars" src="img/logos/clutch-stars.svg" alt="">   --sm beside caption text. The rating stands beside it as text. */
+@layer components {
+.clutch-stars{display:block;flex:none;width:auto;height:var(--clutch-stars-height)}
+.clutch-stars--sm{height:var(--clutch-stars-height-sm)}
+}

@@ -1,9 +1,10 @@
-/* Icon tile: <span class="icon-tile" aria-hidden="true"><svg></span>. --sm in lists. Inside an open service row it turns black. */
+/* Icon tile: <span class="icon-tile" aria-hidden="true"><svg></span>. --sm in lists. --raised: white, inside a Mist card. Inside an open service row it turns black. */
 @layer components {
 .icon-tile{flex:none;display:inline-grid;place-items:center;width:var(--icon-tile-size);height:var(--icon-tile-size);border-radius:var(--icon-tile-radius);background:var(--icon-tile-bg);box-shadow:var(--icon-tile-ring);color:var(--icon-tile-color);transition:background var(--motion-base),color var(--motion-base)}
 .icon-tile svg{display:block;width:var(--icon-tile-icon-size);height:var(--icon-tile-icon-size)}
 .icon-tile--sm{width:var(--icon-tile-size-sm);height:var(--icon-tile-size-sm);border-radius:var(--icon-tile-radius-sm)}
 .icon-tile--sm svg{width:var(--icon-tile-icon-size-sm);height:var(--icon-tile-icon-size-sm)}
+.icon-tile--raised{background:var(--icon-tile-raised-bg)}
 .is-open>.service-heading .icon-tile{background:var(--icon-tile-active-bg);color:var(--icon-tile-active-color)}
 @media (prefers-reduced-motion:reduce){.icon-tile{transition:none}}
 }

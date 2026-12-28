@@ -1,6 +1,6 @@
 # synq.design
 
-Website and design system for **Synq**, the design, engineering and growth partner for fast-growing startups. Astro + strict TypeScript, static output, deployed on Cloudflare Pages.
+Website and design system for **Synq**, the design, engineering and growth partner for AI and tech startups. Astro + strict TypeScript, static output, deployed on Cloudflare Pages.
 
 ## Quick start
 

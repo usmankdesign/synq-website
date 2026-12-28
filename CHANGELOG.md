@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.37.0 · 2026-12-28
+- Positioning: Synq says what it is, a design, engineering and growth partner for AI and tech startups, instead of listing what it designs. Homepage hero, statement and questions, About, Work, Services, FAQ, page titles and descriptions, structured data, llms.txt and the share picture.
+- Homepage hero pill: no dot. "Q1 2027" stands in a yellow chip.
+- Clutch stars are red, the red of Clutch's own logo: new component `<ClutchStars>` on the homepage, the contact page and in the footer.
+- "What it leads to" on the Process page: icons on white tiles (`<IconTile raised>`).
+- Favicon and home screen icon have their content's hash in the address, so browsers fetch a new one at once.
+- 9.36.0 is recorded as the approved baseline.
+
 ## 9.36.0 · 2026-12-28
 - Process page: eight questions instead of twelve.
 - Homepage case cards: the client's photo is 48px instead of 56 and the name 18px instead of 20. The review strip keeps its sizes.

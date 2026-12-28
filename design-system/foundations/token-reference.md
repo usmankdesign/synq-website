@@ -645,6 +645,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--client-logo-gap` | `var(--space-4)` |
 | `--client-logo-size` | `var(--size-24)` |
 
+### Clutch stars
+
+| Token | Value |
+|---|---|
+| `--clutch-stars-height` | `var(--size-16)` |
+| `--clutch-stars-height-sm` | `var(--size-12)` |
+
 ### Qa
 
 | Token | Value |
@@ -784,6 +791,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--icon-tile-icon-size-sm` | `var(--size-16)` |
 | `--icon-tile-radius` | `var(--radius-12)` |
 | `--icon-tile-radius-sm` | `var(--radius-8)` |
+| `--icon-tile-raised-bg` | `var(--color-surface-raised)` |
 | `--icon-tile-ring` | `var(--ring-control)` |
 | `--icon-tile-size` | `var(--size-40)` |
 | `--icon-tile-size-sm` | `var(--size-32)` |

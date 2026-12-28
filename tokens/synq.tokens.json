@@ -5122,6 +5122,30 @@
    }
   }
  },
+ "clutch": {
+  "stars-height": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--clutch-stars-height"
+    }
+   }
+  },
+  "stars-height-sm": {
+   "$value": "{size.12}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-12)",
+     "name": "--clutch-stars-height-sm"
+    }
+   }
+  }
+ },
  "qa": {
   "answer-color": {
    "$value": "{color.text-secondary}",
@@ -6276,6 +6300,16 @@
      "layer": "component",
      "css": "var(--radius-8)",
      "name": "--icon-tile-radius-sm"
+    }
+   }
+  },
+  "tile-raised-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--icon-tile-raised-bg"
     }
    }
   },

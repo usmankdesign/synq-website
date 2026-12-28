@@ -220,7 +220,7 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
@@ -508,7 +508,7 @@ Full-bleed black closing section with a photo, the closing headline and two acti
 
 comp('Footer', 'Navigation', 720, """
 # Footer
-Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row.
+Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three columns of links, live location cards, Clutch rating and the legal row. The rating's stars are `<ClutchStars />`: five stars in the red of Clutch's own logo, from `img/logos/clutch-stars.svg`, always beside the Clutch logo and the score as text (`size="sm"` beside caption text).
 
 **Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
