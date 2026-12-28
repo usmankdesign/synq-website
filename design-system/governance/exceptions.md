@@ -315,4 +315,4 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-No placeholder names, reviews or addresses remain. Still to confirm with Usman: the full review from Wemade, and Compound's stage, size and dates.
+No placeholder names, reviews or addresses remain. Still to confirm with Usman: Compound's stage, size and dates.

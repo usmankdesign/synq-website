@@ -12,7 +12,7 @@
 .schedule-option[aria-pressed="true"]{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .schedule-option:focus-visible,.schedule-bar:focus-visible,.schedule-item summary:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 .schedule-time{display:inline-flex;align-items:center;height:var(--size-32);padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-primary);font-size:var(--text-caption-size);transition:background var(--motion-fast)}
-.schedule-option[aria-pressed="true"] .schedule-time{background:var(--color-surface-inverse-raised);color:var(--color-text-inverse)}
+.schedule-option[aria-pressed="true"] .schedule-time{background:var(--color-accent-soft);color:var(--color-accent-strong)}
 .schedule-plan{width:100%}
 .schedule-plan[hidden]{display:none}
 .schedule-grid{border-radius:var(--schedule-radius);background:var(--schedule-bg);box-shadow:var(--ring-media)}

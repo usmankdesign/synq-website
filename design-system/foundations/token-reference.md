@@ -533,7 +533,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-accent-pink-line` | `var(--color-pink-8)` |
 | `--color-accent-pink-soft` | `var(--color-pink-6)` |
 | `--color-accent-pink-strong` | `var(--color-pink-12)` |
-| `--color-accent-soft` | `var(--color-yellow-a6)` |
+| `--color-accent-soft` | `var(--color-yellow-6)` |
 | `--color-accent-strong` | `var(--color-yellow-12)` |
 | `--color-focus-ring` | `var(--color-gray-12)` |
 
@@ -1167,7 +1167,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--badge-bg` | `var(--color-accent)` |
+| `--badge-bg` | `var(--color-accent-soft)` |
 | `--badge-height` | `var(--size-24)` |
 | `--badge-padding-x` | `var(--space-8)` |
 | `--badge-radius` | `var(--radius-badge)` |

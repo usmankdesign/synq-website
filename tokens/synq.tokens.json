@@ -2478,12 +2478,12 @@
    }
   },
   "accent-soft": {
-   "$value": "{color.yellow.a6}",
+   "$value": "{color.yellow.6}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-yellow-a6)",
+     "css": "var(--color-yellow-6)",
      "name": "--color-accent-soft"
     }
    }
@@ -8862,11 +8862,11 @@
  },
  "badge": {
   "bg": {
-   "$value": "{color.accent}",
+   "$value": "{color.accent-soft}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-accent)",
+     "css": "var(--color-accent-soft)",
      "name": "--badge-bg"
     }
    }

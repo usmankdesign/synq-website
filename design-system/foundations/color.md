@@ -134,7 +134,7 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-accent-pink-line` | `#ffdef1` |  |
 | `--color-accent-pink-soft` | `#ffe8f5` |  |
 | `--color-accent-pink-strong` | `#2D0A09` |  |
-| `--color-accent-soft` | `rgba(255,235,105,.6)` | Soft yellow fill behind Dark Gold text |
+| `--color-accent-soft` | `#fff3a5` | Soft yellow fill behind Dark Gold text |
 | `--color-accent-strong` | `#3A341C` | Dark Gold: hover of black buttons and links |
 | `--color-focus-ring` | `#000` | Keyboard focus ring |
 

@@ -32,7 +32,7 @@ A service gets its own page when it has its own buyer question, real proof and s
 
 `design-system/content.md` sets the voice. On top of it:
 
-- Answer first, then explain. Each section should make sense when quoted alone, with the subject named ("A Synq Website Build starts at $24,000"), but don't chop the text up for machines.
+- Answer first, then explain. Each section should make sense when quoted alone, with the subject named ("A Synq Website Build starts at $4,500"), but don't chop the text up for machines.
 - Every number has a source, a date or "as reported by the client". No invented results, quotes, logos or authors. Unknown means left out, not a placeholder on a live page.
 - Say what we would tell a friend, including when not to hire us.
 - US spelling.
