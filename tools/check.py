@@ -4,7 +4,7 @@
   2. astro build         the site from src/ into dist/
   3. snap.py + diff.py   screenshots of every page at 5 widths, compared with the baseline
   4. dom_compare.py      the DOM the browser builds, compared with the baseline
-  5. functional.py       44 behaviour checks
+  5. functional.py       45 behaviour checks
   6. states.py           589 hover and focus states
   7. a11y.py             axe (WCAG 2.2 AA) and focus checks
   8. rhythm.py           the rendered gap between every eyebrow and its heading, and the eyebrow's size
