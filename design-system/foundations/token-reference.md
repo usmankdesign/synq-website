@@ -1232,6 +1232,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--link-card-bg` | `var(--color-surface-raised)` |
+| `--link-card-border` | `var(--color-border-default)` |
+| `--link-card-name-size` | `var(--text-heading-6-size)` |
+| `--link-card-padding` | `var(--space-16-20)` |
+| `--link-card-radius` | `var(--radius-surface-sm)` |
 | `--link-row-border` | `var(--color-border-default)` |
 | `--link-row-name-size` | `var(--text-heading-6-size)` |
 | `--link-row-padding` | `var(--space-16-20)` |

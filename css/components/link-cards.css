@@ -1,0 +1,16 @@
+/* Link cards: related pages, two in a row on a Mist section. The whole card is one link; on hover its tile turns black and the arrow moves.
+   <ul class="link-cards"><li><a class="link-card" href="..."><span class="link-card-head"><span class="icon-tile" aria-hidden="true">svg</span>
+     <span class="link-card-name">Name</span><span class="link-card-arrow" aria-hidden="true">svg</span></span><span class="link-card-text">Text</span></a></li></ul>
+   One in a row below 620px. */
+@layer components {
+.link-cards{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.link-card{display:flex;flex-direction:column;height:100%;border-radius:var(--link-card-radius);background:var(--link-card-bg);box-shadow:var(--ring-media);color:var(--color-text-primary);text-decoration:none}
+.link-card-head{display:flex;align-items:center;gap:var(--space-12);padding:var(--link-card-padding);border-bottom:var(--border-width-thin) solid var(--link-card-border)}
+.link-card-name{flex:1;min-width:0;font-size:var(--link-card-name-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.link-card-text{padding:var(--link-card-padding);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.link-card-arrow{display:grid;transition:transform var(--motion-base) var(--motion-ease)}
+.link-card-arrow svg{display:block;width:var(--size-16);height:var(--size-16)}
+@media (hover:hover){.link-card:hover{--icon-tile-bg:var(--icon-tile-active-bg);--icon-tile-color:var(--icon-tile-active-color)}.link-card:hover .link-card-arrow{transform:translateX(var(--space-4))}}
+@media (max-width:620px){.link-cards{grid-template-columns:var(--grid-cols-1)}}
+@media (prefers-reduced-motion:reduce){.link-card-arrow{transition:none}}
+}

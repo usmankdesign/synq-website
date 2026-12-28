@@ -12,7 +12,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | 1000px | Dense rows reflow | case-study (4), contact (3), footer (2), header (1), home (9), plan-cards (2), schedule (13), website-design (1) |
 | 900px | Two-column grids stack; section heads stack | about (2), art (1), composition (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), sync-track (8) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | about (1), art (2), home (18), intro (6), page-header (1), review-strip (1), section-head (1), stat-cards (1), webflow-to-astro (1) |
-| 620px | Large phone: stacked actions, smaller media | art (5), case-study (3), contact (5), footer (1), home (11), project-card (1), review-strip (1), schedule (3), services (1), topbar (3), website-design (1), work (5) |
+| 620px | Large phone: stacked actions, smaller media | art (5), case-study (3), contact (5), footer (1), home (11), link-cards (1), project-card (1), review-strip (1), schedule (3), services (1), topbar (3), website-design (1), work (5) |
 | 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (10), service (1), stat-list (1), work (1) |
 | 360px | Small phone: last tightening | contact (3), footer (6), home (5), process-step (1) |
 

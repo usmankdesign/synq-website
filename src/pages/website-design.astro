@@ -19,7 +19,7 @@ import Schedule from '../components/Schedule.astro';
 import PlanCards from '../components/PlanCards.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
-import LinkRows from '../components/LinkRows.astro';
+import LinkCards from '../components/LinkCards.astro';
 import AccordionList from '../components/AccordionList.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Cta from '../components/Cta.astro';
@@ -110,12 +110,14 @@ const ld = {
 <ReviewStrip />
 </Section>
 
-<Section space="flush-top" id="keep-exploring" labelledby="explore-h">
-<SectionHead title={data.explore.title} id="explore-h" />
-<LinkRows items={data.explore.items} />
+<Section tone="muted" id="keep-exploring" labelledby="explore-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
+<LinkCards items={data.explore.items} />
+</AsideSplit>
 </Section>
 
-<Section space="continue" id="questions" labelledby="questions-h">
+<Section id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
 <AccordionList items={data.faq.items} />

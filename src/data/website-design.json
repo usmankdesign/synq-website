@@ -7,13 +7,13 @@
    "Website design for",
    "complex tech products."
   ],
-  "lede": "The harder a product is to explain, the more its website has to do. We help AI and tech companies, from seed stage to scale-up, get understood in seconds, earn trust and win the call."
+  "lede": "We design and build websites that get a complex product understood, trusted and bought, for AI and tech teams from seed stage to scale-up."
  },
  "schedule": {
   "eyebrow": "Our process",
   "title": "How your website",
-  "titleGrey": "comes together.",
-  "lede": "A full website takes four to six weeks and a landing page takes two. Gray is your part, the rest is ours. Open any step to see what you keep.",
+  "titleGrey": "project works.",
+  "lede": "A full website in four to six weeks, or a landing page in two. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
   "hint": "Choose any step to see what happens there.",
   "keep": "What you keep",
   "note": "A typical plan. The dates for your project are in your written scope.",
@@ -439,9 +439,9 @@
  },
  "speed": {
   "eyebrow": "How long it takes",
-  "title": "How fast a new site",
-  "titleGrey": "gets to launch.",
-  "lede": "You know the scope, the price and the launch date before any work begins.",
+  "title": "How long a new site",
+  "titleGrey": "takes to launch.",
+  "lede": "The timelines we work to, written into your scope before any work starts.",
   "items": [
    {
     "icon": "note",
@@ -467,9 +467,9 @@
  },
  "work": {
   "eyebrow": "Recent websites",
-  "title": "Hard to explain,",
-  "titleGrey": "easy to understand.",
-  "lede": "Three companies with a lot to say, and the results they reported after we worked together.",
+  "title": "A few of our",
+  "titleGrey": "recent websites.",
+  "lede": "Three complex products made easier to explain, with the results each company reported.",
   "projects": [
    {
     "name": "Workwize",
@@ -491,9 +491,9 @@
  },
  "pricing": {
   "eyebrow": "Pricing",
-  "title": "A fixed project,",
+  "title": "One project,",
   "titleGrey": "or a team every month.",
-  "lede": "Choose a project for a launch or a redesign. Choose the monthly plan for what comes after: new pages, campaigns and tests.",
+  "lede": "A single project for a launch or a redesign. A monthly partnership for what comes next: new pages, campaigns, tests and updates.",
   "listLabel": "What's included",
   "plans": [
    {
@@ -550,37 +550,37 @@
   "eyebrow": "Before launch",
   "title": "What we check",
   "titleGrey": "before a site goes live.",
-  "lede": "A beautiful site can still be slow, hard to use or impossible to find. These six checks are part of every project.",
+  "lede": "A good-looking site can still be slow, hard to use or missing from search. We check these six things on every project.",
   "items": [
    {
     "icon": "gauge",
     "name": "Page speed",
-    "text": "Pictures, fonts and scripts are kept light, and loading is measured on every page."
+    "text": "Pictures sized for each screen, video loaded only when needed, and speed measured before launch."
    },
    {
     "icon": "accessibility",
     "name": "Accessibility",
-    "text": "Contrast, keyboard use and labels are tested, so everyone can use the site."
+    "text": "Contrast, focus, labels and keyboard use, tested against WCAG 2.2."
    },
    {
     "icon": "sitemap",
     "name": "Search structure",
-    "text": "Headings, page titles, structured data and a sitemap, for Google and for AI answers."
+    "text": "Clear headings and addresses, with page titles, descriptions and structured data for Google and AI answers."
    },
    {
     "icon": "signpost",
     "name": "Redirects",
-    "text": "On a redesign, every old address leads to the right new page, so you keep your traffic."
+    "text": "On a redesign, every old address stays or leads to its closest new page, to protect the rankings you have."
    },
    {
     "icon": "devices",
     "name": "Phones and tablets",
-    "text": "Each page is looked at on small, medium and large screens, not only made to fit."
+    "text": "Every section is designed for small screens, not shrunk down from the desktop page."
    },
    {
     "icon": "chart-line",
     "name": "Forms and tracking",
-    "text": "We send a test lead through every form and check that it reaches your inbox and reports."
+    "text": "Demo bookings, sign-ups and forms are tested and tracked, so you know what the new site brings in."
    }
   ]
  },
@@ -591,49 +591,55 @@
   "lede": "Reviews of brand and website projects led by Synq's founder."
  },
  "explore": {
+  "eyebrow": "Related services",
   "title": "Need more than a website?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
   "items": [
    {
     "icon": "pen",
     "name": "Brand identity",
-    "text": "Positioning, logo and guidelines to settle before the website.",
+    "text": "A clear visual system to settle before the website starts.",
     "href": "services.html#brand-identity"
    },
    {
     "icon": "framer",
     "name": "Framer development",
-    "text": "A site your team edits visually, with motion built in.",
+    "text": "Fast, polished sites with motion, a CMS and simple editing.",
     "href": "services.html#framer-development"
-   },
-   {
-    "icon": "blocks",
-    "name": "Webflow development",
-    "text": "A site your marketing team edits visually, without a developer.",
-    "href": "services.html#webflow-development"
-   },
-   {
-    "icon": "magnifier",
-    "name": "SEO and AEO",
-    "text": "Get found on Google and quoted by ChatGPT and Perplexity.",
-    "href": "services.html#seo-aeo"
-   },
-   {
-    "icon": "trend-up",
-    "name": "Conversion optimization",
-    "text": "Find where visitors drop off, test a fix and keep what wins.",
-    "href": "services.html#conversion-optimization"
    },
    {
     "icon": "layout-dashboard",
     "name": "Product design",
-    "text": "Clear screens and flows for the product behind the website.",
+    "text": "Screens and flows that make your product easier to use and explain.",
     "href": "services.html#product-design"
+   },
+   {
+    "icon": "blocks",
+    "name": "Webflow development",
+    "text": "CMS websites your marketing team can run and grow.",
+    "href": "services.html#webflow-development"
+   },
+   {
+    "icon": "code",
+    "name": "Custom development",
+    "text": "Next.js and React builds for sites that need more control.",
+    "href": "services.html#custom-development"
+   },
+   {
+    "icon": "film",
+    "name": "Motion design",
+    "text": "Product animations, explainers and launch videos.",
+    "href": "services.html#motion-design"
    }
   ]
  },
  "faq": {
   "eyebrow": "Before you start",
-  "title": "Questions about website design.",
+  "title": "Your website questions.",
   "items": [
    {
     "id": "agency",
