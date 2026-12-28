@@ -1,6 +1,7 @@
 ---
 // StatCards: figures as cards on a black section: a pill with an icon, the number, and one short line about it.
-// See design-system/components/stat-cards.md. Numbers count up once when the cards come into view (src/scripts/lib/count-up.ts).
+// See design-system/components/stat-cards.md. Numbers count up once when the cards come into view (src/scripts/lib/count-up.ts),
+// started by the page's script, so the page loads one file: $$('[data-count-up]').forEach(e => countUp(e)).
 import Icon from './Icon.astro';
 import '../../css/components/stat-cards.css';
 interface Item { label: string; icon: string; to: number; prefix?: string; suffix?: string; text: string }
@@ -8,4 +9,3 @@ interface Props { items: Item[]; class?: string }
 const { items, class: extra } = Astro.props;
 ---
 <ul class={['stat-cards', extra].filter(Boolean).join(' ')} data-count-up>{items.map(({ label, icon, to, prefix = '', suffix = '', text }) => <li class="stat-card"><span class="tag tag--inverse"><Icon name={`service/${icon}`} />{label}</span><p class="stat-card-text"><b class="stat-card-value" data-to={to} data-pre={prefix} data-suf={suffix}>{prefix}{to}{suffix}</b> {text}</p></li>)}</ul>
-<script>import { countUp } from '../scripts/lib/count-up'; document.querySelectorAll<HTMLElement>('[data-count-up]').forEach(e => countUp(e));</script>

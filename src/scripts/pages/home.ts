@@ -5,6 +5,7 @@
  *   dots     dot field that starts once in view (#dots)
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
+ *   counts   stat cards count up ([data-count-up])
  *   strip    80/20 strip fill and figures (.split)
  *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
@@ -140,6 +141,9 @@ if (!RM) {
     });
   }
 }
+
+// stat cards
+$$('[data-count-up]').forEach(e => countUp(e));
 
 // AI and team strip: fills from the left while the figures count up, once it is on screen
 {
