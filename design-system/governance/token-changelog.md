@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.35.0
+**Added, semantic:** `--effect-hatch-step` (one repeat of the hatch, for moving it). **Added, component:** `--client-logo-size`, `--client-logo-icon-size`, `--client-logo-gap`, `--stat-card-*` (4). **Removed, component:** `--client-logo-height`, `--client-logo-height-stacked`.
+
 ## 9.34.0
 **Added, semantic:** `--space-content-gap-lg` (section head to content without a panel or cards). **Added, component:** `--art-step-scale`, `--section-space-continue`.
 

@@ -77,7 +77,7 @@ const ld = {
 </AsideSplit>
 </Section>
 
-<Section space="continue" id="steps" labelledby="steps-h">
+<Section id="steps" labelledby="steps-h">
 <SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="split" gap="lg" />
 <ol class="process-steps">{data.steps.items.map((s, i) => <ProcessStep step={s} number={i + 1} total={data.steps.items.length} />)}</ol>
 <p class="text-body text-secondary process-note">{data.steps.noteText}</p>

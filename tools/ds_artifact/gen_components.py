@@ -242,11 +242,11 @@ comp('ReviewStrip', 'Content', 420, """
 # Review strip
 Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
-**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `logo` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
+**Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `mark` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
 **Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person, no tags.
 
-**Client logo** `<ClientLogo>` stands in for the company name, in the client's original colors, at `--client-logo-height` (`--client-logo-height-stacked` for a two-line logo). Without a logo file the name is text.
+**Client logo** `<ClientLogo mark company>` ends every "role at company" line: the icon of the client's logo in its own colors, in a white circle of one size (`--client-logo-size`), then the company name in our own type. The circle keeps it readable on white and on Mist. The icon is cut from the client's own logo file (`img/logos/<client>-mark.svg`), never drawn. Without a logo file the circle holds the company's first letter.
 
 **Behaviour** The track loops with the shared `mq` keyframes over `--review-strip-duration`; hover pauses it; reduced motion stops it and lets the track scroll sideways. A quote longer than `--review-card-quote-lines` gets a "Read more" button (`src/scripts/lib/review-strip.ts`). It opens the full review, one at a time, and the strip waits until it is closed.
 
@@ -351,6 +351,17 @@ Figures or credentials as a definition list: a hairline above each, the value la
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
+comp('StatCards', 'Content', 330, """
+# Stat cards
+Up to three figures as raised cards on a black section: a pill with an icon, the number, and one short line about it. Used under the team on the homepage.
+
+**Markup** `<StatCards items={[{ label, icon, to, prefix?, suffix?, text }]} />` inside a black section. `icon` is a name in `src/icons/service`. `text` finishes the sentence the number starts and stays within two lines. Real figures only. On a white section use `<StatList>` or `<Card>`.
+
+**Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/count-up.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
+
+**Tokens** `--stat-card-bg`, `--stat-card-gap`, `--stat-card-text-width`, `--stat-card-value-size`.
+""", grab(I, r'<ul class="stat-cards.*?</ul>').replace(' reveal', ''), bg='var(--color-surface-inverse)')
+
 comp('Avatar', 'Content', 110, """
 # Avatar
 A person's own portrait beside their name, or their initials on a grey tile when we have none. Never use a stock photo as a real person's face.
@@ -453,7 +464,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs in their original colors (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
@@ -530,6 +541,7 @@ A11Y = {
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',
  'MotionClip': 'The clip is decorative and silent. It has a real pause button (WCAG 2.2.2) named "Pause" or "Play" plus the label, 40px, with a focus ring. Reduced motion starts paused.',
+ 'StatCards': 'A list; each number and its line read as one sentence. The pill icon is decorative.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'Art': 'The drawing is one image with a text description (`role="img"`, `aria-label` that says what happens in it); the SVG is `aria-hidden`. One 40px button on any drawing pauses or plays all of them on the page (WCAG 2.2.2). Reduced motion starts at rest. Nothing is told by the drawing alone: the text beside it says the same.',
  'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`. Drawings of other steps are hidden from everyone (`visibility`) while the picture stands still.',

@@ -1,12 +1,15 @@
 ---
 // The stack on the process page: one plate per layer, with a symbol for what lives there. A signal runs down from plate to
 // plate and back to the top on the left. Drawn on black; the list beside it (LayerList) lights the same layer.
-// The canvas ends where the drawing ends, so centring it centres what you see.
+// The plates are seen from low down, so the stack stays flat. The canvas ends where the drawing ends, so centring it centres what you see.
 import { iso, type P3 } from '../../lib/iso';
 interface Props { names: string[] }
 const { names } = Astro.props;
-const N = names.length, GAP = 118, S = 94, H = 12;
-const v = iso({ turn: 45, tilt: 30, scale: 1, x: 196, y: 90 + (N - 1) * GAP });
+const N = names.length, GAP = 75, S = 94, H = 10, R = 10, TILT = 20;
+const v = iso({ turn: 45, tilt: TILT, scale: 1, x: 196, y: 0 });
+// How far a plate's rounded corner reaches from its centre on screen, and so where the drawing starts and ends
+const reach = (S * Math.SQRT2 - R * (Math.SQRT2 - 1)) * Math.sin(TILT * Math.PI / 180);
+const topEdge = v.at([0, 0, (N - 1) * GAP + H])[1] - reach - 1, height = v.at([0, 0, 0])[1] + reach + 1 - topEdge;
 const poly = (z: number, ...p: [number, number][]) => v.line(...p.map(([x, y]) => [x, y, z] as P3));
 // The ground turned to face the viewer: a runs right, b towards the viewer
 const turned = (a: number, b: number, z: number): P3 => [(a + b) * Math.SQRT1_2, (b - a) * Math.SQRT1_2, z];
@@ -23,11 +26,11 @@ const symbols = [
   // learning: a loop
   (z: number) => [v.curve(t => turned(38 * Math.cos(.35 + 2.4 * t), 38 * Math.sin(.35 + 2.4 * t), z), 24), v.curve(t => turned(38 * Math.cos(3.5 + 2.4 * t), 38 * Math.sin(3.5 + 2.4 * t), z), 24), flat(z, [22, 12], [36, 13], [44, 28]), flat(z, [-22, -12], [-36, -13], [-44, -28])],
 ];
-const layers = names.map((name, i) => { const z = (N - 1 - i) * GAP; return { name, z, i, at: i / N, plate: v.plate(-S, -S, z, S * 2, S * 2, H, 10), inner: v.plate(-S + 16, -S + 16, z + H, S * 2 - 32, S * 2 - 32, 0, 8).face, symbol: symbols[i]!(z + H), right: v.at([S - 6, -S + 6, z + H / 2]), left: v.at([-S + 6, S - 6, z + H / 2]) }; }).reverse();
+const layers = names.map((name, i) => { const z = (N - 1 - i) * GAP; return { name, z, i, at: i / N, plate: v.plate(-S, -S, z, S * 2, S * 2, H, R), inner: v.plate(-S + 16, -S + 16, z + H, S * 2 - 32, S * 2 - 32, 0, 8).face, symbol: symbols[i]!(z + H), right: v.at([S - 6, -S + 6, z + H / 2]), left: v.at([-S + 6, S - 6, z + H / 2]) }; }).reverse();
 const posts: [number, number][] = [[-S + 24, S - 24], [S - 24, -S + 24]];
 const top = layers[N - 1]!, foot = layers[0]!;
 ---
-<svg viewBox={`0 77 520 ${(N - 1) * GAP + 78}`} aria-hidden="true">
+<svg viewBox={`0 ${topEdge.toFixed(1)} 520 ${height.toFixed(1)}`} aria-hidden="true">
 <path class="art-line art-line--dash" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
 <path class="art-pulse" style={`--at:.86;--for:.13;--dash:.08`} pathLength="1" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
 {layers.map((l, k) => <g>
