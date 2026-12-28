@@ -521,8 +521,7 @@
   --booking-width:calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12));
 
   /* Client logo */
-  --client-logo-gap:var(--space-8);
-  --client-logo-icon-size:var(--size-16);
+  --client-logo-gap:var(--space-4);
   --client-logo-size:var(--size-24);
 
   /* Qa */
@@ -673,6 +672,9 @@
 
   /* Review card */
   --review-card-name-size:var(--text-heading-6-size);
+  --review-card-panel-avatar-radius:var(--radius-12);
+  --review-card-panel-avatar-size:var(--size-48);
+  --review-card-panel-name-size:var(--text-lead-size);
   --review-card-quote-lines:4;
   --review-card-quote-size:var(--text-body-size);
   --review-card-width:var(--size-320-480);

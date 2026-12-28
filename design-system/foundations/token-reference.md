@@ -642,8 +642,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--client-logo-gap` | `var(--space-8)` |
-| `--client-logo-icon-size` | `var(--size-16)` |
+| `--client-logo-gap` | `var(--space-4)` |
 | `--client-logo-size` | `var(--size-24)` |
 
 ### Qa
@@ -821,6 +820,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--review-card-name-size` | `var(--text-heading-6-size)` |
+| `--review-card-panel-avatar-radius` | `var(--radius-12)` |
+| `--review-card-panel-avatar-size` | `var(--size-48)` |
+| `--review-card-panel-name-size` | `var(--text-lead-size)` |
 | `--review-card-quote-lines` | `4` |
 | `--review-card-quote-size` | `var(--text-body-size)` |
 | `--review-card-width` | `var(--size-320-480)` |

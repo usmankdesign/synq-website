@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.36.0
+**Added, component:** `--review-card-panel-avatar-size`, `--review-card-panel-avatar-radius`, `--review-card-panel-name-size`. **Changed, component:** `--client-logo-gap` 8 to 4. **Removed, component:** `--client-logo-icon-size` (the icon file carries its own margin).
+
 ## 9.35.0
 **Added, semantic:** `--effect-hatch-step` (one repeat of the hatch, for moving it). **Added, component:** `--client-logo-size`, `--client-logo-icon-size`, `--client-logo-gap`, `--stat-card-*` (4). **Removed, component:** `--client-logo-height`, `--client-logo-height-stacked`.
 
