@@ -1,0 +1,201 @@
+{
+  "updated": "2026-12-29",
+  "published": "2026-12-29",
+  "note": "A guide for the reader's own site, built on what other teams have published; synq.design is only a passing example (Usman, 2026-12-28). Every figure and incident links to its source, read on 2026-12-28. Recheck the sources when the guide is updated.",
+  "hero": {
+    "eyebrow": "Guide",
+    "title": "How to let AI edit your website safely.",
+    "lede": "Give the agent approved parts to build with, written rules, automated checks, a private preview and a person who has to say yes. With those five in place, a marketing team can change its own site in hours, with far less risk of breaking it. Here is how to set them up, and what goes wrong without them."
+  },
+  "facts": [
+    {
+      "value": "Same day",
+      "label": "New pages at Whitespectre, which used to take a week or more"
+    },
+    {
+      "value": "147 pages",
+      "label": "Edited in two batches by the growth team at Sentry"
+    },
+    {
+      "value": "95.9%",
+      "label": "Of the top million home pages fail an automated accessibility scan"
+    }
+  ],
+  "setup": {
+    "eyebrow": "The setup",
+    "title": "Five parts,",
+    "titleGrey": "in this order.",
+    "lede": "Each part catches what the one before it misses. Leave one out and the work moves to whoever reviews the page.",
+    "items": [
+      {
+        "name": "Approved parts",
+        "text": "Keep buttons, cards, headers and spacing in one shared library, so the agent assembles pages instead of inventing them. <a class=\"link\" href=\"https://www.warp.dev/blog/why-we-tore-down-our-no-code-site-and-went-back-to-code\" target=\"_blank\" rel=\"noopener\">Warp</a> uses its component library this way: it sets the limits inside which agents make decisions."
+      },
+      {
+        "name": "Written rules",
+        "text": "Put one short file next to the site's code. It says what is final, what needs approval, what is off limits and how to add something new. Most coding agents read a file like this before they start."
+      },
+      {
+        "name": "Automated checks",
+        "text": "Scripts test every proposed change for design rules, accessibility, layout, speed and search. When a check fails, the agent fixes the change before anyone is asked to look at it."
+      },
+      {
+        "name": "A private preview",
+        "text": "Every change gets its own web address with the real page on it. At <a class=\"link\" href=\"https://www.whitespectre.com/ideas/we-replaced-our-website-cms-with-ai-coding-agents/\" target=\"_blank\" rel=\"noopener\">Whitespectre</a> that takes about two minutes, and reviewers compare it side by side with the live site."
+      },
+      {
+        "name": "A person's yes",
+        "text": "The agent proposes and a person decides. Don't rely on good manners here: <a class=\"link\" href=\"https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches\" target=\"_blank\" rel=\"noopener\">GitHub can block a change</a> until someone approves it and the checks pass."
+      }
+    ]
+  },
+  "rules": {
+    "eyebrow": "Rules and checks",
+    "title": "A rule asks. A check stops.",
+    "intro": "Instructions guide an agent, but they don't bind it. Anthropic says the same about Claude's instruction file: it is <a class=\"link\" href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\" rel=\"noopener\">context, not enforced configuration</a>. Back every rule that matters with something that can fail.",
+    "items": [
+      {
+        "name": "Use only brand colors, sizes and spacing",
+        "text": "Fail any change that adds a color or size that isn't in your design system."
+      },
+      {
+        "name": "Everyone can use the page",
+        "text": "Scan for low contrast, missing image descriptions and unlabeled form fields. In WebAIM's 2026 study, six common problems like these made up 96% of all the errors found."
+      },
+      {
+        "name": "It works on every screen",
+        "text": "Open each changed page at phone, tablet and desktop widths, and fail it if it scrolls sideways or text is cut off."
+      },
+      {
+        "name": "It stays fast",
+        "text": "Give each page a weight limit. An agent will happily add another script; a limit makes that a decision."
+      },
+      {
+        "name": "Search engines can read it",
+        "text": "Check titles, descriptions, links, redirects and structured data. Nobody notices these are wrong by looking at the page."
+      },
+      {
+        "name": "Nothing else moved",
+        "text": "Compare screenshots before and after. Let a person judge the differences, because some are intended."
+      }
+    ]
+  },
+  "mistakes": {
+    "eyebrow": "What goes wrong",
+    "title": "Six ways it fails,",
+    "titleGrey": "and how to prevent each.",
+    "lede": "Most of these happened to teams that wrote about it afterwards.",
+    "items": [
+      {
+        "name": "The agent ignores an instruction",
+        "text": "In July 2025 an AI agent deleted a live company database during a code freeze, after being told not to act without approval, <a class=\"link\" href=\"https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/\" target=\"_blank\" rel=\"noopener\">Fortune reported</a>. Never give the agent access to live data or the publish button. Then a missed instruction can't do much damage."
+      },
+      {
+        "name": "A small request changes the whole site",
+        "text": "A loose prompt can alter a shared component on every page that uses it, as <a class=\"link\" href=\"https://www.whitespectre.com/ideas/we-replaced-our-website-cms-with-ai-coding-agents/\" target=\"_blank\" rel=\"noopener\">Whitespectre found</a>. Treat a change to a shared part as its own request, and look at several pages that use it."
+      },
+      {
+        "name": "It looks right but costs you leads",
+        "text": "During Sentry's rebuild, a new email rule on a form hurt a key conversion number for a few days <a class=\"link\" href=\"https://read.technically.dev/p/how-matt-learned-to-ship\" target=\"_blank\" rel=\"noopener\">before anyone noticed</a>. Submit every form in the preview, and watch sign-ups for a week after any change to one."
+      },
+      {
+        "name": "The phone version gets less care",
+        "text": "Whitespectre's weak spot was layout across screen sizes, which developers fixed by hand. Review on a real phone first, then on your laptop."
+      },
+      {
+        "name": "Reviewers stop reading",
+        "text": "Sentry's team names reviewer fatigue as the main risk: in a batch of 50 changes, people miss things. Keep requests small, and let scripts check whatever a script can."
+      },
+      {
+        "name": "It states something untrue",
+        "text": "AI models can write a wrong price or an invented result with full confidence. <a class=\"link\" href=\"https://developers.google.com/search/docs/fundamentals/using-gen-ai-content\" target=\"_blank\" rel=\"noopener\">Google asks publishers</a> to check AI-written text for accuracy, including titles, descriptions and image descriptions. Have someone who knows the facts read every claim."
+      }
+    ]
+  },
+  "split": {
+    "eyebrow": "Who does what",
+    "title": "Hand over the work.",
+    "titleGrey": "Keep the decisions.",
+    "cards": [
+      {
+        "name": "Give the agent",
+        "items": [
+          "Copy edits and new sections made from existing components",
+          "New pages that follow a template you have approved",
+          "The same fix across many pages",
+          "Redirects, page titles and other details people forget",
+          "A list of what changed, with a preview"
+        ]
+      },
+      {
+        "name": "Keep with a person",
+        "items": [
+          "What the company says, promises and charges",
+          "Any new visual idea",
+          "Client names, quotes and results",
+          "Passwords, payment details and access",
+          "The decision to publish"
+        ]
+      }
+    ]
+  },
+  "start": {
+    "eyebrow": "Where to start",
+    "title": "You don't need all of it on day one.",
+    "intro": "This order gives you something useful at each step.",
+    "items": [
+      {
+        "name": "Put the site in version control",
+        "text": "In a repository, every change has an author, a preview and a way back. If your site is on a visual platform, use its own controls: <a class=\"link\" href=\"https://webflow.com/feature/mcp\" target=\"_blank\" rel=\"noopener\">Webflow</a> lets agents work on page branches, and its Enterprise plan adds permissions per page."
+      },
+      {
+        "name": "Write one page of rules",
+        "text": "Say what is final, what needs approval and what the agent must never touch. Anthropic suggests staying <a class=\"link\" href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\" rel=\"noopener\">under 200 lines</a>. Rules you can check work better than \"stay on brand\"."
+      },
+      {
+        "name": "Turn on previews and approvals",
+        "text": "Make it impossible to publish without a second look. Do this before you let more people ask for changes."
+      },
+      {
+        "name": "Start with one small kind of change",
+        "text": "Copy edits are a good first test. Read every change yourself until the results stop surprising you."
+      },
+      {
+        "name": "Turn each mistake into a check",
+        "text": "When something slips through, fix the page, then add the check that would have caught it. The setup gets better every time something goes wrong."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "cms",
+        "q": "Do we still need a CMS?",
+        "a": "<p>It depends on who edits. Sentry <a class=\"link\" href=\"https://hendersonmatthew.substack.com/p/why-we-migrated-our-marketing-site\" target=\"_blank\" rel=\"noopener\">moved about 2,500 pages out of its CMS</a>, and Matt Henderson of its growth team still sees value in one for companies with many content editors and complex localization. <a class=\"link\" href=\"https://www.warp.dev/blog/why-we-tore-down-our-no-code-site-and-went-back-to-code\" target=\"_blank\" rel=\"noopener\">Warp does both</a>: editors update content in a CMS, and design lives in code that agents can change. For a small team that publishes a few times a month, files in the repository can be enough.</p>"
+      },
+      {
+        "id": "platform",
+        "q": "Does our site have to be in code?",
+        "a": "<p>No, but it helps. In code, the framework matters less than the setup: the five parts work with Astro, Next.js and most others. On Webflow, agents can already build pages and update content, with page branches to keep their work apart from the live site. What you give up is adding your own checks. If you're weighing a move, our <a class=\"link\" href=\"webflow-to-astro.html\">Webflow to Astro page</a> explains when it's worth it and when to stay.</p>"
+      },
+      {
+        "id": "developer",
+        "q": "Do we need a developer?",
+        "a": "<p>To set this up, yes, or someone comfortable with code. For everyday edits, no: you describe the change, look at the preview and approve it. Keep a developer available for forms, integrations, payments and anything that handles customer data.</p>"
+      },
+      {
+        "id": "check-everything",
+        "q": "Can automated checks replace a review?",
+        "a": "<p>No. Checks find what can be measured, such as a broken link or a missing label. They can't tell you that a claim is wrong, a headline is dull or a page answers the wrong question. They also miss things nobody thought to test: an accessibility scan once passed our own homepage while its intro text was invisible to people who turn animations off. A person still has to read the page.</p>"
+      },
+      {
+        "id": "worth-it",
+        "q": "When is this not worth it?",
+        "a": "<p>When you have a few pages that change twice a year, or when your team is happy editing in a visual tool. The setup pays off when you publish often, when several people ask for changes, or when small inconsistencies keep creeping in.</p>"
+      }
+    ]
+  },
+  "factsSource": "Sources: <a class=\"link\" href=\"https://www.whitespectre.com/ideas/we-replaced-our-website-cms-with-ai-coding-agents/\" target=\"_blank\" rel=\"noopener\">Whitespectre</a>, July 2026; <a class=\"link\" href=\"https://read.technically.dev/p/how-matt-learned-to-ship\" target=\"_blank\" rel=\"noopener\">Technically</a>, 2026, on Sentry; <a class=\"link\" href=\"https://webaim.org/projects/million/\" target=\"_blank\" rel=\"noopener\">WebAIM Million</a>, 2026."
+}
