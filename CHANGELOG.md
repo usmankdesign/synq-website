@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.37.1 · 2026-12-28
+- Client logos in reviews stand in a rounded tile (24px, 8px corners) instead of a circle. The logo icon sits in the middle with the same margin for every client.
+- Logo files and drawings carry their content's hash in the address. Cloudflare lets browsers keep them for four hours, so after 9.36.0 a returning visitor saw the old, uncentered icons run over the edge of the circle.
+- 9.37.0 is recorded as the approved baseline.
+
 ## 9.37.0 · 2026-12-28
 - Positioning: Synq says what it is, a design, engineering and growth partner for AI and tech startups, instead of listing what it designs. Homepage hero, statement and questions, About, Work, Services, FAQ, page titles and descriptions, structured data, llms.txt and the share picture.
 - Homepage hero pill: no dot. "Q1 2027" stands in a yellow chip.

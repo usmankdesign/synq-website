@@ -1,7 +1,7 @@
 ---
-// ClientLogo: the client's logo icon in a circle, every client at the same size, and the company name in our own type.
+// ClientLogo: the client's logo icon in a rounded tile, every client at the same size, and the company name in our own type.
 // Data: `mark` and `company` of an entry in src/data/reviews.json. The icon is cut from the client's own logo and keeps its colors
-// (img/logos/<client>-mark.svg); never draw, recolor or approximate one. Without a logo file the circle shows the company's first letter.
+// (img/logos/<client>-mark.svg); never draw, recolor or approximate one. Without a logo file the tile shows the company's first letter.
 import '../../css/components/client-logo.css';
 interface Props { mark?: string; company: string }
 const { mark, company } = Astro.props;

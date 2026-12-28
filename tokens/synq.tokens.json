@@ -5110,6 +5110,17 @@
     }
    }
   },
+  "logo-radius": {
+   "$value": "{radius.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-8)",
+     "name": "--client-logo-radius"
+    }
+   }
+  },
   "logo-size": {
    "$value": "{size.24}",
    "$type": "dimension",
