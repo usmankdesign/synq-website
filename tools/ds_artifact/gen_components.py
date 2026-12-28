@@ -262,8 +262,8 @@ The team as one row of tall portrait cards on a black section: photo, name, titl
 **Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
 """, '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reveal".*?</ul></li></ul></div>').replace(' reveal','') + '</div>')
 
-ART_JS = "document.querySelectorAll('.art').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
-comp('Art', 'Content', 620, """
+ART_JS = "document.querySelectorAll('.art:not(.art--scroll)').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
+comp('Art', 'Content', 940, """
 # Art
 Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
 
@@ -278,7 +278,7 @@ Animated line illustrations in one shared viewpoint, for explaining how somethin
 **At rest** without JavaScript, or with reduced motion, the clock stands at .9 and each drawing shows its finished state.
 
 **On phones** the board is wider than the screen and the view follows the step that is lit. Panels keep a strip free under the drawing for the pause button.
-""", '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--scroll art--step">.*?</svg>\s*</div>\s*</div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
+""", grab(PR, r'<div class="art art--long art--board">.*?</button>\s*</div>\s*</div>') + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--scroll art--step">.*?</svg>\s*</div>\s*</div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
 
 comp('ProcessStep', 'Content', 640, """
 # Process step
