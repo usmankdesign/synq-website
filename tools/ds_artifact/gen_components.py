@@ -267,15 +267,17 @@ comp('Art', 'Content', 620, """
 # Art
 Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
 
-**Drawings** `<ProcessBoard steps label />` (four disciplines reaching six gates together), `<StepArt step={1..6} label />` (one per step of a project) and `<SystemStack names />` inside `<Art tone="inverse">` (four layers on black). A new one is an inline SVG inside `<Art label="...">`.
+**Drawings** `<ProcessBoard steps label />` (six platforms, one per step, on a faint grid), `<StepArt step={1..6} label />` (one flat outline drawing per step) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black). A new one is an inline SVG inside `<Art label="...">`.
 
-**Drawing** `src/lib/iso.ts` turns 3D points into SVG paths at build time: `plate` (flat), `panel` and `gate` (standing), `line`, `curve`, and `onGround` / `onPanel` to lay text and screens on a surface. Orthographic, `turn` 30 and `tilt` 35 for a step; the wide board uses `turn` 23. `<Solid shape tone>` draws an object: paper (white), ink (black), lit (Bright Yellow), glass.
+**Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Bright Yellow fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
 
-**Motion** every part shares one loop (`--art-loop`, 8 s; `.art--long` six beats of 2.4 s) and starts at `--at`, a share of it. Bright Yellow always means "this is happening now" or "this was chosen". Only transform, opacity and stroke offset move.
+**Shapes** `.art-line` (`--dash`, `--faint`, `--ink`, `--lit`), `.art-paper` (`--ink`), `.art-fill` (`--ink`, `--lit`), `.art-text` (`--ink`, `--halo`, `--display`). `src/lib/iso.ts` turns 3D points into SVG paths at build time for the board and the stack.
 
-**At rest** without JavaScript, or with reduced motion, each drawing shows its finished state (`.is-rest` marks the lit part).
+**Motion** each drawing runs on one clock, `--art-t` from 0 to 1. A moving part says when it starts (`--at`), how long it takes (`--for`) and when it ends (`--hold`): `.art-in`, `.art-out`, `.art-draw`, `.art-pulse`, `.art-shift`, `.art-rise`, `.art-node`, `.art-lit`, `.art-scan`. Pausing stops the clock, so every part stops together.
 
-**On phones** the board is wider than the screen and the view follows the pulses from gate to gate.
+**At rest** without JavaScript, or with reduced motion, the clock stands at .9 and each drawing shows its finished state.
+
+**On phones** the board is wider than the screen and the view follows the step that is lit. Panels keep a strip free under the drawing for the pause button.
 """, '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--step">.*?</button></div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
 
 comp('ProcessStep', 'Content', 640, """
@@ -284,16 +286,18 @@ One step of how we work: when it happens, what it is, what AI does, what people 
 
 **Markup** `<ol class="process-steps"><ProcessStep step number total /></ol>`, data in `src/data/process.json` (`when`, `name`, `text`, `ai`, `people`, `get`, `art`).
 
-**Layout** text in columns 1 to 5, the drawing in 7 to 12. The drawing stays in view while the text scrolls (from 901px); below that it follows the text. The bar under it shows how far through the steps you are.
-""", '<ol class="process-steps">' + grab(PR, r'<li class="process-step" id="explore">.*?</li>') + '</ol>', script=ART_JS)
+**Layout** text in columns 1 to 5, the drawing in 7 to 12. From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); that drawing starts from its beginning. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
+
+**Without JavaScript** each step keeps its own drawing beside it.
+""", '<ol class="process-steps">' + grab(PR, r'<li class="process-step is-active">.*?</div></div>\s*</li>') + '</ol>', script=ART_JS)
 
 comp('StatementList', 'Content', 420, """
 # Statement list
-A few short principles in large type, one under the other. Three to six, one line of thought each.
+A few short principles, one under the other. Three to six: the principle in black, its reason in grey.
 
-**Markup** `<StatementList items={[...]} />`, usually in `<AsideSplit>` with its heading beside it.
+**Markup** `<StatementList items={[{ lead, text }]} />`, usually in `<AsideSplit>` with its heading beside it.
 
-**Motion** each statement goes from grey to black as it scrolls up the screen, with CSS scroll timelines only. The grey meets AA contrast. Browsers without them, and reduced motion, show black.
+**Type** both parts share heading-5 and run on in one paragraph.
 """, grab(PR, r'<ol class="statement-list">.*?</ol>'))
 
 comp('LayerList', 'Content', 460, """
@@ -302,6 +306,17 @@ The named layers of `<SystemStack>`, as a list on black. A Bright Yellow bar mar
 
 **Markup** `<Art tone="inverse" label="..."><SystemStack names /><LayerList slot="aside" items={[{ name, text }]} /></Art>`. Both read their start (`--at`) from the same loop, so they never drift apart.
 """, '<div class="art art--inverse" style="display:block;color:var(--color-text-inverse)">' + grab(PR, r'<ol class="layer-list">.*?</ol>') + '</div>', bg='var(--color-surface-inverse)')
+
+comp('LinkRows', 'Content', 420, """
+# Link rows
+Pages to read next, one hairline row each: icon, name, one sentence, arrow. The whole row is one link. Three to six rows, at the end of a page.
+
+**Markup** `<LinkRows items={[{ icon, name, text, href }]} />`. `icon` is a name from `src/icons/service/`.
+
+**Hover** the icon tile turns black, as on the services, and the arrow moves 4px. The row is a navigation item, like a menu entry, so it has no text underline.
+
+**Tokens** `--link-row-border`, `--link-row-name-size`, `--link-row-padding`.
+""", grab(PR, r'<ul class="link-rows">.*?</ul>'))
 
 comp('RowList', 'Content', 420, """
 # Row list
@@ -460,12 +475,14 @@ The opening block of an inner page: eyebrow, title, a one- or two-sentence lede 
 
 **Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
-**Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`. The page sets the title size (a `--text-heading-1*` role) and its width (`--measure-title-*`).
+**Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><PageTitle id="wh-h" lines={[...]} /><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`.
+
+**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
 **Do** keep one h1 per page, in sentence case, and the lede to two sentences. **Don't** use the homepage hero here, or add a second button row above the fold.
-""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size);max-width:var(--measure-title-md)">Work for funded fintech, AI and SaaS teams.</h1><p class="page-header-lede" style="max-width:var(--measure-md)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
+""", '<section class="page-header page-header--center" style="padding-top:24px;padding-bottom:24px"><div class="container"><p class="eyebrow">Case studies</p><h1 class="page-header-title" style="font-size:var(--text-heading-2-size)">Work for fintech, AI<br>and SaaS startups.</h1><p class="page-header-lede" style="max-width:var(--measure-md)">Brand, product, websites and code for founders from seed to Series B. These are the projects we can talk about.</p></div></section>', style='body{padding:0}')
 
 comp('CTA', 'Layout', 420, """
 # CTA
@@ -513,9 +530,10 @@ A11Y = {
  'MotionClip': 'The clip is decorative and silent. It has a real pause button (WCAG 2.2.2) named "Pause" or "Play" plus the label, 40px, with a focus ring. Reduced motion starts paused.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
  'Art': 'The drawing is one image with a text description (`role="img"`, `aria-label` that says what happens in it); the SVG is `aria-hidden`. One 40px button on any drawing pauses or plays all of them on the page (WCAG 2.2.2). Reduced motion starts at rest. Nothing is told by the drawing alone: the text beside it says the same.',
- 'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`.',
- 'StatementList': 'An `<ol>`; the numbers are `aria-hidden` because the list announces position. The text meets AA contrast at every point of the scroll.',
+ 'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`. Drawings of other steps are hidden from everyone (`visibility`) while the picture stands still.',
+ 'StatementList': 'An `<ol>`; the numbers are `aria-hidden` because the list announces position. Both colors meet AA contrast.',
  'LayerList': 'An `<ol>` with real headings. The yellow bar is `aria-hidden` and only repeats what the drawing shows.',
+ 'LinkRows': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The row is the target, at least 72px tall.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',

@@ -842,40 +842,40 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--art-beam` | `var(--color-accent-soft)` |
 | `--art-bg` | `var(--color-surface-muted)` |
 | `--art-box` | `var(--color-border-default)` |
 | `--art-face` | `var(--color-surface-raised)` |
-| `--art-glass` | `var(--color-surface-translucent-hover)` |
+| `--art-faint` | `var(--color-border-default)` |
+| `--art-halo` | `var(--color-surface-muted)` |
 | `--art-ink` | `var(--color-surface-inverse)` |
-| `--art-ink-line` | `var(--color-surface-inverse)` |
-| `--art-lift` | `var(--size-48)` |
 | `--art-line` | `var(--color-ornament-separator)` |
 | `--art-lit` | `var(--color-accent)` |
-| `--art-lit-side` | `var(--color-accent-strong)` |
 | `--art-loop-default` | `var(--motion-loop-drift)` |
 | `--art-loop-long` | `calc(var(--motion-loop-pulse)*6)` |
 | `--art-pulse` | `var(--color-surface-inverse)` |
 | `--art-radius` | `var(--radius-surface)` |
-| `--art-side` | `var(--color-surface-placeholder)` |
+| `--art-side` | `var(--color-surface-muted)` |
 | `--art-stroke` | `var(--border-width-thin)` |
-| `--art-stroke-glow` | `var(--size-12)` |
+| `--art-stroke-glow` | `var(--size-8)` |
 | `--art-stroke-lg` | `var(--border-width-thick)` |
+| `--art-stroke-pulse` | `var(--size-4)` |
 | `--art-text` | `var(--color-text-primary)` |
-| `--art-text-size` | `var(--text-body-size)` |
-| `--art-text-size-lg` | `var(--text-heading-6-size)` |
+| `--art-text-muted` | `var(--color-text-secondary)` |
+| `--art-text-size` | `var(--text-caption-size)` |
+| `--art-text-size-lg` | `var(--text-heading-4-size)` |
 
 ### Process step
 
 | Token | Value |
 |---|---|
 | `--process-step-bar` | `var(--color-surface-placeholder)` |
-| `--process-step-bar-done` | `var(--color-surface-inverse)` |
-| `--process-step-bar-height` | `var(--size-4)` |
+| `--process-step-bar-current` | `var(--color-surface-inverse)` |
+| `--process-step-bar-height` | `var(--size-2)` |
 | `--process-step-border` | `var(--color-border-default)` |
 | `--process-step-columns` | `var(--size-120) minmax(0,1fr)` |
 | `--process-step-gap` | `var(--space-64-96)` |
-| `--process-step-name-size` | `var(--text-heading-3-size)` |
+| `--process-step-min-height` | `var(--size-560)` |
+| `--process-step-name-size` | `var(--text-heading-4-size)` |
 
 ### Statement
 
@@ -885,7 +885,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--statement-columns` | `var(--size-40) minmax(0,1fr)` |
 | `--statement-from` | `var(--color-text-tertiary)` |
 | `--statement-padding` | `var(--space-24-32)` |
-| `--statement-size` | `var(--text-heading-4-size)` |
+| `--statement-size` | `var(--text-heading-5-size)` |
 
 ### Layer
 
@@ -895,7 +895,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--layer-bar-width` | `var(--size-4)` |
 | `--layer-border` | `var(--color-border-inverse-default)` |
 | `--layer-indent` | `var(--space-24)` |
-| `--layer-padding` | `var(--space-24)` |
+| `--layer-padding` | `var(--space-20)` |
 
 ### Row list
 
@@ -1052,6 +1052,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--accordion-padding-x` | `var(--space-16-24)` |
 | `--accordion-padding-y` | `var(--space-16-20)` |
 | `--accordion-radius` | `var(--radius-surface-sm)` |
+
+### Link
+
+| Token | Value |
+|---|---|
+| `--link-row-border` | `var(--color-border-default)` |
+| `--link-row-name-size` | `var(--text-heading-6-size)` |
+| `--link-row-padding` | `var(--space-16-20)` |
 
 ### Section head
 

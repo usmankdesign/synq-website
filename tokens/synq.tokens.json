@@ -6495,16 +6495,6 @@
   }
  },
  "art": {
-  "beam": {
-   "$value": "{color.accent-soft}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-accent-soft)",
-     "name": "--art-beam"
-    }
-   }
-  },
   "bg": {
    "$value": "{color.surface-muted}",
    "$extensions": {
@@ -6535,13 +6525,23 @@
     }
    }
   },
-  "glass": {
-   "$value": "{color.surface-translucent-hover}",
+  "faint": {
+   "$value": "{color.border-default}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-translucent-hover)",
-     "name": "--art-glass"
+     "css": "var(--color-border-default)",
+     "name": "--art-faint"
+    }
+   }
+  },
+  "halo": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--art-halo"
     }
    }
   },
@@ -6552,27 +6552,6 @@
      "layer": "component",
      "css": "var(--color-surface-inverse)",
      "name": "--art-ink"
-    }
-   }
-  },
-  "ink-line": {
-   "$value": "{color.surface-inverse}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-surface-inverse)",
-     "name": "--art-ink-line"
-    }
-   }
-  },
-  "lift": {
-   "$value": "{size.48}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-48)",
-     "name": "--art-lift"
     }
    }
   },
@@ -6593,16 +6572,6 @@
      "layer": "component",
      "css": "var(--color-accent)",
      "name": "--art-lit"
-    }
-   }
-  },
-  "lit-side": {
-   "$value": "{color.accent-strong}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-accent-strong)",
-     "name": "--art-lit-side"
     }
    }
   },
@@ -6647,11 +6616,11 @@
    }
   },
   "side": {
-   "$value": "{color.surface-placeholder}",
+   "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-placeholder)",
+     "css": "var(--color-surface-muted)",
      "name": "--art-side"
     }
    }
@@ -6668,12 +6637,12 @@
    }
   },
   "stroke-glow": {
-   "$value": "{size.12}",
+   "$value": "{size.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-12)",
+     "css": "var(--size-8)",
      "name": "--art-stroke-glow"
     }
    }
@@ -6689,6 +6658,17 @@
     }
    }
   },
+  "stroke-pulse": {
+   "$value": "{size.4}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-4)",
+     "name": "--art-stroke-pulse"
+    }
+   }
+  },
   "text": {
    "$value": "{color.text-primary}",
    "$extensions": {
@@ -6699,22 +6679,32 @@
     }
    }
   },
-  "text-size": {
-   "$value": "{text.body-size}",
+  "text-muted": {
+   "$value": "{color.text-secondary}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-body-size)",
+     "css": "var(--color-text-secondary)",
+     "name": "--art-text-muted"
+    }
+   }
+  },
+  "text-size": {
+   "$value": "{text.caption-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-caption-size)",
      "name": "--art-text-size"
     }
    }
   },
   "text-size-lg": {
-   "$value": "{text.heading-6-size}",
+   "$value": "{text.heading-4-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-6-size)",
+     "css": "var(--text-heading-4-size)",
      "name": "--art-text-size-lg"
     }
    }
@@ -6731,23 +6721,23 @@
     }
    }
   },
-  "step-bar-done": {
+  "step-bar-current": {
    "$value": "{color.surface-inverse}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--color-surface-inverse)",
-     "name": "--process-step-bar-done"
+     "name": "--process-step-bar-current"
     }
    }
   },
   "step-bar-height": {
-   "$value": "{size.4}",
+   "$value": "{size.2}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-4)",
+     "css": "var(--size-2)",
      "name": "--process-step-bar-height"
     }
    }
@@ -6783,12 +6773,23 @@
     }
    }
   },
-  "step-name-size": {
-   "$value": "{text.heading-3-size}",
+  "step-min-height": {
+   "$value": "{size.560}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-3-size)",
+     "css": "var(--size-560)",
+     "name": "--process-step-min-height"
+    }
+   }
+  },
+  "step-name-size": {
+   "$value": "{text.heading-4-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-4-size)",
      "name": "--process-step-name-size"
     }
    }
@@ -6837,11 +6838,11 @@
    }
   },
   "size": {
-   "$value": "{text.heading-4-size}",
+   "$value": "{text.heading-5-size}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--text-heading-4-size)",
+     "css": "var(--text-heading-5-size)",
      "name": "--statement-size"
     }
    }
@@ -6891,12 +6892,12 @@
    }
   },
   "padding": {
-   "$value": "{space.24}",
+   "$value": "{space.20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24)",
+     "css": "var(--space-20)",
      "name": "--layer-padding"
     }
    }
@@ -7871,6 +7872,39 @@
      "layer": "component",
      "css": "var(--radius-surface-sm)",
      "name": "--accordion-radius"
+    }
+   }
+  }
+ },
+ "link": {
+  "row-border": {
+   "$value": "{color.border-default}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-border-default)",
+     "name": "--link-row-border"
+    }
+   }
+  },
+  "row-name-size": {
+   "$value": "{text.heading-6-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-6-size)",
+     "name": "--link-row-name-size"
+    }
+   }
+  },
+  "row-padding": {
+   "$value": "{space.16-20}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-16-20)",
+     "name": "--link-row-padding"
     }
    }
   }

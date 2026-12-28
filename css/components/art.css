@@ -72,5 +72,6 @@
 .art--board .art-stage{overflow:hidden}
 .art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-66.667%*clamp(0,(var(--art-t) - .083)*1.2,1)))}
 }
+@media (max-width:620px){.art:not(.art--plain) .art-figure{padding-bottom:var(--space-32)}}
 @media (max-width:620px){.art{--art-text-size:var(--text-lead-size)}.art--board{--art-text-size:var(--text-body-size)}}
 }

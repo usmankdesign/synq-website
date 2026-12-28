@@ -14,7 +14,7 @@
 .process-step-meta{display:flex;gap:var(--space-12);margin:0 0 var(--space-eyebrow-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .process-step-meta span{color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 .process-step-name{margin:0;font-size:var(--process-step-name-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);font-weight:var(--text-heading-4-weight);text-wrap:balance}
-.process-step-summary{margin:var(--space-16) 0 0;font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-secondary)}
+.process-step-summary{margin:var(--space-heading-gap) 0 0;font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-secondary)}
 .process-step-roles{margin:var(--space-32-48) 0 0;border-top:var(--border-width-thin) solid var(--process-step-border)}
 .process-step-roles>div{display:grid;grid-template-columns:var(--process-step-columns);column-gap:var(--space-16-24);padding:var(--space-16) 0;border-bottom:var(--border-width-thin) solid var(--process-step-border);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .process-step-roles dt{color:var(--color-text-tertiary)}

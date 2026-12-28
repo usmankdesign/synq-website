@@ -93,7 +93,7 @@ const ld = {
 
 <Section id="results" labelledby="results-h">
 <SectionHead eyebrow={data.results.eyebrow} title={data.results.title} titleGrey={data.results.titleGrey} lede={data.results.lede} id="results-h" layout="split" />
-<AutoGrid class="process-results">{data.results.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} /><Stack gap="sm"><h3 class="text-heading-4">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack><Cluster><TextLink href={r.href}>{r.link}</TextLink></Cluster></Stack></Card>)}</AutoGrid>
+<AutoGrid class="process-results">{data.results.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack><Cluster><TextLink href={r.href}>{r.link}</TextLink></Cluster></Stack></Card>)}</AutoGrid>
 </Section>
 
 <Section id="explore" labelledby="explore-h">

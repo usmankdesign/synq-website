@@ -2,6 +2,15 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.32.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page redone: hero, beliefs, still picture beside scrolling steps, outline drawings, icons, "Keep exploring", more space between sections | Usman's requests, 2026-12-28 | Whole page |
+| Page titles in two nearly equal lines, except the homepage; shorter wording on Work, Services, Contact and case studies | Usman, 2026-12-28 | Header of every inner page |
+| Pills on white are light grey | Usman, 2026-12-28 | "You get" on the Process page; the others already were |
+| New favicon and home screen icon | Usman, 2026-12-28 | None on the pages |
+| The rows in "Keep exploring" are links without an underline, with an arrow at the end of the row | They are navigation items, like menus, and the whole row is the target | Process page |
+
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

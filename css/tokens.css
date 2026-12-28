@@ -731,11 +731,6 @@
   --layer-indent:var(--space-24);
   --layer-padding:var(--space-20);
 
-  /* Link rows */
-  --link-row-border:var(--color-border-default);
-  --link-row-name-size:var(--text-heading-6-size);
-  --link-row-padding:var(--space-16-20);
-
   /* Row list */
   --row-list-border:var(--color-border-default);
   --row-list-name-letter-spacing:var(--text-heading-4-letter-spacing);
@@ -855,6 +850,11 @@
   --accordion-padding-x:var(--space-16-24);
   --accordion-padding-y:var(--space-16-20);
   --accordion-radius:var(--radius-surface-sm);
+
+  /* Link */
+  --link-row-border:var(--color-border-default);
+  --link-row-name-size:var(--text-heading-6-size);
+  --link-row-padding:var(--space-16-20);
 
   /* Section head */
   --section-head-gap:var(--space-content-gap);
