@@ -28,6 +28,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
+| Comparison table on phones: panel on its column, icons above text, swipe lands on a column | Usman: "on mobile why its looking like this? fix it like a pro", 2026-12-29 | Home, 1000px and narrower |
 | "Thirty minutes" in the closing call to action; US spelling (Conversion optimization, inquiry, colors, center) | Launch check Usman asked for, 2026-12-28 | Every page with the closing call to action; footer; Services; privacy; terms; Compound case |
 | Workwize logo icon in Workwize Blue instead of dark blue | Usman, 2026-12-28 | Every Workwize review |
 | Client logos in reviews stand in a rounded tile instead of a circle | Usman, 2026-12-28 | Every review |

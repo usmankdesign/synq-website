@@ -1179,8 +1179,10 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--comparison-column-width-compact` | `calc(var(--size-120) + var(--space-16))` |
 | `--comparison-columns` | `minmax(200px,1.25fr) repeat(4,minmax(150px,1fr))` |
-| `--comparison-columns-compact` | `minmax(128px,1.1fr) repeat(4,minmax(124px,1fr))` |
+| `--comparison-columns-compact` | `var(--comparison-label-width-compact) repeat(4,var(--comparison-column-width-compact))` |
+| `--comparison-label-width-compact` | `var(--size-120)` |
 
 ### Dots
 

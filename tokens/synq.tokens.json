@@ -8532,6 +8532,16 @@
   }
  },
  "comparison": {
+  "column-width-compact": {
+   "$value": "calc(var(--size-120) + var(--space-16))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--size-120) + var(--space-16))",
+     "name": "--comparison-column-width-compact"
+    }
+   }
+  },
   "columns": {
    "$value": "minmax(200px,1.25fr) repeat(4,minmax(150px,1fr))",
    "$extensions": {
@@ -8543,12 +8553,23 @@
    }
   },
   "columns-compact": {
-   "$value": "minmax(128px,1.1fr) repeat(4,minmax(124px,1fr))",
+   "$value": "var(--comparison-label-width-compact) repeat(4,var(--comparison-column-width-compact))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "minmax(128px,1.1fr) repeat(4,minmax(124px,1fr))",
+     "css": "var(--comparison-label-width-compact) repeat(4,var(--comparison-column-width-compact))",
      "name": "--comparison-columns-compact"
+    }
+   }
+  },
+  "label-width-compact": {
+   "$value": "{size.120}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-120)",
+     "name": "--comparison-label-width-compact"
     }
    }
   }
