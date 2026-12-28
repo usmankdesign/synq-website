@@ -13,7 +13,7 @@ export const stepTabs = (root: HTMLElement): void => {
       byId(tab.getAttribute('aria-controls') ?? '')?.classList.toggle('is-active', i === open);
     });
     if (count) count.textContent = String(open + 1);
-    moves.forEach(b => { b.disabled = open + Number(b.dataset.move) < 0 || open + Number(b.dataset.move) >= tabs.length; });
+    moves.forEach(b => { const next = open + Number(b.dataset.move); b.setAttribute('aria-disabled', String(next < 0 || next >= tabs.length)); });
     const tab = tabs[open];
     if (!tab) return;
     // On a phone the tabs are wider than the screen: bring the open one into view without moving the page.

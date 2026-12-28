@@ -25,7 +25,7 @@ const { steps, label, keep } = Astro.props;
 </div>)}</div>
 <div class="step-tabs-foot">
 <p class="step-tabs-count" aria-hidden="true"><span data-current>1</span> of {steps.length}</p>
-<div class="step-tabs-move"><button class="step-tabs-button step-tabs-button--back" type="button" data-move="-1" aria-label="Previous step" disabled><Icon name="arrow-right" /></button><button class="step-tabs-button" type="button" data-move="1" aria-label="Next step"><Icon name="arrow-right" /></button></div>
+<div class="step-tabs-move"><button class="step-tabs-button step-tabs-button--back" type="button" data-move="-1" aria-label="Previous step" aria-disabled="true"><Icon name="arrow-right" /></button><button class="step-tabs-button" type="button" data-move="1" aria-label="Next step"><Icon name="arrow-right" /></button></div>
 </div>
 </div>
 <script>import { stepTabs } from '../scripts/lib/step-tabs'; document.querySelectorAll<HTMLElement>('.step-tabs').forEach(stepTabs);</script>

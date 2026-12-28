@@ -104,7 +104,7 @@ const ld = {
 
 <Section id="results" labelledby="results-h">
 <SectionHead eyebrow={data.proof.eyebrow} title={data.proof.title} titleGrey={data.proof.titleGrey} lede={data.proof.lede} id="results-h" layout="split" />
-<div class="brand-proof">{data.proof.items.map(p => <Card><Stack gap="lg"><div class="brand-proof-source">{p.company ? <ClientLogo mark={p.mark} company={p.company} /> : <ClutchStars />}</div><Stack gap="sm"><h3 class="text-heading-4">{p.value}</h3><p class="text-body text-secondary">{p.text}</p></Stack></Stack></Card>)}</div>
+<div class="brand-proof">{data.proof.items.map(p => <Card><Stack gap="lg"><div class="brand-proof-source">{p.company ? <ClientLogo mark={p.mark} company={p.company} /> : <ClutchStars />}</div><Stack gap="sm"><h3 class="text-heading-5">{p.value}</h3><p class="text-body text-secondary">{p.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
 <Section space="continue" id="reviews" labelledby="reviews-h">
