@@ -2,6 +2,11 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.33.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page hero drawing in two staggered rows, one label at a time | Usman's request, 2026-12-28 | Process page hero |
+
 ## 9.32.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

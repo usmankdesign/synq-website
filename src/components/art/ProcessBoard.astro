@@ -1,12 +1,13 @@
 ---
-// The hero drawing of the process page: six platforms in a row, one per step, each with what the step makes. Four lines
-// (design, engineering, growth and AI) run between them, so work on all four reaches every step together.
+// The hero drawing of the process page: six platforms in two staggered rows, one per step, each with what the step makes.
+// It goes through the steps by itself: the current platform rises and shows its name, then four lines (design,
+// engineering, growth and AI) carry the work to the next one.
 import Art from './Art.astro';
 import { iso, type Shape } from '../../lib/iso';
 interface Props { steps: { name: string; when: string }[]; label: string }
 const { steps, label } = Astro.props;
-const N = steps.length, W = 1344, STEP = W / N, H = 384, CY = 236;
-const v = iso({ turn: 45, tilt: 30, scale: 1, x: 0, y: 0 });
+const N = steps.length, W = 1344, H = 368, SCALE = 1.25, STEP = 170, TOP = 186;   // STEP: from one platform to the next; the lower row stands half of it lower
+const v = iso({ turn: 45, tilt: 30, scale: SCALE, x: 0, y: 0 });
 const S = 64, Z = 10;   // half a platform, and its height
 const solid = (s: Shape) => `<path class="art-side" d="${s.side}"/><path class="art-face" d="${s.face}"/>`;
 const line = (d: string, c = '') => `<path class="art-line ${c}" d="${d}"/>`;
@@ -30,19 +31,24 @@ const objects = [
   `<path class="art-line art-line--dash" d="${v.curve(t => [44 * Math.cos(t * 6.283), 44 * Math.sin(t * 6.283), Z], 40, true)}"/>` + [16, 30, 46, 66].map((h, i) => { const s = v.plate(-44 + i * 23, -10, Z, 17, 20, h, 3); return solid(s) + (i === 3 ? lit(s) : ''); }).join(''),
 ];
 const base = v.plate(-S, -S, 0, S * 2, S * 2, Z, 8), inner = v.plate(-S + 10, -S + 10, Z, S * 2 - 20, S * 2 - 20, 0, 6).face;
-const nodes = steps.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), x: (i + .5) * STEP, at: i === 0 ? 0 : i / N, object: objects[i]! }));
-const TRACKS = [-15, -5, 5, 15];
+const CLEAR = [88, 98, 82, 108, 118, 88];   // how far each pole ends above the middle of its platform
+const nodes = steps.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), x: W / 2 + (i - (N - 1) / 2) * STEP, y: TOP + (i % 2) * STEP / 2, at: i / N, object: objects[i]!, clear: CLEAR[i]! }));
+const upperFirst = [...nodes].sort((a, b) => a.y - b.y);
+const REACH = STEP / Math.SQRT1_2 / SCALE;
+const TRACKS = [-24, -8, 8, 24];
+// line k from platform i to the next: down to the right, then up to the right
+const track = (i: number, o: number) => i % 2 ? v.line([o, 0, 0], [o, -REACH, 0]) : v.line([0, o, 0], [REACH, o, 0]);
 const grid = Array.from({ length: 31 }, (_, i) => i * 64 - 300);
 ---
 <Art label={label} tone="plain" loop="long" class="art--board">
 <svg class="art-pan" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-<defs><radialGradient id="art-fade"><stop offset=".45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="art-ground"><ellipse cx={W / 2} cy={CY} rx={W / 2} ry="150" fill="url(#art-fade)" /></mask></defs>
-<g mask="url(#art-ground)">{grid.map(x => <g><path class="art-line art-line--faint" d={`M${x} 60L${x + 640} 380`} /><path class="art-line art-line--faint" d={`M${x} 380L${x + 640} 60`} /></g>)}</g>
-{TRACKS.map(o => <path class="art-line" d={`M${STEP / 2} ${CY + o}H${W - STEP / 2}`} />)}
-{nodes.slice(1).map((n, i) => TRACKS.map((o, k) => <path class="art-pulse" style={`--at:${((i + 1) / N - .075 + k * .006).toFixed(3)};--for:.07;--dash:.1`} pathLength="1" d={`M${n.x - STEP} ${CY + o}H${n.x}`} />))}
-{nodes.map((n, i) => <g class="art-node" style={`--at:${n.at.toFixed(3)};--hold:${i === N - 1 ? 1 : (1 / N).toFixed(3)};--for:.02`}>
-<g transform={`translate(${n.x} ${CY})`}><path class="art-side" d={base.side} /><path class="art-face" d={base.face} /><path class="art-line art-line--dash" d={inner} /><g set:html={n.object} /></g>
-<path class="art-line" d={`M${n.x} 64V${CY - 96}`} /><circle class="art-paper" cx={n.x} cy="64" r="3" />
-<text class="art-text" text-anchor="middle" x={n.x} y="24">{n.n}&#160;&#160;{n.name}</text><text class="art-text" text-anchor="middle" x={n.x} y="46">{n.when}</text></g>)}
+<defs><radialGradient id="art-fade"><stop offset=".45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="art-ground"><ellipse cx={W / 2} cy={TOP + STEP / 4} rx={W / 2} ry="190" fill="url(#art-fade)" /></mask></defs>
+<g mask="url(#art-ground)">{grid.map(x => <g><path class="art-line art-line--faint" d={`M${x} 40L${x + 656} 368`} /><path class="art-line art-line--faint" d={`M${x} 368L${x + 656} 40`} /></g>)}</g>
+{nodes.slice(1).map((n, i) => <g transform={`translate(${nodes[i]!.x} ${nodes[i]!.y})`}>{TRACKS.map((o, k) => <><path class="art-line" d={track(i, o)} /><path class="art-pulse" style={`--at:${(n.at - .075 + k * .006).toFixed(3)};--for:.07;--dash:.2`} pathLength="1" d={track(i, o)} /></>)}</g>)}
+{upperFirst.map(n => <g class="art-node" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
+<g transform={`translate(${n.x} ${n.y})`}><g class="art-lift"><path class="art-side" d={base.side} /><path class="art-face art-face--base" d={base.face} /><path class="art-line art-line--dash" d={inner} /><g set:html={n.object} /></g></g></g>)}
+{nodes.map(n => <g class="art-node art-label" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
+<path class="art-line" d={`M${n.x} 60V${n.y - n.clear}`} /><circle class="art-fill--ink" cx={n.x} cy="60" r="3" />
+<text class="art-text" text-anchor="middle" x={n.x} y="20">{n.n}&#160;&#160;<tspan class="art-text--ink">{n.name}</tspan></text><text class="art-text" text-anchor="middle" x={n.x} y="42">{n.when}</text></g>)}
 </svg>
 </Art>

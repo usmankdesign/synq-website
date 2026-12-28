@@ -848,6 +848,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--art-faint` | `var(--color-border-default)` |
 | `--art-halo` | `var(--color-surface-muted)` |
 | `--art-ink` | `var(--color-surface-inverse)` |
+| `--art-lift` | `var(--size-12)` |
 | `--art-line` | `var(--color-ornament-separator)` |
 | `--art-lit` | `var(--color-accent)` |
 | `--art-loop-default` | `var(--motion-loop-drift)` |

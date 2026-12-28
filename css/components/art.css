@@ -60,8 +60,12 @@
 /* a node goes from grey to black while it is lit; its parts follow --on */
 .art-node{--on:min(var(--p),clamp(0,(var(--at) + var(--hold,.16) - var(--art-t))*25,1))}
 .art-node :is(.art-side,.art-face,.art-line,.art-paper){stroke:color-mix(in srgb,var(--art-ink) calc(var(--on)*100%),var(--art-line))}
-.art-node .art-text{fill:color-mix(in srgb,var(--art-text) calc(var(--on)*100%),var(--art-text-muted))}
-.art-lit{opacity:var(--on)}
+.art-node .art-text:not(.art-text--ink){fill:color-mix(in srgb,var(--art-text) calc(var(--on)*100%),var(--art-text-muted))}
+.art-label .art-text:not(.art-text--ink){fill:var(--art-text-muted)}
+/* on the board the lit platform rises, turns Mist and shows its label; the others are quiet */
+.art-face--base{fill:color-mix(in srgb,var(--art-bg) calc(var(--on)*100%),var(--art-face))}
+.art-lift{transform:translateY(calc(var(--on)*var(--art-lift)*-1))}
+.art-lit,.art-label{opacity:var(--on)}
 
 .art--inverse{--art-ink:var(--color-text-inverse);--art-face:var(--color-surface-inverse);--art-side:var(--color-surface-inverse);--art-halo:var(--color-surface-inverse);--art-line:var(--color-ornament-inverse);--art-box:var(--color-ornament-inverse);--art-pulse:var(--art-lit);--art-text:var(--color-text-inverse);--art-text-muted:var(--color-text-inverse-secondary);display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-grid-column-gap);align-items:center}
 .art--inverse .art-fill--lit{stroke:none}
@@ -70,7 +74,7 @@
 /* phones: the board is wider than the screen and the view follows the lit platform */
 @media (max-width:760px){
 .art--board .art-stage{overflow:hidden}
-.art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-66.667%*clamp(0,(var(--art-t) - .083)*1.2,1)))}
+.art--board .art-pan{width:300%;max-width:none;transform:translateX(calc(-1%*clamp(0,var(--art-t)*76 - 4.6,66.667)))}
 }
 @media (max-width:620px){.art:not(.art--plain) .art-figure{padding-bottom:var(--space-32)}}
 @media (max-width:620px){.art{--art-text-size:var(--text-lead-size)}.art--board{--art-text-size:var(--text-body-size)}}
