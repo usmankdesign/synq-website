@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.34.0 · 2026-12-28
+- Process page: more space under the "Step by step" header and less under "How we work inside"; both now use the new `--space-content-gap-lg`. The list of five layers is centred on the drawing beside it.
+- Step panels are back to six columns, with the drawings at 87.5% inside them. On phones the drawings fill the panel.
+- Sections on the same white background are 128px apart on the Process page, instead of 192: `<Section space="continue">`.
+- "What we believe" stands in two lines: `<AsideSplit columns="wide-aside">` gives the title and the list six columns each.
+- Favicon, home screen icon and web app icons: the dark gold "S" on yellow.
+- 9.33.0 is recorded as the approved baseline.
+
 ## 9.33.0 · 2026-12-28
 - Process page hero: the six platforms stand in two staggered rows and the drawing goes through the steps by itself. The current platform rises and shows its name and dates; the others are quiet. The drawing sits on its own grey panel under the text and the buttons.
 - Step drawings on the Process page are a column smaller, and the scroll draws them: each one follows how far its step has been read, forwards and back, and is complete before the next step starts. New `loop="scroll"` on `<Art>`.

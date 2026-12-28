@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.34.0
+**Added, semantic:** `--space-content-gap-lg` (section head to content without a panel or cards). **Added, component:** `--art-step-scale`, `--section-space-continue`.
+
 ## 9.33.0
 **Added, component:** `--art-lift`.
 

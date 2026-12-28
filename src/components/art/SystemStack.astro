@@ -1,6 +1,7 @@
 ---
 // The stack on the process page: one plate per layer, with a symbol for what lives there. A signal runs down from plate to
 // plate and back to the top on the left. Drawn on black; the list beside it (LayerList) lights the same layer.
+// The canvas ends where the drawing ends, so centring it centres what you see.
 import { iso, type P3 } from '../../lib/iso';
 interface Props { names: string[] }
 const { names } = Astro.props;
@@ -26,7 +27,7 @@ const layers = names.map((name, i) => { const z = (N - 1 - i) * GAP; return { na
 const posts: [number, number][] = [[-S + 24, S - 24], [S - 24, -S + 24]];
 const top = layers[N - 1]!, foot = layers[0]!;
 ---
-<svg viewBox={`0 0 520 ${(N - 1) * GAP + 176}`} aria-hidden="true">
+<svg viewBox={`0 77 520 ${(N - 1) * GAP + 78}`} aria-hidden="true">
 <path class="art-line art-line--dash" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
 <path class="art-pulse" style={`--at:.86;--for:.13;--dash:.08`} pathLength="1" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
 {layers.map((l, k) => <g>

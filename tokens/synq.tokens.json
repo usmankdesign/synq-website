@@ -2271,6 +2271,17 @@
     }
    }
   },
+  "content-gap-lg": {
+   "$value": "{space.64-96}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-64-96)",
+     "name": "--space-content-gap-lg"
+    }
+   }
+  },
   "eyebrow-gap": {
    "$value": "{space.16}",
    "$type": "dimension",
@@ -4370,6 +4381,17 @@
      "layer": "semantic",
      "css": "var(--space-48-80)",
      "name": "--section-space-compact"
+    }
+   }
+  },
+  "space-continue": {
+   "$value": "{space.24-32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--space-24-32)",
+     "name": "--section-space-continue"
     }
    }
   },
@@ -6633,6 +6655,17 @@
      "layer": "component",
      "css": "var(--color-surface-muted)",
      "name": "--art-side"
+    }
+   }
+  },
+  "step-scale": {
+   "$value": 0.875,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".875",
+     "name": "--art-step-scale"
     }
    }
   },

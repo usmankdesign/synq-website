@@ -71,20 +71,20 @@ const ld = {
 </PageHeader>
 
 <Section id="beliefs" labelledby="beliefs-h">
-<AsideSplit>
+<AsideSplit columns="wide-aside">
 <Fragment slot="aside"><Eyebrow marker={false}>{data.beliefs.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="beliefs-h">{data.beliefs.title}</h2></Stack></Fragment>
 <StatementList items={data.beliefs.items} />
 </AsideSplit>
 </Section>
 
-<Section id="steps" labelledby="steps-h">
-<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="split" />
+<Section space="continue" id="steps" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="split" gap="lg" />
 <ol class="process-steps">{data.steps.items.map((s, i) => <ProcessStep step={s} number={i + 1} total={data.steps.items.length} />)}</ol>
 <p class="text-body text-secondary process-note">{data.steps.noteText}</p>
 </Section>
 
 <Section tone="inverse" id="layers" labelledby="layers-h">
-<SectionHead eyebrow={data.system.eyebrow} title={data.system.title} titleGrey={data.system.titleGrey} lede={data.system.lede} id="layers-h" layout="split" inverse />
+<SectionHead eyebrow={data.system.eyebrow} title={data.system.title} titleGrey={data.system.titleGrey} lede={data.system.lede} id="layers-h" layout="split" inverse gap="lg" />
 <Art label={data.system.art} tone="inverse">
 <SystemStack names={data.system.items.map(i => i.short)} />
 <LayerList slot="aside" items={data.system.items} />
@@ -96,12 +96,12 @@ const ld = {
 <AutoGrid class="process-results">{data.results.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack><Cluster><TextLink href={r.href}>{r.link}</TextLink></Cluster></Stack></Card>)}</AutoGrid>
 </Section>
 
-<Section id="explore" labelledby="explore-h">
+<Section space="continue" id="explore" labelledby="explore-h">
 <SectionHead title={data.explore.title} id="explore-h" />
 <LinkRows items={data.explore.items} />
 </Section>
 
-<Section id="questions" labelledby="questions-h">
+<Section space="continue" id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
 <AccordionList items={data.faq.items} />

@@ -14,6 +14,7 @@ Use these first: they hold the decisions that repeat across pages.
 | `--space-heading-gap` | `clamp(16px,13.7141px + 0.7143vw,24px)` | Heading to the text under it (heading-1 to heading-3) |
 | `--space-title-gap` | `8px` | Card title to its text (heading-5, heading-6) |
 | `--space-content-gap` | `clamp(32px,27.4282px + 1.4286vw,48px)` | Section head to content |
+| `--space-content-gap-lg` | `clamp(64px,54.8563px + 2.8572vw,96px)` | Section head to content that is not in a panel or cards: `<SectionHead gap="lg">` |
 | `--space-card-gap` | `clamp(12px,10.8563px + 0.3572vw,16px)` | Between cards in a grid or stack |
 | `--page-header-padding-top` | `clamp(40px,33.1422px + 2.1429vw,64px)` | Above an inner page header |
 | `--page-header-padding-bottom` | `clamp(24px,19.4282px + 1.4286vw,40px)` | Below an inner page header |

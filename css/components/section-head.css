@@ -2,9 +2,11 @@
    (a <span> inside it sets a second line in grey) and an optional lede <p> or action.
    Layouts: .section-head--split (heading left, lede right on the 12-column grid),
    .section-head--between (heading left, lede or button right), .section-head--center.
+   .section-head--gap-lg: more space below, before content without a panel or cards of its own.
    .section-head--inverse: on a black section (grey line and lede in the inverse text roles). */
 @layer components {
 .section-head{margin-bottom:var(--section-head-gap)}
+.section-head--gap-lg{--section-head-gap:var(--space-content-gap-lg)}
 .section-head>p{margin:0;color:var(--color-text-secondary)}
 .section-head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
 .section-head--split>.section-title{grid-column:1/span 8;align-self:start}

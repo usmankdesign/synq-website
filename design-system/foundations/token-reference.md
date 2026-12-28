@@ -526,6 +526,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--row-gap` | `var(--space-12)` |
 | `--section-space` | `var(--space-section)` |
 | `--section-space-compact` | `var(--space-48-80)` |
+| `--section-space-continue` | `var(--space-24-32)` |
 | `--stack-gap-lg` | `var(--space-16-24)` |
 | `--stack-gap-md` | `var(--space-16)` |
 | `--stack-gap-sm` | `var(--space-8)` |
@@ -539,6 +540,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--space-card-gap` | `var(--space-12-16)` |
 | `--space-content-gap` | `var(--space-32-48)` |
+| `--space-content-gap-lg` | `var(--space-64-96)` |
 | `--space-eyebrow-gap` | `var(--space-16)` |
 | `--space-grid-column-gap` | `var(--space-16-24)` |
 | `--space-heading-gap` | `var(--space-16-24)` |
@@ -856,6 +858,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--art-pulse` | `var(--color-surface-inverse)` |
 | `--art-radius` | `var(--radius-surface)` |
 | `--art-side` | `var(--color-surface-muted)` |
+| `--art-step-scale` | `.875` |
 | `--art-stroke` | `var(--border-width-thin)` |
 | `--art-stroke-glow` | `var(--size-8)` |
 | `--art-stroke-lg` | `var(--border-width-thick)` |
