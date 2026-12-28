@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.30.0 · 2026-12-28
+- New page `/process`: six steps from the first call to a site the client's team can run, each with what AI does, what people do and what the client gets; six working rules, the four layers behind the work, results and questions. The Process menu item opens it from every page; the FAQ and the footer link to it.
+- New components: `<Art>` with eight animated illustrations drawn in code (`src/lib/iso.ts`), `<ProcessStep>`, `<StatementList>`, `<LayerList>`. The drawings move only on screen, one button pauses them all, and with reduced motion they show the finished picture.
+
 ## 9.29.0 · 2026-12-28
 - Work page: seven projects. Compound, Workwize, AI Penguin and Aliando open their case studies; Les Ramettes, Capmad and Nexigence AI are marked "Coming soon" and have no link (`<ProjectCard>` without an `href`). Spintr, ASCA Technologies, DBtune, 89transfers and Artisting, which had stock pictures, are gone. Filters and their counts come from the data.
 - Nexigence AI: the full review from Sid D., word for word, and the company's logo.

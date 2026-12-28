@@ -2,6 +2,11 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.30.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| New page `/process`; the Process menu item opens it instead of the homepage section | Usman's request, 2026-12-28 | Header, footer Studio column, one FAQ answer |
+
 ## 9.29.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

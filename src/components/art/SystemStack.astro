@@ -1,0 +1,21 @@
+---
+// The exploded stack on the process page: four layers with a signal running down through them. Drawn on black; the list beside
+// it (LayerList) lights the same layer because both read --at from the same loop.
+import Solid from './Solid.astro';
+import { iso } from '../../lib/iso';
+interface Props { names: string[] }
+const { names } = Astro.props;
+const v = iso({ scale: 1, x: 320, y: 470 });
+const GAP = 126;
+const W = 300, D = 220;
+const layers = names.map((name, i) => { const z = (names.length - 1 - i) * GAP; return { name, z, shape: v.plate(-W / 2, -D / 2, z, W, D, 16, 24), at: i / names.length }; }).reverse();
+const posts: [number, number][] = [[-W / 2 + 34, D / 2 - 34], [W / 2 - 34, D / 2 - 34], [W / 2 - 34, -D / 2 + 34]];
+---
+<svg viewBox="60 40 520 560" aria-hidden="true">
+{layers.map((l, k) => <g style={`--at:${l.at}`}>
+<Solid shape={l.shape} /><g class:list={['art-flash', k === layers.length - 1 && 'is-rest']}><Solid shape={l.shape} tone="lit" /></g>
+<text class="art-text art-text--lg" transform={v.onGround(-W / 2 + 26, 10, l.z + 16)}>{l.name}</text>
+<g class:list={['art-flash', k === layers.length - 1 && 'is-rest']}><text class="art-text art-text--lg art-text--lit" transform={v.onGround(-W / 2 + 26, 10, l.z + 16)}>{l.name}</text></g>
+{k < layers.length - 1 && posts.map(([x, y], j) => <g><path class="art-line art-line--dash" d={v.line([x, y, l.z + 16], [x, y, l.z + GAP])} /><path class="art-pulse art-fall" style={`--lag:${(j * .02).toFixed(2)}`} pathLength="100" d={v.line([x, y, l.z + GAP], [x, y, l.z + 16])} /></g>)}
+</g>)}
+</svg>

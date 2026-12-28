@@ -23,6 +23,10 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 | Choice group | [choice-group.md](choice-group.md) | markup in the spec | `choice.css` | `.choice-group` | checked, hover, focus | Contact |
 | Trust strip | [trust-strip.md](trust-strip.md) | `<TrustStrip>` | `trust.css` | `.trust`, `.trust-marquee` | marquee | all but case study |
 | Project card | [project-card.md](project-card.md) | `<ProjectCard>` | `project-card.css` | `.project-list`, `.project-card` | `.project-card-link`, filtered out | Work, case study |
+| Art | [art.md](art.md) | `<Art>`, `<ProcessBoard>`, `<StepArt>`, `<SystemStack>` | `art.css` | `.art` | `--inverse`, `--long`; `.is-playing`, `.is-onscreen` | Process |
+| Process step | [process-step.md](process-step.md) | `<ProcessStep>` | `process-step.css` | `.process-steps`, `.process-step` | sticky drawing | Process |
+| Statement list | [statement-list.md](statement-list.md) | `<StatementList>` | `statement-list.css` | `.statement-list` | fills on scroll | Process |
+| Layer list | [layer-list.md](layer-list.md) | `<LayerList>` | `layer-list.css` | `.layer-list` | lit layer | Process |
 | CTA | [cta.md](cta.md) | `<Cta>` | `cta.css` | `.cta` | parallax `#ctaimg` | Home, Work, case study |
 | Footer | [footer.md](footer.md) | `<SiteFooter>` | `footer.css` | `footer`, `.location-card` | live clocks, `data-svc` | all |
 

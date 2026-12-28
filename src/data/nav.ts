@@ -5,7 +5,7 @@ export const nav: { id: string; label: string; page?: string }[] = [
   { id: 'services', label: 'Services', page: 'services.html' },
   { id: 'stories', label: 'Testimonials' },
   { id: 'why', label: 'Why Synq' },
-  { id: 'how', label: 'Process' },
+  { id: 'how', label: 'Process', page: 'process.html' },
   { id: 'faq', label: 'FAQ', page: 'faq.html' },
   { id: 'contact', label: 'Contact', page: 'contact.html' },
 ];

@@ -1,0 +1,210 @@
+{
+  "updated": "2026-12-28",
+  "note": "How Synq works. Timings, price and what the client gets match src/data/faq.json; results match src/data/case-studies.json. Structure requested by Usman (2026-12-28) after another studio's process page; the copy and drawings are our own.",
+  "hero": {
+    "eyebrow": "Our process",
+    "title": "Six steps. One team, in sync.",
+    "lede": "Design, engineering, growth and AI work on the same thing at the same time. AI speeds up the groundwork, people make every decision that matters, and you see the progress every Friday.",
+    "art": "Four parallel tracks, Design, Engineering, Growth and AI, run through six gates: find, explore, system, build, launch and improve. Work on all four tracks reaches each gate at the same moment.",
+    "short": [
+      "Find",
+      "Explore",
+      "System",
+      "Build",
+      "Launch",
+      "Improve"
+    ]
+  },
+  "beliefs": {
+    "eyebrow": "What we believe",
+    "title": "Six rules we work by.",
+    "text": "They decide how we plan, who does what and when something is ready to ship.",
+    "items": [
+      "Fix the problem before you style the page.",
+      "AI widens the search. A person makes the choice.",
+      "Design and code are one job, done by one team.",
+      "Show real pages every Friday, not slides about them.",
+      "Small changes ship sooner and break less.",
+      "A site your team can't run isn't finished."
+    ]
+  },
+  "steps": {
+    "eyebrow": "Step by step",
+    "title": "From first call to a site",
+    "titleGrey": "your team can run.",
+    "lede": "This is how a full website build runs. A two-week sprint follows the same steps on a smaller scope.",
+    "items": [
+      {
+        "id": "find",
+        "when": "First 48 hours",
+        "name": "Find the real problem",
+        "text": "We start with a call about your goals, your numbers and the people who buy from you. Within 48 hours you have a written scope, a timeline and a fixed price.",
+        "ai": "Reads your site, your numbers and your competitors' sites, and sorts what it finds.",
+        "people": "Talk to you, and decide which problem is worth solving first.",
+        "get": [
+          "Written scope",
+          "Timeline",
+          "Fixed price"
+        ],
+        "art": "Five loose sheets, goals, numbers, customers, market and your site, slide together into one brief."
+      },
+      {
+        "id": "explore",
+        "when": "Week 1",
+        "name": "Explore wide, then pick one",
+        "text": "We try many directions quickly and bring you the few that hold up. You judge them as real pages, not mood boards, and choose one.",
+        "ai": "Drafts layouts, copy and image ideas in numbers, so a weak idea costs nothing.",
+        "people": "Set the direction, cut what doesn't fit and design the ones worth showing.",
+        "get": [
+          "Positioning",
+          "Design direction",
+          "Homepage design"
+        ],
+        "art": "Five page designs stand in a row. One rises above the others and turns yellow: the chosen direction."
+      },
+      {
+        "id": "system",
+        "when": "Week 2",
+        "name": "Turn the design into a system",
+        "text": "The chosen design becomes colors, type, spacing and components with clear rules. Every later page is built from them, and the first version is deployed within 10 working days.",
+        "ai": "Writes component variants and their docs, and flags whatever breaks the rules.",
+        "people": "Set the rules and review every component.",
+        "get": [
+          "Design tokens",
+          "Component library",
+          "First deploy"
+        ],
+        "art": "Separate parts, a menu, a headline, cards and a button, drop into their places on one base."
+      },
+      {
+        "id": "build",
+        "when": "Weeks 2 to 5",
+        "name": "Build in small, checked changes",
+        "text": "Pages go up on a private preview link as they are built. Each change is small enough to review properly, and every Friday you see what moved.",
+        "ai": "Writes code from the approved system and takes care of the repetitive parts.",
+        "people": "Review every change before it joins the site.",
+        "get": [
+          "Preview link",
+          "Friday update",
+          "Your own repository"
+        ],
+        "art": "Blocks travel along a track and pass under a checkpoint. Each one turns yellow once it is approved."
+      },
+      {
+        "id": "launch",
+        "when": "Weeks 4 to 6",
+        "name": "Check, polish and launch",
+        "text": "Automated checks cover every page: screen sizes, speed, accessibility, links and search. Then we go through the site by hand, and it goes live.",
+        "ai": "Runs the checks on every page and lists what fails.",
+        "people": "Test by hand, polish the details and approve the launch.",
+        "get": [
+          "Launch checklist",
+          "Redirects",
+          "Search setup"
+        ],
+        "art": "A light passes over a desktop, a tablet and a phone screen, and each one gets a check mark."
+      },
+      {
+        "id": "improve",
+        "when": "After launch",
+        "name": "Keep improving what's live",
+        "text": "The site is yours, and your team can keep changing it with AI. If you want us to stay, we work as your partner month to month.",
+        "ai": "Watches the numbers and drafts the next change to test.",
+        "people": "Decide what to change, with you, and approve what ships.",
+        "get": [
+          "Handover docs",
+          "A site your team can edit",
+          "Monthly partner option"
+        ],
+        "art": "Work circles through measure, improve and check, and with every round the site grows by one layer."
+      }
+    ],
+    "noteText": "Timings are typical for a full website, which takes four to six weeks. Your written scope has your own dates."
+  },
+  "system": {
+    "eyebrow": "Behind every step",
+    "title": "Four layers",
+    "titleGrey": "keep it in sync.",
+    "lede": "Each layer does what it is best at and hands the next one a clear starting point. This website is built the same way.",
+    "art": "Four layers stacked in the air, people on top, then knowledge, agents and checks, with signals running down from one to the next.",
+    "items": [
+      {
+        "name": "People",
+        "text": "Set the direction, make the judgment calls and approve everything that ships."
+      },
+      {
+        "name": "Knowledge",
+        "text": "Your goals, brand, design system and decisions, written down where both people and AI can read them."
+      },
+      {
+        "name": "Agents",
+        "text": "Research, draft and build from that knowledge, inside the rules."
+      },
+      {
+        "name": "Checks",
+        "text": "Test every change for layout, speed, accessibility and search before a person reviews it."
+      }
+    ]
+  },
+  "results": {
+    "eyebrow": "What it leads to",
+    "title": "The process, in results.",
+    "items": [
+      {
+        "value": "90 days",
+        "text": "From merger to a launch-ready brand for Aliando.",
+        "href": "projects/aliando.html",
+        "link": "Aliando case study"
+      },
+      {
+        "value": "3 months",
+        "text": "For a new position, identity and website for Workwize.",
+        "href": "projects/workwize.html",
+        "link": "Workwize case study"
+      },
+      {
+        "value": "+50%",
+        "text": "Website engagement for AI Penguin after the relaunch.",
+        "href": "projects/ai-penguin.html",
+        "link": "AI Penguin case study"
+      },
+      {
+        "value": "+58%",
+        "text": "More investors for Compound Real Estate Bonds after launch.",
+        "href": "projects/compound.html",
+        "link": "Compound case study"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about working together.",
+    "items": [
+      {
+        "id": "time",
+        "q": "How much of our time does it take?",
+        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
+      },
+      {
+        "id": "brand",
+        "q": "What if we already have a brand or a design?",
+        "a": "<p>We keep what works and start at the step you're at. A finished design goes straight into the system step, and an existing brand becomes the starting point for it.</p>"
+      },
+      {
+        "id": "ai",
+        "q": "What does AI do, and what does it never do?",
+        "a": "<p>AI researches, drafts, writes code from approved components and runs checks. It never decides what gets built and never publishes on its own: a senior person reviews and approves every change.</p>"
+      },
+      {
+        "id": "smaller",
+        "q": "Can we start smaller than a full website?",
+        "a": "<p>Yes. A Launch Sprint follows the same steps in two weeks, for one thing that matters now, such as a landing page or a pitch deck. Sprints start at $9,500. <a class=\"link\" href=\"/faq\">See all prices and engagements</a>.</p>"
+      },
+      {
+        "id": "webflow",
+        "q": "Does the process change if we use Webflow?",
+        "a": "<p>The steps stay the same. We build in Webflow when your team needs visual editing, and in Astro when you want a site in code that your team can run with AI. <a class=\"link\" href=\"/webflow-to-astro\">Compare the two</a>.</p>"
+      }
+    ]
+  }
+}

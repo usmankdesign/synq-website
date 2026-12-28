@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); K = open(D + '/projects/compound.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -262,6 +262,47 @@ The team as one row of tall portrait cards on a black section: photo, name, titl
 **Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
 """, '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reveal".*?</ul></li></ul></div>').replace(' reveal','') + '</div>')
 
+ART_JS = "document.querySelectorAll('.art').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
+comp('Art', 'Content', 620, """
+# Art
+Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
+
+**Drawings** `<ProcessBoard steps label />` (four disciplines reaching six gates together), `<StepArt step={1..6} label />` (one per step of a project) and `<SystemStack names />` inside `<Art tone="inverse">` (four layers on black). A new one is an inline SVG inside `<Art label="...">`.
+
+**Drawing** `src/lib/iso.ts` turns 3D points into SVG paths at build time: `plate` (flat), `panel` and `gate` (standing), `line`, `curve`, and `onGround` / `onPanel` to lay text and screens on a surface. Orthographic, `turn` 30 and `tilt` 35 for a step; the wide board uses `turn` 23. `<Solid shape tone>` draws an object: paper (white), ink (black), lit (Bright Yellow), glass.
+
+**Motion** every part shares one loop (`--art-loop`, 8 s; `.art--long` six beats of 2.4 s) and starts at `--at`, a share of it. Bright Yellow always means "this is happening now" or "this was chosen". Only transform, opacity and stroke offset move.
+
+**At rest** without JavaScript, or with reduced motion, each drawing shows its finished state (`.is-rest` marks the lit part).
+
+**On phones** the board is wider than the screen and the view follows the pulses from gate to gate.
+""", '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--step">.*?</button></div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
+
+comp('ProcessStep', 'Content', 640, """
+# Process step
+One step of how we work: when it happens, what it is, what AI does, what people do and what the client gets, beside its drawing.
+
+**Markup** `<ol class="process-steps"><ProcessStep step number total /></ol>`, data in `src/data/process.json` (`when`, `name`, `text`, `ai`, `people`, `get`, `art`).
+
+**Layout** text in columns 1 to 5, the drawing in 7 to 12. The drawing stays in view while the text scrolls (from 901px); below that it follows the text. The bar under it shows how far through the steps you are.
+""", '<ol class="process-steps">' + grab(PR, r'<li class="process-step" id="explore">.*?</li>') + '</ol>', script=ART_JS)
+
+comp('StatementList', 'Content', 420, """
+# Statement list
+A few short principles in large type, one under the other. Three to six, one line of thought each.
+
+**Markup** `<StatementList items={[...]} />`, usually in `<AsideSplit>` with its heading beside it.
+
+**Motion** each statement goes from grey to black as it scrolls up the screen, with CSS scroll timelines only. The grey meets AA contrast. Browsers without them, and reduced motion, show black.
+""", grab(PR, r'<ol class="statement-list">.*?</ol>'))
+
+comp('LayerList', 'Content', 460, """
+# Layer list
+The named layers of `<SystemStack>`, as a list on black. A Bright Yellow bar marks the layer that is lit in the drawing.
+
+**Markup** `<Art tone="inverse" label="..."><SystemStack names /><LayerList slot="aside" items={[{ name, text }]} /></Art>`. Both read their start (`--at`) from the same loop, so they never drift apart.
+""", '<div class="art art--inverse" style="display:block;color:var(--color-text-inverse)">' + grab(PR, r'<ol class="layer-list">.*?</ol>') + '</div>', bg='var(--color-surface-inverse)')
+
 comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
@@ -471,6 +512,10 @@ A11Y = {
  'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',
  'MotionClip': 'The clip is decorative and silent. It has a real pause button (WCAG 2.2.2) named "Pause" or "Play" plus the label, 40px, with a focus ring. Reduced motion starts paused.',
  'StatList': 'A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.',
+ 'Art': 'The drawing is one image with a text description (`role="img"`, `aria-label` that says what happens in it); the SVG is `aria-hidden`. One 40px button on any drawing pauses or plays all of them on the page (WCAG 2.2.2). Reduced motion starts at rest. Nothing is told by the drawing alone: the text beside it says the same.',
+ 'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`.',
+ 'StatementList': 'An `<ol>`; the numbers are `aria-hidden` because the list announces position. The text meets AA contrast at every point of the scroll.',
+ 'LayerList': 'An `<ol>` with real headings. The yellow bar is `aria-hidden` and only repeats what the drawing shows.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
