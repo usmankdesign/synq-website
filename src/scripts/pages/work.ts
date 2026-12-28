@@ -5,7 +5,7 @@ const buttons = $$<HTMLButtonElement>('.flt button');
 const cards = $$('.project-card');
 const live = byId('wn');
 const RM = reducedMotion();
-const NOTE = 'Full case studies are shared on request.';
+const NOTE = 'More case studies are on the way.';
 
 function apply(filter: string, push = false): void {
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));

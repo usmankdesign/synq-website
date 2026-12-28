@@ -3,6 +3,8 @@ Card for one case study in the Work grid and under "More work".
 
 **Markup** `<ul class="project-list"><li class="project-card" data-c="fintech brand">` with `.project-card-link` (whole-card link), `.project-card-media` (the image alone, no logo on it), `.project-card-body` (meta row `.project-card-meta` with a `.tag--sm`, title `.project-card-title` with the round arrow button `.project-card-action`, result `.project-card-result`).
 
+**Coming soon** a project without an `href` in `projects.json` gets `.project-card--soon`: "Coming soon" stands where the years go, and there is no link, arrow or hover effect.
+
 **Behaviour** hover lifts the image and turns the arrow button black; `data-c` holds the filter keys the Work page filter reads.
 
 **The consumer supplies** the image, category tag, years, title and one result.
