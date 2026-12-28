@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.33.0 · 2026-12-28
+- Process page hero: the six platforms stand in two staggered rows and the drawing goes through the steps by itself. The current platform rises and shows its name and dates; the others are quiet. The drawing sits on its own grey panel under the text and the buttons.
+- Step drawings on the Process page are a column smaller, and the scroll draws them: each one follows how far its step has been read, forwards and back, and is complete before the next step starts. New `loop="scroll"` on `<Art>`.
+- The Claude design system carries the styles of every component; `gen_tokens.py` stops when one is missing.
+- 9.32.0 is recorded as the approved baseline.
+
 ## 9.32.0 · 2026-12-28
 - Process page, second version: a centered hero with the six steps drawn on top, six beliefs with their reasons, five layers, results with icons, a "Keep exploring" section and questions about AI. More space between the sections; smaller step names and result numbers.
 - Illustrations redrawn in outlines, with more detail, on one clock per drawing. While the six steps scroll, the picture stands still and changes with the step.

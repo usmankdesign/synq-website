@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.33.0
+**Added, component:** `--art-lift`.
+
 ## 9.32.0
 **Added, component:** `--link-row-*` (3), `--process-step-min-height`, `--process-step-bar-current`, `--art-faint`, `--art-halo`, `--art-stroke-pulse`, `--art-text-muted`. **Changed, component:** `--process-step-name-size` heading-3 to heading-4, `--statement-size` heading-4 to heading-5, `--process-step-bar-height` 4 to 2px, `--layer-padding` 24 to 20px, `--art-side`, `--art-stroke-glow`, `--art-text-size` body to caption, `--art-text-size-lg` heading-6 to heading-4. **Removed, component:** `--art-beam`, `--art-glass`, `--art-ink-line`, `--art-lift`, `--art-lit-side`, `--process-step-bar-done`.
 

@@ -1,16 +1,16 @@
-/* Process step: one step of how we work, on the 12-column grid: text in 1-5, its drawing in 7-12.
+/* Process step: one step of how we work, on the 12-column grid: text in 1-5, its drawing in 8-12.
    <ol class="process-steps [is-staged]"><li class="process-step [is-active]">
      <div class="process-step-text" id="find"><p class="process-step-meta"><span>01</span>When</p><h3 class="process-step-name">Name</h3>
        <p class="process-step-summary">Text</p><dl class="process-step-roles"><div><dt>AI does</dt><dd>...</dd></div>...</dl></div>
      <div class="process-step-art"><div class="art art--step">...</div><div class="process-step-progress" aria-hidden="true"><i class="is-current">01</i>...</div></div>
    </li></ol>
    From 901px the script adds .is-staged: the text scrolls, the drawings share one sticky place, and only the active step's
-   shows. It starts from its beginning each time. One column below 900px, each drawing under its text. */
+   shows. The scroll draws it: the script sets the drawing's clock from how far the step has been read. One column below 900px, each drawing under its text. */
 @layer components {
 .process-steps{display:grid;gap:var(--process-step-gap);margin:0;padding:0;list-style:none}
 .process-step{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);row-gap:var(--space-24-32);align-items:start}
 .process-step-text{grid-column:1/span 5}
-.process-step-art{grid-column:7/span 6}
+.process-step-art{grid-column:8/span 5}
 .process-step-meta{display:flex;gap:var(--space-12);margin:0 0 var(--space-eyebrow-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .process-step-meta span{color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 .process-step-name{margin:0;font-size:var(--process-step-name-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);font-weight:var(--text-heading-4-weight);text-wrap:balance}
@@ -30,7 +30,6 @@
 .is-staged .process-step-text{min-height:var(--process-step-min-height)}
 .is-staged .process-step-art{grid-row:1/span 6;align-self:start;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease),visibility var(--motion-base)}
 .is-staged .is-active .process-step-art{visibility:visible;opacity:var(--opacity-1)}
-.is-staged .process-step:not(.is-active) .art{animation:none}
 }
 @media (max-width:360px){.process-step-roles>div{grid-template-columns:var(--grid-cols-1);row-gap:var(--space-4)}}
 @media (max-width:900px){.process-step-text,.process-step-art{grid-column:1/-1}}

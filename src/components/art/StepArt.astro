@@ -37,7 +37,7 @@ const STOPS = [{ name: 'Measure', x: 280, y: 66 }, { name: 'Decide', x: 476, y: 
 const BARS = [28, 40, 54, 74];
 const tick = (x: number, y: number) => `M${x - 5} ${y}l4 4 7-8`;
 ---
-<Art label={label} class="art--step">
+<Art label={label} loop="scroll" class="art--step">
 <svg viewBox="0 0 560 460" aria-hidden="true">
 {step === 1 && <g>
 {SOURCES.map((s, i) => <g><text class="art-text" text-anchor="middle" x={s.cx} y="34">{s.name}</text><rect class="art-paper" x={s.x} y="48" width="84" height="64" rx="8" /><path class="art-line" d={bus(s.cx, 112, 280, 196, 156)} /></g>)}

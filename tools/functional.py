@@ -39,7 +39,13 @@ def run(site):
         R['work:filter']=pg.evaluate("(n=>n>0&&n===+document.querySelector('.flt button[data-f=fintech] span').textContent)([...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length)");c.close()
         if os.path.exists(site+'/process.html'):
             c,pg=page('process');pg.wait_for_timeout(300)
-            R['process:playing']=pg.evaluate("document.querySelectorAll('.art.is-playing').length");pg.click('.art-button >> nth=0');R['process:paused']=pg.evaluate("document.querySelectorAll('.art:not(.is-playing)').length");c.close()
+# every drawing with a button plays, and one press stops them all, however many there are this release
+            clocked="(on=>(a=>a.length>0&&a.every(e=>e.classList.contains('is-playing')===on))([...document.querySelectorAll('.art')].filter(e=>e.querySelector('.art-button'))))"
+            R['process:playing']=pg.evaluate(clocked+'(true)');pg.click('.art-button >> nth=0');R['process:paused']=pg.evaluate(clocked+'(false)')
+            # a drawing without a button follows the scroll: further down is further along, and scrolling back returns it
+            R['process:scroll']=pg.evaluate("""async()=>{const a=document.querySelectorAll('.art--scroll')[1];if(!a)return true;
+              const y=a.closest('.process-step').querySelector('.process-step-text').getBoundingClientRect().top+scrollY-innerHeight/2,at=async d=>{scrollTo({top:y+d,behavior:'instant'});await new Promise(r=>setTimeout(r,600));return +getComputedStyle(a).getPropertyValue('--art-t')};
+              const before=await at(-100),early=await at(100),late=await at(300),back=await at(100);return before===0&&early>0&&late>early&&Math.abs(back-early)<.01}""");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")
