@@ -46,6 +46,7 @@
 .step-tabs-button[aria-disabled="true"]{color:var(--color-text-disabled);cursor:default}
 .step-tabs-button:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 @media (hover:hover){.step-tabs-button:not([aria-disabled="true"]):hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
-@media (max-width:900px){.step-panel{grid-template-columns:var(--grid-cols-1);align-items:start;align-content:start}.step-panel-text{padding:0 var(--space-8) var(--space-8)}}
+/* Stacked, the steps differ too much in height to share one: only the open one takes space. */
+@media (max-width:900px){.step-panel:not(.is-active){display:none}.step-panel{grid-template-columns:var(--grid-cols-1);align-items:start;align-content:start}.step-panel-text{padding:0 var(--space-8) var(--space-8)}}
 @media (prefers-reduced-motion:reduce){.step-panel,.step-tab,.step-tab-icon,.step-tab .step-tab-rail::after,.step-tabs-button{transition:none}}
 }
