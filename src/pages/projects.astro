@@ -19,7 +19,7 @@ const filters = [
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', '@id': URL + '#page', url: URL, name: 'Work and case studies | Synq', inLanguage: 'en',
+    { '@type': 'CollectionPage', '@id': URL + '#page', url: URL, name: 'Work and case studies | Synq', inLanguage: 'en', dateModified: '2026-12-28',
       isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' },
       mainEntity: { '@type': 'ItemList', itemListElement: published.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title,
         url: 'https://synq.design/' + p.href!.replace(/\.html$/, '') })) } },
@@ -36,7 +36,7 @@ const ld = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work and case studies | Synq</title>
 <meta name="claude:search" content="Synq work page: case studies for AI and tech startups, filterable by industry, with results and a call to start a project.">
-<meta name="description" content="Case studies from Synq, the design, engineering and growth partner for AI and tech startups, from seed to Series B.">
+<meta name="description" content="Brand and website case studies from Synq: Workwize, AI Penguin, Aliando, Nexigence AI and Compound, with the results each client reported.">
 <link rel="canonical" href="https://synq.design/projects">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
@@ -46,6 +46,9 @@ const ld = {
 <meta property="og:description" content="Case studies from Synq, the design, engineering and growth partner for AI and tech startups, from seed to Series B.">
 <meta property="og:url" content="https://synq.design/projects">
 <meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>

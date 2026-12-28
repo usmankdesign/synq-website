@@ -41,13 +41,13 @@ A service gets its own page when it has its own buyer question, real proof and s
 ## Metadata
 
 - Title: the topic in plain words, then `| Synq`; 65 characters at most, unique.
-- Description: what the reader gets, 70 to 160 characters, unique. `og:description` is written for that page too.
+- Description: what the reader gets, 70 to 160 characters, unique. `og:description` is written for that page too. A case study's share picture is cut from its cover by the build.
 - One `h1`. Canonical is the clean URL without `.html`.
 - `dateModified` in the JSON-LD changes only when the content does. The sitemap takes `lastmod` from it.
 
 ## Structured data
 
-- One entity graph: the organization is `https://synq.design/#org` and the founder `https://synq.design/#founder`. Other pages refer to these ids and don't define them again with different facts.
+- One entity graph: the organization is `https://synq.design/#org` and the founder `https://synq.design/#founder`. `Page.astro` puts a short record of the organization on every other page; its facts must match the homepage's.
 - Mark up only what is visible on the page or true of the company.
 - No `Review` or `AggregateRating` markup on our own pages: Google doesn't show stars for [reviews a business publishes about itself](https://developers.google.com/search/docs/appearance/structured-data/review-snippet).
 - Google [stopped showing FAQ rich results in May 2026](https://searchengineland.com/google-to-no-longer-support-faq-rich-results-476957). `FAQPage` stays on the pages that have it and isn't a reason to add an FAQ.

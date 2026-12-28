@@ -23,6 +23,8 @@ interface Props { study: {
 const { study: s } = Astro.props;
 const cover = await sharp(s.cover.src).metadata();
 const url = `https://synq.design/${s.slug}`;
+// The share picture is cut from the cover at build time (astro.config.mjs): LinkedIn, Slack and others need a 1200 x 630 JPEG.
+const share = `https://synq.design/img/share/${s.slug.split('/').pop()}.jpg`;
 const toc = [['overview', 'Overview'], ...s.sections.map(x => [x.id, x.label]), ['results', 'Results']];
 const ld = {
   '@context': 'https://schema.org',
@@ -49,12 +51,15 @@ const rows = (images: Shot[][] = []) => images.map(r => r.length === 1 ? { figur
 <link rel="canonical" href={url}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content={s.seo.title}>
 <meta property="og:description" content={s.seo.description}>
 <meta property="og:url" content={url}>
-<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image" content={share}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={s.cover.alt}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>

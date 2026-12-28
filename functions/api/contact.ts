@@ -32,7 +32,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt
 
 export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> => {
   const origin = request.headers.get('Origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json(403, { ok: false, error: 'origin' });
+  if (origin && (!URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host)) return json(403, { ok: false, error: 'origin' });
   let form: FormData;
   try { form = await request.formData(); } catch { return json(400, { ok: false, error: 'body' }); }
 

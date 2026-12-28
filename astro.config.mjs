@@ -85,6 +85,12 @@ const synq = () => ({
         writeFileSync(join(out, f), page);
       }
 
+      // share pictures of the case studies: the cover, cut to 1200 x 630
+      const studies = JSON.parse(readFileSync(join(root, 'src/data/case-studies.json'), 'utf8'));
+      mkdirSync(join(out, 'img/share'), { recursive: true });
+      await Promise.all((Array.isArray(studies) ? studies : studies.studies ?? Object.values(studies)).filter(s => s.cover).map(s =>
+        sharp(join(root, s.cover.src)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(out, `img/share/${s.slug.split('/').pop()}.jpg`))));
+
       // 2. sitemap
       // lastmod is the page's own dateModified (JSON-LD), so it only changes when the content does; pages without one leave it out.
       const modified = f => (readFileSync(join(out, f), 'utf8').match(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})/) || [])[1];
@@ -103,8 +109,9 @@ const synq = () => ({
           names.includes(n) ? `href="${n === 'index' ? '/' : '/' + n}${hash}"` : all)
           // logos and drawings keep their file names, so the address carries the content's hash: a browser never shows an old one with new CSS
           .replace(/\bsrc="(img\/[^"?]+\.svg)"/g, (all, p) => `src="${p}?v=${hashOf(p)}"`);
-        // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact
-        const depth = f.split('/').length - 1;
+        if (!ARTIFACT) html = html.replace(/<meta name="claude:search"[^>]*>\n?/g, '');   // only the Claude copy uses it
+        // a page in a folder (projects/*) needs its paths from the site root, or ../ in the artifact. The 404 page answers at any depth.
+        const depth = f.split('/').length - 1 || (f === '404.html' && !ARTIFACT ? 1 : 0);
         if (depth) {
           const base = ARTIFACT ? '../'.repeat(depth) : '/';
           html = html.replace(/\b(src|href)="(?![a-z]+:|[#/]|\.\.\/)([^"]+)"/g, (all, a, p) => `${a}="${base}${p}"`)
