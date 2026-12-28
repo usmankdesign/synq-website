@@ -22,13 +22,16 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.title, self.meta, self.canonical, self.h1, self.ids = '', {}, None, 0, set()
+        self.twice = set()
         self.links, self.assets, self.ld, self.text, self._stack, self._ld = [], [], [], [], [], None
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag not in VOID: self._stack.append(tag)
-        if a.get('id'): self.ids.add(a['id'])
+        if a.get('id'):
+            if a['id'] in self.ids: self.twice.add(a['id'])
+            self.ids.add(a['id'])
         if tag == 'meta' and (a.get('name') or a.get('property')): self.meta[a.get('name') or a['property']] = a.get('content') or ''
         if tag == 'link' and a.get('rel') == 'canonical': self.canonical = a.get('href')
         if tag == 'h1': self.h1 += 1
@@ -110,6 +113,7 @@ def audit(root, topics):
         if not t: fails.append(f'{n}: no title')
         if not d: fails.append(f'{n}: no meta description')
         if p.canonical != url(n): fails.append(f'{n}: canonical is {p.canonical}, expected {url(n)}')
+        for i in sorted(p.twice): fails.append(f'{n}: id "{i}" is used more than once')
         if p.h1 != 1: fails.append(f'{n}: {p.h1} h1 elements, expected 1')
         if t in titles: fails.append(f'{n}: same title as {titles[t]}')
         if d and d in descriptions: fails.append(f'{n}: same meta description as {descriptions[d]}')

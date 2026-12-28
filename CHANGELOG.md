@@ -8,6 +8,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Sections on the same white background are 128px apart on the Process page, instead of 192: `<Section space="continue">`.
 - "What we believe" stands in two lines: `<AsideSplit columns="wide-aside">` gives the title and the list six columns each.
 - Favicon, home screen icon and web app icons: the dark gold "S" on yellow.
+- "Keep exploring" has its own id: it shared `explore` with the second step, so links to it could land in the wrong place. The search audit now fails on duplicate ids.
 - 9.33.0 is recorded as the approved baseline.
 
 ## 9.33.0 · 2026-12-28
