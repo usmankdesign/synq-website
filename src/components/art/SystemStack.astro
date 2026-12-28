@@ -1,21 +1,40 @@
 ---
-// The exploded stack on the process page: four layers with a signal running down through them. Drawn on black; the list beside
-// it (LayerList) lights the same layer because both read --at from the same loop.
-import Solid from './Solid.astro';
-import { iso } from '../../lib/iso';
+// The stack on the process page: one plate per layer, with a symbol for what lives there. A signal runs down from plate to
+// plate and back to the top on the left. Drawn on black; the list beside it (LayerList) lights the same layer.
+import { iso, type P3 } from '../../lib/iso';
 interface Props { names: string[] }
 const { names } = Astro.props;
-const v = iso({ scale: 1, x: 320, y: 470 });
-const GAP = 126;
-const W = 300, D = 220;
-const layers = names.map((name, i) => { const z = (names.length - 1 - i) * GAP; return { name, z, shape: v.plate(-W / 2, -D / 2, z, W, D, 16, 24), at: i / names.length }; }).reverse();
-const posts: [number, number][] = [[-W / 2 + 34, D / 2 - 34], [W / 2 - 34, D / 2 - 34], [W / 2 - 34, -D / 2 + 34]];
+const N = names.length, GAP = 118, S = 94, H = 12;
+const v = iso({ turn: 45, tilt: 30, scale: 1, x: 196, y: 90 + (N - 1) * GAP });
+const poly = (z: number, ...p: [number, number][]) => v.line(...p.map(([x, y]) => [x, y, z] as P3));
+// The ground turned to face the viewer: a runs right, b towards the viewer
+const turned = (a: number, b: number, z: number): P3 => [(a + b) * Math.SQRT1_2, (b - a) * Math.SQRT1_2, z];
+const flat = (z: number, ...p: [number, number][]) => v.line(...p.map(([a, b]) => turned(a, b, z)));
+const symbols = [
+  // knowledge: written pages
+  (z: number) => [v.plate(-34, -44, z, 68, 88, 0, 6).face, ...[-26, -12, 2, 16, 30].map((y, i) => poly(z, [-22, y], [[22, 14, 22, 6, 18][i]!, y]))],
+  // agents: a core with its connections
+  (z: number) => [v.plate(-28, -28, z, 56, 56, 0, 8).face, v.plate(-13, -13, z, 26, 26, 0, 4).face, ...[-14, 0, 14].flatMap(k => [poly(z, [k, -28], [k, -46]), poly(z, [k, 28], [k, 46]), poly(z, [-28, k], [-46, k]), poly(z, [28, k], [46, k])])],
+  // code: brackets
+  (z: number) => [flat(z, [-26, -24], [-52, 0], [-26, 24]), flat(z, [26, -24], [52, 0], [26, 24]), flat(z, [10, -32], [-10, 32])],
+  // people: a head and shoulders
+  (z: number) => [v.curve(t => turned(15 * Math.cos(t * 6.283), -28 + 26 * Math.sin(t * 6.283), z), 32, true), v.curve(t => turned(32 * Math.cos(Math.PI * (1 + t)), 48 + 38 * Math.sin(Math.PI * (1 + t)), z), 24) + 'Z'],
+  // learning: a loop
+  (z: number) => [v.curve(t => turned(38 * Math.cos(.35 + 2.4 * t), 38 * Math.sin(.35 + 2.4 * t), z), 24), v.curve(t => turned(38 * Math.cos(3.5 + 2.4 * t), 38 * Math.sin(3.5 + 2.4 * t), z), 24), flat(z, [22, 12], [36, 13], [44, 28]), flat(z, [-22, -12], [-36, -13], [-44, -28])],
+];
+const layers = names.map((name, i) => { const z = (N - 1 - i) * GAP; return { name, z, i, at: i / N, plate: v.plate(-S, -S, z, S * 2, S * 2, H, 10), inner: v.plate(-S + 16, -S + 16, z + H, S * 2 - 32, S * 2 - 32, 0, 8).face, symbol: symbols[i]!(z + H), right: v.at([S - 6, -S + 6, z + H / 2]), left: v.at([-S + 6, S - 6, z + H / 2]) }; }).reverse();
+const posts: [number, number][] = [[-S + 24, S - 24], [S - 24, -S + 24]];
+const top = layers[N - 1]!, foot = layers[0]!;
 ---
-<svg viewBox="60 40 520 560" aria-hidden="true">
-{layers.map((l, k) => <g style={`--at:${l.at}`}>
-<Solid shape={l.shape} /><g class:list={['art-flash', k === layers.length - 1 && 'is-rest']}><Solid shape={l.shape} tone="lit" /></g>
-<text class="art-text art-text--lg" transform={v.onGround(-W / 2 + 26, 10, l.z + 16)}>{l.name}</text>
-<g class:list={['art-flash', k === layers.length - 1 && 'is-rest']}><text class="art-text art-text--lg art-text--lit" transform={v.onGround(-W / 2 + 26, 10, l.z + 16)}>{l.name}</text></g>
-{k < layers.length - 1 && posts.map(([x, y], j) => <g><path class="art-line art-line--dash" d={v.line([x, y, l.z + 16], [x, y, l.z + GAP])} /><path class="art-pulse art-fall" style={`--lag:${(j * .02).toFixed(2)}`} pathLength="100" d={v.line([x, y, l.z + GAP], [x, y, l.z + 16])} /></g>)}
+<svg viewBox={`0 0 520 ${(N - 1) * GAP + 176}`} aria-hidden="true">
+<path class="art-line art-line--dash" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
+<path class="art-pulse" style={`--at:.86;--for:.13;--dash:.08`} pathLength="1" d={`M${foot.left[0]} ${foot.left[1]}H24V${top.left[1]}H${top.left[0]}`} />
+{layers.map((l, k) => <g>
+<g class="art-node" style={`--at:${l.at};--hold:${l.i === N - 1 ? 1 : 1 / N};--for:.03`}>
+<path class="art-side" d={l.plate.side} /><path class="art-face" d={l.plate.face} /><path class="art-line art-line--dash" d={l.inner} />
+{l.symbol.map((d, j) => <path class={j === 0 && d.endsWith('Z') ? 'art-paper' : 'art-line'} d={d} />)}
+<g class="art-lit">{l.symbol.map(d => <path class="art-line art-line--lit" d={d} />)}</g>
+<path class="art-line" d={`M${l.right[0] + 6} ${l.right[1]}H392`} /><text class="art-text" x="404" y={l.right[1] + 5}>{l.name}</text></g>
+{k < N - 1 && posts.map(([x, y], j) => <g><path class="art-line art-line--dash" d={v.line([x, y, l.z + H], [x, y, l.z + GAP])} /><path class="art-pulse" style={`--at:${((l.i) / N - .05 + j * .008).toFixed(3)};--for:.05;--dash:.3`} pathLength="1" d={v.line([x, y, l.z + GAP], [x, y, l.z + H])} /></g>)}
 </g>)}
 </svg>

@@ -1,0 +1,10 @@
+---
+// Link rows: pages to read next, one hairline row each: icon, name, one sentence, arrow. The whole row is the link.
+// See design-system/components/link-rows.md. icon: a name from src/icons/service.
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import '../../css/components/link-rows.css';
+interface Props { items: { icon: string; name: string; text: string; href: string }[] }
+const { items } = Astro.props;
+---
+<ul class="link-rows">{items.map(it => <li><a class="link-row" href={it.href}><IconTile name={`service/${it.icon}`} /><span class="link-row-name">{it.name}</span><span class="link-row-text">{it.text}</span><span class="link-row-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></li>)}</ul>

@@ -1,7 +1,6 @@
 /* About page: page header, sync track, numbers on Mist, founder, how we work, the first two weeks, working with AI,
    where we work. Page CSS only lays out components, with grid, measure and space tokens. */
 @layer pages {
-.about-header .page-header-title{max-width:var(--measure-title-lg)}
 .about-sync{margin-top:var(--space-32-48)}
 .about-numbers-title{margin:0 0 var(--space-32-48);max-width:var(--measure-title-md)}
 .about-founder{display:grid;grid-template-columns:var(--grid-split-4-7);column-gap:var(--space-grid-column-gap);row-gap:var(--space-32-48);align-items:start}

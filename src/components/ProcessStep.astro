@@ -1,24 +1,28 @@
 ---
-// Process step: one step of how we work. Text and who does what on the left, its drawing on the right, which stays in view
-// while the text scrolls. See design-system/components/process-step.md. Data: src/data/process.json.
+// Process step: one step of how we work. Text and who does what on the left; on the right one picture area stays still and
+// shows the drawing of the step you are reading. See design-system/components/process-step.md. Data: src/data/process.json.
 import Tag from './Tag.astro';
+import TextLink from './TextLink.astro';
+import Cluster from './Cluster.astro';
 import StepArt from './art/StepArt.astro';
 import '../../css/components/process-step.css';
-interface Step { id: string; when: string; name: string; text: string; ai: string; people: string; get: string[]; art: string }
+interface Step { id: string; when: string; name: string; text: string; ai: string; people: string; get: string[]; art: string; link?: { href: string; label: string } }
 interface Props { step: Step; number: number; total: number }
 const { step: s, number, total } = Astro.props;
 ---
-<li class="process-step" id={s.id}>
-<div class="process-step-text">
+<li class:list={['process-step', number === 1 && 'is-active']}>
+<div class="process-step-text" id={s.id}>
 <p class="process-step-meta"><span>{String(number).padStart(2, '0')}</span>{s.when}</p>
 <h3 class="process-step-name">{s.name}</h3>
 <p class="process-step-summary">{s.text}</p>
 <dl class="process-step-roles">
 <div><dt>AI does</dt><dd>{s.ai}</dd></div>
 <div><dt>People do</dt><dd>{s.people}</dd></div>
-<div><dt>You get</dt><dd class="tag-list">{s.get.map(g => <Tag>{g}</Tag>)}</dd></div>
+<div><dt>You get</dt><dd class="tag-list">{s.get.map(g => <Tag tone="muted">{g}</Tag>)}</dd></div>
 </dl>
+{s.link && <Cluster class="process-step-link"><TextLink href={s.link.href}>{s.link.label}</TextLink></Cluster>}
 </div>
 <div class="process-step-art"><StepArt step={number} label={s.art} />
-<div class="process-step-progress" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i class={i < number ? 'is-done' : undefined}></i>)}</div></div>
+<div class="process-step-progress" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i class={i + 1 === number ? 'is-current' : undefined}>{String(i + 1).padStart(2, '0')}</i>)}</div></div>
 </li>
+<script>import { processSteps } from '../scripts/lib/process-steps'; processSteps();</script>

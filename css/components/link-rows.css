@@ -1,0 +1,15 @@
+/* Link rows: pages to read next. The whole row is one link; on hover its tile turns black and the arrow moves.
+   <ul class="link-rows"><li><a class="link-row" href="..."><span class="icon-tile" aria-hidden="true">svg</span>
+     <span class="link-row-name">Name</span><span class="link-row-text">Text</span><span class="link-row-arrow" aria-hidden="true">svg</span></a></li></ul>
+   Below 900px the text sits under the name. */
+@layer components {
+.link-rows{margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--link-row-border)}
+.link-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,2fr) auto;column-gap:var(--space-16);align-items:center;padding:var(--link-row-padding) 0;border-bottom:var(--border-width-thin) solid var(--link-row-border);color:var(--color-text-primary);text-decoration:none}
+.link-row-name{font-size:var(--link-row-name-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.link-row-text{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.link-row-arrow{display:grid;transition:transform var(--motion-base) var(--motion-ease)}
+.link-row-arrow svg{display:block;width:var(--size-16);height:var(--size-16)}
+@media (hover:hover){.link-row:hover{--icon-tile-bg:var(--icon-tile-active-bg);--icon-tile-color:var(--icon-tile-active-color)}.link-row:hover .link-row-arrow{transform:translateX(var(--space-4))}}
+@media (max-width:900px){.link-row{grid-template-columns:auto minmax(0,1fr) auto;row-gap:var(--space-4)}.link-row>.icon-tile,.link-row-arrow{grid-row:1/span 2}.link-row-name,.link-row-text{grid-column:2}.link-row-arrow{grid-column:3}}
+@media (prefers-reduced-motion:reduce){.link-row-arrow{transition:none}}
+}

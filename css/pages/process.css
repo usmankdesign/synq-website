@@ -1,6 +1,6 @@
 /* Process page: everything is components; page CSS only sets widths. */
 @layer pages {
-.process-title{max-width:var(--measure-title-md);text-wrap:balance}
+.process-lede{max-width:var(--measure-lg)}
 .process-note{margin:var(--space-content-gap) 0 0}
 .process-results{--grid-auto-min:var(--size-240)}
 }

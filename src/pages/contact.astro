@@ -4,6 +4,7 @@ import Avatar from '../components/Avatar.astro';
 import reviews from '../data/reviews.json';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import '../../css/pages/contact.css';
 
@@ -43,7 +44,7 @@ const ld = {
 <PageHeader class="ct" variant="tall" labelledby="ct-h"><div class="g">
 <div>
 <p class="eyebrow">Start a project</p>
-<h1 class="page-header-title" id="ct-h">Tell us about your next project.</h1>
+<PageTitle id="ct-h" lines={['Tell us about your', 'next big project.']} />
 <p class="sub page-header-lede">We'll help you map the right scope, team, timeline and next step.</p>
 <p class="tk">Prefer to talk?</p>
 <div class="bt"><a class="button button--primary" href="intro.html">Book a 30-minute call</a><a class="button" href="mailto:hello@synq.design">Email hello@synq.design</a></div>

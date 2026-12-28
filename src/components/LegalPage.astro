@@ -2,10 +2,11 @@
 // LegalPage: the shared shell for policy pages (privacy, terms): page header with the effective date, then prose.
 import Page from '../layouts/Page.astro';
 import PageHeader from './PageHeader.astro';
+import PageTitle from './PageTitle.astro';
 import Eyebrow from './Eyebrow.astro';
 import Section from './Section.astro';
 import Prose from './Prose.astro';
-interface Props { title: string; description: string; path: string; heading: string; lede: string; effective: string }
+interface Props { title: string; description: string; path: string; heading: string[]; lede: string; effective: string }
 const { title, description, path, heading, lede, effective } = Astro.props;
 const url = `https://synq.design/${path}`;
 const label = new Date(effective + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -32,7 +33,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + 
 </Fragment>
 <PageHeader variant="center" labelledby="legal-h">
 <Eyebrow marker={false}>Effective <time datetime={effective}>{label}</time></Eyebrow>
-<h1 class="page-header-title text-heading-1" id="legal-h">{heading}</h1>
+<PageTitle id="legal-h" lines={heading} />
 <p class="page-header-lede">{lede}</p>
 </PageHeader>
 <Section space="flush-top"><div class="center"><Prose><slot /></Prose></div></Section>

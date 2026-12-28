@@ -2,6 +2,7 @@
 // Process: how a project runs, step by step. All copy is in src/data/process.json; the drawings are in src/components/art.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -14,6 +15,8 @@ import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
 import StatementList from '../components/StatementList.astro';
 import ProcessStep from '../components/ProcessStep.astro';
+import LinkRows from '../components/LinkRows.astro';
+import IconTile from '../components/IconTile.astro';
 import LayerList from '../components/LayerList.astro';
 import Art from '../components/art/Art.astro';
 import ProcessBoard from '../components/art/ProcessBoard.astro';
@@ -24,6 +27,7 @@ import Cta from '../components/Cta.astro';
 import data from '../data/process.json';
 import '../../css/pages/process.css';
 
+const SHORT = ['Find', 'Explore', 'System', 'Build', 'Launch', 'Improve'];
 const URL = 'https://synq.design/process';
 const ld = {
   '@context': 'https://schema.org',
@@ -58,26 +62,22 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader labelledby="pr-h">
+<PageHeader variant="center" labelledby="pr-h">
+<ProcessBoard steps={data.steps.items.map((s, i) => ({ name: SHORT[i]!, when: s.when }))} label={data.hero.art} />
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
-<h1 class="page-header-title text-heading-1 process-title" id="pr-h">{data.hero.title}</h1>
-<p class="page-header-lede">{data.hero.lede}</p>
+<PageTitle id="pr-h" lines={data.hero.title} />
+<p class="page-header-lede process-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#steps">See the six steps</Button></Cluster>
 </PageHeader>
 
-<Section space="flush-top" labelledby="board-h">
-<h2 class="sr-only" id="board-h">The process at a glance</h2>
-<ProcessBoard steps={data.hero.short} label={data.hero.art} />
-</Section>
-
-<Section space="flush-top" id="beliefs" labelledby="beliefs-h">
+<Section id="beliefs" labelledby="beliefs-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.beliefs.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="beliefs-h">{data.beliefs.title}</h2><p class="text-body text-secondary">{data.beliefs.text}</p></Stack></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.beliefs.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="beliefs-h">{data.beliefs.title}</h2></Stack></Fragment>
 <StatementList items={data.beliefs.items} />
 </AsideSplit>
 </Section>
 
-<Section space="flush-top" id="steps" labelledby="steps-h">
+<Section id="steps" labelledby="steps-h">
 <SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="split" />
 <ol class="process-steps">{data.steps.items.map((s, i) => <ProcessStep step={s} number={i + 1} total={data.steps.items.length} />)}</ol>
 <p class="text-body text-secondary process-note">{data.steps.noteText}</p>
@@ -86,17 +86,22 @@ const ld = {
 <Section tone="inverse" id="layers" labelledby="layers-h">
 <SectionHead eyebrow={data.system.eyebrow} title={data.system.title} titleGrey={data.system.titleGrey} lede={data.system.lede} id="layers-h" layout="split" inverse />
 <Art label={data.system.art} tone="inverse">
-<SystemStack names={data.system.items.map(i => i.name)} />
+<SystemStack names={data.system.items.map(i => i.short)} />
 <LayerList slot="aside" items={data.system.items} />
 </Art>
 </Section>
 
 <Section id="results" labelledby="results-h">
-<SectionHead eyebrow={data.results.eyebrow} title={data.results.title} id="results-h" />
-<AutoGrid class="process-results">{data.results.items.map(r => <Card><Stack gap="lg"><h3 class="text-heading-3">{r.value}</h3><p class="text-body text-secondary">{r.text}</p><Cluster><TextLink href={r.href}>{r.link}</TextLink></Cluster></Stack></Card>)}</AutoGrid>
+<SectionHead eyebrow={data.results.eyebrow} title={data.results.title} titleGrey={data.results.titleGrey} lede={data.results.lede} id="results-h" layout="split" />
+<AutoGrid class="process-results">{data.results.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} /><Stack gap="sm"><h3 class="text-heading-4">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack><Cluster><TextLink href={r.href}>{r.link}</TextLink></Cluster></Stack></Card>)}</AutoGrid>
 </Section>
 
-<Section space="flush-top" id="questions" labelledby="questions-h">
+<Section id="explore" labelledby="explore-h">
+<SectionHead title={data.explore.title} id="explore-h" />
+<LinkRows items={data.explore.items} />
+</Section>
+
+<Section id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
 <AccordionList items={data.faq.items} />

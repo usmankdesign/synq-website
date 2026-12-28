@@ -1,38 +1,50 @@
 {
   "updated": "2026-12-28",
-  "note": "How Synq works. Timings, price and what the client gets match src/data/faq.json; results match src/data/case-studies.json. Structure requested by Usman (2026-12-28) after another studio's process page; the copy and drawings are our own.",
+  "note": "How Synq works. Timings, price and what the client gets match src/data/faq.json; results match src/data/case-studies.json. Sections and subjects follow another studio's process page (Usman, 2026-12-28); the wording and the drawings are our own.",
   "hero": {
-    "eyebrow": "Our process",
-    "title": "Six steps. One team, in sync.",
-    "lede": "Design, engineering, growth and AI work on the same thing at the same time. AI speeds up the groundwork, people make every decision that matters, and you see the progress every Friday.",
-    "art": "Four parallel tracks, Design, Engineering, Growth and AI, run through six gates: find, explore, system, build, launch and improve. Work on all four tracks reaches each gate at the same moment.",
-    "short": [
-      "Find",
-      "Explore",
-      "System",
-      "Build",
-      "Launch",
-      "Improve"
-    ]
+    "eyebrow": "Our AI process",
+    "title": [
+      "AI does the groundwork.",
+      "People make every decision."
+    ],
+    "lede": "AI agents help us research, design, code and test, inside a design system and rules we write down. Senior people choose what to build, and nothing goes live until one of them approves it.",
+    "art": "Six platforms in a row, one for each step: find, explore, system, build, launch and improve. Four lines, for design, engineering, growth and AI, connect them, and work on all four reaches each platform at the same time."
   },
   "beliefs": {
     "eyebrow": "What we believe",
-    "title": "Six rules we work by.",
-    "text": "They decide how we plan, who does what and when something is ready to ship.",
+    "title": "Six things we believe about AI and design.",
     "items": [
-      "Fix the problem before you style the page.",
-      "AI widens the search. A person makes the choice.",
-      "Design and code are one job, done by one team.",
-      "Show real pages every Friday, not slides about them.",
-      "Small changes ship sooner and break less.",
-      "A site your team can't run isn't finished."
+      {
+        "lead": "The decisions stay with people.",
+        "text": "AI takes on the research, first drafts, variants, code and checks. A senior person decides what is worth keeping."
+      },
+      {
+        "lead": "Taste counts for more now.",
+        "text": "Anyone can generate a page in minutes, so most of them look alike. Knowing what to keep and what to cut is the real work."
+      },
+      {
+        "lead": "Look at many, finish one.",
+        "text": "Trying an idea costs little now, so we try a lot of them early. Then we choose one direction and finish it with care."
+      },
+      {
+        "lead": "A written system beats a good day.",
+        "text": "Tokens, components and checks are on paper, so page twenty is as careful as page one."
+      },
+      {
+        "lead": "Small changes, seen early.",
+        "text": "You follow the work on a preview link and get an update every Friday. Nothing big lands at the end as a surprise."
+      },
+      {
+        "lead": "Done means your team can run it.",
+        "text": "You leave with the code, the design system and the docs, and your team can make the next change without us."
+      }
     ]
   },
   "steps": {
     "eyebrow": "Step by step",
-    "title": "From first call to a site",
-    "titleGrey": "your team can run.",
-    "lede": "This is how a full website build runs. A two-week sprint follows the same steps on a smaller scope.",
+    "title": "Six steps from first call",
+    "titleGrey": "to a site your team can run.",
+    "lede": "Projects differ, but the order stays the same. A two-week sprint follows these steps on a smaller scope.",
     "items": [
       {
         "id": "find",
@@ -46,12 +58,12 @@
           "Timeline",
           "Fixed price"
         ],
-        "art": "Five loose sheets, goals, numbers, customers, market and your site, slide together into one brief."
+        "art": "Five sources, goals, numbers, customers, market and your site, flow into one brief, which leads to a scope, a timeline and a price."
       },
       {
         "id": "explore",
         "when": "Week 1",
-        "name": "Explore wide, then pick one",
+        "name": "Try many directions, keep one",
         "text": "We try many directions quickly and bring you the few that hold up. You judge them as real pages, not mood boards, and choose one.",
         "ai": "Drafts layouts, copy and image ideas in numbers, so a weak idea costs nothing.",
         "people": "Set the direction, cut what doesn't fit and design the ones worth showing.",
@@ -60,12 +72,12 @@
           "Design direction",
           "Homepage design"
         ],
-        "art": "Five page designs stand in a row. One rises above the others and turns yellow: the chosen direction."
+        "art": "A brief branches into six different page layouts. One in the middle is selected and becomes the one direction."
       },
       {
         "id": "system",
         "when": "Week 2",
-        "name": "Turn the design into a system",
+        "name": "Make the design a system",
         "text": "The chosen design becomes colors, type, spacing and components with clear rules. Every later page is built from them, and the first version is deployed within 10 working days.",
         "ai": "Writes component variants and their docs, and flags whatever breaks the rules.",
         "people": "Set the rules and review every component.",
@@ -74,7 +86,7 @@
           "Component library",
           "First deploy"
         ],
-        "art": "Separate parts, a menu, a headline, cards and a button, drop into their places on one base."
+        "art": "Rules for color, type, space and corners feed a sheet of components: buttons, a field, a switch, a list row and a card."
       },
       {
         "id": "build",
@@ -88,7 +100,11 @@
           "Friday update",
           "Your own repository"
         ],
-        "art": "Blocks travel along a track and pass under a checkpoint. Each one turns yellow once it is approved."
+        "art": "Three changes branch off one line. Each is checked, then fills in its part of a page on the preview link, until the page is live.",
+        "link": {
+          "href": "services.html#astro-development",
+          "label": "Astro development"
+        }
       },
       {
         "id": "launch",
@@ -102,98 +118,122 @@
           "Redirects",
           "Search setup"
         ],
-        "art": "A light passes over a desktop, a tablet and a phone screen, and each one gets a check mark."
+        "art": "A light scans a desktop, a tablet and a phone screen. Speed, accessibility, links and search are ticked off, and the site goes live."
       },
       {
         "id": "improve",
         "when": "After launch",
-        "name": "Keep improving what's live",
-        "text": "The site is yours, and your team can keep changing it with AI. If you want us to stay, we work as your partner month to month.",
-        "ai": "Watches the numbers and drafts the next change to test.",
-        "people": "Decide what to change, with you, and approve what ships.",
+        "name": "Hand over a site your team can run",
+        "text": "The code, the design system and the docs are yours. Your team can change pages and content with AI, and if you want us to stay, we work as your partner month to month.",
+        "ai": "Drafts the changes your team asks for, on your design system, and watches the numbers.",
+        "people": "Your team decides and approves. We help with what comes next, for as long as you need us.",
         "get": [
           "Handover docs",
           "A site your team can edit",
           "Monthly partner option"
         ],
-        "art": "Work circles through measure, improve and check, and with every round the site grows by one layer."
+        "art": "Measure, decide, change and check form a loop around a website whose results climb with every round.",
+        "link": {
+          "href": "services.html#ai-workflows",
+          "label": "AI workflows"
+        }
       }
     ],
     "noteText": "Timings are typical for a full website, which takes four to six weeks. Your written scope has your own dates."
   },
   "system": {
-    "eyebrow": "Behind every step",
-    "title": "Four layers",
-    "titleGrey": "keep it in sync.",
-    "lede": "Each layer does what it is best at and hands the next one a clear starting point. This website is built the same way.",
-    "art": "Four layers stacked in the air, people on top, then knowledge, agents and checks, with signals running down from one to the next.",
+    "eyebrow": "How we work inside",
+    "title": "We run Synq",
+    "titleGrey": "the same way.",
+    "lede": "Our own studio runs on five layers, from written knowledge down to a loop that learns. This website is built on them.",
+    "art": "Five plates stacked in the air: knowledge, agents, code, people and learning. A signal runs down from one to the next and back up to the top.",
     "items": [
       {
-        "name": "People",
-        "text": "Set the direction, make the judgment calls and approve everything that ships."
+        "short": "Knowledge",
+        "name": "Everything is written down",
+        "text": "Brand, tone, design rules and project decisions live in plain files that people and agents read before they start."
       },
       {
-        "name": "Knowledge",
-        "text": "Your goals, brand, design system and decisions, written down where both people and AI can read them."
+        "short": "Agents",
+        "name": "Agents with a clear job",
+        "text": "Drafting, audits and reports are set tasks with instructions, not one long chat."
       },
       {
-        "name": "Agents",
-        "text": "Research, draft and build from that knowledge, inside the rules."
+        "short": "Code",
+        "name": "Code for exact work",
+        "text": "Anything that has to be right every time, such as contrast, spacing or links, is measured by a script."
       },
       {
-        "name": "Checks",
-        "text": "Test every change for layout, speed, accessibility and search before a person reviews it."
+        "short": "People",
+        "name": "A person says yes",
+        "text": "Every visible change waits for someone to look at it and approve it."
+      },
+      {
+        "short": "Learning",
+        "name": "Fixes become rules",
+        "text": "When something goes wrong we fix it, then add a rule or a check so it doesn't come back."
       }
     ]
   },
   "results": {
     "eyebrow": "What it leads to",
-    "title": "The process, in results.",
+    "title": "Quicker first versions.",
     "items": [
       {
         "value": "90 days",
         "text": "From merger to a launch-ready brand for Aliando.",
         "href": "projects/aliando.html",
-        "link": "Aliando case study"
+        "link": "Aliando case study",
+        "icon": "calendar"
       },
       {
         "value": "3 months",
         "text": "For a new position, identity and website for Workwize.",
         "href": "projects/workwize.html",
-        "link": "Workwize case study"
+        "link": "Workwize case study",
+        "icon": "rocket-launch"
       },
       {
         "value": "+50%",
         "text": "Website engagement for AI Penguin after the relaunch.",
         "href": "projects/ai-penguin.html",
-        "link": "AI Penguin case study"
+        "link": "AI Penguin case study",
+        "icon": "pulse"
       },
       {
         "value": "+58%",
         "text": "More investors for Compound Real Estate Bonds after launch.",
         "href": "projects/compound.html",
-        "link": "Compound case study"
+        "link": "Compound case study",
+        "icon": "trend-up"
       }
-    ]
+    ],
+    "titleGrey": "The same careful finish.",
+    "lede": "Being fast only helps when the work lasts. These timelines and results come from our case studies."
   },
   "faq": {
     "eyebrow": "Before you start",
-    "title": "Questions about working together.",
+    "title": "Questions about how we use AI.",
     "items": [
+      {
+        "id": "generated",
+        "q": "Is your work made by AI?",
+        "a": "<p>No. AI helps with research, drafts, code and checks. The direction, the design decisions and the final version are the work of senior people, and one of them approves everything you see.</p>"
+      },
+      {
+        "id": "tools",
+        "q": "Which AI tools do you use?",
+        "a": "<p>Mostly Claude, for research, writing, code and checks. The tools change often, so we choose them per project and tell you what we use on yours.</p>"
+      },
+      {
+        "id": "wrong",
+        "q": "What happens when AI gets something wrong?",
+        "a": "<p>It gets caught before you see it, or before it goes live. Scripts test every page for layout, speed, accessibility and links, a person reviews each change, and a mistake that slips through becomes a new check.</p>"
+      },
       {
         "id": "time",
         "q": "How much of our time does it take?",
         "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
-      },
-      {
-        "id": "brand",
-        "q": "What if we already have a brand or a design?",
-        "a": "<p>We keep what works and start at the step you're at. A finished design goes straight into the system step, and an existing brand becomes the starting point for it.</p>"
-      },
-      {
-        "id": "ai",
-        "q": "What does AI do, and what does it never do?",
-        "a": "<p>AI researches, drafts, writes code from approved components and runs checks. It never decides what gets built and never publishes on its own: a senior person reviews and approves every change.</p>"
       },
       {
         "id": "smaller",
@@ -204,6 +244,41 @@
         "id": "webflow",
         "q": "Does the process change if we use Webflow?",
         "a": "<p>The steps stay the same. We build in Webflow when your team needs visual editing, and in Astro when you want a site in code that your team can run with AI. <a class=\"link\" href=\"/webflow-to-astro\">Compare the two</a>.</p>"
+      }
+    ]
+  },
+  "explore": {
+    "title": "Keep exploring",
+    "items": [
+      {
+        "icon": "sparkle",
+        "name": "AI workflows",
+        "text": "Agents that draft pages, content and reports for your team to approve.",
+        "href": "services.html#ai-workflows"
+      },
+      {
+        "icon": "code",
+        "name": "Astro development",
+        "text": "A site in code that you own and your team can change with AI.",
+        "href": "services.html#astro-development"
+      },
+      {
+        "icon": "wrench",
+        "name": "AI MVP cleanup",
+        "text": "Built it fast with AI? We add the structure, states and polish it skipped.",
+        "href": "services.html#ai-mvp-cleanup"
+      },
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "When moving your site to code makes sense, and when it doesn't.",
+        "href": "webflow-to-astro.html"
+      },
+      {
+        "icon": "tag",
+        "name": "Pricing",
+        "text": "What sprints, full projects and monthly work cost, and how long they take.",
+        "href": "faq.html#pricing"
       }
     ]
   }

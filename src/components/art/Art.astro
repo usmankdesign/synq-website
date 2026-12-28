@@ -1,15 +1,15 @@
 ---
-// Art: the frame around an animated line illustration. See design-system/components/art.md.
-// The drawing is an inline SVG in the slot, made with src/lib/iso.ts. It is one image to assistive technology (label),
-// plays only while it is on screen, and one button pauses every illustration on the page. Without JavaScript, and with
-// reduced motion, it shows the finished drawing. tone: default (Mist) | inverse (on black, no panel).
-// Slot aside: content beside the drawing that lights up in step with it (.art-flash with the same --at). loop: default | long (six beats).
+// Art: the frame around an animated outline illustration. See design-system/components/art.md.
+// The drawing is an inline SVG in the slot. It is one image to assistive technology (label), plays only while it is on
+// screen, and one button pauses every illustration on the page. Without JavaScript, and with reduced motion, it shows the
+// finished drawing. tone: default (Mist panel) | plain (no panel) | inverse (on black). loop: default | long (six beats).
+// Slot aside: content beside the drawing that lights up in step with it (.art-node with the same --at).
 import Icon from '../Icon.astro';
 import '../../../css/components/motion-clip.css';
 import '../../../css/components/art.css';
-interface Props { label: string; tone?: 'default' | 'inverse'; loop?: 'default' | 'long'; class?: string }
+interface Props { label: string; tone?: 'default' | 'plain' | 'inverse'; loop?: 'default' | 'long'; class?: string }
 const { label, tone = 'default', loop = 'default', class: extra } = Astro.props;
 ---
-<div class={['art', tone === 'inverse' && 'art--inverse', loop === 'long' && 'art--long', extra].filter(Boolean).join(' ')}><div class="art-figure"><div class="art-stage" role="img" aria-label={label}><slot /></div>
+<div class:list={['art', tone !== 'default' && `art--${tone}`, loop === 'long' && 'art--long', extra]}><div class="art-figure"><div class="art-stage" role="img" aria-label={label}><slot /></div>
 <button class="motion-clip-button art-button" type="button" aria-label="Pause the illustrations" hidden><span class="motion-clip-pause"><Icon name="pause" /></span><span class="motion-clip-play"><Icon name="play-solid" /></span></button></div>{Astro.slots.has('aside') && <div class="art-aside"><slot name="aside" /></div>}</div>
 <script>import { art } from '../../scripts/lib/art'; art();</script>
