@@ -6,6 +6,8 @@ Places where the approved design does not follow the system's own rules perfectl
 | Change | Reason | Screenshot diff |
 |---|---|---|
 | Process page hero drawing in two staggered rows, one label at a time | Usman's request, 2026-12-28 | Process page hero |
+| The hero drawing on a grey panel under the text and buttons, instead of on white above them | Usman's request, 2026-12-28 | Process page hero |
+| Step drawings one column smaller (5 of 12), drawn by the scroll and without a pause button | Usman's request, 2026-12-28 | Process page steps |
 
 ## 9.32.0 changes
 | Change | Reason | Screenshot diff |

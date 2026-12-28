@@ -63,11 +63,11 @@ const ld = {
 </Fragment>
 
 <PageHeader variant="center" labelledby="pr-h">
-<ProcessBoard steps={data.steps.items.map((s, i) => ({ name: SHORT[i]!, when: s.when }))} label={data.hero.art} />
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="pr-h" lines={data.hero.title} />
 <p class="page-header-lede process-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#steps">See the six steps</Button></Cluster>
+<ProcessBoard steps={data.steps.items.map((s, i) => ({ name: SHORT[i]!, when: s.when }))} label={data.hero.art} />
 </PageHeader>
 
 <Section id="beliefs" labelledby="beliefs-h">

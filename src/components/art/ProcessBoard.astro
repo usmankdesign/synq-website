@@ -40,13 +40,13 @@ const TRACKS = [-24, -8, 8, 24];
 const track = (i: number, o: number) => i % 2 ? v.line([o, 0, 0], [o, -REACH, 0]) : v.line([0, o, 0], [REACH, o, 0]);
 const grid = Array.from({ length: 31 }, (_, i) => i * 64 - 300);
 ---
-<Art label={label} tone="plain" loop="long" class="art--board">
+<Art label={label} loop="long" class="art--board">
 <svg class="art-pan" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
 <defs><radialGradient id="art-fade"><stop offset=".45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="art-ground"><ellipse cx={W / 2} cy={TOP + STEP / 4} rx={W / 2} ry="190" fill="url(#art-fade)" /></mask></defs>
 <g mask="url(#art-ground)">{grid.map(x => <g><path class="art-line art-line--faint" d={`M${x} 40L${x + 656} 368`} /><path class="art-line art-line--faint" d={`M${x} 368L${x + 656} 40`} /></g>)}</g>
 {nodes.slice(1).map((n, i) => <g transform={`translate(${nodes[i]!.x} ${nodes[i]!.y})`}>{TRACKS.map((o, k) => <><path class="art-line" d={track(i, o)} /><path class="art-pulse" style={`--at:${(n.at - .075 + k * .006).toFixed(3)};--for:.07;--dash:.2`} pathLength="1" d={track(i, o)} /></>)}</g>)}
 {upperFirst.map(n => <g class="art-node" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
-<g transform={`translate(${n.x} ${n.y})`}><g class="art-lift"><path class="art-side" d={base.side} /><path class="art-face art-face--base" d={base.face} /><path class="art-line art-line--dash" d={inner} /><g set:html={n.object} /></g></g></g>)}
+<g transform={`translate(${n.x} ${n.y})`}><g class="art-lift"><path class="art-side" d={base.side} /><path class="art-face" d={base.face} /><path class="art-line art-line--dash" d={inner} /><g set:html={n.object} /></g></g></g>)}
 {nodes.map(n => <g class="art-node art-label" style={`--at:${n.at.toFixed(3)};--hold:${(1 / N).toFixed(3)};--for:.03`}>
 <path class="art-line" d={`M${n.x} 60V${n.y - n.clear}`} /><circle class="art-fill--ink" cx={n.x} cy="60" r="3" />
 <text class="art-text" text-anchor="middle" x={n.x} y="20">{n.n}&#160;&#160;<tspan class="art-text--ink">{n.name}</tspan></text><text class="art-text" text-anchor="middle" x={n.x} y="42">{n.when}</text></g>)}
