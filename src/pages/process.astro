@@ -83,8 +83,8 @@ const ld = {
 <p class="text-body text-secondary process-note">{data.steps.noteText}</p>
 </Section>
 
-<Section tone="inverse" id="system" labelledby="system-h">
-<SectionHead eyebrow={data.system.eyebrow} title={data.system.title} titleGrey={data.system.titleGrey} lede={data.system.lede} id="system-h" layout="split" inverse />
+<Section tone="inverse" id="layers" labelledby="layers-h">
+<SectionHead eyebrow={data.system.eyebrow} title={data.system.title} titleGrey={data.system.titleGrey} lede={data.system.lede} id="layers-h" layout="split" inverse />
 <Art label={data.system.art} tone="inverse">
 <SystemStack names={data.system.items.map(i => i.name)} />
 <LayerList slot="aside" items={data.system.items} />
