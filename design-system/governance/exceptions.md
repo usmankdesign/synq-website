@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.34.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Process page: header gaps of "Step by step" and "How we work inside", six-column step panels with smaller drawings, layers list centred on its drawing, "What we believe" in two lines | Usman's requests, 2026-12-28 | Process page |
+| Process page: 128px between white sections instead of 192 | Usman, 2026-12-28 | Process page |
+| Favicon in yellow with a dark gold "S" | Usman's file, 2026-12-28 | None on the pages |
+
 ## 9.33.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

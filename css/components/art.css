@@ -72,6 +72,8 @@
 .art--inverse .art-fill--lit{stroke:none}
 .art--inverse .art-stage{order:1}
 @media (max-width:900px){.art--inverse{grid-template-columns:var(--grid-cols-1)}}
+/* step drawings sit a little smaller in their panel; on phones they fill it, so the labels stay readable */
+@media (min-width:621px){.art--step svg{transform:scale(var(--art-step-scale))}}
 /* the board: the hero drawing on its own Mist panel, under the text */
 .art--board{margin-top:var(--space-content-gap)}
 .art--board .art-figure{padding-block:var(--space-32-48)}

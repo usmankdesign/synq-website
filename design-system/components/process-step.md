@@ -3,7 +3,7 @@ One step of how we work: when it happens, what it is, what AI does, what people 
 
 **Markup** `<ol class="process-steps"><ProcessStep step number total /></ol>`, data in `src/data/process.json` (`when`, `name`, `text`, `ai`, `people`, `get`, `art`).
 
-**Layout** text in columns 1 to 5, the drawing in 8 to 12. From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); the scroll draws it, forwards and back, and it is complete at three quarters of the step. With reduced motion, or without the script, every drawing is finished. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
+**Layout** text in columns 1 to 5, the drawing's panel in 7 to 12. The drawing itself fills `--art-step-scale` of the panel (all of it on phones, so its labels stay readable). From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); the scroll draws it, forwards and back, and it is complete at three quarters of the step. With reduced motion, or without the script, every drawing is finished. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
 
 **Without JavaScript** each step keeps its own drawing beside it.
 

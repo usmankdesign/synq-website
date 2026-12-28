@@ -124,7 +124,9 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
-**Tokens** `--section-head-gap` (space below, 36 to 56px), `--section-head-lede-width`, `--text-heading-2-*`.
+**Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
+
+**Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.
 
 **Do** keep the first line a claim and the grey second line its consequence. **Don't** add a third line or put the lede above the heading.
 """, '<div class="section-head section-head--split" style="margin-bottom:24px"><h2 class="section-title" style="font-size:var(--text-heading-3-size)">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Brand, product, engineering and websites from one senior team.</p></div>'
@@ -135,7 +137,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -262,12 +264,12 @@ The team as one row of tall portrait cards on a black section: photo, name, titl
 **Tokens** `--team-reel-gap`, `--team-reel-inset` (keeps the first card on the container's edge), `--team-card-width`, `--team-card-radius`, `--team-card-name-size`, `--team-card-meta-size`.
 """, '<div style="background:var(--color-surface-inverse);padding:24px 0;border-radius:var(--radius-24);overflow:hidden">' + grab(I, r'<div class="team-reel reveal".*?</ul></li></ul></div>').replace(' reveal','') + '</div>')
 
-ART_JS = "document.querySelectorAll('.art').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
-comp('Art', 'Content', 620, """
+ART_JS = "document.querySelectorAll('.art:not(.art--scroll)').forEach(a=>{a.classList.add('has-motion','is-playing','is-onscreen');const b=a.querySelector('.art-button');b.hidden=false;b.onclick=()=>a.classList.toggle('is-playing')})"
+comp('Art', 'Content', 940, """
 # Art
 Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
 
-**Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black). A new one is an inline SVG inside `<Art label="...">`.
+**Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black; its canvas ends where the drawing ends, so the list beside it is centred on the drawing). A new one is an inline SVG inside `<Art label="...">`.
 
 **Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Bright Yellow fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
 
@@ -278,7 +280,7 @@ Animated line illustrations in one shared viewpoint, for explaining how somethin
 **At rest** without JavaScript, or with reduced motion, the clock stands at .9 and each drawing shows its finished state.
 
 **On phones** the board is wider than the screen and the view follows the step that is lit. Panels keep a strip free under the drawing for the pause button.
-""", '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--scroll art--step">.*?</svg>\s*</div>\s*</div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
+""", grab(PR, r'<div class="art art--long art--board">.*?</button>\s*</div>\s*</div>') + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">' + ''.join(fix(m) for m in re.findall(r'<div class="art art--scroll art--step">.*?</svg>\s*</div>\s*</div></div>', PR, re.S)[1:4:2]) + '</div>', script=ART_JS)
 
 comp('ProcessStep', 'Content', 640, """
 # Process step
@@ -286,7 +288,7 @@ One step of how we work: when it happens, what it is, what AI does, what people 
 
 **Markup** `<ol class="process-steps"><ProcessStep step number total /></ol>`, data in `src/data/process.json` (`when`, `name`, `text`, `ai`, `people`, `get`, `art`).
 
-**Layout** text in columns 1 to 5, the drawing in 8 to 12. From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); the scroll draws it, forwards and back, and it is complete at three quarters of the step. With reduced motion, or without the script, every drawing is finished. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
+**Layout** text in columns 1 to 5, the drawing's panel in 7 to 12. The drawing itself fills `--art-step-scale` of the panel (all of it on phones, so its labels stay readable). From 901px the picture stands still while the six steps scroll past it, and changes to the drawing of the step being read (`src/scripts/lib/process-steps.ts`); the scroll draws it, forwards and back, and it is complete at three quarters of the step. With reduced motion, or without the script, every drawing is finished. Below 901px each drawing sits under its own text. The numbered bar shows which step is on screen.
 
 **Without JavaScript** each step keeps its own drawing beside it.
 """, '<ol class="process-steps">' + grab(PR, r'<li class="process-step is-active">.*?</div></div>\s*</li>') + '</ol>', script=ART_JS)

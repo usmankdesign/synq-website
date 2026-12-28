@@ -1,7 +1,7 @@
 # Art
 Animated line illustrations in one shared viewpoint, for explaining how something works. Never decoration alone.
 
-**Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black). A new one is an inline SVG inside `<Art label="...">`.
+**Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black; its canvas ends where the drawing ends, so the list beside it is centred on the drawing). A new one is an inline SVG inside `<Art label="...">`.
 
 **Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Bright Yellow fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
 

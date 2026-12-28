@@ -6,8 +6,10 @@ five widths and compares:
   columns    in a card, the title and the text under it have one width, and that width is the same in every sibling card
   pictures   a picture inside a card is inset by --card-media-inset on every side it touches, with --card-radius-inset corners
   heads      every section title is heading-2, its lede is body text, and the content starts --space-content-gap below
+             (--space-content-gap-lg after <SectionHead gap="lg">)
   titles     the space under a heading: --space-heading-gap from heading-4 up, --space-title-gap in cards below that
   sections   the same left and right edges, and section padding is 0 or --space-section
+             (--section-space-continue above <Section space="continue">)
   links      every text link has the one link style: 1px moving underline, --color-link, no browser underline
   avatars    a client photo fills its frame
   grids      cards in a grid are --space-card-gap apart
@@ -36,7 +38,7 @@ JS = r"""() => {
   const out = [], box = e => e.getBoundingClientRect(), css = getComputedStyle, near = (a, b, t = 1) => Math.abs(a - b) <= t;
   const probe = document.createElement('div'); probe.style.position = 'absolute'; document.body.append(probe);
   const px = v => { probe.style.height = v; return box(probe).height; };
-  const T = { inset: px('var(--card-media-inset)'), cardGap: px('var(--space-card-gap)'), radius: px('var(--card-radius-inset)'), content: px('var(--space-content-gap)'), section: px('var(--space-section)'),
+  const T = { inset: px('var(--card-media-inset)'), cardGap: px('var(--space-card-gap)'), radius: px('var(--card-radius-inset)'), content: px('var(--space-content-gap)'), contentLg: px('var(--space-content-gap-lg)'), section: px('var(--space-section)'), sectionContinue: px('var(--section-space-continue)'),
     heading: px('var(--space-heading-gap)'), title: px('var(--space-title-gap)'), h2: px('var(--text-heading-2-size)'), h4: px('var(--text-heading-4-size)'), h5: px('var(--text-heading-5-size)'), body: px('var(--text-body-size)') };
   probe.remove();
   const shown = e => e.checkVisibility() && box(e).width > 1 && box(e).height > 1;
@@ -103,7 +105,7 @@ JS = r"""() => {
     const t = h.querySelector('h2'), p = h.querySelector(':scope > p:not(.eyebrow)'), where = `"${text(t || h)}"`;
     if (p && parseFloat(css(p).fontSize) !== T.body) add('heads', where, `lede is ${css(p).fontSize} (want ${T.body}px)`);
     let n = h; while (n && !n.nextElementSibling && !n.matches('section')) n = n.parentElement; n = n && !n.matches('section') && n.nextElementSibling;
-    if (n && shown(n)) { const g = box(n).top - box(h).bottom; if (!near(g, T.content)) add('heads', where, `content starts ${Math.round(g)}px below (want ${T.content})`); }
+    if (n && shown(n)) { const g = box(n).top - box(h).bottom, want = h.classList.contains('section-head--gap-lg') ? T.contentLg : T.content; if (!near(g, want)) add('heads', where, `content starts ${Math.round(g)}px below (want ${want})`); }
   }
   for (const t of main.querySelectorAll('.section-title')) if (shown(t)) {
     measured++; const s = parseFloat(css(t).fontSize); if (!near(s, T.h2, .1) && !t.closest('.mw')) add('heads', `"${text(t)}"`, `title is ${s}px (want ${T.h2})`);
@@ -122,7 +124,7 @@ JS = r"""() => {
   const edges = {};
   for (const s of main.querySelectorAll('section')) {
     if (!shown(s) || s.matches('.page-header, .hero, .cta, .faq-section')) continue; measured++;
-    for (const side of ['paddingTop', 'paddingBottom']) { const v = parseFloat(css(s)[side]); if (v && !near(v, T.section)) add('sections', name(s), `${side} ${v}px (want 0 or ${T.section})`); }
+    for (const side of ['paddingTop', 'paddingBottom']) { const v = parseFloat(css(s)[side]), want = side === 'paddingTop' && s.matches('.section--continue') ? T.sectionContinue : T.section; if (v && !near(v, want)) add('sections', name(s), `${side} ${v}px (want 0 or ${want})`); }
   }
   for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
   if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
