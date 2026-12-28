@@ -3,6 +3,7 @@ import { $, $$, byId, reducedMotion } from './dom';
 export const stepTabs = (root: HTMLElement): void => {
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root), list = $('[role="tablist"]', root), count = $('[data-current]', root);
   const moves = $$<HTMLButtonElement>('[data-move]', root);
+  const links = $$('[data-link]', root);
   let open = 0;
   const show = (to: number, focus = false): void => {
     open = Math.max(0, Math.min(tabs.length - 1, to));
@@ -12,6 +13,7 @@ export const stepTabs = (root: HTMLElement): void => {
       tab.classList.toggle('is-done', i < open);
       byId(tab.getAttribute('aria-controls') ?? '')?.classList.toggle('is-active', i === open);
     });
+    links.forEach((link, i) => link.classList.toggle('is-active', i === open));
     if (count) count.textContent = String(open + 1);
     moves.forEach(b => { const next = open + Number(b.dataset.move); b.setAttribute('aria-disabled', String(next < 0 || next >= tabs.length)); });
     const tab = tabs[open];

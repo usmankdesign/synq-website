@@ -787,13 +787,60 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-price-gap` | `var(--space-32)` |
 | `--plan-price-size` | `var(--text-heading-3-size)` |
 
+### Step tabs
+
+| Token | Value |
+|---|---|
+| `--step-tabs-bg` | `var(--color-surface-raised)` |
+| `--step-tabs-gap` | `var(--space-32)` |
+| `--step-tabs-inset` | `var(--space-16)` |
+| `--step-tabs-line` | `var(--color-border-default)` |
+| `--step-tabs-line-active` | `var(--color-border-strong)` |
+| `--step-tabs-name-size` | `var(--text-heading-4-size)` |
+| `--step-tabs-radius` | `var(--radius-surface)` |
+| `--step-tabs-tab-width` | `var(--size-120)` |
+
+### Keep list
+
+| Token | Value |
+|---|---|
+| `--keep-list-gap` | `var(--space-8)` |
+| `--keep-list-height` | `var(--size-32)` |
+| `--keep-list-padding-x` | `var(--space-12)` |
+| `--keep-list-radius` | `var(--radius-badge)` |
+| `--keep-list-tint-1` | `var(--color-accent-blue-soft)` |
+| `--keep-list-tint-2` | `var(--color-accent-pink-soft)` |
+| `--keep-list-tint-3` | `var(--color-accent-orange-soft)` |
+| `--keep-list-tint-4` | `var(--color-accent-soft)` |
+
+### Decision card
+
+| Token | Value |
+|---|---|
+| `--decision-card-bg` | `var(--color-surface-muted)` |
+| `--decision-card-inset` | `var(--space-16)` |
+| `--decision-card-media-radius` | `var(--radius-surface-sm)` |
+| `--decision-card-question-size` | `var(--text-heading-5-size)` |
+| `--decision-card-radius` | `var(--radius-surface)` |
+
+### Result card
+
+| Token | Value |
+|---|---|
+| `--result-card-bg` | `var(--color-surface-muted)` |
+| `--result-card-gap` | `var(--space-40-64)` |
+| `--result-card-value-size` | `var(--text-heading-2-size)` |
+
 ### Client logo
 
 | Token | Value |
 |---|---|
 | `--client-logo-gap` | `var(--space-4)` |
+| `--client-logo-gap-lg` | `var(--space-12)` |
 | `--client-logo-radius` | `var(--radius-8)` |
+| `--client-logo-radius-lg` | `var(--radius-12)` |
 | `--client-logo-size` | `var(--size-24)` |
+| `--client-logo-size-lg` | `var(--size-40)` |
 
 ### Clutch stars
 

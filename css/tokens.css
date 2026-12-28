@@ -655,6 +655,16 @@
   --step-tabs-radius:var(--radius-surface);
   --step-tabs-tab-width:var(--size-120);
 
+  /* Keep list */
+  --keep-list-gap:var(--space-8);
+  --keep-list-height:var(--size-32);
+  --keep-list-padding-x:var(--space-12);
+  --keep-list-radius:var(--radius-badge);
+  --keep-list-tint-1:var(--color-accent-blue-soft);
+  --keep-list-tint-2:var(--color-accent-pink-soft);
+  --keep-list-tint-3:var(--color-accent-orange-soft);
+  --keep-list-tint-4:var(--color-accent-soft);
+
   /* Decision card */
   --decision-card-bg:var(--color-surface-muted);
   --decision-card-inset:var(--space-16);
