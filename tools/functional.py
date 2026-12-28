@@ -35,7 +35,8 @@ def run(site):
         R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open,#services .service.is-open').length")
         c.close()
         c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
-        R['work:filter']=pg.evaluate("[...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length");c.close()
+        # the filter shows as many projects as its button counts, whatever the number is this release
+        R['work:filter']=pg.evaluate("(n=>n>0&&n===+document.querySelector('.flt button[data-f=fintech] span').textContent)([...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length)");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")
