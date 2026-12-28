@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.38.2 · 2026-12-29
+- Homepage numbers card on phones: the "+" circle beside the client photos stays round. The five circles are 32px there instead of 40px, so they fit.
+- 9.38.1 is recorded as the approved baseline.
+
 ## 9.38.1 · 2026-12-29
 - Comparison table on phones and tablets: the black Synq panel is placed on its grid column, so its content sits inside it at every width. Before, its position was worked out from the desktop columns and was off by up to 20px on phones.
 - On phones each icon sits above its text, the row labels stay in place while swiping, and a swipe lands on a whole column.

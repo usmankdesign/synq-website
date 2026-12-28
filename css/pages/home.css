@@ -63,10 +63,12 @@
 .proof .s:hover .stk img:nth-child(1){transform:rotate(-12deg) translateX(calc(-1 * var(--size-6)))}
 .proof .s:hover .stk img:nth-child(3){transform:rotate(12deg) translateX(var(--size-6))}
 .mono{display:flex}
+.mono>*{flex:none}
 .mono span{width:var(--size-40);height:var(--size-40);border-radius:var(--radius-round);display:grid;place-items:center;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);border:var(--border-width-thick) solid var(--color-border-inverse);margin-left:var(--space-n8);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .mono img{width:var(--size-40);height:var(--size-40);border-radius:var(--radius-round);object-fit:cover;border:var(--border-width-thick) solid var(--color-border-inverse);margin-left:var(--space-n8);background:var(--color-surface-muted)}
 .mono>:first-child{margin-left:0}
 .mono span.y{background:var(--color-surface-inverse);color:var(--color-text-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+@media (max-width:480px){.mono span,.mono img{width:var(--size-32);height:var(--size-32)}}
 .dots{display:grid;grid-template-columns:var(--dots-columns);gap:var(--space-4)}
 .dots i{width:var(--size-6);height:var(--size-6);border-radius:var(--radius-round);background:var(--color-ornament);transition:background var(--motion-base)}
 .dots.go i{background:var(--color-surface-inverse);transition-delay:calc(var(--i)*var(--motion-stagger-fine))}
