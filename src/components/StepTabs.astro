@@ -14,7 +14,7 @@ const { steps, label, keep } = Astro.props;
 <div class="step-tabs-panels">{steps.map((s, i) => <div class:list={['step-panel', i === 0 && 'is-active']} role="tabpanel" id={`step-${s.id}`} aria-labelledby={`tab-${s.id}`}>
 <figure class="step-panel-media"><img src={s.image.src} alt={s.image.alt} loading="lazy"><figcaption>{s.image.caption}</figcaption></figure>
 <div class="step-panel-text">
-<p class="step-panel-when">{s.when}</p>
+<p class="step-panel-when tag tag--muted tag--pill">{s.when}</p>
 <h3 class="step-panel-name">{s.name}</h3>
 <p class="step-panel-summary">{s.text}</p>
 <KeepList id={`keep-${s.id}`} label={keep} items={s.keep} />

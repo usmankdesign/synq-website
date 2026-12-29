@@ -25,7 +25,7 @@
 .step-panel-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
 .step-panel-media figcaption{margin-top:var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .step-panel-text{padding:var(--space-16) var(--space-16-24) var(--space-16) 0}
-.step-panel-when{margin:0 0 var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.step-panel-when{margin:0 0 var(--space-eyebrow-gap)}
 .step-panel-name{margin:0 0 var(--space-heading-gap);font-weight:var(--font-weight-regular);font-size:var(--step-tabs-name-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
 .step-panel-summary{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .step-panel-text .keep-list{margin-top:var(--space-32)}

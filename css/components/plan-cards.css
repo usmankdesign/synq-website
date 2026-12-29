@@ -13,6 +13,5 @@
 .plan-label{margin:var(--space-32) 0 var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--plan-secondary)}
 .plan-items{display:grid;gap:var(--space-12);width:100%;margin:0;padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .plan-items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12);padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--plan-line)}
-.plan-items svg{width:var(--size-16);height:var(--size-16);margin-top:var(--space-4)}
 @media (max-width:1000px){.plan-cards,.plan-cards--two{grid-template-columns:var(--grid-cols-1)}.plan-text{max-width:none}}
 }

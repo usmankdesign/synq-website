@@ -342,7 +342,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
+| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 

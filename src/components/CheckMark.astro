@@ -1,0 +1,10 @@
+---
+// Check mark: the one check of the site, a Bright Yellow check in a round Dark Gold mark, one text line high.
+// Decorative beside a label in a list. Give it a label where the check itself is the answer, as in a comparison table.
+// See design-system/components/check-list.md.
+import '../../css/components/check-mark.css';
+import Icon from './Icon.astro';
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<span class="check-mark" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><Icon name="check" /></span>

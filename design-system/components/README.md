@@ -31,6 +31,7 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 | Result cards | [result-cards.md](result-cards.md) | `<ResultCards>` | `result-cards.css` | `.result-cards`, `.result-card` | `--rating`, count-up | Brand identity |
 | Plan cards | [plan-cards.md](plan-cards.md) | `<PlanCards>` | `plan-cards.css` | `.plan-cards`, `.plan` | `--two`, `--featured` | Website design, Brand identity |
 | Keep list | [keep-list.md](keep-list.md) | `<KeepList>` | `keep-list.css` | `.keep-list` | four tints in turn | Brand identity |
+| Check list | [check-list.md](check-list.md) | `<CheckList>` | `check-list.css` | `.check-list` | none | Homepage services |
 | Step tabs | [step-tabs.md](step-tabs.md) | `<StepTabs>` | `step-tabs.css` | `.step-tabs`, `.step-tab`, `.step-panel` | `.is-done`, `.is-active` | Brand identity |
 | Decision table | [decision-table.md](decision-table.md) | `<DecisionTable>` | `decision-table.css` | `.decision-table` | hover, stacked | Brand identity |
 | Schedule | [schedule.md](schedule.md) | `<Schedule>` | `schedule.css` | `.schedule` | plan switch, open card | Website design |

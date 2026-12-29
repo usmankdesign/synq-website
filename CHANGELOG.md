@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.42.0 · 2026-12-30
+One check mark everywhere, and week pills.
+- A yellow check in a dark round mark (`<CheckMark>`) starts every item in an open service row on the homepage and every item in the pricing cards, and marks each "Yes" in the comparison table, whose other marks are round now too.
+- The homepage services list is a new shared part, `<CheckList>`; its styles moved out of the page.
+- Brand identity: the week above each step's name is a light gray pill.
+- 9.41.0 is recorded as an approved baseline.
+
 ## 9.41.0 · 2026-12-29
 A new About page and a new home heading.
 - Homepage: the heading is "Design, build and growth, all in sync." The share picture says the same. Between 1001 and 1200px it is heading-1 size, so it stays on two lines.

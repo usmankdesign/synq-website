@@ -819,6 +819,24 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--keep-list-tint-3` | `var(--color-accent-orange-faint)` |
 | `--keep-list-tint-4` | `var(--color-accent-faint)` |
 
+### Check mark
+
+| Token | Value |
+|---|---|
+| `--check-mark-bg` | `var(--color-accent-strong)` |
+| `--check-mark-color` | `var(--color-accent)` |
+| `--check-mark-icon-size` | `var(--size-16)` |
+| `--check-mark-size` | `var(--size-24)` |
+
+### Check list
+
+| Token | Value |
+|---|---|
+| `--check-list-column-gap` | `var(--space-24-32)` |
+| `--check-list-gap` | `var(--space-12)` |
+| `--check-list-line` | `var(--color-border-default)` |
+| `--check-list-padding-y` | `var(--space-12-16)` |
+
 ### Decision table
 
 | Token | Value |
