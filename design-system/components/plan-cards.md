@@ -7,6 +7,8 @@ Our engagements side by side on a black section: name, price, one line, a button
 
 **Prices** the same on every page. They are Usman's: Launch Sprint from $2,500, Website Build from $4,500, Ongoing partnership $5,500 per month.
 
+**The line under the price** two lines in every card of a row, so the cards read as one set. Three cards use `--plan-text-width`, two use `--plan-text-width-two`; write 40 to 90 characters. `tools/consistency.py` fails when one card in a row has more lines than another.
+
 **Tokens** `--plan-*`. One column below 1000px.
 
 **Accessibility** Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.

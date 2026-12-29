@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.42.0
+**Added, semantic:** `--color-surface-muted-strong` (gray-5, a header bar on a Mist table). **Added, component:** `--check-list-*` (4), `--check-mark-*` (4), `--plan-text-width`, `--plan-text-width-two`, `--step-tabs-top`, `--decision-table-head-bg`, `--decision-table-head-padding-y`, `--decision-table-padding-x`, `--decision-table-padding-y`. **Changed, component:** `--decision-table-row-hover`. **Removed, component:** `--decision-table-inset`, `--decision-table-padding`, `--decision-table-row-radius`.
+
 ## 9.41.0
 **Added, component:** `--collage-*` (11), `--sync-wave-*` (11), `--location-*` (14), `--face-wall-*` (11), `--point-list-*` (3), `--team-list-*` (12), `--quote-card-logo-height-max`. **Removed, component:** `--sync-track-*` (20).
 

@@ -1,11 +1,12 @@
-/* Decision table: a Mist panel with one row for each decision: an icon tile and a name, the question, and the answer that was chosen.
-   The row under the pointer turns white. One column below 900px, where each text gets its label. */
+/* Decision table: a Mist table in a hairline frame. A darker gray header bar names the columns; below it one row for each decision:
+   a white icon tile and a name, the question, and the answer that was chosen. Lines run from edge to edge.
+   One column below 900px, where the header bar goes and each text gets its label. */
 @layer components {
-.decision-table{padding:var(--decision-table-inset);border-radius:var(--decision-table-radius);background:var(--decision-table-bg);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.decision-table-row{position:relative;display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8) var(--space-grid-column-gap);padding:var(--decision-table-padding);border-radius:var(--decision-table-row-radius);transition:background var(--motion-base) var(--motion-ease)}
-.decision-table-row:not(:last-child)::after{content:"";position:absolute;right:var(--decision-table-padding);bottom:0;left:var(--decision-table-padding);height:var(--border-width-thin);background:var(--decision-table-border)}
+.decision-table{overflow:hidden;border:var(--border-width-thin) solid var(--decision-table-border);border-radius:var(--decision-table-radius);background:var(--decision-table-bg);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.decision-table-row{display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8) var(--space-grid-column-gap);padding:var(--decision-table-padding-y) var(--decision-table-padding-x);transition:background var(--motion-base) var(--motion-ease)}
+.decision-table-row:not(:last-child){border-bottom:var(--border-width-thin) solid var(--decision-table-border)}
 @media (hover:hover){.decision-table-row:not(.decision-table-row--head):hover{background:var(--decision-table-row-hover)}}
-.decision-table-row--head{padding-block:var(--space-8) var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.decision-table-row--head{padding-block:var(--decision-table-head-padding-y);background:var(--decision-table-head-bg);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .decision-table-name{display:flex;align-items:center;gap:var(--space-16);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .decision-table-text{color:var(--color-text-secondary)}
 .decision-table-text--answer{color:var(--color-text-primary)}

@@ -65,7 +65,7 @@ ROLE = {  # semantic role -> scale step
     'text-accent-on-dark': 'yellow-9', 'text-accent-strong': 'yellow-12', 'text-code-string': 'yellow-a7', 'text-danger': 'red-11',
     'text-on-accent': 'gray-12', 'icon-primary': 'gray-12', 'focus-ring': 'gray-12', 'border-strong': 'gray-12', 'mask-opaque': 'black',
     'bg-page': 'gray-1', 'surface-raised': 'gray-1', 'surface-muted': 'gray-2', 'surface-hover-subtle': 'gray-a2',
-    'surface-disabled': 'gray-a3', 'surface-muted-hover': 'gray-4', 'surface-placeholder': 'gray-4',
+    'surface-disabled': 'gray-a3', 'surface-muted-hover': 'gray-4', 'surface-muted-strong': 'gray-5', 'surface-placeholder': 'gray-4',
     'surface-glass': 'white-a3', 'surface-inverse-raised': 'white-a2', 'surface-media': 'black-a12', 'surface-translucent-hover': 'white-a10',
     'border-default': 'gray-a6', 'border-subtle': 'gray-a3', 'border-hover': 'gray-a8',
     'border-inverse-default': 'white-a3', 'border-inverse-strong': 'white-a6',

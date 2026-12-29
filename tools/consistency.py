@@ -12,6 +12,7 @@ five widths and compares:
              (--section-space-continue above <Section space="continue">)
   links      every text link has the one link style: 1px moving underline, --color-link, no browser underline
   avatars    a client photo fills its frame
+  lines      the line under the price takes the same number of lines in every plan card of a row
   grids      cards in a grid are --space-card-gap apart
 Deliberate differences are listed in ON_PURPOSE with the reason, and in design-system/governance/exceptions.md.
 usage: python3 tools/consistency.py [site_dir]        (default: dist)"""
@@ -155,6 +156,13 @@ JS = r"""() => {
     if (!shown(i)) continue; measured++;
     const a = box(i), b = box(i.parentElement);
     if (!near(a.width, b.width) || !near(a.height, b.height)) add('avatars', name(i.parentElement), `photo ${Math.round(a.width)}x${Math.round(a.height)} in a ${Math.round(b.width)}x${Math.round(b.height)} frame`);
+  }
+
+  // plan cards side by side: the line under the price has the same number of lines in each
+  for (const g of document.querySelectorAll('.plan-cards')) {
+    const t = [...g.querySelectorAll('.plan-text')].filter(shown); if (t.length < 2 || !near(box(g.children[0]).top, box(g.children[1]).top)) continue; measured++;
+    const n = t.map(e => Math.round(box(e).height / parseFloat(css(e).lineHeight)));
+    if (new Set(n).size > 1) add('lines', name(g), `the text under the price takes ${n.join(', ')} lines`);
   }
 
   // grids of cards

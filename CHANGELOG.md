@@ -2,9 +2,20 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.42.0 · 2026-12-29
+## 9.43.0 · 2026-12-30
 - New guide `/guide-ai-website-editing`: how to let AI agents edit a marketing site safely (a five-part setup, the checks to add, six ways it fails, what a person decides). Written for the reader's own site, with sourced examples from Sentry, Whitespectre, Warp and others. Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
 - `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug).
+
+## 9.42.0 · 2026-12-30
+One check mark everywhere, and week pills.
+- A yellow check in a dark round mark (`<CheckMark>`) starts every item in an open service row on the homepage and every item in the pricing cards, and marks each "Yes" in the comparison table, whose other marks are round now too.
+- The homepage services list is a new shared part, `<CheckList>`; its styles moved out of the page.
+- Brand identity: the week above each step's name is a light gray pill.
+- Brand identity: 32px above the week icons, instead of 16px.
+- Brand identity: the decisions table has a gray header bar over light gray rows with white icon tiles, in a thin frame.
+- Pricing cards: the line under the price takes two lines in every card of a row, and `tools/consistency.py` checks it.
+- 9.41.0 is recorded as an approved baseline.
+- **Lighter pages:** the form styles load only on the contact page, not on every page (about 1 KB less styles everywhere else). The form itself is unchanged.
 
 ## 9.41.0 · 2026-12-29
 A new About page and a new home heading.
