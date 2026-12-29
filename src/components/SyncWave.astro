@@ -1,5 +1,6 @@
 ---
 // SyncWave: four lines, one per craft, that start out of step and run into one line that ends at the Synq mark. See design-system/components/sync-wave.md.
+// Moves with src/scripts/lib; the page starts it (src/scripts/pages/about.ts).
 // The point where they meet follows the pointer. label: the picture in words. Drawn by src/scripts/lib/sync-wave.ts.
 import PauseButton from './PauseButton.astro';
 import '../../css/components/sync-wave.css';
@@ -7,4 +8,3 @@ interface Props { crafts: string[]; label: string }
 const { crafts, label } = Astro.props;
 ---
 <div class="sync-wave"><div class="sync-wave-stage" role="img" aria-label={label}><canvas class="sync-wave-canvas"></canvas><div class="sync-wave-crafts">{crafts.map(c => <span class="tag tag--lg">{c}</span>)}</div><span class="sync-wave-mark"><img src="img/synq-white.svg" alt=""></span></div><PauseButton /></div>
-<script>import { syncWave } from '../scripts/lib/sync-wave'; document.querySelectorAll<HTMLElement>('.sync-wave').forEach(syncWave);</script>

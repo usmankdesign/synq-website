@@ -6,6 +6,17 @@ export const byId = <T extends HTMLElement = HTMLElement>(id: string): T | null 
 export const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const finePointer = (): boolean => matchMedia('(hover:hover) and (pointer:fine)').matches;
 
+/** Load a script for the elements that match `sel` only when the first of them is close to the screen. */
+export function whenNear(sel: string, load: (all: HTMLElement[]) => unknown): void {
+  const all = $$(sel);
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    load(all);
+  }, { rootMargin: '600px' });
+  all.forEach(e => io.observe(e));
+}
+
 /** Count the figures in `root` ([data-to], with data-pre and data-suf) up from zero, once, when `root` comes into view. */
 export function countUp(root: HTMLElement, onStart?: () => void): void {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;

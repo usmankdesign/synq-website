@@ -27,6 +27,7 @@
 .location-fan:nth-of-type(3){--location-turn:8deg;--location-move:7%}
 @media (hover:hover){.location-photo:hover .location-fan{transform:translate(var(--location-move),-22%) rotate(var(--location-turn))}}
 .location-shots{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--motion-ease)}
+.location-shots[hidden]{display:none}
 .location-shots ul{display:flex;gap:var(--space-card-gap);min-height:0;margin:0;padding:0;list-style:none;overflow:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-slow)}
 .location-shots li{flex:1 1 0;min-width:0}
 .location-shots img{display:block;width:100%;height:var(--location-shot-height);margin-top:var(--space-content-gap);object-fit:cover;border-radius:var(--radius-surface)}

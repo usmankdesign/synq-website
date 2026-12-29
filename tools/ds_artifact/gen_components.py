@@ -1,7 +1,7 @@
 """Write components/<Comp>/README.md + preview.html for the Claude design-system artifact.
 Markup is taken from the live pages (projects.html, index.html) so previews show the real components.
 usage: gen_components.py <out> <blobs.json>"""
-import re, os, sys, json
+import re, os, sys, json, subprocess
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../..'
 OUT = os.path.abspath(sys.argv[1]) + '/project/components'
 B = json.load(open(sys.argv[2]))
@@ -458,25 +458,93 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 
 comp('RowList', 'Content', 420, """
 # Row list
-Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for How we work, Team culture and Work in motion on the About page.
+Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for Working together on the About page.
 
 **Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
 
-comp('SyncTrack', 'Content', 520, """
-# Sync track
-The idea behind the name Synq in one picture. Two lanes over the same four stages (Brand, Product, Website, Growth): the usual way, separate vendors with a handoff between each, and Synq, one black bar with a Bright Yellow line running through every stage. Each Synq step sits under the vendor it replaces. Used on the About page.
+def script(*names):
+    """The site's own scripts for a preview: src/scripts/lib/<name>.ts without types, imports and exports, in one function."""
+    ts = '\n'.join(re.sub(r'^export ', '', re.sub(r'^import .*?;\n', '', open(f'{ROOT}/src/scripts/lib/{n}.ts').read(), flags=re.M), flags=re.M) for n in names)
+    return subprocess.run(['node', '-e', "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(require('module').stripTypeScriptTypes(s)))"], input=ts, capture_output=True, text=True, check=True).stdout
 
-**Markup** `<SyncTrack split={{ label, note, stages }} sync={{ label, note, stages }} />`, four stages of `{ kind, name }` per lane.
+comp('Collage', 'Content', 560, """
+# Collage
+Eight pictures in one block under a page hero: client work beside the people who made it. Wide it is two rows with one tall tile; up to 760px two columns with six tiles. Used on the About page.
 
-**Motion** the yellow line draws across once the track scrolls into view (`.reveal` → `.is-visible`), after `--sync-track-draw-delay`, over `--sync-track-draw-duration`. With reduced motion it is shown at once.
+**Markup** `<Collage tiles={[{ area, images }]} label="..." />`, data in `src/data/about.json`. A tile with three or five pictures cuts from one to the next, one beat each. Tiles with only team portraits keep the face in view. Never let two tiles show the same person at once.
 
-**Layout** both lanes share `--sync-track-columns` (stage, handoff, stage...). Below 900px they stack: the handoff becomes a vertical dashed line and the yellow line runs down the bar.
+**Behaviour** (`src/scripts/lib/collage.ts`) it plays only while it is on screen. A later picture loads just before its turn, so a visitor who leaves early never downloads it. With reduced motion the first pictures stand still until someone presses play.
 
-**Tokens** `--sync-track-columns`, `--sync-track-height`, `--sync-track-padding`, `--sync-track-radius`, `--sync-track-stage-bg`, `--sync-track-bar-bg`, `--sync-track-line-color`, `--sync-track-line-width`, `--sync-track-dot-size`, `--sync-track-handoff-line`, `--sync-track-draw-*`.
-""", grab(AB, r'<div class="sync-track reveal[^"]*">.*?</ol>\s*</div>\s*</div>').replace(' reveal','').replace(' about-sync',''))
+**Tokens** `--collage-*`: columns, rows and ratio for both layouts, `--collage-beat` (2.4 seconds), `--collage-zoom`, `--collage-face`.
+""", grab(AB, r'<div class="collage">.*?</button>\s*</div>'), script='(()=>{' + script('dom', 'ambient', 'collage') + "document.querySelectorAll('.collage').forEach(collage)})()")
+
+comp('SyncWave', 'Content', 560, """
+# Sync wave
+The name Synq as a picture: four lines, one per craft, start out of step and run into one line with a Bright Yellow glow that ends at the Synq mark. Used in Why the name on the About page.
+
+**Markup** `<SyncWave crafts={['Design', 'Engineering', 'Growth', 'AI']} label="..." />`.
+
+**Behaviour** (`src/scripts/lib/sync-wave.ts`) drawn on a canvas, at most at double density, only while it is on screen. The point where the lines meet follows the pointer and returns when it leaves. The script loads when the drawing comes close to the screen.
+
+**Color** `--sync-wave-loose` (out of step), `--sync-wave-ink` (in step), `--sync-wave-halo` (the glow). The script reads them by their full names, because the build keeps only the tokens whose names it finds.
+
+**Tokens** `--sync-wave-*`.
+""", grab(AB, r'<div class="sync-wave">.*?</button>\s*</div>'), script='(()=>{' + script('dom', 'ambient', 'sync-wave') + "document.querySelectorAll('.sync-wave').forEach(syncWave)})()")
+
+comp('Location', 'Content', 760, """
+# Location
+Where the team works: two countries drawn in dots with one marked city each, and a section title with a small picture in its first line. Used on the About page.
+
+**Markup** `<LocationMap us={{ name, role }} pk={{ name, role }} label="..." />` and `<LocationTitle id start end grey photos photosLabel />`. The dots come from `src/data/dot-maps.json`, made by `tools/dot_maps.mjs`.
+
+**Layout** the two maps sit side by side in the center of the page; up to 760px one above the other, still centered, and small enough for the city name beside the dot.
+
+**Behaviour** (`src/scripts/lib/location.ts`) rings run out from each city, and from the pointer. The picture in the title changes by itself, fans out on hover and, when pressed, opens a row of all pictures. That row loads its pictures on the first press.
+
+**Tokens** `--location-dot`, `--location-dot-city`, `--location-map-*`, `--location-photo-*`, `--location-shot-height`.
+""", grab(AB, r'<div class="location-maps">.*?</button>\s*</div>') + '<div style="margin-top:48px">' + grab(AB, r'<div class="location-head">.*?</ul>\s*</div>\s*</div>') + '</div>', script='(()=>{' + script('dom', 'ambient', 'location') + "document.querySelectorAll('.location-maps').forEach(locationMap);document.querySelectorAll('.location-head').forEach(locationTitle)})()")
+
+comp('FaceWall', 'Content', 900, """
+# Face wall
+The people of the team in a loose grid around a centered text. Used for Working with AI on the About page.
+
+**Markup** `<FaceWall people={team.members} label="...">` with a centered `<SectionHead>` in the slot. Its section is `space="flush-top"`: the wall brings one section padding itself, so the portraits can fly in from there.
+
+**Rule** two portraits never stand next to or above each other: an empty tile is always between them. The last tile of a column fades out.
+
+**Layout** nine columns of 4:5 tiles; up to 1000px five columns of three tiles with the text below.
+
+**Motion** a CSS scroll timeline: the portraits fly in out of focus and land while the wall stays in view. Without support for it, or with reduced motion, the wall is simply there.
+
+**Tokens** `--face-wall-*`.
+""", '<style>.face-wall{height:auto!important}</style>' + grab(AB, r'<div class="face-wall">.*?</div>\s*</div>\s*</div>\s*</div>\s*</div>(?=\s*<div class="container)'))
+
+comp('PointList', 'Content', 300, """
+# Point list
+Three or four short points side by side, each a number, a name and one or two sentences, without cards or lines. Used for How we work on the About page.
+
+**Markup** `<PointList items={[{ name, text }]} />`.
+
+**Layout** four columns, two below 1000px, one below 620px.
+
+**Tokens** `--point-list-columns`, `--point-list-gap`, `--point-list-name-size`.
+""", grab(AB, r'<ol class="point-list">.*?</ol>'), bg='var(--color-surface-muted)')
+
+comp('TeamList', 'Content', 560, """
+# Team list
+The team as a list, one person per row: portrait, name with the title under it, and two labels at the right end. Used on the About page beside its heading (`<AsideSplit>`).
+
+**Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row.
+
+**Hover** the row turns Bright Yellow and its labels black at once, and fades slowly when the pointer leaves, so the rows before still glow. Only for a pointer that can hover.
+
+**Layout** up to 620px, and between 901 and 1080px where the heading stands beside it, the labels go under the title.
+
+**Tokens** `--team-list-*`.
+""", '<div style="padding:12px;max-width:820px">' + grab(AB, r'<ul class="team-list">.*?</ul></li></ul>') + '</div>')
 
 comp('StatList', 'Content', 300, """
 # Stat list
@@ -514,7 +582,7 @@ Short points as hairline rows, usually inside a card. Used for "Where AI helps" 
 **Markup** `<LineList items={['Point', 'Point']} />`. On an inverse card the lines turn light by themselves.
 
 **Tokens** `--line-list-gap`, `--line-list-size`, `--line-list-border`, `--line-list-inverse-border`.
-""", '<div class="card card--lg" style="max-width:520px">' + grab(AB, r'<ul class="line-list">.*?</ul>') + '</div>')
+""", '<div class="card card--lg" style="max-width:520px">' + grab(open(D + '/webflow-to-astro.html').read(), r'<ul class="line-list">.*?</ul>') + '</div>')
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -682,7 +750,12 @@ A11Y = {
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
- 'SyncTrack': 'Each lane is an ordered list with a heading and an `aria-label` that states the count ("The usual way: 4 teams, 3 handoffs"); handoff markers are `aria-hidden`. The yellow line is a pseudo-element, so it is never announced, and it is shown without motion when the user prefers reduced motion.',
+ 'Collage': 'One picture with one description (`role="img"`, `aria-label`); the images have an empty `alt`. A 40px button pauses or plays every moving drawing on the page (WCAG 2.2.2). Reduced motion starts paused.',
+ 'SyncWave': 'One picture with a text description; the canvas says nothing by itself and the text beside it carries the idea. The shared pause button stops it. Reduced motion starts at rest.',
+ 'Location': 'The maps are one picture with a description. The picture in the title is a real button with `aria-expanded` and `aria-controls`; the heading has an `aria-label` without it. The closed row is `inert`. Each picture in the row has its own `alt`.',
+ 'FaceWall': 'A labelled group. Each person is named once; a second portrait of the same person has an empty `alt`. Empty tiles say nothing. Only the grid that is shown is read.',
+ 'PointList': 'An `<ol>` with real headings; the numbers are `aria-hidden` because the list announces position.',
+ 'TeamList': 'A `<ul>` with a real heading per person. The portrait has an empty `alt` because the name stands beside it, and the labels are a named list. The hover adds nothing that is not already there, so there is no keyboard twin. Black on yellow and white on black pass AA.',
  'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',

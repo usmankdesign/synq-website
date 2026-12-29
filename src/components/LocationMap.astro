@@ -1,5 +1,6 @@
 ---
 // LocationMap: two countries drawn in dots, each with one marked city; rings run out from the city, and from the pointer. See design-system/components/location.md.
+// Moves with src/scripts/lib; the page starts it (src/scripts/pages/about.ts).
 // Data: src/data/dot-maps.json, made with tools/dot_maps.mjs ("o" a dot, "#" a dot of the city). The dots are SVG; the rings are a canvas (location.ts).
 import maps from '../data/dot-maps.json';
 import PauseButton from './PauseButton.astro';
@@ -11,4 +12,3 @@ const path = (rows: string[], mark: string) => rows.map((r, y) => [...r].map((c,
 const list = [{ id: 'us', place: us, ...maps.us }, { id: 'pk', place: pk, ...maps.pk }];
 ---
 <div class="location-maps"><div class="location-stage" role="img" aria-label={label}>{list.map(m => { const w = m.rows[0]!.length, h = m.rows.length; return <div class={`location-map location-map--${m.id}`} style={`--location-ratio:${w}/${h};--location-x:${((m.city[0]! + 2.5) / w * 100).toFixed(2)}%;--location-y:${((m.city[1]! + .5) / h * 100).toFixed(2)}%`} data-city={m.city.join(',')} data-rows={m.rows.join('/')}><svg viewBox={`-.5 -.5 ${w} ${h}`}><path d={path(m.rows, 'o')} /><path class="location-city" d={path(m.rows, '#')} /></svg><canvas></canvas><span class="location-label"><b>{m.place.name}</b><span>{m.place.role}</span></span></div>; })}</div><PauseButton /></div>
-<script>import { locationMap } from '../scripts/lib/location'; document.querySelectorAll<HTMLElement>('.location-maps').forEach(locationMap);</script>

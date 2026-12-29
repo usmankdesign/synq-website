@@ -50,6 +50,8 @@ export function locationTitle(root: HTMLElement): void {
   const button = $<HTMLButtonElement>('.location-photo', root), row = $('.location-shots', root), faces = $$('.location-face img', root);
   if (!button || !row) return;
   button.addEventListener('click', () => {
+    row.hidden = false;        // the large pictures load on the first press
+    void row.offsetHeight;     // so the row still slides open that first time
     const open = root.classList.toggle('is-open');
     button.setAttribute('aria-expanded', String(open));
     row.inert = !open;

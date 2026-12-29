@@ -8,13 +8,13 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 |---|---|---|
 | 1360px | Header drops the second avatar | header (1) |
 | 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | home (3), section-head (2) |
-| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), project-card (1), quote-cards (1) |
-| 1000px | Dense rows reflow | brand-identity (1), case-study (4), contact (3), footer (2), header (1), home (9), plan-cards (2), result-cards (1), review-columns (2), schedule (13), website-design (1) |
-| 900px | Two-column grids stack; section heads stack | about (2), art (1), composition (3), decision-table (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), step-tabs (4), sync-track (8) |
-| 760px | Tablet portrait: cards go full width, carousels narrow | about (1), art (2), home (18), intro (6), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), webflow-to-astro (1) |
-| 620px | Large phone: stacked actions, smaller media | art (5), brand-identity (1), case-study (3), contact (5), filter (3), footer (1), home (11), link-cards (1), project-card (1), result-cards (1), review-columns (2), review-strip (1), schedule (3), services (1), topbar (3), website-design (1), work (3) |
+| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), project-card (1), quote-cards (1), team-list (3) |
+| 1000px | Dense rows reflow | about (1), brand-identity (1), case-study (4), contact (3), face-wall (7), footer (2), header (1), home (9), plan-cards (2), point-list (1), result-cards (1), review-columns (2), schedule (13), website-design (1) |
+| 900px | Two-column grids stack; section heads stack | art (1), composition (3), decision-table (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), step-tabs (4), team-list (3) |
+| 760px | Tablet portrait: cards go full width, carousels narrow | art (2), collage (2), home (18), intro (6), location (7), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), sync-wave (3), webflow-to-astro (1) |
+| 620px | Large phone: stacked actions, smaller media | about (1), art (5), brand-identity (1), case-study (3), contact (5), face-wall (1), filter (3), footer (1), home (11), link-cards (1), point-list (2), project-card (1), result-cards (1), review-columns (2), review-strip (1), schedule (3), services (1), team-list (3), topbar (3), website-design (1), work (3) |
 | 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (10), service (1), stat-list (1), work (1) |
-| 360px | Small phone: last tightening | contact (3), footer (6), home (5), process-step (1) |
+| 360px | Small phone: last tightening | contact (3), footer (6), home (5), location (1), process-step (1) |
 
 ## Fluid tokens
 Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 320px phone, the maximum from 1440px, on a straight line between the two. Headings also snap to 4px.
