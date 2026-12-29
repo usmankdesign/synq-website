@@ -15,4 +15,4 @@ const { items } = Astro.props;
 <span class="result-card-value">{r.to ? <span data-to={r.to} data-pre={r.pre} data-suf={r.suf}>{r.value}</span> : r.value}{r.rating && <ClutchStars />}</span>
 <span class="link-card-text">{r.text}<span class="sr-only"> {r.label}</span></span>
 </a></li>)}</ul>
-<script>import { countUp } from '../scripts/lib/count-up'; document.querySelectorAll<HTMLElement>('.result-card').forEach(c => countUp(c));</script>
+<script>import { countUp } from '../scripts/lib/dom'; document.querySelectorAll<HTMLElement>('.result-card').forEach(c => countUp(c));</script>

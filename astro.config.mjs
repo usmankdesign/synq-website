@@ -6,9 +6,9 @@
 //   3. production (default): rewrites internal links to clean URLs (/projects, /#faq), as Cloudflare serves them;
 //      SITE_TARGET=artifact: keeps projects.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { loadFonts } from './tools/fonts.mjs';
 
@@ -123,6 +123,31 @@ const synq = () => ({
         const p = join(out, 'assets', c);
         writeFileSync(p, readFileSync(p, 'utf8').replace(/\/assets\//g, ''));
       }
+      // 4. tokens nothing on the built site uses (the design system keeps complete scales; visitors only download what a rule reads)
+      const files = readdirSync(out, { recursive: true }).map(f => join(out, f)).filter(f => /\.(css|js|html)$/.test(f));
+      const text = new Map(files.map(f => [f, readFileSync(f, 'utf8')]));
+      const sheets = files.filter(f => f.endsWith('.css'));
+      let dropped = 0;
+      for (let again = true; again;) {                 // a dropped token may have been the only user of another
+        again = false;
+        // a name counts as used wherever it stands without a colon after it: var(--x), setProperty('--x'), a transition or an animation
+        const used = new Set([...text.values()].flatMap(t => [...t.matchAll(/--[\w-]+(?![\w-]|\s*:)/g)].map(m => m[0])));
+        for (const f of sheets) {
+          const t = text.get(f).replace(/:root\{([^{}]*)\}/g, (all, body) => `:root{${body.split(';').filter(d => {
+            const name = d.match(/^\s*(--[\w-]+)\s*:/)?.[1];
+            if (!name || used.has(name)) return true;
+            dropped++; again = true; return false;
+          }).join(';')}}`);
+          text.set(f, t);
+        }
+      }
+      // browsers keep /assets for a year, so a sheet is named by what is left in it
+      for (const f of sheets) {
+        const old = basename(f), name = old.replace(/\.[\w-]+\.css$/, `.${createHash('sha1').update(text.get(f)).digest('hex').slice(0, 8)}.css`);
+        rmSync(f); writeFileSync(join(dirname(f), name), text.get(f));
+        for (const [p, t] of text) if (p !== f && t.includes(old)) { text.set(p, t.replaceAll(old, name)); if (!p.endsWith('.css')) writeFileSync(p, text.get(p)); }
+      }
+      logger.info(`tokens: ${dropped} unused ones left out of the built CSS`);
       logger.info(`photos: ${enriched} tags, ${variants.size} sources; sitemap: ${urls.length} URLs; target: ${ARTIFACT ? 'artifact' : 'production'}`);
     },
   },

@@ -5,7 +5,7 @@ What clients got, one large figure per card, three in a row on a white section. 
 
 **Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
 
-**Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/count-up.ts`); not with reduced motion.
+**Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/dom.ts`); not with reduced motion.
 
 **Facts** only figures that the case study also gives. Two columns below 1000px, one below 620px.
 
