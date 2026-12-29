@@ -827,8 +827,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--check-mark-bg` | `var(--color-accent-strong)` |
 | `--check-mark-color` | `var(--color-accent)` |
-| `--check-mark-icon-size` | `var(--size-12)` |
-| `--check-mark-size` | `var(--size-20)` |
+| `--check-mark-icon-size` | `var(--size-8)` |
+| `--check-mark-size` | `var(--size-16)` |
 
 ### Check list
 
