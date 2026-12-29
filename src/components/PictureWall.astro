@@ -1,0 +1,8 @@
+---
+// Picture wall: five columns of pictures that start out of step and line up while the page scrolls, so the middle row (the team) ends in one line.
+// See design-system/components/picture-wall.md. columns: five lists of three picture names from img/. label: what the wall shows, read once as one picture.
+import '../../css/components/picture-wall.css';
+interface Props { columns: string[][]; label: string }
+const { columns, label } = Astro.props;
+---
+<div class="picture-wall" role="img" aria-label={label}>{columns.map(c => <div class="picture-wall-column">{c.map(n => <img src={`img/${n}.webp`} alt="" loading="lazy">)}</div>)}</div>

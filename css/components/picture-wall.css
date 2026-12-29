@@ -1,0 +1,18 @@
+/* Picture wall: five columns of three pictures (4:5) behind one window. The columns start out of step and come into line as the wall scrolls to the
+   middle of the screen, with a CSS scroll timeline; without one, or with reduced motion, they stand in line.
+   The animation is written in longhands: the build would fold the timeline into the shorthand, which browsers drop.
+   <div class="picture-wall" role="img" aria-label="..."><div class="picture-wall-column"><img alt=""> x3</div> x5</div>
+   Up to 760px the columns are wider than the window and the outer ones run out of it. */
+@layer components {
+.picture-wall{display:grid;grid-template-columns:var(--picture-wall-columns);place-content:center;gap:var(--picture-wall-gap);aspect-ratio:var(--picture-wall-ratio);overflow:hidden;border-radius:var(--picture-wall-radius)}
+.picture-wall-column{display:grid;gap:var(--picture-wall-gap)}
+.picture-wall img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--picture-wall-picture-radius);background:var(--color-surface-muted)}
+.picture-wall-column:nth-child(1){--picture-wall-from:var(--picture-wall-shift-sm)}
+.picture-wall-column:nth-child(2){--picture-wall-from:calc(var(--picture-wall-shift-lg) * -1)}
+.picture-wall-column:nth-child(3){--picture-wall-from:var(--picture-wall-shift-lg)}
+.picture-wall-column:nth-child(4){--picture-wall-from:calc(var(--picture-wall-shift-sm) * -1)}
+.picture-wall-column:nth-child(5){--picture-wall-from:var(--picture-wall-shift-lg)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.picture-wall{view-timeline:--picture-wall}.picture-wall-column{animation-name:picture-wall-sync;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--picture-wall;animation-range:cover 15% cover 50%}}}
+@keyframes picture-wall-sync{from{transform:translateY(var(--picture-wall-from))}to{transform:none}}
+@media (max-width:760px){.picture-wall{grid-template-columns:var(--picture-wall-columns-sm);aspect-ratio:var(--picture-wall-ratio-sm)}}
+}

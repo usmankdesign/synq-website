@@ -879,6 +879,22 @@
   --team-card-radius:var(--radius-24);
   --team-card-width:var(--size-240-360);
 
+  /* Picture wall */
+  --picture-wall-columns:repeat(5,minmax(0,1fr));
+  --picture-wall-columns-sm:repeat(5,42%);
+  --picture-wall-gap:var(--space-card-gap);
+  --picture-wall-picture-radius:var(--radius-16);
+  --picture-wall-radius:var(--radius-24);
+  --picture-wall-ratio:2/1;
+  --picture-wall-ratio-sm:4/5;
+  --picture-wall-shift-lg:10%;
+  --picture-wall-shift-sm:5%;
+
+  /* Picture card */
+  --picture-card-name-size:var(--text-heading-5-size);
+  --picture-card-ratio:16/10;
+  --picture-card-text-padding:var(--space-16-24) var(--space-8) var(--space-8);
+
   /* Art */
   --art-bg:var(--color-surface-muted);
   --art-box:var(--color-border-default);
