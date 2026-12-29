@@ -436,7 +436,9 @@ comp('TeamPlan', 'Content', 420, """
 # Team plan
 How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On a Mist section, above the monthly offers.
 
-**Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `@name` shows a portrait from `img/team-<name>.webp`.
+**Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
+
+**Color** a pill has the light tint of its area: `design` pink, `build` blue, `growth` orange, `ai` yellow.
 
 **Tokens** `--team-plan-*`.
 """, grab(PP, r'<div class="team-plan">.*?(?=<div class="pricing-row)'), bg='var(--color-surface-muted)')
@@ -449,9 +451,11 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Behaviour** (`src/scripts/lib/agent-demo.ts`) each window plays its story once, in under five seconds, when it comes into view, and then waits for the visitor: preview, approve and undo; change the color and the corners; ask for a change. The first press ends the story. The button at the top right plays it again.
 
+**Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
+
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** black, white, Mist and the yellow accents only. The names and pages in the windows are examples, never clients.
+**Color** each card has one color of the extended palette: Claude orange, design system blue, Slack pink. The stage behind the window runs from its light tint to the bright color; text on it uses the dark partner. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
@@ -462,7 +466,7 @@ What the client keeps after a step, as flat chips under a small label.
 
 **Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
 
-**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). With the schedule, this is the only place for the extended palette. The color carries no meaning.
+**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). The other places for the extended palette are the schedule, the agent demos and the team plan. The color carries no meaning.
 
 **Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
 """, grab(BI, r'<div class="keep-list">.*?</ul></div>'))

@@ -12,6 +12,7 @@ export const agentDemo = (root: HTMLElement): void => {
 
   const state = (to: string, tell = false): void => {
     root.dataset.state = to;
+    if (to === 'changed') root.dataset.button = 'yellow'; else if (to !== 'live') delete root.dataset.button;
     $$('[data-in]', root).forEach(e => { e.hidden = !(e.dataset.in ?? '').split(' ').includes(to); });
     $$('[data-act="preview"]', root).forEach(b => b.setAttribute('aria-pressed', String(to === 'preview')));
     if (tell && said) said.textContent = SAID[to] ?? '';
@@ -46,7 +47,7 @@ export const agentDemo = (root: HTMLElement): void => {
     parts.forEach(p => p.classList.add('is-waiting'));
     if (kind === 'claude') { state('type'); if (typed) typed.textContent = ''; }
     if (kind === 'slack') state('work');
-    if (kind === 'system') { choose('color', 'ink', false); choose('corner', 'square', false); if (count) count.textContent = '0'; }
+    if (kind === 'system') { choose('color', 'orange', false); choose('corner', 'square', false); if (count) count.textContent = '0'; }
   };
   const play = (): void => {
     arm();
@@ -55,7 +56,7 @@ export const agentDemo = (root: HTMLElement): void => {
       for (let i = 1; i <= full.length; i++) later(100 + i * 22, () => { if (typed) typed.textContent = full.slice(0, i); });
       later(1100, () => state('work'));
     }
-    if (kind === 'system') { later(700, () => choose('color', 'yellow')); later(1700, () => choose('corner', 'soft')); }
+    if (kind === 'system') { later(700, () => choose('color', 'blue')); later(1700, () => choose('corner', 'soft')); }
     else later(END[kind] ?? 4000, () => state('ready'));
   };
 
@@ -73,7 +74,7 @@ export const agentDemo = (root: HTMLElement): void => {
     if (said) said.textContent = `${b.getAttribute('aria-label') ?? b.textContent ?? ''}. 12 pages updated.`;
   }));
   $('.agent-replay', root)?.addEventListener('click', () => {
-    if (reducedMotion()) { finish(); state('ready'); choose('color', 'yellow', false); choose('corner', 'soft', false); } else play();
+    if (reducedMotion()) { finish(); state('ready'); choose('color', 'blue', false); choose('corner', 'soft', false); } else play();
   });
 
   if (reducedMotion()) return;

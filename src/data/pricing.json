@@ -8,10 +8,22 @@
     ],
     "lede": "One-time projects and monthly plans. Pick one to see what it costs.",
     "facts": [
-      { "value": "Fixed price", "label": "In writing, before we start" },
-      { "value": "2 to 6 weeks", "label": "For most projects, start to finish" },
-      { "value": "Your team runs it", "label": "In a CMS you can edit yourselves" },
-      { "value": "You own it", "label": "Every source file, from day one" }
+      {
+        "value": "Fixed price",
+        "label": "In writing, before we start"
+      },
+      {
+        "value": "2 to 6 weeks",
+        "label": "For most projects, start to finish"
+      },
+      {
+        "value": "Your team runs it",
+        "label": "In a CMS you can edit yourselves"
+      },
+      {
+        "value": "You own it",
+        "label": "Every source file, from day one"
+      }
     ]
   },
   "offers": {
@@ -543,25 +555,104 @@
         ],
         "rows": [
           [
-            "Product design",
-            "@usman",
-            "Websites"
+            {
+              "name": "UX research",
+              "area": "design",
+              "icon": "users"
+            },
+            {
+              "face": "usman"
+            },
+            {
+              "name": "Product design",
+              "area": "design",
+              "icon": "devices"
+            },
+            {
+              "name": "Websites",
+              "area": "build",
+              "icon": "layout-page"
+            }
           ],
           [
-            "@shah",
-            "Astro and Next.js",
-            "Brand identity"
+            {
+              "face": "shah"
+            },
+            {
+              "name": "Astro and Next.js",
+              "area": "build",
+              "icon": "code"
+            },
+            {
+              "name": "Brand identity",
+              "area": "design",
+              "icon": "swatches"
+            },
+            {
+              "name": "Webflow",
+              "area": "build",
+              "icon": "blocks"
+            }
           ],
           [
-            "Pitch decks",
-            "@arslan",
-            "Design systems",
-            "@zeeshan"
+            {
+              "name": "Pitch decks",
+              "area": "design",
+              "icon": "slides"
+            },
+            {
+              "face": "arslan"
+            },
+            {
+              "name": "Design systems",
+              "area": "design",
+              "icon": "components"
+            },
+            {
+              "face": "zeeshan"
+            },
+            {
+              "name": "Framer",
+              "area": "build",
+              "icon": "framer"
+            }
           ],
           [
-            "SEO and AEO",
-            "Motion",
-            "@sibghat"
+            {
+              "name": "SEO and AEO",
+              "area": "growth",
+              "icon": "trend-up"
+            },
+            {
+              "name": "Motion",
+              "area": "growth",
+              "icon": "film"
+            },
+            {
+              "face": "sibghat"
+            },
+            {
+              "name": "AI workflows",
+              "area": "ai",
+              "icon": "robot"
+            }
+          ],
+          [
+            {
+              "name": "Landing pages",
+              "area": "growth",
+              "icon": "rocket-launch"
+            },
+            {
+              "name": "AI MVP cleanup",
+              "area": "ai",
+              "icon": "magic-wand"
+            },
+            {
+              "name": "Migrations",
+              "area": "build",
+              "icon": "transfer"
+            }
           ]
         ]
       },

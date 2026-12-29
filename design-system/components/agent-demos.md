@@ -5,9 +5,11 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Behaviour** (`src/scripts/lib/agent-demo.ts`) each window plays its story once, in under five seconds, when it comes into view, and then waits for the visitor: preview, approve and undo; change the color and the corners; ask for a change. The first press ends the story. The button at the top right plays it again.
 
+**Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
+
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** black, white, Mist and the yellow accents only. The names and pages in the windows are examples, never clients.
+**Color** each card has one color of the extended palette: Claude orange, design system blue, Slack pink. The stage behind the window runs from its light tint to the bright color; text on it uses the dark partner. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 
