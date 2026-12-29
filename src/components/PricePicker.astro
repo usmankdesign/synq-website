@@ -1,0 +1,25 @@
+---
+// Price picker: every service with its price in a list, and the chosen one in full beside it: who it suits, the price, what you get and one promise.
+// Below 1000px the details open under the row you tap. A link to #<option id> opens that option. See design-system/components/price-picker.md.
+import Button from './Button.astro';
+import CheckMark from './CheckMark.astro';
+import IconTile from './IconTile.astro';
+import '../../css/components/price-picker.css';
+interface Option { id: string; icon: string; name: string; from?: string; price: string; per: string; time: string; text: string; cta: string; items: { name: string; text: string }[]; note: { title: string; text: string } }
+interface Props { groups: { name: string; options: Option[] }[]; listLabel: string; href?: string }
+const { groups, listLabel, href = 'intro.html' } = Astro.props;
+const first = groups[0]!.options[0]!.id;
+const rows = groups.length + groups.reduce((n, g) => n + g.options.length, 0);
+---
+<div class="price-picker" style={`--price-picker-rows:${rows}`}>{groups.map(g => <Fragment><h3 class="price-picker-group">{g.name}</h3>{g.options.map(o => <Fragment>
+<button class="price-option" type="button" id={o.id} aria-pressed={String(o.id === first)} aria-controls={`price-${o.id}`}><IconTile name={`service/${o.icon}`} /><span class="price-option-name">{o.name}<span class="price-option-time">{o.time}</span></span><span class="price-option-price">{o.from ? `${o.from} ${o.price}` : o.per === 'per month' ? `${o.price} a month` : o.price}</span></button>
+<div class:list={['price-panel', o.id === first && 'is-active']} id={`price-${o.id}`} role="region" aria-labelledby={`price-${o.id}-h`}>
+<h4 class="price-panel-name" id={`price-${o.id}-h`}>{o.name}</h4>
+<p class="price-panel-text">{o.text}</p>
+<p class="price-panel-price">{o.from && <span>{o.from}</span>}<b>{o.price}</b><span>{o.per}</span></p>
+<Button href={href} variant="primary">{o.cta}</Button>
+<p class="price-panel-label" id={`price-${o.id}-l`}>{listLabel}</p>
+<ul class="price-panel-items" aria-labelledby={`price-${o.id}-l`}>{o.items.map(i => <li><CheckMark /><span><b>{i.name}</b><span>{i.text}</span></span></li>)}</ul>
+<p class="price-panel-note"><b>{o.note.title}</b>{o.note.text}</p>
+</div></Fragment>)}</Fragment>)}</div>
+<script>import { pricePicker } from '../scripts/lib/price-picker'; document.querySelectorAll<HTMLElement>('.price-picker').forEach(pricePicker);</script>

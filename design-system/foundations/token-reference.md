@@ -795,6 +795,21 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-text-width` | `var(--measure-title-lg)` |
 | `--plan-text-width-two` | `var(--measure-sm)` |
 
+### Price picker
+
+| Token | Value |
+|---|---|
+| `--price-picker-active-bg` | `var(--color-surface-inverse)` |
+| `--price-picker-active-color` | `var(--color-text-inverse)` |
+| `--price-picker-active-secondary` | `var(--color-text-inverse-secondary)` |
+| `--price-picker-bg` | `var(--color-surface-raised)` |
+| `--price-picker-color` | `var(--color-text-primary)` |
+| `--price-picker-columns` | `var(--grid-split-5-6)` |
+| `--price-picker-gap` | `var(--space-card-gap)` |
+| `--price-picker-line` | `var(--color-border-default)` |
+| `--price-picker-note-bg` | `var(--color-surface-muted)` |
+| `--price-picker-price-size` | `var(--text-heading-3-size)` |
+
 ### Step tabs
 
 | Token | Value |
@@ -829,7 +844,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--check-mark-bg` | `var(--color-accent-strong)` |
 | `--check-mark-color` | `var(--color-accent)` |
-| `--check-mark-icon-size` | `var(--size-8)` |
+| `--check-mark-icon-size` | `var(--size-12)` |
 | `--check-mark-size` | `var(--size-16)` |
 
 ### Check list

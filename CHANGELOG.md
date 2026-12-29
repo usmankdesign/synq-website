@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.44.0 · 2026-12-30
+A pricing page, and our own case pictures at the top of the homepage.
+- New page `/pricing`: every service with its price, time and contents in the new `<PricePicker>`, what makes a price go up, client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.
+- Check marks: the check inside the round mark is larger (a 12px icon instead of 8px); the mark stays 16px.
+- Homepage: the two pictures in the heading and the two in "About Synq" show client work (AI Penguin, Aliando, Nexigence) instead of stock photos.
+- 9.42.0 is recorded as an approved baseline.
+
 ## 9.42.0 · 2026-12-30
 One check mark everywhere, and week pills.
 - A yellow check in a dark round mark (`<CheckMark>`) starts every item in an open service row on the homepage and every item in the pricing cards, and marks each "Yes" in the comparison table, whose other marks are round now too.

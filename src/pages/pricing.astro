@@ -1,0 +1,104 @@
+---
+// Pricing: every service with its price. All copy is in src/data/pricing.json; prices also appear in faq.json, website-design.json and brand-identity.json.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import IconTile from '../components/IconTile.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import PricePicker from '../components/PricePicker.astro';
+import PointList from '../components/PointList.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/pricing.json';
+import '../../css/pages/pricing.css';
+
+const URL = 'https://synq.design/pricing';
+const amount = (price: string) => Number(price.replace(/[$,]/g, ''));
+const priced = data.prices.groups.flatMap(g => g.options).filter(o => o.price.startsWith('$'));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Pricing | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#catalog' } },
+    { '@type': 'OfferCatalog', '@id': URL + '#catalog', name: 'Synq prices', url: URL, provider: { '@id': 'https://synq.design/#org' },
+      itemListElement: priced.map(o => ({ '@type': 'Offer', name: o.name, url: `${URL}#${o.id}`, description: o.text,
+        priceSpecification: o.id === 'ongoing-partnership'
+          ? { '@type': 'UnitPriceSpecification', price: amount(o.price), priceCurrency: 'USD', unitText: 'month' }
+          : { '@type': 'PriceSpecification', minPrice: amount(o.price), priceCurrency: 'USD' } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Pricing', item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing for startup websites, brand and product | Synq</title>
+<meta name="description" content="Every Synq price on one page. Landing pages and brand sprints from $2,500, full websites from $4,500, and an ongoing partnership for $5,500 a month.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Pricing for startup websites, brand and product | Synq">
+<meta property="og:description" content="Pick what you need and see what it costs, how long it takes and what you get.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Fragment>
+
+<PageHeader variant="center" labelledby="pr-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="pr-h" lines={data.hero.title} />
+<p class="page-header-lede pricing-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Get a quote</Button><Button href="#prices">See all prices</Button></Cluster>
+</PageHeader>
+
+<div class="container"><TrustStrip /></div>
+
+<Section tone="muted" id="prices" labelledby="prices-h">
+<SectionHead eyebrow={data.prices.eyebrow} title={data.prices.title} titleGrey={data.prices.titleGrey} lede={data.prices.lede} id="prices-h" layout="split" />
+<PricePicker groups={data.prices.groups} listLabel={data.prices.listLabel} />
+</Section>
+
+<Section id="drivers" labelledby="drivers-h">
+<SectionHead eyebrow={data.drivers.eyebrow} title={data.drivers.title} titleGrey={data.drivers.titleGrey} lede={data.drivers.lede} id="drivers-h" layout="split" />
+<PointList items={data.drivers.items} />
+</Section>
+
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Section tone="muted" id="terms" labelledby="terms-h">
+<SectionHead eyebrow={data.terms.eyebrow} title={data.terms.title} titleGrey={data.terms.titleGrey} lede={data.terms.lede} id="terms-h" layout="split" />
+<div class="pricing-terms">{data.terms.items.map(c => <Card tone="raised"><Stack gap="lg"><IconTile name={`service/${c.icon}`} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

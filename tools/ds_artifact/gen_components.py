@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read(); PP = open(D + '/pricing.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -26,6 +26,7 @@ COMPS = {}
 def comp(name, group, height, readme, body, style='', script='', bg='var(--color-bg-page)'):
     COMPS[name] = (readme.strip() + '\n', preview(group, height, body, style, script, bg, 1440 if name in WIDE else None))
 
+PRICE_JS = "const os=[...document.querySelectorAll('.price-option')];os.forEach(o=>o.addEventListener('click',()=>os.forEach(x=>{x.setAttribute('aria-pressed',String(x===o));document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-active',x===o)})))"
 TOGGLE_JS = "document.querySelectorAll('.accordion').forEach(i=>{const b=i.querySelector('.accordion-trigger');b.addEventListener('click',()=>{const o=i.classList.toggle('open');b.setAttribute('aria-expanded',String(o))})});document.querySelectorAll('.demo-row').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')))"
 
 comp('Button', 'Actions', 120, """
@@ -401,6 +402,23 @@ Our engagements side by side on a black section: name, price, one line, a button
 
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
+
+comp('PricePicker', 'Content', 880, """
+# Price picker
+Every service with its price in a list, and the chosen one in full beside it: who it suits, the price, what you get and one promise. On a Mist section.
+
+**Markup** `<PricePicker groups={[{ name, options: [{ id, icon, name, from, price, per, time, text, cta, items, note }] }]} listLabel="What you get" />`, data in `src/data/pricing.json`.
+
+**Prices** the same as in the plan cards and the FAQ. An option without a public price says "Fixed quote".
+
+**The chosen row** is black, like the open tile of the step tabs. On hover the icon tile of another row turns black.
+
+**Behaviour** (`src/scripts/lib/price-picker.ts`) one option is open at a time. A link to `/pricing#<id>` opens that option. Below 1000px the details open right under the row, and the row keeps its place on the screen.
+
+**Tokens** `--price-picker-*`.
+
+**Accessibility** rows are buttons with `aria-pressed` and `aria-controls`; the details are a region named by their heading. The details follow their row in the page order, so the next Tab after a chosen row goes into them.
+""", grab(PP, r'<div class="price-picker".*?</div>\s*</div>\s*(?=</div>|</section>|<script)'), bg='var(--color-surface-muted)', script=PRICE_JS)
 
 comp('KeepList', 'Content', 160, """
 # Keep list

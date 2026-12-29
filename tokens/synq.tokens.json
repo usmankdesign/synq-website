@@ -6377,6 +6377,108 @@
    }
   }
  },
+ "price": {
+  "picker-active-bg": {
+   "$value": "{color.surface-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-inverse)",
+     "name": "--price-picker-active-bg"
+    }
+   }
+  },
+  "picker-active-color": {
+   "$value": "{color.text-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-inverse)",
+     "name": "--price-picker-active-color"
+    }
+   }
+  },
+  "picker-active-secondary": {
+   "$value": "{color.text-inverse-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-inverse-secondary)",
+     "name": "--price-picker-active-secondary"
+    }
+   }
+  },
+  "picker-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--price-picker-bg"
+    }
+   }
+  },
+  "picker-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--price-picker-color"
+    }
+   }
+  },
+  "picker-columns": {
+   "$value": "{grid.split-5-6}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--grid-split-5-6)",
+     "name": "--price-picker-columns"
+    }
+   }
+  },
+  "picker-gap": {
+   "$value": "{space.card-gap}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-card-gap)",
+     "name": "--price-picker-gap"
+    }
+   }
+  },
+  "picker-line": {
+   "$value": "{color.border-default}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-border-default)",
+     "name": "--price-picker-line"
+    }
+   }
+  },
+  "picker-note-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--price-picker-note-bg"
+    }
+   }
+  },
+  "picker-price-size": {
+   "$value": "{text.heading-3-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-3-size)",
+     "name": "--price-picker-price-size"
+    }
+   }
+  }
+ },
  "step": {
   "tabs-bg": {
    "$value": "{color.surface-raised}",
@@ -6589,12 +6691,12 @@
    }
   },
   "mark-icon-size": {
-   "$value": "{size.8}",
+   "$value": "{size.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-8)",
+     "css": "var(--size-12)",
      "name": "--check-mark-icon-size"
     }
    }

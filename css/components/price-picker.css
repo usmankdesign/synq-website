@@ -1,0 +1,34 @@
+/* Price picker: every service with its price on the left, the chosen one in full on the right. The markup is one flat list,
+   so the same order works as an accordion below 1000px: the details open right under the row you tap.
+   <div class="price-picker" style="--price-picker-rows:11"><h3 class="price-picker-group">Websites</h3>
+     <button class="price-option" aria-pressed="true" aria-controls="price-website">...</button><div class="price-panel is-active" id="price-website">...</div></div> */
+@layer components {
+.price-picker{display:grid;grid-template-columns:var(--price-picker-columns);grid-template-rows:repeat(var(--price-picker-rows),auto) minmax(0,1fr);column-gap:var(--price-picker-gap)}
+.price-picker-group{grid-column:1;margin:var(--space-24) 0 var(--space-12);font-weight:var(--font-weight-regular);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.price-picker-group:first-child{margin-top:0}
+.price-option{grid-column:1;display:flex;align-items:center;gap:var(--space-12-16);box-sizing:border-box;width:100%;margin:0 0 var(--space-8);padding:var(--space-12) var(--space-20) var(--space-12) var(--space-12);border:0;border-radius:var(--radius-16);background:var(--price-picker-bg);color:var(--price-picker-color);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);text-align:left;cursor:pointer;scroll-margin-top:var(--space-96);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
+.price-option-name{flex:1;font-weight:var(--font-weight-semibold)}
+.price-option-time{display:block;font-weight:var(--font-weight-regular);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary);transition:color var(--motion-base)}
+.price-option-price{flex:none;white-space:nowrap}
+.price-option[aria-pressed="true"]{background:var(--price-picker-active-bg);color:var(--price-picker-active-color)}
+.price-option[aria-pressed="true"] .price-option-time{color:var(--price-picker-active-secondary)}
+.price-option:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+@media (hover:hover){.price-option:not([aria-pressed="true"]):hover .icon-tile{background:var(--price-picker-active-bg);color:var(--price-picker-active-color)}}
+.price-panel{grid-column:2;grid-row:1/-1;display:none;align-self:start;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--price-picker-bg)}
+.price-panel.is-active{display:block}
+.price-panel-name{margin:0;font-weight:var(--font-weight-regular);font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.price-panel-text{margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.price-panel-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-8);margin:var(--space-24) 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.price-panel-price b{font-weight:var(--font-weight-regular);font-size:var(--price-picker-price-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing);color:var(--price-picker-color)}
+.price-panel .button{box-sizing:border-box;justify-content:center;width:100%}
+.price-panel-label{margin:var(--space-32) 0 var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.price-panel-items{margin:0;padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.price-panel-items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12);padding:var(--space-12) 0;border-top:var(--border-width-thin) solid var(--price-picker-line)}
+.price-panel-items b{display:block;font-weight:var(--font-weight-semibold)}
+.price-panel-items span span{color:var(--color-text-secondary)}
+.price-panel-note{margin:var(--space-12) 0 0;padding:var(--space-16) var(--space-20);border-radius:var(--radius-16);background:var(--price-picker-note-bg);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.price-panel-note b{display:block;font-weight:var(--font-weight-semibold);color:var(--price-picker-color)}
+@media (max-width:1000px){.price-picker{display:block}.price-panel{margin-bottom:var(--space-16)}}
+@media (max-width:360px){.price-option .icon-tile{display:none}.price-option{padding-left:var(--space-16)}}
+@media (prefers-reduced-motion:reduce){.price-option,.price-option-time{transition:none}}
+}
