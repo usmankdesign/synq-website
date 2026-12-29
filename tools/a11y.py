@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 site = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/..'
 AXE = open(ROOT + '/node_modules/axe-core/axe.min.js').read()
-PAGES = ['index', 'intro', 'contact', 'projects', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'process', 'about', 'privacy', 'terms']
+PAGES = ['index', 'intro', 'contact', 'projects', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
 WIDTHS = [1440, 390]
 # rule id -> selector substrings that are accepted, with the reason (see governance/exceptions.md)
 ALLOW = {

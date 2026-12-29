@@ -1,0 +1,90 @@
+---
+// Reviews: what clients say and the work behind it. Copy is in src/data/reviews-page.json, the reviews in src/data/reviews.json.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import QuoteCards from '../components/QuoteCards.astro';
+import ReviewColumns from '../components/ReviewColumns.astro';
+import LinkRows from '../components/LinkRows.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/reviews-page.json';
+import '../../css/pages/reviews.css';
+
+const URL = 'https://synq.design/reviews';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Client reviews | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Reviews', item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client reviews | Synq</title>
+<meta name="description" content="What founders, executives and marketing leads say about working with us: six client reviews, project results and the case studies they come from.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Client reviews | Synq">
+<meta property="og:description" content="What founders, executives and marketing leads say about working with us: six client reviews, project results and the case studies they come from.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Fragment>
+
+<PageHeader variant="center" labelledby="rv-h">
+<img class="reviews-clutch" src="img/logos/clutch.svg" alt="Clutch" width="140" height="40">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="rv-h" lines={data.hero.title} />
+<p class="page-header-lede reviews-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="#words" variant="primary">Read the reviews</Button><Button href="projects.html">See case studies</Button></Cluster>
+</PageHeader>
+
+<Section tone="muted" rounded id="words" labelledby="words-h">
+<SectionHead eyebrow={data.wall.eyebrow} title={data.wall.title} titleGrey={data.wall.titleGrey} lede={data.wall.lede} id="words-h" layout="split" />
+<QuoteCards cards={data.wall.cards} filters={data.wall.filters} />
+</Section>
+
+<Section tone="muted" space="continue" id="clutch" labelledby="clutch-h">
+<SectionHead eyebrow={data.clutch.eyebrow} title={data.clutch.title} titleGrey={data.clutch.titleGrey} lede={data.clutch.lede} id="clutch-h" layout="split" />
+<ReviewColumns columns={data.clutch.columns} rating={data.clutch.rating} ratingText={data.clutch.ratingText} />
+</Section>
+
+<Section id="work" labelledby="work-h">
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} id="work-h" />
+<LinkRows items={data.work.items} />
+<Cluster class="reviews-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
+</Section>
+
+<Section space="continue" id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard title={data.faq.contact.title} text={data.faq.contact.text} /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

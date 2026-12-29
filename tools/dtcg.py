@@ -22,7 +22,7 @@ for line in css.splitlines():
 
 def path(name):
     n = name[2:]
-    m = re.match(r'color-(gray|yellow|red|black|white)-(a?\d+)$', n)
+    m = re.match(r'color-(gray|yellow|red|orange|blue|pink|black|white)-(a?\d+)$', n)
     if m: return ['color', m.group(1), m.group(2)]
     for cat in ('font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'border-width', 'z'):
         if n.startswith(cat + '-'): return [cat, n[len(cat) + 1:]]

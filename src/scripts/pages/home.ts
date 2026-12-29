@@ -11,7 +11,7 @@
  *   proof    hero proof cards (#hcs)
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
-import { countUp } from '../lib/count-up';
+import { countUp } from '../lib/dom';
 
 const RM = reducedMotion();
 const fine = finePointer();

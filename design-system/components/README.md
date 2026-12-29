@@ -27,6 +27,13 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 | Process step | [process-step.md](process-step.md) | `<ProcessStep>` | `process-step.css` | `.process-steps`, `.process-step` | sticky drawing | Process |
 | Statement list | [statement-list.md](statement-list.md) | `<StatementList>` | `statement-list.css` | `.statement-list` | fills on scroll | Process |
 | Layer list | [layer-list.md](layer-list.md) | `<LayerList>` | `layer-list.css` | `.layer-list` | lit layer | Process |
+| Link cards | [link-cards.md](link-cards.md) | `<LinkCards>` | `link-cards.css` | `.link-cards`, `.link-card` | hover | Website design, Brand identity |
+| Result cards | [result-cards.md](result-cards.md) | `<ResultCards>` | `result-cards.css` | `.result-cards`, `.result-card` | `--rating`, count-up | Brand identity |
+| Plan cards | [plan-cards.md](plan-cards.md) | `<PlanCards>` | `plan-cards.css` | `.plan-cards`, `.plan` | `--two`, `--featured` | Website design, Brand identity |
+| Keep list | [keep-list.md](keep-list.md) | `<KeepList>` | `keep-list.css` | `.keep-list` | four tints in turn | Brand identity |
+| Step tabs | [step-tabs.md](step-tabs.md) | `<StepTabs>` | `step-tabs.css` | `.step-tabs`, `.step-tab`, `.step-panel` | `.is-done`, `.is-active` | Brand identity |
+| Decision table | [decision-table.md](decision-table.md) | `<DecisionTable>` | `decision-table.css` | `.decision-table` | hover, stacked | Brand identity |
+| Schedule | [schedule.md](schedule.md) | `<Schedule>` | `schedule.css` | `.schedule` | plan switch, open card | Website design |
 | CTA | [cta.md](cta.md) | `<Cta>` | `cta.css` | `.cta` | parallax `#ctaimg` | Home, Work, case study |
 | Footer | [footer.md](footer.md) | `<SiteFooter>` | `footer.css` | `footer`, `.location-card` | live clocks, `data-svc` | all |
 

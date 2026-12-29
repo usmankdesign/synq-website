@@ -7,5 +7,5 @@ interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: st
 const { eyebrow, title, titleGrey, lede, id, layout, level = 'h2', inverse = false, gap = 'default' } = Astro.props;
 const H = level;
 ---
-{eyebrow && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}
-<div class={['section-head', layout && `section-head--${layout}`, inverse && 'section-head--inverse', gap === 'lg' && 'section-head--gap-lg'].filter(Boolean).join(' ')}><H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{lede && <p>{lede}</p>}<slot /></div>
+{eyebrow && layout !== 'center' && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}
+<div class={['section-head', layout && `section-head--${layout}`, inverse && 'section-head--inverse', gap === 'lg' && 'section-head--gap-lg'].filter(Boolean).join(' ')}>{eyebrow && layout === 'center' && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}<H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{lede && <p>{lede}</p>}<slot /></div>

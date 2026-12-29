@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "How Synq works. Timings, price and what the client gets match src/data/faq.json; results match src/data/case-studies.json. Sections and subjects follow another studio's process page (Usman, 2026-12-28); the wording and the drawings are our own.",
   "hero": {
     "eyebrow": "Our AI process",
@@ -32,7 +32,7 @@
       },
       {
         "lead": "Small changes, seen early.",
-        "text": "You follow the work on a preview link and get an update every Friday. Nothing big lands at the end as a surprise."
+        "text": "You see the work as it takes shape and get an update every Friday. Nothing big lands at the end as a surprise."
       },
       {
         "lead": "Done means your team can run it.",
@@ -92,18 +92,18 @@
         "id": "build",
         "when": "Weeks 2 to 5",
         "name": "Build in small, checked changes",
-        "text": "Pages go up on a private preview link as they are built. Each change is small enough to review properly, and every Friday you see what moved.",
+        "text": "Pages or screens are built in small steps, on the platform that suits your team. Each step is small enough to review properly, and every Friday you see what moved.",
         "ai": "Writes code from the approved system and takes care of the repetitive parts.",
         "people": "Review every change before it joins the site.",
         "get": [
           "Preview link",
           "Friday update",
-          "Your own repository"
+          "Webflow, Framer or code"
         ],
         "art": "Three changes branch off one line. Each is checked, then fills in its part of a page on the preview link, until the page is live.",
         "link": {
-          "href": "services.html#astro-development",
-          "label": "Astro development"
+          "href": "services/website-design.html",
+          "label": "Website design"
         }
       },
       {
@@ -124,7 +124,7 @@
         "id": "improve",
         "when": "After launch",
         "name": "Hand over a site your team can run",
-        "text": "The code, the design system and the docs are yours. Your team can change pages and content with AI, and if you want us to stay, we work as your partner month to month.",
+        "text": "The site, the design files and the notes are yours. Your team can change pages and content without us, and if you want us to stay, we work as your partner month to month.",
         "ai": "Drafts the changes your team asks for, on your design system, and watches the numbers.",
         "people": "Your team decides and approves. We help with what comes next, for as long as you need us.",
         "get": [
@@ -228,7 +228,7 @@
       {
         "id": "time",
         "q": "How much of our time does it take?",
-        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the preview link every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
+        "a": "<p>One person who can make decisions is enough. They join the first call, choose the direction in week one and look at the progress every Friday. Everything else is written down, so your team can answer when it suits them.</p>"
       },
       {
         "id": "direction",
@@ -253,7 +253,7 @@
       {
         "id": "after",
         "q": "What happens after launch?",
-        "a": "<p>The code, the Figma files, the design system and the docs are yours, and your team can make changes with AI. If you want us to stay, the Partner engagement is $14,000 per month, runs month to month and can stop at any time.</p>"
+        "a": "<p>The website, the Figma files, the design system and the notes are yours, and your team can make changes without us. If you want us to stay, an ongoing partnership is $5,500 per month, runs month to month and can stop at any time.</p>"
       }
     ]
   },
@@ -267,10 +267,10 @@
         "href": "services.html#ai-workflows"
       },
       {
-        "icon": "code",
-        "name": "Astro development",
-        "text": "A site in code that you own and your team can change with AI.",
-        "href": "services.html#astro-development"
+        "icon": "layout-page",
+        "name": "Website design",
+        "text": "Websites that make complex tech products easy to understand and trust.",
+        "href": "services/website-design.html"
       },
       {
         "icon": "wrench",

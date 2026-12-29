@@ -2,6 +2,27 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.40.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| New Reviews page | Usman approved the draft, 2026-12-29 | New page |
+| Service pages moved to `/services/<name>` | Usman, 2026-12-29 | Addresses only; the pages look the same |
+| "Our founder's projects" and "HR tech" are gone; the Clutch line reads "from client reviews" | Usman, 2026-12-29 | Footer on every page, homepage, About, Contact, Services, both service pages, Workwize card |
+| The footer's Clutch rating opens the Reviews page | It is the page about them | None |
+| Client logos in black on the review wall, not as an icon with the name | Usman, 2026-12-29 | Reviews |
+
+## 9.39.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Two new pages, Website design and Brand identity | Usman approved both drafts, 2026-12-29 | New pages |
+| Prices, "Ongoing partnership", wording for any platform | Usman, 2026-12-29 | Homepage, FAQ, Process, Webflow to Astro |
+| Lighter yellow on full yellow pills | Usman, 2026-12-29 | Every page with a yellow tag or badge |
+| ASCA and Spintr out of the logo strip | They are not clients (Usman, 2026-12-29) | Every page with the strip |
+| Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
+| A link to the service page in two rows on Services | The pages need to be found from there | Services |
+| "What you keep" chips have no border and use the extended palette | Usman, 2026-12-29: colored like the reference, in very light tints | Brand identity |
+| Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
+
 ## 9.34.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -315,4 +336,4 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 
 ## Placeholder content
-No placeholder names, reviews or addresses remain. Still to confirm with Usman: the full review from Wemade, and Compound's stage, size and dates.
+No placeholder names, reviews or addresses remain. Still to confirm with Usman: Compound's stage, size and dates.

@@ -16,11 +16,11 @@ Then add it to `src/data/search-map.json` with one primary topic. Two pages neve
 
 ## Page types
 
-URLs are flat, lowercase and hyphenated, because the build, sitemap and artifact copy work on flat files. The prefix groups them in reports. A published URL doesn't change; if it must, add a 301 in `public/_redirects`.
+URLs are lowercase and hyphenated. Service pages live in `src/pages/services/` and open at `/services/<service>` (Usman, 2026-12-29), case studies in `src/pages/projects/` at `/projects/<company>`; every other page is flat. The folder or prefix groups them in reports. A published URL doesn't change; if it must, add a 301 in `public/_redirects`.
 
 | Type | URL | Opens with | Must contain | JSON-LD | Leads to |
 |---|---|---|---|---|---|
-| Service | `/<service>` | what it is, for whom, price or range, time | scope, what's not included, process, proof, honest "not a fit if" | Service, BreadcrumbList | Book a call |
+| Service | `/services/<service>` | what it is, for whom, price or range, time | scope, what's not included, process, proof, honest "not a fit if" | Service, BreadcrumbList | Book a call |
 | Case study | `/projects/<company>` | the client, the problem, the reported result with its timeframe | what we made, decisions and why, real images | Article, BreadcrumbList | the matching service |
 | Guide | `/guide-<topic>` | the direct answer in 2 or 3 sentences | first-hand numbers or examples, sources, author, date | Article, BreadcrumbList | the matching service |
 | Comparison | `/<a>-vs-<b>` | who should choose which | one table, cases where we are the wrong choice | Article, BreadcrumbList | the matching service |
@@ -32,7 +32,7 @@ A service gets its own page when it has its own buyer question, real proof and s
 
 `design-system/content.md` sets the voice. On top of it:
 
-- Answer first, then explain. Each section should make sense when quoted alone, with the subject named ("A Synq Website Build starts at $24,000"), but don't chop the text up for machines.
+- Answer first, then explain. Each section should make sense when quoted alone, with the subject named ("A Synq Website Build starts at $4,500"), but don't chop the text up for machines.
 - Every number has a source, a date or "as reported by the client". No invented results, quotes, logos or authors. Unknown means left out, not a placeholder on a live page.
 - Say what we would tell a friend, including when not to hire us.
 - US spelling.

@@ -1,0 +1,20 @@
+/* Review columns: our review cards (review-strip.css) with stars in place of the tags, in three columns that move slowly up and down inside a faded window.
+   For a Mist section. Hover, an open review (.is-open) or the Pause button (.is-paused) stops them.
+   <div class="review-columns"><div class="review-columns-head">rating, pause button</div>
+     <div class="review-columns-view"><div class="review-columns-track"><article class="review-card card card--raised">person, quote, Read more, stars</article>...</div>...</div></div>
+   Two columns below 1000px, one below 620px. */
+@layer components {
+.review-columns-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin-bottom:var(--space-16-24)}
+.review-columns-rating{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-4) var(--space-12);margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.review-columns-rating b{color:var(--color-text-primary);font-weight:var(--font-weight-semibold)}
+.review-columns-view{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--review-columns-gap);align-items:start;height:var(--review-columns-height);overflow:hidden;-webkit-mask:var(--effect-mask-edge-fade-y);mask:var(--effect-mask-edge-fade-y)}
+.review-columns-track{min-width:0;animation:review-columns-move var(--review-columns-duration) linear infinite}
+.review-columns-track:nth-child(2){animation-direction:reverse;animation-duration:var(--review-columns-duration-slow)}
+.review-columns-view:hover .review-columns-track,.review-columns:is(.is-paused,.is-open) .review-columns-track{animation-play-state:paused}
+.review-columns.is-paused .review-columns-pause{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.review-columns .review-card{width:auto;margin-bottom:var(--review-columns-gap)}
+@keyframes review-columns-move{to{transform:translateY(-50%)}}
+@media (max-width:1000px){.review-columns-view{grid-template-columns:var(--grid-cols-2)}.review-columns-track:nth-child(3){display:none}}
+@media (max-width:620px){.review-columns-view{grid-template-columns:var(--grid-cols-1)}.review-columns-track:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.review-columns-track{animation:none}.review-columns-view{height:auto;-webkit-mask:none;mask:none}.review-columns .review-card[aria-hidden],.review-columns-pause{display:none}}
+}

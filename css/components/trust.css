@@ -3,17 +3,15 @@
 .trust .trust-label{flex:none;display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .trust .trust-label i{width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--ring-halo)}
 .trust-marquee{flex:1;overflow:hidden;-webkit-mask:var(--effect-mask-edge-fade);mask:var(--effect-mask-edge-fade)}
-.trust-marquee ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:mq var(--motion-loop-marquee) linear infinite}
+.trust-marquee ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:mq var(--motion-loop-marquee-slow) linear infinite}
 .trust-marquee:hover ul{animation-play-state:paused}
 .trust-marquee li{flex:none;padding:0 var(--space-24-32);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-tertiary);white-space:nowrap;transition:color var(--motion-base)}
 .trust-marquee li{display:flex;align-items:center;height:var(--size-32)}
 .trust-marquee .trust-logo{display:block;height:var(--size-24);width:auto;filter:brightness(0);opacity:var(--opacity-0p4);transition:opacity var(--motion-base)}
 .trust-marquee li:hover .trust-logo{opacity:var(--opacity-1)}
 .trust-marquee .trust-logo[src*="compound"]{height:var(--size-32)}
-.trust-marquee .trust-logo[src*="spintr"]{height:var(--size-16)}
 .trust-marquee .trust-logo[src*="workwize"]{height:var(--size-24)}
 .trust-marquee .trust-logo[src*="aipenguin"]{height:var(--size-24)}
-.trust-marquee .trust-logo[src*="asca"]{height:var(--size-24)}
 .trust-marquee .trust-logo[src*="89transfers"]{height:var(--size-24)}
 .trust-marquee .trust-wordmark{font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-tertiary)}
 .trust-marquee li:hover,.trust-marquee li:hover .trust-wordmark{color:var(--color-text-primary)}
