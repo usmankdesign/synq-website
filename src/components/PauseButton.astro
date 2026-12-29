@@ -1,0 +1,7 @@
+---
+// PauseButton: the round pause and play button of moving pictures (WCAG 2.2.2). It sits in the lower right corner of its parent, which is
+// positioned and run by src/scripts/lib/ambient.ts. The styles are the motion clip's. See design-system/components/motion-clip.md.
+import Icon from './Icon.astro';
+import '../../css/components/motion-clip.css';
+---
+<button class="motion-clip-button" type="button" aria-label="Pause the moving pictures" hidden><span class="motion-clip-pause"><Icon name="pause" /></span><span class="motion-clip-play"><Icon name="play-solid" /></span></button>

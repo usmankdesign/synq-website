@@ -1,0 +1,10 @@
+/* Point list: short points in four columns (two below 1000px, one below 620px), without cards. Number, name, text.
+   <ol class="point-list"><li><span class="point-list-number">01</span><h3>Name</h3><p>Text</p></li></ol> */
+@layer components {
+.point-list{display:grid;grid-template-columns:var(--point-list-columns);gap:var(--point-list-gap);margin:0;padding:0;list-style:none}
+.point-list-number{display:block;margin-bottom:var(--space-24-40);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.point-list h3{margin:0 0 var(--space-title-gap);font-size:var(--point-list-name-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.point-list p{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+@media (max-width:1000px){.point-list{grid-template-columns:var(--grid-cols-2);row-gap:var(--space-32-48)}}
+@media (max-width:620px){.point-list{grid-template-columns:var(--grid-cols-1)}.point-list-number{margin-bottom:var(--space-title-gap)}}
+}

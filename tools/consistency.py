@@ -27,6 +27,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
+    ('siblings', 'face-wall-column', 'the columns of the face wall start at different heights, like tiles in motion'),
     ('titles', '"Launch Sprint"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Website Build"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Ongoing partnership"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
@@ -40,7 +41,6 @@ ON_PURPOSE = [
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
     ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),
-    ('siblings', '.sync-track', 'the joined bar has square inner corners by design'),
     ('siblings', '.prose', 'long-form text: the first heading has no space above it'),
 ]
 

@@ -8,6 +8,6 @@
 .statement-number{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 .statement-text{margin:0;font-size:var(--statement-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-secondary);text-wrap:pretty}
 .statement-lead{font-weight:inherit;color:var(--color-text-primary)}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.statement-text,.statement-lead{animation:statement-fill linear both;animation-timeline:view();animation-range:entry 100% cover 45%}.statement-lead{--statement-to:var(--color-text-primary)}}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.statement-text,.statement-lead{animation-name:statement-fill;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry 100% cover 45%}.statement-lead{--statement-to:var(--color-text-primary)}}}
 @keyframes statement-fill{from{color:var(--statement-from)}to{color:var(--statement-to,var(--color-text-secondary))}}
 }

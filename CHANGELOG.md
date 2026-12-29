@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.41.0 · 2026-12-29
+A new About page and a new home heading.
+- Homepage: the heading is "Design, build and growth, all in sync." The share picture says the same. Between 1001 and 1200px it is heading-1 size, so it stays on two lines.
+- About, redone: a collage of the team and client work (`<Collage>`), the name as a moving picture (`<SyncWave>`), where we work (`<LocationMap>`, `<LocationTitle>`), four principles (`<PointList>`), working with AI (`<FaceWall>`), working together, the team as a list (`<TeamList>`), reviews and related pages. The founder section and `<SyncTrack>` are gone.
+- Three new client reviews on every page that shows reviews: WOD, KLUW and heyMia. Aliando joins the logo strip.
+- Team portraits stand on light gray, also on the homepage.
+- Process: the scroll fill of "What we believe" works in the built site again; the build had folded its timeline away.
+- The review wall never drops the end of a review that closes with "!" or "?"; the build fails if a word is missing.
+- Lighter loading: later collage pictures load just before their turn, the row of city pictures on the first press, and the drawings' scripts when they come close to the screen. Module preloading is off, so no page carries its helper.
+- 9.40.0 and 9.40.1 are recorded as approved baselines.
+
 ## 9.40.1 · 2026-12-29
 - Contact form emails read well to the client too, who sees them on a reply: the subject is "Your project inquiry to Synq: name" for a finished form and "Getting started with Synq: name" for one stopped after step 1. Row labels and the note are worded for both readers.
 

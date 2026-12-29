@@ -48,4 +48,4 @@ A new page starts from [`templates/page.astro`](templates/page.astro); see "Buil
 
 ## Rules
 
-The approved design (17–24 December 2026, "Design that turns attention into revenue.") is final. Every change goes through the design system: tokens in `css/tokens.css`, components in `src/components/` and `css/components/`, documented in `design-system/`. Details in [CLAUDE.md](CLAUDE.md).
+The approved design (17–24 December 2026, headline now "Design, build and growth, all in sync.") is final. Every change goes through the design system: tokens in `css/tokens.css`, components in `src/components/` and `css/components/`, documented in `design-system/`. Details in [CLAUDE.md](CLAUDE.md).

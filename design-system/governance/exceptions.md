@@ -2,6 +2,17 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.41.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| New home heading, share picture and the end of the text beside the heading | Usman, 2026-12-29: the old heading was another studio's | Homepage hero |
+| Home heading one size smaller between 1001 and 1200px | It broke into four lines there | Homepage hero at 1024 |
+| About page redone, without a founder section | Usman, 2026-12-29 | About |
+| Reviews from WOD, KLUW and heyMia; Aliando in the logo strip | Usman's files, 2026-12-29 | Every page with the review strip or the logo strip, Reviews |
+| Team portraits on light gray | Usman, 2026-12-29 | Homepage team row, About |
+| Columns of the face wall start at different heights | They read as tiles in motion | About |
+| Collage tiles on phones ask for pictures at 2.5 pixels per CSS pixel instead of 3 | They change every 2.4 seconds, and the page stays within its budget | None visible |
+
 ## 9.40.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

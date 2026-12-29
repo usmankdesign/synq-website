@@ -1,0 +1,39 @@
+/* Location: dot maps with a marked city, and a title with a picture in the line.
+   Maps: .location-maps > .location-stage > .location-map--us, .location-map--pk (svg dots, canvas rings, .location-label beside the city).
+   Title: .location-photo is a button: .location-face shows one picture at a time, .location-fan (3) stand behind it and spread on hover;
+   .is-open on .location-head opens .location-shots, the row of all pictures. */
+@layer components {
+.location-maps{position:relative}
+.location-stage{display:flex;align-items:center;justify-content:center;column-gap:var(--location-map-gap)}
+.location-map{position:relative;aspect-ratio:var(--location-ratio)}
+.location-map--us{width:var(--location-map-us)}
+.location-map--pk{width:var(--location-map-pk)}
+.location-map svg{display:block;width:100%;height:100%;overflow:visible}
+.location-map path{fill:none;stroke:var(--location-dot);stroke-width:.46;stroke-linecap:round}
+.location-map .location-city{stroke:var(--location-dot-city);stroke-width:.62}
+.location-map canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--location-dot-city);pointer-events:none}
+.location-label{position:absolute;left:var(--location-x);top:var(--location-y);transform:translateY(-50%);display:grid;padding-left:var(--space-12);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);white-space:nowrap}
+.location-label b{font-weight:var(--font-weight-semibold)}
+.location-label span{color:var(--color-text-secondary)}
+.location-photo{all:unset;position:relative;z-index:1;display:inline-block;width:var(--location-photo-width);height:var(--location-photo-height);margin-inline:var(--location-photo-gap);vertical-align:var(--location-photo-drop);cursor:pointer}
+.location-photo:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2);border-radius:var(--location-photo-radius)}
+.location-photo i{position:absolute;inset:0;overflow:hidden;border-radius:var(--location-photo-radius);background:var(--color-surface-placeholder)}
+.location-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.location-face img{opacity:var(--opacity-0);transition:opacity var(--motion-slow)}
+.location-face .is-on{opacity:var(--opacity-1)}
+.location-fan{transition:transform var(--motion-moderate) var(--motion-ease)}
+.location-fan:nth-of-type(1){--location-turn:-8deg;--location-move:-7%}
+.location-fan:nth-of-type(2){--location-turn:0deg;--location-move:0%}
+.location-fan:nth-of-type(3){--location-turn:8deg;--location-move:7%}
+@media (hover:hover){.location-photo:hover .location-fan{transform:translate(var(--location-move),-22%) rotate(var(--location-turn))}}
+.location-shots{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--motion-slow) var(--motion-ease)}
+.location-shots[hidden]{display:none}
+.location-shots ul{display:flex;gap:var(--space-card-gap);min-height:0;margin:0;padding:0;list-style:none;overflow:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-slow)}
+.location-shots li{flex:1 1 0;min-width:0}
+.location-shots img{display:block;width:100%;height:var(--location-shot-height);margin-top:var(--space-content-gap);object-fit:cover;border-radius:var(--radius-surface)}
+.location-head.is-open .location-shots{grid-template-rows:1fr}
+.location-head.is-open .location-shots ul{opacity:var(--opacity-1)}
+@media (max-width:760px){.location-stage{flex-direction:column;gap:var(--space-24-40)}.location-map--us{width:var(--location-map-us-sm)}.location-map--pk{width:var(--location-map-pk-sm)}.location-label{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}.location-shots ul{flex-wrap:wrap}.location-shots li{flex:1 1 40%}.location-shots li:nth-child(n+3) img{margin-top:0}}
+@media (max-width:360px){.location-map--us,.location-map--pk{width:var(--location-map-xs)}}
+@media (prefers-reduced-motion:reduce){.location-face img,.location-fan,.location-shots,.location-shots ul{transition:none}}
+}

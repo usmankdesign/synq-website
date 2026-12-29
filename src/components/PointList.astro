@@ -1,0 +1,7 @@
+---
+// PointList: a few short points side by side, each a number, a name and one or two sentences. No cards. See design-system/components/point-list.md.
+import '../../css/components/point-list.css';
+interface Props { items: { name: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ol class="point-list">{items.map((p, i) => <li><span class="point-list-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{p.name}</h3><p>{p.text}</p></li>)}</ol>

@@ -160,5 +160,5 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'never', assets: 'assets' },   // bundled files in /assets (the artifact host reserves _ names)
   devToolbar: { enabled: false },
   integrations: [synq()],
-  vite: { server: { fs: { allow: ['.'] } } },
+  vite: { server: { fs: { allow: ['.'] } }, build: { modulePreload: false } },
 });
