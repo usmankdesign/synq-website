@@ -1,24 +1,18 @@
 ---
 // FaceWall: the people of the team in a loose grid of nine columns around a centered text (the slot). See design-system/components/face-wall.md.
 // While the page scrolls, the portraits fly in from the front, out of focus, and land in their places; then the page moves on.
-// people: up to five, from src/data/team.json. The empty tiles are decoration.
+// people: five, from src/data/team.json. Portraits never stand next to or above each other: an empty tile is always between them.
 import '../../css/components/face-wall.css';
 interface Props { people: { name: string; image: string }[]; label: string }
 const { people, label } = Astro.props;
-// per column: how far it hangs down (in tiles) and its tiles. A number is a person, '-' an empty tile, 'sN' person N on small screens only. A person
-// may stand in several tiles: only the first is read out. Small screens show the five columns marked true, two portraits each.
-type Tile = number | '-' | `s${number}`;
-const columns: [number, boolean, Tile[]][] = [[.45, true, ['-', 1, 4]], [0, false, ['-', 0, '-', '-']], [.35, true, [3, '-', 's2']], [0, false, [2]], [.15, true, [0, 's1']], [0, false, [1]], [.6, true, [4, '-', 's3']], [.1, false, ['-', 3, '-', '-']], [.3, true, ['-', 2, 0]]];
-const seen = new Set<number>();
-const main = new Set(columns.flatMap(([, wide, tiles]) => wide ? [tiles.find(t => typeof t === 'number') as number] : []));
-const tilesOf = (tiles: Tile[], wide: boolean) => tiles.map(t => {
-  if (t === '-') return null;
-  const n = typeof t === 'number' ? t : Number(t.slice(1)), named = wide && main.has(n) && !seen.has(n) && typeof t === 'number';
-  if (named) seen.add(n);
-  return { person: people[n]!, named, small: typeof t !== 'number' };
-});
+// per column: how far it hangs down (in tiles) and its tiles; a number is a person, a dash an empty tile. A person may appear twice; the second time is decoration.
+type Column = [number, (number | '-')[]];
+const wide: Column[] = [[.45, ['-', 1, '-']], [0, [4, '-', '-', '-']], [.35, ['-', 3]], [0, [2]], [.15, ['-']], [0, [0]], [.6, ['-', 1]], [.1, [3, '-', '-', '-']], [.3, ['-', 4, '-']]];
+const small: Column[] = [[0, [1, '-', 3]], [0, ['-', 4, '-']], [0, [0, '-', 1]], [0, ['-', 2, '-']], [0, [3, '-', 4]]];
+const grid = (columns: Column[]) => { const seen = new Set<number>(); return columns.map(([hang, tiles]) => ({ hang, tiles: tiles.map(t => { if (t === '-') return null; const first = !seen.has(t); seen.add(t); return { src: people[t]!.image, alt: first ? people[t]!.name : '' }; }) })); };
+const grids = [{ name: 'wide', columns: grid(wide) }, { name: 'small', columns: grid(small) }];
 ---
 <div class="face-wall"><div class="face-wall-stage"><div class="container"><div class="face-wall-frame">
-<ul class="face-wall-grid" aria-label={label}>{columns.map(([hang, wide, tiles], c) => <li class:list={['face-wall-column', !wide && 'face-wall-column--extra']} style={`--face-hang:${hang}`} aria-hidden={wide ? undefined : 'true'}>{tilesOf(tiles, wide).map((t, r) => t ? <img class:list={['face-wall-face', t.small && 'face-wall-face--small']} src={t.person.image} alt={t.named ? t.person.name : ''} loading="lazy" style={`--face-x:${c - 4};--face-y:${(r + hang - 2.2).toFixed(2)}`}> : <span class="face-wall-empty"></span>)}</li>)}</ul>
+{grids.map(({ name, columns }) => <div class={`face-wall-grid face-wall-grid--${name}`} role="group" aria-label={label}>{columns.map(({ hang, tiles }, c) => <div class="face-wall-column" style={`--face-hang:${hang}`}>{tiles.map((t, r) => t ? <img class="face-wall-face" src={t.src} alt={t.alt} loading="lazy" style={`--face-x:${c - (columns.length - 1) / 2};--face-y:${(r + hang - 2.2).toFixed(2)}`}> : <span class="face-wall-empty"></span>)}</div>)}</div>)}
 <div class="face-wall-text"><slot /></div>
 </div></div></div></div>

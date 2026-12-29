@@ -22,7 +22,7 @@ import LocationTitle from '../components/LocationTitle.astro';
 import FaceWall from '../components/FaceWall.astro';
 import PointList from '../components/PointList.astro';
 import StatList from '../components/StatList.astro';
-import TeamReel from '../components/TeamReel.astro';
+import TeamList from '../components/TeamList.astro';
 import RowList from '../components/RowList.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
@@ -110,17 +110,17 @@ const ld = {
 
 <Section id="together" labelledby="together-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack><img class="about-together-photo" src={data.together.photo.src} alt={data.together.photo.alt} loading="lazy"></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack></Fragment>
 <RowList items={data.together.items} numbered />
 </AsideSplit>
 </Section>
 
-<Section tone="inverse" id="team" labelledby="team-h" container={false}>
-<div class="container"><SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" inverse /></div>
-<TeamReel />
+<Section space="continue" id="team" labelledby="team-h">
+<SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" />
+<TeamList />
 </Section>
 
-<Section id="reviews" labelledby="reviews-h">
+<Section space="continue" id="reviews" labelledby="reviews-h">
 <SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
 <ReviewStrip />
 </Section>

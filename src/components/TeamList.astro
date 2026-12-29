@@ -1,0 +1,6 @@
+---
+// TeamList: the team as a list, one person per row: portrait, name, title and two labels. See design-system/components/team-list.md. Data: src/data/team.json.
+import data from '../data/team.json';
+import '../../css/components/team-list.css';
+---
+<ul class="team-list">{data.members.map(m => <li class="team-list-row"><img class="team-list-photo" src={m.image} alt="" loading="lazy"><h3 class="team-list-name">{m.name}</h3><p class="team-list-role">{m.role}</p><ul class="tag-list" aria-label={`About ${m.name}`}>{m.tags.map(t => <li class="tag tag--muted">{t}</li>)}</ul></li>)}</ul>

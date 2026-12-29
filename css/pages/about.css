@@ -7,7 +7,6 @@
 .about-ai-human p{margin:0}
 .about-ai-after{margin-top:var(--space-content-gap)}
 .about-ai-cards{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap)}
-.about-together-photo{display:block;width:100%;aspect-ratio:4/3;margin-top:var(--space-24-40);object-fit:cover;border-radius:var(--card-radius)}
 .about-more{margin-top:var(--space-content-gap)}
 @media (max-width:1000px){.about-ai-cards{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:620px){.about-ai-cards{grid-template-columns:var(--grid-cols-1)}}
