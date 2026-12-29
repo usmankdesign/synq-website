@@ -90,3 +90,5 @@ Headers in `public/_headers`: a Content Security Policy (self, plus cal.com for 
 | Accessibility, WCAG 2.2 AA (axe plus keyboard focus) | `a11y.py` |
 | Responsive sweep, 280–1920px | `sweep.py` |
 | Page weight and lab Core Web Vitals within budget | `perf.py`, `budget.json` |
+
+The build (`astro.config.mjs`) leaves out of the CSS every token that no built page uses, and names each stylesheet by its final content. `css/tokens.css` keeps the complete scales; a token comes back into the build as soon as a rule reads it.

@@ -13,6 +13,7 @@ Two service pages: `/website-design` and `/brand-identity`.
 - Full yellow pills are a lighter yellow. The logo strip loops without a gap.
 - The extended palette (orange, blue and pink, 12 steps each) for the timeline and the "What you keep" chips.
 - The AI Penguin pages picture no longer shows an agency credit in its footer.
+- Lighter pages: the build leaves out the design tokens no page uses (the scales stay complete in the source), and the count-up script is part of the shared helpers.
 - 9.38.2 and 9.38.3 are recorded as approved baselines.
 
 ## 9.38.3 · 2026-12-29

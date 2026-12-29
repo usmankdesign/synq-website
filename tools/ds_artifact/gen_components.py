@@ -343,7 +343,7 @@ What clients got, one large figure per card, three in a row on a white section. 
 
 **Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
 
-**Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/count-up.ts`); not with reduced motion.
+**Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/dom.ts`); not with reduced motion.
 
 **Facts** only figures that the case study also gives. Two columns below 1000px, one below 620px.
 
@@ -456,7 +456,7 @@ Up to three figures as raised cards on a black section: a pill with an icon, the
 
 **Markup** `<StatCards items={[{ label, icon, to, prefix?, suffix?, text }]} />` inside a black section. `icon` is a name in `src/icons/service`. `text` finishes the sentence the number starts and stays within two lines. Real figures only. On a white section use `<StatList>` or `<Card>`.
 
-**Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/count-up.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
+**Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/dom.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
 
 **Tokens** `--stat-card-bg`, `--stat-card-gap`, `--stat-card-text-width`, `--stat-card-value-size`.
 """, grab(I, r'<ul class="stat-cards.*?</ul>').replace(' reveal', ''), bg='var(--color-surface-inverse)')
