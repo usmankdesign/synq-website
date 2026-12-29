@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
+import Filter from '../components/Filter.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import projects from '../data/projects.json';
@@ -57,7 +58,7 @@ const ld = {
 <p class="eyebrow">Case studies</p>
 <PageTitle id="wh-h" lines={['Our work for AI', 'and tech startups.']} />
 <p class="sub page-header-lede">Design, engineering and growth for founders from seed to Series B. These are the projects we can talk about.</p>
-<div class="flt" role="group" aria-label="Filter projects">{filters.map(f => <button type="button" data-f={f.id} aria-pressed={String(f.id === 'all')}>{f.label}<span>{f.count}</span></button>)}</div>
+<Filter label="Filter projects" options={filters} />
 </PageHeader>
 <section class="wg" aria-label="Projects"><div class="container">
 <ul class="project-list" id="wl">{projects.map(p => <ProjectCard project={p} />)}</ul>

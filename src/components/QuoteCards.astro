@@ -1,0 +1,30 @@
+---
+// QuoteCards: a wall of client reviews with a filter. See design-system/components/quote-cards.md.
+// Data: reviews from src/data/reviews.json (never reword one). opening: how many sentences show first; the rest opens with "Read full review".
+// The client's full logo stands on top in our black (white on hover); the person is written as on the review card (review-strip.css).
+// figures: numbers from the client's case study, shown on hover and focus, and always on touch screens. href: the case study.
+import data from '../data/reviews.json';
+import Avatar from './Avatar.astro';
+import Filter from './Filter.astro';
+import Icon from './Icon.astro';
+import '../../css/components/review-strip.css';
+import '../../css/components/quote-cards.css';
+interface CardData { id: string; opening: number; href?: string; figures?: string[][]; kinds: string[] }
+interface Props { cards: CardData[]; filters: string[][] }
+const { cards, filters } = Astro.props;
+const items = cards.map(c => {
+  const r = data.reviews.find(x => x.id === c.id)!;
+  const s = r.quote.match(/[^.]+\.\s*/g)!;
+  return { ...c, r, first: s.slice(0, c.opening).join('').trim(), rest: s.slice(c.opening).join('').trim() };
+});
+const options = [{ id: 'all', label: 'All', count: cards.length }, ...filters.map(([id, label]) => ({ id: id!, label: label!, count: cards.filter(c => c.kinds.includes(id!)).length }))];
+---
+<div class="quote-wall"><Filter label="Filter reviews" options={options} />
+<ul class="quote-cards">{items.map(({ r, first, rest, href, figures, kinds }) => <li data-c={kinds.join(' ')}><article class="quote-card" aria-label={`Review by ${r.name}, ${r.company}`}>
+<div class="quote-card-top"><img class="quote-card-logo" src={r.logo.src} alt={r.company} width={r.logo.width} height={r.logo.height}>{href && <a class="quote-card-arrow" href={href} aria-label={`Read the ${r.company} case study`}><Icon name="arrow-right" /></a>}</div>
+<blockquote class="quote-card-quote">“{first}<span class="quote-card-rest" id={`rest-${r.id}`} hidden={rest ? true : undefined}>{rest && ` ${rest}`}</span>”</blockquote>
+{rest && <button class="quote-card-more link" type="button" aria-expanded="false" aria-controls={`rest-${r.id}`}><span data-label>Read full review</span><span class="sr-only"> by {r.name}</span></button>}
+{figures && <dl class="quote-card-figures">{figures.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>}
+<div class="review-card-person quote-card-person"><Avatar initials={r.initials} photo={r.photo} /><div><b class="review-card-name">{r.name}</b><small class="review-card-role">{r.role}</small></div></div>
+</article></li>)}</ul><p class="sr-only" aria-live="polite" data-live></p></div>
+<script>import { quoteWall } from '../scripts/lib/quote-wall'; document.querySelectorAll<HTMLElement>('.quote-wall').forEach(quoteWall);</script>

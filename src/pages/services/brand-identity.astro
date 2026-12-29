@@ -1,35 +1,35 @@
 ---
 // Brand identity: the service page. All copy is in src/data/brand-identity.json.
-import Page from '../layouts/Page.astro';
-import PageHeader from '../components/PageHeader.astro';
-import PageTitle from '../components/PageTitle.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import Section from '../components/Section.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Stack from '../components/Stack.astro';
-import Cluster from '../components/Cluster.astro';
-import AsideSplit from '../components/AsideSplit.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import TextLink from '../components/TextLink.astro';
-import IconTile from '../components/IconTile.astro';
-import TrustStrip from '../components/TrustStrip.astro';
-import StepTabs from '../components/StepTabs.astro';
-import DecisionTable from '../components/DecisionTable.astro';
-import ResultCards from '../components/ResultCards.astro';
-import PlanCards from '../components/PlanCards.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import ReviewStrip from '../components/ReviewStrip.astro';
-import LinkCards from '../components/LinkCards.astro';
-import AccordionList from '../components/AccordionList.astro';
-import ContactCard from '../components/ContactCard.astro';
-import Cta from '../components/Cta.astro';
-import data from '../data/brand-identity.json';
-import projects from '../data/projects.json';
-import '../../css/pages/brand-identity.css';
+import Page from '../../layouts/Page.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Section from '../../components/Section.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stack from '../../components/Stack.astro';
+import Cluster from '../../components/Cluster.astro';
+import AsideSplit from '../../components/AsideSplit.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import IconTile from '../../components/IconTile.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import StepTabs from '../../components/StepTabs.astro';
+import DecisionTable from '../../components/DecisionTable.astro';
+import ResultCards from '../../components/ResultCards.astro';
+import PlanCards from '../../components/PlanCards.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ReviewStrip from '../../components/ReviewStrip.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import AccordionList from '../../components/AccordionList.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import Cta from '../../components/Cta.astro';
+import data from '../../data/brand-identity.json';
+import projects from '../../data/projects.json';
+import '../../../css/pages/brand-identity.css';
 
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
-const URL = 'https://synq.design/brand-identity';
+const URL = 'https://synq.design/services/brand-identity';
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -45,7 +45,7 @@ const ld = {
   ],
 };
 ---
-<Page current="services">
+<Page current="services" currentAria={false}>
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">

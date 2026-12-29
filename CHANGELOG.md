@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.40.0 · 2026-12-29
+The reviews page, and service pages under `/services`.
+- New page `/reviews`: every client review in full on a wall with filters (`<QuoteCards>`, `<Filter>`), our review cards in three moving columns with Clutch stars (`<ReviewColumns>`), the case studies behind them and questions. The footer's Clutch rating opens it.
+- Service pages open at `/services/website-design` and `/services/brand-identity`; the old addresses redirect. Every new service page goes there too.
+- Wording on every page: the reviews are client reviews, and clients are B2B, SaaS, tech and AI companies. Workwize is a logistics SaaS company.
+- `<ReviewCard>` can show stars in place of tags, `<Section>` can have rounded top corners, and the Work page's filter is a shared component.
+- 9.39.0 is recorded as the approved baseline.
+
 ## 9.39.0 · 2026-12-29
 Two service pages: `/website-design` and `/brand-identity`.
 - Website design: the timeline of a build or a sprint on a grid of weeks or days (`<Schedule>`), recent sites, prices, client reviews, related services and questions.

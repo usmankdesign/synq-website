@@ -34,9 +34,9 @@ def run(site):
         pg.on('pageerror',lambda e:errs.append('index#svc: '+str(e)));pg.goto(url(site,'index.html')+'#svc-product');pg.wait_for_timeout(1500)
         R['index:svc.open']=pg.evaluate("document.querySelectorAll('.si.open,.si.is-open,#services .service.is-open').length")
         c.close()
-        c,pg=page('work');pg.click('.flt button[data-f="fintech"]');pg.wait_for_timeout(500)
+        c,pg=page('work');pg.click(':is(.flt,.filter) button[data-f="fintech"]');pg.wait_for_timeout(500)
         # the filter shows as many projects as its button counts, whatever the number is this release
-        R['work:filter']=pg.evaluate("(n=>n>0&&n===+document.querySelector('.flt button[data-f=fintech] span').textContent)([...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length)");c.close()
+        R['work:filter']=pg.evaluate("(n=>n>0&&n===+document.querySelector(':is(.flt,.filter) button[data-f=fintech] span').textContent)([...document.querySelectorAll('.wc,.project-card')].filter(c=>!c.hidden).length)");c.close()
         if os.path.exists(site+'/process.html'):
             c,pg=page('process');pg.wait_for_timeout(300)
 # every drawing with a button plays, and one press stops them all, however many there are this release

@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); WD = open(D + '/website-design.html').read(); BI = open(D + '/brand-identity.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -137,7 +137,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -240,13 +240,50 @@ A silent, looping clip over its still image, with a round pause button. Used for
 **Tokens** `--motion-clip-radius`, `--motion-clip-bg`, `--motion-clip-inset`, `--motion-clip-button-*`, `--motion-clip-icon-size`.
 """, '<div class="motion-clip has-started is-playing" style="height:420px;max-width:560px">' + grab(S, r'<button class="motion-clip-button".*?</button>').replace(' hidden', '') + '</div>')
 
+comp('Filter', 'Actions', 120, """
+# Filter
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page and on the reviews page.
+
+**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
+
+**States** the chosen button is black with white text (`aria-pressed="true"`). The others are white on Mist.
+
+**Do** show only filters that match at least one item. **Don't** use it to navigate between pages.
+""", grab(RV, r'<div class="filter".*?</div>'), bg='var(--color-surface-muted)')
+
+comp('QuoteCards', 'Content', 620, """
+# Quote cards
+A wall of client reviews with a filter: the client's full logo in our black, the review, and the person at the bottom.
+
+**Markup** `<QuoteCards cards={[{ id, opening, href, figures, kinds }]} filters={[['brand', 'Brand']]} />` on a Mist section. `id` is a review in `src/data/reviews.json`, `opening` is how many of its sentences show first, `figures` are numbers from the client's case study, `kinds` are the filters it answers to. Never reword a review.
+
+**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, the logo white, and shows the figures. On touch screens the figures are always there.
+
+**Size** three columns, two below 1080px, one below 760px. The person is written as on the review card.
+
+**Tokens** `--quote-card-*`.
+""", '<ul class="quote-cards">' + ''.join(fix(x) for x in re.findall(r'<li data-c="[^"]*"><article class="quote-card".*?</article></li>', RV, re.S)[:3]) + '</ul>', bg='var(--color-surface-muted)')
+
+comp('ReviewColumns', 'Content', 760, """
+# Review columns
+Our review cards in three columns that move slowly, the middle one the other way, with the Clutch stars in place of the tags.
+
+**Markup** `<ReviewColumns columns={[['workwize', 'compound'], ...]} rating="5.0" ratingText="on Clutch, from client reviews" />` on a Mist section. A column is a list of review ids; the set repeats once for the loop.
+
+**Behaviour** (`src/scripts/lib/review-columns.ts`) hover, an open review and the Pause button stop the movement. "Read more" works as in the review strip. With reduced motion the cards stand still.
+
+**Size** three columns, then two, then one on phones, in a window of `--review-columns-height` that fades at the top and bottom.
+
+**Tokens** `--review-columns-*`, `--review-card-*`.
+""", grab(RV, r'<div class="review-columns">.*?<div class="review-columns-view">') + ''.join('<div class="review-columns-track">' + fix(''.join(re.findall(r'<(?:div|figure|article|li)[^>]*class="review-card[ "].*?(?=<(?:div|figure|article|li)[^>]*class="review-card[ "]|$)', t, re.S))) for t in re.split(r'<div class="review-columns-track">', RV.split('<div class="review-columns-view">')[1].split('<script')[0].split('</section>')[0])[1:]) + '</div>', bg='var(--color-surface-muted)')
+
 comp('ReviewStrip', 'Content', 420, """
 # Review strip
 Client reviews in a slow marquee on a Mist panel, under a heading with "Rated 5.0 on Clutch" beside it. Each card has the person's portrait or initials (`<Avatar>`), the name, role and company, a short quote and two muted tags. The quote is 16px and at most four lines. Used on the services page.
 
 **Markup** `<ReviewStrip />` on a white section. Data: `src/data/reviews.json` (`name`, `initials`, `photo` when we have the reviewer's own portrait, `role`, `company`, `quote` in full, `excerpt`, a verbatim part of it for the contact page carousel, `mark` when we have the client's logo, `tags`). Only real reviews. The site never names the studio they were written about: its name becomes "they" or "them", and nothing else in a review changes.
 
-**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person (photo 48px, name 18px), no tags.
+**Review card** each card is `<ReviewCard review={...} />`. `<ReviewCard review={...} panel />` is one review inside a homepage case card: a `figure` as wide as its parent, quote first in semibold, then the person (photo 48px, name 18px), no tags. `<ReviewCard review={...} stars />` shows 16px Clutch stars in place of the tags (the reviews page).
 
 **Client logo** `<ClientLogo mark company>` ends every "role at company" line: the icon of the client's logo in its own colors, in a white rounded tile of one size (`--client-logo-size`, `--client-logo-radius`), then the company name in our own type. The tile keeps it readable on white and on Mist. The icon is cut from the client's own logo file (`img/logos/<client>-mark.svg`), never drawn. Its square `viewBox` is centered on the icon's center of mass and is three times as wide as the distance from there to its farthest point, so every icon sits in the middle with the same margin. Without a logo file the tile holds the company's first letter.
 
@@ -616,6 +653,9 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
 A11Y = {
+ 'Filter': 'A labelled group of `<button aria-pressed>`; the count is part of the name ("Brand 4"). The list says how many items show through an `aria-live` line.',
+ 'QuoteCards': 'Each card is an `article` labelled "Review by" the person and company. The logo has the company name as alt text. "Read full review" sets `aria-expanded` and names the person. The figures are a `<dl>` and show on focus too.',
+ 'ReviewColumns': 'The repeated cards are `aria-hidden` and hold no tab stops. The Pause button (WCAG 2.2.2) uses `aria-pressed` and is named "Pause the moving reviews".',
  'LinkCards': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.',
  'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
