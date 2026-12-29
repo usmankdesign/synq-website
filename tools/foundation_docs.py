@@ -54,6 +54,7 @@ USE = {
  '--color-text-danger': 'Form errors only', '--color-text-code-string': 'Strings in the code sample',
  '--color-link': 'Text links', '--color-link-hover': 'Link hover: Dark Gold, the same as the black button hover', '--color-link-inverse-hover': 'Link hover on black: yellow',
  '--color-bg-page': 'Page background', '--color-surface-muted': 'Mist panels and cards', '--color-surface-muted-hover': 'Mist panel hover',
+    '--color-surface-muted-strong': 'Header bar on a Mist table',
  '--color-surface-raised': 'White card on a Mist panel (one grey per panel)', '--color-surface-inverse': 'Black sections, top bar, footer',
  '--color-surface-inverse-raised': 'Raised card on black', 
  '--color-surface-placeholder': 'Image placeholder while a photo loads', '--color-surface-media': 'Behind video, dark media and the code sample', '--color-surface-disabled': 'Disabled field fill',

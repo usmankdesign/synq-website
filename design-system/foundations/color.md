@@ -93,6 +93,7 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-surface-media` | `rgba(0,0,0,.95)` | Behind video, dark media and the code sample |
 | `--color-surface-muted` | `#F4F4F4` | Mist panels and cards |
 | `--color-surface-muted-hover` | `#e9e9e9` | Mist panel hover |
+| `--color-surface-muted-strong` | `#e5e5e5` | Header bar on a Mist table |
 | `--color-surface-placeholder` | `#e9e9e9` | Image placeholder while a photo loads |
 | `--color-surface-raised` | `#fff` | White card on a Mist panel (one grey per panel) |
 | `--color-surface-translucent-hover` | `rgba(255,255,255,.8)` | Chip hover on Mist |

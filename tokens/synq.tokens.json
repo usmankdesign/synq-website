@@ -2161,6 +2161,17 @@
     }
    }
   },
+  "surface-muted-strong": {
+   "$value": "{color.gray.5}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-gray-5)",
+     "name": "--color-surface-muted-strong"
+    }
+   }
+  },
   "surface-placeholder": {
    "$value": "{color.gray.4}",
    "$type": "color",
@@ -6458,6 +6469,17 @@
      "name": "--step-tabs-tab-width"
     }
    }
+  },
+  "tabs-top": {
+   "$value": "{space.32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-32)",
+     "name": "--step-tabs-top"
+    }
+   }
   }
  },
  "keep": {
@@ -6634,11 +6656,11 @@
  },
  "decision": {
   "table-bg": {
-   "$value": "{color.surface-raised}",
+   "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-raised)",
+     "css": "var(--color-surface-muted)",
      "name": "--decision-table-bg"
     }
    }
@@ -6654,11 +6676,11 @@
    }
   },
   "table-head-bg": {
-   "$value": "{color.surface-muted}",
+   "$value": "{color.surface-muted-strong}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-muted)",
+     "css": "var(--color-surface-muted-strong)",
      "name": "--decision-table-head-bg"
     }
    }

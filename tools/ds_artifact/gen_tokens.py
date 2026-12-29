@@ -54,6 +54,7 @@ NOTES = {
  'color-bg-page': 'The page background.',
  'color-surface-muted': 'Mist panels and cards on white sections.',
  'color-surface-muted-hover': 'Hover of a Mist panel (accordion items, the booking pill).',
+ 'color-surface-muted-strong': 'Header bar on a Mist table.',
  'color-surface-raised': 'White cards and controls sitting on a Mist section.',
  'color-surface-inverse': 'Black sections, the footer, the top bar, dark cards.',
  'color-surface-inverse-raised': 'Raised controls and tiles on black (white at 8%).',

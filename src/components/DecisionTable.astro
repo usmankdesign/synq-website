@@ -10,7 +10,7 @@ const { rows, heads, label } = Astro.props;
 <div class="decision-table" role="table" aria-label={label}>
 <div class="decision-table-row decision-table-row--head" role="row">{heads.map(h => <span role="columnheader">{h}</span>)}</div>
 {rows.map(r => <div class="decision-table-row" role="row">
-<div class="decision-table-name" role="rowheader"><IconTile name={`service/${r.icon}`} />{r.name}</div>
+<div class="decision-table-name" role="rowheader"><IconTile name={`service/${r.icon}`} raised />{r.name}</div>
 <div class="decision-table-text" role="cell"><span class="decision-table-label" aria-hidden="true">{heads[1]}</span>{r.question}</div>
 <div class="decision-table-text decision-table-text--answer" role="cell"><span class="decision-table-label" aria-hidden="true">{heads[2]}</span>{r.answer}</div>
 </div>)}
