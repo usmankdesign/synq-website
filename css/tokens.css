@@ -876,12 +876,12 @@
 
   /* Team list */
   --team-list-column-gap:var(--space-24-32);
-  --team-list-columns:var(--team-list-photo-size) minmax(0,3fr) minmax(0,3fr) minmax(0,4fr);
+  --team-list-columns:var(--team-list-photo-size) minmax(0,1fr) auto;
   --team-list-columns-sm:var(--team-list-photo-size) minmax(0,1fr);
   --team-list-face:50% 8%;
   --team-list-gap:var(--space-24);
   --team-list-name-size:var(--text-heading-5-size);
-  --team-list-photo-size:var(--size-96-120);
+  --team-list-photo-size:var(--size-80);
   --team-list-radius:var(--radius-16);
 
   /* Team card */

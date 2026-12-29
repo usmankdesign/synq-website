@@ -65,7 +65,7 @@ const ld = {
 <meta property="og:image" content="https://synq.design/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta property="og:image:alt" content="Synq: design, code and growth, all in sync">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
@@ -116,8 +116,10 @@ const ld = {
 </Section>
 
 <Section space="continue" id="team" labelledby="team-h">
-<SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" />
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.team.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="team-h">{data.team.title}</h2><p class="text-body text-secondary">{data.team.lede}</p></Stack></Fragment>
 <TeamList />
+</AsideSplit>
 </Section>
 
 <Section space="continue" id="reviews" labelledby="reviews-h">

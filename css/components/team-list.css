@@ -1,11 +1,12 @@
-/* Team list: one row per person, without lines. Wide: portrait, name, title and labels in four columns, centered on one line.
-   Up to 900px: the portrait stays on the left, with name, title and labels under each other beside it.
+/* Team list: one row per person, without lines. Portrait on the left, name with the title under it, labels at the right end.
+   Up to 620px, and between 901 and 1080px beside a heading, the labels go under the title.
    <ul class="team-list"><li class="team-list-row"><img class="team-list-photo"><h3 class="team-list-name">Name</h3><p class="team-list-role">Title</p><ul class="tag-list">...</ul></li></ul> */
 @layer components {
 .team-list{display:grid;gap:var(--team-list-gap);margin:0;padding:0;list-style:none}
 .team-list-row{display:grid;grid-template-columns:var(--team-list-columns);align-items:center;column-gap:var(--team-list-column-gap)}
-.team-list-photo{display:block;width:var(--team-list-photo-size);height:var(--team-list-photo-size);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--team-list-radius);background:var(--color-surface-placeholder)}
-.team-list-name{margin:0;font-size:var(--team-list-name-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
-.team-list-role{margin:0;font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-secondary)}
-@media (max-width:900px){.team-list-row{grid-template-columns:var(--team-list-columns-sm);grid-template-rows:auto auto 1fr;align-items:start}.team-list-photo{grid-row:1/span 3;align-self:center}.team-list-role{margin-top:var(--space-title-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}.team-list .tag-list{margin-top:var(--space-12)}}
+.team-list-photo{grid-row:1/span 2;display:block;width:var(--team-list-photo-size);height:var(--team-list-photo-size);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--team-list-radius);background:var(--color-surface-placeholder)}
+.team-list-name{align-self:end;margin:0;font-size:var(--team-list-name-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.team-list-role{grid-column:2;align-self:start;margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.team-list .tag-list{grid-column:3;grid-row:1/span 2}
+@media (max-width:620px),(min-width:901px) and (max-width:1080px){.team-list-row{grid-template-columns:var(--team-list-columns-sm)}.team-list-photo{grid-row:1/span 3;align-self:start}.team-list .tag-list{grid-column:2;grid-row:3;margin-top:var(--space-12)}}
 }

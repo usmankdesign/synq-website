@@ -7,7 +7,7 @@ interface Props { people: { name: string; image: string }[]; label: string }
 const { people, label } = Astro.props;
 // per column: how far it hangs down (in tiles) and its tiles; a number is a person, a dash an empty tile. A person may appear twice; the second time is decoration.
 type Column = [number, (number | '-')[]];
-const wide: Column[] = [[.45, ['-', 1, '-']], [0, [4, '-', '-', '-']], [.35, ['-', 3]], [0, [2]], [.15, ['-']], [0, [0]], [.6, ['-', 1]], [.1, [3, '-', '-', '-']], [.3, ['-', 4, '-']]];
+const wide: Column[] = [[.45, ['-', 1, '-']], [0, [4, '-', '-', 0]], [.35, ['-', 3]], [0, [2]], [.15, ['-']], [0, [0]], [.6, ['-', 1]], [.1, [3, '-', '-', 2]], [.3, ['-', 4, '-']]];
 const small: Column[] = [[0, [1, '-', 3]], [0, ['-', 4, '-']], [0, [0, '-', 1]], [0, ['-', 2, '-']], [0, [3, '-', 4]]];
 const grid = (columns: Column[]) => { const seen = new Set<number>(); return columns.map(([hang, tiles]) => ({ hang, tiles: tiles.map(t => { if (t === '-') return null; const first = !seen.has(t); seen.add(t); return { src: people[t]!.image, alt: first ? people[t]!.name : '' }; }) })); };
 const grids = [{ name: 'wide', columns: grid(wide) }, { name: 'small', columns: grid(small) }];

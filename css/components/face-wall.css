@@ -1,6 +1,7 @@
 /* Face wall: nine columns of 4:5 tiles, portraits (a person may appear more than once) and empty ones, around a centered text. The stage stays in view while the portraits land
    (a CSS scroll timeline on .face-wall); without one, or with reduced motion, the wall is simply there and nothing is pinned.
    Up to 1000px: five columns of three tiles, the text below, nothing pinned.
+   The last tile of a column fades out: every empty one, and a portrait in the fourth row.
    Animations are written in longhands: the build would fold the timeline into the shorthand, which browsers drop. */
 @layer components {
 .face-wall{overflow:clip}
@@ -11,7 +12,7 @@
 .face-wall-face{object-fit:cover;background:var(--color-surface-placeholder)}
 .face-wall-grid--small{display:none}
 .face-wall-empty{background:var(--face-wall-empty)}
-.face-wall-column>.face-wall-empty:last-child{-webkit-mask:var(--face-wall-fade);mask:var(--face-wall-fade)}
+.face-wall-column>.face-wall-empty:last-child,.face-wall-column>.face-wall-face:nth-child(4){-webkit-mask:var(--face-wall-fade);mask:var(--face-wall-fade)}
 .face-wall-text{position:absolute;inset-inline:0;bottom:0;display:grid;justify-items:center;text-align:center}
 .face-wall-text>*{max-width:55%}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
