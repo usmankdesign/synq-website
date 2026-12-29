@@ -1321,6 +1321,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-item-gap` | `var(--space-8)` |
 | `--stat-list-padding-top` | `var(--space-16-24)` |
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
+| `--stat-list-strip-bg` | `var(--color-accent-strong)` |
+| `--stat-list-strip-value-color` | `var(--color-text-accent-on-dark)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
 
 ### Stat card

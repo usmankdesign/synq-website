@@ -9867,6 +9867,26 @@
     }
    }
   },
+  "list-strip-bg": {
+   "$value": "{color.accent-strong}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent-strong)",
+     "name": "--stat-list-strip-bg"
+    }
+   }
+  },
+  "list-strip-value-color": {
+   "$value": "{color.text-accent-on-dark}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-accent-on-dark)",
+     "name": "--stat-list-strip-value-color"
+    }
+   }
+  },
   "list-value-size": {
    "$value": "{text.heading-1-size}",
    "$extensions": {

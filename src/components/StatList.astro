@@ -1,12 +1,13 @@
 ---
 // Stat list: figures or credentials as a definition list. See design-system/components/stat-list.md.
 // size: default (display values, four columns) | sm (heading-5 values, two columns).
+// strip: four short facts in one dark gold bar, under a page's opening buttons.
 // panel: sm values on a white panel inside a case card, where the client has no review to show.
 import '../../css/components/stat-list.css';
 interface Item { value: string; label: string }
-interface Props { items: Item[]; size?: 'default' | 'sm'; panel?: boolean; label?: string; class?: string }
-const { items, size = 'default', panel = false, label, class: extra } = Astro.props;
+interface Props { items: Item[]; size?: 'default' | 'sm'; panel?: boolean; strip?: boolean; label?: string; class?: string }
+const { items, size = 'default', panel = false, strip = false, label, class: extra } = Astro.props;
 ---
-<dl class={['stat-list', (size === 'sm' || panel) && 'stat-list--sm', panel && 'stat-list--panel', extra].filter(Boolean).join(' ')} aria-label={label}>
+<dl class={['stat-list', (size === 'sm' || panel || strip) && 'stat-list--sm', panel && 'stat-list--panel', strip && 'stat-list--strip', extra].filter(Boolean).join(' ')} aria-label={label}>
 {items.map(s => <div class="stat-list-item"><dt class="stat-list-label">{s.label}</dt><dd class="stat-list-value">{s.value}</dd></div>)}
 </dl>

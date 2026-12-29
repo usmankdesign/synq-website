@@ -12,7 +12,7 @@ import AsideSplit from '../components/AsideSplit.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import IconTile from '../components/IconTile.astro';
-import TrustStrip from '../components/TrustStrip.astro';
+import StatList from '../components/StatList.astro';
 import TabSwitch from '../components/TabSwitch.astro';
 import OfferCard, { type Offer } from '../components/OfferCard.astro';
 import TeamPlan from '../components/TeamPlan.astro';
@@ -68,14 +68,13 @@ const ld = {
 <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
 </Fragment>
 
-<PageHeader variant="center" labelledby="pr-h">
+<PageHeader variant="center" class="page-header--tall" labelledby="pr-h">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="pr-h" lines={data.hero.title} />
 <p class="page-header-lede pricing-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Get a quote</Button><Button href="#prices">See all prices</Button></Cluster>
+<StatList items={data.hero.facts} strip label="Our prices in short" class="pricing-facts" />
 </PageHeader>
-
-<div class="container"><TrustStrip /></div>
 
 <Section tone="muted" id="prices" labelledby="prices-h">
 <SectionHead eyebrow={o.eyebrow} title={o.title} titleGrey={o.titleGrey} lede={o.lede} id="prices-h" layout="center" />
