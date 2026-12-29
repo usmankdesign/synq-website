@@ -1,6 +1,7 @@
 /* Face wall: nine columns of 4:5 tiles, portraits (a person may appear more than once) and empty ones, around a centered text. The wall brings its own space above
    (one section padding, so portraits can fly in from there): its section is flush-top. The stage stays in view while the portraits land
    (a CSS scroll timeline on .face-wall); without one, or with reduced motion, the wall is simply there and nothing is pinned.
+   Between 1001 and 1360px the tiles are smaller, so the text hangs lower and stays clear of the portraits.
    Up to 1000px: five columns of three tiles, the text below, nothing pinned.
    The last tile of a column fades out: every empty one, and a portrait in the fourth row.
    Animations are written in longhands: the build would fold the timeline into the shorthand, which browsers drop. */
@@ -24,6 +25,7 @@
 @media (prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:760px){.face-wall{height:var(--face-wall-pin)}.face-wall-stage{position:sticky;top:var(--face-wall-room)}}}
 @keyframes face-land{from{opacity:0;filter:blur(var(--face-wall-blur));transform:perspective(var(--size-960)) translate(calc(var(--face-x)*50%),calc(var(--face-y)*60%)) scale(2.1) rotateY(calc(var(--face-x)*11deg)) rotateX(calc(var(--face-y)*-12deg))}to{opacity:1;filter:none;transform:none}}
 @keyframes face-appear{from{opacity:0}to{opacity:1}}
+@media (max-width:1360px) and (min-width:1001px){.face-wall-frame{padding-bottom:var(--face-wall-text-drop)}}
 @media (max-width:620px){.face-wall{--face-wall-radius:var(--face-wall-radius-sm)}}
 @media (max-width:1000px){.face-wall-grid--wide{display:none}.face-wall-grid--small{display:grid;grid-template-columns:var(--face-wall-columns-sm)}.face-wall-text>*{max-width:none}.face-wall-text{position:static;margin-top:var(--space-content-gap)}.face-wall-face,.face-wall-empty{animation-range:entry 0% cover 40%}}
 }

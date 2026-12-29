@@ -8924,6 +8924,17 @@
      "name": "--face-wall-room"
     }
    }
+  },
+  "wall-text-drop": {
+   "$value": "{space.48-80}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-48-80)",
+     "name": "--face-wall-text-drop"
+    }
+   }
   }
  },
  "point": {

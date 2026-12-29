@@ -3,7 +3,7 @@
 Every change to `css/tokens.css` is logged here, newest first.
 
 ## 9.41.0
-**Added, component:** `--collage-*` (11), `--sync-wave-*` (11), `--location-*` (14), `--face-wall-*` (10), `--point-list-*` (3), `--team-list-*` (12), `--quote-card-logo-height-max`. **Removed, component:** `--sync-track-*` (20).
+**Added, component:** `--collage-*` (11), `--sync-wave-*` (11), `--location-*` (14), `--face-wall-*` (11), `--point-list-*` (3), `--team-list-*` (12), `--quote-card-logo-height-max`. **Removed, component:** `--sync-track-*` (20).
 
 ## 9.40.0
 **Added, semantic:** `--effect-mask-edge-fade-y`. **Added, component:** `--quote-card-*` (9), `--review-columns-*` (4).

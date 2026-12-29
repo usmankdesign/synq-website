@@ -1161,6 +1161,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--face-wall-radius` | `var(--radius-surface)` |
 | `--face-wall-radius-sm` | `var(--radius-12)` |
 | `--face-wall-room` | `var(--space-section)` |
+| `--face-wall-text-drop` | `var(--space-48-80)` |
 
 ### Point list
 
