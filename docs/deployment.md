@@ -47,7 +47,7 @@ Messina Sans is licensed (Luzi Type web licence) and may not sit in a public rep
 - Pages Functions can't use an email binding, which is why a Worker sends the message. It has no public address.
 - The Worker's settings are in `workers/contact-mail/wrangler.jsonc`. The recipient, `CONTACT_TO`, is set only in Cloudflare and must be a verified destination address in Email Routing (sending to those is free).
 - Email is sent from `enquiries@forms.synq.design`. The `forms` subdomain has its own SPF, DKIM and DMARC records, so mail for `synq.design` itself is unaffected. Replies go to the person who filled in the form.
-- A finished form sends one email ("New inquiry"). "Inquiry started" means the visitor completed step 1 and then left, or stayed idle for 10 minutes.
+- A finished form sends one email ("Your project inquiry to Synq: name"). "Getting started with Synq: name" means the visitor completed step 1 and then left, or stayed idle for 10 minutes. Clients see the subject and the rows when they get a reply, so both are worded for them. The name keeps Gmail from grouping different clients together.
 - Replies from the studio inbox go out as `hello@synq.design`, Gmail's default sender. A Gmail tab opened before that setting changed may use the old address until it is reloaded.
 - The Worker isn't deployed by the Pages build. After changing it, deploy it separately.
 

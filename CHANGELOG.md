@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.40.1 · 2026-12-29
+- Contact form emails read well to the client too, who sees them on a reply: the subject is "Your project inquiry to Synq: name" for a finished form and "Getting started with Synq: name" for one stopped after step 1. Row labels and the note are worded for both readers.
+
 ## 9.40.0 · 2026-12-29
 The reviews page, and service pages under `/services`.
 - New page `/reviews`: every client review in full on a wall with filters (`<QuoteCards>`, `<Filter>`), our review cards in three moving columns with Clutch stars (`<ReviewColumns>`), the case studies behind them and questions. The footer's Clutch rating opens it.

@@ -26,10 +26,11 @@ type Ctx = { request: Request; env: Env };
 
 const LIMITS: Record<string, number> = { name: 120, email: 254, company: 160, website: 300, message: 5000, budget: 60, timeline: 60, heard: 160 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// the email's rows, in reading order
-const LABELS: [string, string][] = [['name', 'Name'], ['email', 'Email'], ['company', 'Company'], ['website', 'Website'], ['services', 'Needs'],
-  ['budget', 'Budget'], ['timeline', 'Start'], ['message', 'Message'], ['heard', 'Heard about us from']];
-const STARTED = 'They filled in their details but left before sending the project questions.';
+// A reply to this email goes to the person who wrote in, with its subject and rows quoted, so every word here must
+// read well to them too. The rows, in reading order:
+const LABELS: [string, string][] = [['name', 'Name'], ['email', 'Email'], ['company', 'Company'], ['website', 'Website'], ['services', 'Services'],
+  ['budget', 'Budget'], ['timeline', 'Preferred start'], ['message', 'Message'], ['heard', 'Heard about Synq from']];
+const STARTED = 'Contact details received. The project questions are still open.';
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -68,7 +69,7 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
     const line = (v: string) => v.replace(/[\r\n]+/g, ' ');
     const mail = {
       to: (env.CONTACT_TO ?? '').split(',').map(a => a.trim()).filter(Boolean), reply_to: lead.email,
-      subject: line(`${stage === 'project' ? 'New inquiry' : 'Inquiry started'}: ${lead.name}${lead.company ? ', ' + lead.company : ''}`),
+      subject: line(`${stage === 'project' ? 'Your project inquiry to Synq' : 'Getting started with Synq'}: ${lead.name}${lead.company ? ', ' + lead.company : ''}`),
       html: `${note && `<p>${note}</p>`}<table cellpadding="6">${rows}</table>`, text: (note && note + '\n\n') + filled.map(([k, v]) => `${k}: ${v}`).join('\n'),
     };
     const send = (url: string, token: string, from: string) => fetch(url, {
