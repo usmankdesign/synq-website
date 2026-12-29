@@ -1,6 +1,6 @@
 ---
 // About. The idea of the page is the name: people and work start out of step and come into sync.
-// Order: page header and picture wall, what we do with numbers (Mist), why the name, the team (black), principles, working with AI (Mist),
+// Order: page header and collage, what we do with numbers, why the name, the team (black), where we are, principles (Mist), working with AI,
 // working together, reviews, related pages (Mist), closing CTA. No founder section (Usman, 2026-12-29).
 // Content: src/data/about.json; people: src/data/team.json. Figures match the homepage.
 import Page from '../layouts/Page.astro';
@@ -15,9 +15,12 @@ import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
 import IconTile from '../components/IconTile.astro';
-import PictureWall from '../components/PictureWall.astro';
-import PictureCards from '../components/PictureCards.astro';
-import SyncTrack from '../components/SyncTrack.astro';
+import Collage from '../components/Collage.astro';
+import SyncWave from '../components/SyncWave.astro';
+import LocationMap from '../components/LocationMap.astro';
+import LocationTitle from '../components/LocationTitle.astro';
+import FaceWall from '../components/FaceWall.astro';
+import PointList from '../components/PointList.astro';
 import StatList from '../components/StatList.astro';
 import TeamReel from '../components/TeamReel.astro';
 import RowList from '../components/RowList.astro';
@@ -28,6 +31,7 @@ import Cta from '../components/Cta.astro';
 import data from '../data/about.json';
 import team from '../data/team.json';
 import '../../css/pages/about.css';
+
 
 const URL = 'https://synq.design/about';
 const ld = {
@@ -75,16 +79,16 @@ const ld = {
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#team">Meet the team</Button></Cluster>
 </PageHeader>
 
-<Section as="div" space="flush-top"><PictureWall columns={data.hero.wall} label={data.hero.wallLabel} /></Section>
+<Section as="div" space="flush-top"><Collage tiles={data.hero.collage} label={data.hero.collageLabel} /></Section>
 
-<Section tone="muted" rounded id="numbers" labelledby="numbers-h">
+<Section space="continue" id="numbers" labelledby="numbers-h">
 <SectionHead eyebrow={data.numbers.eyebrow} title={data.numbers.title} titleGrey={data.numbers.titleGrey} lede={data.numbers.lede} id="numbers-h" layout="split" />
 <StatList items={data.numbers.items} />
 </Section>
 
 <Section id="sync" labelledby="sync-h">
 <SectionHead eyebrow={data.sync.eyebrow} title={data.sync.title} titleGrey={data.sync.titleGrey} lede={data.sync.lede} id="sync-h" layout="split" />
-<SyncTrack split={data.sync.split} sync={data.sync.synced} />
+<SyncWave crafts={data.sync.crafts} label={data.sync.label} />
 </Section>
 
 <Section tone="inverse" id="team" labelledby="team-h" container={false}>
@@ -92,18 +96,22 @@ const ld = {
 <TeamReel />
 </Section>
 
-<Section id="principles" labelledby="principles-h">
-<SectionHead eyebrow={data.principles.eyebrow} title={data.principles.title} titleGrey={data.principles.titleGrey} lede={data.principles.lede} id="principles-h" layout="split" />
-<PictureCards items={data.principles.items} />
+<Section id="location" labelledby="location-h">
+<LocationMap us={data.location.us} pk={data.location.pk} label={data.location.mapLabel} />
+<div class="about-location"><LocationTitle id="location-h" start={data.location.titleStart} end={data.location.titleEnd} grey={data.location.titleGrey} photos={data.location.photos} photosLabel={data.location.photosLabel} />
+<p class="text-lead text-secondary about-location-text">{data.location.lede}</p></div>
 </Section>
 
-<Section tone="muted" id="ai" labelledby="ai-h">
-<SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="split" />
-<div class="about-ai">
-<Card tone="inverse" class="about-ai-human"><div class="about-ai-human-body"><p class="text-body about-ai-label">{data.ai.human.label}</p><ul class="about-ai-words">{data.ai.human.words.map(w => <li class="text-heading-3">{w}</li>)}</ul><p class="text-body about-ai-label">{data.ai.human.text}</p></div></Card>
-{data.ai.cards.map(c => <Card tone="raised"><Stack gap="lg"><IconTile name={`service/${c.icon}`} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}
-</div>
-<Cluster class="about-more"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster>
+<Section tone="muted" id="principles" labelledby="principles-h">
+<SectionHead eyebrow={data.principles.eyebrow} title={data.principles.title} titleGrey={data.principles.titleGrey} id="principles-h" />
+<PointList items={data.principles.items} />
+</Section>
+
+<Section id="ai" labelledby="ai-h" container={false}>
+<FaceWall people={team.members} label="The people who make the calls"><SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="center" />
+<div class="about-ai-human"><p class="text-body text-secondary">{data.ai.human.label}</p><ul class="tag-list">{data.ai.human.words.map(w => <li class="tag tag--lg tag--muted">{w}</li>)}</ul></div></FaceWall>
+<div class="container about-ai-after"><div class="about-ai-cards">{data.ai.cards.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<Cluster class="about-more" justify="center"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster></div>
 </Section>
 
 <Section id="together" labelledby="together-h">

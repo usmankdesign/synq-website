@@ -1,0 +1,22 @@
+/* Collage: eight pictures in one block. Wide: two rows, the tall tile (b) spans both. Up to 760px: two columns, tiles w and g are not shown.
+   A tile with data-count holds several pictures: each shows for one beat (--collage-beat) while it slowly settles, then cuts to the next.
+   <div class="collage"><div class="collage-grid" role="img" aria-label="..."><div class="collage-tile" style="--collage-area:a"><img alt=""></div> x8</div>button</div>
+   .is-playing (wanted) and .is-onscreen come from ambient.ts. */
+@layer components {
+.collage{position:relative}
+.collage-grid{display:grid;grid-template-columns:var(--collage-columns);grid-template-rows:var(--collage-rows);grid-template-areas:"a b c c d d" "w b e f f g";gap:var(--collage-gap);aspect-ratio:var(--collage-ratio)}
+.collage-tile{grid-area:var(--collage-area);position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:var(--collage-radius);background:var(--color-surface-placeholder)}
+.collage-tile img{--collage-turn:0;position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.collage-tile img+img{opacity:var(--opacity-0)}
+.collage.is-playing [data-count] img{animation-duration:calc(var(--collage-beat)*var(--collage-count));animation-delay:calc(var(--collage-beat)*(var(--collage-turn) - var(--collage-count)));animation-iteration-count:infinite;animation-timing-function:step-end,var(--motion-ease-linear);animation-play-state:paused}
+.collage [data-count="3"]{--collage-count:3}
+.collage [data-count="5"]{--collage-count:5}
+.collage.is-playing [data-count="3"] img{animation-name:collage-cut-3,collage-settle-3}
+.collage.is-playing [data-count="5"] img{animation-name:collage-cut-5,collage-settle-5}
+.collage.is-playing.is-onscreen [data-count] img{animation-play-state:running}
+@keyframes collage-cut-3{0%{opacity:1}33.333%,100%{opacity:0}}
+@keyframes collage-cut-5{0%{opacity:1}20%,100%{opacity:0}}
+@keyframes collage-settle-3{0%{transform:scale(var(--collage-zoom))}33.333%,100%{transform:none}}
+@keyframes collage-settle-5{0%{transform:scale(var(--collage-zoom))}20%,100%{transform:none}}
+@media (max-width:760px){.collage-grid{grid-template-columns:var(--collage-columns-sm);grid-template-rows:var(--collage-rows-sm);grid-template-areas:"b c" "b d" "a a" "e f";aspect-ratio:var(--collage-ratio-sm)}.collage-tile:is([style*="area:w"],[style*="area:g"]){display:none}}
+}

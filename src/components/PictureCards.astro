@@ -1,8 +1,0 @@
----
-// Picture cards: named points, each on a card with a picture from real work on top. Two in a row, one below 760px.
-// See design-system/components/picture-cards.md.
-import '../../css/components/picture-cards.css';
-interface Props { items: { name: string; text: string; image: string; alt: string }[] }
-const { items } = Astro.props;
----
-<ul class="picture-cards">{items.map(it => <li class="card card--flush picture-card"><img src={it.image} alt={it.alt} loading="lazy"><div class="picture-card-text"><h3>{it.name}</h3><p>{it.text}</p></div></li>)}</ul>

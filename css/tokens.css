@@ -880,21 +880,62 @@
   --team-card-radius:var(--radius-24);
   --team-card-width:var(--size-240-360);
 
-  /* Picture wall */
-  --picture-wall-columns:repeat(5,minmax(0,1fr));
-  --picture-wall-columns-sm:repeat(3,42%);
-  --picture-wall-gap:var(--space-card-gap);
-  --picture-wall-picture-radius:var(--radius-16);
-  --picture-wall-radius:var(--radius-24);
-  --picture-wall-ratio:2/1;
-  --picture-wall-ratio-sm:4/5;
-  --picture-wall-shift-lg:10%;
-  --picture-wall-shift-sm:5%;
+  /* Collage */
+  --collage-beat:var(--duration-2400);
+  --collage-columns:213fr 151fr 82fr 75fr 46fr 115fr;
+  --collage-columns-sm:47fr 53fr;
+  --collage-gap:var(--space-8-12);
+  --collage-radius:var(--radius-surface);
+  --collage-ratio:5/2;
+  --collage-ratio-sm:3/4;
+  --collage-rows:147fr 118fr;
+  --collage-rows-sm:5fr 5fr 6fr 5fr;
+  --collage-zoom:1.08;
 
-  /* Picture card */
-  --picture-card-name-size:var(--text-heading-5-size);
-  --picture-card-ratio:16/10;
-  --picture-card-text-padding:var(--space-16-24) var(--space-8) var(--space-8);
+  /* Sync wave */
+  --sync-wave-bg:var(--color-surface-muted);
+  --sync-wave-halo:var(--color-accent);
+  --sync-wave-height:var(--size-320-480);
+  --sync-wave-ink:var(--color-surface-inverse);
+  --sync-wave-loose:var(--color-ornament-separator);
+  --sync-wave-mark:var(--space-64-96);
+  --sync-wave-mark-ratio:7/4;
+  --sync-wave-mark-sm:var(--size-48);
+  --sync-wave-padding:var(--space-24-40);
+  --sync-wave-padding-sm:var(--space-16);
+  --sync-wave-radius:var(--radius-24);
+
+  /* Location */
+  --location-dot:var(--color-ornament);
+  --location-dot-city:var(--color-surface-inverse);
+  --location-map-pk:30%;
+  --location-map-pk-end:12%;
+  --location-map-pk-sm:62%;
+  --location-map-us:46%;
+  --location-map-us-sm:64%;
+  --location-map-us-xs:48%;
+  --location-photo-drop:-.12em;
+  --location-photo-gap:.08em;
+  --location-photo-height:.9em;
+  --location-photo-radius:.2em;
+  --location-photo-width:1.4em;
+  --location-shot-height:var(--size-200-240);
+
+  /* Face wall */
+  --face-wall-blur:var(--size-8);
+  --face-wall-columns:repeat(9,minmax(0,1fr));
+  --face-wall-columns-sm:repeat(5,minmax(0,1fr));
+  --face-wall-empty:var(--color-surface-muted);
+  --face-wall-fade:linear-gradient(var(--color-surface-inverse),transparent);
+  --face-wall-gap:var(--space-8-12);
+  --face-wall-pin:190vh;
+  --face-wall-radius:var(--radius-surface);
+  --face-wall-stage:100vh;
+
+  /* Point list */
+  --point-list-columns:var(--grid-cols-4);
+  --point-list-gap:var(--space-24-32);
+  --point-list-name-size:var(--text-heading-5-size);
 
   /* Art */
   --art-bg:var(--color-surface-muted);
@@ -952,28 +993,6 @@
   --row-list-name-size:var(--text-heading-4-size);
   --row-list-padding-y:var(--space-32-48);
   --row-list-text-size:var(--text-lead-size);
-
-  /* Sync track */
-  --sync-track-bar-bg:var(--color-surface-inverse);
-  --sync-track-bar-text:var(--color-text-inverse);
-  --sync-track-columns:minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr) var(--size-64) minmax(0,1fr);
-  --sync-track-columns-stacked:var(--grid-cols-1);
-  --sync-track-dot-size:var(--size-12);
-  --sync-track-draw-delay:var(--motion-base);
-  --sync-track-draw-duration:var(--motion-entrance);
-  --sync-track-handoff-height:var(--size-48);
-  --sync-track-handoff-line:var(--color-border-hover);
-  --sync-track-height:var(--size-160-200);
-  --sync-track-label-gap:var(--space-16);
-  --sync-track-lane-gap:var(--space-32-48);
-  --sync-track-line-color:var(--color-accent);
-  --sync-track-line-width:var(--border-width-thick);
-  --sync-track-name-size:var(--text-heading-5-size);
-  --sync-track-padding:var(--space-16-24);
-  --sync-track-radius:var(--radius-24);
-  --sync-track-stage-bg:var(--color-surface-muted);
-  --sync-track-step-padding-start:var(--space-32-48);
-  --sync-track-step-padding-top:var(--space-40-64);
 
   /* Stat list */
   --stat-list-border:var(--color-border-default);

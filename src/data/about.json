@@ -8,34 +8,63 @@
       "keeps it all in sync."
     ],
     "lede": "Synq is a design, engineering and growth partner for AI and tech startups. One senior team, with AI in the workflow, takes your work from the first idea to the live product and keeps improving it.",
-    "wall": [
-      [
-        "workwize-street-poster",
-        "team-sibghat",
-        "aliando-t-shirt"
-      ],
-      [
-        "ai-penguin-bottle",
-        "team-arslan",
-        "workwize-pricing"
-      ],
-      [
-        "aliando-event-poster",
-        "team-zeeshan",
-        "ai-penguin-app"
-      ],
-      [
-        "compound-app",
-        "team-usman",
-        "nexigence-stickers"
-      ],
-      [
-        "ai-penguin-mobile",
-        "team-shah",
-        "workwize-business-card"
-      ]
+    "collage": [
+      {
+        "area": "a",
+        "images": [
+          "workwize-tablet"
+        ]
+      },
+      {
+        "area": "b",
+        "images": [
+          "team-usman",
+          "team-shah",
+          "team-zeeshan",
+          "team-arslan",
+          "team-sibghat"
+        ]
+      },
+      {
+        "area": "c",
+        "images": [
+          "ai-penguin-mobile"
+        ]
+      },
+      {
+        "area": "d",
+        "images": [
+          "compound-cover"
+        ]
+      },
+      {
+        "area": "w",
+        "images": [
+          "nexigence-laptop"
+        ]
+      },
+      {
+        "area": "e",
+        "images": [
+          "workwize-business-card"
+        ]
+      },
+      {
+        "area": "f",
+        "images": [
+          "workwize-new-hire",
+          "ai-penguin-photography",
+          "workwize-team-at-work"
+        ]
+      },
+      {
+        "area": "g",
+        "images": [
+          "aliando-street-poster"
+        ]
+      }
     ],
-    "wallLabel": "The five people of the Synq team, among work for Workwize, AI Penguin, Aliando, Compound and Nexigence AI"
+    "collageLabel": "The five people of the Synq team, among work for Workwize, AI Penguin, Compound, Nexigence AI and Aliando"
   },
   "numbers": {
     "eyebrow": "What we do",
@@ -63,53 +92,16 @@
   },
   "sync": {
     "eyebrow": "Why the name",
-    "title": "Four vendors, three handoffs.",
-    "titleGrey": "Or one team in sync.",
-    "lede": "Most startups buy a launch in pieces, and every handoff costs time, context and a little of the idea. Synq is short for the fix: design, engineering, growth and AI, all in sync.",
-    "split": {
-      "label": "The usual way",
-      "note": "Four teams, three handoffs",
-      "stages": [
-        {
-          "kind": "Brand",
-          "name": "Brand studio"
-        },
-        {
-          "kind": "Product",
-          "name": "Product freelancer"
-        },
-        {
-          "kind": "Website",
-          "name": "Dev shop"
-        },
-        {
-          "kind": "Growth",
-          "name": "Growth agency"
-        }
-      ]
-    },
-    "synced": {
-      "label": "With Synq",
-      "note": "One team, no handoffs",
-      "stages": [
-        {
-          "kind": "Brand",
-          "name": "Identity and system"
-        },
-        {
-          "kind": "Product",
-          "name": "UI in code"
-        },
-        {
-          "kind": "Website",
-          "name": "Design and build"
-        },
-        {
-          "kind": "Growth",
-          "name": "SEO, AEO and CRO"
-        }
-      ]
-    }
+    "title": "Synq is short",
+    "titleGrey": "for in sync.",
+    "lede": "Design, engineering, growth and AI usually come from different places and pull in different directions. Here they run as one team, on one plan.",
+    "crafts": [
+      "Design",
+      "Engineering",
+      "Growth",
+      "AI"
+    ],
+    "label": "Four lines, one each for design, engineering, growth and AI. They start out of step and run into one shared line that ends at Synq."
   },
   "team": {
     "eyebrow": "The team",
@@ -121,48 +113,30 @@
     "eyebrow": "How we work",
     "title": "Four principles",
     "titleGrey": "behind every project.",
-    "lede": "They decide what we say yes to, how we plan a week and when we call something done.",
     "items": [
       {
         "name": "Look past the screen",
-        "text": "A page isn't finished when the mockup looks good. We think through the brand, the flows, the edge cases and the build, so the whole experience works.",
-        "image": "img/workwize-tablet.webp",
-        "alt": "The Workwize website on a tablet held in two hands"
+        "text": "We think through the brand, the flows and the edge cases, so the whole experience works."
       },
       {
-        "name": "Design close to the build",
-        "text": "The people who design it also ship it. We stay with the work through development, testing and launch, so the idea arrives intact.",
-        "image": "img/ai-penguin-spec.webp",
-        "alt": "A section of the AI Penguin website with its spacing marked for the build"
+        "name": "Stay close to the build",
+        "text": "The people who design it also ship it, through testing and launch."
       },
       {
         "name": "Move fast, stay clear",
-        "text": "You see real pages early and get an update every Friday. We decide quickly and say why, so speed never turns into chaos.",
-        "image": "img/workwize-wireframes.webp",
-        "alt": "Wireframes of the Workwize website pages"
+        "text": "You see real pages early and get an update every Friday."
       },
       {
         "name": "Own the result",
-        "text": "You agree to a written scope and a fixed price before we start. The code, the design files and the docs are yours from day one.",
-        "image": "img/aliando-guidelines.webp",
-        "alt": "Pages of the Aliando brand guidelines"
+        "text": "A written scope and a fixed price up front. The code and files are yours."
       }
     ]
   },
   "ai": {
     "eyebrow": "Working with AI",
-    "title": "AI does the groundwork.",
-    "titleGrey": "People make the calls.",
-    "lede": "We use AI every day, from research to code and testing. It gives a small senior team more reach. It never gets the last word.",
-    "human": {
-      "label": "What stays human",
-      "words": [
-        "Curiosity",
-        "Taste",
-        "Judgment"
-      ],
-      "text": "No tool knows what your company should stand for. That part is still a conversation between people."
-    },
+    "title": "A senior team",
+    "titleGrey": "that builds with AI.",
+    "lede": "AI is part of our day, from research to code and testing. We try new tools early, and people still make the final call.",
     "cards": [
       {
         "icon": "wrench",
@@ -171,7 +145,7 @@
       },
       {
         "icon": "robot",
-        "name": "Agents with written rules",
+        "name": "Our own agents",
         "text": "Our agents read the design system and our guides before they start. What has to be exact runs as tested code."
       },
       {
@@ -181,13 +155,21 @@
       },
       {
         "icon": "checks",
-        "name": "A person signs off",
+        "name": "People sign off",
         "text": "Agents draft. A senior person reviews each change, corrects what the agent got wrong and approves the release."
       }
     ],
     "link": {
       "href": "process.html",
-      "label": "See how we use AI on a project"
+      "label": "How we use AI on projects"
+    },
+    "human": {
+      "label": "What stays human",
+      "words": [
+        "Curiosity",
+        "Taste",
+        "Judgment"
+      ]
     }
   },
   "together": {
@@ -206,10 +188,6 @@
       {
         "name": "A team shaped by the problem",
         "text": "One project needs a brand and a website, the next needs product design and code. You get the people the work calls for."
-      },
-      {
-        "name": "Your working hours",
-        "text": "The team works from Islamabad. Calls, reviews and Slack run on US working hours, with overlap for the UK and EU."
       },
       {
         "name": "Built for what comes next",
@@ -251,6 +229,44 @@
         "name": "Reviews",
         "text": "Every client review in full.",
         "href": "reviews.html"
+      }
+    ]
+  },
+  "location": {
+    "titleStart": "Based in",
+    "titleEnd": "Islamabad,",
+    "titleGrey": "in sync with startups worldwide.",
+    "lede": "Our team works from Islamabad, at the foot of the Margalla Hills. Calls, reviews and Slack run on US working hours, with overlap for the UK and Europe.",
+    "mapLabel": "Two maps made of dots: the United States with New York marked, whose working hours we keep, and Pakistan with Islamabad marked, where the team is based.",
+    "us": {
+      "name": "New York",
+      "role": "Our working hours"
+    },
+    "pk": {
+      "name": "Islamabad",
+      "role": "Home base"
+    },
+    "photosLabel": "Islamabad",
+    "photos": [
+      {
+        "src": "img/islamabad-faisal-mosque-sunset.webp",
+        "alt": "Faisal Mosque and the city at sunset"
+      },
+      {
+        "src": "img/islamabad-city.webp",
+        "alt": "Islamabad from above at dusk, with the Margalla Hills behind"
+      },
+      {
+        "src": "img/islamabad-monument.webp",
+        "alt": "The Pakistan Monument after rain"
+      },
+      {
+        "src": "img/islamabad-faisal-mosque.webp",
+        "alt": "Faisal Mosque in front of the Margalla Hills"
+      },
+      {
+        "src": "img/islamabad-boulevard.webp",
+        "alt": "A wide road lined with trees, with the hills ahead"
       }
     ]
   }

@@ -16,7 +16,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
 WIDTHS = [320, 390, 768, 1024, 1440, 1920]
 JS = """() => (document.querySelectorAll('.reel figure[hidden]').forEach(f => { f.hidden = false; }), [...document.querySelectorAll('img')].filter(i => /(^|\\/)img\\/[^"]+\\.webp$/.test(i.getAttribute('src') || ''))
-  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.case .media, .hcm, .sty .md, .col') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
+  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.case .media, .hcm, .sty .md, .col, .collage, .location-photo') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
 
 plan = {}
 with sync_playwright() as p:

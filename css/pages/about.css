@@ -1,12 +1,13 @@
-/* About page: everything is components; page CSS only lays out the AI cards and sets widths. */
+/* About page: everything is components; page CSS only sets widths and the space around the location text and the AI cards. */
 @layer pages {
 .about-lede{max-width:var(--measure-lg)}
-.about-ai{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap)}
-.about-ai-human{grid-row:span 2}
-.about-ai-human-body{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-32-48)}
-.about-ai-words{display:grid;gap:var(--space-8);margin:0;padding:0;list-style:none}
-.about-ai-label{color:var(--color-text-inverse-secondary)}
+.about-location{margin-top:var(--space-content-gap)}
+.about-location-text{max-width:var(--measure-lg);margin:var(--space-heading-gap) 0 0}
+.about-ai-human{display:grid;justify-items:center;gap:var(--space-16)}
+.about-ai-human p{margin:0}
+.about-ai-after{margin-top:var(--space-content-gap)}
+.about-ai-cards{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap)}
 .about-more{margin-top:var(--space-content-gap)}
-@media (max-width:1000px){.about-ai{grid-template-columns:var(--grid-cols-2)}.about-ai-human{grid-row:auto;grid-column:1/-1}}
-@media (max-width:620px){.about-ai{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:1000px){.about-ai-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:620px){.about-ai-cards{grid-template-columns:var(--grid-cols-1)}}
 }
