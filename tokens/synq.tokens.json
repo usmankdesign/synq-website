@@ -6344,6 +6344,26 @@
      "name": "--plan-price-size"
     }
    }
+  },
+  "text-width": {
+   "$value": "{measure.title-lg}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-title-lg)",
+     "name": "--plan-text-width"
+    }
+   }
+  },
+  "text-width-two": {
+   "$value": "{measure.sm}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--measure-sm)",
+     "name": "--plan-text-width-two"
+    }
+   }
   }
  },
  "step": {

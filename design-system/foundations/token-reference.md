@@ -791,6 +791,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-featured-color` | `var(--color-text-primary)` |
 | `--plan-price-gap` | `var(--space-32)` |
 | `--plan-price-size` | `var(--text-heading-3-size)` |
+| `--plan-text-width` | `var(--measure-title-lg)` |
+| `--plan-text-width-two` | `var(--measure-sm)` |
 
 ### Step tabs
 
