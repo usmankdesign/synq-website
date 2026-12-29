@@ -875,14 +875,18 @@
   --team-reel-inset:max(var(--layout-gutter),calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter)));
 
   /* Team list */
+  --team-list-bg-hover:var(--color-accent);
   --team-list-column-gap:var(--space-24-32);
   --team-list-columns:var(--team-list-photo-size) minmax(0,1fr) auto;
   --team-list-columns-sm:var(--team-list-photo-size) minmax(0,1fr);
   --team-list-face:50% 8%;
-  --team-list-gap:var(--space-24);
   --team-list-name-size:var(--text-heading-5-size);
   --team-list-photo-size:var(--size-80);
   --team-list-radius:var(--radius-16);
+  --team-list-row-padding:var(--space-12);
+  --team-list-row-radius:var(--radius-surface);
+  --team-list-tag-bg-hover:var(--color-surface-inverse);
+  --team-list-tag-color-hover:var(--color-text-inverse);
 
   /* Team card */
   --team-card-meta-size:var(--text-body-size);
@@ -942,7 +946,7 @@
   --face-wall-pin:190vh;
   --face-wall-radius:var(--radius-surface);
   --face-wall-radius-sm:var(--radius-12);
-  --face-wall-stage:100vh;
+  --face-wall-room:var(--space-section);
 
   /* Point list */
   --point-list-columns:var(--grid-cols-4);

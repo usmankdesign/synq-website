@@ -1,10 +1,11 @@
-/* Face wall: nine columns of 4:5 tiles, portraits (a person may appear more than once) and empty ones, around a centered text. The stage stays in view while the portraits land
+/* Face wall: nine columns of 4:5 tiles, portraits (a person may appear more than once) and empty ones, around a centered text. The wall brings its own space above
+   (one section padding, so portraits can fly in from there): its section is flush-top. The stage stays in view while the portraits land
    (a CSS scroll timeline on .face-wall); without one, or with reduced motion, the wall is simply there and nothing is pinned.
    Up to 1000px: five columns of three tiles, the text below, nothing pinned.
    The last tile of a column fades out: every empty one, and a portrait in the fourth row.
    Animations are written in longhands: the build would fold the timeline into the shorthand, which browsers drop. */
 @layer components {
-.face-wall{overflow:clip}
+.face-wall{overflow:clip;padding-top:var(--face-wall-room)}
 .face-wall-frame{position:relative}
 .face-wall-grid{display:grid;grid-template-columns:var(--face-wall-columns);gap:var(--face-wall-gap)}
 .face-wall-column{display:grid;align-content:start;gap:var(--face-wall-gap);padding-top:calc(var(--face-hang)*100%)}
@@ -20,7 +21,7 @@
 .face-wall-face{animation-name:face-land;animation-timing-function:ease-out;animation-fill-mode:both;animation-timeline:--face-wall;animation-range:entry 10% contain 70%}
 .face-wall-empty{animation-name:face-appear;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--face-wall;animation-range:contain 30% contain 80%}
 }
-@media (prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:760px){.face-wall{height:var(--face-wall-pin)}.face-wall-stage{position:sticky;top:0;height:var(--face-wall-stage);padding-top:var(--header-height);box-sizing:border-box;display:grid;align-items:center}}}
+@media (prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:760px){.face-wall{height:var(--face-wall-pin)}.face-wall-stage{position:sticky;top:var(--face-wall-room)}}}
 @keyframes face-land{from{opacity:0;filter:blur(var(--face-wall-blur));transform:perspective(var(--size-960)) translate(calc(var(--face-x)*50%),calc(var(--face-y)*60%)) scale(2.1) rotateY(calc(var(--face-x)*11deg)) rotateX(calc(var(--face-y)*-12deg))}to{opacity:1;filter:none;transform:none}}
 @keyframes face-appear{from{opacity:0}to{opacity:1}}
 @media (max-width:620px){.face-wall{--face-wall-radius:var(--face-wall-radius-sm)}}

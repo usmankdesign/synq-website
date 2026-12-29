@@ -85,12 +85,12 @@ const ld = {
 <StatList items={data.numbers.items} />
 </Section>
 
-<Section id="sync" labelledby="sync-h">
+<Section space="continue" id="sync" labelledby="sync-h">
 <SectionHead eyebrow={data.sync.eyebrow} title={data.sync.title} titleGrey={data.sync.titleGrey} lede={data.sync.lede} id="sync-h" layout="split" />
 <SyncWave crafts={data.sync.crafts} label={data.sync.label} />
 </Section>
 
-<Section id="location" labelledby="location-h">
+<Section space="continue" id="location" labelledby="location-h">
 <LocationMap us={data.location.us} pk={data.location.pk} label={data.location.mapLabel} />
 <div class="about-location"><LocationTitle id="location-h" start={data.location.titleStart} end={data.location.titleEnd} grey={data.location.titleGrey} photos={data.location.photos} photosLabel={data.location.photosLabel} />
 <p class="text-lead text-secondary about-location-text">{data.location.lede}</p></div>
@@ -101,14 +101,14 @@ const ld = {
 <PointList items={data.principles.items} />
 </Section>
 
-<Section id="ai" labelledby="ai-h" container={false}>
+<Section space="flush-top" id="ai" labelledby="ai-h" container={false}>
 <FaceWall people={team.members} label="The people who make the calls"><SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="center" />
 <div class="about-ai-human"><p class="text-body text-secondary">{data.ai.human.label}</p><ul class="tag-list">{data.ai.human.words.map(w => <li class="tag tag--lg tag--muted">{w}</li>)}</ul></div></FaceWall>
 <div class="container about-ai-after"><div class="about-ai-cards">{data.ai.cards.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 <Cluster class="about-more" justify="center"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster></div>
 </Section>
 
-<Section id="together" labelledby="together-h">
+<Section space="continue" id="together" labelledby="together-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack></Fragment>
 <RowList items={data.together.items} numbered />
