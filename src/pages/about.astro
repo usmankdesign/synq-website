@@ -32,7 +32,6 @@ import data from '../data/about.json';
 import team from '../data/team.json';
 import '../../css/pages/about.css';
 
-
 const URL = 'https://synq.design/about';
 const ld = {
   '@context': 'https://schema.org',
@@ -91,11 +90,6 @@ const ld = {
 <SyncWave crafts={data.sync.crafts} label={data.sync.label} />
 </Section>
 
-<Section tone="inverse" id="team" labelledby="team-h" container={false}>
-<div class="container"><SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" inverse /></div>
-<TeamReel />
-</Section>
-
 <Section id="location" labelledby="location-h">
 <LocationMap us={data.location.us} pk={data.location.pk} label={data.location.mapLabel} />
 <div class="about-location"><LocationTitle id="location-h" start={data.location.titleStart} end={data.location.titleEnd} grey={data.location.titleGrey} photos={data.location.photos} photosLabel={data.location.photosLabel} />
@@ -116,12 +110,17 @@ const ld = {
 
 <Section id="together" labelledby="together-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack></Fragment>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack><img class="about-together-photo" src={data.together.photo.src} alt={data.together.photo.alt} loading="lazy"></Fragment>
 <RowList items={data.together.items} numbered />
 </AsideSplit>
 </Section>
 
-<Section space="continue" id="reviews" labelledby="reviews-h">
+<Section tone="inverse" id="team" labelledby="team-h" container={false}>
+<div class="container"><SectionHead eyebrow={data.team.eyebrow} title={data.team.title} titleGrey={data.team.titleGrey} lede={data.team.lede} id="team-h" layout="split" inverse /></div>
+<TeamReel />
+</Section>
+
+<Section id="reviews" labelledby="reviews-h">
 <SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
 <ReviewStrip />
 </Section>

@@ -1,11 +1,11 @@
 ---
 // Collage: eight pictures in one block, two rows high, with one tall tile. See design-system/components/collage.md.
 // tiles: area (a letter of the grid in css/components/collage.css) and one or more names from img/. A tile with several pictures cuts from one
-// to the next, one beat each. label: what the collage shows, read once as one picture. Without a script the first pictures stand still.
+// to the next, one beat each; tiles with only team portraits keep the face in view. label: what the collage shows, read once as one picture. Without a script the first pictures stand still.
 import PauseButton from './PauseButton.astro';
 import '../../css/components/collage.css';
 interface Props { tiles: { area: string; images: string[] }[]; label: string }
 const { tiles, label } = Astro.props;
 ---
-<div class="collage"><div class="collage-grid" role="img" aria-label={label}>{tiles.map(t => <div class="collage-tile" style={`--collage-area:${t.area}`} data-count={t.images.length > 1 ? t.images.length : undefined}>{t.images.map((n, i) => <img src={`img/${n}.webp`} alt="" loading="lazy" style={i ? `--collage-turn:${i}` : undefined}>)}</div>)}</div><PauseButton /></div>
+<div class="collage"><div class="collage-grid" role="img" aria-label={label}>{tiles.map(t => <div class:list={['collage-tile', t.images.every(n => n.startsWith('team-')) && 'collage-tile--people']} style={`--collage-area:${t.area}`} data-count={t.images.length > 1 ? t.images.length : undefined}>{t.images.map((n, i) => <img src={`img/${n}.webp`} alt="" loading="lazy" style={i ? `--collage-turn:${i}` : undefined}>)}</div>)}</div><PauseButton /></div>
 <script>import { ambient } from '../scripts/lib/ambient'; document.querySelectorAll<HTMLElement>('.collage').forEach(c => ambient(c));</script>
