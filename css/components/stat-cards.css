@@ -1,5 +1,5 @@
 /* Stat cards: figures as raised cards on a black section, three in a row.
-   --on-light: black cards on a white section. --four: four in a row, two below 1080px, one below 620px.
+   --on-light: white cards with a light border on a white section, with tag--muted. --four: four in a row, two below 1080px, one below 620px.
    <ul class="stat-cards"><li class="stat-card"><span class="tag tag--inverse"><svg>Label</span>
      <p class="stat-card-text"><b class="stat-card-value">150+</b> projects shipped since 2016.</p></li></ul>
    The pill sits at the top and the figure at the bottom, so figures share a line when the texts differ in length. */
@@ -9,7 +9,10 @@
 .stat-card .tag svg{color:inherit}
 .stat-card-text{margin:0;max-width:var(--stat-card-text-width);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
 .stat-card-value{display:block;margin-bottom:var(--space-title-gap);font-size:var(--stat-card-value-size);font-weight:var(--text-heading-2-weight);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing);font-variant-numeric:tabular-nums;color:var(--color-text-inverse)}
-.stat-cards--on-light{--stat-card-bg:var(--color-surface-inverse)}
+.stat-cards--on-light{--stat-card-bg:var(--color-surface-raised)}
+.stat-cards--on-light .stat-card{box-shadow:var(--ring-control)}
+.stat-cards--on-light .stat-card-text{color:var(--color-text-secondary)}
+.stat-cards--on-light .stat-card-value{color:var(--color-text-primary)}
 .stat-cards--four{grid-template-columns:var(--grid-cols-4)}
 @media (max-width:1080px){.stat-cards--four{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:760px){.stat-cards:not(.stat-cards--four){grid-template-columns:var(--grid-cols-1)}}
