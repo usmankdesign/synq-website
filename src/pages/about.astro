@@ -1,8 +1,8 @@
 ---
-// About. One idea runs through the page: Synq means one team in sync, with no handoffs between vendors.
-// Order: page header ("Synq, as in sync."), the sync track (the usual way against Synq), numbers on Mist, the founder,
-// how we work, the first two weeks (a numbered sequence on Mist), working with AI, where we work, closing CTA.
-// Content: src/data/about.json. Figures and credentials match the approved homepage. JSON-LD from the same data.
+// About. The idea of the page is the name: people and work start out of step and come into sync.
+// Order: page header and collage, what we do with numbers, why the name, the team (black), where we are, principles (Mist), working with AI,
+// working together, reviews, related pages (Mist), closing CTA. No founder section (Usman, 2026-12-29).
+// Content: src/data/about.json; people: src/data/team.json. Figures match the homepage.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
@@ -14,17 +14,25 @@ import Cluster from '../components/Cluster.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
-import SyncTrack from '../components/SyncTrack.astro';
+import IconTile from '../components/IconTile.astro';
+import Collage from '../components/Collage.astro';
+import SyncWave from '../components/SyncWave.astro';
+import LocationMap from '../components/LocationMap.astro';
+import LocationTitle from '../components/LocationTitle.astro';
+import FaceWall from '../components/FaceWall.astro';
+import PointList from '../components/PointList.astro';
 import StatList from '../components/StatList.astro';
-import LineList from '../components/LineList.astro';
+import TeamList from '../components/TeamList.astro';
 import RowList from '../components/RowList.astro';
 import AsideSplit from '../components/AsideSplit.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import LinkCards from '../components/LinkCards.astro';
 import Cta from '../components/Cta.astro';
 import data from '../data/about.json';
+import team from '../data/team.json';
 import '../../css/pages/about.css';
 
 const URL = 'https://synq.design/about';
-const f = data.founder;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,9 +42,8 @@ const ld = {
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
       { '@type': 'ListItem', position: 2, name: 'About', item: URL } ] },
-    { '@type': 'Person', '@id': 'https://synq.design/#founder', name: f.name, jobTitle: f.role,
-      worksFor: { '@id': 'https://synq.design/#org' }, image: 'https://synq.design/' + f.image,
-      award: ['LogoLounge Award 2024', 'LogoLounge Award 2025'], sameAs: f.links.map(l => l.href) },
+    { '@type': 'Organization', '@id': 'https://synq.design/#org', name: 'Synq', url: 'https://synq.design/',
+      employee: team.members.map(m => ({ '@type': 'Person', name: m.name, jobTitle: m.role, image: 'https://synq.design/' + m.image })) },
   ],
 };
 ---
@@ -46,7 +53,7 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Synq: one senior team for AI and tech startups</title>
-<meta name="description" content="Synq is a design, engineering and growth partner for AI and tech startups, from seed to Series B. Founded by Usman Qureshi, two-time LogoLounge Award winner.">
+<meta name="description" content="Meet Synq, a design, engineering and growth partner for AI and tech startups: the five people on the team, how we work, and how we use AI.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
@@ -58,71 +65,75 @@ const ld = {
 <meta property="og:image" content="https://synq.design/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Synq: design that turns attention into revenue">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader labelledby="about-h" class="about-header">
+<PageHeader variant="center" labelledby="about-h">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
-<PageTitle id="about-h" class="text-display" lines={['Synq, as', 'in sync.']} />
-<p class="page-header-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="projects.html">See the work</Button></Cluster>
+<PageTitle id="about-h" lines={data.hero.title} />
+<p class="page-header-lede about-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#team">Meet the team</Button></Cluster>
 </PageHeader>
 
-<Section space="flush-top" id="sync" labelledby="sync-h">
-<SectionHead eyebrow={data.sync.eyebrow} title={data.sync.title} titleGrey={data.sync.titleGrey} lede={data.sync.lede} id="sync-h" layout="split" />
-<SyncTrack split={data.sync.split} sync={data.sync.synced} class="about-sync" />
-</Section>
+<Section as="div" space="flush-top"><Collage tiles={data.hero.collage} label={data.hero.collageLabel} /></Section>
 
-<Section tone="muted" id="numbers" labelledby="numbers-h">
-<h2 class="text-heading-3 about-numbers-title" id="numbers-h">{data.numbers.title}</h2>
+<Section space="continue" id="numbers" labelledby="numbers-h">
+<SectionHead eyebrow={data.numbers.eyebrow} title={data.numbers.title} titleGrey={data.numbers.titleGrey} lede={data.numbers.lede} id="numbers-h" layout="split" />
 <StatList items={data.numbers.items} />
 </Section>
 
-<Section id="founder" labelledby="founder-h">
-<div class="about-founder">
-<figure class="about-founder-card">
-<img class="about-founder-photo" src={f.image} alt={f.imageAlt} width="320" height="320" loading="lazy">
-<figcaption><Stack gap="sm"><p class="text-heading-5">{f.name}</p><p class="text-body text-secondary">{f.role}</p></Stack>
-<Cluster class="about-founder-links">{f.links.map(l => <TextLink href={l.href} target="_blank" rel="noopener">{l.label}</TextLink>)}</Cluster></figcaption>
-</figure>
-<div class="about-founder-body">
-<Eyebrow marker={false}>{f.eyebrow}</Eyebrow>
-<h2 class="section-title" id="founder-h">{f.title}</h2>
-<Stack gap="md" class="about-founder-story">{f.story.map(p => <p class="text-lead text-secondary">{p}</p>)}</Stack>
-<StatList items={f.credentials} size="sm" label="Recognition" class="about-founder-credentials" />
-</div>
-</div>
+<Section space="continue" id="sync" labelledby="sync-h">
+<SectionHead eyebrow={data.sync.eyebrow} title={data.sync.title} titleGrey={data.sync.titleGrey} lede={data.sync.lede} id="sync-h" layout="split" />
+<SyncWave crafts={data.sync.crafts} label={data.sync.label} />
 </Section>
 
-<Section id="principles" labelledby="principles-h">
-<SectionHead eyebrow={data.principles.eyebrow} title={data.principles.title} id="principles-h" />
-<RowList items={data.principles.items} />
+<Section space="continue" id="location" labelledby="location-h">
+<LocationMap us={data.location.us} pk={data.location.pk} label={data.location.mapLabel} />
+<div class="about-location"><LocationTitle id="location-h" start={data.location.titleStart} end={data.location.titleEnd} grey={data.location.titleGrey} photos={data.location.photos} photosLabel={data.location.photosLabel} />
+<p class="text-lead text-secondary about-location-text">{data.location.lede}</p></div>
 </Section>
 
-<Section tone="muted" id="start" labelledby="start-h">
+<Section tone="muted" id="principles" labelledby="principles-h">
+<SectionHead eyebrow={data.principles.eyebrow} title={data.principles.title} titleGrey={data.principles.titleGrey} id="principles-h" />
+<PointList items={data.principles.items} />
+</Section>
+
+<Section space="flush-top" id="ai" labelledby="ai-h" container={false}>
+<FaceWall people={team.members} label="The people who make the calls"><SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="center" />
+<div class="about-ai-human"><p class="text-body text-secondary">{data.ai.human.label}</p><ul class="tag-list">{data.ai.human.words.map(w => <li class="tag tag--lg tag--muted">{w}</li>)}</ul></div></FaceWall>
+<div class="container about-ai-after"><div class="about-ai-cards">{data.ai.cards.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<Cluster class="about-more" justify="center"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster></div>
+</Section>
+
+<Section space="continue" id="together" labelledby="together-h">
 <AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.start.eyebrow}</Eyebrow><h2 class="section-title" id="start-h">{data.start.title}</h2><p class="text-body text-secondary about-start-intro">{data.start.intro}</p></Fragment>
-<RowList items={data.start.items} numbered />
+<Fragment slot="aside"><Eyebrow marker={false}>{data.together.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="together-h">{data.together.title}</h2><p class="text-body text-secondary">{data.together.lede}</p></Stack></Fragment>
+<RowList items={data.together.items} numbered />
 </AsideSplit>
 </Section>
 
-<Section id="ai" labelledby="ai-h">
-<SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="split" />
-<div class="about-ai">
-{data.ai.cards.map((c, i) => <Card size="lg" tone={i === 1 ? 'inverse' : 'default'} class="about-ai-card"><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
-</div>
+<Section space="continue" id="team" labelledby="team-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.team.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="team-h">{data.team.title}</h2><p class="text-body text-secondary">{data.team.lede}</p></Stack></Fragment>
+<TeamList />
+</AsideSplit>
 </Section>
 
-<Section space="flush-top" id="place" labelledby="place-h">
-<AsideSplit class="about-place">
-<Fragment slot="aside"><Eyebrow marker={false}>{data.place.eyebrow}</Eyebrow></Fragment>
-<h2 class="text-heading-3" id="place-h">{data.place.title}</h2>
-<p class="text-body text-secondary about-place-text">{data.place.text}</p>
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Section tone="muted" id="keep-exploring" labelledby="explore-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p></Stack></Fragment>
+<LinkCards items={data.explore.items} />
 </AsideSplit>
 </Section>
 
 <Cta />
+<script>import '../scripts/pages/about';</script>
 </Page>

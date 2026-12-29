@@ -1,0 +1,17 @@
+/* Team list: one row per person, without lines. Under the pointer a row turns yellow and its labels black: at once when it
+   comes, fading slowly when it leaves, so the row before still glows. Portrait on the left, name with the title under it, labels at the right end.
+   Up to 620px, and between 901 and 1080px beside a heading, the labels go under the title.
+   <ul class="team-list"><li class="team-list-row"><img class="team-list-photo"><h3 class="team-list-name">Name</h3><p class="team-list-role">Title</p><ul class="tag-list">...</ul></li></ul> */
+@layer components {
+.team-list{margin:calc(-1*var(--team-list-row-padding));padding:0;list-style:none}
+.team-list-row{padding:var(--team-list-row-padding);border-radius:var(--team-list-row-radius);display:grid;grid-template-columns:var(--team-list-columns);align-items:center;column-gap:var(--team-list-column-gap)}
+.team-list-photo{grid-row:1/span 2;display:block;width:var(--team-list-photo-size);height:var(--team-list-photo-size);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--team-list-radius);background:var(--color-surface-placeholder)}
+.team-list-name{align-self:end;margin:0;font-size:var(--team-list-name-size);font-weight:var(--text-heading-6-weight);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.team-list-role{grid-column:2;align-self:start;margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.team-list .tag-list{grid-column:3;grid-row:1/span 2}
+.team-list-row,.team-list-role,.team-list .tag{transition:background-color var(--motion-slower) var(--motion-ease),color var(--motion-slower) var(--motion-ease)}
+@media (hover:hover){.team-list-row:hover{background:var(--team-list-bg-hover)}.team-list-row:hover .team-list-role{color:var(--color-text-on-accent)}.team-list-row:hover .tag{background:var(--team-list-tag-bg-hover);color:var(--team-list-tag-color-hover)}
+.team-list-row:hover,.team-list-row:hover .team-list-role,.team-list-row:hover .tag{transition-duration:var(--motion-instant)}}
+@media (prefers-reduced-motion:reduce){.team-list-row,.team-list-role,.team-list .tag{transition:none}}
+@media (max-width:620px),(min-width:901px) and (max-width:1080px){.team-list-row{grid-template-columns:var(--team-list-columns-sm)}.team-list-photo{grid-row:1/span 3;align-self:start}.team-list .tag-list{grid-column:2;grid-row:3;margin-top:var(--space-12)}}
+}

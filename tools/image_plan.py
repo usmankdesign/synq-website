@@ -15,8 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'guide-ai-website-editing', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
 WIDTHS = [320, 390, 768, 1024, 1440, 1920]
-JS = """() => (document.querySelectorAll('.reel figure[hidden]').forEach(f => { f.hidden = false; }), [...document.querySelectorAll('img')].filter(i => /(^|\\/)img\\/[^"]+\\.webp$/.test(i.getAttribute('src') || ''))
-  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.case .media, .hcm, .sty .md, .col') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
+JS = """() => (document.querySelectorAll('.reel figure[hidden], .collage img[hidden], .location-shots[hidden]').forEach(f => { f.hidden = false; }), [...document.querySelectorAll('img')].filter(i => /(^|\\/)img\\/[^"]+\\.webp$/.test(i.getAttribute('src') || ''))
+  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), small: Boolean(i.closest('[data-count], .collage-tile') && r.width < innerWidth * .6), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.case .media, .hcm, .sty .md, .col, .collage, .location-photo') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
 
 plan = {}
 with sync_playwright() as p:
@@ -29,7 +29,8 @@ with sync_playwright() as p:
             found = pg.evaluate(JS); ctx.close()
             if rows is None: rows = [{'src': f['src'], 'width': {}, 'fold': False, 'area': 0} for f in found]
             for row, f in zip(rows, found):
-                row['width'][w] = f['w']
+                # the collage's small tiles change every 2.4 seconds: on a phone 2.5 pixels per CSS pixel is sharp enough
+                row['width'][w] = round(f['w'] * .83) if f['small'] and w < 760 else f['w']
                 if w in (390, 1440) and f['top'] < 900 and f['w'] > 0:
                     row['fold'] = True
                     if w == 1440: row['area'] = f['area']

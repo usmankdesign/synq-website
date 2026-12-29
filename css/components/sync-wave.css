@@ -1,0 +1,11 @@
+/* Sync wave: a Mist panel. Left the four crafts, one under the other; right the Synq mark on black; between them four lines on a canvas.
+   The script reads the colors from --sync-wave-loose (out of step), --sync-wave-ink (in step) and --sync-wave-halo (the glow of the shared line). */
+@layer components {
+.sync-wave{position:relative;border-radius:var(--sync-wave-radius);background:var(--sync-wave-bg);overflow:hidden}
+.sync-wave-stage{position:relative;display:flex;align-items:stretch;justify-content:space-between;min-height:var(--sync-wave-height);padding:var(--sync-wave-padding);box-sizing:border-box}
+.sync-wave-canvas{position:absolute;inset:0;width:100%;height:100%}
+.sync-wave-crafts{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.sync-wave-mark{position:relative;align-self:center;display:grid;place-items:center;aspect-ratio:var(--sync-wave-mark-ratio);height:var(--sync-wave-mark);border-radius:var(--radius-surface);background:var(--color-surface-inverse)}
+.sync-wave-mark img{display:block;width:60%;height:auto}
+@media (max-width:760px){.sync-wave-stage{padding:var(--sync-wave-padding-sm)}.sync-wave-mark{height:var(--sync-wave-mark-sm)}.sync-wave-crafts .tag{height:var(--tag-height);padding:0 var(--tag-padding-x);font-size:var(--tag-font-size)}}
+}

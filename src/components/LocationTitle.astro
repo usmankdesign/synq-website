@@ -1,0 +1,10 @@
+---
+// LocationTitle: a section title with a small picture in the first line. The picture changes by itself, fans out on hover and opens a row of
+// Moves with src/scripts/lib; the page starts it (src/scripts/pages/about.ts).
+// all pictures under the title when pressed; that row loads its pictures only then. See design-system/components/location.md. photos: image paths with their alt text.
+import '../../css/components/location.css';
+interface Props { id: string; start: string; end: string; grey: string; photos: { src: string; alt: string }[]; photosLabel: string }
+const { id, start, end, grey, photos, photosLabel } = Astro.props;
+---
+<div class="location-head"><h2 class="section-title" id={id} aria-label={`${start} ${end} ${grey}`}>{start} <button class="location-photo" type="button" aria-expanded="false" aria-controls={`${id}-photos`} aria-label={`Show pictures of ${photosLabel}`}>{photos.slice(1, 4).map(p => <i class="location-fan"><img src={p.src} alt="" loading="lazy"></i>)}<i class="location-face">{photos.map((p, i) => <img class={i ? undefined : 'is-on'} src={p.src} alt="" loading="lazy">)}</i></button> {end}<span>{grey}</span></h2>
+<div class="location-shots" id={`${id}-photos`} hidden inert><ul>{photos.map(p => <li><img src={p.src} alt={p.alt} loading="lazy"></li>)}</ul></div></div>
