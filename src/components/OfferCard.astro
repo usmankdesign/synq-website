@@ -1,0 +1,34 @@
+---
+// Offer card: one thing we sell. Icon and name, who it suits, the price and time, what is included, one promise, the call and "What's in it", which opens the full list in a dialog.
+// layout: default (one of three) | media (a picture or a flow on top, one of two) | wide (alone on a row). featured: black, one per row. See design-system/components/offer-card.md.
+// The page starts its script: see src/scripts/pages/pricing.ts.
+import Button from './Button.astro';
+import CheckMark from './CheckMark.astro';
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import MotionClip from './MotionClip.astro';
+import Tag from './Tag.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/offer-card.css';
+interface Point { name: string; text: string }
+export interface Offer { id: string; icon: string; name: string; text: string; from?: string; price: string; per: string; time: string; badge?: string; points: string[]; note: { title: string; text: string }; cta: string; how: Point[]; items: Point[]; link?: { href: string; label: string };
+  media?: { video?: string; src: string; alt: string; label?: string; caption: string }; flow?: { ask: string; steps: { icon: string; name: string }[]; done: string } }
+interface Props { offer: Offer; layout?: 'default' | 'media' | 'wide'; labels: { how: string; items: string; more: string }; href?: string }
+const { offer: o, layout = 'default', labels, href = 'intro.html' } = Astro.props;
+const featured = Boolean(o.badge);
+---
+<article class:list={['offer', layout !== 'default' && `offer--${layout}`, featured && 'offer--featured']} id={o.id} aria-labelledby={`${o.id}-h`}>
+{o.badge && <span class="offer-badge"><Tag tone="accent">{o.badge}</Tag></span>}
+{o.media && <figure class="offer-media">{o.media.video ? <MotionClip video={o.media.video} poster={o.media.src} alt={o.media.alt} label={o.media.label ?? o.name} /> : <img src={o.media.src} alt={o.media.alt} loading="lazy">}<figcaption>{o.media.caption}</figcaption></figure>}
+{o.flow && <div class="offer-media offer-flow"><p class="offer-flow-ask">{o.flow.ask}</p><ol>{o.flow.steps.map((f, i) => <li style={`--i:${i}`}><IconTile name={`service/${f.icon}`} raised />{f.name}</li>)}</ol><p class="offer-flow-done"><CheckMark />{o.flow.done}</p></div>}
+<div class="offer-head"><div class="offer-title"><IconTile name={`service/${o.icon}`} /><h3 id={`${o.id}-h`}>{o.name}</h3></div><p class="offer-text">{o.text}</p></div>
+<div class="offer-cost"><p class="offer-price">{o.from && <span>{o.from}</span>}<b>{o.price}</b><span>{o.per}</span></p><p class="offer-time">{o.time}</p></div>
+<ul class="offer-points">{o.points.map(p => <li><CheckMark />{p}</li>)}</ul>
+<p class="offer-note"><IconTile name="service/checks" size="sm" raised={!featured} /><span><b>{o.note.title}</b>{o.note.text}</span></p>
+<div class="offer-actions"><Button href={href} variant={featured ? 'inverse' : 'primary'}>{o.cta}</Button><button class:list={['link', 'offer-more', featured && 'link--inverse']} type="button" aria-haspopup="dialog" aria-label={`${labels.more}: ${o.name}`} data-offer={o.id}>{labels.more}</button></div>
+</article>
+<dialog class="offer-dialog" id={`${o.id}-more`} aria-labelledby={`${o.id}-more-h`}>
+<div class="offer-dialog-head"><div><h3 id={`${o.id}-more-h`}>{o.name}</h3><p class="offer-price">{o.from && <span>{o.from}</span>}<b>{o.price}</b><span>{o.per}</span></p></div><button class="offer-dialog-close" type="button" aria-label="Close"><Icon name="close" /></button></div>
+<div class="offer-dialog-body" tabindex="0" role="group" aria-label={`${o.name}, details`}>{[[labels.how, o.how], [labels.items, o.items]].map(([label, list]) => <div><h4>{label as string}</h4><ul>{(list as Point[]).map(p => <li><CheckMark /><span><b>{p.name}</b>{p.text}</span></li>)}</ul></div>)}</div>
+<div class="offer-dialog-foot"><Button href={href} variant="primary">{o.cta}</Button>{o.link && <TextLink href={o.link.href}>{o.link.label}</TextLink>}</div>
+</dialog>

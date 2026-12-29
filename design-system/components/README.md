@@ -32,7 +32,10 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 | Plan cards | [plan-cards.md](plan-cards.md) | `<PlanCards>` | `plan-cards.css` | `.plan-cards`, `.plan` | `--two`, `--featured` | Website design, Brand identity |
 | Keep list | [keep-list.md](keep-list.md) | `<KeepList>` | `keep-list.css` | `.keep-list` | four tints in turn | Brand identity |
 | Check list | [check-list.md](check-list.md) | `<CheckList>` | `check-list.css` | `.check-list` | none | Homepage services |
-| Price picker | [price-picker.md](price-picker.md) | `<PricePicker>` | `price-picker.css` | `.price-picker`, `.price-option`, `.price-panel` | `.is-active` | Pricing |
+| Tab switch | [tab-switch.md](tab-switch.md) | `<TabSwitch>` | `tab-switch.css` | `.tab-switch`, `.tab-switch-tab` | `aria-selected` | Pricing |
+| Offer card | [offer-card.md](offer-card.md) | `<OfferCard>` | `offer-card.css` | `.offer`, `.offer-dialog` | `--featured`, `--media`, `--wide` | Pricing |
+| Team plan | [team-plan.md](team-plan.md) | `<TeamPlan>` | `team-plan.css` | `.team-plan` | none | Pricing |
+| Agent demos | [agent-demos.md](agent-demos.md) | `<AgentDemos>` | `agent-demo.css` | `.agent-demos`, `.agent-demo` | `data-state` | Pricing |
 | Step tabs | [step-tabs.md](step-tabs.md) | `<StepTabs>` | `step-tabs.css` | `.step-tabs`, `.step-tab`, `.step-panel` | `.is-done`, `.is-active` | Brand identity |
 | Decision table | [decision-table.md](decision-table.md) | `<DecisionTable>` | `decision-table.css` | `.decision-table` | hover, stacked | Brand identity |
 | Schedule | [schedule.md](schedule.md) | `<Schedule>` | `schedule.css` | `.schedule` | plan switch, open card | Website design |

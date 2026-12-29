@@ -795,20 +795,46 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-text-width` | `var(--measure-title-lg)` |
 | `--plan-text-width-two` | `var(--measure-sm)` |
 
-### Price picker
+### Offer
 
 | Token | Value |
 |---|---|
-| `--price-picker-active-bg` | `var(--color-surface-inverse)` |
-| `--price-picker-active-color` | `var(--color-text-inverse)` |
-| `--price-picker-active-secondary` | `var(--color-text-inverse-secondary)` |
-| `--price-picker-bg` | `var(--color-surface-raised)` |
-| `--price-picker-color` | `var(--color-text-primary)` |
-| `--price-picker-columns` | `var(--grid-split-5-6)` |
-| `--price-picker-gap` | `var(--space-card-gap)` |
-| `--price-picker-line` | `var(--color-border-default)` |
-| `--price-picker-note-bg` | `var(--color-surface-muted)` |
-| `--price-picker-price-size` | `var(--text-heading-3-size)` |
+| `--offer-bg` | `var(--color-surface-raised)` |
+| `--offer-color` | `var(--color-text-primary)` |
+| `--offer-dialog-backdrop` | `var(--color-black-a9)` |
+| `--offer-featured-bg` | `var(--color-surface-inverse)` |
+| `--offer-featured-check-bg` | `var(--color-surface-inverse-raised)` |
+| `--offer-featured-color` | `var(--color-text-inverse)` |
+| `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
+| `--offer-price-size` | `var(--text-heading-3-size)` |
+
+### Tab switch
+
+| Token | Value |
+|---|---|
+| `--tab-switch-active-color` | `var(--color-text-inverse)` |
+| `--tab-switch-bg` | `var(--color-surface-raised)` |
+| `--tab-switch-color` | `var(--color-text-primary)` |
+| `--tab-switch-gap` | `var(--space-content-gap)` |
+| `--tab-switch-height` | `var(--size-48)` |
+| `--tab-switch-inset` | `var(--space-4)` |
+| `--tab-switch-thumb` | `var(--color-surface-inverse)` |
+
+### Team plan
+
+| Token | Value |
+|---|---|
+| `--team-plan-bg` | `var(--color-surface-raised)` |
+| `--team-plan-map-bg` | `var(--color-surface-muted)` |
+
+### Agent
+
+| Token | Value |
+|---|---|
+| `--agent-card-bg` | `var(--color-surface-muted)` |
+| `--agent-demo-bg` | `var(--color-surface-raised)` |
+| `--agent-demo-height` | `var(--size-400)` |
+| `--agent-line` | `var(--color-border-default)` |
 
 ### Step tabs
 

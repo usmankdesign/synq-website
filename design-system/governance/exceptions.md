@@ -135,6 +135,7 @@ Places where the approved design does not follow the system's own rules perfectl
 **Different on purpose** (measured by `tools/consistency.py`, or outside its scope)
 | Where | Why |
 |---|---|
+| Offers with a picture on the pricing page have the price beside the name, the three main offers under it | Two layouts of `<OfferCard>` for two widths |
 | Open and closed panels in "How startups work with us" and the stories | They are two states of one card |
 | The two halves of the 80/20 figure; the square inner corners of the joined sync bar | Each is one shape in parts |
 | About's title at display size; the homepage hero | One opening statement each |

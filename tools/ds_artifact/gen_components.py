@@ -26,7 +26,6 @@ COMPS = {}
 def comp(name, group, height, readme, body, style='', script='', bg='var(--color-bg-page)'):
     COMPS[name] = (readme.strip() + '\n', preview(group, height, body, style, script, bg, 1440 if name in WIDE else None))
 
-PRICE_JS = "const os=[...document.querySelectorAll('.price-option')];os.forEach(o=>o.addEventListener('click',()=>os.forEach(x=>{x.setAttribute('aria-pressed',String(x===o));document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-active',x===o)})))"
 TOGGLE_JS = "document.querySelectorAll('.accordion').forEach(i=>{const b=i.querySelector('.accordion-trigger');b.addEventListener('click',()=>{const o=i.classList.toggle('open');b.setAttribute('aria-expanded',String(o))})});document.querySelectorAll('.demo-row').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')))"
 
 comp('Button', 'Actions', 120, """
@@ -403,20 +402,59 @@ Our engagements side by side on a black section: name, price, one line, a button
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
 
-comp('PricePicker', 'Content', 880, """
-# Price picker
-Every service with its price in a list, and the chosen one in full beside it: who it suits, the price, what you get and one promise. On a Mist section.
+comp('TabSwitch', 'Navigation', 90, """
+# Tab switch
+Two or three views of one section, chosen with a pill whose dark thumb slides under the open tab. On a Mist section, centered above the panels.
 
-**Markup** `<PricePicker groups={[{ name, options: [{ id, icon, name, from, price, per, time, text, cta, items, note }] }]} listLabel="What you get" />`, data in `src/data/pricing.json`.
+**Markup** `<TabSwitch label="Projects or monthly plans" tabs={[{ id: 'projects', label: 'One-time projects' }, { id: 'monthly', label: 'Monthly plans' }]} />`. Each panel is `<div role="tabpanel" id="projects" aria-labelledby="tab-projects">`; every panel but the first starts `hidden`.
 
-**Prices** the same as in the plan cards and the FAQ. An option without a public price says "Fixed quote".
+**Behaviour** (`src/scripts/lib/tab-switch.ts`) a link to a panel, or to anything inside it (`/pricing#seo-aeo`), opens that panel first.
 
-**The chosen row** is black, like the open tile of the step tabs. On hover the icon tile of another row turns black.
+**Use** for two views of the same kind of thing. To filter a list use the filter; for steps in order use the step tabs.
 
-**Behaviour** (`src/scripts/lib/price-picker.ts`) one option is open at a time. A link to `/pricing#<id>` opens that option. Below 1000px the details open right under the row, and the row keeps its place on the screen.
+**Tokens** `--tab-switch-*`.
+""", grab(PP, r'<div class="tab-switch".*?</div>'), bg='var(--color-surface-muted)')
 
-**Tokens** `--price-picker-*`.
-""", grab(PP, r'<div class="price-picker".*?</div>\s*</div>\s*(?=</div>|</section>|<script)'), bg='var(--color-surface-muted)', script=PRICE_JS)
+comp('OfferCard', 'Content', 1240, """
+# Offer card
+One thing we sell: icon and name, who it suits, the price and the time, what is included, one promise, the call to action and "What's in it", which opens the full list in a dialog. On a Mist section.
+
+**Markup** `<OfferCard offer={offer} labels={{ how, items, more }} />`, data in `src/data/pricing.json`.
+
+**Layouts** default: one of three in a row. `layout="media"`: a picture, a clip or a four-step flow on top, one of two in a row. `layout="wide"`: alone on a row.
+
+**Featured** an offer with a `badge` is black with a yellow price; one per row, never two next to each other.
+
+**Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
+
+**Line-up** in a row the promise and the buttons stand on one line; the line under the name takes two lines in every card.
+
+**Tokens** `--offer-*`.
+""", grab(PP, r'<div class="pricing-row pricing-row--three">.*?</div>\s*(?=<div class="pricing-row">)').replace('<div class="pricing-row pricing-row--three">', '<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));padding-top:16px">'), bg='var(--color-surface-muted)')
+
+comp('TeamPlan', 'Content', 420, """
+# Team plan
+How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On a Mist section, above the monthly offers.
+
+**Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `@name` shows a portrait from `img/team-<name>.webp`.
+
+**Tokens** `--team-plan-*`.
+""", grab(PP, r'<div class="team-plan">.*?(?=<div class="pricing-row)'), bg='var(--color-surface-muted)')
+
+comp('AgentDemos', 'Content', 720, """
+# Agent demos
+Three Mist cards with small working product windows: a chat that edits the site, brand tokens that change a page, and a Slack thread with an agent. On a white section.
+
+**Markup** `<AgentDemos items={[{ id: 'claude', label, title, text, link }, { id: 'system', ... }, { id: 'slack', ... }]} />`.
+
+**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window plays its story once, in under five seconds, when it comes into view, and then waits for the visitor: preview, approve and undo; change the color and the corners; ask for a change. The first press ends the story. The button at the top right plays it again.
+
+**Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
+
+**Color** black, white, Mist and the yellow accents only. The names and pages in the windows are examples, never clients.
+
+**Tokens** `--agent-*`.
+""", grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
 
 comp('KeepList', 'Content', 160, """
 # Keep list
@@ -759,7 +797,10 @@ A11Y = {
  'ReviewColumns': 'The repeated cards are `aria-hidden` and hold no tab stops. The Pause button (WCAG 2.2.2) uses `aria-pressed` and is named "Pause the moving reviews".',
  'LinkCards': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.',
  'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
- 'PricePicker': 'Rows are buttons with `aria-pressed` and `aria-controls`; the details are a region named by their heading. The details follow their row in the page order, so the next Tab after a chosen row goes into them.',
+ 'TabSwitch': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. Left and right arrows, Home and End move between tabs. The thumb is decorative; the open tab carries `aria-selected`.',
+ 'OfferCard': 'An `<article>` named by its heading. "What\'s in it" is a button named with the offer that opens a native modal `<dialog>`: focus stays inside, Escape closes it and focus returns to the button. The long list can be scrolled with the keyboard.',
+ 'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
+ 'AgentDemos': 'Each window is a group named as an example. The story lasts under five seconds and is not announced; a result the visitor asks for is, in a polite status line. Colors have names, chosen options carry `aria-pressed`, and focus moves to the next button when the pressed one goes away.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',

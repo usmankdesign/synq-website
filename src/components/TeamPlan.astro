@@ -1,0 +1,18 @@
+---
+// Team plan: your company, our team under it with faces and what they do, and one paragraph on how a monthly plan works. See design-system/components/team-plan.md.
+import Tag from './Tag.astro';
+import '../../css/components/team-plan.css';
+interface Props { title: string; text: string; tags: string[]; mapLabel: string; map: string[]; rows: string[][] }
+const { title, text, tags, mapLabel, map, rows } = Astro.props;
+const accent = new Set(['Websites', 'Astro and Next.js', 'Design systems']);
+---
+<div class="team-plan">
+<div class="team-plan-map" aria-hidden="true">
+<p>{mapLabel}</p>
+<div class="team-plan-company">{map.map(m => <Tag pill>{m}</Tag>)}</div>
+<span class="team-plan-line"></span>
+<span class="team-plan-logo"><img src="img/synq-white.svg" alt="" width="66" height="20"></span>
+<div class="team-plan-rows">{rows.map(r => <div>{r.map(x => x.startsWith('@') ? <span class="team-plan-face"><img src={`img/team-${x.slice(1)}.webp`} alt="" loading="lazy"></span> : <Tag pill tone={accent.has(x) ? 'accent' : 'default'}>{x}</Tag>)}</div>)}</div>
+</div>
+<div class="team-plan-text"><h3>{title}</h3><p>{text}</p><div class="tag-list">{tags.map(t => <Tag tone="muted" size="lg" pill>{t}</Tag>)}</div></div>
+</div>

@@ -3,7 +3,7 @@
 Every change to `css/tokens.css` is logged here, newest first.
 
 ## 9.44.0
-**Added, component:** `--price-picker-*` (10). **Changed, component:** `--check-mark-icon-size` (8 to 12px).
+**Added, component:** `--offer-*` (8), `--tab-switch-*` (7), `--team-plan-*` (2), `--agent-*` (4). **Changed, component:** `--check-mark-icon-size` (8 to 12px).
 
 ## 9.42.0
 **Added, semantic:** `--color-surface-muted-strong` (gray-5, a header bar on a Mist table). **Added, component:** `--check-list-*` (4), `--check-mark-*` (4), `--plan-text-width`, `--plan-text-width-two`, `--step-tabs-top`, `--decision-table-head-bg`, `--decision-table-head-padding-y`, `--decision-table-padding-x`, `--decision-table-padding-y`. **Changed, component:** `--decision-table-row-hover`. **Removed, component:** `--decision-table-inset`, `--decision-table-padding`, `--decision-table-row-radius`.

@@ -13,8 +13,10 @@ import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import IconTile from '../components/IconTile.astro';
 import TrustStrip from '../components/TrustStrip.astro';
-import PricePicker from '../components/PricePicker.astro';
-import PointList from '../components/PointList.astro';
+import TabSwitch from '../components/TabSwitch.astro';
+import OfferCard, { type Offer } from '../components/OfferCard.astro';
+import TeamPlan from '../components/TeamPlan.astro';
+import AgentDemos from '../components/AgentDemos.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import AccordionList from '../components/AccordionList.astro';
 import ContactCard from '../components/ContactCard.astro';
@@ -24,7 +26,9 @@ import '../../css/pages/pricing.css';
 
 const URL = 'https://synq.design/pricing';
 const amount = (price: string) => Number(price.replace(/[$,]/g, ''));
-const priced = data.prices.groups.flatMap(g => g.options).filter(o => o.price.startsWith('$'));
+const o = data.offers, labels = { how: o.howLabel, items: o.itemsLabel, more: o.more };
+const projects = { main: o.projects.main as Offer[], more: o.projects.more as Offer[] }, plans = o.monthly.plans as Offer[], wide = o.monthly.wide as Offer;
+const priced = [...projects.main, ...projects.more, ...plans, wide];
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -32,7 +36,7 @@ const ld = {
       dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#catalog' } },
     { '@type': 'OfferCatalog', '@id': URL + '#catalog', name: 'Synq prices', url: URL, provider: { '@id': 'https://synq.design/#org' },
       itemListElement: priced.map(o => ({ '@type': 'Offer', name: o.name, url: `${URL}#${o.id}`, description: o.text,
-        priceSpecification: o.id === 'ongoing-partnership'
+        priceSpecification: o.per === 'per month'
           ? { '@type': 'UnitPriceSpecification', price: amount(o.price), priceCurrency: 'USD', unitText: 'month' }
           : { '@type': 'PriceSpecification', minPrice: amount(o.price), priceCurrency: 'USD' } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -74,13 +78,22 @@ const ld = {
 <div class="container"><TrustStrip /></div>
 
 <Section tone="muted" id="prices" labelledby="prices-h">
-<SectionHead eyebrow={data.prices.eyebrow} title={data.prices.title} titleGrey={data.prices.titleGrey} lede={data.prices.lede} id="prices-h" layout="split" />
-<PricePicker groups={data.prices.groups} listLabel={data.prices.listLabel} />
+<SectionHead eyebrow={o.eyebrow} title={o.title} titleGrey={o.titleGrey} lede={o.lede} id="prices-h" layout="center" />
+<TabSwitch label={o.tabsLabel} tabs={[{ id: 'projects', label: o.projects.label }, { id: 'monthly', label: o.monthly.label }]} />
+<div class="pricing-offers" role="tabpanel" id="projects" aria-labelledby="tab-projects">
+<div class="pricing-row pricing-row--three">{projects.main.map(x => <OfferCard offer={x} labels={labels} />)}</div>
+<div class="pricing-row">{projects.more.map(x => <OfferCard offer={x} labels={labels} layout="media" />)}</div>
+</div>
+<div class="pricing-offers" role="tabpanel" id="monthly" aria-labelledby="tab-monthly" hidden>
+<TeamPlan {...o.monthly.team} />
+<div class="pricing-row pricing-row--three">{plans.map(x => <OfferCard offer={x} labels={labels} />)}</div>
+<OfferCard offer={wide} labels={labels} layout="wide" />
+</div>
 </Section>
 
-<Section id="drivers" labelledby="drivers-h">
-<SectionHead eyebrow={data.drivers.eyebrow} title={data.drivers.title} titleGrey={data.drivers.titleGrey} lede={data.drivers.lede} id="drivers-h" layout="split" />
-<PointList items={data.drivers.items} />
+<Section id="agents" labelledby="agents-h">
+<SectionHead eyebrow={data.agents.eyebrow} title={data.agents.title} titleGrey={data.agents.titleGrey} lede={data.agents.lede} id="agents-h" layout="split" />
+<AgentDemos items={data.agents.items} />
 </Section>
 
 <Section space="continue" id="reviews" labelledby="reviews-h">
@@ -101,4 +114,5 @@ const ld = {
 </Section>
 
 <Cta />
+<script>import '../scripts/pages/pricing';</script>
 </Page>
