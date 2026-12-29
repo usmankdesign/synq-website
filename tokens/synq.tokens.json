@@ -6410,11 +6410,11 @@
    }
   },
   "featured-bg": {
-   "$value": "{color.surface-inverse}",
+   "$value": "{color.accent-strong}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-inverse)",
+     "css": "var(--color-accent-strong)",
      "name": "--offer-featured-bg"
     }
    }
@@ -6456,6 +6456,16 @@
      "layer": "component",
      "css": "var(--text-heading-3-size)",
      "name": "--offer-price-size"
+    }
+   }
+  },
+  "promise-bg": {
+   "$value": "color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))",
+     "name": "--offer-promise-bg"
     }
    }
   }

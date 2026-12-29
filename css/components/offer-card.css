@@ -1,7 +1,7 @@
-/* Offer card: one thing we sell, with its price. White on Mist; --featured is black. In a row every card has the same parts in the same order,
+/* Offer card: one thing we sell, with its price. White on Mist; --featured is dark gold. In a row every card has the same parts in the same order,
    and the promise and the buttons stand on one line at the bottom. --media has a picture or a flow on top; --wide fills a row. */
 @layer components {
-.offer{--offer-secondary:var(--color-text-secondary);--offer-line:var(--color-border-default);--offer-note-bg:var(--color-surface-muted);position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--offer-bg);color:var(--offer-color);scroll-margin-top:var(--space-96)}
+.offer{--offer-secondary:var(--color-text-secondary);--offer-line:var(--color-border-default);--offer-note-bg:var(--offer-promise-bg);position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--offer-bg);color:var(--offer-color);scroll-margin-top:var(--space-96)}
 .offer--featured{--offer-secondary:var(--color-text-inverse-secondary);--offer-line:var(--color-border-inverse-default);--offer-note-bg:var(--color-surface-inverse-raised);background:var(--offer-featured-bg);color:var(--offer-featured-color)}
 .offer-badge{position:absolute;left:var(--card-padding);top:0;transform:translateY(-50%)}
 .offer-title{display:flex;align-items:center;gap:var(--space-12-16)}

@@ -802,11 +802,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-bg` | `var(--color-surface-raised)` |
 | `--offer-color` | `var(--color-text-primary)` |
 | `--offer-dialog-backdrop` | `var(--color-black-a9)` |
-| `--offer-featured-bg` | `var(--color-surface-inverse)` |
+| `--offer-featured-bg` | `var(--color-accent-strong)` |
 | `--offer-featured-check-bg` | `var(--color-surface-inverse-raised)` |
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
 | `--offer-price-size` | `var(--text-heading-3-size)` |
+| `--offer-promise-bg` | `color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))` |
 
 ### Tab switch
 

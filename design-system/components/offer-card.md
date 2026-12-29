@@ -5,7 +5,7 @@ One thing we sell: icon and name, who it suits, the price and the time, what is 
 
 **Layouts** default: one of three in a row. `layout="media"`: a picture, a clip or a four-step flow on top, one of two in a row. `layout="wide"`: alone on a row.
 
-**Featured** an offer with a `badge` is black with a yellow price; one per row, never two next to each other.
+**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, with a shield icon.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
