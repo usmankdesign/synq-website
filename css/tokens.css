@@ -420,14 +420,18 @@
   /* Colour: accent and focus */
   --color-accent:var(--color-yellow-9);
   --color-accent-blue:var(--color-blue-9);
+  --color-accent-blue-faint:var(--color-blue-3);
   --color-accent-blue-line:var(--color-blue-6);
   --color-accent-blue-soft:var(--color-blue-4);
   --color-accent-blue-strong:var(--color-blue-12);
+  --color-accent-faint:var(--color-yellow-4);
   --color-accent-orange:var(--color-orange-9);
+  --color-accent-orange-faint:var(--color-orange-3);
   --color-accent-orange-line:var(--color-orange-6);
   --color-accent-orange-soft:var(--color-orange-4);
   --color-accent-orange-strong:var(--color-orange-12);
   --color-accent-pink:var(--color-pink-9);
+  --color-accent-pink-faint:var(--color-pink-4);
   --color-accent-pink-line:var(--color-pink-8);
   --color-accent-pink-soft:var(--color-pink-6);
   --color-accent-pink-strong:var(--color-pink-12);
@@ -651,26 +655,29 @@
   --step-tabs-inset:var(--space-16);
   --step-tabs-line:var(--color-border-default);
   --step-tabs-line-active:var(--color-border-strong);
+  --step-tabs-line-offset:calc(.5*var(--size-40) + var(--space-8));
   --step-tabs-name-size:var(--text-heading-4-size);
   --step-tabs-radius:var(--radius-surface);
-  --step-tabs-tab-width:var(--size-120);
+  --step-tabs-tab-width:calc(var(--size-120) + var(--space-32));
 
   /* Keep list */
   --keep-list-gap:var(--space-8);
   --keep-list-height:var(--size-32);
   --keep-list-padding-x:var(--space-12);
   --keep-list-radius:var(--radius-badge);
-  --keep-list-tint-1:var(--color-accent-blue-soft);
-  --keep-list-tint-2:var(--color-accent-pink-soft);
-  --keep-list-tint-3:var(--color-accent-orange-soft);
-  --keep-list-tint-4:var(--color-accent-soft);
+  --keep-list-tint-1:var(--color-accent-blue-faint);
+  --keep-list-tint-2:var(--color-accent-pink-faint);
+  --keep-list-tint-3:var(--color-accent-orange-faint);
+  --keep-list-tint-4:var(--color-accent-faint);
 
-  /* Decision card */
-  --decision-card-bg:var(--color-surface-muted);
-  --decision-card-inset:var(--space-16);
-  --decision-card-media-radius:var(--radius-surface-sm);
-  --decision-card-question-size:var(--text-heading-5-size);
-  --decision-card-radius:var(--radius-surface);
+  /* Decision table */
+  --decision-table-bg:var(--color-surface-muted);
+  --decision-table-border:var(--color-border-default);
+  --decision-table-inset:var(--space-16);
+  --decision-table-padding:var(--space-16);
+  --decision-table-radius:var(--radius-surface);
+  --decision-table-row-hover:var(--color-surface-raised);
+  --decision-table-row-radius:var(--radius-surface-sm);
 
   /* Result card */
   --result-card-bg:var(--color-surface-muted);

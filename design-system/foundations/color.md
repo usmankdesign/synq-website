@@ -123,14 +123,18 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 |---|---|---|
 | `--color-accent` | `#FFEB69` | Bright Yellow: status dots, highlights, the one accent per view |
 | `--color-accent-blue` | `#A0E1E1` |  |
+| `--color-accent-blue-faint` | `#ecf9f9` |  |
 | `--color-accent-blue-line` | `#c6eded` |  |
 | `--color-accent-blue-soft` | `#def4f4` |  |
 | `--color-accent-blue-strong` | `#21231E` |  |
+| `--color-accent-faint` | `#fff8ca` |  |
 | `--color-accent-orange` | `#FFC091` |  |
+| `--color-accent-orange-faint` | `#fff2e9` |  |
 | `--color-accent-orange-line` | `#ffd9bd` |  |
 | `--color-accent-orange-soft` | `#ffe9d8` |  |
 | `--color-accent-orange-strong` | `#27092F` |  |
 | `--color-accent-pink` | `#FFD8EF` |  |
+| `--color-accent-pink-faint` | `#fff1f9` |  |
 | `--color-accent-pink-line` | `#ffdef1` |  |
 | `--color-accent-pink-soft` | `#ffe8f5` |  |
 | `--color-accent-pink-strong` | `#2D0A09` |  |

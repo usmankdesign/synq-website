@@ -15,7 +15,7 @@ import TextLink from '../components/TextLink.astro';
 import IconTile from '../components/IconTile.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import StepTabs from '../components/StepTabs.astro';
-import DecisionCards from '../components/DecisionCards.astro';
+import DecisionTable from '../components/DecisionTable.astro';
 import ResultCards from '../components/ResultCards.astro';
 import PlanCards from '../components/PlanCards.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -85,7 +85,8 @@ const ld = {
 <Section id="inside" labelledby="inside-h">
 <SectionHead eyebrow={data.case.eyebrow} title={data.case.title} titleGrey={data.case.titleGrey} lede={data.case.lede} id="inside-h" layout="split" />
 <div class="brand-start">{data.case.start.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-<DecisionCards items={data.case.decisions} />
+<div class="brand-gallery">{data.case.gallery.map(g => <figure><img src={g.src} alt={g.alt} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}</div>
+<DecisionTable rows={data.case.rows} heads={data.case.heads as [string, string, string]} label="Decisions behind the Aliando brand" />
 <Cluster class="brand-more"><TextLink href={data.case.link.href}>{data.case.link.label}</TextLink></Cluster>
 </Section>
 
