@@ -1,15 +1,19 @@
 """Responsive sweep: every page at every width from 280 to 1920px (step 10px, plus the QA widths), checking
 that nothing makes the page scroll sideways and that no visible element pokes out of the viewport.
-usage: python3 tools/sweep.py [site_dir] [step]     exit 1 on any problem"""
+usage: python3 tools/sweep.py [site_dir] [step] [--shard=1/2]     exit 1 on any problem"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serve import url, local_only
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
-STEP = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+SITE = args[0] if args else os.path.join(ROOT, 'dist')
+STEP = int(args[1]) if len(args) > 1 else 10
 PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', '404', 'faq', 'services', 'webflow-to-astro', 'services/website-design', 'services/brand-identity', 'reviews', 'pricing', 'process', 'about', 'privacy', 'terms']
+# --shard=1/3: only every third page, starting with the first; the shards together are every page
+_i, _n = map(int, next((a[8:] for a in sys.argv if a.startswith('--shard=')), '1/1').split('/'))
+PAGES = PAGES[_i - 1::_n]
 QA = [1920, 1440, 1280, 1024, 768, 430, 390, 375, 320, 280]
 WIDTHS = sorted(set(list(range(280, 1921, STEP)) + QA), reverse=True)
 CHECK = """() => {

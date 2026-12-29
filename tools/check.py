@@ -12,8 +12,9 @@
  10. seo_audit.py        metadata, structured data, links, sitemap and topics (warnings never block)
 
 usage: python3 tools/check.py [baseline_ref] [--part=NAME]   (default: the latest approved-* tag, every part)
-  parts: static (lint, types, search) · layout (accessibility, consistency, rhythm, responsive) ·
-         visual (screenshots, DOM) · behaviour (functional, states) · speed (performance)
+  parts: static (lint, types, search) · layout (accessibility, consistency, rhythm) · responsive ·
+         visual (screenshots, DOM) · behaviour (functional) · states · speed (performance)
+  responsive and speed can be split by page: --part=speed --shard=1/3
   Together the parts are the whole suite; CI runs each on its own machine at the same time.
 The baseline is checked out to /tmp/basesite (built too when it is an Astro project) and
 captured to /tmp/base once per ref. Exit 0 only when lint and accessibility pass and
@@ -33,7 +34,8 @@ def build(root):
 
 tags = sorted(run('git', 'tag', '-l', 'approved-*').stdout.split(), key=lambda t: [int(x) for x in re.findall(r'\d+', t)])
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-PARTS = ['static', 'layout', 'visual', 'behaviour', 'speed']
+PARTS = ['static', 'layout', 'responsive', 'visual', 'behaviour', 'states', 'speed']
+shard = [a for a in sys.argv[1:] if a.startswith('--shard=')]
 part = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--part=')), None)
 if part and part not in PARTS: sys.exit(f'unknown part: {part} (one of {", ".join(PARTS)})')
 on = lambda name: part in (None, name)
@@ -42,7 +44,9 @@ if ref is None and os.path.exists('design-system/governance/approved-baseline'):
     # tags are not always available (CI clones, pushes that drop tags): the approved commit is recorded in the repo
     rows = [l.split() for l in open('design-system/governance/approved-baseline') if l.strip() and not l.startswith('#')]
     if rows: ref = rows[-1][1]
-needs_base = on('visual') or on('behaviour')
+needs_base = on('visual') or on('behaviour') or on('states')
+snap = lambda src, out: subprocess.Popen([sys.executable, 'tools/snap.py', src, out], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+base_shots = None
 base = None
 if needs_base and ref is None:
     print('baseline: none (no approved-* tag and no approved-baseline row); comparison skipped')
@@ -57,8 +61,7 @@ elif needs_base:
         open(built, 'w').write(ref)
     base = open('/tmp/basesite/.site').read()
     if on('visual') and not (os.path.exists(shots) and open(shots).read() == ref):
-        subprocess.run([sys.executable, 'tools/snap.py', base, '/tmp/base'], check=True, capture_output=True)
-        open(shots, 'w').write(ref)
+        base_shots = snap(base, '/tmp/base')     # runs while the site builds and its own pictures are taken
 
 ok = True
 def gate(name, *cmd, tail=3000):
@@ -76,19 +79,23 @@ site = build('.'); print('build: dist/', flush=True)
 if on('static'):
     gate('search', *tool('seo_audit', site))
 if on('visual') and base:
-    subprocess.run([*tool('snap', site, '/tmp/after')], check=True, capture_output=True)
+    for p in (snap(site, '/tmp/after'), base_shots):
+        if p and (err := p.communicate()[1]) and p.returncode: sys.exit(err)
+    if base_shots: open(shots, 'w').write(ref)
     d = run(*tool('diff', '/tmp/base', '/tmp/after')); print('screenshots:', d.stdout.strip().splitlines()[-1], flush=True)
     dc = run(*tool('dom_compare', base, site)); print('dom:', ' '.join(l.split()[0] + ':' + l.split()[1] for l in dc.stdout.splitlines() if l[:4] in ('SAME', 'DIFF')), flush=True)
 if on('behaviour') and base:
     f = run(*tool('functional', base, site)); fl = (f.stdout.strip().splitlines() or ['no result'])[-1]; print('functional:', fl, flush=True)
     if not fl.endswith(' 0'): ok = False; print((f.stdout + f.stderr)[-3000:])
+if on('states') and base:
     s = run(*tool('states', base, site)); print('states:', ([l for l in s.stdout.splitlines() if l.startswith('checked')] or ['no result'])[-1], flush=True)
 if on('layout'):
     gate('accessibility', *tool('a11y', site))
     gate('consistency', *tool('consistency', site), tail=4000)
     gate('rhythm', *tool('rhythm', site))
-    gate('responsive', *tool('sweep', site, '20'))
+if on('responsive'):
+    gate('responsive', *tool('sweep', site, '20', *shard))
 if on('speed'):
-    gate('performance', *tool('perf', site))
+    gate('performance', *tool('perf', site, *shard))
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)
