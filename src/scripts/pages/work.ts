@@ -1,7 +1,7 @@
 /* Work page: project filter, with the choice kept in ?f= and announced in #wn. Shared behaviour lives in src/scripts/site.ts. */
 import { $$, byId, reducedMotion } from '../lib/dom';
 
-const buttons = $$<HTMLButtonElement>('.flt button');
+const buttons = $$<HTMLButtonElement>('.filter button');
 const cards = $$('.project-card');
 const live = byId('wn');
 const RM = reducedMotion();

@@ -1,0 +1,25 @@
+---
+// ReviewColumns: short lines from client reviews in three columns that move slowly, the middle one the other way.
+// See design-system/components/review-columns.md. columns: [review id, a sentence copied from that review][]. The set repeats once for the
+// loop (aria-hidden). Hover and the Pause button stop it (WCAG 2.2.2); reduced motion shows the lines standing still.
+import data from '../data/reviews.json';
+import Avatar from './Avatar.astro';
+import Button from './Button.astro';
+import ClutchStars from './ClutchStars.astro';
+import '../../css/components/review-columns.css';
+interface Props { columns: string[][][]; rating: string; ratingText: string }
+const { columns, rating, ratingText } = Astro.props;
+const cols = columns.map(c => [false, true].flatMap(hidden => c.map(([id, text]) => ({ text, hidden, r: data.reviews.find(x => x.id === id)! }))));
+---
+<div class="review-columns"><div class="review-columns-head"><p class="review-columns-rating"><ClutchStars /><span><b>{rating}</b> {ratingText}</span></p><Button size="sm" class="review-columns-pause" aria-pressed="false">Pause<span class="sr-only"> the moving reviews</span></Button></div>
+<div class="review-columns-view">{cols.map(c => <ul class="review-columns-track">{c.map(({ r, text, hidden }) => <li class="review-line" aria-hidden={hidden ? 'true' : undefined}><ClutchStars size="sm" /><p class="review-line-quote">“{text}”</p><div class="review-line-person"><Avatar initials={r.initials} photo={r.photo} size="sm" /><div><b>{r.name}</b><small>{r.role}, {r.company}</small></div></div></li>)}</ul>)}</div></div>
+<script>
+import { $, $$ } from '../scripts/lib/dom';
+$$('.review-columns').forEach(root => {
+  const b = $<HTMLButtonElement>('.review-columns-pause', root);
+  b?.addEventListener('click', () => {
+    const on = root.classList.toggle('is-paused');
+    b.setAttribute('aria-pressed', String(on));
+  });
+});
+</script>

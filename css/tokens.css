@@ -444,6 +444,7 @@
   --effect-hatch:repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8));
   --effect-hatch-step:calc(var(--size-8)*1.4142);
   --effect-mask-edge-fade:linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent);
+  --effect-mask-edge-fade-y:linear-gradient(180deg,transparent,var(--color-mask-opaque) 12%,var(--color-mask-opaque) 88%,transparent);
   --effect-mask-edge-fade-sm:linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent);
   --effect-raised-dark:linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1));
   --effect-raised-light:linear-gradient(180deg,transparent,var(--color-black-a1));
@@ -684,6 +685,23 @@
   --result-card-gap:var(--space-40-64);
   --result-card-logo-width:calc(var(--size-120) + var(--space-24));
   --result-card-value-size:var(--text-heading-2-size);
+
+  /* Quote card */
+  --quote-card-bg:var(--color-surface-muted);
+  --quote-card-bg-active:var(--color-surface-inverse);
+  --quote-card-figure-size:var(--text-heading-5-size);
+  --quote-card-gap:var(--space-24-32);
+  --quote-card-min-height:var(--size-480);
+  --quote-card-padding:var(--space-24-32);
+  --quote-card-size:var(--text-heading-5-size);
+
+  /* Review columns */
+  --review-columns-bg:var(--color-surface-raised);
+  --review-columns-duration:var(--motion-loop-marquee);
+  --review-columns-duration-slow:var(--motion-loop-marquee-slow);
+  --review-columns-gap:var(--space-card-gap);
+  --review-columns-height:var(--size-640);
+  --review-columns-quote-size:var(--text-lead-size);
 
   /* Client logo */
   --client-logo-gap:var(--space-4);

@@ -1,0 +1,6 @@
+/* Reviews page: everything is components; page CSS only sets widths and gaps. */
+@layer pages {
+.reviews-lede{max-width:var(--measure-lg)}
+.reviews-clutch{display:block;width:auto;height:var(--size-40);margin:0 auto var(--space-32)}
+.reviews-more{margin-top:var(--space-content-gap)}
+}

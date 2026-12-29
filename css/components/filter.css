@@ -1,0 +1,13 @@
+/* Filter: a row of toggle buttons above a list, each with its count. One is on at a time (aria-pressed).
+   <div class="filter" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span>6</span></button>...</div>
+   Below 620px the row scrolls sideways, edge to edge. */
+@layer components {
+.filter{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.filter button{display:inline-flex;align-items:center;gap:var(--space-8);height:var(--size-40);padding:0 var(--space-16);border:0;border-radius:var(--radius-12);background:var(--color-surface-muted);box-shadow:var(--ring-control);font:var(--font-weight-regular) var(--text-caption-size)/1 var(--font-family-sans);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
+.filter button span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary);transition:color var(--motion-fast)}
+.filter button:hover{background:var(--color-surface-muted-hover)}
+.filter button[aria-pressed="true"]{background:var(--color-surface-inverse);box-shadow:var(--ring-none);color:var(--color-text-inverse)}
+.filter button[aria-pressed="true"] span{color:var(--color-text-accent-on-dark)}
+.filter button:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+@media (max-width:620px){.filter{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(var(--layout-gutter)*-1);margin-right:calc(var(--layout-gutter)*-1);padding:var(--space-2) var(--layout-gutter);scrollbar-width:none}.filter::-webkit-scrollbar{display:none}.filter button{flex:none}}
+}

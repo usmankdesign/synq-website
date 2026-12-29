@@ -1,0 +1,38 @@
+/* Quote cards: client reviews, three in a row on a white section. On top the client and an arrow to the case study, then the review
+   in heading type, the project's figures and the reviewer. On hover and focus the card turns black and the figures appear;
+   on touch screens the figures always show.
+   <div class="quote-wall"><div class="filter">...</div><ul class="quote-cards"><li><article class="quote-card">
+     <div class="quote-card-top">client-logo, <a class="quote-card-arrow"></div><blockquote class="quote-card-quote">...<span class="quote-card-rest" hidden></span></blockquote>
+     <button class="quote-card-more link">Read full review</button><dl class="quote-card-figures"><div><dt>Label</dt><dd>+40%</dd></div></dl>
+     <div class="quote-card-person">avatar, name, role</div></article></li></ul></div>
+   Two in a row below 1080px, one below 760px. */
+@layer components {
+.quote-wall{display:grid;gap:var(--space-24-32)}
+.quote-cards{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.quote-cards>li[hidden]{display:none}
+.quote-card{box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:var(--quote-card-min-height);padding:var(--quote-card-padding);border-radius:var(--card-radius);background:var(--quote-card-bg);color:var(--color-text-primary);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
+.quote-card-top{display:flex;align-items:center;justify-content:space-between;min-height:var(--size-40);margin-bottom:var(--quote-card-gap)}
+.quote-card .client-logo{--client-logo-size:var(--size-32);--client-logo-gap:var(--space-8);color:inherit;font-size:var(--text-lead-size)}
+.quote-card-arrow{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.quote-card-arrow svg{display:block;width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base) var(--motion-ease)}
+.quote-card-quote{margin:0;font-size:var(--quote-card-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.quote-card-more{align-self:flex-start;margin-top:var(--space-16);padding:0 0 var(--space-2);border:0;font:inherit;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:inherit;cursor:pointer}
+.quote-card-figures{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16);margin:auto 0 0;padding-top:var(--quote-card-gap)}
+.quote-card-figures>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-4)}
+.quote-card-figures dt{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.quote-card-figures dd{margin:0;font-size:var(--quote-card-figure-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.quote-card-person{display:flex;align-items:center;gap:var(--space-12);margin-top:auto;padding-top:var(--quote-card-gap)}
+.quote-card-figures+.quote-card-person{margin-top:0}
+.quote-card-person b{display:block;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);font-weight:var(--font-weight-semibold)}
+.quote-card-person small{display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+@media (hover:hover){
+.quote-card-figures{opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
+.quote-card:is(:hover,:focus-within){background:var(--quote-card-bg-active);color:var(--color-text-inverse)}
+.quote-card:is(:hover,:focus-within) .quote-card-figures{opacity:var(--opacity-1)}
+.quote-card-arrow:hover svg{transform:translateX(var(--motion-distance-nudge))}
+}
+@media (scripting:none){.quote-card-rest[hidden]{display:inline}.quote-card-more{display:none}}
+@media (max-width:1080px){.quote-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:760px){.quote-cards{grid-template-columns:var(--grid-cols-1)}.quote-card{min-height:0}}
+@media (prefers-reduced-motion:reduce){.quote-card,.quote-card-figures,.quote-card-arrow svg{transition:none}}
+}
