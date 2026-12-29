@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 STEP = int(sys.argv[2]) if len(sys.argv) > 2 else 10
-PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', '404', 'faq', 'services', 'webflow-to-astro', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
+PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', '404', 'faq', 'services', 'webflow-to-astro', 'guide-ai-website-editing', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
 QA = [1920, 1440, 1280, 1024, 768, 430, 390, 375, 320, 280]
 WIDTHS = sorted(set(list(range(280, 1921, STEP)) + QA), reverse=True)
 CHECK = """() => {
