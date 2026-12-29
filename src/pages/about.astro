@@ -100,7 +100,7 @@ const ld = {
 <Section tone="muted" id="ai" labelledby="ai-h">
 <SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="split" />
 <div class="about-ai">
-<Card tone="inverse" class="about-ai-human"><p class="text-body about-ai-label">{data.ai.human.label}</p><ul class="about-ai-words">{data.ai.human.words.map(w => <li class="text-heading-3">{w}</li>)}</ul><p class="text-body about-ai-label">{data.ai.human.text}</p></Card>
+<Card tone="inverse" class="about-ai-human"><div class="about-ai-human-body"><p class="text-body about-ai-label">{data.ai.human.label}</p><ul class="about-ai-words">{data.ai.human.words.map(w => <li class="text-heading-3">{w}</li>)}</ul><p class="text-body about-ai-label">{data.ai.human.text}</p></div></Card>
 {data.ai.cards.map(c => <Card tone="raised"><Stack gap="lg"><IconTile name={`service/${c.icon}`} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}
 </div>
 <Cluster class="about-more"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster>

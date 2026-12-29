@@ -2,7 +2,7 @@
    middle of the screen, with a CSS scroll timeline; without one, or with reduced motion, they stand in line.
    The animation is written in longhands: the build would fold the timeline into the shorthand, which browsers drop.
    <div class="picture-wall" role="img" aria-label="..."><div class="picture-wall-column"><img alt=""> x3</div> x5</div>
-   Up to 760px the columns are wider than the window and the outer ones run out of it. */
+   Up to 760px the three middle columns stay, wider than the window; the outer two are not shown and their pictures not loaded. */
 @layer components {
 .picture-wall{display:grid;grid-template-columns:var(--picture-wall-columns);place-content:center;gap:var(--picture-wall-gap);aspect-ratio:var(--picture-wall-ratio);overflow:hidden;border-radius:var(--picture-wall-radius)}
 .picture-wall-column{display:grid;gap:var(--picture-wall-gap)}
@@ -14,5 +14,5 @@
 .picture-wall-column:nth-child(5){--picture-wall-from:var(--picture-wall-shift-lg)}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.picture-wall{view-timeline:--picture-wall}.picture-wall-column{animation-name:picture-wall-sync;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--picture-wall;animation-range:cover 15% cover 50%}}}
 @keyframes picture-wall-sync{from{transform:translateY(var(--picture-wall-from))}to{transform:none}}
-@media (max-width:760px){.picture-wall{grid-template-columns:var(--picture-wall-columns-sm);aspect-ratio:var(--picture-wall-ratio-sm)}}
+@media (max-width:760px){.picture-wall{grid-template-columns:var(--picture-wall-columns-sm);aspect-ratio:var(--picture-wall-ratio-sm)}.picture-wall-column:is(:first-child,:last-child){display:none}}
 }

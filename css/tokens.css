@@ -881,7 +881,7 @@
 
   /* Picture wall */
   --picture-wall-columns:repeat(5,minmax(0,1fr));
-  --picture-wall-columns-sm:repeat(5,42%);
+  --picture-wall-columns-sm:repeat(3,42%);
   --picture-wall-gap:var(--space-card-gap);
   --picture-wall-picture-radius:var(--radius-16);
   --picture-wall-radius:var(--radius-24);

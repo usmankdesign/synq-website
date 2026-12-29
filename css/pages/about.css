@@ -2,7 +2,8 @@
 @layer pages {
 .about-lede{max-width:var(--measure-lg)}
 .about-ai{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap)}
-.about-ai-human{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-32-48)}
+.about-ai-human{grid-row:span 2}
+.about-ai-human-body{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-32-48)}
 .about-ai-words{display:grid;gap:var(--space-8);margin:0;padding:0;list-style:none}
 .about-ai-label{color:var(--color-text-inverse-secondary)}
 .about-more{margin-top:var(--space-content-gap)}
