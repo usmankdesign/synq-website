@@ -5,6 +5,8 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 **The line** each step is an icon tile in the middle of its column, with the name and the week under it. The open tile is black, and the line to it turns black.
 
+**The week** in the open step is a light gray pill (`tag tag--muted tag--pill`) above the name, `--space-eyebrow-gap` apart. In the tabs it stays plain text.
+
 **Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
 
 **Size** all steps share one height on wide screens. Below 900px the picture stands above the text and only the open step takes space; on phones the tabs move sideways.

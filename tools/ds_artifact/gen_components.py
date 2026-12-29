@@ -397,6 +397,8 @@ Our engagements side by side on a black section: name, price, one line, a button
 
 **Prices** the same on every page. They are Usman's: Launch Sprint from $2,500, Website Build from $4,500, Ongoing partnership $5,500 per month.
 
+**The line under the price** two lines in every card of a row, so the cards read as one set. Three cards use `--plan-text-width`, two use `--plan-text-width-two`; write 40 to 90 characters. `tools/consistency.py` fails when one card in a row has more lines than another.
+
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
 
@@ -411,6 +413,19 @@ What the client keeps after a step, as flat chips under a small label.
 **Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
 """, grab(BI, r'<div class="keep-list">.*?</ul></div>'))
 
+comp('CheckList', 'Content', 240, """
+# Check list
+What a service includes: one short item per row, each with a check mark, between hairlines in two columns.
+
+**Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
+
+**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+
+**Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
+
+**Tokens** `--check-list-*`, `--check-mark-*`. One column up to 480px.
+""", grab(I, r'<ul class="check-list">.*?</ul>'), bg='var(--color-surface-muted)')
+
 comp('StepTabs', 'Content', 800, """
 # Step tabs
 The steps of a project as tabs on one line. The open step shows a picture, what happens and what the client keeps.
@@ -418,6 +433,8 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 **Markup** `<StepTabs steps={[{ id, when, name, icon, text, keep, note, image, link }]} label="Steps of a brand project" keep="What you keep" />`. Data in the page's JSON file.
 
 **The line** each step is an icon tile in the middle of its column, with the name and the week under it. The open tile is black, and the line to it turns black.
+
+**The week** in the open step is a light gray pill (`tag tag--muted tag--pill`) above the name, `--space-eyebrow-gap` apart. In the tabs it stays plain text.
 
 **Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
 
@@ -430,11 +447,11 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 comp('DecisionTable', 'Content', 520, """
 # Decision table
-The decisions behind a piece of work: what was decided on, the question and the answer, one row each on a Mist panel.
+The decisions behind a piece of work: what was decided on, the question and the answer, one row each. A darker gray header bar names the columns, over Mist rows with white icon tiles, in a hairline frame.
 
 **Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
 
-**Hover** the row under the pointer turns white. Rows are not links.
+**Hover** the row under the pointer turns light gray. Rows are not links.
 
 **Size** three equal columns. Below 900px each row stacks and both texts get their label.
 
@@ -728,6 +745,7 @@ A11Y = {
  'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
+ 'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',
  'DecisionTable': 'A `table` with column and row headers by role. On phones the visible labels are `aria-hidden`, because the headers already say it.',
  'Schedule': 'Every bar is a `<button>` described by its card. The switch is a group of buttons with `aria-pressed`. The week numbers and the line at the bottom are `aria-hidden`; the cards carry the same words.',

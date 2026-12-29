@@ -1,0 +1,10 @@
+---
+// Check list: what a service includes, one short item per row with a check mark, in two columns.
+// <CheckList items={['Logo and visual identity', 'Brand guidelines']} />. The check is decorative; the label is the text.
+// See design-system/components/check-list.md.
+import '../../css/components/check-list.css';
+import CheckMark from './CheckMark.astro';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ul class="check-list">{items.map(x => <li class="check-list-item"><CheckMark />{x}</li>)}</ul>

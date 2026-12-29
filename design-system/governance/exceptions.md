@@ -60,6 +60,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 9.31.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
+| The decisions table has two grays: a darker header bar over Mist rows (elsewhere one gray per panel) | Usman, 2026-12-30: "the header should be a darker gray than this and the rows should be this gray of header" | Brand identity |
 | Client photos in the homepage numbers card are 32px on phones, so the "+" stays round | Phone check after Usman's comparison table report, 2026-12-29 | Home, 480px and narrower |
 | Comparison table on phones: panel on its column, icons above text, swipe lands on a column | Usman: "on mobile why its looking like this? fix it like a pro", 2026-12-29 | Home, 1000px and narrower |
 | "Thirty minutes" in the closing call to action; US spelling (Conversion optimization, inquiry, colors, center) | Launch check Usman asked for, 2026-12-28 | Every page with the closing call to action; footer; Services; privacy; terms; Compound case |
@@ -342,7 +343,7 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|
-| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc .bl`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
+| Homepage services list (`.sl`, `.si`, `.sx`, `.col`, `.sxc`) | `pages/home.css` | A one-off layout Usman chose on 2026-12-27 over the shared Service component. Keep |
 | Homepage FAQ layout (`.faq .l`, `.faq .list`) and accordion markup | `pages/home.css`, `index.astro` | Same as `.aside-split` and `<AccordionList>`. Move the homepage onto them the next time that section changes, with a screenshot diff |
 | Topic list (`.faq-nav-list`, `.services-index-list`) | `pages/faq.css`, `pages/services.css` | Two pages use the same vertical link list. Add a list primitive if a third page needs it |
 

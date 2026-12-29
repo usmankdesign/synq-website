@@ -1,0 +1,7 @@
+/* Check list: what a service includes. Hairline rows in two columns, each with the check mark (check-mark.css),
+   which stays on the first line when a label wraps. */
+@layer components {
+.check-list{display:grid;grid-template-columns:var(--grid-cols-2);column-gap:var(--check-list-column-gap);margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--check-list-line)}
+.check-list-item{display:flex;align-items:flex-start;gap:var(--check-list-gap);padding:var(--check-list-padding-y) 0;border-bottom:var(--border-width-thin) solid var(--check-list-line);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary)}
+@media (max-width:480px){.check-list{grid-template-columns:var(--grid-cols-1)}}
+}

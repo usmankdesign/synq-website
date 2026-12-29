@@ -13,7 +13,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | 900px | Two-column grids stack; section heads stack | art (1), composition (3), decision-table (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), step-tabs (4), team-list (3) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | art (2), collage (2), home (18), intro (6), location (7), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), sync-wave (3), webflow-to-astro (1) |
 | 620px | Large phone: stacked actions, smaller media | about (1), art (5), brand-identity (1), case-study (3), contact (5), face-wall (1), filter (3), footer (1), home (11), link-cards (1), point-list (2), project-card (1), result-cards (1), review-columns (2), review-strip (1), schedule (3), services (1), team-list (3), topbar (3), website-design (1), work (3) |
-| 480px | Phone: one column everywhere, compact controls | case-study (5), contact (5), footer (1), home (10), service (1), stat-list (1), work (1) |
+| 480px | Phone: one column everywhere, compact controls | case-study (5), check-list (1), contact (5), footer (1), home (9), service (1), stat-list (1), work (1) |
 | 360px | Small phone: last tightening | contact (3), footer (6), home (5), location (1), process-step (1) |
 
 ## Fluid tokens

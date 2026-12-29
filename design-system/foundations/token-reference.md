@@ -489,6 +489,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-surface-media` | `var(--color-black-a12)` |
 | `--color-surface-muted` | `var(--color-gray-2)` |
 | `--color-surface-muted-hover` | `var(--color-gray-4)` |
+| `--color-surface-muted-strong` | `var(--color-gray-5)` |
 | `--color-surface-placeholder` | `var(--color-gray-4)` |
 | `--color-surface-raised` | `var(--color-gray-1)` |
 | `--color-surface-translucent-hover` | `var(--color-white-a10)` |
@@ -791,6 +792,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-featured-color` | `var(--color-text-primary)` |
 | `--plan-price-gap` | `var(--space-32)` |
 | `--plan-price-size` | `var(--text-heading-3-size)` |
+| `--plan-text-width` | `var(--measure-title-lg)` |
+| `--plan-text-width-two` | `var(--measure-sm)` |
 
 ### Step tabs
 
@@ -805,6 +808,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--step-tabs-name-size` | `var(--text-heading-4-size)` |
 | `--step-tabs-radius` | `var(--radius-surface)` |
 | `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-8))` |
+| `--step-tabs-top` | `var(--space-32)` |
 
 ### Keep list
 
@@ -819,17 +823,36 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--keep-list-tint-3` | `var(--color-accent-orange-faint)` |
 | `--keep-list-tint-4` | `var(--color-accent-faint)` |
 
+### Check mark
+
+| Token | Value |
+|---|---|
+| `--check-mark-bg` | `var(--color-accent-strong)` |
+| `--check-mark-color` | `var(--color-accent)` |
+| `--check-mark-icon-size` | `var(--size-8)` |
+| `--check-mark-size` | `var(--size-16)` |
+
+### Check list
+
+| Token | Value |
+|---|---|
+| `--check-list-column-gap` | `var(--space-24-32)` |
+| `--check-list-gap` | `var(--space-12)` |
+| `--check-list-line` | `var(--color-border-default)` |
+| `--check-list-padding-y` | `var(--space-12-16)` |
+
 ### Decision table
 
 | Token | Value |
 |---|---|
 | `--decision-table-bg` | `var(--color-surface-muted)` |
 | `--decision-table-border` | `var(--color-border-default)` |
-| `--decision-table-inset` | `var(--space-16)` |
-| `--decision-table-padding` | `var(--space-16)` |
+| `--decision-table-head-bg` | `var(--color-surface-muted-strong)` |
+| `--decision-table-head-padding-y` | `var(--space-16)` |
+| `--decision-table-padding-x` | `var(--space-24-32)` |
+| `--decision-table-padding-y` | `var(--space-24)` |
 | `--decision-table-radius` | `var(--radius-surface)` |
-| `--decision-table-row-hover` | `var(--color-surface-raised)` |
-| `--decision-table-row-radius` | `var(--radius-surface-sm)` |
+| `--decision-table-row-hover` | `var(--color-surface-hover-subtle)` |
 
 ### Result card
 
