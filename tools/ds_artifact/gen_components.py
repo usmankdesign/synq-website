@@ -416,8 +416,6 @@ Every service with its price in a list, and the chosen one in full beside it: wh
 **Behaviour** (`src/scripts/lib/price-picker.ts`) one option is open at a time. A link to `/pricing#<id>` opens that option. Below 1000px the details open right under the row, and the row keeps its place on the screen.
 
 **Tokens** `--price-picker-*`.
-
-**Accessibility** rows are buttons with `aria-pressed` and `aria-controls`; the details are a region named by their heading. The details follow their row in the page order, so the next Tab after a chosen row goes into them.
 """, grab(PP, r'<div class="price-picker".*?</div>\s*</div>\s*(?=</div>|</section>|<script)'), bg='var(--color-surface-muted)', script=PRICE_JS)
 
 comp('KeepList', 'Content', 160, """
@@ -761,6 +759,7 @@ A11Y = {
  'ReviewColumns': 'The repeated cards are `aria-hidden` and hold no tab stops. The Pause button (WCAG 2.2.2) uses `aria-pressed` and is named "Pause the moving reviews".',
  'LinkCards': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.',
  'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
+ 'PricePicker': 'Rows are buttons with `aria-pressed` and `aria-controls`; the details are a region named by their heading. The details follow their row in the page order, so the next Tab after a chosen row goes into them.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
