@@ -4432,6 +4432,16 @@
     }
    }
   },
+  "mask-edge-fade-y": {
+   "$value": "linear-gradient(180deg,transparent,var(--color-mask-opaque) 12%,var(--color-mask-opaque) 88%,transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "linear-gradient(180deg,transparent,var(--color-mask-opaque) 12%,var(--color-mask-opaque) 88%,transparent)",
+     "name": "--effect-mask-edge-fade-y"
+    }
+   }
+  },
   "raised-dark": {
    "$value": "linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))",
    "$extensions": {
@@ -8070,6 +8080,164 @@
      "name": "--review-card-width-compact"
     }
    }
+  },
+  "columns-duration": {
+   "$value": "{motion.loop-marquee}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--motion-loop-marquee)",
+     "name": "--review-columns-duration"
+    }
+   }
+  },
+  "columns-duration-slow": {
+   "$value": "{motion.loop-marquee-slow}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--motion-loop-marquee-slow)",
+     "name": "--review-columns-duration-slow"
+    }
+   }
+  },
+  "columns-gap": {
+   "$value": "{space.card-gap}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-card-gap)",
+     "name": "--review-columns-gap"
+    }
+   }
+  },
+  "columns-height": {
+   "$value": "{size.640}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-640)",
+     "name": "--review-columns-height"
+    }
+   }
+  }
+ },
+ "quote": {
+  "card-arrow-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--quote-card-arrow-bg"
+    }
+   }
+  },
+  "card-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--quote-card-bg"
+    }
+   }
+  },
+  "card-bg-active": {
+   "$value": "{color.surface-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-inverse)",
+     "name": "--quote-card-bg-active"
+    }
+   }
+  },
+  "card-figure-size": {
+   "$value": "{text.heading-5-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-5-size)",
+     "name": "--quote-card-figure-size"
+    }
+   }
+  },
+  "card-gap": {
+   "$value": "{space.24-32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-32)",
+     "name": "--quote-card-gap"
+    }
+   }
+  },
+  "card-logo-width": {
+   "$value": "calc(var(--size-120) + var(--space-24))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--size-120) + var(--space-24))",
+     "name": "--quote-card-logo-width"
+    }
+   }
+  },
+  "card-min-height": {
+   "$value": "{size.480}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-480)",
+     "name": "--quote-card-min-height"
+    }
+   }
+  },
+  "card-padding": {
+   "$value": "{space.24-32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-32)",
+     "name": "--quote-card-padding"
+    }
+   }
+  },
+  "card-size": {
+   "$value": "{text.heading-5-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-5-size)",
+     "name": "--quote-card-size"
+    }
+   }
+  },
+  "mark-height": {
+   "$value": ".42em",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".42em",
+     "name": "--quote-mark-height"
+    }
+   }
+  },
+  "mark-line-height": {
+   "$value": 0.6,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".6",
+     "name": "--quote-mark-line-height"
+    }
+   }
   }
  },
  "team": {
@@ -9469,30 +9637,6 @@
      "layer": "component",
      "css": "var(--color-text-primary)",
      "name": "--field-success-color"
-    }
-   }
-  }
- },
- "quote": {
-  "mark-height": {
-   "$value": ".42em",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": ".42em",
-     "name": "--quote-mark-height"
-    }
-   }
-  },
-  "mark-line-height": {
-   "$value": 0.6,
-   "$type": "number",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": ".6",
-     "name": "--quote-mark-line-height"
     }
    }
   }

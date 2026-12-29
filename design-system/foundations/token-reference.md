@@ -550,6 +550,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--effect-hatch-step` | `calc(var(--size-8)*1.4142)` |
 | `--effect-mask-edge-fade` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent)` |
 | `--effect-mask-edge-fade-sm` | `linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)` |
+| `--effect-mask-edge-fade-y` | `linear-gradient(180deg,transparent,var(--color-mask-opaque) 12%,var(--color-mask-opaque) 88%,transparent)` |
 | `--effect-raised-dark` | `linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1))` |
 | `--effect-raised-light` | `linear-gradient(180deg,transparent,var(--color-black-a1))` |
 | `--effect-scrim-bottom` | `linear-gradient(180deg,transparent 50%,var(--color-black-a8))` |
@@ -1037,6 +1038,29 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--review-card-quote-size` | `var(--text-body-size)` |
 | `--review-card-width` | `var(--size-320-480)` |
 | `--review-card-width-compact` | `var(--size-320-capped)` |
+
+### Review columns
+
+| Token | Value |
+|---|---|
+| `--review-columns-duration` | `var(--motion-loop-marquee)` |
+| `--review-columns-duration-slow` | `var(--motion-loop-marquee-slow)` |
+| `--review-columns-gap` | `var(--space-card-gap)` |
+| `--review-columns-height` | `var(--size-640)` |
+
+### Quote card
+
+| Token | Value |
+|---|---|
+| `--quote-card-arrow-bg` | `var(--color-surface-muted)` |
+| `--quote-card-bg` | `var(--color-surface-raised)` |
+| `--quote-card-bg-active` | `var(--color-surface-inverse)` |
+| `--quote-card-figure-size` | `var(--text-heading-5-size)` |
+| `--quote-card-gap` | `var(--space-24-32)` |
+| `--quote-card-logo-width` | `calc(var(--size-120) + var(--space-24))` |
+| `--quote-card-min-height` | `var(--size-480)` |
+| `--quote-card-padding` | `var(--space-24-32)` |
+| `--quote-card-size` | `var(--text-heading-5-size)` |
 
 ### Team reel
 

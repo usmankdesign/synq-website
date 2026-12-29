@@ -1,26 +1,4 @@
-import { $, $$ } from './dom';
-
-/** Cards that show four lines of a review and a "Read more" button (the strip and the columns).
- *  Returns the call that opens the matching cards and closes the others. */
-export function reviewCards(root: HTMLElement, cards: HTMLElement[]): (match: (card: HTMLElement) => boolean) => void {
-  // the button shows only on reviews longer than the clamp; an open one keeps it
-  const fit = (): void => cards.forEach(c => {
-    const q = $('.review-card-quote', c), b = $<HTMLButtonElement>('.review-card-more', c);
-    if (q && b && !c.classList.contains('is-open')) b.hidden = q.scrollHeight <= q.clientHeight + 1;
-  });
-  new ResizeObserver(fit).observe(root);
-  void document.fonts.ready.then(fit);
-  return match => {
-    cards.forEach(c => {
-      const on = match(c), b = $('.review-card-more', c), label = b && $('[data-label]', b);
-      c.classList.toggle('is-open', on);
-      b?.setAttribute('aria-expanded', String(on));
-      if (label) label.textContent = on ? 'Read less' : 'Read more';
-    });
-    root.classList.toggle('is-open', cards.some(match));
-    fit();
-  };
-}
+import { $, $$, reviewCards } from './dom';
 
 /** Review strip: "Read more" opens the full review. The strip stands still while one is open, and the open or
  *  focused card slides fully into view by moving the marquee's own clock, so the loop never breaks. */

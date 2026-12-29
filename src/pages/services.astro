@@ -43,7 +43,7 @@ const ld = {
     { '@type': 'OfferCatalog', '@id': URL + '#catalog', name: 'Synq services', provider: ORG,
       itemListElement: data.practices.map(p => ({ '@type': 'OfferCatalog', name: p.name, description: p.index,
         itemListElement: p.services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${URL}#${s.id}`, name: s.name,
-          description: s.summary, serviceType: p.name, url: PAGES.includes(s.id) ? `https://synq.design/${s.id}` : `${URL}#${s.id}`, provider: ORG } })) })) },
+          description: s.summary, serviceType: p.name, url: PAGES.includes(s.id) ? `https://synq.design/services/${s.id}` : `${URL}#${s.id}`, provider: ORG } })) })) },
   ],
 };
 ---

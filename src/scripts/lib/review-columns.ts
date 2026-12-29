@@ -1,5 +1,4 @@
-import { $, $$ } from './dom';
-import { reviewCards } from './review-strip';
+import { $, $$, reviewCards } from './dom';
 
 const EDGE = 48;          // px kept free above and below an open card, clear of the faded edges
 
