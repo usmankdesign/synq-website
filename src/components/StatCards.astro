@@ -1,11 +1,11 @@
 ---
-// StatCards: figures as cards on a black section: a pill with an icon, the number, and one short line about it.
+// StatCards: figures as cards on a black section (onLight: black cards on a white section; four: four in a row): a pill with an icon, the number, and one short line about it.
 // See design-system/components/stat-cards.md. Numbers count up once when the cards come into view (src/scripts/lib/dom.ts),
-// started by the page's script, so the page loads one file: $$('[data-count-up]').forEach(e => countUp(e)).
+// (value: a figure that does not count, such as a rating), started by the page's script, so the page loads one file: $$('[data-count-up]').forEach(e => countUp(e)).
 import Icon from './Icon.astro';
 import '../../css/components/stat-cards.css';
-interface Item { label: string; icon: string; to: number; prefix?: string; suffix?: string; text: string }
-interface Props { items: Item[]; class?: string }
-const { items, class: extra } = Astro.props;
+interface Item { label: string; icon: string; to?: number; value?: string; prefix?: string; suffix?: string; text: string }
+interface Props { items: Item[]; onLight?: boolean; four?: boolean; class?: string }
+const { items, onLight = false, four = false, class: extra } = Astro.props;
 ---
-<ul class={['stat-cards', extra].filter(Boolean).join(' ')} data-count-up>{items.map(({ label, icon, to, prefix = '', suffix = '', text }) => <li class="stat-card"><span class="tag tag--inverse"><Icon name={`service/${icon}`} />{label}</span><p class="stat-card-text"><b class="stat-card-value" data-to={to} data-pre={prefix} data-suf={suffix}>{prefix}{to}{suffix}</b> {text}</p></li>)}</ul>
+<ul class={['stat-cards', onLight && 'stat-cards--on-light', four && 'stat-cards--four', extra].filter(Boolean).join(' ')} data-count-up>{items.map(({ label, icon, to, value, prefix = '', suffix = '', text }) => <li class="stat-card"><span class="tag tag--inverse"><Icon name={`service/${icon}`} />{label}</span><p class="stat-card-text"><b class="stat-card-value" data-to={to} data-pre={prefix} data-suf={suffix}>{value ?? `${prefix}${to}${suffix}`}</b> {text}</p></li>)}</ul>

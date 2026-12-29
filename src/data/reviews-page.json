@@ -9,20 +9,32 @@
     "lede": "Six reviews of projects led by our founder, from founders, executives and marketing leads. Below: what they wrote, and the work behind it.",
     "facts": [
       {
+        "label": "Rated",
+        "icon": "ranking",
         "value": "5.0",
-        "label": "On Clutch, for our founder's projects"
+        "text": "on Clutch, for our founder's projects."
       },
       {
-        "value": "150+",
-        "label": "Projects shipped"
+        "label": "Shipped",
+        "icon": "rocket-launch",
+        "to": 150,
+        "suffix": "+",
+        "text": "projects since 2016, across brand, product and web."
       },
       {
-        "value": "8+",
-        "label": "Startups served"
+        "label": "Trusted",
+        "icon": "handshake",
+        "to": 8,
+        "suffix": "+",
+        "text": "startups served, across AI, fintech and HR tech."
       },
       {
-        "value": "$500M+",
-        "label": "Raised by our clients"
+        "label": "Funded",
+        "icon": "trend-up",
+        "to": 500,
+        "prefix": "$",
+        "suffix": "M+",
+        "text": "raised by teams we've worked with, Workwize's $13M included."
       }
     ]
   },

@@ -11,7 +11,7 @@ import Cluster from '../components/Cluster.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
-import StatList from '../components/StatList.astro';
+import StatCards from '../components/StatCards.astro';
 import QuoteCards from '../components/QuoteCards.astro';
 import ReviewColumns from '../components/ReviewColumns.astro';
 import LinkRows from '../components/LinkRows.astro';
@@ -64,7 +64,7 @@ const ld = {
 <Cluster class="page-header-actions"><Button href="#words" variant="primary">Read the reviews</Button><Button href="projects.html">See case studies</Button></Cluster>
 </PageHeader>
 
-<Section space="flush-bottom" id="numbers"><StatList items={data.hero.facts} /></Section>
+<Section space="flush-bottom" id="numbers"><StatCards items={data.hero.facts} onLight four /></Section>
 
 <Section id="words" labelledby="words-h">
 <SectionHead eyebrow={data.wall.eyebrow} title={data.wall.title} titleGrey={data.wall.titleGrey} lede={data.wall.lede} id="words-h" layout="split" />
@@ -90,4 +90,5 @@ const ld = {
 </Section>
 
 <Cta />
+<script>import { countUp } from '../scripts/lib/dom'; document.querySelectorAll<HTMLElement>('[data-count-up]').forEach(e => countUp(e));</script>
 </Page>
