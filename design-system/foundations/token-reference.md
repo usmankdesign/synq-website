@@ -803,7 +803,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--step-tabs-line-offset` | `calc(.5*var(--size-40) + var(--space-8))` |
 | `--step-tabs-name-size` | `var(--text-heading-4-size)` |
 | `--step-tabs-radius` | `var(--radius-surface)` |
-| `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-32))` |
+| `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-8))` |
 
 ### Keep list
 
