@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); WD = open(D + '/website-design.html').read(); BI = open(D + '/brand-identity.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -172,7 +172,7 @@ Questions with their answers always visible, for FAQ pages that people scan and 
 **Writing** lead with a one-sentence direct answer that names Synq and the specific number (price, weeks, hours), then the detail. Write the question the way a founder would ask it. Link sources for outside facts.
 
 **Tokens** `--qa-gap`, `--qa-bg`, `--qa-radius`, `--qa-padding-x`, `--qa-padding-y`, `--qa-question-size`, `--qa-answer-size`, `--qa-answer-color`, `--qa-answer-gap`, `--qa-answer-width`, `--qa-list-indent`.
-""", '<div class="qa-list"><article class="qa" id="d-cost"><h3 class="qa-question">How much does Synq cost?</h3><div class="qa-answer"><p>Launch Sprints start at $9,500 for two weeks of fixed scope. Website Builds start at $24,000 and take four to six weeks.</p></div></article>'
+""", '<div class="qa-list"><article class="qa" id="d-cost"><h3 class="qa-question">How much does Synq cost?</h3><div class="qa-answer"><p>Launch Sprints start at $2,500 for two weeks of fixed scope. Website Builds start at $4,500 and take four to six weeks.</p></div></article>'
  '<article class="qa"><h3 class="qa-question">Do we own the code and design files?</h3><div class="qa-answer"><p>Yes. The repository, Figma files, design system and documentation are yours from day one. <a href="#">See the FAQ</a>.</p></div></article></div>')
 
 comp('Prose', 'Content', 420, """
@@ -224,7 +224,9 @@ A solid icon in a small rounded tile, before the text it stands for: 40px for a 
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
-**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`.
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`.
+
+**Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
 """, '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
 
 comp('MotionClip', 'Content', 480, """
@@ -319,6 +321,103 @@ Pages to read next, one hairline row each: icon, name, one sentence, arrow. The 
 
 **Tokens** `--link-row-border`, `--link-row-name-size`, `--link-row-padding`.
 """, grab(PR, r'<ul class="link-rows">.*?</ul>'))
+
+comp('LinkCards', 'Content', 620, """
+# Link cards
+Related pages as white cards on a Mist section, two in a row: an icon and an arrow on top, then the name and one sentence. The whole card is the link. Four to six cards, near the end of a page.
+
+**Markup** `<LinkCards items={[{ icon, name, text, href }]} />`, usually in `<AsideSplit>` with the heading beside it. `icon` is a name from `src/icons/service/`.
+
+**Hover** the arrow tile turns black. No outline and no divider: the card is told apart by its fill.
+
+**Tokens** `--link-card-bg`, `--link-card-gap`, `--link-card-padding`, `--link-card-radius`. One column below 620px.
+
+**Link cards or link rows** cards when the reader chooses between services, rows for a short list of pages to read next.
+""", grab(BI, r'<ul class="link-cards">.*?</ul>'), bg='var(--color-surface-muted)')
+
+comp('ResultCards', 'Content', 660, """
+# Result cards
+What clients got, one large figure per card, three in a row on a white section. Each card links to its case study. Built on the link card.
+
+**Markup** `<ResultCards items={[{ company, logo: { src, width, height }, value, to, pre, suf, text, href, label }]} />`. `rating: true` makes the one black card with the Clutch logo and stars.
+
+**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
+
+**Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/count-up.ts`); not with reduced motion.
+
+**Facts** only figures that the case study also gives. Two columns below 1000px, one below 620px.
+
+**Tokens** `--result-card-bg`, `--result-card-gap`, `--result-card-logo-width`, `--result-card-value-size`.
+""", grab(BI, r'<ul class="result-cards">.*?</ul>'))
+
+comp('PlanCards', 'Content', 700, """
+# Plan cards
+Our engagements side by side on a black section: name, price, one line, a button and what is included.
+
+**Markup** `<PlanCards plans={[{ id, name, from, price, per, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
+
+**Featured** the plan that the page is about, as a white card with the primary button. One per section.
+
+**Prices** the same on every page. They are Usman's: Launch Sprint from $2,500, Website Build from $4,500, Ongoing partnership $5,500 per month.
+
+**Tokens** `--plan-*`. One column below 1000px.
+""", grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
+
+comp('KeepList', 'Content', 160, """
+# Keep list
+What the client keeps after a step, as flat chips under a small label.
+
+**Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
+
+**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). With the schedule, this is the only place for the extended palette. The color carries no meaning.
+
+**Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
+""", grab(BI, r'<div class="keep-list">.*?</ul></div>'))
+
+comp('StepTabs', 'Content', 800, """
+# Step tabs
+The steps of a project as tabs on one line. The open step shows a picture, what happens and what the client keeps.
+
+**Markup** `<StepTabs steps={[{ id, when, name, icon, text, keep, note, image, link }]} label="Steps of a brand project" keep="What you keep" />`. Data in the page's JSON file.
+
+**The line** each step is an icon tile in the middle of its column, with the name and the week under it. The open tile is black, and the line to it turns black.
+
+**Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
+
+**Size** all steps share one height on wide screens. Below 900px the picture stands above the text and only the open step takes space; on phones the tabs move sideways.
+
+**Pictures** real client work with a caption that names the client.
+
+**Tokens** `--step-tabs-*`.
+""", grab(BI, r'<div class="step-tabs">.*?</div>\s*</div>\s*</div>\s*(?=</section>|</div>|<script)'))
+
+comp('DecisionTable', 'Content', 520, """
+# Decision table
+The decisions behind a piece of work: what was decided on, the question and the answer, one row each on a Mist panel.
+
+**Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
+
+**Hover** the row under the pointer turns white. Rows are not links.
+
+**Size** three equal columns. Below 900px each row stacks and both texts get their label.
+
+**Tokens** `--decision-table-*`.
+""", grab(BI, r'<div class="decision-table".*?</div>\s*</div>\s*</div>(?=\s*<div)'))
+
+comp('Schedule', 'Content', 760, """
+# Schedule
+A project on a grid of weeks or days, one lane for each kind of work, with a switch between plans that says how long each one takes.
+
+**Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
+
+**Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+
+**Behaviour** (`src/scripts/lib/schedule.ts`) bars grow in once and their stripes keep moving. Hover or focus on a bar opens a card with the details; Escape closes it. With reduced motion nothing moves.
+
+**Size** below 1000px the same grid is wider than the screen and moves sideways under the row names, and the line at the bottom explains the step you tap.
+
+**Tokens** `--schedule-*`.
+""", grab(WD, r'<div class="schedule">.*?<p class="schedule-line".*?</p>\s*</div>\s*</div>') + '</div>')
 
 comp('RowList', 'Content', 420, """
 # Row list
@@ -517,6 +616,13 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
 A11Y = {
+ 'LinkCards': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.',
+ 'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
+ 'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
+ 'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
+ 'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',
+ 'DecisionTable': 'A `table` with column and row headers by role. On phones the visible labels are `aria-hidden`, because the headers already say it.',
+ 'Schedule': 'Every bar is a `<button>` described by its card. The switch is a group of buttons with `aria-pressed`. The week numbers and the line at the bottom are `aria-hidden`; the cards carry the same words.',
  'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
  'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',

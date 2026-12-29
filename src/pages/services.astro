@@ -26,6 +26,8 @@ import '../../css/pages/services.css';
 
 const URL = 'https://synq.design/services';
 const ORG = { '@id': 'https://synq.design/#org' };
+// Services with a page of their own.
+const PAGES = ['brand-identity', 'website-design'];
 const qa = data.faq.map(id => faq.sections.flatMap(s => s.items).find(i => i.id === id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
 const all = data.practices.flatMap(p => p.services);
 const named = (id: string) => { const f = all.find(x => x.id === id); if (!f) throw new Error(`Unknown service: ${id}`); return { id, name: f.name }; };
@@ -41,7 +43,7 @@ const ld = {
     { '@type': 'OfferCatalog', '@id': URL + '#catalog', name: 'Synq services', provider: ORG,
       itemListElement: data.practices.map(p => ({ '@type': 'OfferCatalog', name: p.name, description: p.index,
         itemListElement: p.services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${URL}#${s.id}`, name: s.name,
-          description: s.summary, serviceType: p.name, url: `${URL}#${s.id}`, provider: ORG } })) })) },
+          description: s.summary, serviceType: p.name, url: PAGES.includes(s.id) ? `https://synq.design/${s.id}` : `${URL}#${s.id}`, provider: ORG } })) })) },
   ],
 };
 ---

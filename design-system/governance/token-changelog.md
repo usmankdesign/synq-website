@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.39.0
+**Added, primitive:** the `orange`, `blue` and `pink` scales, 12 steps each with an alpha twin. **Added, semantic:** `--color-accent-faint`; `--color-accent-{orange,blue,pink}` with `-faint`, `-soft`, `-line` and `-strong`. **Changed, semantic:** `--color-accent-soft` yellow-a6 to yellow-6. **Added, component:** `--schedule-*`, `--plan-*`, `--link-card-*`, `--result-card-*`, `--step-tabs-*`, `--keep-list-*`, `--decision-table-*`, tones of `--icon-tile-*`. **Changed, component:** `--badge-bg` uses `--color-accent-soft`.
+
 ## 9.38.1
 **Added, component:** `--comparison-label-width-compact` (120), `--comparison-column-width-compact` (136). **Changed, component:** `--comparison-columns-compact` uses them.
 
