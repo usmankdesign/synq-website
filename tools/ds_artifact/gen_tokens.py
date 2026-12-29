@@ -122,7 +122,7 @@ for gname, roles in ROLES:
         lh = float(resolve(D[f'text-{r}-line-height'])); ls = resolve(D[f'text-{r}-letter-spacing']); wt = int(resolve(D[f'text-{r}-weight']))
         fl = '' if abs(s390 - s1440) < .01 else f' Fluid: {px(s390)} on phones to {px(s1440)} at 1440px (token --text-{r}-size).'
         styles.append({'name': f'text-{r}', 'fontSize': px(s1440), 'lineHeight': lh, 'letterSpacing': ls if ls != '0' else '0em', 'fontWeight': wt,
-                       'sample': 'Design, code and growth, all in sync.' if gname != 'Text' else 'One senior team for brand, product and web.', 'usage': RNOTE[r] + fl})
+                       'sample': 'Design, build and growth, all in sync.' if gname != 'Text' else 'One senior team for brand, product and web.', 'usage': RNOTE[r] + fl})
     groups.append({'name': gname, 'family': 'sans', 'styles': styles})
 typ = {'fonts': [], 'families': {'sans': '"Messina Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'}, 'groups': groups}
 
