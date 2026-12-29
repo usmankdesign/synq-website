@@ -3,7 +3,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 24px, one body line high, so it never makes a row taller. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 20px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 

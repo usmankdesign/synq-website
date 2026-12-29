@@ -7,6 +7,7 @@ One check mark everywhere, and week pills.
 - A yellow check in a dark round mark (`<CheckMark>`) starts every item in an open service row on the homepage and every item in the pricing cards, and marks each "Yes" in the comparison table, whose other marks are round now too.
 - The homepage services list is a new shared part, `<CheckList>`; its styles moved out of the page.
 - Brand identity: the week above each step's name is a light gray pill.
+- Brand identity: the decisions table has a gray header bar over white rows in a thin frame.
 - Pricing cards: the line under the price takes two lines in every card of a row, and `tools/consistency.py` checks it.
 - 9.41.0 is recorded as an approved baseline.
 

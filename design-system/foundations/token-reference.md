@@ -827,8 +827,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--check-mark-bg` | `var(--color-accent-strong)` |
 | `--check-mark-color` | `var(--color-accent)` |
-| `--check-mark-icon-size` | `var(--size-16)` |
-| `--check-mark-size` | `var(--size-24)` |
+| `--check-mark-icon-size` | `var(--size-12)` |
+| `--check-mark-size` | `var(--size-20)` |
 
 ### Check list
 
@@ -843,13 +843,14 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--decision-table-bg` | `var(--color-surface-muted)` |
+| `--decision-table-bg` | `var(--color-surface-raised)` |
 | `--decision-table-border` | `var(--color-border-default)` |
-| `--decision-table-inset` | `var(--space-16)` |
-| `--decision-table-padding` | `var(--space-16)` |
+| `--decision-table-head-bg` | `var(--color-surface-muted)` |
+| `--decision-table-head-padding-y` | `var(--space-16)` |
+| `--decision-table-padding-x` | `var(--space-24-32)` |
+| `--decision-table-padding-y` | `var(--space-24)` |
 | `--decision-table-radius` | `var(--radius-surface)` |
-| `--decision-table-row-hover` | `var(--color-surface-raised)` |
-| `--decision-table-row-radius` | `var(--radius-surface-sm)` |
+| `--decision-table-row-hover` | `var(--color-surface-hover-subtle)` |
 
 ### Result card
 

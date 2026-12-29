@@ -6567,23 +6567,23 @@
    }
   },
   "mark-icon-size": {
-   "$value": "{size.16}",
+   "$value": "{size.12}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-16)",
+     "css": "var(--size-12)",
      "name": "--check-mark-icon-size"
     }
    }
   },
   "mark-size": {
-   "$value": "{size.24}",
+   "$value": "{size.20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-24)",
+     "css": "var(--size-20)",
      "name": "--check-mark-size"
     }
    }
@@ -6634,11 +6634,11 @@
  },
  "decision": {
   "table-bg": {
-   "$value": "{color.surface-muted}",
+   "$value": "{color.surface-raised}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-muted)",
+     "css": "var(--color-surface-raised)",
      "name": "--decision-table-bg"
     }
    }
@@ -6653,25 +6653,46 @@
     }
    }
   },
-  "table-inset": {
-   "$value": "{space.16}",
-   "$type": "dimension",
+  "table-head-bg": {
+   "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-16)",
-     "name": "--decision-table-inset"
+     "css": "var(--color-surface-muted)",
+     "name": "--decision-table-head-bg"
     }
    }
   },
-  "table-padding": {
+  "table-head-padding-y": {
    "$value": "{space.16}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--space-16)",
-     "name": "--decision-table-padding"
+     "name": "--decision-table-head-padding-y"
+    }
+   }
+  },
+  "table-padding-x": {
+   "$value": "{space.24-32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-32)",
+     "name": "--decision-table-padding-x"
+    }
+   }
+  },
+  "table-padding-y": {
+   "$value": "{space.24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24)",
+     "name": "--decision-table-padding-y"
     }
    }
   },
@@ -6686,22 +6707,12 @@
    }
   },
   "table-row-hover": {
-   "$value": "{color.surface-raised}",
+   "$value": "{color.surface-hover-subtle}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-raised)",
+     "css": "var(--color-surface-hover-subtle)",
      "name": "--decision-table-row-hover"
-    }
-   }
-  },
-  "table-row-radius": {
-   "$value": "{radius.surface-sm}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--radius-surface-sm)",
-     "name": "--decision-table-row-radius"
     }
    }
   }

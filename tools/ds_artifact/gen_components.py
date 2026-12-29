@@ -419,7 +419,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 24px, one body line high, so it never makes a row taller. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 20px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
@@ -447,11 +447,11 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 comp('DecisionTable', 'Content', 520, """
 # Decision table
-The decisions behind a piece of work: what was decided on, the question and the answer, one row each on a Mist panel.
+The decisions behind a piece of work: what was decided on, the question and the answer, one row each. A Mist header bar names the columns, over white rows in a hairline frame.
 
 **Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
 
-**Hover** the row under the pointer turns white. Rows are not links.
+**Hover** the row under the pointer turns light gray. Rows are not links.
 
 **Size** three equal columns. Below 900px each row stacks and both texts get their label.
 

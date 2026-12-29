@@ -1,5 +1,6 @@
-/* Check mark: a yellow check in a round dark mark, the same in every list and table. One body line high, so it never makes a row taller. */
+/* Check mark: a yellow check in a round dark mark, the same in every list and table. One size everywhere, centered on
+   the first line of the text beside it, so it never makes a row taller. */
 @layer components {
-.check-mark{flex:none;display:grid;place-items:center;width:var(--check-mark-size);height:var(--check-mark-size);border-radius:var(--radius-round);background:var(--check-mark-bg);color:var(--check-mark-color)}
+.check-mark{flex:none;display:grid;place-items:center;width:var(--check-mark-size);height:var(--check-mark-size);margin-block:calc((1lh - var(--check-mark-size))/2);border-radius:var(--radius-round);background:var(--check-mark-bg);color:var(--check-mark-color)}
 .check-mark svg{display:block;width:var(--check-mark-icon-size);height:var(--check-mark-icon-size)}
 }

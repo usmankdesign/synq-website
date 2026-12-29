@@ -1,9 +1,9 @@
 # Decision table
-The decisions behind a piece of work: what was decided on, the question and the answer, one row each on a Mist panel.
+The decisions behind a piece of work: what was decided on, the question and the answer, one row each. A Mist header bar names the columns, over white rows in a hairline frame.
 
 **Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
 
-**Hover** the row under the pointer turns white. Rows are not links.
+**Hover** the row under the pointer turns light gray. Rows are not links.
 
 **Size** three equal columns. Below 900px each row stacks and both texts get their label.
 
