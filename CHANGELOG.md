@@ -2,9 +2,8 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.39.0 · 2026-12-29
-- New guide `/guide-ai-website-editing`: how to let AI agents edit a marketing site safely (a five-part setup, the checks to add, six ways it fails, what a person decides). Written for the reader's own site, with sourced examples from Sentry, Whitespectre, Warp and others. Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
-- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug).
+## 9.38.4 · 2026-12-29
+- Contact form emails read well to the client too, who sees them on a reply: the subject is "Your project inquiry to Synq: name" for a finished form and "Getting started with Synq: name" for one stopped after step 1. Row labels and the note are worded for both readers.
 
 ## 9.38.3 · 2026-12-29
 - Contact form: a finished form sends one email with every answer. Before, step 1 sent its own email first, which looked like an inquiry with details missing. A visitor who completes step 1 and then stops still reaches the inbox, once, as "Inquiry started". The page looks the same.
