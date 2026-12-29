@@ -7,6 +7,4 @@
 .client-logo{display:inline-flex;align-items:center;gap:var(--client-logo-gap);color:var(--color-text-primary);font-weight:var(--font-weight-semibold);white-space:nowrap}
 .client-logo-mark{display:grid;place-items:center;flex:none;width:var(--client-logo-size);height:var(--client-logo-size);border-radius:var(--client-logo-radius);background:var(--color-surface-raised);box-shadow:var(--ring-control);line-height:1}
 .client-logo-mark img{display:block;width:100%;height:100%}
-.client-logo--lg{gap:var(--client-logo-gap-lg);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.client-logo--lg .client-logo-mark{width:var(--client-logo-size-lg);height:var(--client-logo-size-lg);border-radius:var(--client-logo-radius-lg)}
 }

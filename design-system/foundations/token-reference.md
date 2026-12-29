@@ -836,6 +836,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--result-card-bg` | `var(--color-surface-muted)` |
 | `--result-card-gap` | `var(--space-40-64)` |
+| `--result-card-logo-width` | `calc(var(--size-120) + var(--space-24))` |
 | `--result-card-value-size` | `var(--text-heading-2-size)` |
 
 ### Client logo
@@ -843,11 +844,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--client-logo-gap` | `var(--space-4)` |
-| `--client-logo-gap-lg` | `var(--space-12)` |
 | `--client-logo-radius` | `var(--radius-8)` |
-| `--client-logo-radius-lg` | `var(--radius-12)` |
 | `--client-logo-size` | `var(--size-24)` |
-| `--client-logo-size-lg` | `var(--size-40)` |
 
 ### Clutch stars
 

@@ -1,17 +1,17 @@
 ---
 // Result cards: what a client got, one figure per card, each a link to its case study. Built on the link card (link-cards.css).
 // See design-system/components/result-cards.md. rating: the black card with the Clutch logo and stars. Figures with `to` count up once.
+// logo: the client's full logo in its own colors (img/logos/<client>-color.svg where the site's other version is one color), all at one width.
 import Icon from './Icon.astro';
-import ClientLogo from './ClientLogo.astro';
 import ClutchStars from './ClutchStars.astro';
 import '../../css/components/link-cards.css';
 import '../../css/components/result-cards.css';
-interface Item { company?: string; mark?: string; rating?: boolean; value: string; to?: number; pre?: string; suf?: string; text: string; href: string; label: string }
+interface Item { company?: string; logo?: { src: string; width: number; height: number }; rating?: boolean; value: string; to?: number; pre?: string; suf?: string; text: string; href: string; label: string }
 interface Props { items: Item[] }
 const { items } = Astro.props;
 ---
 <ul class="result-cards">{items.map(r => <li><a class:list={['link-card', 'result-card', r.rating && 'result-card--rating']} href={r.href}>
-<span class="link-card-top">{r.rating ? <img class="result-card-clutch" src="img/logos/clutch-white.svg" alt="Clutch" width="96" height="27"> : <ClientLogo mark={r.mark} company={r.company!} size="lg" />}<span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></span>
+<span class="link-card-top">{r.rating ? <img class="result-card-clutch" src="img/logos/clutch-white.svg" alt="Clutch" width="96" height="27"> : <img class="result-card-logo" src={r.logo!.src} alt={r.company} width={r.logo!.width} height={r.logo!.height}>}<span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></span>
 <span class="result-card-value">{r.to ? <span data-to={r.to} data-pre={r.pre} data-suf={r.suf}>{r.value}</span> : r.value}{r.rating && <ClutchStars />}</span>
 <span class="link-card-text">{r.text}<span class="sr-only"> {r.label}</span></span>
 </a></li>)}</ul>

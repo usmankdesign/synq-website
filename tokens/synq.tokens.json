@@ -6611,6 +6611,16 @@
     }
    }
   },
+  "card-logo-width": {
+   "$value": "calc(var(--size-120) + var(--space-24))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--size-120) + var(--space-24))",
+     "name": "--result-card-logo-width"
+    }
+   }
+  },
   "card-value-size": {
    "$value": "{text.heading-2-size}",
    "$extensions": {
@@ -6634,17 +6644,6 @@
     }
    }
   },
-  "logo-gap-lg": {
-   "$value": "{space.12}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--space-12)",
-     "name": "--client-logo-gap-lg"
-    }
-   }
-  },
   "logo-radius": {
    "$value": "{radius.8}",
    "$type": "dimension",
@@ -6656,17 +6655,6 @@
     }
    }
   },
-  "logo-radius-lg": {
-   "$value": "{radius.12}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--radius-12)",
-     "name": "--client-logo-radius-lg"
-    }
-   }
-  },
   "logo-size": {
    "$value": "{size.24}",
    "$type": "dimension",
@@ -6675,17 +6663,6 @@
      "layer": "component",
      "css": "var(--size-24)",
      "name": "--client-logo-size"
-    }
-   }
-  },
-  "logo-size-lg": {
-   "$value": "{size.40}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-40)",
-     "name": "--client-logo-size-lg"
     }
    }
   }
