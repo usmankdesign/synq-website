@@ -42,6 +42,13 @@ jobs:
           pip install playwright pillow
           python -m playwright install --with-deps chromium
 
+      # Resized photos are named by their content, so copies from an earlier run are always right.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/photos
+          key: photos-${{ matrix.part }}-${{ hashFiles('img/**') }}
+          restore-keys: photos-${{ matrix.part }}-
+
       - name: Check
         run: python tools/check.py --part=${{ matrix.part }}
 

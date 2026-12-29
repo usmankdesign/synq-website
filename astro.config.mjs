@@ -6,7 +6,7 @@
 //   3. production (default): rewrites internal links to clean URLs (/projects, /#faq), as Cloudflare serves them;
 //      SITE_TARGET=artifact: keeps projects.html links and makes asset paths relative, for the Claude artifact.
 import { defineConfig } from 'astro/config';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { basename, dirname, join } from 'node:path';
 import sharp from 'sharp';
@@ -29,6 +29,8 @@ const synq = () => ({
 
       // 1. responsive photos
       const plan = JSON.parse(readFileSync(join(root, 'src/data/image-plan.json'), 'utf8'));
+      const cache = join(root, 'node_modules/.astro/photos');     // resized photos are kept between builds
+      mkdirSync(cache, { recursive: true });
       const variants = new Map();     // src -> { w, h, srcset }
       const variantsFor = async src => {
         if (variants.has(src)) return variants.get(src);
@@ -41,7 +43,13 @@ const synq = () => ({
         const steps = STEPS.filter(s => s < w * .9);
         await Promise.all(steps.map(async s => {
           const v = `img/w/${name}-${s}.webp`;
-          if (!existsSync(join(out, v))) await sharp(file).resize({ width: s }).webp({ quality: 88, smartSubsample: true }).toFile(join(out, v));
+          const kept = join(cache, basename(v));     // the name holds the photo's hash, so a kept copy is never out of date
+          if (!existsSync(kept)) {
+            const fresh = `${kept}.${process.pid}`;    // written beside it, then renamed: a stopped build leaves no half photo
+            await sharp(file).resize({ width: s }).webp({ quality: 88, smartSubsample: true }).toFile(fresh);
+            renameSync(fresh, kept);
+          }
+          cpSync(kept, join(out, v));
         }));
         for (const s of steps) set.push(`img/w/${name}-${s}.webp ${s}w`);
         const full = `img/w/${name}-${w}.webp`;
