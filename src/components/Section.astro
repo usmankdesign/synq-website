@@ -1,8 +1,8 @@
 ---
 // Section: one page band with the standard vertical rhythm and a centred container.
-// space: default | compact | continue (less space above, after a section on the same background) | flush-top | flush-bottom. tone: default | muted (Mist; cards inside use tone="raised") | inverse. See design-system/components/composition.md.
-interface Props { as?: string; space?: 'default' | 'compact' | 'continue' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'muted' | 'inverse'; labelledby?: string; id?: string; class?: string; container?: boolean }
-const { as: Tag = 'section', space = 'default', tone = 'default', labelledby, id, class: extra, container = true } = Astro.props;
-const cls = ['section', space !== 'default' && `section--${space}`, tone !== 'default' && `section--${tone}`, extra].filter(Boolean).join(' ');
+// space: default | compact | continue (less space above, after a section on the same background) | flush-top | flush-bottom. rounded: round top corners, for the first Mist or black section after a white one. tone: default | muted (Mist; cards inside use tone="raised") | inverse. See design-system/components/composition.md.
+interface Props { as?: string; space?: 'default' | 'compact' | 'continue' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'muted' | 'inverse'; labelledby?: string; id?: string; class?: string; rounded?: boolean; container?: boolean }
+const { as: Tag = 'section', space = 'default', tone = 'default', labelledby, id, class: extra, rounded = false, container = true } = Astro.props;
+const cls = ['section', space !== 'default' && `section--${space}`, tone !== 'default' && `section--${tone}`, rounded && 'section--rounded', extra].filter(Boolean).join(' ');
 ---
 <Tag class={cls} id={id} aria-labelledby={labelledby}>{container ? <div class="container"><slot /></div> : <slot />}</Tag>

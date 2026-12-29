@@ -11,7 +11,6 @@ import Cluster from '../components/Cluster.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
-import StatCards from '../components/StatCards.astro';
 import QuoteCards from '../components/QuoteCards.astro';
 import ReviewColumns from '../components/ReviewColumns.astro';
 import LinkRows from '../components/LinkRows.astro';
@@ -39,14 +38,14 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client reviews | Synq</title>
-<meta name="description" content="What founders, executives and marketing leads say about working with us: six client reviews, the numbers behind them and the case studies they come from.">
+<meta name="description" content="What founders, executives and marketing leads say about working with us: six client reviews, project results and the case studies they come from.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Client reviews | Synq">
-<meta property="og:description" content="What founders, executives and marketing leads say about working with us: six client reviews, the numbers behind them and the case studies they come from.">
+<meta property="og:description" content="What founders, executives and marketing leads say about working with us: six client reviews, project results and the case studies they come from.">
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
 <meta property="og:image:width" content="1200">
@@ -64,14 +63,12 @@ const ld = {
 <Cluster class="page-header-actions"><Button href="#words" variant="primary">Read the reviews</Button><Button href="projects.html">See case studies</Button></Cluster>
 </PageHeader>
 
-<Section space="flush-bottom" id="numbers"><StatCards items={data.hero.facts} onLight four /></Section>
-
-<Section id="words" labelledby="words-h">
+<Section tone="muted" rounded id="words" labelledby="words-h">
 <SectionHead eyebrow={data.wall.eyebrow} title={data.wall.title} titleGrey={data.wall.titleGrey} lede={data.wall.lede} id="words-h" layout="split" />
 <QuoteCards cards={data.wall.cards} filters={data.wall.filters} />
 </Section>
 
-<Section tone="muted" id="clutch" labelledby="clutch-h">
+<Section tone="muted" space="continue" id="clutch" labelledby="clutch-h">
 <SectionHead eyebrow={data.clutch.eyebrow} title={data.clutch.title} titleGrey={data.clutch.titleGrey} lede={data.clutch.lede} id="clutch-h" layout="split" />
 <ReviewColumns columns={data.clutch.columns} rating={data.clutch.rating} ratingText={data.clutch.ratingText} />
 </Section>
@@ -90,5 +87,4 @@ const ld = {
 </Section>
 
 <Cta />
-<script>import { countUp } from '../scripts/lib/dom'; document.querySelectorAll<HTMLElement>('[data-count-up]').forEach(e => countUp(e));</script>
 </Page>
