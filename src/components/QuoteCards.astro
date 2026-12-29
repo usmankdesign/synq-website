@@ -14,7 +14,8 @@ interface Props { cards: CardData[]; filters: string[][] }
 const { cards, filters } = Astro.props;
 const items = cards.map(c => {
   const r = data.reviews.find(x => x.id === c.id)!;
-  const s = r.quote.match(/[^.]+\.\s*/g)!;
+  const s = r.quote.match(/[^.!?]+(?:[.!?]+\s*|$)/g) ?? [];
+  if (s.join('') !== r.quote) throw new Error(`Review ${c.id}: splitting it into sentences lost some words`);
   return { ...c, r, first: s.slice(0, c.opening).join('').trim(), rest: s.slice(c.opening).join('').trim() };
 });
 const options = [{ id: 'all', label: 'All', count: cards.length }, ...filters.map(([id, label]) => ({ id: id!, label: label!, count: cards.filter(c => c.kinds.includes(id!)).length }))];
