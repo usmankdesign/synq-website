@@ -10,6 +10,7 @@ One check mark everywhere, and week pills.
 - Brand identity: the decisions table has a gray header bar over white rows in a thin frame.
 - Pricing cards: the line under the price takes two lines in every card of a row, and `tools/consistency.py` checks it.
 - 9.41.0 is recorded as an approved baseline.
+- **Lighter pages:** the form styles load only on the contact page, not on every page (about 1 KB less styles everywhere else). The form itself is unchanged.
 
 ## 9.41.0 · 2026-12-29
 A new About page and a new home heading.
