@@ -27,6 +27,16 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
+    ('titles', '"Launch Sprint"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Website Build"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Ongoing partnership"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Fast brand sprint"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Full brand system"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"You"', 'a lane name and its caption in the schedule read as one label, like a list row'),
+    ('titles', '"Strategy"', 'the same lane label in the schedule'),
+    ('titles', '"Design"', 'the same lane label in the schedule'),
+    ('titles', '"Build"', 'the same lane label in the schedule'),
+    ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
     ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),
@@ -129,10 +139,10 @@ JS = r"""() => {
   for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
   if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
 
-  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row)
+  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row, .link-card)
   const linkColor = (() => { const a = document.createElement('a'); a.className = 'link'; main.append(a); const c = css(a).color; a.remove(); return c; })();
   for (const a of main.querySelectorAll('a')) {
-    if (!a.textContent.trim() || a.matches('.button, .avail, .link-row, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc')) continue; measured++;
+    if (!a.textContent.trim() || a.matches('.button, .avail, .link-row, .link-card, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc')) continue; measured++;
     const s = css(a), wrong = [];
     if (!s.backgroundImage.startsWith('linear-gradient') || s.backgroundSize !== '100% 1px') wrong.push('no moving underline');
     if (s.textDecorationLine !== 'none') wrong.push('browser underline');

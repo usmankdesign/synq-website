@@ -101,6 +101,90 @@
   --color-red-a11:rgba(188,23,0,.882);
   --color-red-a12:rgba(85,0,13,.91);
 
+  /* Colour: orange scale (9 Bright Orange, 12 Dark Purple) */
+  --color-orange-1:#fffcfb;
+  --color-orange-2:#fff9f4;
+  --color-orange-3:#fff2e9;
+  --color-orange-4:#ffe9d8;
+  --color-orange-5:#ffe3ce;
+  --color-orange-6:#ffd9bd;
+  --color-orange-7:#ffd3b2;
+  --color-orange-8:#ffc9a2;
+  --color-orange-9:#FFC091;
+  --color-orange-10:#F5AC74;
+  --color-orange-11:#8F4A12;
+  --color-orange-12:#27092F;
+
+  /* Colour: orange alpha */
+  --color-orange-a1:rgba(255,192,145,.04);
+  --color-orange-a2:rgba(255,192,145,.1);
+  --color-orange-a3:rgba(255,192,145,.2);
+  --color-orange-a4:rgba(255,192,145,.35);
+  --color-orange-a5:rgba(255,192,145,.45);
+  --color-orange-a6:rgba(255,192,145,.6);
+  --color-orange-a7:rgba(255,192,145,.7);
+  --color-orange-a8:rgba(255,192,145,.85);
+  --color-orange-a9:rgba(255,192,145,1);
+  --color-orange-a10:rgba(237,103,0,.546);
+  --color-orange-a11:rgba(135,60,0,.93);
+  --color-orange-a12:rgba(31,0,39,.965);
+
+  /* Colour: blue scale (9 Bright Blue, 12 Dark Charcoal) */
+  --color-blue-1:#fbfefe;
+  --color-blue-2:#f6fcfc;
+  --color-blue-3:#ecf9f9;
+  --color-blue-4:#def4f4;
+  --color-blue-5:#d4f2f2;
+  --color-blue-6:#c6eded;
+  --color-blue-7:#bceaea;
+  --color-blue-8:#aee6e6;
+  --color-blue-9:#A0E1E1;
+  --color-blue-10:#86D1D1;
+  --color-blue-11:#1C6464;
+  --color-blue-12:#21231E;
+
+  /* Colour: blue alpha */
+  --color-blue-a1:rgba(160,225,225,.04);
+  --color-blue-a2:rgba(160,225,225,.1);
+  --color-blue-a3:rgba(160,225,225,.2);
+  --color-blue-a4:rgba(160,225,225,.35);
+  --color-blue-a5:rgba(160,225,225,.45);
+  --color-blue-a6:rgba(160,225,225,.6);
+  --color-blue-a7:rgba(160,225,225,.7);
+  --color-blue-a8:rgba(160,225,225,.85);
+  --color-blue-a9:rgba(160,225,225,1);
+  --color-blue-a10:rgba(0,158,158,.475);
+  --color-blue-a11:rgba(0,81,81,.891);
+  --color-blue-a12:rgba(4,6,0,.883);
+
+  /* Colour: pink scale (9 Bright Pink, 12 Dark Maroon) */
+  --color-pink-1:#fffdfe;
+  --color-pink-2:#fffbfd;
+  --color-pink-3:#fff7fc;
+  --color-pink-4:#fff1f9;
+  --color-pink-5:#ffedf8;
+  --color-pink-6:#ffe8f5;
+  --color-pink-7:#ffe4f4;
+  --color-pink-8:#ffdef1;
+  --color-pink-9:#FFD8EF;
+  --color-pink-10:#F7C0E0;
+  --color-pink-11:#9B2F6E;
+  --color-pink-12:#2D0A09;
+
+  /* Colour: pink alpha */
+  --color-pink-a1:rgba(255,216,239,.04);
+  --color-pink-a2:rgba(255,216,239,.1);
+  --color-pink-a3:rgba(255,216,239,.2);
+  --color-pink-a4:rgba(255,216,239,.35);
+  --color-pink-a5:rgba(255,216,239,.45);
+  --color-pink-a6:rgba(255,216,239,.6);
+  --color-pink-a7:rgba(255,216,239,.7);
+  --color-pink-a8:rgba(255,216,239,.85);
+  --color-pink-a9:rgba(255,216,239,1);
+  --color-pink-a10:rgba(223,1,130,.248);
+  --color-pink-a11:rgba(132,0,77,.816);
+  --color-pink-a12:rgba(37,1,0,.965);
+
   /* Colour: black overlays (5 to 95%) */
   --color-black-a1:rgba(0,0,0,.05);
   --color-black-a2:rgba(0,0,0,.1);
@@ -335,7 +419,23 @@
 
   /* Colour: accent and focus */
   --color-accent:var(--color-yellow-9);
-  --color-accent-soft:var(--color-yellow-a6);
+  --color-accent-blue:var(--color-blue-9);
+  --color-accent-blue-faint:var(--color-blue-3);
+  --color-accent-blue-line:var(--color-blue-6);
+  --color-accent-blue-soft:var(--color-blue-4);
+  --color-accent-blue-strong:var(--color-blue-12);
+  --color-accent-faint:var(--color-yellow-4);
+  --color-accent-orange:var(--color-orange-9);
+  --color-accent-orange-faint:var(--color-orange-3);
+  --color-accent-orange-line:var(--color-orange-6);
+  --color-accent-orange-soft:var(--color-orange-4);
+  --color-accent-orange-strong:var(--color-orange-12);
+  --color-accent-pink:var(--color-pink-9);
+  --color-accent-pink-faint:var(--color-pink-4);
+  --color-accent-pink-line:var(--color-pink-8);
+  --color-accent-pink-soft:var(--color-pink-6);
+  --color-accent-pink-strong:var(--color-pink-12);
+  --color-accent-soft:var(--color-yellow-6);
   --color-accent-strong:var(--color-yellow-12);
   --color-focus-ring:var(--color-gray-12);
 
@@ -519,6 +619,71 @@
   /* Booking */
   --booking-inset:var(--size-40);
   --booking-width:calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12));
+
+  /* Schedule */
+  --schedule-bar-radius:var(--radius-badge);
+  --schedule-bg:var(--color-surface-raised);
+  --schedule-card-radius:var(--radius-surface-sm);
+  --schedule-card-shadow:var(--elevation-overlay);
+  --schedule-card-width:var(--size-320);
+  --schedule-label-edge:var(--border-width-thin) 0 0 var(--color-border-default);
+  --schedule-label-width:var(--size-240);
+  --schedule-label-width-compact:var(--size-96);
+  --schedule-lane-padding:var(--space-20);
+  --schedule-line:var(--color-border-default);
+  --schedule-padding:var(--space-16-24);
+  --schedule-radius:var(--radius-surface);
+  --schedule-reveal:var(--motion-entrance);
+  --schedule-row-gap:var(--space-8);
+  --schedule-row-height:var(--size-40);
+  --schedule-stripe:var(--size-6);
+  --schedule-stripe-duration:var(--motion-loop-pulse);
+  --schedule-stripe-step:calc(2*var(--schedule-stripe)*1.4142);
+  --schedule-unit-width:var(--size-120);
+
+  /* Plan */
+  --plan-bg:var(--color-surface-inverse-raised);
+  --plan-color:var(--color-text-inverse);
+  --plan-featured-bg:var(--color-surface-raised);
+  --plan-featured-color:var(--color-text-primary);
+  --plan-price-gap:var(--space-32);
+  --plan-price-size:var(--text-heading-3-size);
+
+  /* Step tabs */
+  --step-tabs-bg:var(--color-surface-raised);
+  --step-tabs-gap:var(--space-32);
+  --step-tabs-inset:var(--space-16);
+  --step-tabs-line:var(--color-border-default);
+  --step-tabs-line-active:var(--color-border-strong);
+  --step-tabs-line-offset:calc(.5*var(--size-40) + var(--space-8));
+  --step-tabs-name-size:var(--text-heading-4-size);
+  --step-tabs-radius:var(--radius-surface);
+  --step-tabs-tab-width:calc(var(--size-120) + var(--space-8));
+
+  /* Keep list */
+  --keep-list-gap:var(--space-8);
+  --keep-list-height:var(--size-32);
+  --keep-list-padding-x:var(--space-12);
+  --keep-list-radius:var(--radius-badge);
+  --keep-list-tint-1:var(--color-accent-blue-faint);
+  --keep-list-tint-2:var(--color-accent-pink-faint);
+  --keep-list-tint-3:var(--color-accent-orange-faint);
+  --keep-list-tint-4:var(--color-accent-faint);
+
+  /* Decision table */
+  --decision-table-bg:var(--color-surface-muted);
+  --decision-table-border:var(--color-border-default);
+  --decision-table-inset:var(--space-16);
+  --decision-table-padding:var(--space-16);
+  --decision-table-radius:var(--radius-surface);
+  --decision-table-row-hover:var(--color-surface-raised);
+  --decision-table-row-radius:var(--radius-surface-sm);
+
+  /* Result card */
+  --result-card-bg:var(--color-surface-muted);
+  --result-card-gap:var(--space-40-64);
+  --result-card-logo-width:calc(var(--size-120) + var(--space-24));
+  --result-card-value-size:var(--text-heading-2-size);
 
   /* Client logo */
   --client-logo-gap:var(--space-4);
@@ -828,7 +993,7 @@
   --tag-ring:var(--ring-control);
 
   /* Badge */
-  --badge-bg:var(--color-accent);
+  --badge-bg:var(--color-accent-soft);
   --badge-height:var(--size-24);
   --badge-padding-x:var(--space-8);
   --badge-radius:var(--radius-badge);
@@ -872,6 +1037,9 @@
   --accordion-radius:var(--radius-surface-sm);
 
   /* Link */
+  --link-card-bg:var(--color-surface-raised);
+  --link-card-gap:var(--space-24);
+  --link-card-name-size:var(--text-heading-6-size);
   --link-row-border:var(--color-border-default);
   --link-row-name-size:var(--text-heading-6-size);
   --link-row-padding:var(--space-16-20);

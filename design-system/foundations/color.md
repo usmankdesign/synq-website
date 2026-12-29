@@ -9,6 +9,12 @@ Synq is black and white. Mist panels carry content, Bright Yellow marks the one 
 | Bright Yellow | `--color-yellow-9` | `#FFEB69` |
 | Dark Gold | `--color-yellow-12` | `#3A341C` |
 | Error red | `--color-red-11` | `#c4321e` |
+| Bright Orange | `--color-orange-9` | `#FFC091` |
+| Dark Purple | `--color-orange-12` | `#27092F` |
+| Bright Blue | `--color-blue-9` | `#A0E1E1` |
+| Dark Charcoal | `--color-blue-12` | `#21231E` |
+| Bright Pink | `--color-pink-9` | `#FFD8EF` |
+| Dark Maroon | `--color-pink-12` | `#2D0A09` |
 
 ## Scales
 Colour follows the structure Radix Colors and Vercel's Geist use: complete scales of **12 steps**, the same steps for every hue, and **each step designed for a job**. Steps 1 and 2 are backgrounds, 3 to 5 component backgrounds, 6 to 8 borders, 9 and 10 solid colour, 11 and 12 text. Choosing a colour means choosing a job, not a percentage.
@@ -17,6 +23,7 @@ Colour follows the structure Radix Colors and Vercel's Geist use: complete scale
 - `gray-a1` to `gray-a12`: the same steps as transparent black. They render exactly the solid step on white and stay right on Mist and over photos. Borders, text and hovers use these.
 - `yellow-1` to `yellow-12`: Bright Yellow is step 9, Dark Gold step 12; steps 1 to 8 are its tints. `yellow-a1` to `yellow-a12` are the alpha twins.
 - `red-1` to `red-12`, `red-a1` to `red-a12`: feedback. The error red is step 11; the other steps follow the Radix red scale.
+- `orange-1` to `orange-12`, `blue-1` to `blue-12`, `pink-1` to `pink-12` and their alpha twins: the extended palette. Step 9 is the bright color, step 12 its dark partner for text and icons on it.
 - `black-a1` to `black-a12`, `white-a1` to `white-a12`: overlays at fixed opacities (5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95%), for scrims, shadows and everything on black, exactly as in Radix.
 
 **Contrast is built in.** Steps 11 and 12 pass 4.5:1 on steps 1 to 3 of the same scale; `tools/lint_tokens.py` checks every scale is complete, every step is a clear step from the last, every alpha twin matches its solid step, and the brand anchors stay exact.
@@ -115,13 +122,30 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | Token | Value | Use |
 |---|---|---|
 | `--color-accent` | `#FFEB69` | Bright Yellow: status dots, highlights, the one accent per view |
-| `--color-accent-soft` | `rgba(255,235,105,.6)` | Soft yellow fill behind Dark Gold text |
+| `--color-accent-blue` | `#A0E1E1` |  |
+| `--color-accent-blue-faint` | `#ecf9f9` |  |
+| `--color-accent-blue-line` | `#c6eded` |  |
+| `--color-accent-blue-soft` | `#def4f4` |  |
+| `--color-accent-blue-strong` | `#21231E` |  |
+| `--color-accent-faint` | `#fff8ca` |  |
+| `--color-accent-orange` | `#FFC091` |  |
+| `--color-accent-orange-faint` | `#fff2e9` |  |
+| `--color-accent-orange-line` | `#ffd9bd` |  |
+| `--color-accent-orange-soft` | `#ffe9d8` |  |
+| `--color-accent-orange-strong` | `#27092F` |  |
+| `--color-accent-pink` | `#FFD8EF` |  |
+| `--color-accent-pink-faint` | `#fff1f9` |  |
+| `--color-accent-pink-line` | `#ffdef1` |  |
+| `--color-accent-pink-soft` | `#ffe8f5` |  |
+| `--color-accent-pink-strong` | `#2D0A09` |  |
+| `--color-accent-soft` | `#fff3a5` | Soft yellow fill behind Dark Gold text |
 | `--color-accent-strong` | `#3A341C` | Dark Gold: hover of black buttons and links |
 | `--color-focus-ring` | `#000` | Keyboard focus ring |
 
 ## Rules
 - **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).
 - **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.
+- **The extended palette is only for the lanes of a schedule and the "What you keep" chips (`<KeepList>`)**, in light tints, never for icons elsewhere. Each bright color carries text and icons in its own dark partner only, always with a label, never as the only signal. Buttons, links and section backgrounds stay black, white and Mist.
 - **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.
 - **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a scale step (`--color-gray-a10`); `tools/lint_tokens.py` fails on a step outside `tokens.css`. A new need maps to a step by its job; scales never grow past 12.
 - **Contrast.** Body (`gray-12`), secondary (`gray-a11`) and tertiary text (`gray-a10`) meet WCAG AA on white and Mist. Tertiary on black is `white-a7` (5.3:1). Disabled (`gray-a8`) is for disabled controls and the grey second line of headlines, an accepted exception.

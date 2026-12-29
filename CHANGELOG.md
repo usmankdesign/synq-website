@@ -2,6 +2,20 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.39.0 · 2026-12-29
+Two service pages: `/website-design` and `/brand-identity`.
+- Website design: the timeline of a build or a sprint on a grid of weeks or days (`<Schedule>`), recent sites, prices, client reviews, related services and questions.
+- Brand identity: five steps with real client work and what the client keeps from each (`<StepTabs>`, `<KeepList>`), the decisions behind the Aliando brand (`<DecisionTable>`), recent brands, two brand sprints (`<PlanCards>`), results with client logos (`<ResultCards>`), reviews, related services (`<LinkCards>`) and questions.
+- Both are linked from the footer, their rows on the Services page, each other and llms.txt; Website design also from the Process page.
+- Prices on every page: Launch Sprint from $2,500, Website Build from $4,500, Ongoing partnership $5,500 per month (it was called Partner).
+- Homepage, FAQ and Process describe client projects on any platform (Webflow, Framer or code), not only sites in Astro.
+- Reviews: Wemade's full review with the client's photo and logo. ASCA and Spintr are removed from the logo strip.
+- Full yellow pills are a lighter yellow. The logo strip loops without a gap.
+- The extended palette (orange, blue and pink, 12 steps each) for the timeline and the "What you keep" chips.
+- The AI Penguin pages picture no longer shows an agency credit in its footer.
+- Lighter pages: the build leaves out the design tokens no page uses (the scales stay complete in the source), and the count-up script is part of the shared helpers.
+- 9.38.2 and 9.38.3 are recorded as approved baselines.
+
 ## 9.38.3 · 2026-12-29
 - Contact form: a finished form sends one email with every answer. Before, step 1 sent its own email first, which looked like an inquiry with details missing. A visitor who completes step 1 and then stops still reaches the inbox, once, as "Inquiry started". The page looks the same.
 - Inquiry emails have readable labels in reading order, and the subject is "New inquiry".

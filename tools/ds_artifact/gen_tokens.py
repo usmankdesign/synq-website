@@ -86,7 +86,7 @@ for k, v in D.items():
         val = hexify(v)
         if not val: continue
     note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', k)
+    sm = re.match(r'color-(gray|yellow|red|orange|blue|pink|black|white)-(a?)(\d+)$', k)
     if sm:
         sc, al, n = sm.group(1), sm.group(2), int(sm.group(3))
         job = next(j for st, j, u in STEP if st == n)
@@ -102,8 +102,8 @@ def order(c):
     if n in BRAND: return (0, BRAND.index(n), n)
     stem = n.split('-')[1]
     if '{' in c['value'] and stem in ROLE_ORDER: return (1, ROLE_ORDER.index(stem), n)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', n)
-    if sm: return (2, ['gray', 'yellow', 'red', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
+    sm = re.match(r'color-(gray|yellow|red|orange|blue|pink|black|white)-(a?)(\d+)$', n)
+    if sm: return (2, ['gray', 'yellow', 'red', 'orange', 'blue', 'pink', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
     return (3, 0, n)   # scales last, in step order
 colors.sort(key=order)
 
@@ -175,7 +175,7 @@ open(OUT + '/tokens.css', 'w').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ bundle.css: remaining tokens + base + components
 rest = [f'  --{k}:{v};' for k, v in D.items() if k not in inj]
-order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'avatar', 'clutch-stars', 'line-list', 'client-logo', 'icon-tile', 'motion-clip', 'contact-card', 'service', 'review-strip', 'team-reel', 'row-list', 'sync-track', 'stat-list', 'stat-cards', 'art', 'process-step', 'statement-list', 'layer-list', 'link-rows', 'footer']] + ['utilities']
+order = ['base', 'layout', 'composition', 'motion'] + [f'components/{c}' for c in ['topbar', 'header', 'button', 'eyebrow', 'typography', 'trust', 'badge', 'tag', 'toggle', 'accordion', 'link', 'section-head', 'card', 'field', 'choice', 'project-card', 'page-header', 'cta', 'qa', 'prose', 'avatar', 'clutch-stars', 'line-list', 'client-logo', 'icon-tile', 'motion-clip', 'contact-card', 'service', 'review-strip', 'team-reel', 'row-list', 'sync-track', 'stat-list', 'stat-cards', 'art', 'process-step', 'statement-list', 'layer-list', 'link-rows', 'link-cards', 'plan-cards', 'schedule', 'step-tabs', 'keep-list', 'decision-table', 'result-cards', 'footer']] + ['utilities']
 missing = {f[:-4] for f in os.listdir(ROOT + '/css/components')} - {o.split('/')[-1] for o in order}
 assert not missing, f'add to order: {missing}'
 B = ['/* Synq components: the site\'s own stylesheets (github.com/usmankdesign/synq-website, css/), in the site\'s cascade layers. Tokens that tokens.json does not hold are declared first. */',

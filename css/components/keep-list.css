@@ -1,0 +1,9 @@
+/* Keep list: what the client keeps after a step. Flat chips without a border, each in the next light tint of the extended palette. */
+@layer components {
+.keep-list-label{margin:0 0 var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.keep-list-items{display:flex;flex-wrap:wrap;gap:var(--keep-list-gap);margin:0;padding:0;list-style:none}
+.keep-list-item{display:inline-flex;align-items:center;height:var(--keep-list-height);padding:0 var(--keep-list-padding-x);border-radius:var(--keep-list-radius);background:var(--keep-list-tint-1);color:var(--color-text-primary);font-weight:var(--font-weight-semibold);font-size:var(--text-caption-size);line-height:1;white-space:nowrap}
+.keep-list-item:nth-child(4n+2){background:var(--keep-list-tint-2)}
+.keep-list-item:nth-child(4n+3){background:var(--keep-list-tint-3)}
+.keep-list-item:nth-child(4n){background:var(--keep-list-tint-4)}
+}

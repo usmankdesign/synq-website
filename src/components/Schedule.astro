@@ -1,0 +1,40 @@
+---
+// Schedule: a project on a grid of weeks or days, one colored lane for each kind of work, with a switch between plans that names their length.
+// See design-system/components/schedule.md. Bars and milestones open a card on hover or focus.
+// Below 1000px: the same grid, wider than the screen, moves sideways under the row names, and the line at the bottom explains the step you tap.
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import '../../css/components/schedule.css';
+type Hue = 'pink' | 'orange' | 'blue';
+const tone = (hue: string) => hue === 'neutral' ? undefined : hue as Hue;
+interface Step { name: string; icon: string; start: number; end: number; row: number; text: string; keep: string[]; milestone?: boolean; ink?: boolean; image?: { src: string; caption: string } }
+interface Lane { name: string; text: string; icon: string; hue: string; steps: Step[] }
+interface Plan { id: string; name: string; time: string; summary: string; unit: string; count: number; lanes: Lane[] }
+interface Props { plans: Plan[]; label: string; hint: string; keep: string; note?: string }
+const { plans, label, hint, keep, note } = Astro.props;
+const when = (p: Plan, s: Step) => { const a = Math.floor(s.start) + 1, b = Math.ceil(s.end); return s.milestone || a === b ? `${p.unit} ${a}` : `${p.unit}s ${a} to ${b}`; };
+const units = (p: Plan) => Array.from({ length: p.count }, (_, n) => n + 1);
+const side = (p: Plan, s: Step) => s.start > p.count * .55 && 'schedule-step--end';
+---
+<div class="schedule">
+<div class="schedule-switch" role="group" aria-label={label}>{plans.map((p, i) => <button class="schedule-option" type="button" aria-pressed={String(i === 0)} aria-controls={`schedule-${p.id}`}>{p.name}<span class="schedule-time">{p.time}</span></button>)}</div>
+{plans.map((p, i) => <div class="schedule-plan" id={`schedule-${p.id}`} style={`--schedule-count:${p.count}`} hidden={i > 0}>
+<div class="schedule-grid">
+<div class="schedule-top"><p class="schedule-title">{p.name}</p><p class="schedule-summary">{p.summary}</p></div>
+<div class="schedule-scroll"><div class="schedule-chart">
+<div class="schedule-head" aria-hidden="true">{units(p).map(n => <span>{p.unit} {n}</span>)}</div>
+{p.lanes.map((l, li) => <div class={`schedule-lane schedule-lane--${l.hue}`}>
+<div class="schedule-label"><IconTile name={`service/${l.icon}`} tone={tone(l.hue)} /><div><h3 class="schedule-name">{l.name}</h3><p class="schedule-text">{l.text}</p></div></div>
+<ul class="schedule-track">{l.steps.map((s, si) => <li class:list={['schedule-step', s.milestone && 'schedule-step--milestone', s.ink && 'schedule-step--ink', side(p, s), li > 2 && 'schedule-step--up']} style={`--start:${s.start};--length:${(s.end - s.start).toFixed(2)};--row:${s.row - 1}`}>
+<button class="schedule-bar" type="button" aria-describedby={`${p.id}-${li}-${si}`} data-line={s.text} data-keep={`${keep}: ${s.keep.join(', ')}.`} data-name={`${l.name}: ${s.name}.`}><span class="schedule-icon" aria-hidden="true"><Icon name={`service/${s.icon}`} /></span><span class="schedule-bar-name">{s.name}</span></button>
+<div class="schedule-card" id={`${p.id}-${li}-${si}`}><div class="schedule-card-body">
+{s.image && <figure class="schedule-figure"><img src={s.image.src} alt="" loading="lazy"><figcaption>{s.image.caption}</figcaption></figure>}
+<p class="schedule-when">{when(p, s)}</p><p class="schedule-card-name">{s.name}</p><p class="schedule-text">{s.text}</p>
+<p class="schedule-keep">{keep}</p><ul class="schedule-tags">{s.keep.map(k => <li>{k}</li>)}</ul></div></div></li>)}</ul></div>)}
+</div></div>
+<p class="schedule-line" aria-hidden="true" data-hint={hint}>{hint}</p>
+</div>
+</div>)}
+{note && <p class="schedule-note">{note}</p>}
+</div>
+<script>import { schedule } from '../scripts/lib/schedule'; document.querySelectorAll<HTMLElement>('.schedule').forEach(schedule);</script>

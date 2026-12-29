@@ -1,0 +1,89 @@
+/* Schedule: lanes of work on a grid of weeks or days, in a white panel on Mist. The client's lane is neutral;
+   strategy is a light pink, design a light orange, build a light blue. The stripes in the bars keep moving, except with reduced motion. Below 1000px the grid keeps its size and moves sideways under the row names. */
+@layer components {
+.schedule-lane--neutral{--schedule-tone-soft:var(--color-surface-muted);--schedule-tone-line:var(--color-surface-muted-hover);--schedule-tone-strong:var(--color-text-primary)}
+.schedule-lane--pink{--schedule-tone-line:var(--color-accent-pink-line);--schedule-tone-soft:var(--color-accent-pink-soft);--schedule-tone-strong:var(--color-accent-pink-strong)}
+.schedule-lane--orange{--schedule-tone-line:var(--color-accent-orange-line);--schedule-tone-soft:var(--color-accent-orange-soft);--schedule-tone-strong:var(--color-accent-orange-strong)}
+.schedule-lane--blue{--schedule-tone-line:var(--color-accent-blue-line);--schedule-tone-soft:var(--color-accent-blue-soft);--schedule-tone-strong:var(--color-accent-blue-strong)}
+.schedule{display:flex;flex-direction:column;align-items:center;gap:var(--space-24-32)}
+.schedule-switch{display:inline-flex;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-control);background:var(--schedule-bg);box-shadow:var(--ring-control)}
+.schedule-option{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-12);height:var(--size-48);padding:0 var(--space-8) 0 var(--space-16);border:0;border-radius:var(--radius-12);background:none;color:var(--color-text-secondary);font:var(--font-weight-regular) var(--text-body-size)/1 var(--font-family-sans);white-space:nowrap;cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
+.schedule-option:hover{color:var(--color-text-primary)}
+.schedule-option[aria-pressed="true"]{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.schedule-option:focus-visible,.schedule-bar:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+.schedule-time{display:inline-flex;align-items:center;height:var(--size-32);padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-primary);font-size:var(--text-caption-size);transition:background var(--motion-fast)}
+.schedule-option[aria-pressed="true"] .schedule-time{background:var(--color-accent-soft);color:var(--color-accent-strong)}
+.schedule-plan{width:100%}
+.schedule-plan[hidden]{display:none}
+.schedule-grid{border-radius:var(--schedule-radius);background:var(--schedule-bg);box-shadow:var(--ring-media)}
+.schedule-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-20) var(--schedule-padding)}
+.schedule-title{flex:none;margin:0;font-weight:var(--font-weight-semibold);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.schedule-summary,.schedule-text{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.schedule-head{display:grid;grid-template-columns:repeat(var(--schedule-count),minmax(0,1fr));margin-left:var(--schedule-label-width);border-left:var(--border-width-thin) solid var(--schedule-line);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.schedule-head span{padding:var(--space-12) var(--space-12)}
+.schedule-lane{display:grid;grid-template-columns:var(--schedule-label-width) minmax(0,1fr);border-top:var(--border-width-thin) solid var(--schedule-line)}
+.schedule-label{display:flex;gap:var(--space-12);padding:var(--schedule-lane-padding) var(--space-16) var(--schedule-lane-padding) var(--schedule-padding)}
+.schedule-name{margin:0;font-weight:var(--font-weight-semibold);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.schedule-label .schedule-text{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.schedule-track{position:relative;min-height:calc(2*var(--schedule-row-height) + var(--schedule-row-gap) + 2*var(--schedule-lane-padding));margin:0;padding:0;list-style:none;background:linear-gradient(to right,var(--schedule-line) var(--border-width-thin),transparent var(--border-width-thin)) 0 0/calc(100%/var(--schedule-count)) 100%}
+.schedule-step{position:absolute;left:calc(var(--start)/var(--schedule-count)*100%);top:calc(var(--schedule-lane-padding) + var(--row)*(var(--schedule-row-height) + var(--schedule-row-gap)));width:calc(var(--length)/var(--schedule-count)*100%)}
+.schedule-bar{position:relative;z-index:0;overflow:hidden;display:flex;align-items:center;gap:var(--space-8);width:100%;height:var(--schedule-row-height);padding:0 var(--space-12);border:0;border-radius:var(--schedule-bar-radius);background:var(--schedule-tone-soft);color:var(--color-text-primary);font:var(--font-weight-semibold) var(--text-caption-size)/1 var(--font-family-sans);letter-spacing:var(--text-caption-letter-spacing);text-align:left;white-space:nowrap;cursor:pointer;transition:box-shadow var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
+/* The stripes slide by one repeat, so the loop has no seam. */
+.schedule-bar::before{content:"";position:absolute;z-index:-1;inset:0 0 0 calc(-1*var(--schedule-stripe-step));background:repeating-linear-gradient(-45deg,var(--schedule-tone-line) 0 var(--schedule-stripe),transparent var(--schedule-stripe) calc(2*var(--schedule-stripe)));animation:schedule-stripes var(--schedule-stripe-duration) var(--motion-ease-linear) infinite}
+@keyframes schedule-stripes{to{transform:translateX(var(--schedule-stripe-step))}}
+.schedule-icon{flex:none;color:var(--schedule-tone-strong);display:grid;place-items:center}
+.schedule-icon svg{display:block;width:var(--size-16);height:var(--size-16)}
+.schedule-step:is(:hover,:focus-within) .schedule-bar:not(:focus-visible){outline:var(--border-width-thin) solid var(--color-border-strong);outline-offset:calc(-1*var(--border-width-thin))}
+.schedule-step--milestone{width:auto}
+.schedule-step--milestone .schedule-bar::before{content:none}
+.schedule-step--milestone .schedule-bar{width:auto;overflow:visible;padding:0;background:none;color:var(--color-text-primary)}
+.schedule-step--milestone .schedule-icon{width:var(--schedule-row-height);height:var(--schedule-row-height);border-radius:var(--schedule-bar-radius);background:var(--schedule-bg);box-shadow:var(--ring-control);color:var(--schedule-tone-strong);transition:box-shadow var(--motion-fast)}
+.schedule-step--milestone:is(:hover,:focus-within) .schedule-bar:not(:focus-visible){outline:none}
+.schedule-step--milestone:is(:hover,:focus-within) .schedule-icon{box-shadow:var(--ring-control-active)}
+/* The last milestone, the launch, holds on to the end of the grid. */
+.schedule-step--ink{left:auto;right:var(--space-8)}
+.schedule-step--ink .schedule-icon{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.schedule-card{position:absolute;z-index:1;top:100%;left:0;width:var(--schedule-card-width);padding-top:var(--space-8);visibility:hidden;opacity:0;transform:translateY(var(--motion-distance-nudge));transition:opacity var(--motion-fast),transform var(--motion-fast) var(--motion-ease),visibility var(--motion-none) var(--motion-fast)}
+.schedule-step--end .schedule-card{left:auto;right:0}
+.schedule-step--up .schedule-card{top:auto;bottom:100%;padding:0 0 var(--space-8)}
+.schedule-step:is(:hover,:focus-within){z-index:2}
+.schedule-step:is(:hover,:focus-within):not(.is-dismissed) .schedule-card{visibility:visible;opacity:1;transform:none;transition-delay:var(--motion-none)}
+.schedule-card-body{padding:var(--space-16);border-radius:var(--schedule-card-radius);background:var(--schedule-bg);box-shadow:var(--ring-media),var(--schedule-card-shadow)}
+.schedule-figure{margin:0 0 var(--space-16)}
+.schedule-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-12)}
+.schedule-figure figcaption{margin-top:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-secondary)}
+.schedule-when{display:inline-flex;align-items:center;height:var(--size-24);margin:0 0 var(--space-12);padding:0 var(--space-8);border-radius:var(--radius-badge);background:var(--schedule-tone-soft);color:var(--schedule-tone-strong);font-size:var(--text-caption-size);line-height:1}
+.schedule-card-name{margin:0 0 var(--space-4);font-weight:var(--font-weight-semibold);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.schedule-keep{margin:var(--space-16) 0 var(--space-8);font-weight:var(--font-weight-semibold);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.schedule-tags{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0;padding:0;list-style:none}
+.schedule-tags li{display:inline-flex;align-items:center;height:var(--size-32);padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--schedule-tone-soft);color:var(--schedule-tone-strong);font-size:var(--text-caption-size);line-height:1}
+.schedule-line{margin:0;padding:var(--space-16) var(--schedule-padding);border-top:var(--border-width-thin) solid var(--schedule-line);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.schedule-line strong{font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
+.schedule-line-keep{display:none}
+.schedule-note{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary);text-align:center}
+/* Bars grow in from the left, in the order of the project, once the plan is on screen. */
+.schedule-plan.is-armed .schedule-bar{clip-path:inset(0 100% 0 0 round var(--schedule-bar-radius))}
+.schedule-plan.is-playing .schedule-bar{animation:schedule-grow var(--schedule-reveal) var(--motion-ease) both;animation-delay:calc(var(--start)/var(--schedule-count)*var(--schedule-reveal)*1.5)}
+@keyframes schedule-grow{to{clip-path:inset(0 0 0 0 round var(--schedule-bar-radius))}}
+@media (max-width:1000px){
+.schedule{--schedule-label-width:var(--schedule-label-width-compact)}
+.schedule-scroll{overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-left:var(--schedule-label-width);scrollbar-width:none}
+.schedule-scroll::-webkit-scrollbar{display:none}
+.schedule-chart{min-width:calc(var(--schedule-label-width) + var(--schedule-count)*var(--schedule-unit-width))}
+.schedule-head{grid-template-columns:var(--schedule-label-width) repeat(var(--schedule-count),minmax(0,1fr));margin-left:0;border-left:0;border-top:var(--border-width-thin) solid var(--schedule-line)}
+.schedule-head::before{content:""}
+.schedule-head::before,.schedule-label{position:sticky;z-index:3;left:0;background:var(--schedule-bg);box-shadow:var(--schedule-label-edge)}
+.schedule-label{padding-right:var(--space-8)}
+.schedule-label :is(.icon-tile,.schedule-text),.schedule-card{display:none}
+.schedule-step.is-active .schedule-bar:not(:focus-visible){outline:var(--border-width-thin) solid var(--color-border-strong);outline-offset:calc(-1*var(--border-width-thin))}
+.schedule-step--milestone.is-active .schedule-bar:not(:focus-visible){outline:none}
+.schedule-step--milestone.is-active .schedule-icon{box-shadow:var(--ring-control-active)}
+.schedule-line-keep{display:block;margin-top:var(--space-8)}
+}
+@media (max-width:620px){
+.schedule-switch{display:flex;width:100%}
+.schedule-option{flex:1;flex-direction:column;gap:var(--space-8);height:auto;padding:var(--space-12) var(--space-8) var(--space-8)}
+.schedule-time{align-self:stretch;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.schedule-bar::before{animation:none}.schedule :is(.schedule-bar,.schedule-card,.schedule-option){transition:none}}
+}

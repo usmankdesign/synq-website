@@ -1,0 +1,10 @@
+---
+// Link cards: related pages as white cards on a Mist section, two in a row: icon and arrow on top, then the name and one sentence. The whole card is the link.
+// See design-system/components/link-cards.md. icon: a name from src/icons/service.
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import '../../css/components/link-cards.css';
+interface Props { items: { icon: string; name: string; text: string; href: string }[] }
+const { items } = Astro.props;
+---
+<ul class="link-cards">{items.map(it => <li><a class="link-card" href={it.href}><span class="link-card-top"><IconTile name={`service/${it.icon}`} /><span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></span><span class="link-card-name">{it.name}</span><span class="link-card-text">{it.text}</span></a></li>)}</ul>

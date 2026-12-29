@@ -1,0 +1,691 @@
+{
+ "updated": "2026-12-29",
+ "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29).",
+ "hero": {
+  "eyebrow": "Website design",
+  "title": [
+   "Website design for",
+   "complex tech products."
+  ],
+  "lede": "We design and build websites that get a complex product understood, trusted and bought, for AI and tech teams from seed stage to scale-up."
+ },
+ "schedule": {
+  "eyebrow": "Our process",
+  "title": "How your website",
+  "titleGrey": "project works.",
+  "lede": "A full website in four to six weeks, or a landing page in two. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "hint": "Choose any step to see what happens there.",
+  "keep": "What you keep",
+  "note": "A typical plan. The dates for your project are in your written scope.",
+  "plans": [
+   {
+    "id": "website",
+    "name": "Full website",
+    "time": "4 to 6 weeks",
+    "summary": "Strategy, design and build",
+    "unit": "Week",
+    "count": 6,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Decisions, notes and sign-off",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 0.9,
+        "row": 1,
+        "text": "One call to agree on the goals, the buyers and who signs off.",
+        "keep": [
+         "Written scope",
+         "Dates",
+         "Shared channel"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Content and access",
+        "icon": "folder",
+        "start": 0.3,
+        "end": 1.8,
+        "row": 2,
+        "text": "You share brand files, product facts and the logins we need.",
+        "keep": [
+         "Content list"
+        ]
+       },
+       {
+        "name": "Pick a direction",
+        "icon": "checks",
+        "start": 1.1,
+        "end": 2.3,
+        "row": 1,
+        "text": "You choose one of the design directions, so every page after it has a clear target.",
+        "keep": [
+         "Approved direction"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Weekly notes",
+        "icon": "pencil",
+        "start": 2.5,
+        "end": 4.8,
+        "row": 2,
+        "text": "You comment on real pages once a week, all in one place.",
+        "keep": [
+         "One list of changes"
+        ]
+       },
+       {
+        "name": "Sign-off",
+        "icon": "checklist",
+        "start": 4,
+        "end": 5.1,
+        "row": 1,
+        "text": "You walk through the finished site and approve it.",
+        "keep": [
+         "Approved site"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "start": 5.15,
+        "end": 5.96,
+        "row": 1,
+        "text": "The new site goes live on your domain, and everything is yours.",
+        "keep": [
+         "Live website",
+         "Source files",
+         "Handover session"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Strategy",
+      "text": "Message, page plan, copy",
+      "icon": "compass",
+      "hue": "pink",
+      "steps": [
+       {
+        "name": "Research",
+        "icon": "magnifier",
+        "start": 0.08,
+        "end": 0.98,
+        "row": 1,
+        "text": "We study your product, your buyers, your competitors and what the current site does well.",
+        "keep": [
+         "Site review",
+         "Buyer questions"
+        ]
+       },
+       {
+        "name": "Page plan",
+        "icon": "sitemap",
+        "start": 0.6,
+        "end": 1.7,
+        "row": 2,
+        "text": "We list the pages the site needs and the job of each one.",
+        "keep": [
+         "Sitemap",
+         "Main message"
+        ]
+       },
+       {
+        "name": "Wireframes and copy",
+        "icon": "article",
+        "start": 1.3,
+        "end": 3,
+        "row": 1,
+        "text": "We settle the order and the words in gray, before any color.",
+        "keep": [
+         "Wireframes",
+         "Headlines and copy"
+        ],
+        "image": {
+         "src": "img/workwize-wireframes.webp",
+         "caption": "Wireframes, Workwize"
+        }
+       }
+      ]
+     },
+     {
+      "name": "Design",
+      "text": "Look, pages, product visuals",
+      "icon": "palette",
+      "hue": "orange",
+      "steps": [
+       {
+        "name": "Directions",
+        "icon": "swatches",
+        "start": 0.7,
+        "end": 1.95,
+        "row": 1,
+        "text": "You see the homepage in clear, different directions, drawn with your real message.",
+        "keep": [
+         "Homepage designs"
+        ]
+       },
+       {
+        "name": "Page design",
+        "icon": "layout-page",
+        "start": 2,
+        "end": 4,
+        "row": 1,
+        "text": "Every page is designed in full, for desktop, tablet and phone.",
+        "keep": [
+         "Final pages",
+         "Phone layouts",
+         "Component library"
+        ],
+        "image": {
+         "src": "img/workwize-pages.webp",
+         "caption": "Final design, Workwize"
+        }
+       },
+       {
+        "name": "Product visuals",
+        "icon": "image",
+        "start": 2.7,
+        "end": 4.4,
+        "row": 2,
+        "text": "We turn complicated features into pictures and small animations people get at a glance.",
+        "keep": [
+         "Illustrations",
+         "Product images",
+         "Motion"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Build",
+      "text": "Webflow, Framer or code",
+      "icon": "code",
+      "hue": "blue",
+      "steps": [
+       {
+        "name": "Development",
+        "icon": "code",
+        "start": 2.3,
+        "end": 4.7,
+        "row": 1,
+        "text": "We build the pages on the platform that suits your team, with a CMS where you need one.",
+        "keep": [
+         "Working website",
+         "CMS",
+         "Reusable sections"
+        ]
+       },
+       {
+        "name": "Search setup",
+        "icon": "magnifier",
+        "start": 3.6,
+        "end": 5,
+        "row": 2,
+        "text": "Page titles, structured data and redirects are set up for Google and for AI answers.",
+        "keep": [
+         "Redirect list",
+         "Search setup"
+        ]
+       },
+       {
+        "name": "Final checks",
+        "icon": "test",
+        "start": 4.75,
+        "end": 5.95,
+        "row": 1,
+        "text": "We test speed, accessibility, forms and tracking on every screen size.",
+        "keep": [
+         "Test report"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "landing",
+    "name": "Landing page",
+    "time": "2 weeks",
+    "summary": "One page, designed and built",
+    "unit": "Day",
+    "count": 10,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Decisions, notes and sign-off",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 1.3,
+        "row": 1,
+        "text": "One call to agree on the offer, the audience and the goal of the page.",
+        "keep": [
+         "Written scope",
+         "Launch date"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Content and access",
+        "icon": "folder",
+        "start": 0.5,
+        "end": 3,
+        "row": 2,
+        "text": "You share brand files, product facts and the logins we need.",
+        "keep": [
+         "Content list"
+        ]
+       },
+       {
+        "name": "Pick a direction",
+        "icon": "checks",
+        "start": 3.4,
+        "end": 5.4,
+        "row": 1,
+        "text": "You choose the design we take all the way.",
+        "keep": [
+         "Approved direction"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Last notes",
+        "icon": "pencil",
+        "start": 6.6,
+        "end": 8.3,
+        "row": 2,
+        "text": "Your final comments, collected in one list.",
+        "keep": [
+         "One list of changes"
+        ]
+       },
+       {
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "start": 9,
+        "end": 9.94,
+        "row": 1,
+        "text": "The page goes live, ready for the campaign.",
+        "keep": [
+         "Live page",
+         "Source files"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Strategy",
+      "text": "Message and structure",
+      "icon": "compass",
+      "hue": "pink",
+      "steps": [
+       {
+        "name": "Message",
+        "icon": "megaphone",
+        "start": 0.4,
+        "end": 2,
+        "row": 1,
+        "text": "We find the one promise the page has to make, and the proof behind it.",
+        "keep": [
+         "Main message",
+         "Proof points"
+        ]
+       },
+       {
+        "name": "Structure and copy",
+        "icon": "article",
+        "start": 1.6,
+        "end": 4,
+        "row": 2,
+        "text": "We write the page and set its order in gray, before any design.",
+        "keep": [
+         "Wireframe",
+         "Page copy"
+        ],
+        "image": {
+         "src": "img/workwize-wireframes.webp",
+         "caption": "Wireframes, Workwize"
+        }
+       }
+      ]
+     },
+     {
+      "name": "Design",
+      "text": "Look and visuals",
+      "icon": "palette",
+      "hue": "orange",
+      "steps": [
+       {
+        "name": "Page design",
+        "icon": "layout-page",
+        "start": 2.6,
+        "end": 5.8,
+        "row": 1,
+        "text": "The full page, designed for desktop, tablet and phone.",
+        "keep": [
+         "Final page",
+         "Phone layout"
+        ],
+        "image": {
+         "src": "img/workwize-pages.webp",
+         "caption": "Final design, Workwize"
+        }
+       },
+       {
+        "name": "Product visuals",
+        "icon": "image",
+        "start": 4.2,
+        "end": 6.4,
+        "row": 2,
+        "text": "One or two pictures that show the product at a glance.",
+        "keep": [
+         "Illustrations",
+         "Share image"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Build",
+      "text": "Webflow, Framer or code",
+      "icon": "code",
+      "hue": "blue",
+      "steps": [
+       {
+        "name": "Development",
+        "icon": "code",
+        "start": 5,
+        "end": 8.2,
+        "row": 1,
+        "text": "We build the page where the rest of your site lives, or on its own.",
+        "keep": [
+         "Working page",
+         "Connected forms"
+        ]
+       },
+       {
+        "name": "Final checks",
+        "icon": "test",
+        "start": 7.8,
+        "end": 9.6,
+        "row": 2,
+        "text": "We test speed, forms and tracking, on every screen size.",
+        "keep": [
+         "Test report",
+         "Tracking"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "speed": {
+  "eyebrow": "How long it takes",
+  "title": "How long a new site",
+  "titleGrey": "takes to launch.",
+  "lede": "The timelines we work to, written into your scope before any work starts.",
+  "items": [
+   {
+    "icon": "note",
+    "value": "48 hours",
+    "text": "From our first call to a written scope and a fixed price."
+   },
+   {
+    "icon": "eye",
+    "value": "10 days",
+    "text": "Working days, at most, until you can click through a first version."
+   },
+   {
+    "icon": "layout-page",
+    "value": "2 weeks",
+    "text": "For a landing page, from kickoff to launch."
+   },
+   {
+    "icon": "rocket-launch",
+    "value": "4 to 6 weeks",
+    "text": "For a full marketing website, from kickoff to launch."
+   }
+  ]
+ },
+ "work": {
+  "eyebrow": "Recent websites",
+  "title": "A few of our",
+  "titleGrey": "recent websites.",
+  "lede": "Three complex products made easier to explain, with the results each company reported.",
+  "projects": [
+   {
+    "name": "Workwize",
+    "image": "img/workwize-cover.webp"
+   },
+   {
+    "name": "AI Penguin",
+    "image": "img/ai-penguin-cover.webp"
+   },
+   {
+    "name": "Nexigence AI",
+    "image": "img/nexigence-laptop.webp"
+   }
+  ],
+  "link": {
+   "href": "projects.html",
+   "label": "See all projects"
+  }
+ },
+ "pricing": {
+  "eyebrow": "Pricing",
+  "title": "One project,",
+  "titleGrey": "or a team every month.",
+  "lede": "A single project for a launch or a redesign. A monthly partnership for what comes next: new pages, campaigns, tests and updates.",
+  "listLabel": "What's included",
+  "plans": [
+   {
+    "id": "sprint",
+    "name": "Launch Sprint",
+    "from": "From",
+    "price": "$2,500",
+    "per": "two weeks",
+    "text": "A landing or campaign page, designed, built and live.",
+    "cta": "Plan a landing page",
+    "items": [
+     "Message, structure and copy",
+     "Design for desktop, tablet and phone",
+     "Built where your site lives",
+     "Forms and tracking connected",
+     "Speed and accessibility checks"
+    ]
+   },
+   {
+    "id": "website",
+    "name": "Website Build",
+    "from": "From",
+    "price": "$4,500",
+    "per": "four to six weeks",
+    "text": "A full marketing website, new or refreshed, designed and built.",
+    "cta": "Plan your website",
+    "featured": true,
+    "items": [
+     "Research, page plan and messaging",
+     "Wireframes, copy and full design",
+     "Product visuals and illustration",
+     "Built in Webflow, Framer or code",
+     "Redirects, SEO and AI search setup"
+    ]
+   },
+   {
+    "id": "partner",
+    "name": "Ongoing partnership",
+    "price": "$5,500",
+    "per": "per month",
+    "text": "Your website team, every month after launch.",
+    "cta": "Talk about monthly work",
+    "items": [
+     "New pages and campaigns",
+     "Tests that improve conversion",
+     "Fresh copy, proof and case studies",
+     "Product visuals and motion",
+     "Month to month, pause or stop anytime"
+    ]
+   }
+  ]
+ },
+ "checks": {
+  "eyebrow": "Before launch",
+  "title": "What we check",
+  "titleGrey": "before a site goes live.",
+  "lede": "A good-looking site can still be slow, hard to use or missing from search. We check these six things on every project.",
+  "items": [
+   {
+    "icon": "gauge",
+    "name": "Page speed",
+    "text": "Pictures sized for each screen, video loaded only when needed, and speed measured before launch."
+   },
+   {
+    "icon": "accessibility",
+    "name": "Accessibility",
+    "text": "Contrast, focus, labels and keyboard use, tested against WCAG 2.2."
+   },
+   {
+    "icon": "sitemap",
+    "name": "Search structure",
+    "text": "Clear headings and addresses, with page titles, descriptions and structured data for Google and AI answers."
+   },
+   {
+    "icon": "signpost",
+    "name": "Redirects",
+    "text": "On a redesign, every old address stays or leads to its closest new page, to protect the rankings you have."
+   },
+   {
+    "icon": "devices",
+    "name": "Phones and tablets",
+    "text": "Every section is designed for small screens, not shrunk down from the desktop page."
+   },
+   {
+    "icon": "chart-line",
+    "name": "Forms and tracking",
+    "text": "Demo bookings, sign-ups and forms are tested and tracked, so you know what the new site brings in."
+   }
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Testimonials",
+  "title": "What clients say.",
+  "titleGrey": "In their own words.",
+  "lede": "Reviews of brand and website projects led by Synq's founder."
+ },
+ "explore": {
+  "eyebrow": "Related services",
+  "title": "Need more than a website?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
+  "items": [
+   {
+    "icon": "pen",
+    "name": "Brand identity",
+    "text": "A clear visual system to settle before the website starts.",
+    "href": "brand-identity.html"
+   },
+   {
+    "icon": "framer",
+    "name": "Framer development",
+    "text": "Fast, polished sites with motion, a CMS and simple editing.",
+    "href": "services.html#framer-development"
+   },
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "Screens and flows that make your product easier to use and explain.",
+    "href": "services.html#product-design"
+   },
+   {
+    "icon": "blocks",
+    "name": "Webflow development",
+    "text": "CMS websites your marketing team can run and grow.",
+    "href": "services.html#webflow-development"
+   },
+   {
+    "icon": "code",
+    "name": "Custom development",
+    "text": "Next.js and React builds for sites that need more control.",
+    "href": "services.html#custom-development"
+   },
+   {
+    "icon": "film",
+    "name": "Motion design",
+    "text": "Product animations, explainers and launch videos.",
+    "href": "services.html#motion-design"
+   }
+  ]
+ },
+ "faq": {
+  "eyebrow": "Before you start",
+  "title": "Your website questions.",
+  "items": [
+   {
+    "id": "agency",
+    "q": "What does a website design partner do?",
+    "a": "<p>We take a website from the first question to launch: who it is for, what it should say, how it looks and how it is built. For a tech company, the hardest part is usually the message. So we work on the words and the structure before the visuals.</p>"
+   },
+   {
+    "id": "time",
+    "q": "How long does it take?",
+    "a": "<p>Four to six weeks for a full website and two weeks for a landing page. Large sites with many page types or languages take longer, and we tell you so in the written scope.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does a startup website cost?",
+    "a": "<p>A full marketing website starts at $4,500 and a landing page at $2,500. The price depends on the number of page types, the content and the tools to connect. It is fixed in writing before we start.</p>"
+   },
+   {
+    "id": "copy",
+    "q": "Do you help with the words?",
+    "a": "<p>Yes. We set the message, the page order and the headlines as part of the design, because layout and words only work together. If you have a writer, we work with them. If you don't, we draft and you correct what only you know.</p>"
+   },
+   {
+    "id": "redesign",
+    "q": "Can you redesign the site we already have?",
+    "a": "<p>Yes. We look at what already works, keep the pages that bring you traffic and redirect every address that changes. Your current site stays live until the new one is ready.</p>"
+   },
+   {
+    "id": "technical",
+    "q": "Do you work with AI, SaaS and other technical products?",
+    "a": "<p>Yes, they are most of our work. We learn how the product works from your team, then explain it the way a buyer would want to hear it.</p>"
+   },
+   {
+    "id": "landing",
+    "q": "Can you design landing pages and campaign pages too?",
+    "a": "<p>Yes. A single page fits a Launch Sprint, which takes two weeks. If you need new pages all the time, an ongoing partnership covers them month after month.</p>"
+   },
+   {
+    "id": "platform",
+    "q": "Which platform will you build it on?",
+    "a": "<p>The one that suits the people who will run the site. Webflow and Framer are good when marketers edit pages themselves. Code, such as Astro or Next.js, suits sites with special needs or a team of developers. If you already have a platform, we can work in it.</p>"
+   },
+   {
+    "id": "edit",
+    "q": "Can our team update it after launch?",
+    "a": "<p>Yes. Pages are made of reusable sections, so your team can add and change them without a designer. We hand over with a walkthrough and written notes, and we can stay on month to month if you want help.</p>"
+   }
+  ]
+ }
+}
