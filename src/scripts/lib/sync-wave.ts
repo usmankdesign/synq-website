@@ -25,7 +25,8 @@ export function syncWave(root: HTMLElement): void {
     const g = canvas2d(canvas);
     if (!g) return;
     meet += (aim - meet) * .06;
-    const css = getComputedStyle(root), color = (n: string): string => css.getPropertyValue(`--sync-wave-${n}`).trim();
+    // full names: the build keeps only the tokens whose names it finds
+    const css = getComputedStyle(root), color = (n: string): string => css.getPropertyValue(n).trim();
     const box = canvas.getBoundingClientRect(), end = mark.getBoundingClientRect(), x1 = end.left - box.left, mid = end.top - box.top + end.height / 2, W = box.width;
     const left = Math.min(...crafts.map(c => c.getBoundingClientRect().right)) - box.left, at = (v: number): number => left + (x1 - left) * v;
     const near = Math.min(1, W / 900), scale = .55 + .45 * near;       // smaller waves on a phone
@@ -33,7 +34,7 @@ export function syncWave(root: HTMLElement): void {
     g.lineCap = 'round'; g.lineJoin = 'round';
 
     // the glow under the shared line
-    const from = at(meet + REACH * .4), glow = g.createLinearGradient(from, 0, at(meet + REACH), 0), halo = color('halo');
+    const from = at(meet + REACH * .4), glow = g.createLinearGradient(from, 0, at(meet + REACH), 0), halo = color('--sync-wave-halo');
     glow.addColorStop(0, 'transparent'); glow.addColorStop(1, halo);
     g.strokeStyle = glow; g.lineWidth = 14 * scale; g.beginPath();
     for (let x = from; x <= x1; x += 3) g.lineTo(x, shared(x));
@@ -42,7 +43,7 @@ export function syncWave(root: HTMLElement): void {
     crafts.forEach((c, i) => {
       const l = LOOSE[i % LOOSE.length]!, b = c.getBoundingClientRect(), x0 = b.right - box.left + 12, lane = b.top - box.top + b.height / 2;
       const ink = g.createLinearGradient(at(meet - REACH), 0, at(meet + REACH), 0);
-      ink.addColorStop(0, color('loose')); ink.addColorStop(1, color('ink'));
+      ink.addColorStop(0, color('--sync-wave-loose')); ink.addColorStop(1, color('--sync-wave-ink'));
       g.strokeStyle = ink; g.lineWidth = 2; g.beginPath();
       for (let x = x0; x <= x1; x += 3) {
         const k = smooth(at(meet - REACH), at(meet + REACH), x), own = lane + l.height * scale * Math.sin((x - x0) / (l.length * scale) * Math.PI * 2 + l.start - t * l.pace) * smooth(0, RAMP, x - x0);
