@@ -1,9 +1,11 @@
 /* Contact page: rotating client quotes and the two-step project form. Shared behaviour lives in src/scripts/site.ts.
- * The form posts to /api/contact (functions/api/contact.ts). Step 1 is sent as a partial lead, so a visitor's
- * details are kept even if they stop before step 2. */
+ * The form posts to /api/contact (functions/api/contact.ts). A finished form is one submission,
+ * so one email. A visitor who completes step 1 and then stops is sent once as a partial lead: when they leave the
+ * page, or after PARTIAL_AFTER. */
 import { $, $$, byId, reducedMotion } from '../lib/dom';
 
 const ENDPOINT = '/api/contact';
+const PARTIAL_AFTER = 10 * 60 * 1000;   // an open but untouched step 2 counts as stopped
 
 // quotes
 {
@@ -57,9 +59,23 @@ const ENDPOINT = '/api/contact';
     const post = async (stage: 'details' | 'project'): Promise<boolean> => {
       const body = new FormData(form);
       body.append('stage', stage);
-      try { return (await fetch(ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' } })).ok; }
+      // keepalive lets the partial lead finish sending while the page closes
+      try { return (await fetch(ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' }, keepalive: stage === 'details' })).ok; }
       catch { return false; }
     };
+
+    // partial lead: waits after step 1, sent at most once, and never after the finished form
+    let partial: 'none' | 'waiting' | 'paused' | 'sent' = 'none';
+    const sendPartial = () => {
+      if (partial !== 'waiting') return;
+      partial = 'sent';
+      void post('details');
+    };
+    addEventListener('pagehide', sendPartial);
+    // phones can close a background page without telling it, so there leaving the page's view counts
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && matchMedia('(pointer: coarse)').matches) sendPartial();
+    });
 
     const step = (n: number) => {
       form.dataset.step = String(n);
@@ -84,7 +100,7 @@ const ENDPOINT = '/api/contact';
       const fields = [el<HTMLInputElement>('f-name'), el<HTMLInputElement>('f-email')];
       if (!fields.map(valid).every(Boolean)) { fields.find(f => f.getAttribute('aria-invalid') === 'true')?.focus(); return; }
       if (honeypot.value) return;
-      void post('details');
+      if (partial === 'none') { partial = 'waiting'; setTimeout(sendPartial, PARTIAL_AFTER); }
       step(2);
       setTimeout(() => firstChoice()?.focus({ preventScroll: true }), 350);
     });
@@ -111,8 +127,10 @@ const ENDPOINT = '/api/contact';
       const label = send.firstChild;
       send.disabled = true;
       if (label) label.textContent = 'Sending';
+      if (partial === 'waiting') partial = 'paused';
       const ok = await post('project');
       if (!ok) {
+        if (partial === 'paused') partial = 'waiting';
         send.disabled = false;
         if (label) label.textContent = 'Send project details';
         const note = $('.st2 .nt', form);

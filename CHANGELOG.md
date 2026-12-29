@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.38.3 · 2026-12-29
+- Contact form: a finished form sends one email with every answer. Before, step 1 sent its own email first, which looked like an inquiry with details missing. A visitor who completes step 1 and then stops still reaches the inbox, once, as "Inquiry started". The page looks the same.
+- Inquiry emails have readable labels in reading order, and the subject is "New inquiry".
+
 ## 9.38.2 · 2026-12-29
 - Homepage numbers card on phones: the "+" circle beside the client photos stays round. The five circles are 32px there instead of 40px, so they fit.
 - 9.38.1 is recorded as the approved baseline.
