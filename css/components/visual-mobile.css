@@ -12,7 +12,7 @@
 .visual .visual-widget:is(.is-orange,.is-blue,.is-pink,.is-yellow){background:var(--visual-tone)}
 .visual .visual-widget.is-dark{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .visual .visual-widget>svg:not(.visual-spark){width:var(--size-24);height:var(--size-24)}
-.visual .visual-widget.visual-row{display:flex;gap:var(--space-12)}
+.visual .visual-widget.visual-row{display:flex}
 .visual-kit .is-main{grid-row:span 2}
 .visual-kit .is-wide{grid-column:1/-1}
 .visual-kit .visual-buttons{margin:0}
