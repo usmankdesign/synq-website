@@ -4,8 +4,8 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.44.0 · 2026-12-30
 A pricing page, and our own case pictures at the top of the homepage.
-- New page `/pricing`: one-time projects and monthly plans behind a switch (`<TabSwitch>`), every offer with its price, time and contents and the full list in a dialog (`<OfferCard>`), how a monthly plan works (`<TeamPlan>`), three working product windows for AI-native teams (`<AgentDemos>`), client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.
-- Check marks: the check inside the round mark is larger (a 12px icon instead of 8px); the mark stays 16px.
+- New page `/pricing`: one-time projects and monthly plans behind a switch (`<TabSwitch>`), every offer with its price, time and contents and a dialog with how it works, what you get and the specialists on it (`<OfferCard>`), how a monthly plan works (`<TeamPlan>`), three working product windows for AI-native teams (`<AgentDemos>`), client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.
+- Check marks on every page: a dark gold check in a round light yellow mark, instead of yellow on dark gold. The check is larger (a 12px icon instead of 8px); the mark stays 16px.
 - Homepage: the two pictures in the heading and the two in "About Synq" show client work (AI Penguin, Aliando, Nexigence) instead of stock photos.
 - Faster builds: resized photos are kept between builds, on our machine and in the GitHub checks, which now run on eleven machines at once instead of five. A repeat build takes about 3 seconds instead of 77 and gives the same files.
 - 9.42.0 is recorded as an approved baseline.

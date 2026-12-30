@@ -1,15 +1,15 @@
 # Offer card
-One thing we sell: icon and name, who it suits, the price and the time, what is included, one promise, the call to action and "What's in it", which opens the full list in a dialog. On a Mist section.
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
 
-**Markup** `<OfferCard offer={offer} labels={{ how, items, more }} />`, data in `src/data/pricing.json`.
+**Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
 
-**Layouts** default: one of three in a row. `layout="media"`: a picture, a clip or a four-step flow on top, one of two in a row. `layout="wide"`: alone on a row.
+**Layouts** default: one of three in a row. `layout="media"`: one of two in a row, with the price on its own row at the right and only "What's in it" under the promise; the button is in the dialog. It can have a picture on top: a low view of a client page in a browser window, with "Client / page" in its bar. `layout="wide"`: alone on a row.
 
-**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, with a shield icon.
+**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, beside a Dark Gold tile with a yellow shield, as tall as the text.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
-**Line-up** in a row the promise and the buttons stand on one line; the line under the name takes two lines in every card.
+**Line-up** in a row the promise and the buttons stand on one line; the text under the name takes the same number of lines in every card.
 
 **Tokens** `--offer-*`.
 

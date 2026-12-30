@@ -1,11 +1,11 @@
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a Dark Gold tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
-**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`.
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
 **Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
 

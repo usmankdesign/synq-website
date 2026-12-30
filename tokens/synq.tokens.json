@@ -6419,16 +6419,6 @@
     }
    }
   },
-  "featured-check-bg": {
-   "$value": "{color.surface-inverse-raised}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-surface-inverse-raised)",
-     "name": "--offer-featured-check-bg"
-    }
-   }
-  },
   "featured-color": {
    "$value": "{color.text-inverse}",
    "$extensions": {
@@ -6466,6 +6456,37 @@
      "layer": "component",
      "css": "color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))",
      "name": "--offer-promise-bg"
+    }
+   }
+  },
+  "window-bg": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--offer-window-bg"
+    }
+   }
+  },
+  "window-dot": {
+   "$value": "{size.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-8)",
+     "name": "--offer-window-dot"
+    }
+   }
+  },
+  "window-dot-color": {
+   "$value": "{color.border-hover}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-border-hover)",
+     "name": "--offer-window-dot-color"
     }
    }
   }
@@ -6794,6 +6815,16 @@
      "name": "--agent-line"
     }
    }
+  },
+  "stage-bg": {
+   "$value": "{color.surface-muted-strong}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted-strong)",
+     "name": "--agent-stage-bg"
+    }
+   }
   }
  },
  "step": {
@@ -6988,21 +7019,21 @@
  },
  "check": {
   "mark-bg": {
-   "$value": "{color.accent-strong}",
+   "$value": "{color.accent-soft}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-accent-strong)",
+     "css": "var(--color-accent-soft)",
      "name": "--check-mark-bg"
     }
    }
   },
   "mark-color": {
-   "$value": "{color.accent}",
+   "$value": "{color.text-accent-strong}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-accent)",
+     "css": "var(--color-text-accent-strong)",
      "name": "--check-mark-color"
     }
    }
@@ -8458,6 +8489,26 @@
      "name": "--icon-tile-size-sm"
     }
    }
+  },
+  "tile-solid-bg": {
+   "$value": "{color.accent-strong}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent-strong)",
+     "name": "--icon-tile-solid-bg"
+    }
+   }
+  },
+  "tile-solid-color": {
+   "$value": "{color.accent}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent)",
+     "name": "--icon-tile-solid-color"
+    }
+   }
   }
  },
  "review": {
@@ -9864,26 +9915,6 @@
      "layer": "component",
      "css": "var(--space-16)",
      "name": "--stat-list-padding-top-sm"
-    }
-   }
-  },
-  "list-strip-bg": {
-   "$value": "{color.accent-strong}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-accent-strong)",
-     "name": "--stat-list-strip-bg"
-    }
-   }
-  },
-  "list-strip-value-color": {
-   "$value": "{color.text-accent-on-dark}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-text-accent-on-dark)",
-     "name": "--stat-list-strip-value-color"
     }
    }
   },

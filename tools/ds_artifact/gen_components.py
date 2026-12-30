@@ -220,11 +220,11 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a Dark Gold tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
-**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`.
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
 **Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
 """, '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
@@ -417,17 +417,17 @@ Two or three views of one section, chosen with a pill whose dark thumb slides un
 
 comp('OfferCard', 'Content', 1240, """
 # Offer card
-One thing we sell: icon and name, who it suits, the price and the time, what is included, one promise, the call to action and "What's in it", which opens the full list in a dialog. On a Mist section.
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
 
-**Markup** `<OfferCard offer={offer} labels={{ how, items, more }} />`, data in `src/data/pricing.json`.
+**Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
 
-**Layouts** default: one of three in a row. `layout="media"`: a picture, a clip or a four-step flow on top, one of two in a row. `layout="wide"`: alone on a row.
+**Layouts** default: one of three in a row. `layout="media"`: one of two in a row, with the price on its own row at the right and only "What's in it" under the promise; the button is in the dialog. It can have a picture on top: a low view of a client page in a browser window, with "Client / page" in its bar. `layout="wide"`: alone on a row.
 
-**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, with a shield icon.
+**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, beside a Dark Gold tile with a yellow shield, as tall as the text.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
-**Line-up** in a row the promise and the buttons stand on one line; the line under the name takes two lines in every card.
+**Line-up** in a row the promise and the buttons stand on one line; the text under the name takes the same number of lines in every card.
 
 **Tokens** `--offer-*`.
 """, grab(PP, r'<div class="pricing-row pricing-row--three">.*?</div>\s*(?=<div class="pricing-row">)').replace('<div class="pricing-row pricing-row--three">', '<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));padding-top:16px">'), bg='var(--color-surface-muted)')
@@ -455,7 +455,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** each card has one color of the extended palette: Claude orange, design system blue, Slack pink. The stage behind the window runs from its light tint to the bright color; text on it uses the dark partner. The names and pages in the windows are examples, never clients.
+**Color** the stage, rows and panels are gray and white. Each card has one color of the extended palette, only as a small accent on what changes: Claude orange (labels), design system blue (the brand color you pick), Slack pink (the mention, the reaction, the button). The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
@@ -477,7 +477,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
@@ -623,9 +623,9 @@ The team as a list, one person per row: portrait, name with the title under it, 
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review. `strip`: short facts in one Dark Gold bar with yellow values, under the buttons of a page header.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
 
-**Markup** `<StatList items={[{ value, label }]} size? panel? strip? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
 
 **Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))

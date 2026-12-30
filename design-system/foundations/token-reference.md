@@ -803,11 +803,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-color` | `var(--color-text-primary)` |
 | `--offer-dialog-backdrop` | `var(--color-black-a9)` |
 | `--offer-featured-bg` | `var(--color-accent-strong)` |
-| `--offer-featured-check-bg` | `var(--color-surface-inverse-raised)` |
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
 | `--offer-price-size` | `var(--text-heading-3-size)` |
 | `--offer-promise-bg` | `color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))` |
+| `--offer-window-bg` | `var(--color-surface-muted)` |
+| `--offer-window-dot` | `var(--size-8)` |
+| `--offer-window-dot-color` | `var(--color-border-hover)` |
 
 ### Tab switch
 
@@ -836,6 +838,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-demo-bg` | `var(--color-surface-raised)` |
 | `--agent-demo-height` | `var(--size-400)` |
 | `--agent-line` | `var(--color-border-default)` |
+| `--agent-stage-bg` | `var(--color-surface-muted-strong)` |
 
 ### Step tabs
 
@@ -869,8 +872,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--check-mark-bg` | `var(--color-accent-strong)` |
-| `--check-mark-color` | `var(--color-accent)` |
+| `--check-mark-bg` | `var(--color-accent-soft)` |
+| `--check-mark-color` | `var(--color-text-accent-strong)` |
 | `--check-mark-icon-size` | `var(--size-12)` |
 | `--check-mark-size` | `var(--size-16)` |
 
@@ -1063,6 +1066,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--icon-tile-ring` | `var(--ring-control)` |
 | `--icon-tile-size` | `var(--size-40)` |
 | `--icon-tile-size-sm` | `var(--size-32)` |
+| `--icon-tile-solid-bg` | `var(--color-accent-strong)` |
+| `--icon-tile-solid-color` | `var(--color-accent)` |
 
 ### Motion clip
 
@@ -1321,8 +1326,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-item-gap` | `var(--space-8)` |
 | `--stat-list-padding-top` | `var(--space-16-24)` |
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
-| `--stat-list-strip-bg` | `var(--color-accent-strong)` |
-| `--stat-list-strip-value-color` | `var(--color-text-accent-on-dark)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
 
 ### Stat card

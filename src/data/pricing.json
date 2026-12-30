@@ -6,31 +6,10 @@
       "Clear prices for every",
       "project and monthly plan."
     ],
-    "lede": "One-time projects and monthly plans. Pick one to see what it costs.",
-    "facts": [
-      {
-        "value": "Fixed price",
-        "label": "In writing, before we start"
-      },
-      {
-        "value": "2 to 6 weeks",
-        "label": "For most projects, start to finish"
-      },
-      {
-        "value": "Your team runs it",
-        "label": "In a CMS you can edit yourselves"
-      },
-      {
-        "value": "You own it",
-        "label": "Every source file, from day one"
-      }
-    ]
+    "lede": "One-time projects and monthly plans. Pick one to see what it costs."
   },
   "offers": {
-    "eyebrow": "All prices",
-    "title": "Pick what you need,",
-    "titleGrey": "see what it costs.",
-    "lede": "One-time projects with a fixed scope, or a senior team every month.",
+    "title": "All prices",
     "tabsLabel": "Projects or monthly plans",
     "howLabel": "How it works",
     "itemsLabel": "What you get",
@@ -42,14 +21,14 @@
           "id": "brand-sprint",
           "icon": "pen",
           "name": "Brand identity sprint",
-          "text": "You launch soon and need a brand that looks as good as the product.",
+          "text": "A short, focused sprint to a brand you can launch with: strategy, logo system, visual identity and guidelines in Figma.",
           "from": "From",
           "price": "$2,500",
           "per": "per project",
           "time": "Two weeks, fixed scope",
           "points": [
-            "Strategy and positioning in plain words",
-            "Three visual directions, one refined with you",
+            "Brand audit, strategy and positioning",
+            "Three style directions before we pick one",
             "Logo system, color, type and imagery",
             "Guidelines and organized Figma files"
           ],
@@ -105,24 +84,41 @@
               "name": "Figma handoff",
               "text": "Organized files, yours to keep."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand designer",
+              "text": "The brand, decks and marketing pieces."
+            },
+            {
+              "icon": "image",
+              "name": "Graphic designer",
+              "text": "Brand files, decks and launch graphics."
+            }
           ]
         },
         {
           "id": "website",
           "icon": "layout-page",
           "name": "Website design and build",
-          "text": "Your product has moved on and the site no longer explains it well.",
+          "text": "A marketing site designed and built by one team in Webflow, Framer, Astro or Next.js, with a headless CMS if you need it.",
           "from": "From",
           "price": "$4,500",
           "per": "per project",
           "time": "Four to six weeks",
           "badge": "Recommended",
           "points": [
-            "Sitemap, message and copy",
-            "Designed for desktop, tablet and phone",
-            "Built in Webflow, Framer, Astro or Next.js",
-            "A CMS your team can edit",
-            "Ready for Google and AI answers"
+            "Sitemap, message and a first screen that sells",
+            "High-fidelity pages on your brand",
+            "Built on the platform that fits your team",
+            "Motion that feels considered, not templated",
+            "Metadata, structured data and redirects"
           ],
           "note": {
             "title": "Fixed in writing",
@@ -176,19 +172,36 @@
               "name": "Launch and handover",
               "text": "Notes so your team, or Claude, can edit it."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
           ]
         },
         {
           "id": "ux-audit",
           "icon": "magnifier",
           "name": "UX audit",
-          "text": "Something holds people back and you want to know what to fix first.",
+          "text": "We audit your brand, site or product and redesign one piece as proof. The fee is credited if you continue with us.",
           "price": "$1,200",
           "per": "per audit",
           "time": "Five to seven days, flat price",
           "points": [
-            "Your brand, site or product reviewed",
-            "Findings ranked by what matters most",
+            "What holds clarity and conversion back",
+            "Findings ranked by what to fix first",
             "Every issue shown on your own screens",
             "One piece redesigned as proof"
           ],
@@ -240,6 +253,23 @@
               "name": "Credited if you continue",
               "text": "The fee comes off any project or plan that follows."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            }
           ]
         }
       ],
@@ -248,18 +278,11 @@
           "id": "launch-video",
           "icon": "video",
           "name": "Product launch video",
-          "text": "A launch, a rebrand or a raise needs a story people want to watch.",
+          "text": "The one to two minute story for a launch, a rebrand or a raise.",
           "from": "From",
           "price": "$4,500",
           "per": "per project",
           "time": "Two to four weeks",
-          "media": {
-            "video": "img/ai-penguin-animation.mp4",
-            "src": "img/ai-penguin-animation.webp",
-            "alt": "",
-            "label": "the AI Penguin brand animation",
-            "caption": "AI Penguin, brand animation"
-          },
           "points": [
             "Script, storyboard, animation and sound",
             "Cuts for your site, LinkedIn and X"
@@ -312,42 +335,37 @@
               "name": "Two rounds of notes at each stage",
               "text": "The script, the look and the cut."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "film",
+              "name": "Motion designer",
+              "text": "Storyboards, animation and sound."
+            },
+            {
+              "icon": "image",
+              "name": "Graphic designer",
+              "text": "Brand files, decks and launch graphics."
+            }
           ]
         },
         {
           "id": "ai-workflows",
           "icon": "robot",
           "name": "AI workflows",
-          "text": "Your team repeats the same work every week and an agent could draft it.",
+          "text": "An agent your team asks in Slack or Claude. You approve every change.",
           "from": "From",
           "price": "$4,500",
           "per": "per project",
           "time": "Three to four weeks",
-          "flow": {
-            "ask": "Add the new plan to the pricing page.",
-            "done": "Approved by you and published",
-            "steps": [
-              {
-                "icon": "chat",
-                "name": "Your team asks"
-              },
-              {
-                "icon": "sparkle",
-                "name": "The agent drafts"
-              },
-              {
-                "icon": "eye",
-                "name": "You approve"
-              },
-              {
-                "icon": "rocket-launch",
-                "name": "It goes live"
-              }
-            ]
-          },
           "points": [
-            "An agent your team asks in Slack or Claude",
-            "It works inside your design system and rules"
+            "Drafts pages and reports on your design system",
+            "Tested on real work before the rollout"
           ],
           "note": {
             "title": "A person decides",
@@ -397,13 +415,30 @@
               "name": "Training and playbooks",
               "text": "So the team keeps using it after launch."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "robot",
+              "name": "AI engineer",
+              "text": "Agents, limited connections and approval steps."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            }
           ]
         },
         {
           "id": "landing-page",
           "icon": "rocket-launch",
           "name": "Landing page",
-          "text": "A launch, a campaign or an event already has a date.",
+          "text": "One fast page for a launch, a campaign or a raise.",
           "from": "From",
           "price": "$2,500",
           "per": "per project",
@@ -411,7 +446,7 @@
           "media": {
             "src": "img/workwize-deployment-page.webp",
             "alt": "The deployment page of the Workwize website",
-            "caption": "Workwize, product page"
+            "caption": "Workwize / Product page"
           },
           "points": [
             "Message, copy, design and build in one go",
@@ -461,21 +496,38 @@
               "name": "Ready for search",
               "text": "Title, description and structured data in place."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
           ]
         },
         {
           "id": "migration",
           "icon": "transfer",
           "name": "Website migration",
-          "text": "Your team is stuck on a platform it cannot update or has outgrown.",
+          "text": "A move to a platform your team can edit, with your search work kept.",
           "from": "From",
           "price": "$4,500",
           "per": "per project",
           "time": "Four to six weeks",
           "media": {
-            "src": "img/workwize-sitemap.webp",
-            "alt": "The sitemap of the Workwize website, page by page",
-            "caption": "Workwize, sitemap"
+            "src": "img/nexigence-homepage.webp",
+            "alt": "The homepage of the Nexigence website",
+            "caption": "Nexigence / Homepage"
           },
           "points": [
             "WordPress, Wix or Squarespace to Webflow, Framer or code",
@@ -532,6 +584,23 @@
             {
               "name": "Watched after launch",
               "text": "We look for broken addresses and fix them."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
             }
           ]
         }
@@ -661,19 +730,19 @@
           "id": "design",
           "icon": "pen",
           "name": "Design",
-          "text": "A senior design team for your product, website and brand.",
+          "text": "A senior design team for your product, website and brand. One request at a time, from product flows to launch assets.",
           "price": "$3,000",
           "per": "per month",
-          "time": "One request at a time",
+          "time": "Billed monthly",
           "points": [
-            "Product, website and brand design",
-            "Pitch decks and launch assets",
-            "Design systems for teams and agents",
+            "Product design and design systems",
+            "Website, brand identity and pitch decks",
+            "Motion and launch assets",
             "Updates every 24 to 48 hours"
           ],
           "note": {
-            "title": "Pause anytime",
-            "text": "Billed monthly. Pause it or stop it when you need to."
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
           },
           "cta": "Start with design",
           "how": [
@@ -719,27 +788,49 @@
               "name": "Project management",
               "text": "One lead, a shared Slack channel and a clear board."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand and motion designer",
+              "text": "The brand, decks, animation and launch pieces."
+            }
           ]
         },
         {
           "id": "ongoing-partnership",
           "icon": "repeat",
           "name": "Ongoing partnership",
-          "text": "Design and engineering on one plan, so designs ship as working code.",
+          "text": "Senior design and engineering on one plan. Two requests at once, so designs ship as working code.",
           "price": "$5,500",
           "per": "per month",
-          "time": "Two requests at once",
+          "time": "Billed monthly",
           "badge": "Recommended",
           "points": [
-            "One request in design, one in build",
-            "The mix of work you need each month",
+            "One request in design and one in build",
+            "Product, website, brand and pitch decks",
+            "Front end, back end, APIs and databases",
             "Approved designs go straight to code",
-            "Tests that improve conversion",
             "Updates every 24 to 48 hours"
           ],
           "note": {
-            "title": "Pause anytime",
-            "text": "Billed monthly. Pause it or stop it when you need to."
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
           },
           "cta": "Start a partnership",
           "how": [
@@ -785,25 +876,52 @@
               "name": "Project management",
               "text": "One lead, a shared Slack channel and a clear board."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand designer",
+              "text": "The brand, decks and marketing pieces."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            }
           ]
         },
         {
           "id": "development",
           "icon": "code",
           "name": "Development",
-          "text": "Senior engineers for your site and web app, in your own accounts.",
+          "text": "Senior engineers for your site and web app. One build at a time, in your own repository, CMS and accounts.",
           "price": "$4,000",
           "per": "per month",
-          "time": "One request at a time",
+          "time": "Billed monthly",
           "points": [
-            "Front end, back end and integrations",
+            "Front end, back end, APIs and databases",
             "Astro, Next.js, Framer and Webflow",
-            "AI-built products made ready for customers",
+            "AI-built prototypes made ready for users",
             "Updates every 24 to 48 hours"
           ],
           "note": {
-            "title": "Pause anytime",
-            "text": "Billed monthly. Pause it or stop it when you need to."
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
           },
           "cta": "Start with development",
           "how": [
@@ -849,6 +967,23 @@
               "name": "Project management",
               "text": "One lead, a shared Slack channel and a clear board."
             }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
           ]
         }
       ],
@@ -856,15 +991,15 @@
         "id": "seo-aeo",
         "icon": "trend-up",
         "name": "Monthly SEO and AEO",
-        "text": "You want to be found on Google and quoted in AI answers, and to see the change every month.",
+        "text": "We fix what holds your site back in search and AI answers, publish two new pages and report on rankings and mentions.",
         "from": "From",
         "price": "$1,500",
         "per": "per month",
         "time": "On its own or with any plan",
         "points": [
           "Technical fixes shipped every month",
-          "Two new search pages a month",
-          "Structured data kept up to date",
+          "Two search pages a month, written and published",
+          "Structured data and llms.txt kept up to date",
           "A report on rankings and AI mentions"
         ],
         "note": {
@@ -915,9 +1050,28 @@
             "name": "Project management",
             "text": "One lead, a shared Slack channel and a clear board."
           }
+        ],
+        "team": [
+          {
+            "icon": "chat",
+            "name": "Project lead",
+            "text": "Your single contact. Keeps the list of work and the updates moving."
+          },
+          {
+            "icon": "trend-up",
+            "name": "SEO and AEO specialist",
+            "text": "Technical fixes, search pages and the AI answer report."
+          },
+          {
+            "icon": "code",
+            "name": "Website developer",
+            "text": "Ships the fixes and builds the pages in your stack."
+          }
         ]
       }
-    }
+    },
+    "teamLabel": "Specialists on this project",
+    "teamPlanLabel": "Specialists on this plan"
   },
   "agents": {
     "eyebrow": "Built for AI-native teams",

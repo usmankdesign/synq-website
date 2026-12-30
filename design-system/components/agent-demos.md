@@ -9,7 +9,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** each card has one color of the extended palette: Claude orange, design system blue, Slack pink. The stage behind the window runs from its light tint to the bright color; text on it uses the dark partner. The names and pages in the windows are examples, never clients.
+**Color** the stage, rows and panels are gray and white. Each card has one color of the extended palette, only as a small accent on what changes: Claude orange (labels), design system blue (the brand color you pick), Slack pink (the mention, the reaction, the button). The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 

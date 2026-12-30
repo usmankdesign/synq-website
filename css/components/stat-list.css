@@ -3,7 +3,6 @@
    for credentials beside other content.
    <dl class="stat-list [stat-list--sm]"><div class="stat-list-item"><dt class="stat-list-label">Label</dt><dd class="stat-list-value">Value</dd></div></dl>
    --panel (with --sm): a white panel inside a case card, without the hairlines.
-   --strip (with --sm): short facts in one dark gold bar with yellow values and lines between them; two columns below 1080px.
    The label comes first in the markup so it reads "label: value"; the value shows on top. */
 @layer components {
 .stat-list{display:grid;grid-template-columns:var(--stat-list-columns);gap:var(--stat-list-gap);margin:0}
@@ -15,11 +14,6 @@
 .stat-list--sm .stat-list-item{padding-top:var(--stat-list-padding-top-sm)}
 .stat-list--panel{padding:var(--space-16-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised)}
 .stat-list--panel .stat-list-item{padding-top:0;border-top:0}
-.stat-list--strip{grid-template-columns:var(--stat-list-columns);gap:var(--border-width-thin);border-radius:var(--radius-surface);background:linear-gradient(var(--color-border-inverse-default),var(--color-border-inverse-default)),var(--stat-list-strip-bg);overflow:hidden}
-.stat-list--strip .stat-list-item{padding:var(--space-24-32);border-top:0;background:var(--stat-list-strip-bg)}
-.stat-list--strip .stat-list-value{color:var(--stat-list-strip-value-color)}
-.stat-list--strip .stat-list-label{color:var(--color-text-inverse-secondary)}
-@media (max-width:1080px){.stat-list--strip{grid-template-columns:var(--stat-list-columns-sm)}}
 @media (max-width:900px){.stat-list{grid-template-columns:var(--stat-list-columns-sm)}}
-@media (max-width:480px){.stat-list,.stat-list--sm,.stat-list--strip{grid-template-columns:var(--stat-list-columns-stacked)}}
+@media (max-width:480px){.stat-list,.stat-list--sm{grid-template-columns:var(--stat-list-columns-stacked)}}
 }
