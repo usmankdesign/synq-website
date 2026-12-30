@@ -1,4 +1,4 @@
-/* Example window: a small white product window with a step or a result in it, for StageTrack and ValueTabs. Black, white, gray and light yellow;
+/* Example window: a small white product window with a result in it, for ValueTabs. Black, white, gray and light yellow;
    client pictures keep their own colors. While its panel is open (.is-active) the parts appear one after the other: --i sets the order. */
 @layer components {
 .example{position:relative;width:100%;max-width:var(--example-width);margin:0 auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);text-align:start}
@@ -10,13 +10,7 @@
 .example-body{display:grid;grid-template-columns:var(--grid-cols-1);align-content:center;gap:var(--space-12);min-height:var(--size-240-280);box-sizing:border-box;padding:var(--space-16-24)}
 .example-done{position:absolute;right:var(--space-n8);bottom:calc(-1*var(--space-32));display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border-radius:var(--radius-chip);background:var(--example-bg);box-shadow:var(--ring-control),var(--elevation-float);font-weight:var(--font-weight-semibold)}
 .example-label{color:var(--color-text-secondary)}
-.example-notes{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8)}
-.example-notes p{min-height:var(--size-64);box-sizing:border-box;padding:var(--space-8) var(--space-12);border-radius:var(--radius-4);background:var(--example-note);box-shadow:var(--ring-control)}
-.example-notes p:nth-child(even){background:var(--color-surface-muted)}
-.example-notes p:nth-child(3n){background:var(--example-mark)}
-.example-plan{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--example-line)}
-.example-plan b{width:100%;font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
-.example-plan span,.example-tags span{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+.example-tags span{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
 .example-tags{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .example-images{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
 .example-images--2,.example-images--4{grid-template-columns:var(--grid-cols-2)}
@@ -62,5 +56,5 @@
 @keyframes example-in{from{opacity:0;transform:translateY(var(--motion-distance-sm))}}
 @keyframes example-out{from{opacity:1}}
 @keyframes example-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@media (max-width:480px){.example-done{right:var(--space-8)}.example-notes{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:480px){.example-done{right:var(--space-8)}}
 }

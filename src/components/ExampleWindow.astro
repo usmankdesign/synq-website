@@ -1,6 +1,6 @@
 ---
-// Example window: a small product window that shows a step or a result, in StageTrack and ValueTabs.
-// kind: board (notes and a page plan) | images (real pictures, one can be picked) | list (rows with a status) | editor (a line someone edits and publishes)
+// Example window: a small product window that shows a result, in ValueTabs.
+// kind: images (real pictures, one can be picked) | list (rows with a status) | editor (a line someone edits and publishes)
 //   | answer (a question to an AI assistant and its answer) | headline (a line before and after) | booking (a booked call) | site (a real page in a browser).
 // It is one picture for a screen reader: `alt` says what it shows. Its parts appear one after the other when its panel opens (--i sets the order).
 // See design-system/components/example-window.md.
@@ -8,9 +8,8 @@ import Icon from './Icon.astro';
 import CheckMark from './CheckMark.astro';
 import '../../css/components/example-window.css';
 export interface Example {
-  kind: 'board' | 'images' | 'list' | 'editor' | 'answer' | 'headline' | 'booking' | 'site';
+  kind: 'images' | 'list' | 'editor' | 'answer' | 'headline' | 'booking' | 'site';
   title: string; alt: string; done?: string; badge?: string;
-  notes?: string[]; plan?: string[]; planLabel?: string;
   images?: { src: string; label: string }[]; pick?: number; pickLabel?: string;
   rows?: string[][];
   label?: string; from?: string; to?: string; button?: string;
@@ -25,10 +24,6 @@ const at = (i: number) => `--i:${i}`;
 <div class="example-window">
 <p class="example-bar"><i></i><i></i><i></i><span>{x.title}</span></p>
 <div class="example-body">
-{x.kind === 'board' && <Fragment>
-<div class="example-notes">{x.notes?.map((n, i) => <p style={at(i)}>{n}</p>)}</div>
-<div class="example-plan" style={at(6)}><b>{x.planLabel}</b>{x.plan?.map((p, i) => <span style={at(6 + i)}>{p}</span>)}</div>
-</Fragment>}
 {x.kind === 'images' && <div class:list={['example-images', `example-images--${x.images?.length}`]}>{x.images?.map((p, i) => <figure class:list={[i === x.pick && 'is-picked']} style={at(i * 2)}><img src={p.src} alt="" loading="lazy">{(p.label || i === x.pick) && <figcaption>{i === x.pick ? <Fragment><CheckMark />{x.pickLabel}</Fragment> : p.label}</figcaption>}</figure>)}</div>}
 {x.kind === 'site' && <img class="example-site" src={x.image} alt="" loading="lazy">}
 {x.kind === 'list' && <ul class="example-rows">{x.rows?.map(([name, status], i) => <li style={at(i * 2)}><span>{name}</span><b>{status}</b><CheckMark /></li>)}</ul>}

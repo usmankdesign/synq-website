@@ -509,6 +509,7 @@
   --grid-split-3-8:minmax(0,3fr) minmax(0,8fr);
   --grid-split-4-7:minmax(0,4fr) minmax(0,7fr);
   --grid-split-5-6:minmax(0,5fr) minmax(0,6fr);
+  --grid-split-5-7:minmax(0,5fr) minmax(0,7fr);
   --grid-split-6-5:minmax(0,6fr) minmax(0,5fr);
   --grid-split-7-4:minmax(0,7fr) minmax(0,4fr);
   --grid-split-7-5:minmax(0,7fr) minmax(0,5fr);
@@ -695,17 +696,11 @@
   --example-line:var(--color-border-default);
   --example-dot:var(--size-8);
   --example-mark:var(--color-accent-soft);
-  --example-note:var(--color-accent-faint);
   --example-stagger:var(--duration-200);
   --example-width:var(--size-560);
 
   /* Stage track */
   --auto-tabs-hold:var(--motion-loop-drift);
-  --stage-track-line:var(--color-border-default);
-  --stage-track-media-bg:var(--color-surface-inverse);
-  --stage-track-media-height:var(--size-400-560);
-  --stage-track-step:var(--size-40);
-  --stage-track-step-active-bg:var(--color-accent-soft);
 
   /* Value tabs */
   --value-tabs-active-bg:var(--color-surface-muted);

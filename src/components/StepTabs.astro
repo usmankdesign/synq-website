@@ -1,5 +1,5 @@
 ---
-// Step tabs: the steps of a project as tabs on one line, each with an icon on a line that fills as you move on, a real picture, what happens and what the client keeps.
+// Step tabs: the steps of a project as tabs on one line, each with an icon on a line that fills as you move on, what happens, what the client keeps and a real picture on the right.
 // See design-system/components/step-tabs.md. Arrow keys move between tabs; the two buttons at the bottom go one step back or on.
 import Icon from './Icon.astro';
 import KeepList from './KeepList.astro';
@@ -12,7 +12,6 @@ const { steps, label, keep } = Astro.props;
 <div class="step-tabs">
 <div class="step-tabs-list" role="tablist" aria-label={label}>{steps.map((s, i) => <button class:list={['step-tab']} type="button" role="tab" id={`tab-${s.id}`} aria-controls={`step-${s.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}><span class="step-tab-rail" aria-hidden="true"><span class="step-tab-icon"><Icon name={`service/${s.icon}`} /></span></span><span class="step-tab-name">{s.name}</span><span class="step-tab-when">{s.when}</span></button>)}</div>
 <div class="step-tabs-panels">{steps.map((s, i) => <div class:list={['step-panel', i === 0 && 'is-active']} role="tabpanel" id={`step-${s.id}`} aria-labelledby={`tab-${s.id}`}>
-<figure class="step-panel-media"><img src={s.image.src} alt={s.image.alt} loading="lazy"><figcaption>{s.image.caption}</figcaption></figure>
 <div class="step-panel-text">
 <p class="step-panel-when tag tag--muted tag--pill">{s.when}</p>
 <h3 class="step-panel-name">{s.name}</h3>
@@ -20,6 +19,7 @@ const { steps, label, keep } = Astro.props;
 <KeepList id={`keep-${s.id}`} label={keep} items={s.keep} />
 {s.note && <p class="step-panel-note"><strong>{s.note.title}</strong>{s.note.text}</p>}
 </div>
+<figure class="step-panel-media"><img src={s.image.src} alt={s.image.alt} loading="lazy"><figcaption>{s.image.caption}</figcaption></figure>
 </div>)}</div>
 <div class="step-tabs-foot">
 <p class="step-tabs-count" aria-hidden="true"><span data-current>1</span> / {steps.length}</p>

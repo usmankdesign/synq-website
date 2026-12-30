@@ -1,4 +1,4 @@
-/* Auto tabs: what StageTrack and ValueTabs share. The progress line of the open tab fills while the block is in view, then the next tab opens
+/* Auto tabs: how ValueTabs moves on by itself. The progress line of the open tab fills while the block is in view, then the next tab opens
    (src/scripts/lib/auto-tabs.ts). The pause button shows when the keyboard reaches it, and stays while the block is stopped by it. */
 @layer components {
 [data-auto-tabs]{position:relative}

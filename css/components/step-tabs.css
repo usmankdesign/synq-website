@@ -1,4 +1,4 @@
-/* Step tabs: a project as numbered weeks on one line; the open step shows a picture, what happens and what the client keeps.
+/* Step tabs: a project as numbered weeks on one line; the open step says what happens and what the client keeps, with a picture on the right.
    All panels share one grid cell, so the card keeps its height when the step changes. Below 760px the tabs swipe sideways. */
 @layer components {
 .step-tabs{overflow:hidden;border-radius:var(--step-tabs-radius);background:var(--step-tabs-bg)}
@@ -19,12 +19,12 @@
 .step-tab-name{white-space:nowrap;font-weight:var(--font-weight-semibold);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .step-tab-when{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .step-tabs-panels{display:grid;margin:0 var(--step-tabs-inset);border-top:var(--border-width-thin) solid var(--step-tabs-line)}
-.step-panel{grid-area:1/1;display:grid;grid-template-columns:var(--grid-split-7-5);align-items:center;gap:var(--step-tabs-gap);padding:var(--step-tabs-inset) 0;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
+.step-panel{grid-area:1/1;display:grid;grid-template-columns:var(--grid-split-5-7);align-items:center;gap:var(--step-tabs-gap);padding:var(--step-tabs-inset) 0;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
 .step-panel.is-active{visibility:visible;opacity:var(--opacity-1)}
 .step-panel-media{margin:0}
 .step-panel-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
 .step-panel-media figcaption{margin-top:var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.step-panel-text{padding:var(--space-16) var(--space-16-24) var(--space-16) 0}
+.step-panel-text{padding:var(--space-16) 0 var(--space-16) var(--space-16-24)}
 .step-panel-when{margin:0 0 var(--space-eyebrow-gap)}
 .step-panel-name{margin:0 0 var(--space-heading-gap);font-weight:var(--font-weight-regular);font-size:var(--step-tabs-name-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
 .step-panel-summary{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
@@ -45,6 +45,6 @@
 .step-tabs-button:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 @media (hover:hover){.step-tabs-button:not([aria-disabled="true"]):hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
 /* Stacked, the steps differ too much in height to share one: only the open one takes space. */
-@media (max-width:900px){.step-tab-name{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}.step-panel:not(.is-active){display:none}.step-panel{grid-template-columns:var(--grid-cols-1);align-items:start;align-content:start}.step-panel-text{padding:0 var(--space-8) var(--space-8)}}
+@media (max-width:900px){.step-tab-name{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}.step-panel:not(.is-active){display:none}.step-panel{grid-template-columns:var(--grid-cols-1);align-items:start;align-content:start}.step-panel-text{padding:var(--space-8)}}
 @media (prefers-reduced-motion:reduce){.step-panel,.step-tab,.step-tab-icon,.step-tab .step-tab-rail::after,.step-tabs-button{transition:none}}
 }

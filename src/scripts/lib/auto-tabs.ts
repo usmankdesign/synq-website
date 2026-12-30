@@ -1,5 +1,5 @@
 import { $, $$, byId, reducedMotion } from './dom';
-/** Auto tabs, shared by StageTrack and ValueTabs: one panel at a time, chosen with a tab or the arrow keys.
+/** Auto tabs, for ValueTabs: one panel at a time, chosen with a tab or the arrow keys.
  *  While the block is in view it moves on by itself: the open tab's progress line fills (a CSS animation), and when it ends the next tab opens.
  *  A pointer on the block or the keyboard inside it holds it; a chosen tab stops it for good, as does the pause button. With reduced motion it never starts. */
 export const autoTabs = (root: HTMLElement): void => {

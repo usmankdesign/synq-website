@@ -15,7 +15,7 @@ import Button from '../../components/Button.astro';
 import TextLink from '../../components/TextLink.astro';
 import IconTile from '../../components/IconTile.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
-import StageTrack from '../../components/StageTrack.astro';
+import StepTabs from '../../components/StepTabs.astro';
 import ValueTabs from '../../components/ValueTabs.astro';
 import CompareTable from '../../components/CompareTable.astro';
 import DecisionTable from '../../components/DecisionTable.astro';
@@ -32,7 +32,6 @@ import projects from '../../data/projects.json';
 import '../../../css/pages/brand-identity.css';
 
 type Values = ComponentProps<typeof ValueTabs>['items'];
-type Stages = ComponentProps<typeof StageTrack>['stages'];
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
 const URL = 'https://synq.design/services/brand-identity';
 const ld = {
@@ -87,14 +86,14 @@ const ld = {
 <ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
 </Section>
 
-<Section id="how-it-works" labelledby="stages-h">
-<SectionHead eyebrow={data.stages.eyebrow} title={data.stages.title} titleGrey={data.stages.titleGrey} lede={data.stages.lede} id="stages-h" layout="split" />
-<StageTrack stages={data.stages.items as Stages} label={data.stages.label} getLabel={data.stages.get} />
-</Section>
-
 <Section tone="inverse" id="compare" labelledby="compare-h">
 <SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
 <CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
+</Section>
+
+<Section tone="muted" id="how-it-works" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
 </Section>
 
 <Section id="inside" labelledby="inside-h">
