@@ -1,6 +1,29 @@
 {
   "updated": "2026-12-29",
-  "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29). The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words. The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words.",
+  "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29). The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words.",
+  "seo": {
+    "slug": "website-design",
+    "name": "Website design",
+    "serviceType": "Website design",
+    "title": "Website design for complex tech products | Synq",
+    "description": "Websites that make AI and tech products easy to understand and trust. Full sites from $4,500 in four to six weeks, landing pages from $1,500 in two.",
+    "ogTitle": "Website design for complex tech products | Synq",
+    "ogDescription": "See the plan week by week, the price before you start and the websites we have built for startups.",
+    "offers": [
+      {
+        "name": "Landing page",
+        "minPrice": 1500
+      },
+      {
+        "name": "Website Build",
+        "minPrice": 4500
+      },
+      {
+        "name": "Ongoing partnership",
+        "monthly": 5500
+      }
+    ]
+  },
   "hero": {
     "eyebrow": "Website design",
     "title": [
@@ -127,24 +150,7 @@
           "Written for your buyers",
           "One idea in each section"
         ],
-        "example": {
-          "kind": "headline",
-          "title": "First line of a homepage",
-          "alt": "A vague first line, and the first screen that replaces it, with a clear headline, one sentence and two buttons",
-          "from": "Smarter solutions for modern teams.",
-          "to": "Send every new hire a laptop before day one.",
-          "tags": [
-            "What it does",
-            "Who it is for",
-            "Why now"
-          ],
-          "done": "Clear at first sight",
-          "text": "Order, set up and collect laptops in one place.",
-          "buttons": [
-            "Book a demo",
-            "See prices"
-          ]
-        }
+        "example": {"kind": "headline", "title": "First line of a homepage", "alt": "A vague first line, and the first screen that replaces it, with a clear headline, one sentence and two buttons", "from": "Smarter solutions for modern teams.", "to": "Send every new hire a laptop before day one.", "tags": ["What it does", "Who it is for", "Why now"], "done": "Clear at first sight", "text": "Order, set up and collect laptops in one place.", "buttons": ["Book a demo", "See prices"], "app": "edit"}
       },
       {
         "id": "found",
@@ -156,25 +162,7 @@
           "Titles and structured data",
           "Old addresses redirected"
         ],
-        "example": {
-          "kind": "answer",
-          "title": "AI assistant",
-          "alt": "A question to an AI assistant, and an answer in three steps that names a guide on your website as its source",
-          "ask": "How do remote teams get laptops to new hires?",
-          "answer": "Three things make it work in every country:",
-          "source": [
-            "Laptops for new hires, a guide",
-            "yourcompany.com",
-            "Source"
-          ],
-          "done": "Your page is the source",
-          "steps": [
-            "Order where the person works.",
-            "Start two weeks early.",
-            "Set it up remotely."
-          ],
-          "prompt": "Ask a follow-up"
-        }
+        "example": {"kind": "answer", "title": "AI assistant", "alt": "A question to an AI assistant, and an answer in three steps that names a guide on your website as its source", "ask": "How do remote teams get laptops to new hires?", "answer": "Three things make it work in every country:", "source": ["Laptops for new hires, a guide", "yourcompany.com", "Source"], "done": "Your page is the source", "steps": ["Order where the person works.", "Start two weeks early.", "Set it up remotely."], "prompt": "Ask a follow-up", "app": "sparkle"}
       },
       {
         "id": "level",
@@ -187,19 +175,7 @@
           "Product pictures and motion",
           "Designed for phones too"
         ],
-        "example": {
-          "kind": "site",
-          "title": "AI Penguin",
-          "alt": "The AI Penguin homepage on a laptop, and one of its pages on a phone in front",
-          "picture": "img/ai-penguin-homepage.webp",
-          "phone": "img/ai-penguin-mobile.webp",
-          "done": "Designed and built",
-          "pages": [
-            "Home",
-            "Services",
-            "About"
-          ]
-        }
+        "example": {"kind": "site", "title": "AI Penguin", "alt": "The AI Penguin homepage on a laptop, and one of its pages on a phone in front", "picture": "img/ai-penguin-homepage.webp", "phone": "img/ai-penguin-mobile.webp", "done": "Designed and built", "pages": ["Home", "Services", "About"], "app": "globe", "tool": ["Live", "blue"]}
       },
       {
         "id": "edit",
@@ -212,25 +188,7 @@
           "A simple editor",
           "Walkthrough and written notes"
         ],
-        "example": {
-          "kind": "editor",
-          "title": "Page editor",
-          "alt": "Someone changes a headline in the page editor, sees it on the page and publishes it",
-          "label": "Headline",
-          "from": "Built for remote teams",
-          "to": "Built for teams everywhere",
-          "note": "Saved just now",
-          "button": "Publish",
-          "done": "Live, no developer",
-          "tools": [
-            "H1",
-            "B",
-            "I",
-            "Link"
-          ],
-          "picture": "img/workwize-team-at-work.webp",
-          "face": "img/team-zeeshan.webp"
-        }
+        "example": {"kind": "editor", "title": "Page editor", "alt": "Someone changes a headline in the page editor, sees it on the page and publishes it", "label": "Headline", "from": "Built for remote teams", "to": "Built for teams everywhere", "note": "Saved just now", "button": "Publish", "done": "Live, no developer", "tools": ["H1", "B", "I", "Link"], "picture": "img/workwize-team-at-work.webp", "face": "img/team-zeeshan.webp", "app": "layout", "tool": ["Draft", "orange"]}
       },
       {
         "id": "calls",
@@ -243,27 +201,7 @@
           "Short forms that work",
           "Tracking from day one"
         ],
-        "example": {
-          "kind": "booking",
-          "title": "Book a demo",
-          "alt": "A calendar where a visitor picks a day and a time for a demo",
-          "month": "Pick a day",
-          "day": "Pick a time",
-          "times": [
-            "10:00",
-            "10:30",
-            "11:30",
-            "14:00"
-          ],
-          "done": "Demo booked",
-          "head": [
-            "video",
-            "Product demo",
-            "30 minutes, video call",
-            "Free"
-          ],
-          "button": "Confirm"
-        }
+        "example": {"kind": "booking", "title": "Book a demo", "alt": "A calendar where a visitor picks a day and a time for a demo", "month": "Pick a day", "day": "Pick a time", "times": ["10:00", "10:30", "11:30", "14:00"], "done": "Demo booked", "head": ["video", "Product demo", "30 minutes, video call", "Free", "", "blue"], "button": "Confirm", "app": "calendar"}
       },
       {
         "id": "fast",
@@ -275,44 +213,7 @@
           "Pictures sized for each screen",
           "WCAG 2.2 checked"
         ],
-        "example": {
-          "kind": "checks",
-          "title": "Launch checks",
-          "alt": "Launch checks with a score of 98: page speed, phones and tablets, keyboard use, contrast and forms, all passed",
-          "rows": [
-            [
-              "gauge",
-              "Page speed",
-              "1.4 s"
-            ],
-            [
-              "devices",
-              "Phones and tablets",
-              "6 sizes"
-            ],
-            [
-              "cursor",
-              "Keyboard use",
-              "Every button"
-            ],
-            [
-              "eye",
-              "Contrast",
-              "WCAG AA"
-            ],
-            [
-              "checklist",
-              "Forms and tracking",
-              "Tested"
-            ]
-          ],
-          "done": "Ready to go live",
-          "score": [
-            "98",
-            "Ready for launch",
-            "5 of 5 checks passed"
-          ]
-        }
+        "example": {"kind": "checks", "title": "Launch checks", "alt": "Launch checks with a score of 98: page speed, phones and tablets, keyboard use, contrast and forms, all passed", "rows": [["gauge", "Page speed", "1.4 s", "blue"], ["devices", "Phones and tablets", "6 sizes", "orange"], ["keyboard", "Keyboard use", "Every button", "pink"], ["eye", "Contrast", "WCAG AA", "blue"], ["form", "Forms and tracking", "Tested", "orange"]], "done": "Ready to go live", "score": ["98", "Ready for launch", "5 of 5 checks passed"], "app": "form", "tool": ["Passed", "blue"]}
       }
     ]
   },
@@ -888,7 +789,8 @@
       }
     ]
   },
-  "checks": {
+  "cards": {
+    "id": "checks",
     "eyebrow": "Before launch",
     "title": "What we check",
     "titleGrey": "before a site goes live.",
@@ -957,7 +859,7 @@
         "icon": "layout-dashboard",
         "name": "Product design",
         "text": "Screens and flows that make your product easier to use and explain.",
-        "href": "services.html#product-design"
+        "href": "services/product-design.html"
       },
       {
         "icon": "blocks",
@@ -975,7 +877,7 @@
         "icon": "film",
         "name": "Motion design",
         "text": "Product animations, explainers and launch videos.",
-        "href": "services.html#motion-design"
+        "href": "services/motion-design.html"
       }
     ]
   },

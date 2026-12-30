@@ -1,0 +1,10 @@
+---
+// Pitch deck design. All copy is in src/data/pitch-deck-design.json; the page itself is ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import DeckSlides from '../../components/DeckSlides.astro';
+import DeckVisual from '../../components/visuals/DeckVisual.astro';
+import data from '../../data/pitch-deck-design.json';
+---
+<ServicePage data={data} visual={DeckVisual}>
+<DeckSlides slot="anatomy" items={data.anatomy.items} />
+</ServicePage>

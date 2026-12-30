@@ -1,0 +1,60 @@
+/* Pictures of the website design page: words, an answer, a page, an editor, a calendar, checks. The window and its parts: visual.css. */
+@layer components {
+.visual-score{grid-template-columns:auto minmax(0,1fr)}
+.visual-score>p:first-child{position:relative;display:grid;place-items:center;width:var(--size-56);height:var(--size-56)}
+.visual .visual-score svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke:var(--color-surface-muted);stroke-width:var(--size-8)}
+.visual-score circle+circle{stroke:var(--color-accent);stroke-linecap:round}
+/* Words before and after, and an answer from an AI assistant */
+.visual .visual-before{padding-bottom:var(--space-12);border-bottom:var(--border-width-thin) solid var(--visual-edge);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);color:var(--color-text-tertiary)}
+.visual-hero{display:grid;gap:var(--space-8);padding:var(--space-16);border-radius:var(--radius-control-sm);background:var(--color-surface-muted)}
+.visual .visual-nav{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-8)}
+.visual-nav i{width:var(--size-24);height:var(--size-4);border-radius:var(--radius-pill);background:var(--color-border-hover)}
+.visual-nav i:first-child{width:var(--size-40);height:var(--size-8);margin-right:auto;background:var(--color-surface-inverse)}
+.visual .visual-ask{justify-self:end;max-width:85%;padding:var(--space-8) var(--space-16);border-radius:var(--radius-surface-sm) var(--radius-surface-sm) var(--radius-4);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-field{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.visual-reply{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12)}
+.visual-reply>div,.visual-reply ol{display:grid;gap:var(--space-8)}
+.visual-reply li{display:flex;gap:var(--space-8)}
+.visual-reply li b{display:grid;place-items:center;flex:none;width:var(--size-20);height:var(--size-20);border-radius:var(--radius-4);background:var(--color-surface-muted)}
+.visual .visual-source{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-12);padding:var(--space-8);border-radius:var(--radius-chip);background:var(--visual-mark)}
+.visual-source :is(.visual-tile,.visual-pill){background:var(--visual-bg)}
+.visual .visual-prompt{display:flex;align-items:center;justify-content:space-between;height:var(--size-40);padding:0 var(--space-4) 0 var(--space-16);border-radius:var(--radius-chip);box-shadow:var(--ring-control);color:var(--color-text-secondary)}
+.visual-prompt i{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* A real page, large and on a phone */
+.visual-site{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-8)}
+.visual-phone{position:absolute;left:var(--space-n8);bottom:calc(-1*var(--space-32));width:var(--size-120);aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-chip);box-shadow:var(--ring-control),var(--elevation-float)}
+/* A line someone edits and publishes */
+.visual .visual-field{display:grid;align-items:center;min-height:var(--size-48);padding:0 var(--space-16);border-radius:var(--radius-control-sm);box-shadow:var(--ring-control-active)}
+.visual-field>*{grid-area:1/1;overflow:hidden;text-decoration:none;white-space:nowrap;text-overflow:ellipsis}
+.visual-field s{opacity:var(--opacity-0);color:var(--color-text-secondary)}
+.visual-tools,.visual-tools ul{display:flex;align-items:center;gap:var(--space-4)}
+.visual-tools p{margin-right:auto;color:var(--color-text-secondary)}
+.visual .visual-tools li{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge)}
+.visual-tools .is-on{background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+.visual-page{display:grid;grid-template-columns:var(--grid-split-3-2);gap:var(--space-16);padding:var(--space-12) var(--space-12) var(--space-12) var(--space-16);border-radius:var(--radius-control-sm);background:var(--color-surface-muted)}
+.visual-page div{display:grid;align-content:center;gap:var(--space-8)}
+.visual-page img{width:100%;height:var(--size-120);object-fit:cover;border-radius:var(--radius-8)}
+.visual-page i{height:var(--size-8);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+.visual-page i:last-child{width:60%}
+.visual-actions{display:flex;align-items:center;gap:var(--space-8)}
+.visual-actions b{margin-left:auto}
+/* A day and a time */
+.visual-booking{display:grid;padding-top:var(--space-8);grid-template-columns:var(--grid-split-2-1);gap:var(--space-24)}
+.visual-booking>div{display:grid;align-content:start;gap:var(--space-12)}
+.visual-booking ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-4);text-align:center}
+.visual-booking ol li{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--radius-badge)}
+.visual-booking .is-off{color:var(--color-text-tertiary)}
+.visual-booking ol .is-on{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-booking ul{display:grid;gap:var(--space-8);text-align:center}
+.visual .visual-booking ul li{padding:var(--space-8) 0;border-radius:var(--radius-badge);box-shadow:var(--ring-control)}
+.visual .visual-booking ul .is-on{background:var(--visual-mark);box-shadow:var(--ring-control-active)}
+@media (prefers-reduced-motion:no-preference){.is-active .visual-field s{animation:visual-out var(--motion-fast) var(--motion-ease) calc(3*var(--visual-stagger)) backwards}}
+@media (prefers-reduced-motion:no-preference){.is-active .visual-field span{animation:visual-type var(--motion-slower) steps(24) calc(4*var(--visual-stagger)) backwards}}
+@keyframes visual-out{from{opacity:1}}
+@keyframes visual-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (max-width:480px){.visual-phone{left:var(--space-8);width:var(--size-80)}.visual .visual-source{grid-template-columns:auto minmax(0,1fr)}.visual .visual-source .visual-pill{display:none}}
+.visual-switch{display:flex;justify-content:space-between}
+.visual .visual-rows--icons li{grid-template-columns:auto minmax(0,1fr) auto auto}
+.visual-rows--icons .visual-tile{width:var(--size-24);height:var(--size-24)}
+@media (max-width:480px){.visual .visual-switch ul+ul{display:none}}
+}

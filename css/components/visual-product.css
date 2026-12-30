@@ -1,0 +1,77 @@
+/* Pictures of the product design page: six screens of one product, from one kit. The window, pills, buttons and tabs: visual.css.
+   Hairlines carry the structure, yellow marks one thing in each picture, and text is caption size except the one number a screen is about. */
+@layer components {
+/* The kit: a side menu, a table with a header row, a meter */
+.visual .visual-shell{grid-template-columns:var(--size-120) minmax(0,1fr)}
+.visual .visual-menu{display:grid;align-content:start;gap:var(--space-2);padding:var(--space-12) var(--space-8);border-right:var(--border-width-thin) solid var(--visual-edge);color:var(--color-text-secondary)}
+.visual-menu li{display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-8);border-radius:var(--radius-badge)}
+.visual-menu .is-on{background:var(--color-surface-muted);color:var(--color-text-primary)}
+.visual-records .is-on{background:var(--visual-mark)}
+.visual .visual-records .is-on .visual-pill{background:var(--visual-bg)}
+.visual--dash .visual-records span:last-child,.visual--agent .visual-records p>span:last-child{text-align:right}
+.visual.visual--agent .visual-records p{grid-template-columns:var(--grid-split-3-2-1)}
+.visual-search{width:var(--size-160-200);box-sizing:border-box;height:var(--size-32);padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
+.visual .visual-setup{height:var(--size-6);overflow:hidden;border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+.visual-setup i{display:block;width:75%;height:100%;border-radius:inherit;background:var(--color-accent)}
+/* First steps: what is done, and the one thing that is next */
+.visual-pane{gap:var(--space-12)}
+.visual .visual-steps{padding:0}
+.visual-steps .visual-tile,.visual-records .visual-tile{width:var(--size-24);height:var(--size-24)}
+.visual-steps li{min-height:var(--size-40);padding:0 var(--space-12)}
+.visual-steps li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-steps li:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8);padding-block:var(--space-12)}
+.visual-ring{width:var(--size-16);height:var(--size-16);margin-top:var(--space-2);box-sizing:border-box;border:var(--border-width-thick) solid var(--color-surface-inverse);border-radius:var(--radius-round)}
+/* A flow: two steps, a turn, and the way back when a card fails */
+.visual-flow{display:grid;grid-template-columns:var(--grid-cols-4);column-gap:var(--space-16)}
+.visual-node{position:relative;display:flex;align-items:center;gap:var(--space-8);grid-column:span 2;grid-row:4}
+.visual-node:nth-child(-n+2){grid-column:2/4;grid-row:1}
+.visual-node:nth-child(2){grid-row:2;margin-top:var(--space-24);box-shadow:0 0 0 var(--border-width-thick) var(--color-surface-inverse)}
+.visual-node .visual-tile{flex:none;width:var(--size-32);height:var(--size-32)}
+.visual-node:nth-child(2):before,.visual-turns:before{content:"";position:absolute;bottom:100%;left:50%;height:var(--space-24);border-left:var(--border-width-thin) solid var(--color-border-hover)}
+.visual .visual-turns{position:relative;display:flex;align-items:center;justify-content:space-around;grid-column:1/-1;grid-row:3;height:var(--size-56);margin-top:var(--space-24)}
+.visual-turns:after{content:"";position:absolute;inset:0 calc(25% - var(--space-4));border:var(--border-width-thin) solid var(--color-border-hover);border-bottom:0;border-radius:var(--radius-badge) var(--radius-badge) 0 0}
+.visual-turns b{position:relative;z-index:1;background:var(--visual-bg)}
+.visual-back{position:relative;grid-area:2/4/4/5;width:75%;margin:calc(var(--space-24) + var(--size-56)/2) 0 0 calc(-1*var(--space-16));border:var(--border-width-thin) dashed var(--color-border-strong);border-width:var(--border-width-thin) var(--border-width-thin) 0 0;border-radius:0 var(--radius-badge) 0 0}
+.visual-back:before{content:"";position:absolute;top:calc(-1*var(--space-4));left:calc(-1*var(--space-4));width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--color-surface-inverse)}
+.visual--dash .visual-body{gap:var(--space-16)}
+/* A dashboard: one number, how it moved, what to fix */
+.visual .visual-answer .visual-row{gap:var(--space-12)}
+.visual-value{font-size:var(--text-heading-3-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing)}
+.visual .visual-answer .visual-pill{display:flex;gap:var(--space-4)}
+.visual-graph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8) var(--space-12);color:var(--color-text-secondary)}
+.visual .visual-scale-y{display:flex;flex-direction:column;justify-content:space-between;margin-block:-.5lh;text-align:right}
+.visual-chart{position:relative;height:var(--size-80);background:linear-gradient(var(--visual-edge) var(--size-1),transparent 0) 0 0/100% 50%;border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual .visual-chart svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--border-width-thick);stroke-linejoin:round}
+.visual-chart polyline{vector-effect:non-scaling-stroke}
+.visual-chart polygon{fill:var(--color-accent-blue-soft);stroke:none}
+.visual-chart i{position:absolute;top:0;right:0;width:var(--size-12);height:var(--size-12);box-sizing:border-box;translate:50% -50%;border:var(--border-width-thick) solid var(--visual-bg);border-radius:var(--radius-round);background:var(--color-surface-inverse)}
+.visual .visual-months{display:flex;justify-content:space-between;grid-column:2}
+/* An assistant that asks first */
+.visual .visual-helper{gap:var(--space-8);background:var(--color-surface-muted)}
+.visual .visual-helper .visual-tile{width:var(--size-32);height:var(--size-32);background:var(--color-surface-inverse);color:var(--color-accent)}
+.visual-helper .visual-pill{background:var(--visual-bg)}
+/* One card in four states */
+.visual .visual-states{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-12)}
+.visual-states li{display:grid;grid-template-columns:var(--grid-cols-1);grid-template-rows:auto minmax(0,1fr);border-radius:var(--radius-surface-sm);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float)}
+.visual .visual-states li>p{min-height:var(--size-48);padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual-states div{display:grid;justify-items:center;align-content:center;gap:var(--space-12);min-height:var(--size-120);padding:var(--space-12) var(--space-16);text-align:center}
+.visual .visual-states li:nth-child(2n) div{justify-items:stretch;gap:0;padding-block:0;text-align:start}
+.visual-states li:nth-child(2n) div p{min-height:var(--size-40)}
+.visual-states div p{white-space:nowrap}
+.visual-states div p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-bones{display:grid;grid-template-columns:minmax(0,1fr) var(--size-40);align-items:center;gap:var(--space-16)}
+.visual-bones i{height:var(--size-8);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+/* A component: every variant in every state, and its names in design and code */
+.visual-matrix{display:grid;grid-template-columns:repeat(5,minmax(0,auto));align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-8);padding-bottom:var(--space-8);text-align:center}
+.visual-matrix>span:nth-child(5n+1){text-align:start}
+.visual-button.is-secondary,.visual-button.is-quiet{background:var(--visual-bg);color:var(--color-text-primary)}
+.visual-button.is-secondary{box-shadow:var(--ring-control)}
+.visual-button.is-hover{background:var(--color-accent);color:var(--color-text-primary)}
+.visual-button:is(.is-secondary,.is-quiet).is-hover{background:var(--color-surface-muted-hover)}
+.visual-button.is-focus{outline:var(--border-width-thick) solid var(--color-surface-inverse);outline-offset:var(--space-2)}
+.visual-button.is-disabled{background:var(--color-surface-muted);color:var(--color-text-tertiary)}
+.visual-button.is-quiet.is-disabled{background:none}
+@media (prefers-reduced-motion:no-preference){.is-active .visual-bones{animation:visual-breathe var(--motion-loop-pulse) var(--motion-ease) infinite alternate}}
+@keyframes visual-breathe{to{opacity:.4}}
+@media (max-width:480px){.visual .visual-shell{grid-template-columns:var(--grid-cols-1)}.visual .visual-menu,.visual-matrix>:nth-child(5n){display:none}.visual-matrix{grid-template-columns:repeat(4,minmax(0,auto))}.visual.visual--agent .visual-records p{grid-template-columns:var(--grid-cols-3)}.visual.visual--system .visual-records p{grid-template-columns:var(--grid-cols-2)}.visual-matrix .visual-button{padding:0 var(--space-8)}.visual-node .visual-tile,.visual-search,.visual-records .visual-row b,.visual-helper .visual-grow:has(+.visual-pill),.visual--system .visual-records span:first-child,.visual--dash .visual-tabs{display:none}.visual .visual-states li>:is(p,div){padding-inline:var(--space-12)}.visual .visual-states li>p strong{display:none}}
+}

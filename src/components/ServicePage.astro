@@ -1,0 +1,177 @@
+---
+// ServicePage: the whole page of one service, in the one order they all share. Copy, prices and SEO come from the service's data file
+// (its shape is ServiceData below), its pictures from src/components/visuals/. See design-system/components/service-page.md.
+// Order (Usman, 2026-12-30): work, our process, how it works, what you get, compare, cards or results, reviews, prices, related services, questions, closing CTA.
+import type { ComponentProps } from 'astro/types';
+import type ResultCards from './ResultCards.astro';
+import type Schedule from './Schedule.astro';
+import Page from '../layouts/Page.astro';
+import PageHeader from './PageHeader.astro';
+import PageTitle from './PageTitle.astro';
+import Eyebrow from './Eyebrow.astro';
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Stack from './Stack.astro';
+import Cluster from './Cluster.astro';
+import AsideSplit from './AsideSplit.astro';
+import Card from './Card.astro';
+import IconTile from './IconTile.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import TrustStrip from './TrustStrip.astro';
+import StepTabs from './StepTabs.astro';
+import ValueTabs from './ValueTabs.astro';
+import CompareTable from './CompareTable.astro';
+import PlanCards from './PlanCards.astro';
+import ProjectCard from './ProjectCard.astro';
+import ReviewStrip from './ReviewStrip.astro';
+import LinkCards from './LinkCards.astro';
+import AccordionList from './AccordionList.astro';
+import ContactCard from './ContactCard.astro';
+import Cta from './Cta.astro';
+import projects from '../data/projects.json';
+import '../../css/pages/service-page.css';
+
+// The shape of a service's data file.
+interface Head { eyebrow: string; title: string; titleGrey?: string; lede?: string }
+export interface ServiceData {
+  updated: string;
+  // name: the service, as in services.json. offers: a price from (minPrice) or a price a month (monthly), as shown in the plans.
+  seo: { slug: string; name: string; serviceType: string; title: string; description: string; ogTitle: string; ogDescription: string; offers: { name: string; minPrice?: number; monthly?: number }[] };
+  hero: { eyebrow: string; title: string[]; lede: string };
+  // image: the picture the card shows on this page; without one it keeps the project's own.
+  work: Head & { projects: { name: string; image?: string }[]; link: { href: string; label: string } };
+  schedule?: Head & { hint: string; keep: string; note: string; plans: ComponentProps<typeof Schedule>['plans'] };
+  steps: Head & { label: string; keep: string; steps: ComponentProps<typeof StepTabs>['steps'] };
+  anatomy?: Head;
+  value: Head & { label: string; usual: string; ours: string; items: object[] };
+  compare: Head & Pick<ComponentProps<typeof CompareTable>, 'label' | 'heads' | 'rows'>;
+  cards?: Head & { id: string; items: { icon: string; name: string; text: string }[] };
+  proof?: Head & { items: ComponentProps<typeof ResultCards>['items'] };
+  reviews: Head;
+  pricing: Head & { listLabel: string; plans: ComponentProps<typeof PlanCards>['plans'] };
+  explore: { eyebrow: string; title: string; lede: string; link: { href: string; label: string }; items: ComponentProps<typeof LinkCards>['items'] };
+  faq: { eyebrow: string; title: string; items: ComponentProps<typeof AccordionList>['items'] };
+}
+// schedule, anatomy and results are slots, so that a page without them doesn't load their styles.
+interface Props { data: ServiceData; visual: ComponentProps<typeof ValueTabs>['visual'] }
+const { data, visual } = Astro.props;
+const { seo } = data;
+const work = data.work.projects.map(w => { const p = projects.find(x => x.name === w.name); if (!p) throw new Error(`Unknown project: ${w.name}`); return { ...p, image: w.image ?? p.image }; });
+const values = data.value.items as ComponentProps<typeof ValueTabs>['items'];
+const URL = `https://synq.design/services/${seo.slug}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: `${seo.name} | Synq`, description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: seo.name, serviceType: seo.serviceType, description: data.hero.lede, url: URL,
+      provider: { '@id': 'https://synq.design/#org' }, areaServed: ['US', 'GB', 'EU'], audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
+      offers: seo.offers.map(o => ({ '@type': 'Offer', name: o.name, priceSpecification: o.monthly
+        ? { '@type': 'UnitPriceSpecification', price: o.monthly, priceCurrency: 'USD', unitText: 'month' }
+        : { '@type': 'PriceSpecification', minPrice: o.minPrice, priceCurrency: 'USD' } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://synq.design/services' },
+      { '@type': 'ListItem', position: 3, name: seo.name, item: URL } ] },
+  ],
+};
+---
+<Page current="services" currentAria={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{seo.title}</title>
+<meta name="description" content={seo.description}>
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={seo.ogTitle}>
+<meta property="og:description" content={seo.ogDescription}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Fragment>
+
+<PageHeader variant="center" labelledby="service-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="service-h" lines={data.hero.title} />
+<p class="page-header-lede service-page-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#how-it-works">See how it works</Button></Cluster>
+</PageHeader>
+
+<div class="container"><TrustStrip /></div>
+
+<Section id="work" labelledby="work-h">
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} link={data.work.link} id="work-h" layout="split" />
+<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
+</Section>
+
+{data.schedule && <Section tone="muted" id="timeline" labelledby="timeline-h">
+<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
+<slot name="schedule" />
+</Section>}
+
+<Section tone="muted" space={data.schedule ? 'continue' : undefined} id="how-it-works" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
+</Section>
+
+{data.anatomy && <Section id="anatomy" labelledby="anatomy-h">
+<SectionHead eyebrow={data.anatomy.eyebrow} title={data.anatomy.title} titleGrey={data.anatomy.titleGrey} lede={data.anatomy.lede} id="anatomy-h" layout="split" />
+<slot name="anatomy" />
+</Section>}
+
+<Section tone="muted" space={data.anatomy ? undefined : 'continue'} id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs visual={visual} items={values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section tone="inverse" id="compare" labelledby="compare-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
+<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
+</Section>
+
+{data.cards && <Section id={data.cards.id} labelledby="cards-h">
+<SectionHead eyebrow={data.cards.eyebrow} title={data.cards.title} titleGrey={data.cards.titleGrey} lede={data.cards.lede} id="cards-h" layout="split" />
+<div class="service-page-cards">{data.cards.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+</Section>}
+
+{data.proof && <Section id="results" labelledby="results-h">
+<SectionHead eyebrow={data.proof.eyebrow} title={data.proof.title} titleGrey={data.proof.titleGrey} lede={data.proof.lede} id="results-h" layout="split" />
+<slot name="results" />
+</Section>}
+
+<Section space={data.cards || data.proof ? 'continue' : undefined} id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Section tone="inverse" id="pricing" labelledby="pricing-h">
+<SectionHead eyebrow={data.pricing.eyebrow} title={data.pricing.title} titleGrey={data.pricing.titleGrey} lede={data.pricing.lede} id="pricing-h" layout="split" inverse />
+<PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
+</Section>
+
+<Section tone="muted" id="keep-exploring" labelledby="explore-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
+<LinkCards items={data.explore.items} />
+</AsideSplit>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

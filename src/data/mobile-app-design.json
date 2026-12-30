@@ -1,0 +1,925 @@
+{
+  "updated": "2026-12-30",
+  "note": "Built 2026-12-30 on the shared service page. Subjects follow other studios' service pages (Usman, 2026-12-30: study DesignMe, Goodspeed and other competitors, then do better); the words and pictures are our own. Facts about clients come from src/data/case-studies.json. Not confirmed by Usman yet: mobile app design from $6,500 in six to eight weeks.",
+  "seo": {
+    "slug": "mobile-app-design",
+    "name": "Mobile app design",
+    "serviceType": "Mobile app design for iOS and Android",
+    "title": "Mobile app design for iOS and Android | Synq",
+    "description": "iOS and Android app design for startups, from the first flow to the store page. See the plan week by week and the price: from $6,500 in six to eight weeks.",
+    "ogTitle": "Mobile app design for iOS and Android | Synq",
+    "ogDescription": "Onboarding, core flows, every state and the store page, designed as one app. See the plan, the price and the work.",
+    "offers": [
+      {
+        "name": "UX audit",
+        "minPrice": 1500
+      },
+      {
+        "name": "Mobile app design",
+        "minPrice": 6500
+      },
+      {
+        "name": "Ongoing app design",
+        "monthly": 5500
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Mobile app design",
+    "title": [
+      "Mobile app design for apps",
+      "people open every day."
+    ],
+    "lede": "We design iOS and Android apps that make sense in the first minute and stay useful after it. A new app takes six to eight weeks, from $6,500."
+  },
+  "work": {
+    "eyebrow": "Recent mobile work",
+    "title": "Designed for",
+    "titleGrey": "the phone first.",
+    "lede": "From an investor app to an app store listing and mobile pages, with the results each company reported.",
+    "projects": [
+      {
+        "name": "Compound Real Estate Bonds",
+        "image": "img/compound-cover.webp"
+      },
+      {
+        "name": "Workwize",
+        "image": "img/workwize-app-listing.webp"
+      },
+      {
+        "name": "AI Penguin",
+        "image": "img/ai-penguin-mobile.webp"
+      }
+    ],
+    "link": {
+      "href": "projects.html",
+      "label": "See all projects"
+    }
+  },
+  "schedule": {
+    "eyebrow": "Our process",
+    "title": "How your app",
+    "titleGrey": "project works.",
+    "lede": "A new app in six to eight weeks, or an audit in one. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+    "hint": "Choose any step to see what happens there.",
+    "keep": "What you keep",
+    "note": "A typical plan. The dates for your project are in your written scope.",
+    "plans": [
+      {
+        "id": "app",
+        "name": "New app",
+        "time": "6 to 8 weeks",
+        "summary": "From the first flow to handoff",
+        "unit": "Week",
+        "count": 8,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Access, notes and sign-offs",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.08,
+                "end": 1.05,
+                "row": 1,
+                "text": "One call on the app, the people who use it, your goals and what your store reviews say.",
+                "keep": [
+                  "Written scope",
+                  "Dates",
+                  "Shared channel"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "App access",
+                "icon": "folder",
+                "start": 0.5,
+                "end": 2,
+                "row": 2,
+                "text": "Test builds, analytics and the requests your support team hears most.",
+                "keep": [
+                  "List of open questions"
+                ]
+              },
+              {
+                "name": "Flows OK",
+                "icon": "checks",
+                "start": 2.05,
+                "end": 3,
+                "row": 1,
+                "text": "You approve the journeys and the navigation, and your engineers confirm what each platform allows.",
+                "keep": [
+                  "Approved flows"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Prototype OK",
+                "icon": "checks",
+                "start": 4.05,
+                "end": 5.3,
+                "row": 1,
+                "text": "You tap through the gray prototype on your own phone and approve the structure.",
+                "keep": [
+                  "Approved prototype"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Your notes",
+                "icon": "pencil",
+                "start": 4.6,
+                "end": 6.5,
+                "row": 2,
+                "text": "You try each new version on your phone and comment in one place.",
+                "keep": [
+                  "One list of changes"
+                ]
+              },
+              {
+                "name": "Handoff",
+                "icon": "rocket-launch",
+                "start": 6.85,
+                "end": 7.95,
+                "row": 1,
+                "text": "The Figma file, the components and the store pictures are yours.",
+                "keep": [
+                  "Figma file",
+                  "Mobile design system",
+                  "Store pictures"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Research and UX",
+            "text": "Audit, flows, prototype",
+            "icon": "path",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "App audit",
+                "icon": "magnifier",
+                "start": 0.08,
+                "end": 1.5,
+                "row": 1,
+                "text": "The live app or the idea, your users, the apps they compare you with and where they drop off.",
+                "keep": [
+                  "App review",
+                  "Priorities"
+                ]
+              },
+              {
+                "name": "User flows",
+                "icon": "path",
+                "start": 1.1,
+                "end": 2.2,
+                "row": 2,
+                "text": "The main journeys, the roles, the navigation and how every screen connects.",
+                "keep": [
+                  "Flow map",
+                  "Navigation"
+                ]
+              },
+              {
+                "name": "Prototype",
+                "icon": "phone",
+                "start": 2.1,
+                "end": 3.9,
+                "row": 1,
+                "text": "Gray screens for every state, linked so you can tap through them on a real phone.",
+                "keep": [
+                  "Tappable prototype"
+                ],
+                "image": {
+                  "src": "img/ai-penguin-sitemap.webp",
+                  "caption": "Screen plan, AI Penguin"
+                }
+              },
+              {
+                "name": "User test",
+                "icon": "users",
+                "start": 3,
+                "end": 4.4,
+                "row": 2,
+                "text": "People try it with one hand, on the go. We fix what they miss.",
+                "keep": [
+                  "Test notes"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "UI design",
+            "text": "Look, screens, components",
+            "icon": "palette",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Visual direction",
+                "icon": "swatches",
+                "start": 2.8,
+                "end": 4.4,
+                "row": 1,
+                "text": "Two or three looks on the same home screen, side by side on a phone.",
+                "keep": [
+                  "Approved look"
+                ]
+              },
+              {
+                "name": "App screens",
+                "icon": "phone",
+                "start": 4.45,
+                "end": 6.4,
+                "row": 1,
+                "text": "Final screens for iOS and Android with every state, in light and dark if you need both.",
+                "keep": [
+                  "iOS and Android screens",
+                  "Every state"
+                ],
+                "image": {
+                  "src": "img/compound-app.webp",
+                  "caption": "Investor app, Compound"
+                }
+              },
+              {
+                "name": "Components",
+                "icon": "components",
+                "start": 4.6,
+                "end": 6.2,
+                "row": 2,
+                "text": "Buttons, cards, sheets and navigation in one library for both platforms.",
+                "keep": [
+                  "Mobile design system"
+                ]
+              },
+              {
+                "name": "Store page",
+                "icon": "storefront",
+                "start": 6.3,
+                "end": 7.8,
+                "row": 2,
+                "text": "The icon, the pictures and one short line on each, for the App Store and Google Play.",
+                "keep": [
+                  "Icon",
+                  "Store pictures"
+                ],
+                "image": {
+                  "src": "img/workwize-app-listing.webp",
+                  "caption": "App listing, Workwize"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Specs, review, optional build",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Specs",
+                "icon": "note",
+                "start": 5.3,
+                "end": 6.55,
+                "row": 1,
+                "text": "Sizes, behavior, timings and edge cases, written next to each screen.",
+                "keep": [
+                  "Specs for developers"
+                ]
+              },
+              {
+                "name": "Build review",
+                "icon": "eye",
+                "start": 6.6,
+                "end": 7.95,
+                "row": 1,
+                "text": "We try the first test builds on real phones and list what is off.",
+                "keep": [
+                  "Review list"
+                ]
+              },
+              {
+                "name": "Front-end build",
+                "icon": "code",
+                "start": 5.3,
+                "end": 7.95,
+                "row": 2,
+                "text": "Our engineers turn the approved screens into front-end code, together with your team. You decide after the design, and it has its own quote.",
+                "keep": [
+                  "Code in your repository"
+                ],
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "audit",
+        "name": "App audit",
+        "time": "5 to 7 days",
+        "summary": "What to fix first, and why",
+        "unit": "Day",
+        "count": 7,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Access and one call",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.08,
+                "end": 0.95,
+                "row": 1,
+                "text": "One short call on your goals and what worries you.",
+                "keep": [
+                  "Written scope"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Test build",
+                "icon": "phone",
+                "start": 0.5,
+                "end": 1.9,
+                "row": 2,
+                "text": "The app, your analytics and your store reviews.",
+                "keep": [
+                  "List of open questions"
+                ]
+              },
+              {
+                "name": "Results call",
+                "icon": "rocket-launch",
+                "start": 6,
+                "end": 6.95,
+                "row": 1,
+                "text": "We go through the findings together and agree on what comes first.",
+                "keep": [
+                  "Ranked findings",
+                  "Plan for the next step"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Review",
+            "text": "On iOS and on Android",
+            "icon": "magnifier",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "Walkthrough",
+                "icon": "cursor",
+                "start": 0.6,
+                "end": 2.6,
+                "row": 1,
+                "text": "Every main task, on a small phone and a large one, with one hand.",
+                "keep": [
+                  "Notes on every step"
+                ]
+              },
+              {
+                "name": "Store reviews",
+                "icon": "storefront",
+                "start": 1.9,
+                "end": 3.3,
+                "row": 2,
+                "text": "What people praise and what makes them leave.",
+                "keep": [
+                  "Themes from reviews"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Findings",
+            "text": "Ranked by impact",
+            "icon": "ranking",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Marked-up screens",
+                "icon": "note",
+                "start": 2.6,
+                "end": 4.3,
+                "row": 1,
+                "text": "Each problem marked on your own screens, with a reason and a fix.",
+                "keep": [
+                  "Marked-up screens"
+                ]
+              },
+              {
+                "name": "Ranking",
+                "icon": "ranking",
+                "start": 3.9,
+                "end": 5,
+                "row": 2,
+                "text": "What to fix first, by impact and effort.",
+                "keep": [
+                  "Ranked list"
+                ]
+              },
+              {
+                "name": "One redesign",
+                "icon": "palette",
+                "start": 4.4,
+                "end": 5.9,
+                "row": 1,
+                "text": "One screen redesigned in full, so you see the direction and not only read about it.",
+                "keep": [
+                  "One final screen"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Report, optional fixes",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Report",
+                "icon": "article",
+                "start": 4.9,
+                "end": 6.3,
+                "row": 1,
+                "text": "Everything in one file that your team can work from, with or without us.",
+                "keep": [
+                  "Report",
+                  "List of tasks"
+                ]
+              },
+              {
+                "name": "Fixes",
+                "icon": "wrench",
+                "start": 5.3,
+                "end": 6.95,
+                "row": 2,
+                "text": "We can design and build the first fixes with you. The price of the audit is credited, and the work has its own quote.",
+                "keep": [
+                  "Fixed screens"
+                ],
+                "optional": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Four steps from",
+    "titleGrey": "an idea to the store.",
+    "lede": "You try every version on your own phone, not in a slide deck.",
+    "label": "Steps of a mobile app project",
+    "keep": "What you keep",
+    "steps": [
+      {
+        "id": "focus",
+        "when": "Week 1",
+        "name": "Focus",
+        "icon": "compass",
+        "text": "We find the one reason people would open the app again tomorrow, then decide what belongs in the first version and what can wait for the next one.",
+        "keep": [
+          "User research",
+          "Competitor review",
+          "First version scope",
+          "Priorities"
+        ],
+        "image": {
+          "src": "img/compound-cover.webp",
+          "alt": "Compound Real Estate Bonds app on a phone, showing a balance and lifetime interest",
+          "caption": "Investor app, Compound"
+        },
+        "link": {
+          "href": "projects/compound.html",
+          "label": "See the Compound case study"
+        }
+      },
+      {
+        "id": "prototype",
+        "when": "Week 2 to 4",
+        "name": "Prototype",
+        "icon": "path",
+        "text": "You get a gray version of the app on your phone early. You tap through it, hand it to a colleague and see where they hesitate, before any color is chosen.",
+        "keep": [
+          "User flows",
+          "Navigation",
+          "Tappable prototype",
+          "Test notes"
+        ],
+        "image": {
+          "src": "img/workwize-sitemap.webp",
+          "alt": "Workwize sitemap grouping solutions by use case and by team",
+          "caption": "Structure before design, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "design",
+        "when": "Week 3 to 6",
+        "name": "Design",
+        "icon": "phone",
+        "text": "Final screens for iOS and Android share one look but follow the habits of each platform. We design for one hand, a small screen and a weak signal.",
+        "keep": [
+          "iOS screens",
+          "Android screens",
+          "Every state",
+          "Light and dark"
+        ],
+        "image": {
+          "src": "img/compound-app.webp",
+          "alt": "Compound investor app on a phone, held above a jar of coins",
+          "caption": "Investor app, Compound"
+        },
+        "link": {
+          "href": "projects/compound.html",
+          "label": "See the Compound case study"
+        }
+      },
+      {
+        "id": "launch",
+        "when": "Week 6 to 8",
+        "name": "Launch",
+        "icon": "storefront",
+        "text": "We prepare the store page, hand over the components and test the first builds on real phones. Our engineers can help your team with the front end.",
+        "keep": [
+          "Store pictures",
+          "App icon",
+          "Mobile design system",
+          "Build review"
+        ],
+        "image": {
+          "src": "img/workwize-app-listing.webp",
+          "alt": "Workwize app store listing and LinkedIn header",
+          "caption": "App listing, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "An app that earns",
+    "titleGrey": "its place on the phone.",
+    "lede": "Six results from every app project. Choose one to see what usually happens and what you get with us.",
+    "label": "What you get from a mobile app project",
+    "usual": "What usually happens",
+    "ours": "What you get with us",
+    "items": [
+      {
+        "id": "first",
+        "name": "Useful before sign-up",
+        "topic": "Onboarding",
+        "usual": "Four welcome slides, an account form and three permission pop-ups. Many people close the app before they have seen what it does.",
+        "ours": "People see something of their own in the first minute. The account comes after that, and each permission is asked when its reason is on the screen.",
+        "points": [
+          "A real result first",
+          "Permissions at the right moment",
+          "Steps people can skip"
+        ],
+        "example": {"kind": "intro", "phone": true, "alt": "The first minute of a savings app. After ten seconds a person has picked a goal, after thirty-five they see a plan for it, and after fifty they save it with an account. The phone shows the plan with its twelve months, and the sheet to save it on top", "moments": [["0:10", "Picks a goal", "One tap, no account"], ["0:35", "Sees a real plan", "Made from that tap"], ["0:50", "Saves it", "The account comes last"]], "ask": ["What are you saving for?", [["laptop", "A new laptop", "blue"], ["plane", "A trip to Japan", "orange"], ["calendar", "Time off", "pink"]], "Continue"], "plan": ["plane", "A trip to Japan", "$2,400", "$200 a month, 12 months"], "save": ["Keep this plan", "Continue with Apple", "Use my email", "Not now"], "done": "Value first, account second"}
+      },
+      {
+        "id": "native",
+        "name": "At home on both",
+        "topic": "iOS and Android",
+        "usual": "One design is made for the iPhone and squeezed onto Android. The back button does odd things, and half of your users feel like guests.",
+        "ours": "One look, two sets of habits. Navigation, sheets, buttons and text follow what people already know from their own phone.",
+        "points": [
+          "Follows both platforms",
+          "One shared design system",
+          "Ready for large screens"
+        ],
+        "example": {"kind": "platforms", "phone": true, "alt": "The same settings screen on iOS and on Android: the same content and look, with the title, lists, switches and navigation each platform uses", "back": "Account", "heading": "Settings", "search": "Search", "face": ["img/team-shah.webp", "Shah", "Your profile"], "rows": [["lock", "Face unlock", "On", 1, "blue"], ["bell", "Price alerts", "On", 1, "orange"], ["moon", "Dark mode", "Off", 0, "pink"]], "tabs": [["home", "Home"], ["reports", "Invest"], ["user", "Account"]], "names": ["iOS", "Android"], "done": "Feels native on both"}
+      },
+      {
+        "id": "reach",
+        "name": "The main action in reach",
+        "topic": "Everyday use",
+        "usual": "The button people need most sits in the top corner, next to three they never use. On a large phone it takes two hands.",
+        "ours": "We place the main action where the thumb already is and test it on small and large phones. Everything else moves one step back.",
+        "points": [
+          "Designed for one hand",
+          "Large, clear touch areas"
+        ],
+        "example": {"kind": "reach", "phone": true, "alt": "The home screen of a money app with the area a thumb reaches marked in yellow. The button to add money and the menu are inside it, the balance is outside", "label": "Balance", "value": "$4,820.50", "rows": [["cart", "Groceries", "Today", "$42.10", "blue"], ["savings", "Savings", "Yesterday", "+$300.00", "orange"], ["train", "Train", "Monday", "$18.00", "pink"]], "button": "Add money", "tabs": ["home", "reports", "user"], "legend": [["Easy to reach", "Main action, menu"], ["A stretch", "Lists and filters"], ["Out of reach", "Balance, titles"]], "done": "One thumb is enough"}
+      },
+      {
+        "id": "offline",
+        "name": "Works on a weak signal",
+        "topic": "States",
+        "usual": "The app is designed on office Wi-Fi. On a train it shows a spinner, then an error, and what people typed is gone.",
+        "ours": "Loading, offline and error screens are part of the design. The app keeps what people did and says plainly when it will be sent.",
+        "points": [
+          "Nothing gets lost",
+          "Clear words, not error codes",
+          "Fast even while loading"
+        ],
+        "example": {"kind": "offline", "phone": true, "alt": "An expense app without a connection: two expenses are saved on the phone and wait. A message shows that both were sent once the signal was back", "banner": "No signal. Your work is saved.", "heading": "Expenses", "sum": ["This trip", "$186.40"], "rows": [["car", "Taxi", "Receipt added", "$24.00", 0, "blue"], ["food", "Lunch", "Receipt added", "$86.40", 0, "orange"], ["bed", "Hotel tax", "Yesterday", "$76.00", 1, "pink"]], "states": ["Waiting", "Sent"], "button": "Add expense", "toast": ["Back online", "2 expenses sent"], "done": "Nothing is lost"}
+      },
+      {
+        "id": "notify",
+        "name": "Messages people keep on",
+        "topic": "Notifications",
+        "usual": "Every feature wants its own notification. After a week people turn them all off, and the useful ones go with them.",
+        "ours": "We decide which moments deserve a message, write each one and let people choose. Fewer messages, and each has a reason.",
+        "points": [
+          "Written with care",
+          "Choices people understand"
+        ],
+        "example": {"kind": "notify", "phone": true, "alt": "A phone's lock screen with one useful message about a transfer that arrived, and the settings where someone keeps two kinds of message on and turns one off", "day": "Thursday", "clock": "9:41", "message": ["Your app", "Your transfer has arrived", "$250 is ready to use.", "now"], "label": "Tell me about", "choices": [["Money in and out", 1, "wallet", "blue"], ["Price alerts", 1, "growth", "orange"], ["News and offers", 0, "chat", "pink"]], "done": "Only what matters"}
+      },
+      {
+        "id": "store",
+        "name": "A store page that sells",
+        "topic": "App Store and Google Play",
+        "usual": "The store pictures are plain screenshots, made the night before launch. People scroll past, because none of them says what the app is for.",
+        "ours": "The icon, the pictures and the short lines are designed as one story. The first three say what the app does without a tap.",
+        "points": [
+          "Icon tested at small sizes",
+          "One short line on each picture",
+          "Sized for both stores"
+        ],
+        "example": {"kind": "store", "phone": true, "alt": "An app store page on a phone with an icon, a name, a Get button and pictures with one short line each. Beside it, the icon is tested at three sizes", "app": ["Your app", "Invest from $10", "Get"], "facts": [["Finance", "Category"], ["48 MB", "Size"]], "shots": ["Start with $10", "See it grow", "Take it out"], "about": "Pick an amount, choose a plan and see where your money goes.", "query": "invest", "sizes": ["Icon, three sizes", [56, 40, 24]], "done": "Clear in three pictures"}
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "title": "Four ways to get",
+    "titleGrey": "your app designed.",
+    "lede": "Hiring, a large agency and a freelancer can all work. This is how they usually differ from a project with us.",
+    "label": "Ways to get an app designed, compared",
+    "heads": [
+      "In-house hire",
+      "Agency",
+      "Freelancer"
+    ],
+    "rows": [
+      [
+        "Price",
+        "From $6,500, fixed in writing",
+        "A salary, every month",
+        "A quote after a long pitch",
+        "By the hour or the day"
+      ],
+      [
+        "On your phone",
+        "A prototype by week three",
+        "After hiring and onboarding",
+        "After a longer discovery",
+        "Depends on their calendar"
+      ],
+      [
+        "Who does the work",
+        "Senior people you meet",
+        "One person, with one set of skills",
+        "Often a junior team",
+        "One person"
+      ],
+      [
+        "iOS and Android",
+        "Both, with one system",
+        "If the hire knows both",
+        "Often priced as two",
+        "Often only one of the two"
+      ],
+      [
+        "Store page",
+        "Included",
+        "Usually marketing’s job",
+        "Often an extra service",
+        "Rarely included"
+      ],
+      [
+        "Help with the build",
+        "Build review, or our engineers",
+        "Every day",
+        "A handoff file",
+        "Depends on the person"
+      ],
+      [
+        "Files and rights",
+        "All yours",
+        "All yours",
+        "Check the contract",
+        "Check the contract"
+      ]
+    ]
+  },
+  "cards": {
+    "id": "details",
+    "eyebrow": "What we fix first",
+    "title": "What an app has",
+    "titleGrey": "to get right.",
+    "lede": "An app is more than its screens. These six parts decide whether people stay, so we start with them.",
+    "items": [
+      {
+        "icon": "signpost",
+        "name": "Onboarding",
+        "text": "The first minutes: something useful before sign-up, permissions at the right moment and steps people can skip."
+      },
+      {
+        "icon": "compass",
+        "name": "Navigation",
+        "text": "Tabs, sheets and back gestures that feel at home on iOS and Android, not a website squeezed onto a phone."
+      },
+      {
+        "icon": "repeat",
+        "name": "The core loop",
+        "text": "The action people come back for, one tap from home, with an answer that makes it worth doing again."
+      },
+      {
+        "icon": "cloud",
+        "name": "Every state",
+        "text": "Empty, loading, error and offline screens, designed together with the main path and not after it."
+      },
+      {
+        "icon": "users",
+        "name": "Roles",
+        "text": "Buyers and sellers, coaches and players: each role gets its own path through the same app."
+      },
+      {
+        "icon": "storefront",
+        "name": "The store page",
+        "text": "Pictures that show the app in use, in the order people scroll, so the page earns the download."
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say.",
+    "titleGrey": "In their own words.",
+    "lede": "Reviews from the teams behind our brand and website projects."
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One app project,",
+    "titleGrey": "or a team every month.",
+    "lede": "Start with an audit if your app is already live. Choose a project for a new app or a full redesign, and a monthly plan when you want it built and improved too.",
+    "listLabel": "What's included",
+    "plans": [
+      {
+        "id": "audit",
+        "name": "UX audit",
+        "price": "$1,500",
+        "per": "five to seven days",
+        "text": "What to fix first, and one screen redesigned.",
+        "cta": "Start the audit",
+        "items": [
+          "Every main task, on iOS and Android",
+          "Store reviews and analytics",
+          "Findings ranked by impact",
+          "One screen redesigned in full",
+          "Credited if you continue with us"
+        ]
+      },
+      {
+        "id": "project",
+        "name": "Mobile app design",
+        "from": "From",
+        "price": "$6,500",
+        "per": "six to eight weeks",
+        "text": "A new app or a full redesign, designed for iOS and Android.",
+        "cta": "Plan your app",
+        "featured": true,
+        "items": [
+          "User flows and navigation",
+          "A prototype on your own phone",
+          "Final screens and every state",
+          "Mobile design system",
+          "Store page and build review"
+        ]
+      },
+      {
+        "id": "monthly",
+        "name": "Ongoing app design",
+        "price": "$5,500",
+        "per": "per month",
+        "text": "Your app designed and built, on the Design + Development plan.",
+        "cta": "Talk about monthly work",
+        "items": [
+          "New features for each release",
+          "Tests, fixes and onboarding changes",
+          "Front end built with your team",
+          "Store pictures and system upkeep",
+          "Month to month, pause or stop anytime"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Related services",
+    "title": "What else does your app need?",
+    "lede": "A web version, a launch page or a film for the store. The same team can take it further.",
+    "link": {
+      "href": "intro.html",
+      "label": "Discuss the full scope"
+    },
+    "items": [
+      {
+        "icon": "layout-dashboard",
+        "name": "Product design",
+        "text": "The web app and the admin side, with the same system as your mobile app.",
+        "href": "services/product-design.html"
+      },
+      {
+        "icon": "layout-page",
+        "name": "Website design",
+        "text": "A launch page that shows the app in use and leads people to the store.",
+        "href": "services/website-design.html"
+      },
+      {
+        "icon": "film",
+        "name": "Motion design",
+        "text": "App previews, launch films and small movements inside the app.",
+        "href": "services/motion-design.html"
+      },
+      {
+        "icon": "pen",
+        "name": "Brand identity",
+        "text": "A name, an icon and a look that stand out in a full app store.",
+        "href": "services/brand-identity.html"
+      },
+      {
+        "icon": "code",
+        "name": "Custom development",
+        "text": "Front end, back end and the connections your app depends on.",
+        "href": "services.html#custom-development"
+      },
+      {
+        "icon": "checklist",
+        "name": "UX audit",
+        "text": "A senior review of your live app, with what to fix first.",
+        "href": "services.html#ux-audit"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about app design.",
+    "items": [
+      {
+        "id": "what",
+        "q": "What does mobile app design include?",
+        "a": "<p>User flows, navigation, a prototype you try on your own phone, final screens for iOS and Android with every state, a mobile design system, the app icon, store pictures and a review of the first builds.</p>"
+      },
+      {
+        "id": "platforms",
+        "q": "Do you design iOS and Android separately?",
+        "a": "<p>We design one app with one look, then adapt the parts where the platforms differ, such as navigation, switches, sheets and text sizes. You don’t pay for two designs, and people on both phones feel at home.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does it take to design an app?",
+        "a": "<p>Six to eight weeks for a new app or a full redesign. One flow, such as onboarding, is often faster. The dates are in your written scope before we start.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does mobile app design cost?",
+        "a": "<p>A project starts at $6,500 and an audit of a live app costs $1,500. The price depends on the number of flows and user roles. It is fixed in writing before we start.</p>"
+      },
+      {
+        "id": "build",
+        "q": "Can you build the app too?",
+        "a": "<p>Our engineers can build the front end together with your team, and the Design + Development plan covers that work. If you need a complete app with a new back end, tell us on the first call. We scope it separately and say honestly if another partner fits better.</p>"
+      },
+      {
+        "id": "redesign",
+        "q": "Can you redesign our app without upsetting our users?",
+        "a": "<p>Yes. We keep what people use every day in the place they know, test the new version with real users and suggest the order to release it in. A big change is easier to accept in three small updates.</p>"
+      },
+      {
+        "id": "store",
+        "q": "Do you design the App Store and Google Play pages?",
+        "a": "<p>Yes, the icon, the pictures and the short lines are part of every full project. We size them for both stores and hand over the files, so you can update them for each release.</p>"
+      },
+      {
+        "id": "need",
+        "q": "Do we need an app, or is a website enough?",
+        "a": "<p>If people use you daily, need notifications, the camera or offline access, an app makes sense. If they visit once a month, a fast mobile website is usually cheaper and easier to find. We will tell you which one we would choose.</p>"
+      }
+    ]
+  }
+}

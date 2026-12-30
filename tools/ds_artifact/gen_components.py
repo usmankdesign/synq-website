@@ -10,7 +10,7 @@ def blob(path):
     grp = 'Logos' if name.startswith('synq-') else 'Client logos' if '/logos/' in path else 'Ask AI icons' if '/ai/' in path else 'Imagery'
     return '/_blob/' + B[grp][name][0]
 # the design system stores one file per picture, so previews drop the responsive variants
-def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
+def fix(html): return re.sub(r'(src|href)="(?:/|(?:\.\./)+)?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
 W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read(); PP = open(D + '/pricing.html').read()
@@ -123,6 +123,8 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 **Layouts** `.section-head--split` (heading over 8 columns left, lede over 4 columns right; stacks from 1200px down), `.section-head--between` (heading left, lede or a button right; stacks under 760px), `.section-head--center` (centred, lede up to 52ch).
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
+
+**Link** `link={{ href, label }}` puts the section's own text link ("See all projects") under the lede, 16px below it (`.section-head-text`), in every layout. A text link never stands at the end of a section.
 
 **Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
 
@@ -504,7 +506,7 @@ comp('ValueTabs', 'Content', 640, """
 # Value tabs
 What you get, as six numbered results in one white frame. Each says what usually happens, what you get with us, and shows it in a picture.
 
-**Markup** `<ValueTabs items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `example` is the content of `<ResultVisual>`.
+**Markup** `<ValueTabs visual={WebsiteVisual} items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `visual` is the page's own set of pictures from `src/components/visuals/`, `example` what one picture shows.
 
 **Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
@@ -521,9 +523,21 @@ comp('ResultVisual', 'Content', 560, """
 # Result visual
 The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. Kinds: `scale`, `logo`, `palette`, `rules`, `launch`, `folder` for a brand; `headline`, `answer`, `site`, `editor`, `booking`, `checks` for a website.
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`intro`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
 
-**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown with a few parts of a real product.
+**A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
+
+**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
+
+**On a phone** the mobile pages have no window: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage, a black phone (`src/components/visuals/Phone.astro`) with white cards beside or in front of it.
+
+**Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
+
+**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+
+**Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
+
+**Same in every one** much room around the window, a 48px header, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
 
 **Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
 
@@ -547,6 +561,21 @@ A project with us beside the other ways to get the work done: hiring, a large ag
 **Tokens** `--compare-table-*`.
 """, grab(WD, r'<div class="compare-table".*?</table></div>'), bg='var(--color-surface-inverse)')
 
+comp('DeckSlides', 'Content', 520, """
+# Deck slides
+Three example slides from an investor deck, each on a card with the rule behind it.
+
+**Markup** `<DeckSlides items={[{ kind: 'problem' | 'vision' | 'proof', name, text, alt, slide }]} />`. The slide data: `line` for every kind, `nodes` and `center` for the problem map, `image` for the vision, `bars` and `note` for the proof.
+
+**Slides** 4 by 3, drawn in HTML so their words stay sharp. One line says the point, one picture shows it. The photo carries a dark overlay so the white line can be read.
+
+**Content** every slide is marked "Example". Never show a client's figures here.
+
+**Small screens** up to 1000px a card has the slide beside its text; up to 620px the slide stands on top again.
+
+**Tokens** `--deck-slide-scrim`.
+""", grab(open(D + '/services/pitch-deck-design.html').read(), r'<ul class="deck-slides">.*?</li>\s*</ul>'))
+
 comp('Schedule', 'Content', 760, """
 # Schedule
 A project on a grid of weeks or days, one lane for each kind of work, with a switch between plans that says how long each one takes.
@@ -554,6 +583,8 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
 **Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+
+**Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 
 **Behaviour** (`src/scripts/lib/schedule.ts`) bars grow in once and their stripes keep moving. Hover or focus on a bar opens a card with the details; Escape closes it. With reduced motion nothing moves.
 
@@ -839,6 +870,7 @@ A11Y = {
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
  'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
+ 'DeckSlides': 'A list of three. Each slide is one picture with `role="img"` and a sentence that says what it shows; the name and the rule are real text below it. Nothing takes focus.',
  'ResultVisual': 'One picture for screen readers: `role="img"` with a sentence that says what it shows. Nothing inside takes focus.',
  'CompareTable': 'A real `table` with column and row headers. Its frame is a named region that can take focus, so it scrolls with the keyboard. Our column says its answer in words; the check is decorative.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',

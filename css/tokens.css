@@ -703,7 +703,13 @@
   --visual-mark:var(--color-accent-soft);
   --visual-stage:var(--color-surface-muted);
   --visual-stagger:var(--duration-200);
+  --visual-tone:var(--color-surface-muted);
+  --visual-tone-soft:var(--color-surface-muted);
   --visual-width:var(--size-560);
+  --visual-zoom:.62;
+
+  /* Deck slide */
+  --deck-slide-scrim:var(--color-black-a7);
 
   /* Auto tabs */
   --auto-tabs-hold:var(--motion-loop-drift);

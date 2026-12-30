@@ -1,0 +1,882 @@
+{
+  "updated": "2026-12-30",
+  "note": "Built 2026-12-30 on the shared service page. Subjects follow other studios' service pages (Usman, 2026-12-30: study DesignMe, Goodspeed and other competitors, then do better); the words and pictures are our own. Facts about clients come from src/data/case-studies.json. The launch video price comes from pricing.json (not confirmed by Usman yet). Also not confirmed: short animations from $1,500 in one to two weeks; Design at $3,000 a month.",
+  "seo": {
+    "slug": "motion-design",
+    "name": "Motion design",
+    "serviceType": "Motion design and launch videos",
+    "title": "Motion design and launch videos for startups | Synq",
+    "description": "Launch videos, product animations and website motion that explain what your product does. See the plan and the price: launch videos from $4,500.",
+    "ogTitle": "Motion design and launch videos for startups | Synq",
+    "ogDescription": "From the script to the final cut, made with your real product. See the plan week by week, the price and the work.",
+    "offers": [
+      {
+        "name": "Short animation",
+        "minPrice": 1500
+      },
+      {
+        "name": "Product launch video",
+        "minPrice": 4500
+      },
+      {
+        "name": "Design",
+        "monthly": 3000
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Motion design",
+    "title": [
+      "Motion design that explains",
+      "your product in a minute."
+    ],
+    "lede": "Launch videos, product animations and website motion, made with your real product. A launch video takes two to four weeks, from $4,500."
+  },
+  "work": {
+    "eyebrow": "Recent motion work",
+    "title": "Brands that were",
+    "titleGrey": "designed to move.",
+    "lede": "Story ads, animated brand systems and product scenes, with the results each company reported.",
+    "projects": [
+      {
+        "name": "Workwize",
+        "image": "img/workwize-stories.webp"
+      },
+      {
+        "name": "AI Penguin",
+        "image": "img/ai-penguin-stories.webp"
+      },
+      {
+        "name": "Aliando",
+        "image": "img/aliando-story.webp"
+      }
+    ],
+    "link": {
+      "href": "projects.html",
+      "label": "See all projects"
+    }
+  },
+  "schedule": {
+    "eyebrow": "Our process",
+    "title": "How your video",
+    "titleGrey": "gets made.",
+    "lede": "A launch video in two to four weeks, or a short animation in one or two. Colored rows are our work, the gray one is yours.",
+    "hint": "Choose any step to see what happens there.",
+    "keep": "What you keep",
+    "note": "A typical plan. The dates for your project are in your written scope.",
+    "plans": [
+      {
+        "id": "video",
+        "name": "Launch video",
+        "time": "2 to 4 weeks",
+        "summary": "One to two minutes, with sound",
+        "unit": "Week",
+        "count": 4,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Facts, files and sign-off",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.05,
+                "end": 0.5,
+                "row": 1,
+                "text": "One call on the product, the launch date and the one thing people should remember.",
+                "keep": [
+                  "Written scope",
+                  "Dates"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Screens and files",
+                "icon": "folder",
+                "start": 0.2,
+                "end": 0.95,
+                "row": 2,
+                "text": "A demo account, your logo and your brand files.",
+                "keep": [
+                  "File list"
+                ]
+              },
+              {
+                "name": "Script OK",
+                "icon": "checks",
+                "start": 0.98,
+                "end": 1.5,
+                "row": 1,
+                "text": "You approve the words before anyone draws a frame.",
+                "keep": [
+                  "Approved script"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Look OK",
+                "icon": "checks",
+                "start": 2,
+                "end": 2.5,
+                "row": 1,
+                "text": "You see every scene as a still picture and approve it before it moves.",
+                "keep": [
+                  "Approved look"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Notes on the cut",
+                "icon": "pencil",
+                "start": 2.75,
+                "end": 3.45,
+                "row": 2,
+                "text": "You comment on the first full version, with the exact second next to each note.",
+                "keep": [
+                  "One list of changes"
+                ]
+              },
+              {
+                "name": "Launch",
+                "icon": "rocket-launch",
+                "start": 3.55,
+                "end": 3.97,
+                "row": 1,
+                "text": "The film, the short cuts and the source files are yours.",
+                "keep": [
+                  "Final film",
+                  "Short cuts",
+                  "Source files"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Story",
+            "text": "Script, scenes, words",
+            "icon": "story",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "Script",
+                "icon": "article",
+                "start": 0.4,
+                "end": 1.1,
+                "row": 1,
+                "text": "What the voice or the text says, second by second.",
+                "keep": [
+                  "Script",
+                  "On-screen words"
+                ]
+              },
+              {
+                "name": "Storyboard",
+                "icon": "film",
+                "start": 1,
+                "end": 1.75,
+                "row": 2,
+                "text": "Every scene in order, as a quick drawing with a note on what moves.",
+                "keep": [
+                  "Storyboard"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Design",
+            "text": "Frames and product scenes",
+            "icon": "palette",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Style frames",
+                "icon": "swatches",
+                "start": 1.3,
+                "end": 2.1,
+                "row": 1,
+                "text": "Two or three finished frames that set the color, the type and the light.",
+                "keep": [
+                  "Style frames"
+                ],
+                "image": {
+                  "src": "img/ai-penguin-stories.webp",
+                  "caption": "Story ads, AI Penguin"
+                }
+              },
+              {
+                "name": "Product scenes",
+                "icon": "layout-dashboard",
+                "start": 1.7,
+                "end": 2.6,
+                "row": 2,
+                "text": "Your real screens, simplified until one glance is enough.",
+                "keep": [
+                  "Product scenes"
+                ],
+                "image": {
+                  "src": "img/workwize-ui-scenes.webp",
+                  "caption": "Product scenes, Workwize"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Motion",
+            "text": "Animation, sound, cuts",
+            "icon": "film",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Animation",
+                "icon": "play-circle",
+                "start": 2.1,
+                "end": 3.35,
+                "row": 1,
+                "text": "Scenes, camera and transitions, made to explain before they impress.",
+                "keep": [
+                  "First full version"
+                ]
+              },
+              {
+                "name": "Sound",
+                "icon": "megaphone",
+                "start": 2.8,
+                "end": 3.5,
+                "row": 2,
+                "text": "Licensed music and sound effects that support the story.",
+                "keep": [
+                  "Sound mix",
+                  "Music license"
+                ]
+              },
+              {
+                "name": "Cuts for channels",
+                "icon": "devices",
+                "start": 3.4,
+                "end": 3.97,
+                "row": 1,
+                "text": "Shorter versions, sized for your site, LinkedIn, X and stories.",
+                "keep": [
+                  "Cuts in three shapes",
+                  "Subtitles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "short",
+        "name": "Animation",
+        "time": "1 to 2 weeks",
+        "summary": "One feature or one page",
+        "unit": "Day",
+        "count": 10,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Files and sign-off",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.08,
+                "end": 1.2,
+                "row": 1,
+                "text": "One call on what the animation has to show and where it will play.",
+                "keep": [
+                  "Written scope"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Files",
+                "icon": "folder",
+                "start": 0.6,
+                "end": 2,
+                "row": 2,
+                "text": "The screens, the logo and access to the page.",
+                "keep": [
+                  "File list"
+                ]
+              },
+              {
+                "name": "Look OK",
+                "icon": "checks",
+                "start": 4,
+                "end": 5.3,
+                "row": 1,
+                "text": "You approve the still pictures before they move.",
+                "keep": [
+                  "Approved look"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Last notes",
+                "icon": "pencil",
+                "start": 7,
+                "end": 8.4,
+                "row": 2,
+                "text": "Your comments on the moving version, in one list.",
+                "keep": [
+                  "One list of changes"
+                ]
+              },
+              {
+                "name": "Live",
+                "icon": "rocket-launch",
+                "start": 9,
+                "end": 9.94,
+                "row": 1,
+                "text": "The animation is on your page or ready to post.",
+                "keep": [
+                  "Final files",
+                  "Source files"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Story",
+            "text": "One idea, a few seconds",
+            "icon": "story",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "Idea",
+                "icon": "lightbulb",
+                "start": 0.8,
+                "end": 2.2,
+                "row": 1,
+                "text": "The one thing people should understand, in a single sentence.",
+                "keep": [
+                  "One-line idea"
+                ]
+              },
+              {
+                "name": "Scenes",
+                "icon": "film",
+                "start": 1.9,
+                "end": 3.4,
+                "row": 2,
+                "text": "The first, the middle and the last picture.",
+                "keep": [
+                  "Small storyboard"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Design",
+            "text": "The still pictures",
+            "icon": "palette",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Frames",
+                "icon": "swatches",
+                "start": 2.6,
+                "end": 4.9,
+                "row": 1,
+                "text": "Each step as a finished picture, on your brand.",
+                "keep": [
+                  "Final frames"
+                ],
+                "image": {
+                  "src": "img/workwize-product-story.webp",
+                  "caption": "Product story, Workwize"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Motion",
+            "text": "Movement and files",
+            "icon": "film",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Animation",
+                "icon": "play-circle",
+                "start": 4.8,
+                "end": 7.9,
+                "row": 1,
+                "text": "Timing, movement and a clean loop.",
+                "keep": [
+                  "Animation"
+                ]
+              },
+              {
+                "name": "Light files",
+                "icon": "gauge",
+                "start": 7.6,
+                "end": 9.3,
+                "row": 2,
+                "text": "The smallest file that looks right, with a still version for people who turn motion off.",
+                "keep": [
+                  "Files for web and social",
+                  "Still version"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Four steps from",
+    "titleGrey": "one idea to launch day.",
+    "lede": "You approve the words, then the look, then the movement. Nothing expensive is made before you agree.",
+    "label": "Steps of a motion project",
+    "keep": "What you keep",
+    "steps": [
+      {
+        "id": "story",
+        "when": "Week 1",
+        "name": "Story",
+        "icon": "article",
+        "text": "We find the one thing a viewer should remember and write the script around it. You approve every word before we draw, because words are the cheapest thing to change.",
+        "keep": [
+          "Main message",
+          "Script",
+          "On-screen words",
+          "Storyboard"
+        ],
+        "image": {
+          "src": "img/workwize-product-story.webp",
+          "alt": "A person at a desk with a product card reading New Hire Synced",
+          "caption": "A product story in one picture, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "look",
+        "when": "Week 2",
+        "name": "Look",
+        "icon": "swatches",
+        "text": "A few finished frames show the color, the type and your product up close. You see the whole film as still pictures before anything starts to move.",
+        "keep": [
+          "Style frames",
+          "Product scenes",
+          "Type and color",
+          "Every scene as a still"
+        ],
+        "image": {
+          "src": "img/aliando-story.webp",
+          "alt": "An Aliando story ad on a phone, in front of the ring from the logo",
+          "caption": "Story ad, Aliando"
+        },
+        "link": {
+          "href": "projects/aliando.html",
+          "label": "See the Aliando case study"
+        }
+      },
+      {
+        "id": "move",
+        "when": "Week 2 to 3",
+        "name": "Movement",
+        "icon": "play-circle",
+        "text": "We animate the scenes, the camera and the small details, then add music and sound. You leave notes on the exact second, and we go through two rounds together.",
+        "keep": [
+          "First full version",
+          "Music and sound",
+          "Two rounds of notes",
+          "Subtitles"
+        ],
+        "image": {
+          "src": "img/ai-penguin-app.webp",
+          "alt": "AI Penguin symbol and wordmark in white on a purple phone screen",
+          "caption": "Opening screen, AI Penguin"
+        },
+        "link": {
+          "href": "projects/ai-penguin.html",
+          "label": "See the AI Penguin case study"
+        }
+      },
+      {
+        "id": "launch",
+        "when": "Week 3 to 4",
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "text": "You get the full film and shorter cuts for every place it will play, in files that load fast. The source files are yours, so the next video starts from this one.",
+        "keep": [
+          "Final film",
+          "Cuts for each channel",
+          "Light web files",
+          "Source files"
+        ],
+        "image": {
+          "src": "img/workwize-stories.webp",
+          "alt": "Three Workwize story ads on phones: a person, the logo and a chart",
+          "caption": "Story ads, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "Motion that helps",
+    "titleGrey": "people understand.",
+    "lede": "Six results from every motion project. Choose one to see what usually happens and what you get with us.",
+    "label": "What you get from a motion project",
+    "usual": "What usually happens",
+    "ours": "What you get with us",
+    "items": [
+      {
+        "id": "minute",
+        "name": "Understood in a minute",
+        "topic": "Launch video",
+        "usual": "The film opens with a slow logo and big words about the future. After thirty seconds nobody can say what the product does.",
+        "ours": "The problem comes first, then your product solves it on screen. A viewer who leaves early still knows what you do and who it is for.",
+        "points": [
+          "Your product in the first seconds",
+          "Works without sound",
+          "One clear next step"
+        ],
+        "example": {"kind": "player", "title": "Launch film", "alt": "A video player with an animated product film: a laptop order on a blue ground. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step", "time": ["0:14", "1:00"], "parts": [["Problem", "0:00", 18, "wait", "orange"], ["Product", "0:11", 46, "laptop", "blue"], ["Proof", "0:38", 20, "growth", "pink"], ["Next step", "0:50", 16, "cursor", "yellow"]], "done": "Clear in 60 seconds", "app": "film", "tool": ["60 s", "blue"], "still": ["laptop", "Laptop 14", "Ordered in two minutes"]}
+      },
+      {
+        "id": "approve",
+        "name": "Approved before it moves",
+        "topic": "Storyboard",
+        "usual": "You see the video for the first time when it is finished. One wrong sentence at the start means days of new animation.",
+        "ours": "You approve the script, then every scene as a still. Changes happen while they take minutes, so the animation is only made once.",
+        "points": [
+          "Script first, then pictures",
+          "Notes in one place"
+        ],
+        "example": {"kind": "board", "title": "Storyboard", "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line", "scenes": [["Empty desk", "0:00", "wait", "orange"], ["Order", "0:08", "cart", "blue"], ["Packed", "0:18", "orders", "pink"], ["On the way", "0:28", "truck", "blue"], ["First day", "0:40", "laptop", "orange"], ["Your logo", "0:54", "sparkle", "yellow"]], "note": ["Scene 4", "Can this line be shorter?"], "done": "No surprises at the end", "app": "board", "tool": ["5 of 6 approved", "yellow"]}
+      },
+      {
+        "id": "rhythm",
+        "name": "One way of moving",
+        "topic": "Motion system",
+        "usual": "The website slides, the product bounces and the ads flash. Each piece looks fine alone, but together they feel like three brands.",
+        "ours": "We set how your brand enters, moves and leaves, with exact timings. Designers and developers use the same numbers, so everything feels related.",
+        "points": [
+          "Timings and curves written down",
+          "Ready to use in code"
+        ],
+        "example": {"kind": "curve", "title": "Motion rules", "alt": "An easing editor. The curve starts fast and lands softly, a card shows the movement below it, and three timings are set: enter 240, move 320 and leave 160 milliseconds", "axes": ["Progress", "Time"], "label": "Fast start, soft landing", "rules": [["Enter", 240, "blue"], ["Move", 320, "orange"], ["Leave", 160, "pink"]], "token": ["--ease-out", "cubic-bezier(.17, .9, .58, 1)"], "done": "One rhythm everywhere", "app": "curve", "tool": ["Shared", "blue"]}
+      },
+      {
+        "id": "guide",
+        "name": "Movement with a job",
+        "topic": "Product and website",
+        "usual": "Things fade in on every scroll because a template does it. It looks busy, slows people down and explains nothing.",
+        "ours": "Every movement answers a question: what changed, where did it go, what comes next. If it answers nothing, we take it out.",
+        "points": [
+          "Shows cause and effect",
+          "Never makes people wait"
+        ],
+        "example": {"kind": "timeline", "title": "Add to order", "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part, in its own color, starts a little after the one before, over 0.6 seconds in all", "card": ["headphones", "Headphones", "$180", "Add to order"], "layers": [["Card", "layout", 0, 46, "blue"], ["Picture", "image", 14, 60, "orange"], ["Price", "title", 34, 74, "pink"], ["Button", "cursor", 52, 92, "yellow"]], "marks": ["0 s", "0.2", "0.4", "0.6 s"], "done": "Over in 0.6 seconds", "app": "layers", "tool": ["0.6 s"]}
+      },
+      {
+        "id": "sizes",
+        "name": "The right cut everywhere",
+        "topic": "Channels",
+        "usual": "One wide video is posted everywhere. On a phone the text is too small to read, and the first seconds are a logo.",
+        "ours": "We plan the short cuts from the start. Each one has its own shape, its own first second and text you can read on a phone.",
+        "points": [
+          "Website, LinkedIn, X, stories",
+          "Subtitles included"
+        ],
+        "example": {"kind": "formats", "title": "Cuts for each channel", "alt": "The same film cut for three places: a wide player on the website, a square post in a feed and a tall story with its progress bars", "name": "You", "line": "Ready on day one.", "cuts": [["wide", "Website", "60 s", "blue"], ["square", "Feed", "30 s", "orange"], ["tall", "Story", "15 s", "pink"]], "done": "One film, three cuts", "app": "devices", "tool": ["3 cuts", "blue"], "still": ["laptop"]}
+      },
+      {
+        "id": "light",
+        "name": "Light and considerate",
+        "topic": "Speed and access",
+        "usual": "The new hero video looks great in the studio. On a phone it takes seconds to load, and some visitors get dizzy.",
+        "ours": "We choose the smallest format that does the job and test it on a normal phone. People who turn motion off get a still picture that says the same.",
+        "points": [
+          "Loads only when seen",
+          "A still version for everyone",
+          "Pause where it loops"
+        ],
+        "example": {"kind": "export", "title": "Files for the website", "alt": "A table with three animation files, their types and small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture", "rows": [["Hero film", "WebM", "640 KB", "film", "blue"], ["Icon set", "Lottie", "18 KB", "sparkle", "orange"], ["Button", "CSS", "1 KB", "cursor", "pink"]], "sum": ["659 KB of 1 MB", 66], "switch": ["Reduced motion", "Shows a still picture"], "done": "Fast on any phone", "app": "export", "tool": ["Ready", "yellow"], "cols": ["File", "Type", "Size"]}
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "title": "Four ways to get",
+    "titleGrey": "your video made.",
+    "lede": "Hiring, a video agency and a freelancer can all work. This is how they usually differ from a project with us.",
+    "label": "Ways to get a video made, compared",
+    "heads": [
+      "In-house hire",
+      "Agency",
+      "Freelancer"
+    ],
+    "rows": [
+      [
+        "Price",
+        "From $4,500, fixed in writing",
+        "A salary, every month",
+        "A quote after a long pitch",
+        "By the hour or the day"
+      ],
+      [
+        "Time",
+        "Two to four weeks",
+        "After hiring and onboarding",
+        "Often several months",
+        "Depends on their calendar"
+      ],
+      [
+        "Script",
+        "Written by us, approved by you",
+        "If the hire can write",
+        "Often an extra service",
+        "You bring your own"
+      ],
+      [
+        "Your product on screen",
+        "Redrawn from the real screens",
+        "Depends on their skills",
+        "Often general pictures",
+        "Depends on the person"
+      ],
+      [
+        "Website and product motion",
+        "The same team builds it in",
+        "Needs a developer too",
+        "Usually video only",
+        "Rarely included"
+      ],
+      [
+        "Cuts for each channel",
+        "Planned from the start",
+        "When there is time",
+        "Priced one by one",
+        "Often extra"
+      ],
+      [
+        "Source files and rights",
+        "All yours",
+        "All yours",
+        "Check the contract",
+        "Check the contract"
+      ]
+    ]
+  },
+  "cards": {
+    "id": "formats",
+    "eyebrow": "How we ship motion",
+    "title": "The lightest format",
+    "titleGrey": "for every place it plays.",
+    "lede": "A beautiful animation can still slow a page down or make someone dizzy. We choose the format for each place and keep the files small.",
+    "items": [
+      {
+        "icon": "sparkle",
+        "name": "Lottie for small moments",
+        "text": "Icons, illustrations and product details as tiny vector files that stay sharp at every size."
+      },
+      {
+        "icon": "cursor",
+        "name": "Rive when it reacts",
+        "text": "One file that answers a hover, a tap or live data, and works the same on web and mobile."
+      },
+      {
+        "icon": "video",
+        "name": "Video for film and 3D",
+        "text": "Launch films and 3D scenes as MP4 or WebM, with a still picture first, loaded only when seen."
+      },
+      {
+        "icon": "code",
+        "name": "CSS for simple loops",
+        "text": "A hover or a small loop rarely needs a file. A few lines of code are lighter and easier to change."
+      },
+      {
+        "icon": "accessibility",
+        "name": "Reduced motion respected",
+        "text": "A still picture for people who turn motion off, and a pause button on anything that keeps looping."
+      },
+      {
+        "icon": "gauge",
+        "name": "Light on page speed",
+        "text": "We test every file on an ordinary phone, not only on a fast laptop, so your page stays quick."
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say.",
+    "titleGrey": "In their own words.",
+    "lede": "Reviews from the teams behind our brand and website projects."
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One launch video,",
+    "titleGrey": "or motion every month.",
+    "lede": "A single project for a launch or a page. A monthly plan when there is something new to show all the time.",
+    "listLabel": "What's included",
+    "plans": [
+      {
+        "id": "short",
+        "name": "Short animation",
+        "from": "From",
+        "price": "$1,500",
+        "per": "one to two weeks",
+        "text": "One feature, one page or one logo, brought to life.",
+        "cta": "Plan an animation",
+        "items": [
+          "One idea, up to 20 seconds",
+          "Final frames on your brand",
+          "Files for web and social",
+          "A still version for reduced motion",
+          "Source files included"
+        ]
+      },
+      {
+        "id": "video",
+        "name": "Product launch video",
+        "from": "From",
+        "price": "$4,500",
+        "per": "two to four weeks",
+        "text": "The one to two minute story for a launch, a rebrand or a raise.",
+        "cta": "Plan a launch video",
+        "featured": true,
+        "items": [
+          "Script and on-screen words",
+          "Storyboard and style frames",
+          "Animation, music and sound",
+          "Cuts for your site, LinkedIn and X",
+          "Two rounds of notes at each stage"
+        ]
+      },
+      {
+        "id": "monthly",
+        "name": "Design",
+        "price": "$3,000",
+        "per": "per month",
+        "text": "Your senior design team every month, for motion and more.",
+        "cta": "Talk about monthly work",
+        "items": [
+          "One request at a time, in any order",
+          "Product, website, brand and decks",
+          "Updates every 24 to 48 hours",
+          "One lead and a shared Slack channel",
+          "Month to month, pause or stop anytime"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Related services",
+    "title": "Where will the video live?",
+    "lede": "A launch works better when the page, the product and the film tell one story. The same team can make all three.",
+    "link": {
+      "href": "intro.html",
+      "label": "Discuss the full scope"
+    },
+    "items": [
+      {
+        "icon": "layout-page",
+        "name": "Website design",
+        "text": "A page built around the film, with one clear next step.",
+        "href": "services/website-design.html"
+      },
+      {
+        "icon": "pen",
+        "name": "Brand identity",
+        "text": "A clear look for the motion to start from, or a refresh of the one you have.",
+        "href": "services/brand-identity.html"
+      },
+      {
+        "icon": "layout-dashboard",
+        "name": "Product design",
+        "text": "Better screens first, then a film that shows them.",
+        "href": "services/product-design.html"
+      },
+      {
+        "icon": "slides",
+        "name": "Pitch deck design",
+        "text": "The same story as slides, for investors and sales.",
+        "href": "services/pitch-deck-design.html"
+      },
+      {
+        "icon": "framer",
+        "name": "Framer development",
+        "text": "Fast pages with movement your marketing team can edit.",
+        "href": "services.html#framer-development"
+      },
+      {
+        "icon": "phone",
+        "name": "Mobile app design",
+        "text": "App screens and the previews that sell them in the store.",
+        "href": "services/mobile-app-design.html"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about motion.",
+    "items": [
+      {
+        "id": "kinds",
+        "q": "What kinds of motion design do you make?",
+        "a": "<p>Launch videos, product animations, website and app motion, social clips and animated logos. Most projects start with one film or one page and grow from there.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does a launch video take?",
+        "a": "<p>Two to four weeks from kickoff to the final cut. A short animation takes one to two weeks. If your launch date is fixed, tell us on the first call and we plan backward from it.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does it cost?",
+        "a": "<p>A launch video starts at $4,500 and a short animation at $1,500. The price depends on the length, the number of scenes and whether you need 3D. It is fixed in writing before we start.</p>"
+      },
+      {
+        "id": "script",
+        "q": "Who writes the script?",
+        "a": "<p>We do, after a call with you. You approve the words before we design anything. If you already have a script, we tighten it and check that it works on screen.</p>"
+      },
+      {
+        "id": "screens",
+        "q": "Can you use our real product screens?",
+        "a": "<p>Yes, and we recommend it. We redraw the screens in a simpler form, so one glance is enough. If the product still changes, the source files make it easy to update a scene later.</p>"
+      },
+      {
+        "id": "rounds",
+        "q": "How many rounds of changes do we get?",
+        "a": "<p>Two at each stage: the script, the look and the cut. Because you approve each stage before the next one starts, large changes at the end are rare.</p>"
+      },
+      {
+        "id": "speed",
+        "q": "Will animation slow down our website?",
+        "a": "<p>Not if the format is right. A small movement is often a few lines of CSS, icons can be tiny vector files, and film loads only when someone reaches it. We test on a normal phone before it goes live.</p>"
+      },
+      {
+        "id": "voice",
+        "q": "Do you include music and a voice?",
+        "a": "<p>Music and sound effects with a license are included in a launch video. A voice actor is optional and quoted on its own. Many launch films work better with text on screen, because people watch them without sound.</p>"
+      },
+      {
+        "id": "fit",
+        "q": "When is a video the wrong choice?",
+        "a": "<p>When the page around it is unclear. If visitors can’t tell what you do from the headline, fix that first. It is faster and cheaper, and the video will work better afterward.</p>"
+      }
+    ]
+  }
+}

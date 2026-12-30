@@ -2,15 +2,13 @@
 // Client logo strip with the marquee. See design-system/components/trust-strip.md.
 // Each half of the track holds the list twice, so it is always wider than the page and the loop has no gap.
 // Only the first list is read by screen readers.
-const clients: { name: string; logo?: string; width?: number; height?: number }[] = [
+const clients: { name: string; logo: string; width: number; height: number }[] = [
   { name: 'Workwize', logo: 'workwize', width: 196, height: 30 },
   { name: 'Compound Real Estate Bonds', logo: 'compound', width: 393, height: 97 },
   { name: 'AI Penguin', logo: 'aipenguin', width: 883, height: 180 },
   { name: 'Aliando', logo: 'aliando', width: 380, height: 68 },
-  { name: 'DBtune' },
-  { name: 'Artisting' },
   { name: '89transfers', logo: '89transfers', width: 207, height: 48 },
 ];
 const items = Array.from({ length: 4 }, (_, n) => clients.map(c => ({ ...c, copy: n > 0 }))).flat();
 ---
-<div class="trust"><p class="trust-label" style="margin:0"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>{items.map(c => <li aria-hidden={c.copy ? 'true' : undefined}>{c.logo ? <img class="trust-logo" src={`img/logos/${c.logo}.svg`} alt={c.copy ? '' : c.name} width={c.width} height={c.height} loading="lazy"> : <span class="trust-wordmark">{c.name}</span>}</li>)}</ul></div></div>
+<div class="trust"><p class="trust-label" style="margin:0"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>{items.map(c => <li aria-hidden={c.copy ? 'true' : undefined}><img class="trust-logo" src={`img/logos/${c.logo}.svg`} alt={c.copy ? '' : c.name} width={c.width} height={c.height} loading="lazy"></li>)}</ul></div></div>

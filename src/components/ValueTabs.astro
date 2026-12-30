@@ -4,12 +4,13 @@
 import Icon from './Icon.astro';
 import TabScripts from './TabScripts.astro';
 import CheckMark from './CheckMark.astro';
-import ResultVisual, { type Example } from './ResultVisual.astro';
+import type { Example } from './ResultVisual.astro';
 import '../../css/components/auto-tabs.css';
 import '../../css/components/value-tabs.css';
 interface Value { id: string; name: string; topic: string; usual: string; ours: string; points: string[]; example: Example }
-interface Props { items: Value[]; label: string; usualLabel: string; oursLabel: string }
-const { items, label, usualLabel, oursLabel } = Astro.props;
+// visual: the page's own pictures, from src/components/visuals/.
+interface Props { visual: (props: { example: Example }) => any; items: Value[]; label: string; usualLabel: string; oursLabel: string }
+const { visual: Visual, items, label, usualLabel, oursLabel } = Astro.props;
 ---
 <div class="value-tabs" data-auto-tabs>
 <div class="value-tabs-list" role="tablist" aria-label={label} aria-orientation="vertical">{items.map((x, i) => <button class="value-tab" type="button" role="tab" id={`value-tab-${x.id}`} aria-controls={`value-${x.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}><span class="value-tab-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="value-tab-name">{x.name}<small>{x.topic}</small></span><span class="value-tab-line" aria-hidden="true"><i data-progress></i></span></button>)}</div>
@@ -20,7 +21,7 @@ const { items, label, usualLabel, oursLabel } = Astro.props;
 <div class="value-panel-ours"><p class="tag tag--sm tag--accent">{oursLabel}</p><p>{x.ours}</p></div>
 <ul>{x.points.map(p => <li><CheckMark />{p}</li>)}</ul>
 </div>
-<div class="value-panel-media"><ResultVisual example={x.example} /></div>
+<div class="value-panel-media"><Visual example={x.example} /></div>
 </div>)}</div>
 <button class="auto-tabs-pause" type="button" aria-label="Pause the results" data-pause><Icon name="pause" /><Icon name="play-solid" /></button>
 </div>

@@ -1,0 +1,85 @@
+/* Pictures of the pitch deck page: a deck in its tool, a slide before and after, a chart, a message, one look, a template. The window and its parts: visual.css. */
+@layer components {
+/* A slide: 16 to 9, with a headline, sometimes over a photo */
+.visual-slide{position:relative;display:grid;align-content:end;box-sizing:border-box;width:100%;aspect-ratio:16/9;padding:var(--space-16);overflow:hidden;border-radius:var(--radius-8);background:var(--visual-bg);box-shadow:var(--ring-control)}
+.visual-slide:is(.is-blue,.is-orange,.is-pink){align-content:space-between;background:var(--visual-tone-soft)}
+.visual-slide .visual-tile{background:var(--visual-bg)}
+.visual-slide .visual-card{justify-self:end;padding-right:var(--space-16)}
+.visual .visual-slide .visual-card .visual-tile{background:var(--color-accent)}
+.visual-slide .visual-line{position:relative;z-index:1;max-width:var(--size-240-360);text-wrap:balance}
+.visual-page-number{position:absolute;z-index:1;right:var(--space-12);bottom:var(--space-8)}
+/* The deck in its tool: small slides, the open one, a note */
+.visual .visual-deck{display:grid;grid-template-columns:var(--size-120) minmax(0,1fr)}
+.visual .visual-sorter{display:grid;align-content:start;gap:var(--space-8);padding:var(--space-12);border-right:var(--border-width-thin) solid var(--visual-edge)}
+.visual-sorter li{position:relative;display:flex;align-items:center;gap:var(--space-8);color:var(--color-text-secondary)}
+.visual-sorter .is-on{color:var(--color-text-primary)}
+.visual-mini{position:relative;display:flex;align-items:end;justify-content:center;gap:var(--space-4);flex:1;aspect-ratio:16/9;box-sizing:border-box;overflow:hidden;border-radius:var(--radius-4);background:var(--visual-bg);box-shadow:var(--ring-control)}
+.visual-mini:is(.is-blue,.is-orange,.is-pink){background:var(--visual-tone-soft)}
+.visual-mini:has(svg){align-items:center}
+.is-on>.visual-mini{box-shadow:0 0 0 var(--space-2) var(--color-surface-inverse)}
+.visual .visual-days{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-4)}
+.visual-days i{height:var(--size-32);border-radius:var(--radius-4);background:var(--visual-bg)}
+.visual-days i:last-child{background:var(--color-accent)}
+.visual-mini i{width:var(--size-8);background:var(--color-accent)}
+.visual-mini.is-ask{align-items:center;background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-note{padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--visual-edge)}
+/* One slide, twice */
+.visual-versions{display:grid}
+.visual-versions>div{display:grid;gap:var(--space-8);width:66%}
+.visual-versions>div+div{position:relative;width:78%;margin:calc(-1*var(--space-32)) 0 0 auto}
+.visual-versions>div+div>.visual-pill{position:absolute;z-index:1;top:var(--space-12);left:var(--space-12)}
+.visual-versions>div+div>.visual-slide{box-shadow:var(--ring-control),var(--elevation-overlay)}
+.visual-slide.is-old{align-content:start;grid-template-columns:minmax(0,1fr) auto;aspect-ratio:16/10}
+.visual-slide.is-old>strong{grid-column:1/-1;margin-bottom:var(--space-4)}
+.visual .visual-slide.is-old li:before{content:"\2022";margin-right:var(--space-8)}
+.visual .visual-slide.is-old svg{width:var(--size-56);height:var(--size-56)}
+.visual-slide.is-old path{fill:var(--color-surface-placeholder)}
+.visual-slide.is-old path+path{fill:var(--color-surface-muted-strong)}
+.visual-slide.is-old path+path+path{fill:var(--color-text-tertiary)}
+/* A chart with its point written down */
+.visual-plot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-4) var(--space-12)}
+.visual .visual-scale{display:flex;flex-direction:column;justify-content:space-between;margin-block:calc(-1*var(--space-8));text-align:end}
+.visual-chart{position:relative}
+.visual .visual-chart svg{display:block;width:100%;height:var(--size-160-200);overflow:visible;fill:none}
+.visual-chart path{vector-effect:non-scaling-stroke}
+.visual-chart path:nth-child(1){stroke:var(--visual-edge)}
+.visual-chart path:nth-child(2){fill:var(--color-accent-blue-soft)}
+.visual-chart path:nth-child(3){stroke:var(--color-surface-inverse);stroke-width:2}
+.visual-chart i{position:absolute;width:var(--size-12);height:var(--size-12);box-sizing:border-box;border:var(--border-width-thick) solid var(--color-surface-inverse);border-radius:var(--radius-round);background:var(--color-accent);translate:-50% -50%}
+.visual .visual-chart p{position:absolute;top:80%;left:33.5%;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse);white-space:nowrap;translate:-50% calc(-100% - var(--space-32))}
+.visual .visual-chart p:after{content:"";position:absolute;top:100%;left:50%;height:var(--space-24);border-left:var(--border-width-thin) solid var(--color-surface-inverse)}
+.visual-plot>strong{margin-top:var(--space-4)}
+.visual .visual-axis{display:flex;grid-column:2;justify-content:space-between}
+.visual-foot{padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--visual-edge)}
+/* A forwarded message with the deck in it */
+.visual-file{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
+.visual-file .visual-row{padding:var(--space-8) var(--space-12)}
+.visual-covers{display:grid;grid-template-columns:3fr 1fr;gap:var(--space-2)}
+.visual-covers .visual-slide{border-radius:0;aspect-ratio:auto;min-height:var(--size-120-160)}
+.visual-covers>div:last-child{display:grid;gap:var(--space-2)}
+.visual-covers .visual-still{height:100%;aspect-ratio:auto;border-radius:0}
+.visual .visual-file+.visual-buttons{margin-top:0}
+/* One look in five places */
+.visual .visual-family{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8)}
+.visual-family li{position:relative}
+.visual-family li:first-child{grid-column:span 2}
+.visual-family li:last-child{grid-column:span 3}
+.visual-family img{width:100%;height:var(--size-160-200);object-fit:cover;border-radius:var(--radius-8)}
+.visual-family .visual-pill{position:absolute;bottom:var(--space-8);left:var(--space-8);background:var(--visual-bg)}
+/* A template: the slide, its numbers, its layouts */
+.visual-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-16)}
+.visual-edit .visual-slide{align-content:space-between}
+.visual-edit strong.is-edited{justify-self:start;padding:var(--space-4) var(--space-8);margin:calc(-1*var(--space-4)) calc(-1*var(--space-8));box-shadow:0 0 0 var(--border-width-thick) var(--color-surface-inverse)}
+.visual .visual-columns{display:flex;align-items:end;gap:var(--space-12);height:58%;position:absolute;right:var(--space-16);bottom:var(--space-12);left:var(--space-16)}
+.visual-columns li{flex:1;border-radius:var(--radius-4) var(--radius-4) 0 0;background:var(--color-accent-blue)}
+.visual-columns li:last-child{background:var(--color-accent)}
+.visual-table{align-self:start;overflow:hidden;border-radius:var(--radius-badge);box-shadow:var(--ring-control)}
+.visual-table li{display:grid;grid-template-columns:var(--size-40) var(--size-48);align-items:center;min-height:var(--size-32);text-align:center}
+.visual-table li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-table span{background:var(--color-surface-muted);line-height:var(--size-32);color:var(--color-text-secondary)}
+.visual-table b{line-height:var(--size-32)}
+.visual-table li:last-child b{background:var(--visual-mark);box-shadow:inset 0 0 0 var(--border-width-thick) var(--color-surface-inverse)}
+.visual .visual-layouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-12);text-align:center}
+.visual-layouts li{display:grid;gap:var(--space-4)}
+@media (max-width:480px){.visual .visual-deck{grid-template-columns:var(--grid-cols-1)}.visual .visual-sorter,.visual-versions .visual-card{display:none}.visual .visual-versions .visual-slide:not(.is-old){align-content:end}.visual .visual-slide.is-old svg{display:none}.visual-versions>div{width:88%}.visual-versions>div+div{width:94%}.visual-family li:is(:first-child,:last-child),.visual .visual-family li{grid-column:span 2}.visual .visual-family li:last-child{display:none}.visual-family img{height:var(--size-120)}.visual-edit{grid-template-columns:var(--grid-cols-1)}.visual-table{display:none}.visual-slide .visual-line{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height)}}
+}

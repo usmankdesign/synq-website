@@ -30,14 +30,15 @@
 .sp{list-style:none;margin:0 0 var(--space-24-32);padding:0;display:flex;align-items:center;gap:var(--space-12)}
 .sp li{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary);white-space:nowrap;transition:color var(--motion-moderate) var(--motion-ease)}
 .sp li i{position:relative;display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-12);background:var(--color-surface-raised);color:var(--color-text-tertiary);font-style:normal;transition:background var(--motion-moderate) var(--motion-ease),color var(--motion-moderate) var(--motion-ease)}
-.sp li i b{font-weight:var(--font-weight-regular);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);transition:opacity var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
-.sp li i svg{position:absolute;width:var(--size-12);height:var(--size-12);opacity:var(--opacity-0);transform:scale(.6);transition:opacity var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
+.sp li i b{display:grid;transition:opacity var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
+.sp li i b svg{width:var(--size-16);height:var(--size-16)}
+.sp li i>svg{position:absolute;width:var(--size-12);height:var(--size-12);opacity:var(--opacity-0);transform:scale(.6);transition:opacity var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
 .sp li.is-active{color:var(--color-text-primary)}
 .sp li.is-active i{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .sp li.done{color:var(--color-text-primary)}
 .sp li.done i{background:var(--color-accent);color:var(--color-text-primary)}
 .sp li.done i b{opacity:var(--opacity-0);transform:scale(.6)}
-.sp li.done i svg{opacity:var(--opacity-1);transform:none}
+.sp li.done i>svg{opacity:var(--opacity-1);transform:none}
 .sp .ln{flex:1;min-width:var(--size-24);height:var(--size-2);border-radius:var(--radius-4);background:var(--color-surface-raised);overflow:hidden}
 .sp .ln b{display:block;flex:1;height:100%;background:var(--color-surface-inverse);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-slow) var(--motion-ease)}
 .sp.two .ln b{transform:none}

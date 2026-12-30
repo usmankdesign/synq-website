@@ -1,82 +1,35 @@
 ---
 // ResultVisual: the picture on the right of a ValueTabs panel. One white window floats in the middle of a Mist stage, with room on every side,
 // and a small note on its corner says the outcome. That frame, its spacing and its type never change; what is inside does: every result shows one idea in its own way, with the parts a real product has.
-// kind: scale | logo | palette | rules | launch | folder (brand) · headline | answer | site | editor | booking | checks (website).
+// This is the frame. What is inside lives in src/components/visuals/, one file for each service page with its own CSS, so a page only loads its own pictures.
+// slots: the parts of the window, and "over" for something that stands in front of it. Without a title there is no window: the mobile pages show a phone in "over".
+// The bar is the header of a product: `app` (an outline icon of src/icons/ui) and the title on the left; on the right `tool`, a status with its tone, or the slot "tools".
+// Tones: about 70% black, white, gray and yellow, 30% orange, blue and pink of the extended palette (Usman, 2026-12-31).
 // For a screen reader it is one picture: `alt`. `--i` is a part's turn when the tab opens. See design-system/components/result-visual.md.
 import Icon from './Icon.astro';
 import CheckMark from './CheckMark.astro';
+import Tile from './visuals/Tile.astro';
 import '../../css/components/visual.css';
 export interface Example {
-  kind: 'scale' | 'logo' | 'palette' | 'rules' | 'launch' | 'folder' | 'headline' | 'answer' | 'site' | 'editor' | 'booking' | 'checks';
-  title: string; alt: string; done: string;
+  kind: string;
+  title?: string; app?: string; alt: string; done: string;
   [part: string]: any;
 }
 interface Props { example: Example }
 const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
-type IconName = Parameters<typeof Icon>[0]['name'];
-const icon = (name: string) => `service/${name}` as IconName;
 ---
 <div class={`visual visual--${x.kind}`} role="img" aria-label={x.alt}>
 <span class="tag tag--sm">Example</span>
 <div class="visual-frame">
-<div class="visual-window">
-<p class="visual-bar"><i></i><i></i><i></i><span>{x.title}</span></p>
+{x.title && <div class="visual-window">
+<div class="visual-bar"><Icon name={`ui/${x.app}`} /><strong>{x.title}</strong><slot name="tools" />{x.tool && <b class:list={['visual-pill', x.tool[1] && `is-${x.tool[1]}`]}>{x.tool[0]}</b>}</div>
 <div class="visual-body">
-{x.head && <div class="visual-head"><i class="visual-tile">{x.head[0].startsWith('img/') ? <img src={x.head[0]} alt="" loading="lazy"> : <Icon name={icon(x.head[0])} />}</i><p><strong>{x.head[1]}</strong><span class="visual-quiet">{x.head[2]}</span></p>{x.head[3] && <b class:list={['visual-pill', x.head[4] && 'is-on']} style={at(10)}>{x.head[3]}</b>}</div>}
-{x.kind === 'scale' && <ul class="visual-scales">{x.scales.map(([from, to, own, ...others]: string[], i: number) => <li><p><span>{from}</span><span>{to}</span></p><p class="visual-scale"><u style={`left:${Math.max(...others.map(Number).filter(o => o < Number(own)))}%;right:${100 - Number(own)}%;${at(4 + i * 2)}`}></u>{others.map(o => <i style={`left:${o}%`}></i>)}<b style={`left:${own}%;${at(3 + i * 2)}`}><img src={x.logo} alt="" loading="lazy"></b></p></li>)}</ul>}
-{x.kind === 'scale' && <p class="visual-legend"><span><img src={x.logo} alt="" loading="lazy">{x.legend[0]}</span><span><i></i>{x.legend[1]}</span></p>}
-{x.kind === 'logo' && <>
-<ul class="visual-tabs">{x.tabs.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>
-<div class="visual-canvas"><img class="visual-picture" src={x.picture} alt="" loading="lazy"><p class="visual-select" style={at(1)}><i></i><i></i><i></i><i></i></p></div>
-<ul class="visual-sizes">{x.sizes.map((s: string, i: number) => <li style={at(2 + i * 2)}><p><img src={x.logo} width={s} height={s} alt="" loading="lazy"></p><span class="visual-quiet">{s} px</span></li>)}</ul>
-</>}
-{x.kind === 'palette' && <>
-<div class="visual-canvas"><ul class="visual-swatches">{x.colors.map(([name, color, ink]: string[], i: number) => <li style={`background:${color};color:${ink};${at(i)}`}>{name}{!i && <span>{color.toUpperCase()}</span>}</li>)}</ul><b class="visual-cursor" style={at(8)}><Icon name="pointer" /><span>{x.copied}</span></b></div>
-<ul class="visual-pictures">{x.images.map(([src, name]: string[], i: number) => <li style={at(5 + i)}><img src={src} alt="" loading="lazy"><span class="visual-quiet">{name}</span></li>)}</ul>
-</>}
-{x.kind === 'rules' && <div class="visual-guide">
-<ul class="visual-menu">{x.menu.map(([i, t]: string[], n: number) => <li class:list={[!n && 'is-on']}><Icon name={icon(i)} />{t}</li>)}</ul>
-<div><p><strong>{x.heading}</strong></p>
-<ul class="visual-rules">{x.rules.map(([src, text, look]: string[], i: number) => <li style={at(i * 2)}><p class={`is-${look}`}><img src={src} alt="" loading="lazy"></p><p>{i < 2 ? <CheckMark /> : <i class="visual-no"><Icon name="close" /></i>}{text}</p></li>)}</ul></div>
-</div>}
-{x.kind === 'launch' && <>
-<div class="visual-progress"><p><strong>{x.progress}</strong><span class="visual-quiet">100%</span></p><p class="visual-meter"><i style={at(8)}></i></p></div>
-<ul class="visual-rows visual-rows--pictures">{x.rows.map(([src, name, text]: string[], i: number) => <li style={at(i * 2)}><img src={src} alt="" loading="lazy"><p>{name}<span class="visual-quiet">{text}</span></p><b class="visual-pill">{x.status}</b><CheckMark /></li>)}</ul>
-</>}
-{x.kind === 'folder' && <ul class="visual-files">{x.files.map(([src, name, type, y]: string[], i: number) => <li style={at(i * 2)}><img src={src} style={y && `object-position:50% ${y}`} alt="" loading="lazy"><p>{name}<b class="visual-pill">{type}</b></p></li>)}</ul>}
-{x.kind === 'headline' && <>
-<p class="visual-quiet">Before</p><p class="visual-before">{x.from}</p>
-<p class="visual-quiet" style={at(3)}>After</p>
-<div class="visual-hero" style={at(4)}><p class="visual-nav"><i></i><i></i><i></i><i></i></p><p class="visual-line">{x.to}</p><p class="visual-quiet">{x.text}</p><p class="visual-buttons"><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p></div>
-</>}
-{x.kind === 'answer' && <>
-<p class="visual-ask" style={at(0)}>{x.ask}</p>
-<div class="visual-reply" style={at(3)}><i class="visual-tile"><Icon name="service/sparkle" /></i><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
-<p class="visual-source" style={at(8)}><i class="visual-tile"><Icon name="service/book-open" /></i><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
-<p class="visual-prompt"><span>{x.prompt}</span><i><Icon name="arrow-right" /></i></p>
-</>}
-{x.kind === 'site' && <>
-<div class="visual-switch"><ul class="visual-tabs">{x.pages.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul><ul class="visual-tabs">{['browser', 'device'].map((t, i) => <li class:list={[!i && 'is-on']}><Icon name={t as 'browser'} /></li>)}</ul></div>
-<img class="visual-site" src={x.picture} alt="" loading="lazy">
-</>}
-{x.kind === 'editor' && <>
-<div class="visual-tools"><p>{x.label}</p><ul>{x.tools.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul></div>
-<p class="visual-field"><s>{x.from}</s><span>{x.to}</span></p>
-<div class="visual-page" style={at(9)}><div><p class="visual-line">{x.to}</p><i></i><i></i></div><img src={x.picture} alt="" loading="lazy"></div>
-<p class="visual-actions"><img class="visual-face" src={x.face} alt="" loading="lazy"><span class="visual-quiet">{x.note}</span><b class="visual-button" style={at(7)}>{x.button}</b></p>
-</>}
-{x.kind === 'booking' && <div class="visual-booking">
-<div><p>{x.month}</p><ol>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => <li class="visual-quiet">{d}</li>)}{Array.from({ length: 28 }, (_, i) => <li class:list={[i === 16 && 'is-on', i % 7 > 4 && 'is-off']}>{i + 1}</li>)}</ol></div>
-<div><p>{x.day}</p><ul>{x.times.map((t: string, i: number) => <li class:list={[i === 2 && 'is-on']} style={at(2 + i)}>{t}</li>)}</ul><b class="visual-button" style={at(8)}>{x.button}</b></div>
-</div>}
-{x.kind === 'checks' && <>
-<div class="visual-score"><p><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><strong>{x.score[0]}</strong></p><p><strong>{x.score[1]}</strong><span class="visual-quiet">{x.score[2]}</span></p></div>
-<ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text]: string[], n: number) => <li style={at(n * 2)}><Icon name={icon(i)} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
-</>}
+{x.head && <div class="visual-head">{x.head[0].startsWith('img/') ? <i class="visual-tile"><img src={x.head[0]} alt="" loading="lazy"></i> : <Tile icon={x.head[0]} tone={x.head[5]} />}<p><strong>{x.head[1]}</strong><span class="visual-quiet">{x.head[2]}</span></p>{x.head[3] && <b class:list={['visual-pill', x.head[4] && 'is-on']} style={at(10)}>{x.head[3]}</b>}</div>}
+<slot />
 </div>
-</div>
-{x.phone && <img class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
+</div>}
+<slot name="over" />
 <p class="visual-done" style={at(12)}><CheckMark />{x.done}</p>
 </div>
 </div>

@@ -2,6 +2,21 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.47.0 · 2026-12-30
+The four remaining design services get their own pages.
+- New pages: `/services/product-design`, `/services/mobile-app-design`, `/services/motion-design` and `/services/pitch-deck-design`, on the same pattern as brand identity and website design, each with its own plan, steps, comparison, prices, questions and six pictures of its own.
+- `<ServicePage>` holds the sections of a service page and their order; a page is now a data file and its pictures (`src/components/visuals/`). `<ResultVisual>` is the frame of a picture, and a page loads only its own six.
+- The service rows, the footer and the related services link to the new pages.
+- A text link that belongs to a section stands under the text at the top right, no longer at the end of the section (`<SectionHead link>`).
+- Product and mobile app design: "What we fix first", and a plan that ends with "Handoff and build", where the build is marked optional (`optional` on a step of `<Schedule>`). The monthly cards are called "Ongoing product design" and "Ongoing app design".
+- Motion design: "How we ship motion" takes the place of "What we make".
+- Pitch deck design: "How it works" in five steps and a new section "Deck anatomy" with three example slides (`<DeckSlides>`).
+- The 24 pictures of "What you get" on the four new pages are product screens. They are drawn like a dashboard from one kit (header, side menu, table, chart, canvas) with outline icons (`src/icons/ui/`), about 70% in black, white, gray and yellow and 30% in the extended colors. The mobile page shows them on phones (`Phone.astro`), and each page still loads only its own styles.
+- Brand identity and website design: the same product header, outline icons and colors in their twelve pictures.
+- Contact form: the two steps have an icon in place of their number.
+- Logo strip: DBtune and Artisting are gone.
+- Lighter pages: the styles of the service rows, the team reel and the number lists load only where they are used, about 2 KB less on every page.
+
 ## 9.46.0 · 2026-12-30
 The brand identity and website design pages, rebuilt on one pattern for every service page.
 - Both pages: "How it works" (`<StepTabs>`, picture on the right, four things you keep), "What you get" (`<ValueTabs>` with twelve pictures, `<ResultVisual>`) and "Four ways to get it" beside hiring, an agency and a freelancer (`<CompareTable>`).
