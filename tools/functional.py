@@ -57,9 +57,12 @@ def run(site):
         R['case:toc']=pg.evaluate("document.querySelector('#toc a.on,#toc a.is-active')&&document.querySelector('#toc a.on,#toc a.is-active').getAttribute('href')");c.close()
         b.close()
     R['errors']=errs;return R
-A=run(os.path.abspath(sys.argv[1]))
-if len(sys.argv)>2:
-    B=run(os.path.abspath(sys.argv[2]))
+from concurrent.futures import ProcessPoolExecutor
+sites=[os.path.abspath(x) for x in sys.argv[1:3]]
+with ProcessPoolExecutor(2) as pool: results=list(pool.map(run,sites))   # both sites at the same time
+A=results[0]
+if len(sites)>1:
+    B=results[1]
     bad=[k for k in A if A[k]!=B.get(k)]
     for k in A: print(('OK  ' if A[k]==B.get(k) else 'DIFF'),k,A[k],B.get(k))
     print('mismatches:',len(bad))

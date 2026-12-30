@@ -1,0 +1,1193 @@
+{
+  "updated": "2026-12-30",
+  "hero": {
+    "eyebrow": "Pricing",
+    "title": [
+      "Clear prices for every",
+      "project and monthly plan."
+    ],
+    "lede": "One-time projects and subscriptions. Pick one to see what it costs."
+  },
+  "offers": {
+    "title": "All prices",
+    "tabsLabel": "Projects or subscriptions",
+    "howLabel": "How it works",
+    "itemsLabel": "What you get",
+    "more": "What's in it",
+    "projects": {
+      "label": "One-time projects",
+      "main": [
+        {
+          "id": "brand-sprint",
+          "icon": "pen",
+          "name": "Brand identity sprint",
+          "text": "A short, focused sprint to a brand you can launch with: strategy, logo system, visual identity and guidelines in Figma.",
+          "from": "From",
+          "price": "$2,500",
+          "per": "per project",
+          "time": "Two weeks, fixed scope",
+          "points": [
+            "Brand audit, strategy and positioning",
+            "Three style directions before we pick one",
+            "Logo system, color, type and imagery",
+            "Guidelines and organized Figma files"
+          ],
+          "note": {
+            "title": "Yours to keep",
+            "text": "Every source file is in your name from day one."
+          },
+          "cta": "Plan a brand sprint",
+          "link": {
+            "href": "services/brand-identity.html",
+            "label": "More about brand identity"
+          },
+          "how": [
+            {
+              "name": "Typical timeline: two weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Discovery and brand audit",
+              "text": "Where you stand next to your competitors."
+            },
+            {
+              "name": "Strategy and positioning",
+              "text": "What the brand has to say, and to whom."
+            },
+            {
+              "name": "Style explorations",
+              "text": "Three directions before we commit to one."
+            },
+            {
+              "name": "Logo system",
+              "text": "Main mark, wordmark and variations."
+            },
+            {
+              "name": "Visual identity",
+              "text": "Color, type, imagery and graphic elements."
+            },
+            {
+              "name": "Brand guidelines",
+              "text": "So everyone uses the brand the same way."
+            },
+            {
+              "name": "Figma handoff",
+              "text": "Organized files, yours to keep."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand designer",
+              "text": "The brand, decks and marketing pieces."
+            },
+            {
+              "icon": "image",
+              "name": "Graphic designer",
+              "text": "Brand files, decks and launch graphics."
+            }
+          ]
+        },
+        {
+          "id": "website",
+          "icon": "layout-page",
+          "name": "Website design and build",
+          "text": "A marketing site designed and built by one team in Webflow, Framer, Astro or Next.js, with a headless CMS if you need it.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Four to six weeks",
+          "points": [
+            "Sitemap, message and a first screen that sells",
+            "High-fidelity pages on your brand",
+            "Built on the platform that fits your team",
+            "Motion that feels considered, not templated",
+            "Metadata, structured data and redirects"
+          ],
+          "note": {
+            "title": "Fixed in writing",
+            "text": "Scope and price are agreed before any work starts."
+          },
+          "cta": "Plan your website",
+          "link": {
+            "href": "services/website-design.html",
+            "label": "More about website design"
+          },
+          "how": [
+            {
+              "name": "Typical timeline: two weeks for a landing page, four to six for a full site",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Sitemap and message",
+              "text": "A clear structure and a first screen that sells."
+            },
+            {
+              "name": "Wireframes and design",
+              "text": "Finished pages on your brand, with product visuals."
+            },
+            {
+              "name": "Built on the right platform",
+              "text": "Webflow, Framer, Astro or Next.js, to fit your team."
+            },
+            {
+              "name": "A headless CMS if you need one",
+              "text": "Sanity or similar, when the content calls for it."
+            },
+            {
+              "name": "Motion and interactions",
+              "text": "So the site feels considered, not like a template."
+            },
+            {
+              "name": "Ready for search",
+              "text": "Metadata, structured data and redirects from day one."
+            },
+            {
+              "name": "Launch and handover",
+              "text": "Notes so your team, or Claude, can edit it."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
+          ]
+        },
+        {
+          "id": "ux-audit",
+          "icon": "magnifier",
+          "name": "UX audit",
+          "text": "We audit your brand, site or product and redesign one piece as proof. The fee is credited if you continue with us.",
+          "price": "$1,500",
+          "per": "per audit",
+          "time": "Five to seven days, flat price",
+          "points": [
+            "What holds clarity and conversion back",
+            "Findings ranked by what to fix first",
+            "Every issue shown on your own screens",
+            "One piece redesigned as proof"
+          ],
+          "note": {
+            "title": "Credited if you continue",
+            "text": "The fee comes off your next project or plan."
+          },
+          "cta": "Start the audit",
+          "how": [
+            {
+              "name": "Typical timeline: five to seven days",
+              "text": "From the kickoff to the call where we go through it."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Audit of your brand, site or product",
+              "text": "What holds clarity and conversion back."
+            },
+            {
+              "name": "Ranked findings",
+              "text": "What to fix first, and why."
+            },
+            {
+              "name": "Annotated screens",
+              "text": "Every issue shown where it happens."
+            },
+            {
+              "name": "One piece redesigned",
+              "text": "Proof of the direction, not only a list."
+            },
+            {
+              "name": "Quick wins",
+              "text": "Fixes your team can ship this week."
+            },
+            {
+              "name": "A plan for what's next",
+              "text": "The scope for a project or a monthly plan."
+            },
+            {
+              "name": "Credited if you continue",
+              "text": "The fee comes off any project or plan that follows."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            }
+          ]
+        }
+      ],
+      "more": [
+        {
+          "id": "landing-page",
+          "icon": "rocket-launch",
+          "name": "Landing page",
+          "text": "One page for a launch or a raise, designed and built.",
+          "from": "From",
+          "price": "$1,500",
+          "per": "per project",
+          "time": "Two weeks",
+          "media": {
+            "src": "img/workwize-deployment-page.webp",
+            "alt": "The deployment page of the Workwize website",
+            "caption": "Workwize / Product page"
+          },
+          "points": [
+            "Message, copy, design and build in one go",
+            "Forms and tracking connected and tested"
+          ],
+          "note": {
+            "title": "Fits your site",
+            "text": "Built where your other pages already live."
+          },
+          "cta": "Plan a landing page",
+          "how": [
+            {
+              "name": "Typical timeline: two weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "One clear message",
+              "text": "The offer, the proof and the one action to take."
+            },
+            {
+              "name": "Copy and design",
+              "text": "For desktop, tablet and phone."
+            },
+            {
+              "name": "Built where your site lives",
+              "text": "It fits the pages you already have."
+            },
+            {
+              "name": "Motion where it helps",
+              "text": "Small movements that explain the product."
+            },
+            {
+              "name": "Forms and tracking",
+              "text": "So you can see what the page brings in."
+            },
+            {
+              "name": "Ready for search",
+              "text": "Title, description and structured data in place."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
+          ]
+        },
+        {
+          "id": "migration",
+          "icon": "transfer",
+          "name": "Website migration",
+          "text": "A move to a platform your team can edit, with your search work kept.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Four to six weeks",
+          "media": {
+            "src": "img/nexigence-homepage.webp",
+            "alt": "The homepage of the Nexigence website",
+            "caption": "Nexigence / Homepage"
+          },
+          "points": [
+            "WordPress, Wix or Squarespace to Webflow, Framer or code",
+            "Every address kept or redirected"
+          ],
+          "note": {
+            "title": "Safe for search",
+            "text": "You sign off the redirect list before anything moves."
+          },
+          "cta": "Plan a migration",
+          "link": {
+            "href": "webflow-to-astro.html",
+            "label": "Moving from Webflow to Astro"
+          },
+          "how": [
+            {
+              "name": "Typical timeline: four to six weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "A list of every address",
+              "text": "We go through the live site before anything is designed."
+            },
+            {
+              "name": "Addresses kept or redirected",
+              "text": "A page only moves with a 301 redirect in place."
+            },
+            {
+              "name": "Everything exported",
+              "text": "CMS content, page copy, images and files."
+            },
+            {
+              "name": "The same first, better second",
+              "text": "Titles, metadata and content match before we improve them."
+            },
+            {
+              "name": "A CMS set up for your team",
+              "text": "So the next change does not need a developer."
+            },
+            {
+              "name": "A check page by page",
+              "text": "Search details compared before launch."
+            },
+            {
+              "name": "Watched after launch",
+              "text": "We look for broken addresses and fix them."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
+          ]
+        },
+        {
+          "id": "launch-video",
+          "icon": "video",
+          "name": "Product launch video",
+          "text": "The one to two minute story for a launch, a rebrand or a raise.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Two to four weeks",
+          "points": [
+            "Script, storyboard, animation and sound",
+            "Cuts for your site, LinkedIn and X"
+          ],
+          "note": {
+            "title": "Two rounds at every stage",
+            "text": "You approve the script, the look and the cut."
+          },
+          "cta": "Plan a launch video",
+          "how": [
+            {
+              "name": "Typical timeline: two to four weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Script and on-screen copy",
+              "text": "Written by us, approved by you first."
+            },
+            {
+              "name": "Storyboard",
+              "text": "Every scene in order, with notes on what moves."
+            },
+            {
+              "name": "Style frames and assets",
+              "text": "Product screens and 2D or 3D scenes."
+            },
+            {
+              "name": "Animation, one to two minutes",
+              "text": "Made to explain, not only to impress."
+            },
+            {
+              "name": "Sound design and licensed music",
+              "text": "Mixed for the final cut."
+            },
+            {
+              "name": "Cuts for your site, LinkedIn and X",
+              "text": "Sized for each place it plays."
+            },
+            {
+              "name": "Two rounds of notes at each stage",
+              "text": "The script, the look and the cut."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "film",
+              "name": "Motion designer",
+              "text": "Storyboards, animation and sound."
+            },
+            {
+              "icon": "image",
+              "name": "Graphic designer",
+              "text": "Brand files, decks and launch graphics."
+            }
+          ]
+        },
+        {
+          "id": "ai-workflows",
+          "icon": "robot",
+          "name": "AI workflows",
+          "text": "An agent your team asks in Slack or Claude. You approve every change.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Three to four weeks",
+          "points": [
+            "Drafts pages and reports on your design system",
+            "Tested on real work before the rollout"
+          ],
+          "note": {
+            "title": "A person decides",
+            "text": "Nothing goes live without your approval."
+          },
+          "cta": "Plan a workflow",
+          "how": [
+            {
+              "name": "Typical timeline: three to four weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Workflow map",
+              "text": "Who owns and who approves every step."
+            },
+            {
+              "name": "Rules for the agent",
+              "text": "The components, content and tone it has to follow."
+            },
+            {
+              "name": "Limited connections",
+              "text": "Your site, CMS and analytics, with only the access it needs."
+            },
+            {
+              "name": "In Slack or Claude",
+              "text": "Your team asks where it already works."
+            },
+            {
+              "name": "Approval before publishing",
+              "text": "Nothing goes live without a person."
+            },
+            {
+              "name": "A tested pilot",
+              "text": "Run on real work before everyone uses it."
+            },
+            {
+              "name": "Training and playbooks",
+              "text": "So the team keeps using it after launch."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "robot",
+              "name": "AI engineer",
+              "text": "Agents, limited connections and approval steps."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            }
+          ]
+        }
+      ]
+    },
+    "monthly": {
+      "label": "Subscriptions",
+      "badge": "Popular",
+      "team": {
+        "title": "One senior team in your Slack, sized by requests",
+        "text": "Send as many requests as you like. Your plan sets how many move at the same time, and you can change the order whenever your priorities change.",
+        "tags": [
+          "Billed monthly",
+          "Pause anytime",
+          "One call a week"
+        ],
+        "mapLabel": "Your company",
+        "map": [
+          "Product",
+          "Marketing",
+          "Growth"
+        ],
+        "rows": [
+          [
+            {
+              "name": "Motion",
+              "area": "growth",
+              "icon": "film"
+            },
+            {
+              "face": "usman"
+            },
+            {
+              "name": "Product design",
+              "area": "design",
+              "icon": "devices"
+            },
+            {
+              "name": "Websites",
+              "area": "build",
+              "icon": "layout-page"
+            }
+          ],
+          [
+            {
+              "face": "shah"
+            },
+            {
+              "name": "Astro and Next.js",
+              "area": "build",
+              "icon": "code"
+            },
+            {
+              "name": "Brand identity",
+              "area": "design",
+              "icon": "swatches"
+            },
+            {
+              "name": "Webflow",
+              "area": "build",
+              "icon": "blocks"
+            }
+          ],
+          [
+            {
+              "name": "Pitch decks",
+              "area": "design",
+              "icon": "slides"
+            },
+            {
+              "face": "arslan"
+            },
+            {
+              "name": "Design systems",
+              "area": "design",
+              "icon": "components"
+            },
+            {
+              "face": "zeeshan"
+            },
+            {
+              "name": "Framer",
+              "area": "build",
+              "icon": "framer"
+            }
+          ],
+          [
+            {
+              "name": "SEO and AEO",
+              "area": "growth",
+              "icon": "trend-up"
+            },
+            {
+              "face": "sibghat"
+            },
+            {
+              "name": "AI workflows",
+              "area": "ai",
+              "icon": "robot"
+            },
+            {
+              "name": "AI MVP cleanup",
+              "area": "ai",
+              "icon": "magic-wand"
+            }
+          ]
+        ]
+      },
+      "plans": [
+        {
+          "id": "design",
+          "icon": "pen",
+          "name": "Design",
+          "text": "A senior design team for your product, website and brand. One request at a time, from product flows to launch assets.",
+          "price": "$3,000",
+          "per": "per month",
+          "time": "Billed monthly",
+          "points": [
+            "Product design and design systems",
+            "Website, brand identity and pitch decks",
+            "Motion and launch assets",
+            "Updates every 24 to 48 hours"
+          ],
+          "note": {
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
+          },
+          "cta": "Start with design",
+          "how": [
+            {
+              "name": "One active request",
+              "text": "One at a time, with an unlimited backlog."
+            },
+            {
+              "name": "Updates every 24 to 48 hours",
+              "text": "Short videos and live previews as the work moves."
+            },
+            {
+              "name": "One call a week",
+              "text": "Priorities and reviews with your project lead."
+            }
+          ],
+          "items": [
+            {
+              "name": "Product design",
+              "text": "Flows, screens and design systems for complex products."
+            },
+            {
+              "name": "Website design",
+              "text": "Pages that explain the product, prove it and convert."
+            },
+            {
+              "name": "Brand identity",
+              "text": "Logo, visual identity and guidelines."
+            },
+            {
+              "name": "Pitch decks",
+              "text": "Story, slides and charts for the raise."
+            },
+            {
+              "name": "Motion and launch assets",
+              "text": "Website animation, launch videos and social posts."
+            },
+            {
+              "name": "Design systems",
+              "text": "Components and tokens in Figma, ready for developers and agents."
+            },
+            {
+              "name": "Project management",
+              "text": "One lead, a shared Slack channel and a clear board."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand and motion designer",
+              "text": "The brand, decks, animation and launch pieces."
+            }
+          ]
+        },
+        {
+          "id": "design-development",
+          "icon": "repeat",
+          "name": "Design + Development",
+          "text": "Senior design and engineering on one monthly plan. Two requests at once, so approved designs ship as working code.",
+          "price": "$5,500",
+          "per": "per month",
+          "time": "Billed monthly",
+          "badge": "Recommended",
+          "points": [
+            "One request in design and one in build",
+            "Product, website, brand and pitch decks",
+            "Front end, back end, APIs and databases",
+            "Approved designs go straight to code",
+            "Updates every 24 to 48 hours"
+          ],
+          "note": {
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
+          },
+          "cta": "Start with both",
+          "how": [
+            {
+              "name": "Two active requests",
+              "text": "One in design and one in build, with an unlimited backlog."
+            },
+            {
+              "name": "Updates every 24 to 48 hours",
+              "text": "Short videos and live previews as the work moves."
+            },
+            {
+              "name": "One call a week",
+              "text": "Priorities and reviews with your project lead."
+            }
+          ],
+          "items": [
+            {
+              "name": "Product design",
+              "text": "Flows, screens and design systems for complex products."
+            },
+            {
+              "name": "Website design",
+              "text": "Pages that explain the product, prove it and convert."
+            },
+            {
+              "name": "Brand and pitch decks",
+              "text": "Identity, guidelines and slides for the raise."
+            },
+            {
+              "name": "Development",
+              "text": "Front end, back end, APIs and databases."
+            },
+            {
+              "name": "Astro and Next.js",
+              "text": "Sites and apps your team, or Claude, can update without breaking the design."
+            },
+            {
+              "name": "Design and build in one loop",
+              "text": "No handoff between two companies."
+            },
+            {
+              "name": "Project management",
+              "text": "One lead, a shared Slack channel and a clear board."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "layout-dashboard",
+              "name": "Product designer",
+              "text": "Flows, screens and the design system."
+            },
+            {
+              "icon": "layout-page",
+              "name": "Website designer",
+              "text": "Marketing pages, landing pages and tests."
+            },
+            {
+              "icon": "palette",
+              "name": "Brand designer",
+              "text": "The brand, decks and marketing pieces."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            }
+          ],
+          "featured": true
+        },
+        {
+          "id": "development",
+          "icon": "code",
+          "name": "Development",
+          "text": "Senior engineers for your site and web app. One build at a time, in your own repository, CMS and accounts.",
+          "price": "$4,000",
+          "per": "per month",
+          "time": "Billed monthly",
+          "points": [
+            "Front end, back end, APIs and databases",
+            "Astro, Next.js, Framer and Webflow",
+            "AI-built prototypes made ready for users",
+            "Updates every 24 to 48 hours"
+          ],
+          "note": {
+            "title": "Pause or cancel anytime",
+            "text": "Stop for a month, or for good, when you need to."
+          },
+          "cta": "Start with development",
+          "how": [
+            {
+              "name": "One active request",
+              "text": "One at a time, with an unlimited backlog."
+            },
+            {
+              "name": "Updates every 24 to 48 hours",
+              "text": "Short videos and live previews as the work moves."
+            },
+            {
+              "name": "One call a week",
+              "text": "Priorities and reviews with your project lead."
+            }
+          ],
+          "items": [
+            {
+              "name": "Development",
+              "text": "Front end, back end, APIs and databases."
+            },
+            {
+              "name": "Astro and Next.js",
+              "text": "Sites and apps your team, or Claude, can update without breaking the design."
+            },
+            {
+              "name": "Framer and Webflow",
+              "text": "Fast marketing sites with a CMS your team can edit."
+            },
+            {
+              "name": "Sanity and headless CMS",
+              "text": "Content models and setup."
+            },
+            {
+              "name": "Integrations",
+              "text": "Analytics, CRM, payments and the tools you already use."
+            },
+            {
+              "name": "AI MVP cleanup",
+              "text": "A quickly built prototype turned into a product people can trust."
+            },
+            {
+              "name": "Project management",
+              "text": "One lead, a shared Slack channel and a clear board."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
+            },
+            {
+              "icon": "code",
+              "name": "Frontend developer",
+              "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
+          ]
+        }
+      ],
+      "wide": {
+        "id": "seo-aeo",
+        "icon": "trend-up",
+        "name": "Monthly SEO and AEO",
+        "text": "We fix what holds your site back in search and AI answers, publish two new pages and report on rankings and mentions.",
+        "from": "From",
+        "price": "$1,500",
+        "per": "per month",
+        "time": "On its own or with any plan",
+        "points": [
+          "Technical fixes shipped every month",
+          "Two search pages a month, written and published",
+          "Structured data and llms.txt kept up to date",
+          "A report on rankings and AI mentions"
+        ],
+        "note": {
+          "title": "No promised rankings",
+          "text": "Nobody can guarantee a citation, so we measure before and after."
+        },
+        "cta": "Talk about search",
+        "how": [
+          {
+            "name": "On its own or with any plan",
+            "text": "Next to Design, Development or both."
+          },
+          {
+            "name": "Ranking and AI citation report",
+            "text": "Where you rank, and where AI answers quote you."
+          },
+          {
+            "name": "A 30-minute call every month",
+            "text": "We go through the report and plan the next month."
+          }
+        ],
+        "items": [
+          {
+            "name": "Technical SEO and AEO audit",
+            "text": "We go through the site and find what holds it back."
+          },
+          {
+            "name": "Fixes shipped every month",
+            "text": "Metadata, redirects, speed and internal links."
+          },
+          {
+            "name": "Two search pages a month",
+            "text": "Articles, comparisons or landing pages, written and published."
+          },
+          {
+            "name": "Structured data and llms.txt",
+            "text": "So search engines and AI tools read the site right."
+          },
+          {
+            "name": "A map of buyer questions",
+            "text": "What your buyers ask search and AI tools."
+          },
+          {
+            "name": "AI visibility tracking",
+            "text": "Which prompts mention you in ChatGPT, Perplexity and Claude."
+          },
+          {
+            "name": "Project management",
+            "text": "One lead, a shared Slack channel and a clear board."
+          }
+        ],
+        "team": [
+          {
+            "icon": "chat",
+            "name": "Project lead",
+            "text": "Your single contact. Keeps the list of work and the updates moving."
+          },
+          {
+            "icon": "trend-up",
+            "name": "SEO and AEO specialist",
+            "text": "Technical fixes, search pages and the AI answer report."
+          },
+          {
+            "icon": "code",
+            "name": "Website developer",
+            "text": "Ships the fixes and builds the pages in your stack."
+          }
+        ]
+      }
+    },
+    "teamLabel": "Specialists on this project",
+    "teamPlanLabel": "Specialists on this plan"
+  },
+  "agents": {
+    "eyebrow": "Built for AI-native teams",
+    "title": "Sites and systems your team",
+    "titleGrey": "can change by asking Claude.",
+    "lede": "We build so the next change doesn't need us. Your team asks, the agent works inside your design system, and a person approves before anything goes live.",
+    "items": [
+      {
+        "id": "claude",
+        "label": "Claude",
+        "title": "Your team edits the site with Claude",
+        "text": "Code and content set up and documented, so Claude can change a page without breaking the design.",
+        "link": {
+          "href": "services/website-design.html",
+          "label": "Website design"
+        }
+      },
+      {
+        "id": "system",
+        "label": "AI-native builds",
+        "title": "Design systems agents can use",
+        "text": "Tokens, components and rules in Figma and in code, so people and agents both stay on brand.",
+        "link": {
+          "href": "services/brand-identity.html",
+          "label": "Brand identity"
+        }
+      },
+      {
+        "id": "slack",
+        "label": "Agentic builds",
+        "title": "AI workflows in your own accounts",
+        "text": "An agent in Slack drafts pages and reports, with separate rights to draft, publish and approve.",
+        "link": {
+          "href": "#ai-workflows",
+          "label": "AI workflows"
+        }
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say.",
+    "titleGrey": "In their own words.",
+    "lede": "Reviews from the teams behind our brand and website projects."
+  },
+  "terms": {
+    "eyebrow": "In every price",
+    "title": "What stays the same,",
+    "titleGrey": "whatever you choose.",
+    "lede": "The same terms for a two-week sprint and for a monthly plan.",
+    "items": [
+      {
+        "icon": "note",
+        "name": "One price in writing",
+        "text": "The scope, the dates and the price are agreed before any work starts."
+      },
+      {
+        "icon": "users",
+        "name": "A senior team",
+        "text": "The people you meet are the people who design and build. Nothing is passed to juniors."
+      },
+      {
+        "icon": "folder",
+        "name": "You own everything",
+        "text": "Design files, code and documentation live in your accounts from day one."
+      },
+      {
+        "icon": "eye",
+        "name": "Work you can see",
+        "text": "A first live preview within 10 working days, and a link to the work every Friday."
+      },
+      {
+        "icon": "pencil",
+        "name": "No surprise invoices",
+        "text": "If the scope changes, you see the extra time and cost first, and you decide."
+      },
+      {
+        "icon": "calendar",
+        "name": "Calls on your hours",
+        "text": "US working hours, with overlap for teams in the UK and Europe."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Pricing questions",
+    "title": "Before you ask for a quote.",
+    "items": [
+      {
+        "id": "cost",
+        "q": "How much does Synq cost?",
+        "a": "<p>A UX audit costs $1,500. A landing page starts at $1,500, a brand sprint at $2,500, and a full marketing website starts at $4,500. Monthly plans cost $3,000 for design, $4,000 for development and $5,500 for both.</p>"
+      },
+      {
+        "id": "from",
+        "q": "What does \"from\" mean in a price?",
+        "a": "<p>It is the price of a simple version of that project. After the first call you get your own price in writing, within 48 hours. That price is fixed for the scope we agreed.</p>"
+      },
+      {
+        "id": "market",
+        "q": "How do these prices compare with other agencies?",
+        "a": "<p>They are at the lower end. A startup website built by an agency costs $15,000 to $200,000 or more, according to <a href=\"https://dribbble.com/resources/tips/web-development-agency-costs\" rel=\"noopener\">Dribbble's 2026 agency pricing guide</a>. Clutch reports that most web design projects reviewed there cost under $10,000 (<a href=\"https://clutch.co/web-designers/pricing\" rel=\"noopener\">Clutch, 2026</a>). A Synq website starts at $4,500, because a small senior team designs and builds it without handovers.</p>"
+      },
+      {
+        "id": "project-or-month",
+        "q": "Should we choose a project or a monthly plan?",
+        "a": "<p>Choose a project when you know what you need and it has an end, like a new website. Choose a monthly plan when new work keeps coming. You can also start with a project and decide about the rest after launch.</p>"
+      },
+      {
+        "id": "changes",
+        "q": "What happens if we need more than we agreed?",
+        "a": "<p>We write down the change, the extra time and the cost before we start on it. You can say yes, swap it for something else in the scope, or leave it for later.</p>"
+      },
+      {
+        "id": "start",
+        "q": "How soon can you start?",
+        "a": "<p>Usually within a week of your yes. You see the first live preview within 10 working days.</p>"
+      },
+      {
+        "id": "pause",
+        "q": "Can we pause or cancel a monthly plan?",
+        "a": "<p>Yes. Plans are billed monthly, so you can change, pause or stop yours.</p>"
+      },
+      {
+        "id": "combine",
+        "q": "Can we combine a brand and a website?",
+        "a": "<p>Yes, and it saves a handover, because the same team does both. We put them in one scope with one price and settle the brand before the pages are designed.</p>"
+      },
+      {
+        "id": "currency",
+        "q": "Are taxes included?",
+        "a": "<p>No. Prices are in US dollars and exclude taxes. The payment terms are written in the proposal you sign.</p>"
+      }
+    ]
+  }
+}

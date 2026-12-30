@@ -5,6 +5,7 @@
 .icon-tile--sm{width:var(--icon-tile-size-sm);height:var(--icon-tile-size-sm);border-radius:var(--icon-tile-radius-sm)}
 .icon-tile--sm svg{width:var(--icon-tile-icon-size-sm);height:var(--icon-tile-icon-size-sm)}
 .icon-tile--raised{background:var(--icon-tile-raised-bg)}
+.icon-tile--solid{background:var(--icon-tile-solid-bg);box-shadow:none;color:var(--icon-tile-solid-color)}
 .icon-tile--pink{background:var(--color-accent-pink-soft);box-shadow:none;color:var(--color-accent-pink-strong)}
 .icon-tile--orange{background:var(--color-accent-orange-soft);box-shadow:none;color:var(--color-accent-orange-strong)}
 .icon-tile--blue{background:var(--color-accent-blue-soft);box-shadow:none;color:var(--color-accent-blue-strong)}

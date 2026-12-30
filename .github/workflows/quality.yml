@@ -14,14 +14,14 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The five parts of tools/check.py, at the same time on their own machines. Together they are the whole suite.
+  # The parts of tools/check.py, at the same time on their own machines; the longest are split by page. Together they are the whole suite.
   part:
     name: ${{ matrix.part }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        part: [static, layout, visual, behaviour, speed]
+        part: [static, layout, responsive 1/2, responsive 2/2, visual, behaviour, states, speed 1/4, speed 2/4, speed 3/4, speed 4/4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +42,17 @@ jobs:
           pip install playwright pillow
           python -m playwright install --with-deps chromium
 
+      # Resized photos are named by their content, so copies from an earlier run are always right.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/photos
+          key: photos-${{ hashFiles('img/**') }}
+          restore-keys: photos-
+
       - name: Check
-        run: python tools/check.py --part=${{ matrix.part }}
+        run: |
+          set -- ${{ matrix.part }}
+          python tools/check.py --part=$1 ${2:+--shard=$2}
 
       - name: Keep the screenshots
         if: always() && matrix.part == 'visual'

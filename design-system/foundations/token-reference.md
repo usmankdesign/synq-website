@@ -688,6 +688,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--elevation-hairline` | `0 var(--border-width-thin) 0 var(--color-border-default)` |
 | `--elevation-overlay` | `var(--shadow-2)` |
 | `--elevation-raised` | `var(--shadow-1)` |
+| `--ring-accent` | `inset 0 0 0 1px var(--color-yellow-6)` |
 | `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
 | `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
 | `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
@@ -795,6 +796,54 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-text-width` | `var(--measure-title-lg)` |
 | `--plan-text-width-two` | `var(--measure-sm)` |
 
+### Offer
+
+| Token | Value |
+|---|---|
+| `--offer-bg` | `var(--color-surface-raised)` |
+| `--offer-color` | `var(--color-text-primary)` |
+| `--offer-dialog-backdrop` | `var(--color-black-a9)` |
+| `--offer-featured-bg` | `var(--color-surface-inverse)` |
+| `--offer-featured-color` | `var(--color-text-inverse)` |
+| `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
+| `--offer-price-size` | `var(--text-heading-3-size)` |
+| `--offer-promise-bg` | `var(--color-surface-muted)` |
+| `--offer-ring` | `var(--ring-control)` |
+| `--offer-window-bg` | `var(--color-surface-muted)` |
+| `--offer-window-dot` | `var(--size-8)` |
+| `--offer-window-dot-color` | `var(--color-border-hover)` |
+
+### Tab switch
+
+| Token | Value |
+|---|---|
+| `--tab-switch-active-color` | `var(--color-text-inverse)` |
+| `--tab-switch-badge-height` | `var(--size-20)` |
+| `--tab-switch-bg` | `var(--color-surface-raised)` |
+| `--tab-switch-color` | `var(--color-text-primary)` |
+| `--tab-switch-gap` | `var(--space-content-gap)` |
+| `--tab-switch-height` | `var(--size-40)` |
+| `--tab-switch-inset` | `var(--space-4)` |
+| `--tab-switch-thumb` | `var(--color-surface-inverse)` |
+
+### Team plan
+
+| Token | Value |
+|---|---|
+| `--team-plan-bg` | `var(--color-surface-raised)` |
+| `--team-plan-map-bg` | `var(--color-surface-muted)` |
+
+### Agent
+
+| Token | Value |
+|---|---|
+| `--agent-card-bg` | `var(--color-surface-muted)` |
+| `--agent-demo-bg` | `var(--color-surface-raised)` |
+| `--agent-demo-height` | `var(--size-320)` |
+| `--agent-line` | `var(--color-border-default)` |
+| `--agent-yellow` | `var(--color-accent-soft)` |
+| `--agent-yellow-label` | `var(--color-accent-faint)` |
+
 ### Step tabs
 
 | Token | Value |
@@ -827,9 +876,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--check-mark-bg` | `var(--color-accent-strong)` |
-| `--check-mark-color` | `var(--color-accent)` |
-| `--check-mark-icon-size` | `var(--size-8)` |
+| `--check-mark-bg` | `var(--color-accent-soft)` |
+| `--check-mark-color` | `var(--color-text-accent-strong)` |
+| `--check-mark-icon-size` | `var(--size-12)` |
 | `--check-mark-size` | `var(--size-16)` |
 
 ### Check list
@@ -1021,6 +1070,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--icon-tile-ring` | `var(--ring-control)` |
 | `--icon-tile-size` | `var(--size-40)` |
 | `--icon-tile-size-sm` | `var(--size-32)` |
+| `--icon-tile-solid-bg` | `var(--color-surface-inverse)` |
+| `--icon-tile-solid-color` | `var(--color-accent)` |
 
 ### Motion clip
 

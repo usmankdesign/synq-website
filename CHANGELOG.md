@@ -2,9 +2,20 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.43.0 · 2026-12-30
+## 9.45.0 · 2026-12-30
 - New guide `/guide-ai-website-editing`: how to let AI agents edit a marketing site safely (a five-part setup, the checks to add, six ways it fails, what a person decides). Written for the reader's own site, with sourced examples from Sentry, Whitespectre, Warp and others. Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
 - `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug).
+
+## 9.44.0 · 2026-12-30
+A pricing page, and our own case pictures at the top of the homepage.
+- New page `/pricing`: one-time projects and subscriptions behind a switch (`<TabSwitch>`), every offer with its price, time and contents and a dialog with how it works, what you get and the specialists on it (`<OfferCard>`), how a monthly plan works (`<TeamPlan>`), three working product windows for AI-native teams (`<AgentDemos>`), client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.
+- Navigation: Pricing takes the place of Why Synq, whose section stays on the homepage.
+- A UX audit costs $1,500.
+- A landing page, designed and built, starts at $1,500 (was $2,500) on the pricing, website design and FAQ pages. On the website design page its card is now called Landing page.
+- Check marks on every page: a dark gold check in a round light yellow mark, instead of yellow on dark gold. The check is larger (a 12px icon instead of 8px); the mark stays 16px.
+- Homepage: the two pictures in the heading and the two in "About Synq" show client work (AI Penguin, Aliando, Nexigence) instead of stock photos.
+- Faster builds: resized photos are kept between builds, on our machine and in the GitHub checks, which now run on eleven machines at once instead of five. A repeat build takes about 3 seconds instead of 77 and gives the same files.
+- 9.42.0 is recorded as an approved baseline.
 
 ## 9.42.0 · 2026-12-30
 One check mark everywhere, and week pills.

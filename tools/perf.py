@@ -2,7 +2,7 @@
 
 For each page, on a phone (390px, 4x CPU slowdown) and a desktop (1440px): bytes transferred by type (html, css,
 js, font, image), LCP and CLS from PerformanceObserver, and total blocking time from long tasks.
-usage: python3 tools/perf.py [site_dir] [--compare other_site_dir]    exit 1 when a budget is exceeded
+usage: python3 tools/perf.py [site_dir] [--compare other_site_dir] [--shard=1/3]    exit 1 when a budget is exceeded
 Third-party requests (cal.com) are blocked, so numbers describe our own code."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 SITE = args[0] if args else os.path.join(ROOT, 'dist')
 OTHER = sys.argv[sys.argv.index('--compare') + 1] if '--compare' in sys.argv else None
-PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'guide-ai-website-editing', 'services/website-design', 'services/brand-identity', 'reviews', 'process', 'about', 'privacy', 'terms']
+PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'guide-ai-website-editing', 'services/website-design', 'services/brand-identity', 'reviews', 'pricing', 'process', 'about', 'privacy', 'terms']
+# --shard=1/3: only every third page, starting with the first; the shards together are every page
+_i, _n = map(int, next((a[8:] for a in sys.argv if a.startswith('--shard=')), '1/1').split('/'))
+PAGES = PAGES[_i - 1::_n]
 BUDGET = json.load(open(os.path.join(ROOT, 'tools/budget.json')))
 OBSERVE = """() => { window.__v = { lcp: 0, cls: 0, tbt: 0 };
   new PerformanceObserver(l => { for (const e of l.getEntries()) window.__v.lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });

@@ -31,6 +31,8 @@ Places where the approved design does not follow the system's own rules perfectl
 | ASCA and Spintr out of the logo strip | They are not clients (Usman, 2026-12-29) | Every page with the strip |
 | Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
+| The service pills of `<TeamPlan>` use the extended palette | Usman, 2026-12-30 | Pricing |
+| The picture on an offer card stands in a browser window as wide as the text, not 16px from the edge | Usman, 2026-12-30: like the reference | Pricing |
 | "What you keep" chips have no border and use the extended palette | Usman, 2026-12-29: colored like the reference, in very light tints | Brand identity |
 | Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
 
@@ -135,6 +137,7 @@ Places where the approved design does not follow the system's own rules perfectl
 **Different on purpose** (measured by `tools/consistency.py`, or outside its scope)
 | Where | Why |
 |---|---|
+| Offers with a picture on the pricing page have the price on its own row at the right and no button, the three main offers have it under the name | Two layouts of `<OfferCard>` for two widths |
 | Open and closed panels in "How startups work with us" and the stories | They are two states of one card |
 | The two halves of the 80/20 figure; the square inner corners of the joined sync bar | Each is one shape in parts |
 | About's title at display size; the homepage hero | One opening statement each |

@@ -146,7 +146,7 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 ## Rules
 - **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).
 - **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.
-- **The extended palette is only for the lanes of a schedule and the "What you keep" chips (`<KeepList>`)**, in light tints, never for icons elsewhere. Each bright color carries text and icons in its own dark partner only, always with a label, never as the only signal. Buttons, links and section backgrounds stay black, white and Mist.
+- **The extended palette is only for the lanes of a schedule, the "What you keep" chips (`<KeepList>`) and the service pills of `<TeamPlan>`**, in light tints, never for icons elsewhere. Each bright color carries text and icons in its own dark partner only, always with a label, never as the only signal. Buttons, links and section backgrounds stay black, white and Mist.
 - **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.
 - **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a scale step (`--color-gray-a10`); `tools/lint_tokens.py` fails on a step outside `tokens.css`. A new need maps to a step by its job; scales never grow past 12.
 - **Contrast.** Body (`gray-12`), secondary (`gray-a11`) and tertiary text (`gray-a10`) meet WCAG AA on white and Mist. Tertiary on black is `white-a7` (5.3:1). Disabled (`gray-a8`) is for disabled controls and the grey second line of headlines, an accepted exception.

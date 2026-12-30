@@ -1,0 +1,24 @@
+/* Team plan: a white card with a small map of the client's teams and ours on the left and the explanation on the right. On Mist. */
+@layer components {
+.team-plan{display:grid;grid-template-columns:var(--grid-split-5-6);align-items:center;gap:var(--space-32-48);padding:var(--card-media-inset);border-radius:var(--card-radius);background:var(--team-plan-bg);box-shadow:var(--offer-ring)}
+.team-plan-map{display:flex;flex-direction:column;align-items:center;padding:var(--space-24);border-radius:var(--card-radius-inset);background:var(--team-plan-map-bg)}
+.team-plan-map>p{margin:0 0 var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.team-plan-company{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-8);padding:var(--space-12);border-radius:var(--radius-surface-sm);background:var(--color-surface-muted-strong)}
+.team-plan-line{width:var(--border-width-thin);height:var(--size-32);background:var(--color-border-strong)}
+.team-plan-logo{display:grid;place-items:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-control);background:var(--color-surface-inverse)}
+.team-plan-logo img{display:block;width:auto;height:var(--size-20)}
+.team-plan-rows{display:grid;gap:var(--space-8);margin-top:var(--space-20)}
+.team-plan-rows>div{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-8)}
+/* The color of a service is its area: design pink, build blue, growth orange, AI yellow. */
+.team-plan-area{display:contents}
+.team-plan-area--design{--tag-bg:var(--color-accent-pink-soft);--tag-icon-color:var(--color-accent-pink-strong)}
+.team-plan-area--build{--tag-bg:var(--color-accent-blue-soft);--tag-icon-color:var(--color-accent-blue-strong)}
+.team-plan-area--growth{--tag-bg:var(--color-accent-orange-soft);--tag-icon-color:var(--color-accent-orange-strong)}
+.team-plan-area--ai{--tag-bg:var(--color-accent-soft);--tag-icon-color:var(--color-text-accent-strong)}
+.team-plan-face{width:var(--size-56);height:var(--tag-height);border-radius:var(--tag-radius);background:var(--color-surface-placeholder);box-shadow:var(--ring-control);overflow:hidden}
+.team-plan-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:darken}
+.team-plan-text{padding-right:var(--space-24)}
+.team-plan-text h3{margin:0;font-weight:var(--font-weight-regular);font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.team-plan-text p{margin:var(--space-16) 0 var(--space-24);max-width:var(--measure-md);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+@media (max-width:1000px){.team-plan{grid-template-columns:var(--grid-cols-1);gap:var(--space-24)}.team-plan-text{padding:0 var(--space-8) var(--space-8)}}
+}

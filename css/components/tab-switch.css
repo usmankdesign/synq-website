@@ -1,0 +1,12 @@
+/* Tab switch: a white pill with one dark thumb under the open tab. Every tab has the same width. A badge can stand after a label; on phones it sits on the top edge of the pill.
+   <div class="tab-switch" role="tablist" style="--tab-count:2;--tab-open:0"><button class="tab-switch-tab" role="tab" aria-selected="true">...</button></div> */
+@layer components {
+.tab-switch{--badge-height:var(--tab-switch-badge-height);position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:fit-content;max-width:100%;margin:0 auto;padding:var(--tab-switch-inset);border-radius:var(--radius-pill);background:var(--tab-switch-bg);box-shadow:var(--ring-control)}
+.tab-switch::before{content:"";position:absolute;top:var(--tab-switch-inset);bottom:var(--tab-switch-inset);left:var(--tab-switch-inset);width:calc((100% - 2*var(--tab-switch-inset))/var(--tab-count));border-radius:var(--radius-pill);background:var(--tab-switch-thumb);transform:translateX(calc(100%*var(--tab-open)));transition:transform var(--motion-moderate) var(--motion-ease)}
+.tab-switch-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--tab-switch-height);padding:0 var(--space-24-32);border:0;border-radius:var(--radius-pill);background:none;font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--tab-switch-color);cursor:pointer;transition:color var(--motion-base)}
+.tab-switch-tab[aria-selected="true"]{color:var(--tab-switch-active-color)}
+.tab-switch-tab:not([aria-selected="true"]):hover{color:var(--color-text-secondary)}
+.tab-switch-tab:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--space-8)}
+@media (max-width:480px){.tab-switch{width:100%;box-sizing:border-box}.tab-switch-tab{padding:0 var(--space-8)}.tab-switch-tab .badge{position:absolute;top:calc(-1*var(--tab-switch-inset));right:var(--space-16);transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.tab-switch::before,.tab-switch-tab{transition:none}}
+}
