@@ -1,0 +1,10 @@
+---
+// The behaviour of StepTabs and ValueTabs in one file. Both blocks render it; Astro adds it once a page, so the two together cost one request.
+---
+<script>
+import { autoTabs } from '../scripts/lib/auto-tabs';
+import { stepTabs } from '../scripts/lib/step-tabs';
+import { $$ } from '../scripts/lib/dom';
+$$('.value-tabs').forEach(autoTabs);
+$$('.step-tabs').forEach(stepTabs);
+</script>

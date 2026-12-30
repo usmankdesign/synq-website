@@ -696,17 +696,21 @@
   --agent-yellow:var(--color-accent-soft);
   --agent-yellow-label:var(--color-accent-faint);
 
-  /* Showcase */
-  --showcase-bg:var(--color-surface-muted);
-  --showcase-bg-dark:var(--color-surface-inverse);
-  --showcase-card:58%;
-  --showcase-glow:radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent);
-  --showcase-glow-dark:radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent);
-  --showcase-height:var(--size-480);
-  --showcase-inset:var(--space-24-40);
-  --showcase-line:var(--color-border-default);
-  --showcase-side:var(--size-120);
-  --showcase-stagger:var(--duration-200);
+  /* App screen */
+  --app-screen-bg:var(--color-surface-muted);
+  --app-screen-calendar:minmax(0,2fr) minmax(0,1fr);
+  --app-screen-dots:radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted);
+  --app-screen-edge:var(--border-width-thin) solid var(--color-border-default);
+  --app-screen-face-ring:0 0 0 2px var(--color-surface-raised);
+  --app-screen-film:repeat(5,minmax(0,1fr));
+  --app-screen-gutter:var(--space-20);
+  --app-screen-height:calc(var(--size-560) + 2*var(--space-24));
+  --app-screen-inset:var(--space-16-24);
+  --app-screen-side:calc(var(--size-120) + var(--space-24));
+  --app-screen-stagger:var(--duration-200);
+  --app-screen-swatches:minmax(0,1.4fr) repeat(3,minmax(0,1fr));
+  --app-screen-week:repeat(7,minmax(0,1fr));
+  --app-screen-zoom:.8;
 
   /* Auto tabs */
   --auto-tabs-hold:var(--motion-loop-drift);

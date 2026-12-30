@@ -1,0 +1,81 @@
+/* App screens for the website design page: design, review, chat, editor, booking, report. The window itself is in app-screen.css. */
+@layer components {
+/* A message over the window: editor, booking */
+.app-screen-toast{position:absolute;right:calc(-1*var(--space-16));bottom:var(--space-20);z-index:1;display:flex;gap:var(--space-12);padding:var(--space-16)!important}
+/* design: a canvas with pages */
+.app-screen-boards{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 0}
+.app-screen-phone{position:absolute;right:var(--space-20);bottom:var(--space-20);width:38%;overflow:hidden;border-radius:var(--radius-surface-sm);box-shadow:var(--app-screen-face-ring),var(--elevation-float)}
+.app-screen-phone img{width:100%;height:auto}
+.app-screen--design .app-screen-cursor{left:44%;top:56%}
+/* review: a page with numbered notes */
+.app-screen-page{position:relative;margin:calc(-1*var(--app-screen-gutter)) calc(-1*var(--app-screen-gutter)) 0;flex:1;overflow:hidden}
+.app-screen-page img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.app-screen-pin{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round) var(--radius-round) var(--radius-round) 0;background:var(--color-accent);color:var(--color-text-on-accent)}
+.app-screen-page .app-screen-pin{position:absolute;left:3.5%;top:30%;box-shadow:var(--app-screen-face-ring),var(--elevation-overlay)}
+.app-screen-page .app-screen-pin:nth-of-type(2){top:59%}
+.app-screen-page .app-screen-pin:nth-of-type(3){top:80%}
+.app-screen-notes{margin:calc(-1*var(--space-16)) calc(-1*var(--app-screen-gutter)) calc(-1*var(--app-screen-gutter))!important;display:grid;grid-template-columns:var(--grid-cols-3);border-top:var(--app-screen-edge)}
+.app-screen-notes li{padding:var(--space-16)}
+.app-screen-notes li+li{border-left:var(--app-screen-edge)}
+.app-screen-notes p{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-12)}
+/* chat */
+.app-screen-ask{align-self:flex-end;max-width:84%;padding:var(--space-12) var(--space-16)!important;border-radius:var(--radius-surface-sm);background:var(--color-surface-muted-strong)}
+.app-screen-steps{display:grid;gap:var(--space-12);counter-reset:step}
+.app-screen-steps li{position:relative;padding-left:var(--space-32);counter-increment:step}
+.app-screen-steps li:before{content:counter(step);position:absolute;left:0;width:var(--size-20);border-radius:var(--radius-badge);background:var(--color-surface-placeholder);text-align:center}
+.app-screen-source{display:flex;align-items:center;gap:var(--space-12);margin-top:var(--space-8)!important;padding:var(--space-12)!important;border-radius:var(--radius-chip) var(--radius-chip) 0 0;background:var(--color-accent-soft)}
+.app-screen-source small{margin-left:auto;color:inherit}
+.app-screen-source i,.app-screen-prompt i{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-screen :is(.app-screen-source,.app-screen-prompt,.app-screen-related) svg{width:var(--size-16);height:var(--size-16)}
+.app-screen-quote{padding:var(--space-12)!important;border-radius:0 0 var(--radius-chip) var(--radius-chip);box-shadow:var(--ring-control);color:var(--color-text-secondary)}
+.app-screen-related{color:var(--color-text-primary)}
+.app-screen-related li{display:flex;align-items:center;justify-content:space-between;padding:var(--space-8) 0;border-bottom:var(--app-screen-edge)}
+.app-screen-prompt{display:flex;align-items:center;justify-content:space-between;margin-top:auto!important;padding:var(--space-8) var(--space-8) var(--space-8) var(--space-16)!important;border-radius:var(--radius-control);box-shadow:var(--ring-control);color:var(--color-text-secondary)}
+.app-screen-prompt i{transform:rotate(-90deg)}
+/* editor */
+.app-screen-field{display:flex;flex-direction:column;gap:var(--space-4);color:var(--color-text-secondary)}
+.app-screen-field>:is(p,div){padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.app-screen-field.is-on>p{box-shadow:var(--ring-selected-inset);font-weight:var(--font-weight-semibold)}
+.app-screen-field:has(img){flex:1}
+.app-screen-field img{flex:1 1 var(--space-0);width:100%;min-height:var(--size-120);object-fit:cover;border-radius:var(--radius-badge)}
+.app-screen-rich p:first-child{display:flex;gap:var(--space-16);margin-bottom:var(--space-8);padding-bottom:var(--space-8);border-bottom:var(--app-screen-edge);white-space:nowrap}
+.app-screen-state{display:grid;justify-items:end}
+.app-screen-state em{grid-area:1/1;padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-placeholder)}
+.app-screen-state em+em{background:var(--color-accent)}
+.app-screen--editor .app-screen-cursor{right:var(--space-24);top:calc(-1*var(--space-20))}
+/* booking */
+.app-screen-host{display:flex;align-items:center;gap:var(--space-16)}
+.app-screen-host img{width:var(--size-56);height:var(--size-56)}
+.app-screen-calendar{flex:1;display:grid;grid-template-columns:var(--app-screen-calendar);gap:var(--space-24);padding-top:var(--space-16);border-top:var(--app-screen-edge)}
+.app-screen-calendar>div{display:flex;flex-direction:column;gap:var(--space-8)}
+.app-screen-calendar ol{flex:1;display:grid;grid-template-columns:var(--app-screen-week);place-items:center}
+.app-screen-calendar li{display:grid;place-items:center;border-radius:var(--radius-badge)}
+.app-screen-calendar ol li{min-width:var(--size-32);height:var(--size-32)}
+.app-screen-calendar ol .is-on{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-screen-calendar .is-off{color:var(--color-text-disabled)}
+.app-screen-calendar ul{flex:1;display:grid;gap:var(--space-8)}
+.app-screen-calendar ul li{min-height:var(--size-40);box-shadow:var(--ring-control)}
+.app-screen-calendar ul .is-on{background:var(--color-accent);box-shadow:none;font-weight:var(--font-weight-semibold)}
+.app-screen-path ol{display:grid;grid-template-columns:var(--grid-cols-4);margin-top:var(--space-8)}
+.app-screen-path li{padding:var(--space-12) var(--space-8) 0 0;border-top:var(--border-width-thick) solid var(--color-surface-inverse);color:var(--color-text-secondary)}
+.app-screen-path li:last-child{border-color:var(--color-accent)}
+.app-screen-path b{color:var(--color-text-primary)}
+.app-screen--booking .app-screen-toast{top:var(--space-16);bottom:auto}
+.app-screen--booking .app-screen-cursor{right:var(--space-32);top:42%}
+/* report */
+.app-screen-scores{display:grid;grid-template-columns:var(--grid-cols-4);text-align:center}
+.app-screen-scores p{display:grid;justify-items:center;gap:var(--space-8)}
+.app-screen-scores :is(svg,b){grid-area:1/1;align-self:center}
+.app-screen-scores b{font-size:var(--text-heading-6-size)}
+.app-screen-scores svg{width:var(--size-80);height:var(--size-80);transform:rotate(-90deg);fill:none;stroke:var(--color-surface-placeholder);stroke-width:5}
+.app-screen-scores circle+circle{stroke:var(--color-accent);stroke-linecap:round}
+.app-screen-film{display:grid;grid-template-columns:var(--app-screen-film);gap:var(--space-8);text-align:center}
+.app-screen-film li{display:flex;flex-direction:column;gap:var(--space-4)}
+.app-screen-film p{position:relative;aspect-ratio:1.1;overflow:hidden;border-radius:var(--radius-badge);box-shadow:var(--ring-media)}
+.app-screen-film img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.app-screen-metrics{flex:1;display:grid}
+.app-screen-metrics li{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) 0;border-top:var(--app-screen-edge)}
+.app-screen-metrics b{margin-left:auto}
+.app-screen-metrics small{min-width:var(--size-96);text-align:right}
+@media (max-width:620px){.app-screen-page{flex:none;aspect-ratio:1.15}.app-screen .app-screen-page .app-screen-pin{left:1%;width:var(--size-24);height:var(--size-24)}.app-screen-notes{flex:1;grid-template-columns:var(--grid-cols-1)}.app-screen-notes li{display:grid;grid-template-columns:var(--size-56) minmax(0,1fr);align-content:center}.app-screen-notes li p{grid-row:span 2;margin:0}.app-screen-notes .check-mark{display:none}.app-screen-notes li+li{border-left:0;border-top:var(--app-screen-edge)}.app-screen-toast{right:var(--space-8)}.app-screen--booking .app-screen-toast{display:none}}
+}

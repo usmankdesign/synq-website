@@ -2,8 +2,9 @@
 // Value tabs: what you get, as numbered results beside each other in one frame. Each says what usually happens, what you get with us, and shows it.
 // It moves on by itself while in view and stops when someone chooses a result. See design-system/components/value-tabs.md.
 import Icon from './Icon.astro';
+import TabScripts from './TabScripts.astro';
 import CheckMark from './CheckMark.astro';
-import Showcase, { type Example } from './Showcase.astro';
+import AppScreen, { type Example } from './AppScreen.astro';
 import '../../css/components/auto-tabs.css';
 import '../../css/components/value-tabs.css';
 interface Value { id: string; name: string; topic: string; usual: string; ours: string; points: string[]; example: Example }
@@ -19,12 +20,8 @@ const { items, label, usualLabel, oursLabel } = Astro.props;
 <div class="value-panel-ours"><p class="tag tag--sm tag--accent">{oursLabel}</p><p>{x.ours}</p></div>
 <ul>{x.points.map(p => <li><CheckMark />{p}</li>)}</ul>
 </div>
-<div class="value-panel-media"><Showcase example={x.example} /></div>
+<div class="value-panel-media"><AppScreen example={x.example} /></div>
 </div>)}</div>
 <button class="auto-tabs-pause" type="button" aria-label="Pause the results" data-pause><Icon name="pause" /><Icon name="play-solid" /></button>
 </div>
-<script>
-import { autoTabs } from '../scripts/lib/auto-tabs';
-import { $$ } from '../scripts/lib/dom';
-$$('.value-tabs').forEach(autoTabs);
-</script>
+<TabScripts />

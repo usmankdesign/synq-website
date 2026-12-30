@@ -120,7 +120,7 @@
         "id": "message",
         "name": "Understood in seconds",
         "topic": "Message",
-        "usual": "The first line could belong to any company, so visitors guess what you do and leave.",
+        "usual": "The first line could belong to any company in your market, so visitors guess for a moment what you do, then leave for a clearer site.",
         "ours": "Your first screen says what you do, who it is for and what to do next. We write the words before we design the page, so every picture supports the message.",
         "points": [
           "Words before visuals",
@@ -128,23 +128,29 @@
           "One idea in each section"
         ],
         "example": {
-          "kind": "page",
-          "tone": "dark",
-          "caption": "Workwize, first screen",
-          "alt": "The first screen of a Workwize page with three notes on it: what you do, what people gain and what to do next",
+          "kind": "review",
           "title": "Workwize",
+          "address": "goworkwize.com",
+          "people": [
+            "sibghat",
+            "usman"
+          ],
+          "action": "Approve",
+          "alt": "The first screen of the Workwize website with three numbered notes: what you do, what people gain and what to do next, all checked",
           "picture": "img/workwize-page-hero.webp",
           "notes": [
-            "What you do",
-            "What people gain",
-            "What to do next"
-          ],
-          "person": {
-            "photo": "img/team-sibghat.webp",
-            "name": "Sibghat"
-          },
-          "says": [
-            "Three questions, answered before anyone scrolls."
+            [
+              "What you do",
+              "One line, no jargon"
+            ],
+            [
+              "What they gain",
+              "No more spreadsheets"
+            ],
+            [
+              "What to do next",
+              "One clear button"
+            ]
           ]
         }
       },
@@ -152,67 +158,155 @@
         "id": "found",
         "name": "Found by Google and AI",
         "topic": "Search",
-        "usual": "The site looks good, but Google and AI assistants can't tell what it is about.",
-        "ours": "Every page answers one real question your buyers ask, in a form that Google and AI tools can read.",
+        "usual": "The site looks good, but Google and AI assistants can't tell what it is about, so they send your buyers to a competitor instead.",
+        "ours": "Every page answers one real question your buyers ask, written and built in a form that Google and AI tools can read and quote.",
         "points": [
           "Titles and structured data",
           "Old addresses redirected"
         ],
         "example": {
           "kind": "chat",
-          "caption": "Example",
-          "alt": "A buyer asks an AI assistant how remote teams get laptops to new hires. The answer names your company's guide as its source",
+          "title": "AI assistant",
+          "icon": "service/sparkle",
+          "example": true,
+          "alt": "A buyer asks an AI assistant how remote teams get laptops to new hires on time. It answers in three steps and names your company's guide as the source",
+          "side": [
+            {
+              "name": "Today",
+              "items": [
+                [
+                  "chat",
+                  "New laptops"
+                ],
+                [
+                  "chat",
+                  "Options"
+                ],
+                [
+                  "chat",
+                  "IT budget"
+                ]
+              ]
+            },
+            {
+              "name": "Yesterday",
+              "items": [
+                [
+                  "chat",
+                  "First week"
+                ],
+                [
+                  "chat",
+                  "Returns"
+                ]
+              ]
+            }
+          ],
+          "on": "New laptops",
           "ask": "How do remote teams get laptops to new hires on time?",
-          "answer": [
-            "Most teams stop shipping from one office. They order from a supplier in the new hire's country and set the laptop up remotely.",
-            "Start about two weeks before the first day, so customs and delivery don't delay it."
+          "answer": "Most teams stop shipping from one office. A setup that works in every country has three parts:",
+          "steps": [
+            [
+              "Order locally.",
+              "Use a supplier in the new hire's country, so nothing waits at customs."
+            ],
+            [
+              "Start two weeks early.",
+              "That leaves time for delivery and a spare."
+            ],
+            [
+              "Set it up remotely.",
+              "The laptop is ready when they open the box."
+            ]
           ],
           "source": [
-            "Y",
             "Laptops for new hires, a guide",
-            "yourcompany.com"
+            "yourcompany.com",
+            "“Order in the country where the person works.”"
           ],
-          "prompt": "Ask anything"
+          "related": [
+            "What does shipping a laptop cost?",
+            "Who collects it when someone leaves?"
+          ],
+          "prompt": "Ask a follow-up"
         }
       },
       {
         "id": "level",
         "name": "Looks like you today",
         "topic": "Design",
-        "usual": "The company has moved on, but the website still looks like the first version.",
-        "ours": "A look of its own, with pictures that explain the product at a glance. Phones get their own full design.",
+        "usual": "The company has moved on, but the website still looks like the first version. Buyers start to wonder if the product is that old too.",
+        "ours": "A look of its own, with pictures that explain the product at a glance. Phones get their own full design, not a squeezed copy of the big one.",
         "points": [
           "No templates",
           "Product pictures and motion",
           "Designed for phones too"
         ],
         "example": {
-          "kind": "fan",
-          "tone": "dark",
-          "caption": "Our work",
-          "alt": "Three websites we designed: Workwize, AI Penguin and Aliando",
-          "cards": [
-            [
-              "img/workwize-cover.webp",
-              "Workwize"
-            ],
-            [
-              "img/aliando-cover.webp",
-              "Aliando"
-            ],
-            [
-              "img/ai-penguin-mobile.webp",
-              "AI Penguin",
-              "50% more engagement after the relaunch"
-            ]
-          ]
+          "kind": "design",
+          "title": "AI Penguin website",
+          "logo": "img/logos/aipenguin-mark.svg",
+          "people": [
+            "zeeshan",
+            "arslan"
+          ],
+          "action": "Present",
+          "alt": "The AI Penguin website in a design tool: two pages side by side and the phone version on top",
+          "side": [
+            {
+              "name": "Pages",
+              "items": [
+                [
+                  "layout-page",
+                  "Home"
+                ],
+                [
+                  "layout-page",
+                  "Services"
+                ],
+                [
+                  "layout-page",
+                  "About"
+                ],
+                [
+                  "layout-page",
+                  "Blog"
+                ],
+                [
+                  "layout-page",
+                  "Contact"
+                ]
+              ]
+            },
+            {
+              "name": "System",
+              "items": [
+                [
+                  "palette",
+                  "Styles"
+                ],
+                [
+                  "components",
+                  "Parts"
+                ],
+                [
+                  "phone",
+                  "Phone"
+                ]
+              ]
+            }
+          ],
+          "on": "Home",
+          "picture": "img/ai-penguin-pages.webp",
+          "phone": "img/ai-penguin-mobile.webp",
+          "cursor": "Zeeshan"
         }
       },
       {
         "id": "edit",
         "name": "Your team runs it",
         "topic": "Editing",
-        "usual": "Every small text change waits for a developer. New pages take weeks, and the team slowly stops touching the website.",
+        "usual": "Every small text change waits for a developer. New pages take weeks, and the team slowly stops touching the website at all.",
         "ours": "Your team changes words, adds pages and publishes without asking us. You get ready-made sections, a walkthrough and written notes, so new people can learn it too.",
         "points": [
           "Reusable sections",
@@ -220,39 +314,71 @@
           "Walkthrough and written notes"
         ],
         "example": {
-          "kind": "posts",
-          "caption": "Example, Workwize blog",
-          "alt": "A marketing lead opens the list of Workwize blog posts and publishes a draft. It is live at once",
-          "title": "Blog posts",
+          "kind": "editor",
+          "title": "Workwize blog",
+          "logo": "img/logos/workwize-mark.svg",
+          "example": true,
           "action": "Publish",
-          "cursors": [
-            "Your marketing lead"
+          "actionTurn": 12,
+          "alt": "A blog post open in a simple editor: a marketing lead changes the title, sees the cover picture and text, and publishes. It is live at once",
+          "side": [
+            {
+              "name": "Content",
+              "items": [
+                [
+                  "layout-page",
+                  "Pages"
+                ],
+                [
+                  "article",
+                  "Blog posts"
+                ],
+                [
+                  "users",
+                  "Customers"
+                ],
+                [
+                  "question",
+                  "Questions"
+                ],
+                [
+                  "image",
+                  "Pictures"
+                ]
+              ]
+            },
+            {
+              "name": "Build",
+              "items": [
+                [
+                  "blocks",
+                  "Sections"
+                ],
+                [
+                  "notebook",
+                  "Your notes"
+                ]
+              ]
+            }
           ],
-          "rows": [
+          "on": "Blog posts",
+          "crumb": "Blog posts / Edit",
+          "heading": "6 reasons remote work helps your company",
+          "picture": "img/workwize-post-team.webp",
+          "text": "People choose where they work best. The company hires from anywhere, and the office gets smaller.",
+          "fields": [
             [
-              "img/workwize-post-travel.webp",
-              "Time for a workation? The best destinations",
-              "Equipment retrieval",
-              "Draft"
+              "Category",
+              "Asset management"
             ],
             [
-              "img/workwize-post-team.webp",
-              "6 reasons why remote working will benefit your company",
-              "Asset management",
-              "Live"
-            ],
-            [
-              "img/workwize-post-process.webp",
-              "Employee offboarding: 6 best practices",
-              "Onboarding",
-              "Live"
-            ],
-            [
-              "img/workwize-post-laptop.webp",
-              "Hardware procurement: avoid these 4 things",
-              "Procurement",
-              "Live"
+              "Address",
+              "/blog/remote-work"
             ]
+          ],
+          "toast": [
+            "Your post is live",
+            "Published without a developer"
           ]
         }
       },
@@ -260,7 +386,7 @@
         "id": "calls",
         "name": "Visits become calls",
         "topic": "Conversion",
-        "usual": "People read, look around and leave, and nobody knows why.",
+        "usual": "People read a page or two, look around and leave. Nobody on your team knows where they stopped, or what was missing for them.",
         "ours": "Each page leads to one clear next step that also works well on a phone. You can see how many people take it, and where the others stop.",
         "points": [
           "One main action a page",
@@ -268,34 +394,61 @@
           "Tracking from day one"
         ],
         "example": {
-          "kind": "request",
-          "tone": "dark",
-          "caption": "Example",
-          "alt": "A visitor fills in a short form and asks for a demo. The team gets the request at once, with the pages the visitor read before",
+          "kind": "booking",
           "title": "Book a demo",
-          "action": "Book a demo",
-          "fields": [
+          "address": "yourcompany.com/demo",
+          "example": true,
+          "alt": "A booking page for a product demo: a visitor picks Tuesday 19 January at 11:30 and the call is booked. Below, the pages they saw first: Google, guide, pricing",
+          "host": [
+            "arslan",
+            "Product demo",
+            "See it with your own data"
+          ],
+          "chips": [
             [
-              "Work email",
-              "maya@yourclient.com"
+              "pulse",
+              "30 minutes"
             ],
             [
-              "Team size",
-              "50 to 200"
-            ],
-            [
-              "What would you like to see?",
-              "The reports, please"
+              "video",
+              "Video call"
             ]
           ],
-          "news": [
-            "New demo request",
-            "Maya, 50 to 200 people"
+          "month": "January 2027",
+          "offset": 4,
+          "day": 19,
+          "from": 11,
+          "dayName": "Tue 19",
+          "times": [
+            "10:00",
+            "11:30",
+            "14:00",
+            "15:30",
+            "16:00"
           ],
+          "time": "11:30",
+          "pathName": "How this visitor got here",
           "path": [
-            "Google",
-            "Guide",
-            "Pricing"
+            [
+              "Google",
+              "A question"
+            ],
+            [
+              "Guide",
+              "4 min read"
+            ],
+            [
+              "Pricing",
+              "2 visits"
+            ],
+            [
+              "Demo",
+              "Booked"
+            ]
+          ],
+          "toast": [
+            "New demo booked",
+            "Tuesday, 11:30"
           ]
         }
       },
@@ -303,18 +456,23 @@
         "id": "fast",
         "name": "Fast and easy to use",
         "topic": "Speed and access",
-        "usual": "Heavy pictures and scripts slow the site down, and people who use a keyboard or a screen reader can't get through.",
-        "ours": "We test speed, phones, keyboard use and contrast before the site goes live, and fix what fails.",
+        "usual": "Heavy pictures and scripts slow the site down, and people who use a keyboard or a screen reader can't get through to the form.",
+        "ours": "We test speed, phones, keyboard use and contrast before the site goes live. Whatever fails gets fixed before launch, not after it.",
         "points": [
           "Pictures sized for each screen",
           "WCAG 2.2 checked"
         ],
         "example": {
           "kind": "report",
-          "caption": "Example",
-          "alt": "A page test with high scores for speed, access, good practice and search, and short loading times",
-          "title": "yourcompany.com",
-          "action": "Mobile",
+          "title": "Speed report",
+          "address": "yourcompany.com",
+          "example": true,
+          "action": "Run again",
+          "alt": "A speed and access report with scores from 98 to 100, the page loading step by step in 1.4 seconds, and four measurements within their limits",
+          "chips": [
+            "Computer",
+            "Phone"
+          ],
           "scores": [
             [
               "Speed",
@@ -333,22 +491,54 @@
               100
             ]
           ],
-          "rows": [
+          "picture": "img/workwize-page-hero.webp",
+          "film": [
+            [
+              "0.3 s",
+              100
+            ],
+            [
+              "0.6 s",
+              86
+            ],
+            [
+              "0.9 s",
+              42
+            ],
+            [
+              "1.1 s",
+              22
+            ],
+            [
+              "1.4 s",
+              0
+            ]
+          ],
+          "metrics": [
             [
               "Main content shows",
-              "1.4 s"
+              "1.4 s",
+              "limit 2.5 s"
             ],
             [
               "Answers a tap",
-              "80 ms"
+              "80 ms",
+              "limit 200 ms"
             ],
             [
               "Layout shift",
-              "0.01"
+              "0.01",
+              "limit 0.1"
             ],
             [
               "Page weight",
-              "420 KB"
+              "420 KB",
+              "limit 1 MB"
+            ],
+            [
+              "Text contrast",
+              "7 to 1",
+              "limit 4.5"
             ]
           ]
         }

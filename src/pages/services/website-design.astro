@@ -28,6 +28,7 @@ import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/website-design.json';
 import projects from '../../data/projects.json';
+import '../../../css/components/app-screen-web.css';
 import '../../../css/pages/website-design.css';
 
 type Values = ComponentProps<typeof ValueTabs>['items'];
@@ -114,17 +115,17 @@ const ld = {
 <Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
-<Section id="reviews" labelledby="reviews-h">
-<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
-<ReviewStrip />
-</Section>
-
 <Section tone="inverse" id="pricing" labelledby="pricing-h">
 <SectionHead eyebrow={data.pricing.eyebrow} title={data.pricing.title} titleGrey={data.pricing.titleGrey} lede={data.pricing.lede} id="pricing-h" layout="split" inverse />
 <PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
 </Section>
 
-<Section id="questions" labelledby="questions-h">
+<Section id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
+<Section space="continue" id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
 <AccordionList items={data.faq.items} />

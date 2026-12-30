@@ -6929,108 +6929,148 @@
    }
   }
  },
- "showcase": {
-  "bg": {
+ "app": {
+  "screen-bg": {
    "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--color-surface-muted)",
-     "name": "--showcase-bg"
+     "name": "--app-screen-bg"
     }
    }
   },
-  "bg-dark": {
-   "$value": "{color.surface-inverse}",
+  "screen-calendar": {
+   "$value": "minmax(0,2fr) minmax(0,1fr)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-inverse)",
-     "name": "--showcase-bg-dark"
+     "css": "minmax(0,2fr) minmax(0,1fr)",
+     "name": "--app-screen-calendar"
     }
    }
   },
-  "card": {
-   "$value": "58%",
+  "screen-dots": {
+   "$value": "radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "58%",
-     "name": "--showcase-card"
+     "css": "radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)",
+     "name": "--app-screen-dots"
     }
    }
   },
-  "glow": {
-   "$value": "radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent)",
+  "screen-edge": {
+   "$value": "var(--border-width-thin) solid var(--color-border-default)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent)",
-     "name": "--showcase-glow"
+     "css": "var(--border-width-thin) solid var(--color-border-default)",
+     "name": "--app-screen-edge"
     }
    }
   },
-  "glow-dark": {
-   "$value": "radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent)",
+  "screen-face-ring": {
+   "$value": "0 0 0 2px var(--color-surface-raised)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent)",
-     "name": "--showcase-glow-dark"
+     "css": "0 0 0 2px var(--color-surface-raised)",
+     "name": "--app-screen-face-ring"
     }
    }
   },
-  "height": {
-   "$value": "{size.480}",
+  "screen-film": {
+   "$value": "repeat(5,minmax(0,1fr))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "repeat(5,minmax(0,1fr))",
+     "name": "--app-screen-film"
+    }
+   }
+  },
+  "screen-gutter": {
+   "$value": "{space.20}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-480)",
-     "name": "--showcase-height"
+     "css": "var(--space-20)",
+     "name": "--app-screen-gutter"
     }
    }
   },
-  "inset": {
-   "$value": "{space.24-40}",
+  "screen-height": {
+   "$value": "calc(var(--size-560) + 2*var(--space-24))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--size-560) + 2*var(--space-24))",
+     "name": "--app-screen-height"
+    }
+   }
+  },
+  "screen-inset": {
+   "$value": "{space.16-24}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-40)",
-     "name": "--showcase-inset"
+     "css": "var(--space-16-24)",
+     "name": "--app-screen-inset"
     }
    }
   },
-  "line": {
-   "$value": "{color.border-default}",
+  "screen-side": {
+   "$value": "calc(var(--size-120) + var(--space-24))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-border-default)",
-     "name": "--showcase-line"
+     "css": "calc(var(--size-120) + var(--space-24))",
+     "name": "--app-screen-side"
     }
    }
   },
-  "side": {
-   "$value": "{size.120}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-120)",
-     "name": "--showcase-side"
-    }
-   }
-  },
-  "stagger": {
+  "screen-stagger": {
    "$value": "{duration.200}",
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--duration-200)",
-     "name": "--showcase-stagger"
+     "name": "--app-screen-stagger"
+    }
+   }
+  },
+  "screen-swatches": {
+   "$value": "minmax(0,1.4fr) repeat(3,minmax(0,1fr))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "minmax(0,1.4fr) repeat(3,minmax(0,1fr))",
+     "name": "--app-screen-swatches"
+    }
+   }
+  },
+  "screen-week": {
+   "$value": "repeat(7,minmax(0,1fr))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "repeat(7,minmax(0,1fr))",
+     "name": "--app-screen-week"
+    }
+   }
+  },
+  "screen-zoom": {
+   "$value": 0.8,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".8",
+     "name": "--app-screen-zoom"
     }
    }
   }
