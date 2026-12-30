@@ -18,13 +18,13 @@ const icon = (name: string) => `service/${name}` as IconName;
 <p class="visual-row is-between"><strong>{x.lead}</strong><b class="visual-pill">{x.count}</b></p>
 <ul class="visual-parts">{[1, 1, 1, 0].map((on, i) => <li class:list={[on && 'is-on']} style={at(i * 2)}></li>)}</ul>
 <ul class="visual-todo">{x.tasks.map(([name, note]: string[], i: number) => <li class="visual-row" style={at(i * 2)}><CheckMark /><span class="visual-grow">{name}</span><span class="visual-quiet">{note}</span></li>)}</ul>
-<div class="visual-card is-float visual-stack" style={at(7)}><p class="visual-row"><i class="visual-ring"></i><strong>{x.now}</strong></p><div class="visual-row"><img class="visual-thumb" src={x.item[0]} alt="" loading="lazy"><p class="visual-name"><span>{x.item[1]}</span><span class="visual-quiet">{x.item[2]}</span></p><strong>{x.item[3]}</strong></div><p class="visual-buttons"><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p></div>
+<div class="visual-card is-float visual-stack" style={at(7)}><p class="visual-row"><i class="visual-ring"></i><strong>{x.now}</strong></p><div class="visual-row"><img class:list={['visual-thumb', x.item[0].includes('laptop') && 'is-whole']} src={x.item[0]} alt="" loading="lazy"><p class="visual-name"><span>{x.item[1]}</span><span class="visual-quiet">{x.item[2]}</span></p><strong>{x.item[3]}</strong></div><p class="visual-buttons"><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p></div>
 </div> : <div class="visual-pane">
 <div class="visual-row"><p class="visual-name"><span class="visual-line">{x.value}</span><span class="visual-quiet">{x.label}</span></p><b class="visual-button" style={at(9)}>{x.button}</b></div>
 <div class="visual-graph"><ol class="visual-scale-y">{x.scale.map((t: string) => <li>{t}</li>)}</ol>
 <ol class="visual-bars">{x.bars.map((n: number, i: number) => <li class:list={[i === 5 && 'is-on']}><i style={`height:${n}%;${at(i)}`}></i>{i === 5 && <b style={at(7)}>{x.tip}</b>}</li>)}</ol>
 <ol class="visual-months">{x.months.map((t: string) => <li>{t}</li>)}</ol></div>
-<ul class="visual-list">{x.rows.map(([src, name, who, state]: string[], i: number) => <li class="visual-row" style={at(8 + i)}><img class="visual-thumb" src={src} alt="" loading="lazy"><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{who}</span></p><b class:list={['visual-pill', !i && 'is-on']}>{state}</b></li>)}</ul>
+<ul class="visual-list">{x.rows.map(([src, name, who, state]: string[], i: number) => <li class="visual-row" style={at(8 + i)}><img class:list={['visual-thumb', src.includes('laptop') && 'is-whole']} src={src} alt="" loading="lazy"><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{who}</span></p><b class:list={['visual-pill', !i && 'is-on']}>{state}</b></li>)}</ul>
 </div>}
 </div>}
 {x.kind === 'flow' && <div class="visual-paper"><div class="visual-flow">
@@ -34,7 +34,7 @@ const icon = (name: string) => `service/${name}` as IconName;
 <div class="visual-screen is-fail" style={at(7)}><span class="visual-quiet">{x.fail[0]}</span><div class="visual-card is-float visual-row"><p class="visual-name"><strong class="visual-danger">{x.fail[1]}</strong><span class="visual-quiet">{x.fail[2]}</span></p><b class="visual-button is-light">{x.fail[3]}</b></div></div>
 </div></div>}
 {x.kind === 'agent' && <>
-<ul class="visual-lines">{x.lines.map(([src, name, price]: string[], i: number) => <li class:list={['visual-row', i === 1 && 'is-on']}><img class="visual-thumb" src={src} alt="" loading="lazy"><p>{name}</p>{i === 1 ? <s>{price}</s> : <span>{price}</span>}</li>)}</ul>
+<ul class="visual-lines">{x.lines.map(([src, name, price]: string[], i: number) => <li class:list={['visual-row', i === 1 && 'is-on']}><img class:list={['visual-thumb', src.includes('laptop') && 'is-whole']} src={src} alt="" loading="lazy"><p>{name}</p>{i === 1 ? <s>{price}</s> : <span>{price}</span>}</li>)}</ul>
 <p class="visual-row visual-total"><span class="visual-grow visual-quiet">{x.total[0]}</span><s class="visual-quiet">{x.total[1]}</s><strong>{x.total[2]}</strong></p>
 </>}
 {x.kind === 'agent' && <div slot="over" class="visual-card is-float visual-helper visual-stack" style={at(4)}>
@@ -46,7 +46,7 @@ const icon = (name: string) => `service/${name}` as IconName;
 {i === 0 && <><i class="visual-tile"><Icon name="service/folder" /></i><strong>{x.empty[0]}</strong><b class="visual-button">{x.empty[1]}</b></>}
 {i === 1 && [84, 62, 74].map(w => <p class="visual-bones"><i></i><i style={`width:${w}%`}></i><i></i></p>)}
 {i === 2 && <><i class="visual-tile visual-danger"><Icon name="service/plugs" /></i><strong>{x.error[0]}</strong><b class="visual-button is-light">{x.error[1]}</b></>}
-{i === 3 && <><img class="visual-thumb" src={x.success[0]} alt="" loading="lazy"><p class="visual-name"><strong>{x.success[1]}</strong><span class="visual-quiet">{x.success[2]}</span></p><CheckMark /></>}
+{i === 3 && <><img class:list={['visual-thumb', x.success[0].includes('laptop') && 'is-whole']} src={x.success[0]} alt="" loading="lazy"><p class="visual-name"><strong>{x.success[1]}</strong><span class="visual-quiet">{x.success[2]}</span></p><CheckMark /></>}
 </div></li>)}</ul>}
 {x.kind === 'system' && <div class="visual-shell is-library">
 <ul class="visual-library">{x.menu.map((t: string, i: number) => <li class:list={[i === 1 && 'is-on']}>{t}</li>)}</ul>

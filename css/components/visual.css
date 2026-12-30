@@ -38,8 +38,8 @@
 .visual-stack{display:grid;gap:var(--space-12)}
 .visual-card{box-sizing:border-box;padding:var(--space-12);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control)}
 .visual-card.is-float{box-shadow:var(--ring-control),var(--elevation-overlay)}
-.visual-thumb[src*="laptop"]{object-fit:contain;background:var(--visual-bg)}
 .visual-thumb{flex:none;width:var(--size-40);height:var(--size-40);object-fit:cover;border-radius:var(--radius-badge);background:var(--color-surface-muted);box-shadow:var(--ring-media)}
+.visual-thumb.is-whole{object-fit:contain;background:var(--visual-bg)}
 .visual-body:has(>:is(.visual-shell,.visual-paper)){align-content:stretch;padding:0}
 .visual-shell{display:grid;grid-template-columns:var(--size-56) minmax(0,1fr)}
 .visual-pane{display:grid;align-content:center;gap:var(--space-16);padding:var(--space-16-24) var(--space-16-20)}

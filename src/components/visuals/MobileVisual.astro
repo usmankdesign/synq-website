@@ -17,7 +17,7 @@ const icon = (name: string) => `service/${name}` as IconName;
 {x.kind === 'intro' && <div class="visual-scene">
 <ol class="visual-moments">{x.moments.map(([time, name, text]: string[], i: number) => <li class="visual-card is-float" style={at([0, 7, 15][i])}><b class="visual-pill">{time}</b><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>
 <Phone>
-<div class="visual-choose"><strong class="visual-screen-title">{x.ask[0]}</strong><ul>{x.ask[1].map(([src, name]: string[], i: number) => <li class:list={['visual-card visual-row', i === 1 && 'is-on']}><img class="visual-thumb" src={src} alt="" loading="lazy">{name}</li>)}</ul><b class="visual-button">{x.ask[2]}</b></div>
+<div class="visual-choose"><strong class="visual-screen-title">{x.ask[0]}</strong><ul>{x.ask[1].map(([src, name]: string[], i: number) => <li class:list={['visual-card visual-row', i === 1 && 'is-on']}><img class:list={['visual-thumb', src.includes('laptop') && 'is-whole']} src={src} alt="" loading="lazy">{name}</li>)}</ul><b class="visual-button">{x.ask[2]}</b></div>
 <p class="visual-place"><img src={x.plan[0]} alt="" loading="lazy"><strong>{x.plan[1]}</strong><span class="visual-line">{x.plan[2]}</span><span>{x.plan[3]}</span></p>
 <div class="visual-sheet"><strong class="visual-screen-title">{x.save[0]}</strong><b class="visual-button">{x.save[1]}</b><b class="visual-button is-light">{x.save[2]}</b><span class="visual-quiet">{x.save[3]}</span></div>
 </Phone>
