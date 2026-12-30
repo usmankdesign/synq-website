@@ -104,14 +104,14 @@ const ld = {
 <ResultCards items={data.proof.items} />
 </Section>
 
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
 <Section tone="inverse" id="sprints" labelledby="sprints-h">
 <SectionHead eyebrow={data.sprints.eyebrow} title={data.sprints.title} titleGrey={data.sprints.titleGrey} lede={data.sprints.lede} id="sprints-h" layout="split" inverse />
 <PlanCards plans={data.sprints.plans} listLabel={data.sprints.listLabel} />
-</Section>
-
-<Section id="reviews" labelledby="reviews-h">
-<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
-<ReviewStrip />
 </Section>
 
 <Section tone="muted" id="keep-exploring" labelledby="explore-h">

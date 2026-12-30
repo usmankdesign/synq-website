@@ -114,14 +114,14 @@ const ld = {
 <div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
+<Section space="continue" id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
+</Section>
+
 <Section tone="inverse" id="pricing" labelledby="pricing-h">
 <SectionHead eyebrow={data.pricing.eyebrow} title={data.pricing.title} titleGrey={data.pricing.titleGrey} lede={data.pricing.lede} id="pricing-h" layout="split" inverse />
 <PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
-</Section>
-
-<Section id="reviews" labelledby="reviews-h">
-<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
-<ReviewStrip />
 </Section>
 
 <Section tone="muted" id="keep-exploring" labelledby="explore-h">
