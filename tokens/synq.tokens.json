@@ -6460,22 +6460,12 @@
    }
   },
   "promise-bg": {
-   "$value": "{color.accent-faint}",
+   "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-accent-faint)",
+     "css": "var(--color-surface-muted)",
      "name": "--offer-promise-bg"
-    }
-   }
-  },
-  "promise-ring": {
-   "$value": "{ring.accent}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--ring-accent)",
-     "name": "--offer-promise-ring"
     }
    }
   },

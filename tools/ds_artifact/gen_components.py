@@ -427,7 +427,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on light yellow with a light yellow line in every offer, the black one too, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
+**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
