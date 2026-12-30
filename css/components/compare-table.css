@@ -1,0 +1,17 @@
+/* Compare table: us beside the other ways to get the work done, in a thin rounded frame on a black section. Our column is lighter, with checks.
+   Up to 760px the table scrolls sideways and its first column stays in place. */
+@layer components {
+.compare-table{border-radius:var(--radius-surface);border:var(--border-width-thin) solid var(--compare-table-line);overflow:hidden}
+.compare-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
+.compare-table :is(td,th){padding:var(--compare-table-cell-padding);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle}
+.compare-table tbody :is(td,th){border-top:var(--border-width-thin) solid var(--compare-table-line)}
+.compare-table th{color:var(--color-text-inverse)}
+.compare-table thead th{padding-block:var(--space-24)}
+.compare-table thead img{display:block}
+.compare-table .is-own{background:var(--compare-table-own-bg);color:var(--color-text-inverse)}
+.compare-table .is-own span{display:flex;gap:var(--space-12)}
+.compare-table:focus-visible{outline:var(--focus-ring-width) solid var(--color-text-inverse);outline-offset:var(--focus-ring-offset-2)}
+.compare-table-hint{display:none;margin:var(--space-16) 0 0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-inverse-secondary)}
+@media (max-width:1000px){.compare-table table{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}.compare-table :is(td,th){padding:var(--space-16) var(--space-12)}.compare-table .is-own span{gap:var(--space-8)}}
+@media (max-width:760px){.compare-table{overflow-x:auto;scrollbar-width:none}.compare-table table{min-width:var(--compare-table-width)}.compare-table tr>:first-child{position:sticky;left:0;z-index:1;width:var(--compare-table-label-width-compact);box-sizing:border-box;background:var(--color-surface-inverse)}.compare-table .is-own{width:var(--compare-table-label-width)}.compare-table-hint{display:block}}
+}

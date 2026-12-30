@@ -1,0 +1,31 @@
+---
+// Stage track: how a project works in four stages on one line. The open stage says what happens and what you get, beside an example of it.
+// It moves on by itself while in view and stops when someone chooses a stage. See design-system/components/stage-track.md.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import ExampleWindow, { type Example } from './ExampleWindow.astro';
+import '../../css/components/auto-tabs.css';
+import '../../css/components/stage-track.css';
+interface Stage { id: string; when: string; name: string; text: string; get: string[]; example: Example }
+interface Props { stages: Stage[]; label: string; getLabel: string }
+const { stages, label, getLabel } = Astro.props;
+---
+<div class="stage-track" data-auto-tabs>
+<div class="stage-track-list" role="tablist" aria-label={label}>{stages.map((s, i) => <button class="stage-tab" type="button" role="tab" id={`stage-tab-${s.id}`} aria-controls={`stage-${s.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}><span class="stage-tab-when">{s.when}</span><span class="stage-tab-name">{s.name}</span><span class="stage-tab-rail" aria-hidden="true"><span class="stage-tab-line"><i data-progress></i></span><span class="stage-tab-number">{i + 1}</span></span></button>)}</div>
+<div class="stage-panels">{stages.map((s, i) => <div class:list={['stage-panel', i === 0 && 'is-active']} role="tabpanel" id={`stage-${s.id}`} aria-labelledby={`stage-tab-${s.id}`}>
+<div class="stage-panel-text">
+<p class="tag tag--sm tag--accent">{s.when}</p>
+<h3>{s.name}</h3>
+<p class="stage-panel-summary">{s.text}</p>
+<p class="stage-panel-label" id={`stage-get-${s.id}`}>{getLabel}</p>
+<ul aria-labelledby={`stage-get-${s.id}`}>{s.get.map(g => <li><CheckMark />{g}</li>)}</ul>
+</div>
+<div class="stage-panel-media"><span class="tag tag--sm tag--inverse" aria-hidden="true">Example</span><ExampleWindow example={s.example} /></div>
+</div>)}</div>
+<button class="auto-tabs-pause" type="button" aria-label="Pause the stages" data-pause><Icon name="pause" /><Icon name="play-solid" /></button>
+</div>
+<script>
+import { autoTabs } from '../scripts/lib/auto-tabs';
+import { $$ } from '../scripts/lib/dom';
+$$('.stage-track').forEach(autoTabs);
+</script>

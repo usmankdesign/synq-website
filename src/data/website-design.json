@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-29",
- "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29).",
+ "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29). The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words. The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words.",
  "hero": {
   "eyebrow": "Website design",
   "title": [
@@ -8,6 +8,360 @@
    "complex tech products."
   ],
   "lede": "We design and build websites that get a complex product understood, trusted and bought, for AI and tech teams from seed stage to scale-up."
+ },
+ "value": {
+  "eyebrow": "What you get",
+  "title": "A website that earns",
+  "titleGrey": "its place in your sales.",
+  "lede": "Six results from every website project. Choose one to see what usually happens and what you get with us.",
+  "label": "What you get from a website project",
+  "usual": "What usually happens",
+  "ours": "What you get with us",
+  "items": [
+   {
+    "id": "message",
+    "name": "Understood in seconds",
+    "topic": "Message",
+    "usual": "The first line could belong to any company, so visitors leave without knowing what you do.",
+    "ours": "Your first screen says what you do, who it is for and what to do next.",
+    "points": [
+     "Words before visuals",
+     "Written for your buyers",
+     "One idea in each section"
+    ],
+    "example": {
+     "kind": "headline",
+     "title": "First line of a homepage",
+     "alt": "A vague first line, and the clear line that replaces it",
+     "from": "Smarter solutions for modern teams.",
+     "to": "Send every new hire a laptop before day one.",
+     "tags": [
+      "What it does",
+      "Who it is for",
+      "Why now"
+     ]
+    }
+   },
+   {
+    "id": "found",
+    "name": "Found by Google and AI",
+    "topic": "Search",
+    "usual": "The site looks good, but search engines and AI assistants can't tell what it is about.",
+    "ours": "Every page answers one real question, in a form that Google and AI tools can read.",
+    "points": [
+     "Titles and structured data",
+     "Old addresses redirected",
+     "Answers written out in full"
+    ],
+    "example": {
+     "kind": "answer",
+     "title": "AI assistant",
+     "alt": "A question to an AI assistant, and an answer that uses a page of your website as its source",
+     "question": "How do remote teams get laptops to new hires?",
+     "answer": "Most use one tool that orders, ships and collects them in every country.",
+     "source": "yourcompany.com",
+     "tags": [
+      "Clear headings",
+      "Structured data",
+      "Short answers"
+     ]
+    }
+   },
+   {
+    "id": "level",
+    "name": "Looks like you today",
+    "topic": "Design",
+    "usual": "The company has grown, and the website still looks like the first version.",
+    "ours": "Your site gets a look of its own, and pictures that show the product at a glance.",
+    "points": [
+     "No templates",
+     "Product pictures and motion",
+     "Designed for phones too"
+    ],
+    "example": {
+     "kind": "site",
+     "title": "AI Penguin",
+     "alt": "The AI Penguin homepage",
+     "image": "img/ai-penguin-homepage.webp",
+     "done": "Designed and built"
+    }
+   },
+   {
+    "id": "edit",
+    "name": "Your team runs it",
+    "topic": "Editing",
+    "usual": "Every small text change waits for a developer.",
+    "ours": "Your team changes words, adds pages and publishes, without asking us.",
+    "points": [
+     "Reusable sections",
+     "A simple editor",
+     "Walkthrough and written notes"
+    ],
+    "example": {
+     "kind": "editor",
+     "title": "Page editor",
+     "alt": "Someone changes a headline in the page editor and publishes it",
+     "label": "Headline",
+     "from": "Built for remote teams",
+     "to": "Built for teams in every country",
+     "button": "Publish",
+     "done": "Live, no developer"
+    }
+   },
+   {
+    "id": "calls",
+    "name": "Visits become calls",
+    "topic": "Conversion",
+    "usual": "People read, look around and leave, and nobody knows why.",
+    "ours": "Each page leads to one clear next step, and you can see how many people take it.",
+    "points": [
+     "One main action a page",
+     "Short forms that work",
+     "Tracking from day one"
+    ],
+    "example": {
+     "kind": "booking",
+     "title": "Book a demo",
+     "alt": "A calendar where a visitor picks a day and a time for a demo",
+     "tags": [
+      "10:00",
+      "11:30",
+      "14:00"
+     ],
+     "done": "Demo booked"
+    }
+   },
+   {
+    "id": "fast",
+    "name": "Fast and easy to use",
+    "topic": "Speed and access",
+    "usual": "Heavy pictures and scripts slow it down, and some people can't use it at all.",
+    "ours": "We test speed, phones, keyboard use and contrast before the site goes live.",
+    "points": [
+     "Pictures sized for each screen",
+     "WCAG 2.2 checked",
+     "Every screen size"
+    ],
+    "example": {
+     "kind": "list",
+     "title": "Launch checks",
+     "alt": "A list of launch checks: page speed, phones and tablets, keyboard use, contrast and forms, all passed",
+     "rows": [
+      [
+       "Page speed",
+       "Passed"
+      ],
+      [
+       "Phones and tablets",
+       "Passed"
+      ],
+      [
+       "Keyboard use",
+       "Passed"
+      ],
+      [
+       "Contrast",
+       "Passed"
+      ],
+      [
+       "Forms and tracking",
+       "Passed"
+      ]
+     ],
+     "done": "Ready to go live"
+    }
+   }
+  ]
+ },
+ "stages": {
+  "eyebrow": "How it works",
+  "title": "Four stages",
+  "titleGrey": "from first call to launch.",
+  "lede": "You get a written scope and a fixed price within 48 hours of our first call. Then we start.",
+  "label": "Stages of a website project",
+  "get": "You get",
+  "items": [
+   {
+    "id": "plan",
+    "when": "Week 1",
+    "name": "Plan",
+    "text": "We learn your product and your buyers, then decide which pages the site needs and what each one says.",
+    "get": [
+     "The main message",
+     "A plan of every page",
+     "Wireframes and a first draft of the words"
+    ],
+    "example": {
+     "kind": "board",
+     "title": "Planning workshop",
+     "alt": "A workshop board with six questions about the website and the page plan that came out of it",
+     "notes": [
+      "Who visits first?",
+      "What do they ask?",
+      "What proves it?",
+      "What stops them?",
+      "Which pages work now?",
+      "What is the next step?"
+     ],
+     "planLabel": "Page plan",
+     "plan": [
+      "Home",
+      "Product",
+      "Pricing",
+      "Customers",
+      "Book a demo"
+     ],
+     "done": "Plan agreed"
+    }
+   },
+   {
+    "id": "design",
+    "when": "Week 2-4",
+    "name": "Design",
+    "text": "You choose a direction for the homepage, then we design every page for desktop, tablet and phone.",
+    "get": [
+     "Homepage directions to choose from",
+     "Every page, on every screen size",
+     "Product pictures and motion"
+    ],
+    "example": {
+     "kind": "images",
+     "title": "Workwize website",
+     "alt": "The Workwize website, from wireframes to finished sections and pages",
+     "images": [
+      {
+       "src": "img/workwize-wireframes.webp",
+       "label": "Wireframes"
+      },
+      {
+       "src": "img/workwize-sections.webp",
+       "label": "Sections"
+      },
+      {
+       "src": "img/workwize-pages.webp",
+       "label": "Final pages"
+      }
+     ],
+     "done": "Design approved"
+    }
+   },
+   {
+    "id": "build",
+    "when": "Week 3-5",
+    "name": "Build",
+    "text": "We build it on the platform that suits your team, connect your tools and test everything.",
+    "get": [
+     "A working site to click through",
+     "An editor your team can use",
+     "Forms, tracking and redirects, tested"
+    ],
+    "example": {
+     "kind": "list",
+     "title": "Build progress",
+     "alt": "The state of a build: pages, editor, forms and redirects are done",
+     "rows": [
+      [
+       "Pages",
+       "Built"
+      ],
+      [
+       "Editor",
+       "Connected"
+      ],
+      [
+       "Forms and booking",
+       "Tested"
+      ],
+      [
+       "Old addresses",
+       "Redirected"
+      ]
+     ],
+     "done": "Ready for your sign-off"
+    }
+   },
+   {
+    "id": "launch",
+    "when": "Week 6",
+    "name": "Launch",
+    "text": "The site goes live on your domain, and we show your team how to run it.",
+    "get": [
+     "The live website",
+     "All source files",
+     "A walkthrough and written notes"
+    ],
+    "example": {
+     "kind": "site",
+     "title": "Nexigence AI",
+     "alt": "The Nexigence AI homepage, live",
+     "image": "img/nexigence-homepage.webp",
+     "done": "Live"
+    }
+   }
+  ]
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to get",
+  "titleGrey": "your website built.",
+  "lede": "Hiring, a large agency and a freelancer can all work. This is how they usually differ from a project with us.",
+  "label": "Ways to get a website built, compared",
+  "heads": [
+   "In-house hire",
+   "Agency",
+   "Freelancer"
+  ],
+  "rows": [
+   [
+    "Price",
+    "From $4,500, fixed in writing",
+    "A salary, every month",
+    "A quote after a long pitch",
+    "By the hour or the day"
+   ],
+   [
+    "Time to launch",
+    "Four to six weeks",
+    "After hiring and onboarding",
+    "Often several months",
+    "Depends on their calendar"
+   ],
+   [
+    "Who does the work",
+    "Senior people you meet",
+    "One person, rarely all the skills",
+    "Often a junior team",
+    "One person"
+   ],
+   [
+    "Design and code",
+    "One team, start to finish",
+    "Usually two hires",
+    "Separate departments",
+    "Often only one of the two"
+   ],
+   [
+    "Changes after launch",
+    "Your team makes them",
+    "Your team makes them",
+    "A ticket or a new quote",
+    "If they are free"
+   ],
+   [
+    "Google and AI search",
+    "Set up before launch",
+    "If someone knows how",
+    "Often an extra service",
+    "Rarely included"
+   ],
+   [
+    "Site and files",
+    "All yours",
+    "All yours",
+    "Check the contract",
+    "Check the contract"
+   ]
+  ]
  },
  "schedule": {
   "eyebrow": "Our process",
@@ -437,34 +791,6 @@
    }
   ]
  },
- "speed": {
-  "eyebrow": "How long it takes",
-  "title": "How long a new site",
-  "titleGrey": "takes to launch.",
-  "lede": "The timelines we work to, written into your scope before any work starts.",
-  "items": [
-   {
-    "icon": "note",
-    "value": "48 hours",
-    "text": "From our first call to a written scope and a fixed price."
-   },
-   {
-    "icon": "eye",
-    "value": "10 days",
-    "text": "Working days, at most, until you can click through a first version."
-   },
-   {
-    "icon": "layout-page",
-    "value": "2 weeks",
-    "text": "For a landing page, from kickoff to launch."
-   },
-   {
-    "icon": "rocket-launch",
-    "value": "4 to 6 weeks",
-    "text": "For a full marketing website, from kickoff to launch."
-   }
-  ]
- },
  "work": {
   "eyebrow": "Recent websites",
   "title": "A few of our",
@@ -543,44 +869,6 @@
      "Product visuals and motion",
      "Month to month, pause or stop anytime"
     ]
-   }
-  ]
- },
- "checks": {
-  "eyebrow": "Before launch",
-  "title": "What we check",
-  "titleGrey": "before a site goes live.",
-  "lede": "A good-looking site can still be slow, hard to use or missing from search. We check these six things on every project.",
-  "items": [
-   {
-    "icon": "gauge",
-    "name": "Page speed",
-    "text": "Pictures sized for each screen, video loaded only when needed, and speed measured before launch."
-   },
-   {
-    "icon": "accessibility",
-    "name": "Accessibility",
-    "text": "Contrast, focus, labels and keyboard use, tested against WCAG 2.2."
-   },
-   {
-    "icon": "sitemap",
-    "name": "Search structure",
-    "text": "Clear headings and addresses, with page titles, descriptions and structured data for Google and AI answers."
-   },
-   {
-    "icon": "signpost",
-    "name": "Redirects",
-    "text": "On a redesign, every old address stays or leads to its closest new page, to protect the rankings you have."
-   },
-   {
-    "icon": "devices",
-    "name": "Phones and tablets",
-    "text": "Every section is designed for small screens, not shrunk down from the desktop page."
-   },
-   {
-    "icon": "chart-line",
-    "name": "Forms and tracking",
-    "text": "Demo bookings, sign-ups and forms are tested and tracked, so you know what the new site brings in."
    }
   ]
  },

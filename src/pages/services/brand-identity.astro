@@ -1,5 +1,6 @@
 ---
 // Brand identity: the service page. All copy is in src/data/brand-identity.json.
+import type { ComponentProps } from 'astro/types';
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -14,7 +15,9 @@ import Button from '../../components/Button.astro';
 import TextLink from '../../components/TextLink.astro';
 import IconTile from '../../components/IconTile.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
-import StepTabs from '../../components/StepTabs.astro';
+import StageTrack from '../../components/StageTrack.astro';
+import ValueTabs from '../../components/ValueTabs.astro';
+import CompareTable from '../../components/CompareTable.astro';
 import DecisionTable from '../../components/DecisionTable.astro';
 import ResultCards from '../../components/ResultCards.astro';
 import PlanCards from '../../components/PlanCards.astro';
@@ -28,6 +31,8 @@ import data from '../../data/brand-identity.json';
 import projects from '../../data/projects.json';
 import '../../../css/pages/brand-identity.css';
 
+type Values = ComponentProps<typeof ValueTabs>['items'];
+type Stages = ComponentProps<typeof StageTrack>['stages'];
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
 const URL = 'https://synq.design/services/brand-identity';
 const ld = {
@@ -72,14 +77,24 @@ const ld = {
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="bi-h" lines={data.hero.title} />
 <p class="page-header-lede brand-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#weeks">See how it works</Button></Cluster>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#how-it-works">See how it works</Button></Cluster>
 </PageHeader>
 
 <div class="container"><TrustStrip /></div>
 
-<Section tone="muted" id="weeks" labelledby="weeks-h">
-<SectionHead eyebrow={data.weeks.eyebrow} title={data.weeks.title} titleGrey={data.weeks.titleGrey} lede={data.weeks.lede} id="weeks-h" layout="center" />
-<StepTabs steps={data.weeks.steps} label={data.weeks.label} keep={data.weeks.keep} />
+<Section tone="muted" id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section id="how-it-works" labelledby="stages-h">
+<SectionHead eyebrow={data.stages.eyebrow} title={data.stages.title} titleGrey={data.stages.titleGrey} lede={data.stages.lede} id="stages-h" layout="split" />
+<StageTrack stages={data.stages.items as Stages} label={data.stages.label} getLabel={data.stages.get} />
+</Section>
+
+<Section tone="inverse" id="compare" labelledby="compare-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
+<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
 
 <Section id="inside" labelledby="inside-h">

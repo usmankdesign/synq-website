@@ -690,6 +690,39 @@
   --agent-yellow:var(--color-accent-soft);
   --agent-yellow-label:var(--color-accent-faint);
 
+  /* Example window */
+  --example-bg:var(--color-surface-raised);
+  --example-line:var(--color-border-default);
+  --example-dot:var(--size-8);
+  --example-mark:var(--color-accent-soft);
+  --example-note:var(--color-accent-faint);
+  --example-stagger:var(--duration-200);
+  --example-width:var(--size-560);
+
+  /* Stage track */
+  --auto-tabs-hold:var(--motion-loop-drift);
+  --stage-track-line:var(--color-border-default);
+  --stage-track-media-bg:var(--color-surface-inverse);
+  --stage-track-media-height:var(--size-400-560);
+  --stage-track-step:var(--size-40);
+  --stage-track-step-active-bg:var(--color-accent-soft);
+
+  /* Value tabs */
+  --value-tabs-active-bg:var(--color-surface-muted);
+  --value-tabs-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);
+  --value-tabs-panel-columns:minmax(0,4fr) minmax(0,5fr);
+  --value-tabs-inset:var(--space-16-24);
+  --value-tabs-line:var(--color-border-default);
+  --value-tabs-media-bg:var(--color-surface-muted);
+
+  /* Compare table */
+  --compare-table-cell-padding:var(--space-16-20) var(--space-16-24);
+  --compare-table-line:var(--color-border-inverse-default);
+  --compare-table-own-bg:var(--color-surface-inverse-raised);
+  --compare-table-width:var(--size-880);
+  --compare-table-label-width:var(--size-160-200);
+  --compare-table-label-width-compact:var(--size-120);
+
   /* Step tabs */
   --step-tabs-bg:var(--color-surface-raised);
   --step-tabs-gap:var(--space-32);

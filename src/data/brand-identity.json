@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-29",
- "note": "Subjects and order follow another studio's service page (Usman, 2026-12-29); the words and pictures are our own. Facts about clients come from src/data/case-studies.json and reviews.json. The four-week plan and the content of the full brand system wait for Usman's confirmation.",
+ "note": "Subjects and order follow another studio's service page (Usman, 2026-12-29); the words and pictures are our own. Facts about clients come from src/data/case-studies.json and reviews.json. The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words. The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words. The four-week plan and the content of the full brand system wait for Usman's confirmation.",
  "hero": {
   "eyebrow": "Brand identity",
   "title": [
@@ -9,132 +9,385 @@
   ],
   "lede": "Brand strategy, visual identity and guidelines for startups, scale-ups and larger teams. One system that everyone in your company can use."
  },
- "weeks": {
-  "eyebrow": "What you get, week by week",
-  "title": "From discovery to a",
-  "titleGrey": "new brand in four weeks.",
-  "lede": "You keep something useful from every week. The pictures come from brands we have designed.",
-  "label": "Steps of a brand project",
-  "keep": "What you keep",
-  "steps": [
+ "value": {
+  "eyebrow": "What you get",
+  "title": "A brand that works",
+  "titleGrey": "long after the launch.",
+  "lede": "Six results from every brand project. Choose one to see what usually happens and what you get with us.",
+  "label": "What you get from a brand project",
+  "usual": "What usually happens",
+  "ours": "What you get with us",
+  "items": [
    {
-    "id": "discovery",
-    "when": "Week 1",
-    "name": "Brand discovery",
-    "icon": "compass",
-    "text": "We begin with the founders: what the company stands for, who it serves and how its competitors already look.",
-    "keep": [
-     "Brand audit",
-     "Competitor review",
-     "Brand mood and feeling",
-     "Sprint priorities"
+    "id": "position",
+    "name": "A clear position",
+    "topic": "Strategy",
+    "usual": "The logo comes first, and nobody can say what the company stands for.",
+    "ours": "We agree on who you serve and why they choose you, before anyone draws.",
+    "points": [
+     "Agreed with the founders",
+     "Checked against competitors",
+     "Short enough to remember"
     ],
-    "image": {
-     "src": "img/workwize-team-mark.webp",
-     "alt": "The Workwize team in front of a row of canal houses, with the white Workwize symbol over the photo",
-     "caption": "The team behind the brand, Workwize"
-    },
-    "link": {
-     "href": "projects/workwize.html",
-     "label": "See the Workwize case study"
+    "example": {
+     "kind": "list",
+     "title": "Position on one page",
+     "alt": "The Aliando position on one page: for enterprise IT leaders, with the line Two Partners, One Force and a steady, warm feeling",
+     "rows": [
+      [
+       "Audience",
+       "Enterprise IT leaders"
+      ],
+      [
+       "Message",
+       "Two Partners, One Force"
+      ],
+      [
+       "Feeling",
+       "Steady and warm"
+      ],
+      [
+       "Moment",
+       "A fresh merger"
+      ]
+     ],
+     "done": "Two companies, one position"
     }
    },
    {
-    "id": "directions",
-    "when": "Week 1 to 2",
-    "name": "Style explorations",
-    "icon": "swatches",
-    "text": "We go wide before we narrow down, with several directions for the logo, type and color, so you compare real options before you choose.",
-    "keep": [
-     "Moodboards",
-     "Visual direction",
-     "Color and type direction",
-     "Website and product direction"
+    "id": "mark",
+    "name": "A mark people remember",
+    "topic": "Logo",
+    "usual": "You get a nice symbol that blurs on a phone and says little about you.",
+    "ours": "You get a logo with one idea behind it, tested small, large, light and dark.",
+    "points": [
+     "Wordmark, symbol and app icon",
+     "Clear at small sizes",
+     "Works on any background"
     ],
-    "note": {
-     "title": "Directions side by side",
-     "text": "Each one is tried on real layouts first, so you judge the brand in use."
-    },
-    "image": {
-     "src": "img/nexigence-colors.webp",
-     "alt": "Rows of colored dots showing which Nexigence colors work together",
-     "caption": "Color combinations, Nexigence AI"
-    },
-    "link": {
-     "href": "projects/nexigence.html",
-     "label": "See the Nexigence AI case study"
+    "example": {
+     "kind": "images",
+     "title": "Aliando logo",
+     "alt": "The Aliando symbol with its construction lines, and the same symbol as an app icon",
+     "images": [
+      {
+       "src": "img/aliando-logo-construction.webp",
+       "label": "Symbol"
+      },
+      {
+       "src": "img/aliando-app-icon.webp",
+       "label": "App icon"
+      }
+     ],
+     "done": "Tested at every size"
     }
    },
    {
-    "id": "logo",
-    "when": "Week 2",
-    "name": "Logo explorations",
-    "icon": "pen",
-    "text": "A handful of logos, each one tested as a wordmark, a symbol and an app icon, until one clearly wins.",
-    "keep": [
-     "Logo concepts",
-     "Wordmark and symbol",
-     "App icon tests",
-     "The chosen mark"
+    "id": "look",
+    "name": "One look everywhere",
+    "topic": "Visual identity",
+    "usual": "Every new page, post and slide looks like a different company made it.",
+    "ours": "Color, type, icons and pictures are designed together, so everything looks like you.",
+    "points": [
+     "Color and type",
+     "Icons and pictures",
+     "Layouts to start from"
     ],
-    "image": {
-     "src": "img/ai-penguin-logo.webp",
-     "alt": "AI Penguin logo with guides that show the clear space around it",
-     "caption": "Logo and clear space, AI Penguin"
-    },
-    "link": {
-     "href": "projects/ai-penguin.html",
-     "label": "See the AI Penguin case study"
+    "example": {
+     "kind": "images",
+     "title": "AI Penguin identity",
+     "alt": "Four parts of the AI Penguin identity: color palette, banners, posters and social stories",
+     "images": [
+      {
+       "src": "img/ai-penguin-palette.webp",
+       "label": "Color"
+      },
+      {
+       "src": "img/ai-penguin-banners.webp",
+       "label": "Banners"
+      },
+      {
+       "src": "img/ai-penguin-posters.webp",
+       "label": "Posters"
+      },
+      {
+       "src": "img/ai-penguin-stories.webp",
+       "label": "Social"
+      }
+     ]
     }
    },
    {
-    "id": "system",
-    "when": "Week 3",
-    "name": "Brand system",
-    "icon": "palette",
-    "text": "One logo, one palette and one type system, with clear rules for light and dark backgrounds.",
-    "keep": [
-     "Logo system",
-     "Visual identity",
-     "Brand guidelines",
-     "Practical usage"
+    "id": "rules",
+    "name": "Rules your team follows",
+    "topic": "Guidelines",
+    "usual": "A long PDF is filed away, and people guess again the week after.",
+    "ours": "You get a short guide with real examples, so anyone can make something that fits.",
+    "points": [
+     "Clear dos and don'ts",
+     "Examples from real use",
+     "Easy to share with partners"
     ],
-    "image": {
-     "src": "img/workwize-palette.webp",
-     "alt": "Workwize color palette: dark blue, Workwize blue, sky blue, green, purple, red, yellow and four grays",
-     "caption": "Color palette, Workwize"
-    },
-    "link": {
-     "href": "projects/workwize.html",
-     "label": "See the Workwize case study"
+    "example": {
+     "kind": "site",
+     "title": "Workwize guidelines",
+     "alt": "Pages from the Workwize brand guidelines",
+     "image": "img/workwize-guidelines.webp",
+     "done": "Ready to share"
     }
    },
    {
-    "id": "handoff",
-    "when": "Week 4",
-    "name": "Brand handoff",
-    "icon": "book-open",
-    "text": "Tidy files and a guide that your team, your developers and other agencies can use from the first day.",
-    "keep": [
-     "Organized Figma files",
-     "Guide and documentation",
-     "Components and variables",
-     "Design QA support"
+    "id": "ready",
+    "name": "Ready for real use",
+    "topic": "Website, product, social",
+    "usual": "The new logo is done, and the website, product and posts still look old.",
+    "ours": "We design the brand on the things you will launch, so you can start on day one.",
+    "points": [
+     "Website and product",
+     "Sales and social",
+     "Events and print"
     ],
-    "note": {
-     "title": "90 days",
-     "text": "From a merger to a complete brand, ready to launch, for Aliando."
-    },
-    "image": {
-     "src": "img/aliando-guidelines.webp",
-     "alt": "Pages from the Aliando visual identity guidelines",
-     "caption": "Visual identity guidelines, Aliando"
-    },
-    "link": {
-     "href": "projects/aliando.html",
-     "label": "See the Aliando case study"
+    "example": {
+     "kind": "images",
+     "title": "Workwize in use",
+     "alt": "The Workwize brand on a laptop, a business card, social ads and posters",
+     "images": [
+      {
+       "src": "img/workwize-laptop.webp",
+       "label": "Website"
+      },
+      {
+       "src": "img/workwize-business-card.webp",
+       "label": "Business card"
+      },
+      {
+       "src": "img/workwize-social-ads.webp",
+       "label": "Social ads"
+      },
+      {
+       "src": "img/workwize-posters.webp",
+       "label": "Posters"
+      }
+     ]
+    }
+   },
+   {
+    "id": "files",
+    "name": "Files that are yours",
+    "topic": "Ownership",
+    "usual": "You ask for the source files months later, and get a flat picture.",
+    "ours": "Every source file is handed over in order, with the rights to use it.",
+    "points": [
+     "Editable Figma files",
+     "Exports for web and print",
+     "No fee to use them later"
+    ],
+    "example": {
+     "kind": "list",
+     "title": "Brand files",
+     "alt": "A folder of brand files: logo, colors and type, templates and guidelines, all handed over",
+     "rows": [
+      [
+       "Logo",
+       "SVG, PNG, PDF"
+      ],
+      [
+       "Colors and type",
+       "Figma"
+      ],
+      [
+       "Templates",
+       "Figma"
+      ],
+      [
+       "Guidelines",
+       "PDF, link"
+      ]
+     ],
+     "done": "All yours"
     }
    }
+  ]
+ },
+ "stages": {
+  "eyebrow": "How it works",
+  "title": "Four stages",
+  "titleGrey": "to a finished brand.",
+  "lede": "A full brand system takes about four weeks. A fast sprint goes through the same stages in two.",
+  "label": "Stages of a brand project",
+  "get": "You get",
+  "items": [
+   {
+    "id": "discover",
+    "when": "Week 1",
+    "name": "Discover",
+    "text": "We talk with the founders, look at your competitors and agree on what the brand has to do.",
+    "get": [
+     "Brand and competitor review",
+     "A position everyone agrees on",
+     "The feeling the brand should have"
+    ],
+    "example": {
+     "kind": "board",
+     "title": "Discovery workshop",
+     "alt": "A workshop board with six questions about the brand and the decisions that came out of it",
+     "notes": [
+      "Who buys, and why?",
+      "What must people feel?",
+      "What should stay?",
+      "Who else looks like this?",
+      "Which words are ours?",
+      "Where is it seen first?"
+     ],
+     "planLabel": "What we agree on",
+     "plan": [
+      "Position",
+      "Audience",
+      "Tone",
+      "Priorities"
+     ],
+     "done": "Position agreed"
+    }
+   },
+   {
+    "id": "explore",
+    "when": "Week 2",
+    "name": "Explore",
+    "text": "You compare three directions, each one tried on real layouts, and choose the one we take further.",
+    "get": [
+     "Three visual directions",
+     "Logo ideas, tested small and large",
+     "One chosen direction"
+    ],
+    "example": {
+     "kind": "images",
+     "title": "Nexigence AI",
+     "alt": "Parts of the Nexigence AI direction: its symbol, color combinations and pattern",
+     "images": [
+      {
+       "src": "img/nexigence-symbol.webp",
+       "label": "Symbol"
+      },
+      {
+       "src": "img/nexigence-colors.webp",
+       "label": "Color"
+      },
+      {
+       "src": "img/nexigence-pattern.webp",
+       "label": "Pattern"
+      }
+     ],
+     "done": "Direction chosen"
+    }
+   },
+   {
+    "id": "design",
+    "when": "Week 3",
+    "name": "Design",
+    "text": "The chosen direction becomes a full system: logo, color, type, pictures and layouts.",
+    "get": [
+     "The final logo in every version",
+     "Color, type and image style",
+     "Your website, product or deck in the new look"
+    ],
+    "example": {
+     "kind": "images",
+     "title": "Workwize brand system",
+     "alt": "Four parts of the Workwize brand system: logo, color palette, web rules and product pictures",
+     "images": [
+      {
+       "src": "img/workwize-logo.webp",
+       "label": "Logo"
+      },
+      {
+       "src": "img/workwize-palette.webp",
+       "label": "Color"
+      },
+      {
+       "src": "img/workwize-web-guidelines.webp",
+       "label": "Web rules"
+      },
+      {
+       "src": "img/workwize-ui-scenes.webp",
+       "label": "Product"
+      }
+     ]
+    }
+   },
+   {
+    "id": "handover",
+    "when": "Week 4",
+    "name": "Hand over",
+    "text": "We write the guide, sort the files and walk your team through using them.",
+    "get": [
+     "Guidelines with real examples",
+     "All source files and exports",
+     "A walkthrough with your team"
+    ],
+    "example": {
+     "kind": "site",
+     "title": "Aliando guidelines",
+     "alt": "Pages from the Aliando visual identity guidelines",
+     "image": "img/aliando-guidelines.webp",
+     "done": "Handed over"
+    }
+   }
+  ]
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to get",
+  "titleGrey": "your brand designed.",
+  "lede": "Hiring, a large agency and a freelancer can all work. This is how they usually differ from a project with us.",
+  "label": "Ways to get a brand designed, compared",
+  "heads": [
+   "In-house hire",
+   "Agency",
+   "Freelancer"
+  ],
+  "rows": [
+   [
+    "Price",
+    "From $2,500, fixed in writing",
+    "A salary, every month",
+    "A quote after a long pitch",
+    "By the hour or the day"
+   ],
+   [
+    "First result",
+    "In the first week",
+    "After hiring and onboarding",
+    "After a longer discovery",
+    "Depends on their calendar"
+   ],
+   [
+    "Who does the work",
+    "Senior people you meet",
+    "One person, with one style",
+    "Often a junior team",
+    "One person"
+   ],
+   [
+    "Strategy",
+    "Part of every project",
+    "If the hire has done it before",
+    "Usually a separate phase",
+    "Rarely included"
+   ],
+   [
+    "After the brand",
+    "The same team builds your website",
+    "Needs developers too",
+    "A new contract",
+    "You find the next person"
+   ],
+   [
+    "Files and rights",
+    "All yours",
+    "All yours",
+    "Check the contract",
+    "Check the contract"
+   ]
   ]
  },
  "case": {

@@ -1,5 +1,6 @@
 ---
 // Website design: the service page. All copy is in src/data/website-design.json.
+import type { ComponentProps } from 'astro/types';
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -9,12 +10,12 @@ import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
 import Cluster from '../../components/Cluster.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
-import AutoGrid from '../../components/AutoGrid.astro';
-import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
 import TextLink from '../../components/TextLink.astro';
-import IconTile from '../../components/IconTile.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
+import StageTrack from '../../components/StageTrack.astro';
+import ValueTabs from '../../components/ValueTabs.astro';
+import CompareTable from '../../components/CompareTable.astro';
 import Schedule from '../../components/Schedule.astro';
 import PlanCards from '../../components/PlanCards.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -27,6 +28,8 @@ import data from '../../data/website-design.json';
 import projects from '../../data/projects.json';
 import '../../../css/pages/website-design.css';
 
+type Values = ComponentProps<typeof ValueTabs>['items'];
+type Stages = ComponentProps<typeof StageTrack>['stages'];
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
 const URL = 'https://synq.design/services/website-design';
 const ld = {
@@ -74,22 +77,32 @@ const ld = {
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="wd-h" lines={data.hero.title} />
 <p class="page-header-lede website-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#timeline">See how it works</Button></Cluster>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#how-it-works">See how it works</Button></Cluster>
 </PageHeader>
 
 <div class="container"><TrustStrip /></div>
+
+<Section tone="muted" id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section id="how-it-works" labelledby="stages-h">
+<SectionHead eyebrow={data.stages.eyebrow} title={data.stages.title} titleGrey={data.stages.titleGrey} lede={data.stages.lede} id="stages-h" layout="split" />
+<StageTrack stages={data.stages.items as Stages} label={data.stages.label} getLabel={data.stages.get} />
+</Section>
 
 <Section tone="muted" id="timeline" labelledby="timeline-h">
 <SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
 <Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
-<Section id="speed" labelledby="speed-h">
-<SectionHead eyebrow={data.speed.eyebrow} title={data.speed.title} titleGrey={data.speed.titleGrey} lede={data.speed.lede} id="speed-h" layout="split" />
-<AutoGrid class="website-speed">{data.speed.items.map(r => <Card><Stack gap="lg"><IconTile name={`service/${r.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-5">{r.value}</h3><p class="text-body text-secondary">{r.text}</p></Stack></Stack></Card>)}</AutoGrid>
+<Section tone="inverse" id="compare" labelledby="compare-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
+<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
 
-<Section space="continue" id="work" labelledby="work-h">
+<Section id="work" labelledby="work-h">
 <SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
 <ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
 <Cluster class="website-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
@@ -100,12 +113,7 @@ const ld = {
 <PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
 </Section>
 
-<Section id="checks" labelledby="checks-h">
-<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-</Section>
-
-<Section space="continue" id="reviews" labelledby="reviews-h">
+<Section id="reviews" labelledby="reviews-h">
 <SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
 <ReviewStrip />
 </Section>

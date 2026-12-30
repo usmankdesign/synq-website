@@ -1,0 +1,15 @@
+/* Auto tabs: what StageTrack and ValueTabs share. The progress line of the open tab fills while the block is in view, then the next tab opens
+   (src/scripts/lib/auto-tabs.ts). The pause button shows when the keyboard reaches it, and stays while the block is stopped by it. */
+@layer components {
+[data-auto-tabs]{position:relative}
+[data-progress]{display:block;height:100%;background:var(--color-border-strong);transform:scaleX(0);transform-origin:left}
+.is-done [data-progress]{transform:none}
+[data-auto-tabs].is-seen:not(.is-stopped) [aria-selected="true"] [data-progress]{animation:auto-tabs-fill var(--auto-tabs-hold) var(--motion-ease-linear) forwards}
+[data-auto-tabs]:hover [data-progress],[data-auto-tabs]:has(:focus-visible) [data-progress]{animation-play-state:paused!important}
+.auto-tabs-pause{position:absolute;right:var(--space-8);bottom:var(--space-8);z-index:1;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);padding:0;border:0;border-radius:var(--radius-chip);background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary);opacity:var(--opacity-0);pointer-events:none}
+.auto-tabs-pause:focus-visible{opacity:var(--opacity-1);pointer-events:auto;outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+.auto-tabs-pause svg{display:block;width:var(--size-16);height:var(--size-16)}
+[data-auto-tabs]:not(.is-stopped) .auto-tabs-pause svg:last-child,.is-stopped .auto-tabs-pause svg:first-child{display:none}
+@keyframes auto-tabs-fill{to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-auto-tabs] [data-progress]{animation:none!important}.auto-tabs-pause{display:none}}
+}
