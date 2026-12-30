@@ -7,6 +7,8 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
+**Plain** `layout="plain"` for a short list inside a panel, such as "What you keep" in the step tabs: two columns without lines, four labels of two to four words, named with `labelledby`.
+
 **Tokens** `--check-list-*`, `--check-mark-*`. One column up to 480px.
 
 **Accessibility** A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.
