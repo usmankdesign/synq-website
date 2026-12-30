@@ -5,6 +5,8 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 
 **Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
 
+**Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
+
 **Behaviour** (`src/scripts/lib/schedule.ts`) bars grow in once and their stripes keep moving. Hover or focus on a bar opens a card with the details; Escape closes it. With reduced motion nothing moves.
 
 **Size** below 1000px the same grid is wider than the screen and moves sideways under the row names, and the line at the bottom explains the step you tap.

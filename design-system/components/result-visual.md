@@ -1,7 +1,7 @@
 # Result visual
 The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. Kinds: `scale`, `logo`, `palette`, `rules`, `launch`, `folder` for a brand; `headline`, `answer`, `site`, `editor`, `booking`, `checks` for a website.
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`intro`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
 
 **Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown with a few parts of a real product.
 

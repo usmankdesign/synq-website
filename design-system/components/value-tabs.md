@@ -1,7 +1,7 @@
 # Value tabs
 What you get, as six numbered results in one white frame. Each says what usually happens, what you get with us, and shows it in a picture.
 
-**Markup** `<ValueTabs items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `example` is the content of `<ResultVisual>`.
+**Markup** `<ValueTabs visual={WebsiteVisual} items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `visual` is the page's own set of pictures from `src/components/visuals/`, `example` what one picture shows.
 
 **Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
