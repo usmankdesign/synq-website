@@ -3,6 +3,7 @@
    <ol|ul class="row-list [row-list--numbered]">
      <li class="row-list-item"><span class="row-list-number">01</span><h3 class="row-list-name">Name</h3><p class="row-list-text">Text</p></li>
    </ol|ul>
+   --icons: an icon tile before a smaller name and a count at the right; the tile turns black while the pointer is on the row.
    One column below 900px. */
 @layer components {
 .row-list{margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--row-list-border)}
@@ -12,5 +13,10 @@
 .row-list-number{display:none}
 .row-list--numbered .row-list-number{display:block;grid-column:1/span 1;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;padding-top:var(--space-4)}
 .row-list--numbered .row-list-name{grid-column:2/span 5}
-@media (max-width:900px){.row-list-name,.row-list-text,.row-list--numbered .row-list-name{grid-column:1/-1}.row-list--numbered .row-list-number{grid-column:1/-1}}
+.row-list--icons .row-list-item{grid-template-columns:auto minmax(0,5fr) minmax(0,6fr) auto;align-items:center;column-gap:var(--space-16-24);padding:var(--space-24) 0}
+.row-list--icons .row-list-name{grid-column:auto;font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.row-list--icons .row-list-text{grid-column:auto;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.row-list-count{min-width:var(--size-40);text-align:right;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
+@media (hover:hover){.row-list--icons .row-list-item:hover .icon-tile{background:var(--icon-tile-active-bg);color:var(--icon-tile-active-color)}}
+@media (max-width:900px){.row-list-name,.row-list-text,.row-list--numbered .row-list-name{grid-column:1/-1}.row-list--numbered .row-list-number{grid-column:1/-1}.row-list--icons .row-list-item{grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--space-16)}.row-list--icons .row-list-name{grid-area:1/2}.row-list--icons .row-list-text{grid-area:2/2/auto/-1}.row-list-count{grid-area:1/3}}
 }

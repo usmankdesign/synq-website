@@ -1,6 +1,7 @@
 ---
 // Pricing: every service with its price. All copy is in src/data/pricing.json; prices also appear in faq.json, website-design.json and brand-identity.json.
 import Page from '../layouts/Page.astro';
+import RowList from '../components/RowList.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
@@ -100,7 +101,12 @@ const ld = {
 <div class="pricing-terms">{data.terms.items.map(c => <Card tone="raised"><Stack gap="lg"><IconTile name={`service/${c.icon}`} /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
-<Section id="questions" labelledby="questions-h">
+<Section id="scale" labelledby="scale-h">
+<SectionHead eyebrow={data.scale.eyebrow} title={data.scale.title} titleGrey={data.scale.titleGrey} lede={data.scale.lede} id="scale-h" layout="split" />
+<RowList items={data.scale.items.map(x => ({ ...x, icon: `service/${x.icon}` }))} />
+</Section>
+
+<Section space="continue" id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
 <AccordionList items={data.faq.items} />

@@ -1,13 +1,16 @@
 ---
 // Row list: named points as hairline rows, name left and text right. See design-system/components/row-list.md.
 // numbered: show 01, 02... (renders an ordered list). headingLevel: the names' level (default 3).
+// icon on every item: the compact form, an icon tile before a smaller name and a quiet count (1 / 6) at the right.
+import IconTile from './IconTile.astro';
 import '../../css/components/row-list.css';
-interface Item { name: string; text: string }   // text may hold inline links (trusted HTML from src/data) when html is set
+interface Item { name: string; text: string; icon?: string }   // text may hold inline links (trusted HTML from src/data) when html is set
 interface Props { items: Item[]; numbered?: boolean; headingLevel?: 2 | 3 | 4; html?: boolean; class?: string }
 const { items, numbered = false, headingLevel = 3, html = false, class: extra } = Astro.props;
+const icons = items.every(x => x.icon);
 const L = numbered ? 'ol' : 'ul';
 const H = `h${headingLevel}`;
 ---
-<L class={['row-list', numbered && 'row-list--numbered', extra].filter(Boolean).join(' ')}>
-{items.map((it, i) => <li class="row-list-item">{numbered && <span class="row-list-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}<H class="row-list-name">{it.name}</H>{html ? <p class="row-list-text" set:html={it.text} /> : <p class="row-list-text">{it.text}</p>}</li>)}
+<L class={['row-list', numbered && 'row-list--numbered', icons && 'row-list--icons', extra].filter(Boolean).join(' ')}>
+{items.map((it, i) => <li class="row-list-item">{numbered && <span class="row-list-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}{icons && <IconTile name={it.icon!} />}<H class="row-list-name">{it.name}</H>{html ? <p class="row-list-text" set:html={it.text} /> : <p class="row-list-text">{it.text}</p>}{icons && <span class="row-list-count" aria-hidden="true">{i + 1} / {items.length}</span>}</li>)}
 </L>
