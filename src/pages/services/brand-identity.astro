@@ -115,17 +115,17 @@ const ld = {
 <ReviewStrip />
 </Section>
 
-<Section space="continue" id="questions" labelledby="questions-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
-<AccordionList items={data.faq.items} />
-</AsideSplit>
-</Section>
-
 <Section tone="muted" id="keep-exploring" labelledby="explore-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
 <LinkCards items={data.explore.items} />
+</AsideSplit>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
 </AsideSplit>
 </Section>
 
