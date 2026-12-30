@@ -15,7 +15,7 @@
 .schedule-option[aria-pressed="true"] .schedule-time{background:var(--color-accent-soft);color:var(--color-accent-strong)}
 .schedule-plan{width:100%}
 .schedule-plan[hidden]{display:none}
-.schedule-grid{border-radius:var(--schedule-radius);background:var(--schedule-bg);box-shadow:var(--ring-media)}
+.schedule-grid{border-radius:var(--schedule-radius);background:var(--schedule-bg);box-shadow:var(--ring-control)}
 .schedule-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-20) var(--schedule-padding)}
 .schedule-title{flex:none;margin:0;font-weight:var(--font-weight-semibold);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .schedule-summary,.schedule-text{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}

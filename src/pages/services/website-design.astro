@@ -89,12 +89,12 @@ const ld = {
 <Cluster class="website-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
 </Section>
 
-<Section space="continue" id="timeline" labelledby="timeline-h">
+<Section tone="muted" id="timeline" labelledby="timeline-h">
 <SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
 <Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
-<Section tone="muted" id="how-it-works" labelledby="steps-h">
+<Section tone="muted" space="continue" id="how-it-works" labelledby="steps-h">
 <SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
 <StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
 </Section>
