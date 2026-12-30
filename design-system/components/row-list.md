@@ -1,7 +1,7 @@
 # Row list
-Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for Working together on the About page. With an `icon` on every item the rows are compact: an icon tile, the name in heading 5, the text and a count (1 / 6); the tile turns black under the pointer. Used for Series A and beyond on Pricing.
+Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for Working together on the About page.
 
-**Markup** `<RowList items={[{ name, text, icon? }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 
