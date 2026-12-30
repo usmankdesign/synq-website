@@ -1,6 +1,29 @@
 {
   "updated": "2026-12-29",
-  "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29). The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words. The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words.",
+  "note": "Prices and timelines match src/data/faq.json; the week plan follows src/data/process.json. Subjects and positioning follow another studio's service page (Usman, 2026-12-29); the words, drawings and pictures are our own. Written for client websites in general, on any platform, not for how synq.design itself was built (Usman, 2026-12-29). The stages, results and comparison follow the structure Usman picked from another studio (2026-12-30), in our own words.",
+  "seo": {
+    "slug": "website-design",
+    "name": "Website design",
+    "serviceType": "Website design",
+    "title": "Website design for complex tech products | Synq",
+    "description": "Websites that make AI and tech products easy to understand and trust. Full sites from $4,500 in four to six weeks, landing pages from $1,500 in two.",
+    "ogTitle": "Website design for complex tech products | Synq",
+    "ogDescription": "See the plan week by week, the price before you start and the websites we have built for startups.",
+    "offers": [
+      {
+        "name": "Landing page",
+        "minPrice": 1500
+      },
+      {
+        "name": "Website Build",
+        "minPrice": 4500
+      },
+      {
+        "name": "Ongoing partnership",
+        "monthly": 5500
+      }
+    ]
+  },
   "hero": {
     "eyebrow": "Website design",
     "title": [
@@ -888,7 +911,8 @@
       }
     ]
   },
-  "checks": {
+  "cards": {
+    "id": "checks",
     "eyebrow": "Before launch",
     "title": "What we check",
     "titleGrey": "before a site goes live.",

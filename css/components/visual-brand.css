@@ -1,0 +1,50 @@
+/* Pictures of the brand identity page: a scale, a logo, colors, rules, a launch list, a folder. The window and its parts: visual.css. */
+@layer components {
+/* Where the brand stands between two ends */
+.visual .visual-scales{display:grid;gap:var(--space-12);padding-top:var(--space-8)}
+.visual-scales li{display:grid;gap:var(--space-4)}
+.visual-scales p:first-child{display:flex;justify-content:space-between;color:var(--color-text-secondary)}
+.visual-scale{position:relative;height:var(--size-24)}
+.visual-scale:before{content:"";position:absolute;inset:50% 0 auto;border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-scale>*{position:absolute;top:50%;translate:-50% -50%;border-radius:var(--radius-round)}
+.visual-scale u{border-radius:var(--radius-pill);height:var(--size-8);translate:0 -50%;background:var(--visual-mark)}
+.visual-scale i,.visual-legend i{width:var(--visual-dot);height:var(--visual-dot);background:var(--color-border-hover)}
+.visual-scale b{display:grid;place-items:center;width:var(--size-24);height:var(--size-24);background:var(--visual-mark);box-shadow:var(--ring-control)}
+.visual-scale img,.visual-legend img{width:var(--size-16);height:var(--size-16)}
+.visual .visual-legend{display:flex;gap:var(--space-20);padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--visual-edge);color:var(--color-text-secondary)}
+.visual-legend span{display:flex;align-items:center;gap:var(--space-8)}
+.visual-legend i{border-radius:var(--radius-round)}
+/* A logo, large and in its real sizes */
+.visual-canvas{position:relative}
+.visual-select{position:absolute;inset:33.3% 10.5%;outline:var(--border-width-thin) solid var(--color-surface-raised)}
+.visual-select i{position:absolute;width:var(--size-8);height:var(--size-8);margin:calc(-1*var(--space-4));background:var(--color-surface-raised);box-shadow:var(--ring-control-active)}
+.visual-select i:nth-child(2n){left:100%}
+.visual-select i:nth-child(n+3){top:100%}
+.visual-picture{width:100%;aspect-ratio:5/2;object-fit:cover;border-radius:var(--radius-8)}
+.visual-sizes{display:grid;grid-template-columns:var(--grid-cols-4)}
+.visual-sizes li{display:grid;justify-items:center;gap:var(--space-4)}
+.visual-sizes li+li{border-left:var(--border-width-thin) solid var(--visual-edge)}
+.visual-sizes p{display:grid;place-items:center;height:var(--size-56)}
+/* Colors and pictures of one identity */
+.visual-swatches{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));height:var(--size-96);overflow:hidden;border-radius:var(--radius-8)}
+.visual-swatches li{display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-8);min-width:0}
+.visual-pictures{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.visual-pictures li{display:grid;gap:var(--space-8)}
+.visual-pictures img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-8)}
+/* Tiles: right and wrong uses, a folder of files */
+.visual :is(.visual-rules,.visual-files){display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16) var(--space-12)}
+.visual-rules li{display:grid;gap:var(--space-8)}
+.visual-rules p{display:flex;align-items:center;gap:var(--space-8);color:var(--color-text-secondary)}
+.visual-rules p:first-child{justify-content:center;height:var(--size-96);border-radius:var(--radius-8);background:var(--color-surface-muted)}
+.visual-rules p.is-dark{background:var(--color-surface-inverse)}
+.visual-rules img{width:min(var(--size-120),70%);height:auto}
+.visual-rules .is-stretched img{transform:scaleY(1.9)}
+.visual-rules .is-tilted img{transform:rotate(-12deg)}
+.visual-no{display:grid;place-items:center;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+.visual-no svg{width:var(--size-12);height:var(--size-12)}
+.visual .visual-files{gap:var(--space-12)}
+.visual-files li{overflow:hidden;border-radius:var(--radius-8);box-shadow:var(--ring-control)}
+.visual-files img{width:100%;height:var(--size-80);object-fit:cover;object-position:50% 25%}
+.visual .visual-files p{display:flex;align-items:center;justify-content:space-between;padding:var(--space-8) var(--space-8) var(--space-8) var(--space-12)}
+@media (max-width:480px){.visual-swatches li:not(:first-child){color:transparent!important}.visual-files img{height:var(--size-64)}}
+}

@@ -1,0 +1,45 @@
+---
+// WebsiteVisual: the pictures of the website design page. kind: headline | answer | site | editor | booking | checks.
+// One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-website.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `service/${name}` as IconName;
+---
+<ResultVisual example={x}>
+{x.kind === 'headline' && <>
+<p class="visual-quiet">Before</p><p class="visual-before">{x.from}</p>
+<p class="visual-quiet" style={at(3)}>After</p>
+<div class="visual-hero" style={at(4)}><p class="visual-nav"><i></i><i></i><i></i><i></i></p><p class="visual-line">{x.to}</p><p class="visual-quiet">{x.text}</p><p class="visual-buttons"><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p></div>
+</>}
+{x.kind === 'answer' && <>
+<p class="visual-ask" style={at(0)}>{x.ask}</p>
+<div class="visual-reply" style={at(3)}><i class="visual-tile"><Icon name="service/sparkle" /></i><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
+<p class="visual-source" style={at(8)}><i class="visual-tile"><Icon name="service/book-open" /></i><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
+<p class="visual-prompt"><span>{x.prompt}</span><i><Icon name="arrow-right" /></i></p>
+</>}
+{x.kind === 'site' && <>
+<div class="visual-switch"><ul class="visual-tabs">{x.pages.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul><ul class="visual-tabs">{['browser', 'device'].map((t, i) => <li class:list={[!i && 'is-on']}><Icon name={t as 'browser'} /></li>)}</ul></div>
+<img class="visual-site" src={x.picture} alt="" loading="lazy">
+</>}
+{x.kind === 'editor' && <>
+<div class="visual-tools"><p>{x.label}</p><ul>{x.tools.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul></div>
+<p class="visual-field"><s>{x.from}</s><span>{x.to}</span></p>
+<div class="visual-page" style={at(9)}><div><p class="visual-line">{x.to}</p><i></i><i></i></div><img src={x.picture} alt="" loading="lazy"></div>
+<p class="visual-actions"><img class="visual-face" src={x.face} alt="" loading="lazy"><span class="visual-quiet">{x.note}</span><b class="visual-button" style={at(7)}>{x.button}</b></p>
+</>}
+{x.kind === 'booking' && <div class="visual-booking">
+<div><p>{x.month}</p><ol>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => <li class="visual-quiet">{d}</li>)}{Array.from({ length: 28 }, (_, i) => <li class:list={[i === 16 && 'is-on', i % 7 > 4 && 'is-off']}>{i + 1}</li>)}</ol></div>
+<div><p>{x.day}</p><ul>{x.times.map((t: string, i: number) => <li class:list={[i === 2 && 'is-on']} style={at(2 + i)}>{t}</li>)}</ul><b class="visual-button" style={at(8)}>{x.button}</b></div>
+</div>}
+{x.kind === 'checks' && <>
+<div class="visual-score"><p><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><strong>{x.score[0]}</strong></p><p><strong>{x.score[1]}</strong><span class="visual-quiet">{x.score[2]}</span></p></div>
+<ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text]: string[], n: number) => <li style={at(n * 2)}><Icon name={icon(i)} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
+</>}
+{x.phone && <img slot="over" class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
+</ResultVisual>
