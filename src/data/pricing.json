@@ -275,166 +275,6 @@
       ],
       "more": [
         {
-          "id": "launch-video",
-          "icon": "video",
-          "name": "Product launch video",
-          "text": "The one to two minute story for a launch, a rebrand or a raise.",
-          "from": "From",
-          "price": "$4,500",
-          "per": "per project",
-          "time": "Two to four weeks",
-          "points": [
-            "Script, storyboard, animation and sound",
-            "Cuts for your site, LinkedIn and X"
-          ],
-          "note": {
-            "title": "Two rounds at every stage",
-            "text": "You approve the script, the look and the cut."
-          },
-          "cta": "Plan a launch video",
-          "how": [
-            {
-              "name": "Typical timeline: two to four weeks",
-              "text": "From the first call to the handover, set in your scope."
-            },
-            {
-              "name": "One project lead",
-              "text": "Your single contact from the first call to the last file."
-            },
-            {
-              "name": "You see the work as it moves",
-              "text": "Short videos and live previews. Nothing goes live until you approve it."
-            }
-          ],
-          "items": [
-            {
-              "name": "Script and on-screen copy",
-              "text": "Written by us, approved by you first."
-            },
-            {
-              "name": "Storyboard",
-              "text": "Every scene in order, with notes on what moves."
-            },
-            {
-              "name": "Style frames and assets",
-              "text": "Product screens and 2D or 3D scenes."
-            },
-            {
-              "name": "Animation, one to two minutes",
-              "text": "Made to explain, not only to impress."
-            },
-            {
-              "name": "Sound design and licensed music",
-              "text": "Mixed for the final cut."
-            },
-            {
-              "name": "Cuts for your site, LinkedIn and X",
-              "text": "Sized for each place it plays."
-            },
-            {
-              "name": "Two rounds of notes at each stage",
-              "text": "The script, the look and the cut."
-            }
-          ],
-          "team": [
-            {
-              "icon": "chat",
-              "name": "Project lead",
-              "text": "Your single contact. Keeps the list of work and the updates moving."
-            },
-            {
-              "icon": "film",
-              "name": "Motion designer",
-              "text": "Storyboards, animation and sound."
-            },
-            {
-              "icon": "image",
-              "name": "Graphic designer",
-              "text": "Brand files, decks and launch graphics."
-            }
-          ]
-        },
-        {
-          "id": "ai-workflows",
-          "icon": "robot",
-          "name": "AI workflows",
-          "text": "An agent your team asks in Slack or Claude. You approve every change.",
-          "from": "From",
-          "price": "$4,500",
-          "per": "per project",
-          "time": "Three to four weeks",
-          "points": [
-            "Drafts pages and reports on your design system",
-            "Tested on real work before the rollout"
-          ],
-          "note": {
-            "title": "A person decides",
-            "text": "Nothing goes live without your approval."
-          },
-          "cta": "Plan a workflow",
-          "how": [
-            {
-              "name": "Typical timeline: three to four weeks",
-              "text": "From the first call to the handover, set in your scope."
-            },
-            {
-              "name": "One project lead",
-              "text": "Your single contact from the first call to the last file."
-            },
-            {
-              "name": "You see the work as it moves",
-              "text": "Short videos and live previews. Nothing goes live until you approve it."
-            }
-          ],
-          "items": [
-            {
-              "name": "Workflow map",
-              "text": "Who owns and who approves every step."
-            },
-            {
-              "name": "Rules for the agent",
-              "text": "The components, content and tone it has to follow."
-            },
-            {
-              "name": "Limited connections",
-              "text": "Your site, CMS and analytics, with only the access it needs."
-            },
-            {
-              "name": "In Slack or Claude",
-              "text": "Your team asks where it already works."
-            },
-            {
-              "name": "Approval before publishing",
-              "text": "Nothing goes live without a person."
-            },
-            {
-              "name": "A tested pilot",
-              "text": "Run on real work before everyone uses it."
-            },
-            {
-              "name": "Training and playbooks",
-              "text": "So the team keeps using it after launch."
-            }
-          ],
-          "team": [
-            {
-              "icon": "chat",
-              "name": "Project lead",
-              "text": "Your single contact. Keeps the list of work and the updates moving."
-            },
-            {
-              "icon": "robot",
-              "name": "AI engineer",
-              "text": "Agents, limited connections and approval steps."
-            },
-            {
-              "icon": "database",
-              "name": "Full-stack engineer",
-              "text": "Web apps, APIs, integrations and the CMS."
-            }
-          ]
-        },
-        {
           "id": "landing-page",
           "icon": "rocket-launch",
           "name": "Landing page",
@@ -601,6 +441,166 @@
               "icon": "code",
               "name": "Frontend developer",
               "text": "Builds in Astro, Next.js, Webflow and Framer."
+            }
+          ]
+        },
+        {
+          "id": "launch-video",
+          "icon": "video",
+          "name": "Product launch video",
+          "text": "The one to two minute story for a launch, a rebrand or a raise.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Two to four weeks",
+          "points": [
+            "Script, storyboard, animation and sound",
+            "Cuts for your site, LinkedIn and X"
+          ],
+          "note": {
+            "title": "Two rounds at every stage",
+            "text": "You approve the script, the look and the cut."
+          },
+          "cta": "Plan a launch video",
+          "how": [
+            {
+              "name": "Typical timeline: two to four weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Script and on-screen copy",
+              "text": "Written by us, approved by you first."
+            },
+            {
+              "name": "Storyboard",
+              "text": "Every scene in order, with notes on what moves."
+            },
+            {
+              "name": "Style frames and assets",
+              "text": "Product screens and 2D or 3D scenes."
+            },
+            {
+              "name": "Animation, one to two minutes",
+              "text": "Made to explain, not only to impress."
+            },
+            {
+              "name": "Sound design and licensed music",
+              "text": "Mixed for the final cut."
+            },
+            {
+              "name": "Cuts for your site, LinkedIn and X",
+              "text": "Sized for each place it plays."
+            },
+            {
+              "name": "Two rounds of notes at each stage",
+              "text": "The script, the look and the cut."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "film",
+              "name": "Motion designer",
+              "text": "Storyboards, animation and sound."
+            },
+            {
+              "icon": "image",
+              "name": "Graphic designer",
+              "text": "Brand files, decks and launch graphics."
+            }
+          ]
+        },
+        {
+          "id": "ai-workflows",
+          "icon": "robot",
+          "name": "AI workflows",
+          "text": "An agent your team asks in Slack or Claude. You approve every change.",
+          "from": "From",
+          "price": "$4,500",
+          "per": "per project",
+          "time": "Three to four weeks",
+          "points": [
+            "Drafts pages and reports on your design system",
+            "Tested on real work before the rollout"
+          ],
+          "note": {
+            "title": "A person decides",
+            "text": "Nothing goes live without your approval."
+          },
+          "cta": "Plan a workflow",
+          "how": [
+            {
+              "name": "Typical timeline: three to four weeks",
+              "text": "From the first call to the handover, set in your scope."
+            },
+            {
+              "name": "One project lead",
+              "text": "Your single contact from the first call to the last file."
+            },
+            {
+              "name": "You see the work as it moves",
+              "text": "Short videos and live previews. Nothing goes live until you approve it."
+            }
+          ],
+          "items": [
+            {
+              "name": "Workflow map",
+              "text": "Who owns and who approves every step."
+            },
+            {
+              "name": "Rules for the agent",
+              "text": "The components, content and tone it has to follow."
+            },
+            {
+              "name": "Limited connections",
+              "text": "Your site, CMS and analytics, with only the access it needs."
+            },
+            {
+              "name": "In Slack or Claude",
+              "text": "Your team asks where it already works."
+            },
+            {
+              "name": "Approval before publishing",
+              "text": "Nothing goes live without a person."
+            },
+            {
+              "name": "A tested pilot",
+              "text": "Run on real work before everyone uses it."
+            },
+            {
+              "name": "Training and playbooks",
+              "text": "So the team keeps using it after launch."
+            }
+          ],
+          "team": [
+            {
+              "icon": "chat",
+              "name": "Project lead",
+              "text": "Your single contact. Keeps the list of work and the updates moving."
+            },
+            {
+              "icon": "robot",
+              "name": "AI engineer",
+              "text": "Agents, limited connections and approval steps."
+            },
+            {
+              "icon": "database",
+              "name": "Full-stack engineer",
+              "text": "Web apps, APIs, integrations and the CMS."
             }
           ]
         }
