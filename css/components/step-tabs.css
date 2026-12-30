@@ -2,7 +2,7 @@
    All panels share one grid cell, so the card keeps its height when the step changes. The text of the tallest step sets that height,
    and every picture is exactly as tall; the caption stands below in its own row. Below 760px the tabs swipe sideways. */
 @layer components {
-.step-tabs{overflow:hidden;border-radius:var(--step-tabs-radius);background:var(--step-tabs-bg)}
+.step-tabs{overflow:hidden;border-radius:var(--step-tabs-radius);background:var(--step-tabs-bg);box-shadow:var(--ring-control)}
 .step-tabs-list{position:relative;display:flex;padding:var(--step-tabs-top) var(--step-tabs-inset) var(--space-20);overflow-x:auto;scrollbar-width:none}
 .step-tabs-list::-webkit-scrollbar{display:none}
 .step-tab{flex:1 0 var(--step-tabs-tab-width);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:var(--color-text-secondary);font:inherit;text-align:center;cursor:pointer;transition:color var(--motion-base)}
