@@ -6459,6 +6459,16 @@
     }
    }
   },
+  "ring": {
+   "$value": "{ring.control}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--ring-control)",
+     "name": "--offer-ring"
+    }
+   }
+  },
   "window-bg": {
    "$value": "{color.surface-muted}",
    "$extensions": {

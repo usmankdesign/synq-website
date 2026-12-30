@@ -807,6 +807,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
 | `--offer-price-size` | `var(--text-heading-3-size)` |
 | `--offer-promise-bg` | `color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))` |
+| `--offer-ring` | `var(--ring-control)` |
 | `--offer-window-bg` | `var(--color-surface-muted)` |
 | `--offer-window-dot` | `var(--size-8)` |
 | `--offer-window-dot-color` | `var(--color-border-hover)` |
