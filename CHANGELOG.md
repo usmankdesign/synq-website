@@ -8,6 +8,10 @@ The four remaining design services get their own pages.
 - `<ServicePage>` holds the sections of a service page and their order; a page is now a data file and its pictures (`src/components/visuals/`). `<ResultVisual>` is the frame of a picture, and a page loads only its own six.
 - The service rows, the footer and the related services link to the new pages.
 - A text link that belongs to a section stands under the text at the top right, no longer at the end of the section (`<SectionHead link>`).
+- Product and mobile app design: "What we fix first", and a plan that ends with "Handoff and build", where the build is marked optional (`optional` on a step of `<Schedule>`). The monthly cards are called "Ongoing product design" and "Ongoing app design".
+- Motion design: "How we ship motion" takes the place of "What we make".
+- Pitch deck design: "How it works" in five steps and a new section "Deck anatomy" with three example slides (`<DeckSlides>`).
+- Contact form: the two steps have an icon in place of their number.
 - Logo strip: DBtune and Artisting are gone.
 - Lighter pages: the styles of the service rows, the team reel and the number lists load only where they are used, about 2 KB less on every page.
 

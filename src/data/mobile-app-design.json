@@ -19,7 +19,7 @@
         "minPrice": 6500
       },
       {
-        "name": "Design + Development",
+        "name": "Ongoing app design",
         "monthly": 5500
       }
     ]
@@ -69,13 +69,13 @@
         "id": "app",
         "name": "New app",
         "time": "6 to 8 weeks",
-        "summary": "From the first flow to the store page",
+        "summary": "From the first flow to handoff",
         "unit": "Week",
         "count": 8,
         "lanes": [
           {
             "name": "You",
-            "text": "Access, notes and sign-off",
+            "text": "Access, notes and sign-offs",
             "icon": "users",
             "hue": "neutral",
             "steps": [
@@ -85,7 +85,7 @@
                 "start": 0.08,
                 "end": 1.05,
                 "row": 1,
-                "text": "One call on the app, the people who will use it and why they would open it again.",
+                "text": "One call on the app, the people who use it, your goals and what your store reviews say.",
                 "keep": [
                   "Written scope",
                   "Dates",
@@ -94,12 +94,12 @@
                 "milestone": true
               },
               {
-                "name": "Access",
+                "name": "App access",
                 "icon": "folder",
                 "start": 0.5,
-                "end": 1.7,
+                "end": 2,
                 "row": 2,
-                "text": "Test builds, analytics and store reviews, if the app is live.",
+                "text": "Test builds, analytics and the requests your support team hears most.",
                 "keep": [
                   "List of open questions"
                 ]
@@ -107,37 +107,37 @@
               {
                 "name": "Flows OK",
                 "icon": "checks",
-                "start": 2.2,
-                "end": 3.3,
+                "start": 2.05,
+                "end": 3,
                 "row": 1,
-                "text": "You and your engineers agree on the flows and the navigation.",
+                "text": "You approve the journeys and the navigation, and your engineers confirm what each platform allows.",
                 "keep": [
                   "Approved flows"
                 ],
                 "milestone": true
               },
               {
-                "name": "Weekly notes",
+                "name": "Prototype OK",
+                "icon": "checks",
+                "start": 4.05,
+                "end": 5.3,
+                "row": 1,
+                "text": "You tap through the gray prototype on your own phone and approve the structure.",
+                "keep": [
+                  "Approved prototype"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Your notes",
                 "icon": "pencil",
-                "start": 3.6,
-                "end": 6.6,
+                "start": 4.6,
+                "end": 6.5,
                 "row": 2,
-                "text": "You try each new version on your own phone and comment in one place.",
+                "text": "You try each new version on your phone and comment in one place.",
                 "keep": [
                   "One list of changes"
                 ]
-              },
-              {
-                "name": "Sign-off",
-                "icon": "checklist",
-                "start": 5.6,
-                "end": 6.7,
-                "row": 1,
-                "text": "You go through the finished app on a phone and approve it.",
-                "keep": [
-                  "Approved app"
-                ],
-                "milestone": true
               },
               {
                 "name": "Handoff",
@@ -145,9 +145,9 @@
                 "start": 6.85,
                 "end": 7.95,
                 "row": 1,
-                "text": "The files, the components and the store pictures are yours.",
+                "text": "The Figma file, the components and the store pictures are yours.",
                 "keep": [
-                  "Figma files",
+                  "Figma file",
                   "Mobile design system",
                   "Store pictures"
                 ],
@@ -158,17 +158,17 @@
           },
           {
             "name": "Research and UX",
-            "text": "Flows, prototype, tests",
+            "text": "Audit, flows, prototype",
             "icon": "path",
             "hue": "pink",
             "steps": [
               {
-                "name": "Research",
+                "name": "App audit",
                 "icon": "magnifier",
                 "start": 0.08,
-                "end": 1.35,
+                "end": 1.5,
                 "row": 1,
-                "text": "Your users, the apps they compare you with and what their reviews complain about.",
+                "text": "The live app or the idea, your users, the apps they compare you with and where they drop off.",
                 "keep": [
                   "App review",
                   "Priorities"
@@ -177,10 +177,10 @@
               {
                 "name": "User flows",
                 "icon": "path",
-                "start": 1,
-                "end": 2.4,
+                "start": 1.1,
+                "end": 2.2,
                 "row": 2,
-                "text": "How people get from opening the app to the thing they came for.",
+                "text": "The main journeys, the roles, the navigation and how every screen connects.",
                 "keep": [
                   "Flow map",
                   "Navigation"
@@ -192,9 +192,9 @@
                 "start": 2.1,
                 "end": 3.9,
                 "row": 1,
-                "text": "Gray screens you can tap through on a real phone.",
+                "text": "Gray screens for every state, linked so you can tap through them on a real phone.",
                 "keep": [
-                  "Clickable prototype"
+                  "Tappable prototype"
                 ],
                 "image": {
                   "src": "img/ai-penguin-sitemap.webp",
@@ -202,10 +202,10 @@
                 }
               },
               {
-                "name": "User tests",
+                "name": "User test",
                 "icon": "users",
-                "start": 4,
-                "end": 5.4,
+                "start": 3,
+                "end": 4.4,
                 "row": 2,
                 "text": "People try it with one hand, on the go. We fix what they miss.",
                 "keep": [
@@ -215,16 +215,16 @@
             ]
           },
           {
-            "name": "Interface",
-            "text": "iOS, Android, every state",
+            "name": "UI design",
+            "text": "Look, screens, components",
             "icon": "palette",
             "hue": "orange",
             "steps": [
               {
-                "name": "Direction",
+                "name": "Visual direction",
                 "icon": "swatches",
-                "start": 2.6,
-                "end": 3.9,
+                "start": 2.8,
+                "end": 4.4,
                 "row": 1,
                 "text": "Two or three looks on the same home screen, side by side on a phone.",
                 "keep": [
@@ -232,12 +232,12 @@
                 ]
               },
               {
-                "name": "Final screens",
+                "name": "App screens",
                 "icon": "phone",
-                "start": 3.9,
+                "start": 4.45,
                 "end": 6.4,
                 "row": 1,
-                "text": "Every screen for both platforms, in light and dark if you need both.",
+                "text": "Final screens for iOS and Android with every state, in light and dark if you need both.",
                 "keep": [
                   "iOS and Android screens",
                   "Every state"
@@ -248,31 +248,12 @@
                 }
               },
               {
-                "name": "Small motion",
-                "icon": "film",
-                "start": 5,
-                "end": 6.6,
-                "row": 2,
-                "text": "How screens open, close and confirm, with timings your engineers can use.",
-                "keep": [
-                  "Motion notes"
-                ]
-              }
-            ]
-          },
-          {
-            "name": "Launch",
-            "text": "System, store, review",
-            "icon": "rocket-launch",
-            "hue": "blue",
-            "steps": [
-              {
                 "name": "Components",
                 "icon": "components",
                 "start": 4.6,
-                "end": 6.3,
-                "row": 1,
-                "text": "Buttons, sheets, lists and navigation in one library for both platforms.",
+                "end": 6.2,
+                "row": 2,
+                "text": "Buttons, cards, sheets and navigation in one library for both platforms.",
                 "keep": [
                   "Mobile design system"
                 ]
@@ -280,10 +261,10 @@
               {
                 "name": "Store page",
                 "icon": "storefront",
-                "start": 5.7,
-                "end": 7.1,
+                "start": 6.3,
+                "end": 7.8,
                 "row": 2,
-                "text": "Icon, screenshots and short lines for the App Store and Google Play.",
+                "text": "The icon, the pictures and one short line on each, for the App Store and Google Play.",
                 "keep": [
                   "Icon",
                   "Store pictures"
@@ -292,6 +273,25 @@
                   "src": "img/workwize-app-listing.webp",
                   "caption": "App listing, Workwize"
                 }
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Specs, review, optional build",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Specs",
+                "icon": "note",
+                "start": 5.3,
+                "end": 6.55,
+                "row": 1,
+                "text": "Sizes, behavior, timings and edge cases, written next to each screen.",
+                "keep": [
+                  "Specs for developers"
+                ]
               },
               {
                 "name": "Build review",
@@ -299,10 +299,22 @@
                 "start": 6.6,
                 "end": 7.95,
                 "row": 1,
-                "text": "We test the first builds on real phones and note what is off.",
+                "text": "We try the first test builds on real phones and list what is off.",
                 "keep": [
                   "Review list"
                 ]
+              },
+              {
+                "name": "Front-end build",
+                "icon": "code",
+                "start": 5.3,
+                "end": 7.95,
+                "row": 2,
+                "text": "Our engineers turn the approved screens into front-end code, together with your team. You decide after the design, and it has its own quote.",
+                "keep": [
+                  "Code in your repository"
+                ],
+                "optional": true
               }
             ]
           }
@@ -338,7 +350,7 @@
                 "name": "Test build",
                 "icon": "phone",
                 "start": 0.5,
-                "end": 1.8,
+                "end": 1.9,
                 "row": 2,
                 "text": "The app, your analytics and your store reviews.",
                 "keep": [
@@ -354,7 +366,7 @@
                 "text": "We go through the findings together and agree on what comes first.",
                 "keep": [
                   "Ranked findings",
-                  "Plan for the next sprint"
+                  "Plan for the next step"
                 ],
                 "milestone": true,
                 "ink": true
@@ -398,45 +410,69 @@
             "hue": "orange",
             "steps": [
               {
-                "name": "Annotated screens",
+                "name": "Marked-up screens",
                 "icon": "note",
-                "start": 2.8,
-                "end": 4.8,
+                "start": 2.6,
+                "end": 4.3,
                 "row": 1,
                 "text": "Each problem marked on your own screens, with a reason and a fix.",
                 "keep": [
-                  "Annotated screens"
+                  "Marked-up screens"
                 ]
               },
               {
                 "name": "Ranking",
                 "icon": "ranking",
-                "start": 4.1,
-                "end": 5.3,
+                "start": 3.9,
+                "end": 5,
                 "row": 2,
                 "text": "What to fix first, by impact and effort.",
                 "keep": [
                   "Ranked list"
                 ]
+              },
+              {
+                "name": "One redesign",
+                "icon": "palette",
+                "start": 4.4,
+                "end": 5.9,
+                "row": 1,
+                "text": "One screen redesigned in full, so you see the direction and not only read about it.",
+                "keep": [
+                  "One final screen"
+                ]
               }
             ]
           },
           {
-            "name": "Proof",
-            "text": "One screen, redesigned",
-            "icon": "palette",
+            "name": "Handoff and build",
+            "text": "Report, optional fixes",
+            "icon": "code",
             "hue": "blue",
             "steps": [
               {
-                "name": "Redesign",
-                "icon": "phone",
-                "start": 4.4,
-                "end": 6.1,
+                "name": "Report",
+                "icon": "article",
+                "start": 4.9,
+                "end": 6.3,
                 "row": 1,
-                "text": "One screen redesigned in full, so you can see the direction.",
+                "text": "Everything in one file that your team can work from, with or without us.",
                 "keep": [
-                  "One final screen"
+                  "Report",
+                  "List of tasks"
                 ]
+              },
+              {
+                "name": "Fixes",
+                "icon": "wrench",
+                "start": 5.3,
+                "end": 6.95,
+                "row": 2,
+                "text": "We can design and build the first fixes with you. The price of the audit is credited, and the work has its own quote.",
+                "keep": [
+                  "Fixed screens"
+                ],
+                "optional": true
               }
             ]
           }
@@ -565,31 +601,63 @@
         "example": {
           "kind": "intro",
           "title": "First minute",
-          "alt": "Three phone screens in order: choose a goal, see a first plan, then save it with an account",
-          "screens": [
+          "done": "Value first, account second",
+          "alt": "The first minute of an app. After ten seconds a person has picked a goal, after thirty-five they see a plan for it, and after fifty they save it with an account. The phone shows the plan with the buttons to save it",
+          "moments": [
             [
-              "What do you want to do?",
-              [
-                "Save",
-                "Invest",
-                "Both"
-              ]
+              "0:10",
+              "Picks a goal",
+              "One tap, no account yet"
             ],
             [
-              "Your first plan",
-              "$250"
+              "0:35",
+              "Sees a real plan",
+              "Made from that answer"
             ],
             [
-              "Keep your plan",
-              "Sign up"
+              "0:50",
+              "Saves it",
+              "The account comes last"
             ]
           ],
-          "times": [
-            "0:10",
-            "0:35",
-            "0:50"
+          "clock": "9:41",
+          "ask": [
+            "What are you saving for?",
+            [
+              [
+                "devices",
+                "A new laptop"
+              ],
+              [
+                "compass",
+                "A big trip"
+              ],
+              [
+                "cloud",
+                "A rainy day"
+              ]
+            ],
+            "Continue"
           ],
-          "done": "Value first, account second"
+          "plan": [
+            "A big trip",
+            "$2,400",
+            "$200 a month, ready in 12 months",
+            [
+              "Now",
+              "6 months",
+              "12 months"
+            ],
+            "Start this plan"
+          ],
+          "save": [
+            "Save your plan",
+            "A big trip",
+            "$2,400 in 12 months",
+            "Continue with Apple",
+            "Use my email",
+            "Not now"
+          ]
         }
       },
       {
@@ -828,40 +896,40 @@
   },
   "cards": {
     "id": "details",
-    "eyebrow": "What we look after",
-    "title": "The details that decide",
-    "titleGrey": "if an app stays.",
-    "lede": "People delete apps for small reasons. These are the six we work through on every project.",
+    "eyebrow": "What we fix first",
+    "title": "What an app has",
+    "titleGrey": "to get right.",
+    "lede": "An app is more than its screens. These six parts decide whether people stay, so we start with them.",
     "items": [
       {
         "icon": "signpost",
+        "name": "Onboarding",
+        "text": "The first minutes: something useful before sign-up, permissions at the right moment and steps people can skip."
+      },
+      {
+        "icon": "compass",
         "name": "Navigation",
-        "text": "Tabs, sheets and back gestures that work the way people expect on their phone."
+        "text": "Tabs, sheets and back gestures that feel at home on iOS and Android, not a website squeezed onto a phone."
       },
       {
         "icon": "repeat",
-        "name": "The daily loop",
-        "text": "The one action people return for, close to the first screen and quick to repeat."
+        "name": "The core loop",
+        "text": "The action people come back for, one tap from home, with an answer that makes it worth doing again."
       },
       {
-        "icon": "gauge",
-        "name": "A sense of speed",
-        "text": "Screens that show their shape at once, so a slow network never feels like a frozen app."
+        "icon": "cloud",
+        "name": "Every state",
+        "text": "Empty, loading, error and offline screens, designed together with the main path and not after it."
       },
       {
-        "icon": "accessibility",
-        "name": "Access for everyone",
-        "text": "Large text, screen readers, contrast and touch areas, checked on both platforms."
+        "icon": "users",
+        "name": "Roles",
+        "text": "Buyers and sellers, coaches and players: each role gets its own path through the same app."
       },
       {
-        "icon": "shield",
-        "name": "Trust",
-        "text": "Clear words around money, data and permissions, so nobody has to guess what a tap will do."
-      },
-      {
-        "icon": "devices",
-        "name": "Every size",
-        "text": "Small phones, large phones, foldables and tablets, without stretched or cut screens."
+        "icon": "storefront",
+        "name": "The store page",
+        "text": "Pictures that show the app in use, in the order people scroll, so the page earns the download."
       }
     ]
   },
@@ -912,16 +980,16 @@
       },
       {
         "id": "monthly",
-        "name": "Design + Development",
+        "name": "Ongoing app design",
         "price": "$5,500",
         "per": "per month",
-        "text": "Design and front end from one team, every month.",
+        "text": "Your app designed and built, on the Design + Development plan.",
         "cta": "Talk about monthly work",
         "items": [
-          "One request in design, one in build",
           "New features for each release",
+          "Tests, fixes and onboarding changes",
           "Front end built with your team",
-          "Updates every 24 to 48 hours",
+          "Store pictures and system upkeep",
           "Month to month, pause or stop anytime"
         ]
       }

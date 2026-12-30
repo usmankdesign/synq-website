@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.47.0
+**Added, component:** `--deck-slide-scrim` (black at 50%): the overlay between a photo and the white line of an example slide.
+
 ## 9.46.0
 **Added, semantic:** `--color-surface-glow`, `--ring-note`, `--grid-split-2-3`, `--grid-split-3-2`, `--grid-split-5-7`, `--grid-split-3-2-1`. **Added, component:** `--visual-*` (7), `--auto-tabs-hold`, `--value-tabs-*` (7), `--compare-table-*` (6). **Changed, component:** `--step-tabs-gap`, `--step-tabs-inset`, `--step-tabs-top` (more room). **Removed, component:** `--keep-list-*` (8), `--decision-table-*` (8).
 

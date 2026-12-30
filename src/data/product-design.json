@@ -19,7 +19,7 @@
         "minPrice": 4500
       },
       {
-        "name": "Design",
+        "name": "Ongoing product design",
         "monthly": 3000
       }
     ]
@@ -69,13 +69,13 @@
         "id": "product",
         "name": "Product design",
         "time": "4 to 6 weeks",
-        "summary": "From the first flow to handoff",
+        "summary": "From the first look to handoff",
         "unit": "Week",
         "count": 6,
         "lanes": [
           {
             "name": "You",
-            "text": "Access, notes and sign-off",
+            "text": "Access, notes and sign-offs",
             "icon": "users",
             "hue": "neutral",
             "steps": [
@@ -85,7 +85,7 @@
                 "start": 0.08,
                 "end": 0.9,
                 "row": 1,
-                "text": "One call on the product, the people who use it and the number you want to move.",
+                "text": "One call on the product, the people who use it, your goals and where they get stuck.",
                 "keep": [
                   "Written scope",
                   "Dates",
@@ -94,12 +94,12 @@
                 "milestone": true
               },
               {
-                "name": "Demo account",
+                "name": "Product access",
                 "icon": "folder",
                 "start": 0.3,
-                "end": 1.5,
+                "end": 1.6,
                 "row": 2,
-                "text": "A login, your analytics and the requests your support team hears most.",
+                "text": "A demo account, your analytics and the requests your team hears most.",
                 "keep": [
                   "List of open questions"
                 ]
@@ -107,37 +107,37 @@
               {
                 "name": "Flows OK",
                 "icon": "checks",
-                "start": 1.5,
-                "end": 2.4,
+                "start": 2.03,
+                "end": 2.9,
                 "row": 1,
-                "text": "You and your engineers agree on the flows before we draw the screens.",
+                "text": "You approve the main journeys, and your engineers confirm what the data allows.",
                 "keep": [
                   "Approved flows"
                 ],
                 "milestone": true
               },
               {
-                "name": "Weekly notes",
+                "name": "Wireframes OK",
+                "icon": "checks",
+                "start": 3.2,
+                "end": 4.2,
+                "row": 1,
+                "text": "You approve the structure in gray, before we add color and detail.",
+                "keep": [
+                  "Approved wireframes"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Your notes",
                 "icon": "pencil",
-                "start": 2.6,
-                "end": 4.7,
+                "start": 3.8,
+                "end": 4.9,
                 "row": 2,
-                "text": "You comment on real screens once a week, all in one place.",
+                "text": "You comment on the final screens once a week, all in one place.",
                 "keep": [
                   "One list of changes"
                 ]
-              },
-              {
-                "name": "Sign-off",
-                "icon": "checklist",
-                "start": 4,
-                "end": 4.95,
-                "row": 1,
-                "text": "You walk through the finished screens and approve them.",
-                "keep": [
-                  "Approved screens"
-                ],
-                "milestone": true
               },
               {
                 "name": "Handoff",
@@ -145,10 +145,10 @@
                 "start": 5.05,
                 "end": 5.96,
                 "row": 1,
-                "text": "The files, the components and the notes are yours.",
+                "text": "The Figma file, the components and the notes are yours.",
                 "keep": [
-                  "Figma files",
-                  "Design system",
+                  "Figma file",
+                  "Component library",
                   "Walkthrough"
                 ],
                 "milestone": true,
@@ -163,12 +163,12 @@
             "hue": "pink",
             "steps": [
               {
-                "name": "Audit",
+                "name": "Product audit",
                 "icon": "magnifier",
                 "start": 0.08,
-                "end": 1.02,
+                "end": 1.2,
                 "row": 1,
-                "text": "We use the product like a new customer and write down every place we get stuck.",
+                "text": "We use the product like a new customer, look at your numbers and rank every place people get stuck.",
                 "keep": [
                   "Ranked list of problems"
                 ]
@@ -176,10 +176,10 @@
               {
                 "name": "User flows",
                 "icon": "path",
-                "start": 0.65,
-                "end": 1.95,
+                "start": 0.9,
+                "end": 1.9,
                 "row": 2,
-                "text": "We draw how people get from the first screen to the result they came for.",
+                "text": "How people get from the first screen to the result they came for, and how the screens connect.",
                 "keep": [
                   "Flow map",
                   "Screen list"
@@ -188,10 +188,10 @@
               {
                 "name": "Wireframes",
                 "icon": "layout-dashboard",
-                "start": 1.5,
-                "end": 3,
+                "start": 1.9,
+                "end": 3.1,
                 "row": 1,
-                "text": "Gray screens settle the layout and the order before anyone talks about color.",
+                "text": "Gray screens for the layout, the order and the states, linked so you can click through them.",
                 "keep": [
                   "Wireframes",
                   "Clickable prototype"
@@ -200,22 +200,33 @@
                   "src": "img/workwize-wireframes.webp",
                   "caption": "Wireframes, Workwize"
                 }
+              },
+              {
+                "name": "User test",
+                "icon": "users",
+                "start": 2.5,
+                "end": 3.6,
+                "row": 2,
+                "text": "A few people from outside the team try the prototype. We fix what they stumble on.",
+                "keep": [
+                  "Test notes"
+                ]
               }
             ]
           },
           {
-            "name": "Interface",
-            "text": "Look, screens, states",
+            "name": "UI design",
+            "text": "Look, screens, components",
             "icon": "palette",
             "hue": "orange",
             "steps": [
               {
                 "name": "Visual direction",
                 "icon": "swatches",
-                "start": 1.9,
-                "end": 3.1,
+                "start": 2.6,
+                "end": 3.7,
                 "row": 1,
-                "text": "Two or three directions on one of your own screens, so you compare real options.",
+                "text": "Two or three looks on one of your own screens, so you compare real options.",
                 "keep": [
                   "Approved look"
                 ]
@@ -223,10 +234,10 @@
               {
                 "name": "Final screens",
                 "icon": "layout-dashboard",
-                "start": 3.1,
-                "end": 4.7,
+                "start": 3.75,
+                "end": 5,
                 "row": 1,
-                "text": "Every screen in full, for each size and role it is used in.",
+                "text": "Every screen in full, for each size and role, with its empty, loading and error states.",
                 "keep": [
                   "Final screens",
                   "Every state"
@@ -237,58 +248,58 @@
                 }
               },
               {
-                "name": "Test with users",
-                "icon": "users",
-                "start": 2.6,
-                "end": 4,
-                "row": 2,
-                "text": "People from outside the team try the prototype. We fix what they stumble on.",
-                "keep": [
-                  "Test notes",
-                  "Fixed screens"
-                ]
-              }
-            ]
-          },
-          {
-            "name": "System",
-            "text": "Components, specs, review",
-            "icon": "components",
-            "hue": "blue",
-            "steps": [
-              {
                 "name": "Components",
                 "icon": "components",
-                "start": 3.3,
-                "end": 5,
-                "row": 1,
+                "start": 4,
+                "end": 5.2,
+                "row": 2,
                 "text": "The repeated parts become one library, with names your developers use too.",
                 "keep": [
                   "Component library",
                   "Design tokens"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Specs, review, optional build",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
               {
                 "name": "Specs",
-                "icon": "code",
-                "start": 4.2,
-                "end": 5.35,
-                "row": 2,
-                "text": "Spacing, behavior and edge cases written down next to each screen.",
+                "icon": "note",
+                "start": 4.1,
+                "end": 5,
+                "row": 1,
+                "text": "Spacing, behavior and edge cases, written next to each screen.",
                 "keep": [
                   "Specs for developers"
                 ]
               },
               {
-                "name": "Review",
+                "name": "Build review",
                 "icon": "eye",
                 "start": 5.05,
                 "end": 5.96,
                 "row": 1,
-                "text": "We look at the first built screens with your engineers and note what is off.",
+                "text": "We go through the first built screens with your engineers and list what is off.",
                 "keep": [
                   "Review list"
                 ]
+              },
+              {
+                "name": "Front-end build",
+                "icon": "code",
+                "start": 4.1,
+                "end": 5.96,
+                "row": 2,
+                "text": "Our engineers turn the approved screens into front-end code, together with your team. You decide after the design, and it has its own quote.",
+                "keep": [
+                  "Code in your repository"
+                ],
+                "optional": true
               }
             ]
           }
@@ -321,12 +332,12 @@
                 "milestone": true
               },
               {
-                "name": "Demo account",
+                "name": "Product access",
                 "icon": "folder",
                 "start": 0.5,
-                "end": 1.8,
+                "end": 1.9,
                 "row": 2,
-                "text": "A login and your analytics, if you have them.",
+                "text": "A demo account and your analytics, if you have them.",
                 "keep": [
                   "List of open questions"
                 ]
@@ -340,7 +351,7 @@
                 "text": "We go through the findings together and agree on what comes first.",
                 "keep": [
                   "Ranked findings",
-                  "Plan for the next sprint"
+                  "Plan for the next step"
                 ],
                 "milestone": true,
                 "ink": true
@@ -384,45 +395,69 @@
             "hue": "orange",
             "steps": [
               {
-                "name": "Annotated screens",
+                "name": "Marked-up screens",
                 "icon": "note",
-                "start": 2.8,
-                "end": 4.8,
+                "start": 2.6,
+                "end": 4.3,
                 "row": 1,
                 "text": "Each problem marked on your own screens, with a reason and a fix.",
                 "keep": [
-                  "Annotated screens"
+                  "Marked-up screens"
                 ]
               },
               {
                 "name": "Ranking",
                 "icon": "ranking",
-                "start": 4.1,
-                "end": 5.3,
+                "start": 3.9,
+                "end": 5,
                 "row": 2,
                 "text": "What to fix first, by impact and effort.",
                 "keep": [
                   "Ranked list"
                 ]
+              },
+              {
+                "name": "One redesign",
+                "icon": "palette",
+                "start": 4.4,
+                "end": 5.9,
+                "row": 1,
+                "text": "One screen redesigned in full, so you see the direction and not only read about it.",
+                "keep": [
+                  "One final screen"
+                ]
               }
             ]
           },
           {
-            "name": "Proof",
-            "text": "One screen, redesigned",
-            "icon": "palette",
+            "name": "Handoff and build",
+            "text": "Report, optional fixes",
+            "icon": "code",
             "hue": "blue",
             "steps": [
               {
-                "name": "Redesign",
-                "icon": "layout-dashboard",
-                "start": 4.4,
-                "end": 6.1,
+                "name": "Report",
+                "icon": "article",
+                "start": 4.9,
+                "end": 6.3,
                 "row": 1,
-                "text": "We redesign one screen in full, so you can see the direction and not only read about it.",
+                "text": "Everything in one file that your team can work from, with or without us.",
                 "keep": [
-                  "One final screen"
+                  "Report",
+                  "List of tasks"
                 ]
+              },
+              {
+                "name": "Fixes",
+                "icon": "wrench",
+                "start": 5.3,
+                "end": 6.95,
+                "row": 2,
+                "text": "We can design and build the first fixes with you. The price of the audit is credited, and the work has its own quote.",
+                "keep": [
+                  "Fixed screens"
+                ],
+                "optional": true
               }
             ]
           }
@@ -826,39 +861,39 @@
   "cards": {
     "id": "fix-first",
     "eyebrow": "What we fix first",
-    "title": "Where products",
-    "titleGrey": "usually lose people.",
-    "lede": "If you have a live product, we look at these six places before we suggest anything new.",
+    "title": "The places where",
+    "titleGrey": "products lose people.",
+    "lede": "An audit ranks every problem by impact and effort. These six come up first most often.",
     "items": [
       {
         "icon": "signpost",
-        "name": "The first session",
-        "text": "Long setups and empty screens, before people have seen what the product is good for."
+        "name": "Onboarding",
+        "text": "Long sign-ups that people quit, and a first session that ends before the product makes sense."
       },
       {
         "icon": "path",
-        "name": "The everyday task",
-        "text": "The one job people came for, buried under years of features and extra clicks."
+        "name": "Core flows",
+        "text": "The everyday task people came for, buried under years of features and extra steps."
       },
       {
-        "icon": "users",
-        "name": "Roles in one flow",
-        "text": "Admins, members and guests share the same screens, though each needs something else."
-      },
-      {
-        "icon": "chart-bar",
-        "name": "Tables and reports",
-        "text": "Numbers without a message, in tables that fall apart on a small laptop."
+        "icon": "rocket-launch",
+        "name": "Activation",
+        "text": "How quickly a new user gets to the first win, and everything that stands in the way."
       },
       {
         "icon": "note",
-        "name": "Messages and errors",
-        "text": "A red line that says something went wrong, but not what to do about it."
+        "name": "Empty and error states",
+        "text": "A dashboard with no next step, or an error that never says what to do. People meet these every day."
+      },
+      {
+        "icon": "users",
+        "name": "Roles that share one flow",
+        "text": "Admins, members and guests pushed through a flow that was made for only one of them."
       },
       {
         "icon": "components",
-        "name": "Small differences",
-        "text": "The same action looks and works differently from page to page, so people have to relearn it."
+        "name": "Design system drift",
+        "text": "Five button styles and three ways to do one thing. It slows your team down and confuses users."
       }
     ]
   },
@@ -909,16 +944,16 @@
       },
       {
         "id": "monthly",
-        "name": "Design",
+        "name": "Ongoing product design",
         "price": "$3,000",
         "per": "per month",
-        "text": "Your senior design team, every month.",
+        "text": "Part of our Design plan: your product designers, every month.",
         "cta": "Talk about monthly work",
         "items": [
-          "One request at a time, in any order",
-          "Product, website, brand and decks",
-          "Updates every 24 to 48 hours",
-          "One lead and a shared Slack channel",
+          "New features in existing flows",
+          "User tests, fixes and UX cleanup",
+          "Design system upkeep and growth",
+          "Reviews of what your team builds",
           "Month to month, pause or stop anytime"
         ]
       }

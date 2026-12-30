@@ -549,6 +549,21 @@ A project with us beside the other ways to get the work done: hiring, a large ag
 **Tokens** `--compare-table-*`.
 """, grab(WD, r'<div class="compare-table".*?</table></div>'), bg='var(--color-surface-inverse)')
 
+comp('DeckSlides', 'Content', 520, """
+# Deck slides
+Three example slides from an investor deck, each on a card with the rule behind it.
+
+**Markup** `<DeckSlides items={[{ kind: 'problem' | 'vision' | 'proof', name, text, alt, slide }]} />`. The slide data: `line` for every kind, `nodes` and `center` for the problem map, `image` for the vision, `bars` and `note` for the proof.
+
+**Slides** 4 by 3, drawn in HTML so their words stay sharp. One line says the point, one picture shows it. The photo carries a dark overlay so the white line can be read.
+
+**Content** every slide is marked "Example". Never show a client's figures here.
+
+**Small screens** up to 1000px a card has the slide beside its text; up to 620px the slide stands on top again.
+
+**Tokens** `--deck-slide-scrim`.
+""", grab(open(D + '/services/pitch-deck-design.html').read(), r'<ul class="deck-slides">.*?</li>\s*</ul>'))
+
 comp('Schedule', 'Content', 760, """
 # Schedule
 A project on a grid of weeks or days, one lane for each kind of work, with a switch between plans that says how long each one takes.
@@ -556,6 +571,8 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
 **Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+
+**Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 
 **Behaviour** (`src/scripts/lib/schedule.ts`) bars grow in once and their stripes keep moving. Hover or focus on a bar opens a card with the details; Escape closes it. With reduced motion nothing moves.
 
@@ -841,6 +858,7 @@ A11Y = {
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
  'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
+ 'DeckSlides': 'A list of three. Each slide is one picture with `role="img"` and a sentence that says what it shows; the name and the rule are real text below it. Nothing takes focus.',
  'ResultVisual': 'One picture for screen readers: `role="img"` with a sentence that says what it shows. Nothing inside takes focus.',
  'CompareTable': 'A real `table` with column and row headers. Its frame is a named region that can take focus, so it scrolls with the keyboard. Our column says its answer in words; the check is decorative.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',

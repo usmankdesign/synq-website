@@ -58,23 +58,23 @@
   },
   "steps": {
     "eyebrow": "How it works",
-    "title": "From loose notes to",
-    "titleGrey": "a deck you can send.",
-    "lede": "Story first, slides second. You keep something useful from every step, usually within one to two weeks.",
+    "title": "From your notes to",
+    "titleGrey": "a deck investors can read.",
+    "lede": "Story first, slides second. Every step ends with something you keep, usually within one to two weeks.",
     "label": "Steps of a pitch deck project",
     "keep": "What you keep",
     "steps": [
       {
         "id": "story",
         "when": "Day 1 to 2",
-        "name": "Story",
+        "name": "Story and structure",
         "icon": "story",
-        "text": "We read your deck, your notes and your numbers, then ask the questions an investor would. You get the whole story on one page before we open a slide.",
+        "text": "We read your deck, your notes and your numbers. Then we agree on the story: the problem, why now, what you do, the proof and the ask.",
         "keep": [
           "Review of your deck",
           "Story on one page",
-          "What to leave out",
-          "The ask, in one line"
+          "What to cut",
+          "The ask, as a plan"
         ],
         "image": {
           "src": "img/workwize-team-at-work.webp",
@@ -88,15 +88,15 @@
       },
       {
         "id": "outline",
-        "when": "Day 3 to 4",
-        "name": "Outline",
+        "when": "Day 2 to 3",
+        "name": "Slide outline",
         "icon": "list",
-        "text": "Every slide gets one job and one sentence that says it. We read only those sentences aloud, and if they tell the story by themselves, the order is right.",
+        "text": "One idea for each slide, written as headlines you can read from top to bottom. You approve the outline before any design starts.",
         "keep": [
-          "Slide order",
+          "Outline, slide by slide",
           "Headline for each slide",
-          "Proof you still need",
-          "Notes for the talk"
+          "Data we need from you",
+          "Approved order"
         ],
         "image": {
           "src": "img/workwize-type-scale.webp",
@@ -109,21 +109,21 @@
         }
       },
       {
-        "id": "design",
-        "when": "Week 1 to 2",
-        "name": "Slides",
-        "icon": "slides",
-        "text": "We design a handful of slides first, so you can approve the look. Then we finish the rest, with charts and product pictures made for your story.",
+        "id": "system",
+        "when": "Week 1",
+        "name": "Design system",
+        "icon": "swatches",
+        "text": "Type, color, grids and parts come from your brand, so the deck matches your website. If you have no brand yet, we set up the basics.",
         "keep": [
-          "Cover and key slides",
-          "Charts of your numbers",
-          "Product pictures",
-          "The full deck"
+          "Slide master",
+          "Type and color",
+          "Reusable layouts",
+          "Icons and pictures"
         ],
         "image": {
-          "src": "img/aliando-overview.webp",
-          "alt": "Aliando cards with the logo, type, photos, a phone and the website",
-          "caption": "One look for every slide and screen, Aliando"
+          "src": "img/aliando-guidelines.webp",
+          "alt": "Pages of the Aliando guidelines: cover, logo, colors, type and layouts",
+          "caption": "One system for every page, Aliando"
         },
         "link": {
           "href": "projects/aliando.html",
@@ -131,25 +131,107 @@
         }
       },
       {
-        "id": "send",
-        "when": "Week 2",
-        "name": "Send",
-        "icon": "share",
-        "text": "You get a version to present and one to send, plus a file your team can edit. We stay close for the first meetings and change what investors keep asking about.",
+        "id": "data",
+        "when": "Week 1 to 2",
+        "name": "Data and diagrams",
+        "icon": "chart-bar",
+        "text": "Your traction, market and finances become charts people read in a second. Diagrams draw the problem, so nobody has to read a list of it.",
         "keep": [
-          "Version to present",
-          "Version to send",
-          "Editable file",
-          "One round after meetings"
+          "Custom charts",
+          "Problem diagram",
+          "Team slide",
+          "Rounds of changes"
         ],
         "image": {
-          "src": "img/aliando-business-cards.webp",
-          "alt": "Aliando business cards in blue and white",
-          "caption": "Ready for the first meeting, Aliando"
+          "src": "img/workwize-stories.webp",
+          "alt": "Three Workwize story ads on phones: a person, the logo and a chart",
+          "caption": "A number drawn as a picture, Workwize"
         },
         "link": {
-          "href": "projects/aliando.html",
-          "label": "See the Aliando case study"
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "export",
+        "when": "Week 2",
+        "name": "Investor-ready files",
+        "icon": "share",
+        "text": "You get the final deck in the tool your team presents from, and a PDF that reads well on a laptop or a phone when it is forwarded.",
+        "keep": [
+          "Keynote or Google Slides",
+          "PDF for sending",
+          "Figma source",
+          "Editable master"
+        ],
+        "image": {
+          "src": "img/workwize-tablet.webp",
+          "alt": "Two hands holding a tablet with a Workwize page",
+          "caption": "Easy to read on any screen, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      }
+    ]
+  },
+  "anatomy": {
+    "eyebrow": "Deck anatomy",
+    "title": "The problem comes first,",
+    "titleGrey": "the ask comes last.",
+    "lede": "Most decks explain the company before anyone knows why it matters. We start with the problem, then show why now, what you do, the proof and the ask.",
+    "items": [
+      {
+        "kind": "problem",
+        "name": "Draw the problem, don’t list it",
+        "text": "One picture says more than a list. Here, it is everyone who has to act for one laptop.",
+        "alt": "Example slide: one new laptop in the middle, connected to six teams that all have to act",
+        "slide": {
+          "line": "One new laptop, six people to chase.",
+          "center": "New laptop",
+          "nodes": [
+            "HR",
+            "Finance",
+            "IT",
+            "Supplier",
+            "Courier",
+            "Customs"
+          ]
+        }
+      },
+      {
+        "kind": "vision",
+        "name": "The vision gets its own slide",
+        "text": "One sentence and nothing else. It is the line people repeat to their partners after the call.",
+        "alt": "Example slide: one sentence over a photo of two people at work",
+        "slide": {
+          "line": "Every new hire, ready to work on day one.",
+          "image": "img/workwize-team-at-work.webp"
+        }
+      },
+      {
+        "kind": "proof",
+        "name": "Built to be read without you",
+        "text": "Decks get forwarded and opened alone. The headline makes the point, and the picture explains it.",
+        "alt": "Example slide: a headline says customers order more every year, and three growing bars show it",
+        "slide": {
+          "line": "Customers order more every year.",
+          "bars": [
+            [
+              "Year 1",
+              38
+            ],
+            [
+              "Year 2",
+              64
+            ],
+            [
+              "Year 3",
+              100
+            ]
+          ],
+          "note": "Average order per customer"
         }
       }
     ]
@@ -391,7 +473,7 @@
       ],
       [
         "After the first meetings",
-        "One round of changes included",
+        "One round with a Series A deck",
         "You, again",
         "A new quote",
         "If they are free"

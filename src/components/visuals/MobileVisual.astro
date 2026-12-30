@@ -3,6 +3,7 @@
 // One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
 import CheckMark from '../CheckMark.astro';
+import Growth from './Growth.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-mobile.css';
 interface Props { example: Example }
@@ -12,11 +13,15 @@ type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `service/${name}` as IconName;
 ---
 <ResultVisual example={x}>
-{x.kind === 'intro' && <ol class="visual-phones">
-<li style={at(0)}><div class="visual-phone-screen"><strong>{x.screens[0][0]}</strong><ul class="visual-choices">{x.screens[0][1].map((t: string, i: number) => <li class:list={[i === 1 && 'is-on']}>{t}</li>)}</ul></div><span class="visual-quiet">{x.times[0]}</span></li>
-<li style={at(3)}><div class="visual-phone-screen"><strong>{x.screens[1][0]}</strong><svg class="visual-spark" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V48C20 44 28 40 44 34S76 20 100 6V60Z" /><path d="M0 48C20 44 28 40 44 34S76 20 100 6" /></svg><span class="visual-amount">{x.screens[1][1]}</span></div><span class="visual-quiet">{x.times[1]}</span></li>
-<li style={at(6)}><div class="visual-phone-screen"><strong>{x.screens[2][0]}</strong><p class="visual-inputs"><i></i><i></i></p><b class="visual-button">{x.screens[2][1]}</b></div><span class="visual-quiet">{x.times[2]}</span></li>
-</ol>}
+{x.kind === 'intro' && <div class="visual-first">
+<ol>{x.moments.map(([time, name, text]: string[], i: number) => <li style={at([0, 7, 15][i])}><b class="visual-pill">{time}</b><p><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>
+<div class="visual-phone-screen">
+<p class="visual-status"><span>{x.clock}</span><i></i></p>
+<div class="visual-page"><strong class="visual-ask">{x.ask[0]}</strong><ul>{x.ask[1].map(([mark, name]: string[], i: number) => <li class:list={[i === 1 && 'is-on']}><Icon name={icon(mark)} />{name}</li>)}</ul><b class="visual-button">{x.ask[2]}</b></div>
+<div class="visual-page"><span class="visual-quiet">{x.plan[0]}</span><b class="visual-amount">{x.plan[1]}</b><span>{x.plan[2]}</span><Growth steady /><p class="visual-ends">{x.plan[3].map((t: string) => <span>{t}</span>)}</p><b class="visual-button">{x.plan[4]}</b></div>
+<div class="visual-page"><strong class="visual-ask">{x.save[0]}</strong><div class="visual-goal"><i class="visual-tile"><Icon name="service/compass" /></i><p><strong>{x.save[1]}</strong><span class="visual-quiet">{x.save[2]}</span></p><Growth steady /></div><b class="visual-button">{x.save[3]}</b><b class="visual-button is-light">{x.save[4]}</b><span class="visual-quiet visual-later">{x.save[5]}</span></div>
+</div>
+</div>}
 {x.kind === 'platforms' && <ul class="visual-phones visual-phones--two">{x.names.map((n: string, p: number) => <li style={at(p * 3)}><div class:list={['visual-phone-screen', p ? 'is-android' : 'is-ios']}><p class="visual-top"><Icon name="arrow-right" /><strong>{x.heading}</strong></p><ul>{x.rows.map((t: string, i: number) => <li>{t}<i class:list={['visual-toggle', i < 2 && 'is-on']}></i></li>)}</ul><p class="visual-dock">{x.tabs.map((t: string, i: number) => <i class:list={[i === 2 && 'is-on']}><Icon name={icon(t)} /></i>)}</p></div><span class="visual-quiet">{n}</span></li>)}</ul>}
 {x.kind === 'reach' && <div class="visual-reach">
 <div class="visual-phone-screen"><svg viewBox="0 0 100 170" preserveAspectRatio="none" aria-hidden="true"><path d="M100 30A140 140 0 0 0 0 100V170H100Z" /><path d="M100 78A92 92 0 0 0 8 170H100Z" /></svg><b class="visual-button" style={at(6)}>{x.button}</b></div>
@@ -33,6 +38,6 @@ const icon = (name: string) => `service/${name}` as IconName;
 </>}
 {x.kind === 'store' && <>
 <div class="visual-app"><i><Icon name="service/trend-up" /></i><p><strong>{x.app[0]}</strong><span class="visual-quiet">{x.app[1]}</span></p><b class="visual-button">{x.button}</b></div>
-<ul class="visual-shots">{x.shots.map((t: string, i: number) => <li style={at(2 + i * 2)}><strong>{t}</strong><div>{i === 0 ? <><u></u><u></u><u></u></> : i === 1 ? <svg class="visual-spark" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V48C20 44 28 40 44 34S76 20 100 6V60Z" /><path d="M0 48C20 44 28 40 44 34S76 20 100 6" /></svg> : <CheckMark />}</div></li>)}</ul>
+<ul class="visual-shots">{x.shots.map((t: string, i: number) => <li style={at(2 + i * 2)}><strong>{t}</strong><div>{i === 0 ? <><u></u><u></u><u></u></> : i === 1 ? <Growth /> : <CheckMark />}</div></li>)}</ul>
 </>}
 </ResultVisual>

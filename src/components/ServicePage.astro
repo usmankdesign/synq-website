@@ -43,6 +43,7 @@ export interface ServiceData {
   work: Head & { projects: { name: string; image?: string }[]; link: { href: string; label: string } };
   schedule?: Head & { hint: string; keep: string; note: string; plans: ComponentProps<typeof Schedule>['plans'] };
   steps: Head & { label: string; keep: string; steps: ComponentProps<typeof StepTabs>['steps'] };
+  anatomy?: Head;
   value: Head & { label: string; usual: string; ours: string; items: object[] };
   compare: Head & Pick<ComponentProps<typeof CompareTable>, 'label' | 'heads' | 'rows'>;
   cards?: Head & { id: string; items: { icon: string; name: string; text: string }[] };
@@ -52,7 +53,7 @@ export interface ServiceData {
   explore: { eyebrow: string; title: string; lede: string; link: { href: string; label: string }; items: ComponentProps<typeof LinkCards>['items'] };
   faq: { eyebrow: string; title: string; items: ComponentProps<typeof AccordionList>['items'] };
 }
-// schedule and results are slots, so that a page without them doesn't load their styles.
+// schedule, anatomy and results are slots, so that a page without them doesn't load their styles.
 interface Props { data: ServiceData; visual: ComponentProps<typeof ValueTabs>['visual'] }
 const { data, visual } = Astro.props;
 const { seo } = data;
@@ -123,7 +124,12 @@ const ld = {
 <StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
 </Section>
 
-<Section tone="muted" space="continue" id="what-you-get" labelledby="value-h">
+{data.anatomy && <Section id="anatomy" labelledby="anatomy-h">
+<SectionHead eyebrow={data.anatomy.eyebrow} title={data.anatomy.title} titleGrey={data.anatomy.titleGrey} lede={data.anatomy.lede} id="anatomy-h" layout="split" />
+<slot name="anatomy" />
+</Section>}
+
+<Section tone="muted" space={data.anatomy ? undefined : 'continue'} id="what-you-get" labelledby="value-h">
 <SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
 <ValueTabs visual={visual} items={values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
 </Section>

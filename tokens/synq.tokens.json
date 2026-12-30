@@ -7004,6 +7004,19 @@
    }
   }
  },
+ "deck": {
+  "slide-scrim": {
+   "$value": "{color.black.a7}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-black-a7)",
+     "name": "--deck-slide-scrim"
+    }
+   }
+  }
+ },
  "auto": {
   "tabs-hold": {
    "$value": "{motion.loop-drift}",

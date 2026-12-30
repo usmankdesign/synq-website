@@ -43,6 +43,10 @@
 /* The last milestone, the launch, holds on to the end of the grid. */
 .schedule-step--ink{left:auto;right:var(--space-8)}
 .schedule-step--ink .schedule-icon{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* Work the client can add: no stripes, a dashed edge and the word itself. */
+.schedule-step--optional .schedule-bar{border:var(--border-width-thin) dashed var(--schedule-tone-strong);background:var(--schedule-bg)}
+.schedule-step--optional .schedule-bar::before{content:none}
+.schedule-optional{margin-left:auto;padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--schedule-tone-soft);color:var(--schedule-tone-strong);font-weight:var(--font-weight-regular)}
 .schedule-card{position:absolute;z-index:1;top:100%;left:0;width:var(--schedule-card-width);padding-top:var(--space-8);visibility:hidden;opacity:0;transform:translateY(var(--motion-distance-nudge));transition:opacity var(--motion-fast),transform var(--motion-fast) var(--motion-ease),visibility var(--motion-none) var(--motion-fast)}
 .schedule-step--end .schedule-card{left:auto;right:0}
 .schedule-step--up .schedule-card{top:auto;bottom:100%;padding:0 0 var(--space-8)}

@@ -1,0 +1,32 @@
+/* Deck slides: three cards with an example slide on top. A slide is 4:3 and its type follows the scale, so nothing on it is smaller than caption text. */
+@layer components {
+.deck-slides{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.deck-slides-item{display:flex;flex-direction:column;padding:var(--card-media-inset)}
+.deck-slides-text{display:grid;gap:var(--space-title-gap);padding:var(--space-24) var(--space-8-12) var(--space-8)}
+.deck-slides-text :is(h3,p){margin:0}
+.deck-slide{position:relative;display:flex;flex-direction:column;gap:var(--space-16);aspect-ratio:4/3;box-sizing:border-box;padding:var(--space-16-20);overflow:hidden;border-radius:var(--card-radius-inset);background:var(--color-surface-raised);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary)}
+.deck-slide p{margin:0}
+.deck-slide .deck-slide-line{max-width:var(--size-320);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.deck-slide .deck-slide-note{margin-top:calc(-1*var(--space-12));color:var(--color-text-secondary)}
+.deck-slide .deck-slide-foot{display:flex;justify-content:space-between;margin-top:auto;color:var(--color-text-secondary)}
+/* The problem as a map */
+.deck-slide-map{position:relative;flex:1;display:grid;grid-template-columns:var(--grid-cols-3);align-content:space-between;justify-items:center}
+.deck-slide-map svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--color-border-hover)}
+.deck-slide-map path{vector-effect:non-scaling-stroke;stroke-dasharray:4 4}
+.deck-slide-map :is(span,b){position:relative;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-raised);box-shadow:var(--ring-control)}
+.deck-slide-map b{grid-area:2/1/auto/span 3;background:var(--color-accent);box-shadow:none;font-weight:var(--font-weight-semibold)}
+/* The vision over a photo */
+.deck-slide--vision{color:var(--color-text-inverse)}
+.deck-slide--vision img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deck-slide--vision::before{content:"";position:absolute;z-index:1;inset:0;background:var(--deck-slide-scrim)}
+.deck-slide--vision>p{position:relative;z-index:1}
+.deck-slide--vision .deck-slide-line{margin-block:auto;font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.deck-slide--vision .deck-slide-foot{margin-top:0;color:inherit}
+/* The proof as three bars */
+.deck-slide-chart{flex:1;display:grid;grid-template-columns:var(--grid-cols-3);align-items:end;gap:var(--space-16)}
+.deck-slide-chart p{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--space-4);height:100%;text-align:center}
+.deck-slide-chart i{align-self:end;height:var(--size);border-radius:var(--radius-badge) var(--radius-badge) 0 0;background:var(--color-surface-placeholder)}
+.deck-slide-chart p:last-child i{background:var(--color-accent)}
+@media (max-width:1000px){.deck-slides{grid-template-columns:var(--grid-cols-1)}.deck-slides-item{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;column-gap:var(--space-16)}}
+@media (max-width:620px){.deck-slides-item{display:flex}}
+}

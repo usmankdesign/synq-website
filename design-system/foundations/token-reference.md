@@ -862,6 +862,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--visual-stagger` | `var(--duration-200)` |
 | `--visual-width` | `var(--size-560)` |
 
+### Deck slide
+
+| Token | Value |
+|---|---|
+| `--deck-slide-scrim` | `var(--color-black-a7)` |
+
 ### Auto tabs
 
 | Token | Value |
