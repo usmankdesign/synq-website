@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.45.0 · 2026-12-30
+Prices in short on the pricing page, and new pictures at the top of the homepage.
+- Pricing: four facts in one thin frame under the introduction (`<StatList strip>`), and the switch between one-time projects and subscriptions now stands on top of the price cards.
+- Homepage heading: the Nexigence laptop after "build" and a person from the Workwize case after "all". "About Synq" shows the Aliando posters and the AI Penguin photo.
+- Check marks on a gray background are a black check in a white mark (`<CheckMark tone="raised">`): the open service rows and the comparison table on the homepage. On white and black they stay light yellow.
+- 9.44.0 is recorded as an approved baseline.
+
 ## 9.44.0 · 2026-12-30
 A pricing page, and our own case pictures at the top of the homepage.
 - New page `/pricing`: one-time projects and subscriptions behind a switch (`<TabSwitch>`), every offer with its price, time and contents and a dialog with how it works, what you get and the specialists on it (`<OfferCard>`), how a monthly plan works (`<TeamPlan>`), three working product windows for AI-native teams (`<AgentDemos>`), client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.

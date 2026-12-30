@@ -3,6 +3,7 @@
    for credentials beside other content.
    <dl class="stat-list [stat-list--sm]"><div class="stat-list-item"><dt class="stat-list-label">Label</dt><dd class="stat-list-value">Value</dd></div></dl>
    --panel (with --sm): a white panel inside a case card, without the hairlines.
+   --strip (with --sm): four short facts in one thin rounded frame, a line between each; two columns below 1080px, one below 480px.
    The label comes first in the markup so it reads "label: value"; the value shows on top. */
 @layer components {
 .stat-list{display:grid;grid-template-columns:var(--stat-list-columns);gap:var(--stat-list-gap);margin:0}
@@ -14,6 +15,10 @@
 .stat-list--sm .stat-list-item{padding-top:var(--stat-list-padding-top-sm)}
 .stat-list--panel{padding:var(--space-16-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised)}
 .stat-list--panel .stat-list-item{padding-top:0;border-top:0}
+.stat-list--strip{grid-template-columns:var(--stat-list-columns);gap:var(--border-width-thin);border:var(--border-width-thin) solid var(--stat-list-border);border-radius:var(--radius-surface);background:var(--stat-list-border) padding-box;overflow:hidden;text-align:start}
+.stat-list--strip .stat-list-item{padding:var(--stat-list-strip-padding);border-top:0;background:var(--stat-list-strip-bg)}
+.stat-list--strip .stat-list-value{font-size:var(--stat-list-strip-value-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+@media (max-width:1080px){.stat-list--strip{grid-template-columns:var(--stat-list-columns-sm)}}
 @media (max-width:900px){.stat-list{grid-template-columns:var(--stat-list-columns-sm)}}
-@media (max-width:480px){.stat-list,.stat-list--sm{grid-template-columns:var(--stat-list-columns-stacked)}}
+@media (max-width:480px){.stat-list,.stat-list--sm,.stat-list--strip{grid-template-columns:var(--stat-list-columns-stacked)}}
 }

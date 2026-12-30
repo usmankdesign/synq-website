@@ -10,6 +10,7 @@ import Stack from '../components/Stack.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import Card from '../components/Card.astro';
 import IconTile from '../components/IconTile.astro';
+import StatList from '../components/StatList.astro';
 import TabSwitch from '../components/TabSwitch.astro';
 import OfferCard, { type Offer } from '../components/OfferCard.astro';
 import TeamPlan from '../components/TeamPlan.astro';
@@ -65,15 +66,16 @@ const ld = {
 <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
 </Fragment>
 
-<PageHeader variant="center" labelledby="pr-h">
+<PageHeader variant="center" class="page-header--tall" labelledby="pr-h">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="pr-h" lines={data.hero.title} />
 <p class="page-header-lede pricing-lede">{data.hero.lede}</p>
-<div class="page-header-actions"><TabSwitch label={o.tabsLabel} tabs={[{ id: 'projects', label: o.projects.label }, { id: 'monthly', label: o.monthly.label, badge: o.monthly.badge }]} /></div>
+<StatList items={data.hero.facts} strip label="Our prices in short" class="page-header-facts" />
 </PageHeader>
 
 <Section tone="muted" id="prices" labelledby="prices-h">
 <h2 class="sr-only" id="prices-h">{o.title}</h2>
+<TabSwitch label={o.tabsLabel} tabs={[{ id: 'projects', label: o.projects.label }, { id: 'monthly', label: o.monthly.label, badge: o.monthly.badge }]} class="pricing-switch" />
 <div class="pricing-offers" role="tabpanel" id="projects" aria-labelledby="tab-projects">
 <div class="pricing-row pricing-row--three">{projects.main.map(x => <OfferCard offer={x} labels={labels} />)}</div>
 <div class="pricing-row">{projects.more.map(x => <OfferCard offer={x} labels={labels} layout="media" />)}</div>

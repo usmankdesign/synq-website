@@ -415,7 +415,7 @@ Two or three views of one section, chosen with a pill whose dark thumb slides un
 **Use** for two views of the same kind of thing. To filter a list use the filter; for steps in order use the step tabs.
 
 **Tokens** `--tab-switch-*`.
-""", grab(PP, r'<div class="tab-switch".*?</div>'), bg='var(--color-surface-muted)')
+""", grab(PP, r'<div class="tab-switch[^"]*".*?</div>'), bg='var(--color-surface-muted)')
 
 comp('OfferCard', 'Content', 1240, """
 # Offer card
@@ -481,7 +481,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. On a gray (Mist) surface it takes `tone="raised"`: a black check in a white mark, so it stands out from the gray. On white and black it stays light yellow. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
@@ -627,11 +627,11 @@ The team as a list, one person per row: portrait, name with the title under it, 
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review. `strip`: four short facts in one thin rounded frame with a line between each, heading-4 values, for the hero of a page (Pricing); two columns below 1080px, one below 480px. Two to four words per value, one line per label.
 
-**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? strip? label? />`.
 
-**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
+**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` and `-strip` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
 comp('StatCards', 'Content', 330, """

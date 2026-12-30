@@ -2,6 +2,11 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.45.0
+- Added `--stat-list-strip-bg`, `--stat-list-strip-padding`, `--stat-list-strip-value-size`: the framed strip of facts.
+- Added `--page-header-facts-gap`: from the introduction of a page header to its facts.
+- Added `--check-mark-raised-bg`, `--check-mark-raised-color`: the check mark on a gray surface.
+
 ## 9.44.0
 **Added, semantic:** `--ring-accent` (yellow-6). **Added, component:** `--offer-*`, `--tab-switch-*`, `--team-plan-*` (2), `--agent-*`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`. **Changed, component:** `--check-mark-icon-size` (8 to 12px), `--check-mark-bg` and `--check-mark-color` (now light yellow with a dark gold check).
 

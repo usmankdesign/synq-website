@@ -7090,6 +7090,26 @@
     }
    }
   },
+  "mark-raised-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--check-mark-raised-bg"
+    }
+   }
+  },
+  "mark-raised-color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--check-mark-raised-color"
+    }
+   }
+  },
   "mark-size": {
    "$value": "{size.16}",
    "$type": "dimension",
@@ -9959,6 +9979,37 @@
     }
    }
   },
+  "list-strip-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--stat-list-strip-bg"
+    }
+   }
+  },
+  "list-strip-padding": {
+   "$value": "{space.24-32}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-32)",
+     "name": "--stat-list-strip-padding"
+    }
+   }
+  },
+  "list-strip-value-size": {
+   "$value": "{text.heading-4-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-4-size)",
+     "name": "--stat-list-strip-value-size"
+    }
+   }
+  },
   "list-value-size": {
    "$value": "{text.heading-1-size}",
    "$extensions": {
@@ -10947,6 +10998,16 @@
      "layer": "component",
      "css": "var(--space-24-32)",
      "name": "--page-header-actions-gap"
+    }
+   }
+  },
+  "header-facts-gap": {
+   "$value": "{space.content-gap}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-content-gap)",
+     "name": "--page-header-facts-gap"
     }
    }
   },
