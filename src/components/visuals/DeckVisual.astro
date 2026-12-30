@@ -1,0 +1,36 @@
+---
+// DeckVisual: the pictures of the pitch deck design page. kind: outline | slide | growth | mail | match | master.
+// One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-deck.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `service/${name}` as IconName;
+---
+<ResultVisual example={x}>
+{x.kind === 'outline' && <ol class="visual-outline">{x.slides.map(([name, text]: string[], i: number) => <li class:list={[i === 2 && 'is-on']} style={at(i * 2)}><i>{i + 1}</i><p><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>}
+{x.kind === 'slide' && <div class="visual-versions">
+<div><p class="visual-quiet">{x.labels[0]}</p><div class="visual-slide is-old">{[1, .9, .96, .7, 1, .86, .94, .5].map(w => <i style={`width:${w * 100}%`}></i>)}</div></div>
+<div style={at(4)}><p class="visual-quiet">{x.labels[1]}</p><div class="visual-slide"><p class="visual-line">{x.line}</p><img src={x.picture} alt="" loading="lazy"></div></div>
+</div>}
+{x.kind === 'growth' && <>
+<p class="visual-line">{x.headline}</p>
+<div class="visual-chart"><span class="visual-quiet">{x.label}</span><svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H400M0 43H400M0 86H400M0 129H400" /><path d="M0 129V112C50 110 90 108 134 104S220 88 267 62S350 24 400 12V129Z" /><path d="M0 112C50 110 90 108 134 104S220 88 267 62S350 24 400 12" pathLength="100" /></svg><p style={at(6)}>{x.note}</p></div>
+<ol class="visual-axis">{x.axis.map((t: string) => <li>{t}</li>)}</ol>
+<p class="visual-quiet">{x.source}</p>
+</>}
+{x.kind === 'mail' && <>
+<div class="visual-from"><i class="visual-tile"><Icon name="service/users" /></i><p><strong>{x.sender[0]}</strong><span class="visual-quiet">{x.sender[1]}</span></p></div>
+<p><strong>{x.subject}</strong></p><p class="visual-quiet">{x.text}</p>
+<div class="visual-file" style={at(4)}><p class="visual-cover">{x.slide}</p><p><Icon name="service/slides" /><strong>{x.file[0]}</strong><span class="visual-quiet">{x.file[1]}</span></p></div>
+</>}
+{x.kind === 'match' && <ul class="visual-family">{x.items.map(([src, name]: string[], i: number) => <li style={at(i * 2)}><img src={src} alt="" loading="lazy"><span class="visual-quiet">{name}</span></li>)}</ul>}
+{x.kind === 'master' && <>
+<ul class="visual-tabs">{x.tools.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>
+<ul class="visual-layouts">{x.layouts.map((t: string, i: number) => <li class:list={[i === 2 && 'is-on']} style={at(i)}><div class={`is-${t.toLowerCase()}`}>{Array.from({ length: [2, 2, 5, 2, 4, 4][i] }, () => <i></i>)}</div><span class="visual-quiet">{t}</span></li>)}</ul>
+<p class="visual-buttons"><b class="visual-button" style={at(8)}>{x.button}</b></p>
+</>}
+</ResultVisual>

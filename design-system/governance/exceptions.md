@@ -2,6 +2,15 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.47.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Section links stand under the text at the top right | Usman, 2026-12-30 | Website design, Brand identity, Reviews, About, Services, Webflow to Astro |
+| DBtune and Artisting leave the logo strip | Usman, 2026-12-30 | Every page with the strip |
+| Four service names, the service rows and the footer open their own pages | The pages now exist | Services, footer |
+| On phones the Aliando clip in the service rows has 16px corners, like the pictures around it (was 24px) | One corner size for all pictures in the rows | Services, open rows below 900px |
+| The names on plan cards and the lane labels of the new pages are measured like those of the first two | Same components, same reasons as before (`tools/consistency.py`) | None |
+
 ## 9.46.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|

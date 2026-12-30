@@ -2,6 +2,15 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.47.0 · 2026-12-30
+The four remaining design services get their own pages.
+- New pages: `/services/product-design`, `/services/mobile-app-design`, `/services/motion-design` and `/services/pitch-deck-design`, on the same pattern as brand identity and website design, each with its own plan, steps, comparison, prices, questions and six pictures of its own.
+- `<ServicePage>` holds the sections of a service page and their order; a page is now a data file and its pictures (`src/components/visuals/`). `<ResultVisual>` is the frame of a picture, and a page loads only its own six.
+- The service rows, the footer and the related services link to the new pages.
+- A text link that belongs to a section stands under the text at the top right, no longer at the end of the section (`<SectionHead link>`).
+- Logo strip: DBtune and Artisting are gone.
+- Lighter pages: the styles of the service rows, the team reel and the number lists load only where they are used, about 2 KB less on every page.
+
 ## 9.46.0 · 2026-12-30
 The brand identity and website design pages, rebuilt on one pattern for every service page.
 - Both pages: "How it works" (`<StepTabs>`, picture on the right, four things you keep), "What you get" (`<ValueTabs>` with twelve pictures, `<ResultVisual>`) and "Four ways to get it" beside hiring, an agency and a freelancer (`<CompareTable>`).

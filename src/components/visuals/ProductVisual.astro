@@ -1,0 +1,43 @@
+---
+// ProductVisual: the pictures of the product design page. kind: onboard | flow | dash | agent | states | system.
+// One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-product.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `service/${name}` as IconName;
+---
+<ResultVisual example={x}>
+{x.kind === 'onboard' && <>
+<p class="visual-title"><strong>{x.lead}</strong><b class="visual-pill">{x.count}</b></p>
+<ul class="visual-parts">{[...x.tasks, ''].map((t: string, i: number) => <li class:list={[t && 'is-on']} style={at(i * 2)}></li>)}</ul>
+<ul class="visual-todo">{x.tasks.map((t: string, i: number) => <li style={at(i * 2)}><CheckMark /><span>{t}</span></li>)}</ul>
+<div class="visual-next" style={at(7)}><i class="visual-ring"></i><div><strong>{x.now[0]}</strong><p class="visual-quiet">{x.now[1]}</p><p class="visual-buttons"><b class="visual-button">{x.now[2]}</b><b class="visual-button is-light">{x.now[3]}</b></p></div></div>
+</>}
+{x.kind === 'flow' && <div class="visual-flow">
+{x.nodes.map((t: string, i: number) => <div class:list={['visual-step', i === 2 && 'is-end']} style={at(i * 2)}><p>{i === 2 ? <CheckMark /> : <><u></u><u></u><u></u></>}</p><span>{t}</span></div>)}
+<p class="visual-fork is-problem" style={at(6)}><Icon name="service/plugs" />{x.fork[0]}</p><p class="visual-fork is-way" style={at(8)}><Icon name="service/repeat" />{x.fork[1]}</p>
+</div>}
+{x.kind === 'dash' && <>
+<div class="visual-metric"><p><span class="visual-quiet">{x.label}</span><span class="visual-line">{x.value}</span></p><b class="visual-button" style={at(9)}>{x.button}</b></div>
+<ol class="visual-bars">{x.bars.map((n: number, i: number) => <li class:list={[i === x.bars.length - 1 && 'is-on']}><i style={`height:${n}%;${at(i)}`}></i></li>)}</ol>
+<ol class="visual-months">{x.months.map((t: string) => <li>{t}</li>)}</ol>
+<p class="visual-quiet">{x.note}</p>
+</>}
+{x.kind === 'agent' && <>
+<div class="visual-suggest"><i class="visual-tile"><Icon name="service/sparkle" /></i><p><strong>{x.ask}</strong><span class="visual-quiet">{x.why}</span></p></div>
+<dl class="visual-change">{x.rows.map(([name, value]: string[], i: number) => <div class:list={[i && 'is-on']} style={at(3 + i * 2)}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+<p class="visual-seen" style={at(7)}>{x.files.map((t: string) => <span class="visual-pill"><Icon name="service/article" />{t}</span>)}</p>
+<p class="visual-buttons" style={at(9)}>{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
+</>}
+{x.kind === 'states' && <ul class="visual-states">{x.items.map(([i, name, action]: string[], n: number) => <li style={at(n * 2)}><i>{i ? <Icon name={icon(i)} /> : n === 1 ? <u class="visual-spinner"></u> : <CheckMark />}</i><strong>{name}</strong>{action ? <span class="visual-quiet">{action}</span> : <s></s>}</li>)}</ul>}
+{x.kind === 'system' && <>
+<ul class="visual-variants">{x.states.map((t: string, i: number) => <li style={at(i)}><b class:list={['visual-button', `is-${t.toLowerCase()}`]}>{x.text}</b><span class="visual-quiet">{t}</span></li>)}</ul>
+<dl class="visual-props">{x.props.map(([name, value]: string[], i: number) => <div style={at(5 + i)}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+<p class="visual-code" style={at(9)}><span>{x.code[0]}</span> {x.code[1]}=<span>{x.code[2]}</span> {x.code[3]}</p>
+</>}
+</ResultVisual>

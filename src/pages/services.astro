@@ -27,7 +27,7 @@ import '../../css/pages/services.css';
 const URL = 'https://synq.design/services';
 const ORG = { '@id': 'https://synq.design/#org' };
 // Services with a page of their own.
-const PAGES = ['brand-identity', 'website-design'];
+const PAGES = ['brand-identity', 'product-design', 'mobile-app-design', 'website-design', 'motion-design', 'pitch-deck-design'];
 const qa = data.faq.map(id => faq.sections.flatMap(s => s.items).find(i => i.id === id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
 const all = data.practices.flatMap(p => p.services);
 const named = (id: string) => { const f = all.find(x => x.id === id); if (!f) throw new Error(`Unknown service: ${id}`); return { id, name: f.name }; };

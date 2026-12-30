@@ -54,6 +54,11 @@
 .visual .visual-buttons{display:flex;gap:var(--space-8);margin-top:var(--space-8)}
 .visual-button.is-light{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
 .visual-button{display:grid;white-space:nowrap;place-items:center;height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* A switch, on or off */
+.visual-toggle{display:block;flex:none;width:var(--size-32);height:var(--size-20);box-sizing:border-box;padding:var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+.visual-toggle:before{content:"";display:block;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:var(--visual-bg)}
+.visual-toggle.is-on{background:var(--color-surface-inverse)}
+.visual-toggle.is-on:before{margin-left:auto}
 @media (prefers-reduced-motion:no-preference){
 .is-active .visual [style*="--i"]{animation:visual-in var(--motion-moderate) var(--motion-ease) backwards;animation-delay:calc((var(--i) + 1)*var(--visual-stagger))}
 /* Below the screen the story waits on its first frame. */

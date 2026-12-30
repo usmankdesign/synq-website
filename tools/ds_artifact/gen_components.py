@@ -506,7 +506,7 @@ comp('ValueTabs', 'Content', 640, """
 # Value tabs
 What you get, as six numbered results in one white frame. Each says what usually happens, what you get with us, and shows it in a picture.
 
-**Markup** `<ValueTabs items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `example` is the content of `<ResultVisual>`.
+**Markup** `<ValueTabs visual={WebsiteVisual} items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `visual` is the page's own set of pictures from `src/components/visuals/`, `example` what one picture shows.
 
 **Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
@@ -523,7 +523,7 @@ comp('ResultVisual', 'Content', 560, """
 # Result visual
 The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. Kinds: `scale`, `logo`, `palette`, `rules`, `launch`, `folder` for a brand; `headline`, `answer`, `site`, `editor`, `booking`, `checks` for a website.
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`intro`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
 
 **Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown with a few parts of a real product.
 

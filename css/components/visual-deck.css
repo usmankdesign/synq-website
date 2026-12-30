@@ -1,0 +1,57 @@
+/* Pictures of the pitch deck page: an outline, a slide before and after, a chart, a message, one look, a set of layouts. The window and its parts: visual.css. */
+@layer components {
+/* The outline of a deck */
+.visual .visual-outline{display:grid;gap:var(--space-4)}
+.visual-outline li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-16);padding:var(--space-8);margin-inline:calc(-1*var(--space-8));border-radius:var(--radius-control-sm)}
+.visual-outline i{display:grid;place-items:center;width:var(--size-64);aspect-ratio:16/9;border-radius:var(--radius-4);background:var(--color-surface-muted);box-shadow:var(--ring-control);color:var(--color-text-secondary);font-style:normal}
+.visual-outline .is-on{background:var(--visual-mark)}
+.visual-outline .is-on i{background:var(--visual-bg)}
+.visual-outline :is(strong,span){display:block}
+/* One slide, twice */
+.visual-versions{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-16)}
+.visual-versions>div{display:grid;gap:var(--space-8)}
+.visual-slide{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;overflow:hidden;border-radius:var(--radius-8);background:var(--visual-mark)}
+.visual .visual-slide p{padding:var(--space-16) var(--space-16-24)}
+.visual-slide img{width:100%;height:var(--size-160-200);object-fit:cover}
+.visual-slide.is-old{column-gap:var(--space-24);row-gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-surface-muted)}
+.visual-slide.is-old i{height:var(--size-6);border-radius:var(--radius-pill);background:var(--color-border-hover)}
+/* A chart with its point written down */
+.visual-chart{position:relative}
+.visual .visual-chart svg{display:block;width:100%;height:var(--size-120-160);margin-top:var(--space-8);fill:none}
+.visual-chart path{vector-effect:non-scaling-stroke}
+.visual-chart path:nth-child(1){stroke:var(--visual-edge)}
+.visual-chart path:nth-child(2){fill:var(--visual-mark)}
+.visual-chart path:nth-child(3){stroke:var(--color-surface-inverse);stroke-width:2}
+.visual .visual-chart p{position:absolute;left:33.5%;bottom:20%;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse);translate:-50% calc(-1*var(--space-24))}
+.visual .visual-chart p:after{content:"";position:absolute;top:100%;left:50%;height:var(--space-24);border-left:var(--border-width-thin) solid var(--color-surface-inverse)}
+.visual .visual-axis{display:flex;justify-content:space-between;color:var(--color-text-secondary)}
+/* A forwarded message with the deck in it */
+.visual-from{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-12);padding-bottom:var(--space-12);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual-from :is(strong,span){display:block}
+.visual-file{overflow:hidden;border-radius:var(--radius-control-sm);box-shadow:var(--ring-control)}
+.visual .visual-file p{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12)}
+.visual .visual-file .visual-cover{padding:var(--space-24) var(--space-16);background:var(--color-surface-inverse);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);color:var(--color-text-inverse)}
+.visual-file span{margin-left:auto}
+/* One look in four places, and six layouts */
+.visual .visual-family{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-12)}
+.visual-family li{display:grid;gap:var(--space-4)}
+.visual-family img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-8)}
+.visual .visual-layouts{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.visual-layouts li{display:grid;gap:var(--space-4);text-align:center}
+.visual-layouts div{display:flex;align-items:center;justify-content:center;gap:var(--space-4);aspect-ratio:16/9;box-sizing:border-box;padding:var(--space-12);border-radius:var(--radius-8);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+.visual-layouts .is-on div{background:var(--visual-mark);box-shadow:var(--ring-control-active)}
+.visual-layouts i{width:40%;height:var(--size-8);border-radius:var(--radius-4);background:var(--color-border-hover)}
+.visual-layouts :is(.is-title,.is-quote){flex-direction:column}
+.visual-layouts .is-title i:first-child,.visual-layouts .is-quote i{width:70%}
+.visual-layouts .is-picture{padding:0 0 0 var(--space-12)}
+.visual-layouts .is-picture i:last-child{flex:1;height:100%;border-radius:0 var(--radius-8) var(--radius-8) 0}
+.visual-layouts .is-chart{align-items:end}
+.visual-layouts .is-chart i{width:var(--size-8);height:30%;background:var(--color-surface-inverse)}
+.visual-layouts .is-chart i:nth-child(2){height:45%}
+.visual-layouts .is-chart i:nth-child(3){height:55%}
+.visual-layouts .is-chart i:nth-child(4){height:75%}
+.visual-layouts .is-chart i:nth-child(5){height:100%}
+.visual-layouts .is-team i{width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round)}
+.visual-layouts .is-numbers i{width:20%;height:var(--size-20)}
+@media (max-width:480px){.visual-file span{display:none}.visual .visual-slide p{padding:var(--space-12)}.visual-layouts li{min-width:0}.visual-layouts div:not(.is-picture){padding:var(--space-8)}.visual-layouts .is-team i{width:var(--size-8);height:var(--size-8)}}
+}
