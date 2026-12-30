@@ -583,46 +583,7 @@
           "Example data, not a blank page",
           "Setup people can finish later"
         ],
-        "example": {
-          "kind": "onboard",
-          "title": "Home",
-          "alt": "The first screen of a product for company laptops: three of four setup steps are done, and the last one shows a laptop with a button to place the first order",
-          "rail": [
-            "layout-dashboard",
-            "devices",
-            "users",
-            "chart-bar"
-          ],
-          "face": "img/team-shah.webp",
-          "lead": "Set up your workspace",
-          "count": "3 of 4",
-          "tasks": [
-            [
-              "Create a workspace",
-              "Done"
-            ],
-            [
-              "Invite your team",
-              "24 people"
-            ],
-            [
-              "Choose who approves",
-              "2 managers"
-            ]
-          ],
-          "now": "Place your first order",
-          "item": [
-            "img/example-laptop.webp",
-            "14-inch laptop",
-            "In stock, arrives Tuesday",
-            "$1,200"
-          ],
-          "buttons": [
-            "Place order",
-            "Later"
-          ],
-          "done": "First order in 4 minutes"
-        }
+        "example": {"kind": "onboard", "app": "cube", "title": "Fleet", "search": "Search", "alt": "The home screen of a product for company devices. A side menu, a setup list with three of four steps done, and the last step open with one button: place the first order", "face": "img/team-shah.webp", "menu": [["home", "Home"], ["devices", "Devices"], ["orders", "Orders"], ["people", "People"], ["reports", "Reports"]], "lead": "Get set up", "count": "3 of 4 done", "tasks": ["Create your workspace", "Invite your team", "Choose who approves"], "now": ["Place your first order", "Pick a laptop. We filled in the rest."], "buttons": ["Choose a laptop", "Later"], "done": "First order in 4 minutes"}
       },
       {
         "id": "flow",
@@ -634,38 +595,7 @@
           "Mapped from start to result",
           "Checked with your engineers"
         ],
-        "example": {
-          "kind": "flow",
-          "title": "Checkout, all paths",
-          "alt": "A design file with a checkout in three screens: cart, payment and order placed. Below payment, the screen for a declined card offers another card and leads back to the order",
-          "cart": [
-            "Cart",
-            "img/example-laptop.webp",
-            "14-inch laptop",
-            "$1,200",
-            "Order"
-          ],
-          "pay": [
-            "Payment",
-            "Card",
-            "•• 4242",
-            "Total",
-            "$1,200",
-            "Pay now"
-          ],
-          "end": [
-            "Done",
-            "Order placed",
-            "Arrives Tuesday"
-          ],
-          "fail": [
-            "If the card fails",
-            "Card declined",
-            "Nothing charged.",
-            "Try another card"
-          ],
-          "done": "Every path ends well"
-        }
+        "example": {"kind": "flow", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": "100%", "nodes": [["cart", "Cart", "1 item, $1,200"], ["card", "Payment", "Card or invoice"], ["done", "Order placed", "Receipt sent"], ["retry", "Try another card", "Cart is saved"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
       },
       {
         "id": "data",
@@ -678,58 +608,7 @@
           "Clear on a laptop and a phone",
           "Tables that stay readable"
         ],
-        "example": {
-          "kind": "dash",
-          "title": "Fleet",
-          "alt": "A dashboard that opens with one answer: 12 laptops need attention, with a button to review them. Below it are the last six months and the first two laptops on the list",
-          "rail": [
-            "layout-dashboard",
-            "devices",
-            "users",
-            "chart-bar"
-          ],
-          "face": "img/team-shah.webp",
-          "value": "12 laptops",
-          "label": "need attention",
-          "button": "Review",
-          "bars": [
-            38,
-            46,
-            42,
-            55,
-            50,
-            86
-          ],
-          "months": [
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-            "Nov",
-            "Dec"
-          ],
-          "scale": [
-            "14",
-            "7",
-            "0"
-          ],
-          "tip": "12, up 4",
-          "rows": [
-            [
-              "img/example-laptop.webp",
-              "14-inch laptop",
-              "Design team",
-              "Weak battery"
-            ],
-            [
-              "img/example-laptop.webp",
-              "16-inch laptop",
-              "Sales team",
-              "Repair"
-            ]
-          ],
-          "done": "The answer comes first"
-        }
+        "example": {"kind": "dash", "app": "devices", "title": "Devices", "alt": "A dashboard that opens with one answer: 12 devices need attention, 4 more than last month. A line chart shows the last six months, and a short table lists the first devices to fix", "label": "Devices that need attention", "value": "12", "delta": "4 more than in November", "ranges": ["6 months", "Year"], "points": [5, 6, 5, 8, 8, 12], "months": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "scale": ["12", "6", "0"], "cols": ["Device", "Team", "Issue"], "rows": [["Laptop 14", "Design", "Battery"], ["Laptop 16", "Sales", "Screen"], ["Phone 8", "Support", "Update"]], "done": "The answer comes first"}
       },
       {
         "id": "ai",
@@ -742,46 +621,7 @@
           "Approve, edit or undo",
           "Clear when it is not sure"
         ],
-        "example": {
-          "kind": "agent",
-          "title": "Invoice 1042",
-          "alt": "An invoice with the same laptop on two lines. An AI assistant points to the second line, names the two files it compared, and waits for a person to approve or edit",
-          "lines": [
-            [
-              "img/example-laptop.webp",
-              "14-inch laptop",
-              "$1,200"
-            ],
-            [
-              "img/example-laptop.webp",
-              "14-inch laptop",
-              "$1,200"
-            ],
-            [
-              "img/example-keyboard.webp",
-              "Keyboard, 2",
-              "$180"
-            ]
-          ],
-          "total": [
-            "Total",
-            "$2,580",
-            "$1,380"
-          ],
-          "ask": "This laptop is billed twice",
-          "why": "One was ordered and one arrived.",
-          "label": "Checked",
-          "files": [
-            "Order",
-            "Delivery note"
-          ],
-          "buttons": [
-            "Approve",
-            "Edit",
-            "Ignore"
-          ],
-          "done": "A person decides"
-        }
+        "example": {"kind": "agent", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "state": "To review", "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
       },
       {
         "id": "states",
@@ -793,31 +633,7 @@
           "Empty, loading, error, success",
           "Long names and missing pictures"
         ],
-        "example": {
-          "kind": "states",
-          "title": "Orders, all states",
-          "alt": "The orders screen in four states: empty with a first action, loading, no connection with a way to try again, and an order on its way",
-          "names": [
-            "Empty",
-            "Loading",
-            "Error",
-            "Success"
-          ],
-          "empty": [
-            "No orders yet",
-            "Order one"
-          ],
-          "error": [
-            "No connection",
-            "Try again"
-          ],
-          "success": [
-            "img/example-laptop.webp",
-            "Order placed",
-            "Arrives Tuesday"
-          ],
-          "done": "No surprises in the build"
-        }
+        "example": {"kind": "states", "alt": "The same orders card in four states: empty with a first action, loading, an error with a way to try again, and filled with two orders", "name": "Orders", "names": ["Empty", "Loading", "Error", "Success"], "empty": ["No orders yet", "New order"], "error": ["Orders did not load", "Try again"], "rows": [["Laptop 14", "Tuesday"], ["Keyboard", "Sent"], ["Phone 8", "Arrived"]], "done": "No surprises in the build"}
       },
       {
         "id": "system",
@@ -830,56 +646,7 @@
           "Same names in Figma and code",
           "Ready for AI tools"
         ],
-        "example": {
-          "kind": "system",
-          "title": "Component library",
-          "alt": "A component library with the button open: its four states, its settings and the code that uses it",
-          "menu": [
-            "Avatar",
-            "Button",
-            "Card",
-            "Field",
-            "Table"
-          ],
-          "states": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Disabled"
-          ],
-          "text": "Order laptop",
-          "props": [
-            [
-              "Variant",
-              "Primary"
-            ],
-            [
-              "Size",
-              "Medium"
-            ]
-          ],
-          "code": [
-            [
-              "<Button",
-              " variant=",
-              "\"primary\"",
-              ">"
-            ],
-            [
-              "",
-              "  Order laptop",
-              "",
-              ""
-            ],
-            [
-              "</Button>",
-              "",
-              "",
-              ""
-            ]
-          ],
-          "done": "Same in Figma and code"
-        }
+        "example": {"kind": "system", "app": "component", "title": "Button", "alt": "The button in a component library: three variants in four states, and a table with the same token names in design and in code", "tool": "Stable", "states": ["Default", "Hover", "Focus", "Disabled"], "variants": ["Primary", "Secondary", "Quiet"], "text": "Save", "cols": ["Token", "Figma", "Code"], "rows": [["Fill", "action/primary", "action-primary"], ["Corner", "radius/small", "radius-small"], ["Height", "size/medium", "size-medium"]], "done": "Same in Figma and code"}
       }
     ]
   },

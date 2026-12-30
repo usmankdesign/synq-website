@@ -3,13 +3,14 @@
 // and a small note on its corner says the outcome. That frame, its spacing and its type never change; what is inside does: every result shows one idea in its own way, with the parts a real product has.
 // This is the frame. What is inside lives in src/components/visuals/, one file for each service page with its own CSS, so a page only loads its own pictures.
 // slots: the parts of the window, and "over" for something that stands in front of it. Without a title there is no window: the mobile pages show a phone in "over".
+// With `app` (an icon) the bar is the header of a product: icon and name on the left, tools on the right (slot "tools"). Without it, a plain window.
 // For a screen reader it is one picture: `alt`. `--i` is a part's turn when the tab opens. See design-system/components/result-visual.md.
 import Icon from './Icon.astro';
 import CheckMark from './CheckMark.astro';
 import '../../css/components/visual.css';
 export interface Example {
   kind: string;
-  title?: string; alt: string; done: string;
+  title?: string; app?: string; alt: string; done: string;
   [part: string]: any;
 }
 interface Props { example: Example }
@@ -22,7 +23,7 @@ const icon = (name: string) => `service/${name}` as IconName;
 <span class="tag tag--sm">Example</span>
 <div class="visual-frame">
 {x.title && <div class="visual-window">
-<p class="visual-bar"><i></i><i></i><i></i><span>{x.title}</span></p>
+{x.app ? <div class="visual-bar is-app"><Icon name={`ui/${x.app}` as IconName} /><strong>{x.title}</strong><slot name="tools" /></div> : <p class="visual-bar"><i></i><i></i><i></i><span>{x.title}</span></p>}
 <div class="visual-body">
 {x.head && <div class="visual-head"><i class="visual-tile">{x.head[0].startsWith('img/') ? <img src={x.head[0]} alt="" loading="lazy"> : <Icon name={icon(x.head[0])} />}</i><p><strong>{x.head[1]}</strong><span class="visual-quiet">{x.head[2]}</span></p>{x.head[3] && <b class:list={['visual-pill', x.head[4] && 'is-on']} style={at(10)}>{x.head[3]}</b>}</div>}
 <slot />

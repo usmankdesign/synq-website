@@ -525,13 +525,17 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`intro`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
 
+**A product's own header** with `app` (the name of an icon in `src/icons/ui/`) the title bar is the header of a product: icon and name on the left, tools on the right (slot `tools`: a search field, tabs, a status). Without `app` it is a plain window. Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
+
+**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light yellow area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
+
 **On a phone** the mobile pages have no window: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage, a black phone (`src/components/visuals/Phone.astro`) with white cards beside or in front of it.
 
 **Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a photo tile, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
 **Photos** `img/example-*.webp` are free Pexels photos for made-up products. Client work appears only as that client's real pictures.
 
-**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices, photos and controls, never gray bars in place of text.
+**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
 
 **Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
 
