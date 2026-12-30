@@ -1,0 +1,73 @@
+---
+// Agent demos: three cards, each with a small working product window: a chat that edits the site, a button built from the design system's rules, and a Slack thread with an agent.
+// Each keeps playing while it is in view, with a pause button; a press on a control stops it, and it goes on a few seconds after the last one. Every line is in the page from the start, so it reads without scripts and with reduced motion.
+// Black, white, gray and yellow only. The whole card opens its link; the controls in the window stay on top of it.
+// data-at: when a line appears (ms). data-in: the states in which an element shows. See design-system/components/agent-demos.md.
+// The page starts its script: see src/scripts/pages/pricing.ts.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import Eyebrow from './Eyebrow.astro';
+import '../../css/components/agent-demo.css';
+interface Props { items: { id: string; label: string; title: string; text: string; link: { href: string; label: string } }[] }
+const { items } = Astro.props;
+/** The rules the sample button takes, one after the other. */
+const rules = [['color', 'Color', 'Yellow'], ['corner', 'Corners', '12px'], ['words', 'Label', 'Starts with a verb']] as const;
+---
+<ul class="agent-demos">{items.map(x => <li class={`agent-card agent-card--${x.id}`}>
+<div class="agent-stage"><div class:list={['agent-demo', `agent-demo--${x.id}`]} role="group" aria-label={`${x.title}, a small working example`} data-demo={x.id} data-state="ready">
+{x.id === 'claude' && <Fragment>
+<div class="agent-bar"><img src="img/ai/claude.svg" alt="" width="20" height="20"><b>Claude</b><span class="agent-bar-path">marketing-site</span><span class="agent-badge" data-in="type work ready preview">Draft</span><span class="agent-badge agent-badge--live" data-in="live" hidden>Live</span><button class="agent-pause" type="button" aria-label="Pause the Claude example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
+<div class="agent-body">
+<div class="agent-view" data-in="type work ready live">
+<p class="agent-bubble" data-at="1100">Add a pricing FAQ about yearly billing.</p>
+<p class="agent-line" data-at="1500">On it. Here is the plan:</p>
+<ul class="agent-steps">{['Read the FAQ and the content rules', 'Write three billing questions', 'Build a preview of the page'].map((s, i) => <li data-at={1900 + i * 600}><CheckMark />{s}</li>)}</ul>
+<p class="agent-file" data-at="3600"><Icon name="service/code" /><span>pricing.json</span><b>+24</b><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></p>
+</div>
+<div class="agent-view agent-page" data-in="preview" hidden>
+<p class="agent-page-title">Pricing questions</p>
+{['Can we pay for a year up front?', 'What happens if we stop early?', 'Can we change plans mid-year?'].map(q => <p class="agent-page-row">{q}<span>New</span></p>)}
+<p class="agent-page-row agent-page-row--old">Do you offer a free trial?</p>
+</div>
+</div>
+<div class="agent-foot">
+<p class="agent-composer" data-in="type" hidden><span data-type>Add a pricing FAQ about yearly billing.</span></p>
+<p class="agent-status agent-status--busy" data-in="work" hidden><span>Working on it</span></p>
+<div class="agent-row" data-in="ready preview"><p class="agent-status"><b>Preview ready</b></p><Button size="sm" data-act="preview" aria-pressed="false">Preview</Button><Button size="sm" variant="primary" data-act="approve">Approve</Button></div>
+<div class="agent-row" data-in="live" hidden><p class="agent-status"><CheckMark /><b>Published just now</b></p><Button size="sm" data-act="undo">Undo</Button></div>
+</div>
+</Fragment>}
+{x.id === 'system' && <Fragment>
+<div class="agent-bar"><Icon name="service/swatches" /><b>Design system</b><span class="agent-bar-path">Button</span><button class="agent-pause" type="button" aria-label="Pause the design system example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
+<div class="agent-body agent-body--system">
+<p class="agent-sample" aria-hidden="true"><span><i>Submit</i><b>Book a demo</b></span></p>
+<ul class="agent-rules">{rules.map(([id, name, value], i) => <li data-rule={id} data-at={900 + i * 900}><CheckMark />{name}<b>{id === 'color' ? <Fragment><span class="agent-rule-first">{value}</span><span class="agent-rule-changed">Black</span></Fragment> : value}</b></li>)}</ul>
+</div>
+<div class="agent-foot">
+<p class="agent-status agent-status--busy" data-in="work" hidden><span>Claude is building it</span></p>
+<div class="agent-row" data-in="ready"><Button size="sm" data-act="change">Make it black</Button><Button size="sm" variant="primary" data-act="approve">Approve</Button></div>
+<div class="agent-row" data-in="changed" hidden><p class="agent-status"><CheckMark /><b>Change made</b></p><Button size="sm" variant="primary" data-act="approve">Approve</Button></div>
+<div class="agent-row" data-in="live" hidden><p class="agent-status"><CheckMark /><b>Updated on 12 pages</b></p><Button size="sm" data-act="undo">Undo</Button></div>
+</div>
+</Fragment>}
+{x.id === 'slack' && <Fragment>
+<div class="agent-bar"><Icon name="service/chat" /><b>Thread</b><span class="agent-bar-path"># marketing</span><button class="agent-pause" type="button" aria-label="Pause the Slack example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
+<div class="agent-body">
+<div class="agent-message" data-at="200"><span class="agent-face" aria-hidden="true">N</span><div><p><b>Nora</b> <small>10:42</small></p><p><mark>@Claude</mark> new landing page for the webinar</p><span class="agent-reaction" data-at="900"><Icon name="service/eye" />1</span></div></div>
+<div class="agent-message" data-at="1200"><span class="agent-face agent-face--app"><img src="img/ai/claude.svg" alt="" width="20" height="20"></span><div><p><b>Claude</b> <span class="agent-app">App</span> <small>10:43</small></p>
+<ul class="agent-steps">{['Read the design system', 'Built the page', 'Opened it for review'].map((s, i) => <li data-at={1600 + i * 600}><CheckMark />{s}</li>)}</ul>
+<div class="agent-request" data-at="3500"><span class="agent-thumb" aria-hidden="true"><i></i><i></i><em></em></span><div><p><b data-in="ready">Webinar page is ready for review</b><b data-in="changed" hidden>Updated, the button is yellow now</b><b data-in="live" hidden>Published to your site</b></p><p>yoursite.com/webinar</p></div></div></div></div>
+</div>
+<div class="agent-foot">
+<p class="agent-status agent-status--busy" data-in="work" hidden><span>Claude is working</span></p>
+<div class="agent-row" data-in="ready"><Button size="sm" data-act="change">Make the button yellow</Button><Button size="sm" variant="primary" data-act="approve">Approve</Button></div>
+<div class="agent-row" data-in="changed" hidden><p class="agent-status"><CheckMark /><b>Change made</b></p><Button size="sm" variant="primary" data-act="approve">Approve</Button></div>
+<div class="agent-row" data-in="live" hidden><p class="agent-status"><CheckMark /><b>Approved by you</b></p><Button size="sm" data-act="undo">Undo</Button></div>
+</div>
+</Fragment>}
+<p class="agent-said" role="status"></p>
+</div></div>
+<div class="agent-card-text"><Eyebrow marker={false}>{x.label}</Eyebrow><h3>{x.title}</h3><p>{x.text}</p><p><TextLink href={x.link.href}>{x.link.label}</TextLink></p></div>
+</li>)}</ul>

@@ -3,7 +3,7 @@ What the client keeps after a step, as flat chips under a small label.
 
 **Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
 
-**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). With the schedule, this is the only place for the extended palette. The color carries no meaning.
+**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). The other places for the extended palette are the schedule, the agent demos and the team plan. The color carries no meaning.
 
 **Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
 

@@ -30,6 +30,7 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.125)` |
 | `--elevation-overlay` | `0 8px 24px -8px rgba(0,0,0,.3)` |
 | `--elevation-raised` | `0 1px 2px rgba(0,0,0,.05),0 4px 12px -4px rgba(0,0,0,.2)` |
+| `--ring-accent` | `inset 0 0 0 1px #fff3a5` |
 | `--ring-bevel-dark` | `inset 0 1px 0 rgba(255,255,255,.2)` |
 | `--ring-bevel-light` | `inset 0 1px 0 #fff` |
 | `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.1)` |

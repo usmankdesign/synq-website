@@ -29,7 +29,8 @@ def collect(site):
             c.close()
         b.close()
     return res
-A=collect(os.path.abspath(sys.argv[1]));B=collect(os.path.abspath(sys.argv[2]))
+from concurrent.futures import ProcessPoolExecutor
+with ProcessPoolExecutor(2) as pool: A,B=pool.map(collect,[os.path.abspath(x) for x in sys.argv[1:3]])   # both sites at the same time
 S=lambda v:v[1] if isinstance(v,list) else v
 bad=[k for k in A if S(A[k])!=S(B.get(k))]
 print('checked',len(A),'states; mismatches',len(bad))

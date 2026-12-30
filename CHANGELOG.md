@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.44.0 · 2026-12-30
+A pricing page, and our own case pictures at the top of the homepage.
+- New page `/pricing`: one-time projects and subscriptions behind a switch (`<TabSwitch>`), every offer with its price, time and contents and a dialog with how it works, what you get and the specialists on it (`<OfferCard>`), how a monthly plan works (`<TeamPlan>`), three working product windows for AI-native teams (`<AgentDemos>`), client reviews, the terms that every price includes, and nine pricing questions. Linked from the footer, the FAQ and the process page.
+- Navigation: Pricing takes the place of Why Synq, whose section stays on the homepage.
+- A UX audit costs $1,500.
+- A landing page, designed and built, starts at $1,500 (was $2,500) on the pricing, website design and FAQ pages. On the website design page its card is now called Landing page.
+- Check marks on every page: a dark gold check in a round light yellow mark, instead of yellow on dark gold. The check is larger (a 12px icon instead of 8px); the mark stays 16px.
+- Homepage: the two pictures in the heading and the two in "About Synq" show client work (AI Penguin, Aliando, Nexigence) instead of stock photos.
+- Faster builds: resized photos are kept between builds, on our machine and in the GitHub checks, which now run on eleven machines at once instead of five. A repeat build takes about 3 seconds instead of 77 and gives the same files.
+- 9.42.0 is recorded as an approved baseline.
+
 ## 9.42.0 · 2026-12-30
 One check mark everywhere, and week pills.
 - A yellow check in a dark round mark (`<CheckMark>`) starts every item in an open service row on the homepage and every item in the pricing cards, and marks each "Yes" in the comparison table, whose other marks are round now too.

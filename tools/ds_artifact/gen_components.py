@@ -13,7 +13,7 @@ def blob(path):
 def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
-W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read()
+W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read(); PP = open(D + '/pricing.html').read()
 def grab(src, pat): return fix(re.search(pat, src, re.S).group(0))
 # Messina Sans is licensed and cannot be shipped in the artifact, so previews fall back to Geist where it is not installed
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet"><style>.ds-root{--font-family-sans:"Messina Sans",Geist,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-family-sans)}</style>'
@@ -220,11 +220,11 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
-**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`.
+**Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
 **Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
 """, '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
@@ -402,13 +402,75 @@ Our engagements side by side on a black section: name, price, one line, a button
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
 
+comp('TabSwitch', 'Navigation', 90, """
+# Tab switch
+Two or three views of one section, chosen with a pill whose dark thumb slides under the open tab. Centered above the panels.
+
+**Markup** `<TabSwitch label="Projects or subscriptions" tabs={[{ id: 'projects', label: 'One-time projects' }, { id: 'monthly', label: 'Subscriptions', badge: 'Popular' }]} />`. Each panel is `<div role="tabpanel" id="projects" aria-labelledby="tab-projects">`; every panel but the first starts `hidden`.
+
+**Badge** `badge` puts one short word after a label, for the choice most people make. Give it to one tab only. Up to 480px it sits on the top edge of the pill.
+
+**Behaviour** (`src/scripts/lib/tab-switch.ts`) a link to a panel, or to anything inside it (`/pricing#seo-aeo`), opens that panel first.
+
+**Use** for two views of the same kind of thing. To filter a list use the filter; for steps in order use the step tabs.
+
+**Tokens** `--tab-switch-*`.
+""", grab(PP, r'<div class="tab-switch".*?</div>'), bg='var(--color-surface-muted)')
+
+comp('OfferCard', 'Content', 1240, """
+# Offer card
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
+
+**Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
+
+**Layouts** default: one of three in a row. `layout="media"`: one of two in a row, with the price on its own row at the right and only "What's in it" under the promise; the button is in the dialog. It can have a picture on top: a low view of a client page in a browser window, with "Client / page" in its bar. `layout="wide"`: alone on a row.
+
+**Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
+
+**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
+
+**Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
+
+**Line-up** in a row the promise and the buttons stand on one line; the text under the name takes the same number of lines in every card.
+
+**Tokens** `--offer-*`.
+""", grab(PP, r'<div class="pricing-row pricing-row--three">.*?</div>\s*(?=<div class="pricing-row">)').replace('<div class="pricing-row pricing-row--three">', '<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));padding-top:16px">'), bg='var(--color-surface-muted)')
+
+comp('TeamPlan', 'Content', 420, """
+# Team plan
+How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On a Mist section, above the monthly offers.
+
+**Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
+
+**Color** a pill has the light tint of its area: `design` pink, `build` blue, `growth` orange, `ai` yellow.
+
+**Tokens** `--team-plan-*`.
+""", grab(PP, r'<div class="team-plan">.*?(?=<div class="pricing-row)'), bg='var(--color-surface-muted)')
+
+comp('AgentDemos', 'Content', 720, """
+# Agent demos
+Three Mist cards with small working product windows: a chat that edits the site, a button built from the design system's rules, and a Slack thread with an agent. On a white section.
+
+**Markup** `<AgentDemos items={[{ id: 'claude', label, title, text, link }, { id: 'system', ... }, { id: 'slack', ... }]} />`.
+
+**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a plain button takes the color, the corners and the wording from the rules, one after the other; then it turns black on request. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. A pause button at the top right shows only for keyboard users, when it has focus, and stays while the window is paused.
+
+**Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
+
+**Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
+
+**Color** the window, rows and panels are white and gray. Light yellow is the one accent, on what changes: labels (`--agent-yellow-label`), the mention and the buttons (`--agent-yellow`). No extended palette. The names and pages in the windows are examples, never clients.
+
+**Tokens** `--agent-*`.
+""", grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
+
 comp('KeepList', 'Content', 160, """
 # Keep list
 What the client keeps after a step, as flat chips under a small label.
 
 **Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
 
-**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). With the schedule, this is the only place for the extended palette. The color carries no meaning.
+**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). The other places for the extended palette are the schedule, the agent demos and the team plan. The color carries no meaning.
 
 **Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
 """, grab(BI, r'<div class="keep-list">.*?</ul></div>'))
@@ -419,7 +481,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Bright Yellow check in a round Dark Gold mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
@@ -675,7 +737,7 @@ Sticky translucent header: logo, pill navigation with a sliding indicator, avail
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
-**Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
+**Navigation** always: Work, Services, Testimonials, Pricing, Process, FAQ, Contact.
 
 **Tokens** `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
@@ -743,6 +805,10 @@ A11Y = {
  'ReviewColumns': 'The repeated cards are `aria-hidden` and hold no tab stops. The Pause button (WCAG 2.2.2) uses `aria-pressed` and is named "Pause the moving reviews".',
  'LinkCards': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.',
  'ResultCards': 'The logo has the client\'s name as alt text. The figure is real text; the count-up changes only what is shown. A hidden "Read the case study" says where the link goes.',
+ 'TabSwitch': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. Left and right arrows, Home and End move between tabs. The thumb is decorative; the open tab carries `aria-selected`.',
+ 'OfferCard': 'An `<article>` named by its heading. "What\'s in it" is a button named with the offer that opens a native modal `<dialog>`: focus stays inside, Escape closes it and focus returns to the button. The long list can be scrolled with the keyboard.',
+ 'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
+ 'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
