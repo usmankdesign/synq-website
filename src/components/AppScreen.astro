@@ -113,7 +113,7 @@ const face = (name: string) => `img/team-${name}.webp`;
 <ul class="app-screen-metrics">{x.metrics.map(([name, value, limit]: string[], i: number) => <li style={at(10 + i)}><span>{name}</span><b>{value}</b><small>{limit}</small><CheckMark /></li>)}</ul>
 </>}
 </div>
-{x.kind === 'logo' && <div class="app-screen-side app-screen-aside"><p><b>Size</b></p><ul>{x.size.map(([n, v]: string[]) => <li><small>{n}</small>{v}</li>)}</ul><p><b>Fill</b></p><ul>{x.fills.map(([hex]: string[]) => <li><i style={`background:${hex}`}></i>{hex?.slice(1).toUpperCase()}</li>)}</ul><p><b>Export</b></p><ul>{x.exports.map((t: string) => <li>{t}</li>)}</ul><p><b>Tested on</b></p><ul>{x.tested.map((t: string) => <li><CheckMark />{t}</li>)}</ul></div>}
+{x.kind === 'logo' && <div class="app-screen-side app-screen-aside"><p><b>Size</b></p><ul>{x.size.map(([n, v]: string[]) => <li><small>{n}</small>{v}</li>)}</ul><p><b>Fill</b></p><ul>{x.fills.map(([hex]: string[]) => <li><i style={`background:${hex}`}></i>{hex?.slice(1).toUpperCase()}</li>)}</ul><p><b>Export</b></p><ul>{x.exports.map((t: string) => <li>{t}</li>)}</ul><p><b>Tested on</b></p><ul>{x.tested.map((t: string) => <li><CheckMark tone="raised" />{t}</li>)}</ul></div>}
 </div>
 </div>
 </div>

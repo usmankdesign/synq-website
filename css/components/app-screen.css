@@ -14,7 +14,7 @@
 .app-screen-dots{display:flex;gap:var(--space-8)}
 .app-screen-dots i{width:var(--size-12);height:var(--size-12);border-radius:var(--radius-round);background:var(--color-surface-muted-strong)}
 .app-screen-name,.app-screen-address{display:flex;align-items:center;gap:var(--space-8);min-width:0;margin-right:auto!important;overflow:hidden;white-space:nowrap}
-.app-screen :is(.app-screen-name,.app-screen-address,.app-screen-side,.app-screen-menu,.app-screen-facts,.app-screen-chips,.app-screen-folders) svg,.app-screen-name img{flex:none;width:var(--size-20);height:var(--size-20)}
+.app-screen :is(.app-screen-name,.app-screen-address,.app-screen-side,.app-screen-menu,.app-screen-facts,.app-screen-chips,.app-screen-folders) svg:not(.check-mark svg),.app-screen-name img{flex:none;width:var(--size-20);height:var(--size-20)}
 .app-screen .app-screen-address{flex:1;padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary)}
 .app-screen-faces{display:flex}
 .app-screen-faces img,.app-screen-thread img,.app-screen-host img{flex:none;width:var(--size-32);height:var(--size-32);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--radius-round);background:var(--color-surface-placeholder);box-shadow:var(--app-screen-face-ring)}
@@ -26,7 +26,7 @@
 .app-screen-side ul+p{margin-top:var(--space-20)!important}
 .app-screen-side li span{overflow:hidden;text-overflow:ellipsis}
 .app-screen-side li,.app-screen-menu li{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8);border-radius:var(--radius-badge);white-space:nowrap}
-.app-screen-side svg,.app-screen-menu svg{color:var(--color-text-secondary)}
+.app-screen-side svg:not(.check-mark svg),.app-screen-menu svg{color:var(--color-text-secondary)}
 .app-screen-side .is-on{background:var(--color-surface-raised);box-shadow:var(--ring-control)}
 .app-screen-side .is-on svg{color:inherit}
 .app-screen-aside{border:0;border-left:var(--app-screen-edge);border-radius:0 0 var(--radius-surface-sm) 0;background:none}
