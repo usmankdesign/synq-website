@@ -1,7 +1,9 @@
 # Tab switch
 Two or three views of one section, chosen with a pill whose dark thumb slides under the open tab. Centered above the panels.
 
-**Markup** `<TabSwitch label="Projects or monthly plans" tabs={[{ id: 'projects', label: 'One-time projects' }, { id: 'monthly', label: 'Monthly plans' }]} />`. Each panel is `<div role="tabpanel" id="projects" aria-labelledby="tab-projects">`; every panel but the first starts `hidden`.
+**Markup** `<TabSwitch label="Projects or subscriptions" tabs={[{ id: 'projects', label: 'One-time projects' }, { id: 'monthly', label: 'Subscriptions', badge: 'Popular' }]} />`. Each panel is `<div role="tabpanel" id="projects" aria-labelledby="tab-projects">`; every panel but the first starts `hidden`.
+
+**Badge** `badge` puts one short word after a label, for the choice most people make. Give it to one tab only. Up to 480px it sits on the top edge of the pill.
 
 **Behaviour** (`src/scripts/lib/tab-switch.ts`) a link to a panel, or to anything inside it (`/pricing#seo-aeo`), opens that panel first.
 
