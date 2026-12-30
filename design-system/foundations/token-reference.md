@@ -906,19 +906,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-8))` |
 | `--step-tabs-top` | `var(--space-32-48)` |
 
-### Keep list
-
-| Token | Value |
-|---|---|
-| `--keep-list-gap` | `var(--space-8)` |
-| `--keep-list-height` | `var(--size-32)` |
-| `--keep-list-padding-x` | `var(--space-12)` |
-| `--keep-list-radius` | `var(--radius-badge)` |
-| `--keep-list-tint-1` | `var(--color-accent-blue-faint)` |
-| `--keep-list-tint-2` | `var(--color-accent-pink-faint)` |
-| `--keep-list-tint-3` | `var(--color-accent-orange-faint)` |
-| `--keep-list-tint-4` | `var(--color-accent-faint)` |
-
 ### Check mark
 
 | Token | Value |
@@ -938,19 +925,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--check-list-gap` | `var(--space-12)` |
 | `--check-list-line` | `var(--color-border-default)` |
 | `--check-list-padding-y` | `var(--space-12-16)` |
-
-### Decision table
-
-| Token | Value |
-|---|---|
-| `--decision-table-bg` | `var(--color-surface-muted)` |
-| `--decision-table-border` | `var(--color-border-default)` |
-| `--decision-table-head-bg` | `var(--color-surface-muted-strong)` |
-| `--decision-table-head-padding-y` | `var(--space-16)` |
-| `--decision-table-padding-x` | `var(--space-24-32)` |
-| `--decision-table-padding-y` | `var(--space-24)` |
-| `--decision-table-radius` | `var(--radius-surface)` |
-| `--decision-table-row-hover` | `var(--color-surface-hover-subtle)` |
 
 ### Result card
 

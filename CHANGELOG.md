@@ -2,6 +2,17 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.46.0 · 2026-12-30
+The brand identity and website design pages, rebuilt on one pattern for every service page.
+- Both pages: "How it works" (`<StepTabs>`, picture on the right, four things you keep), "What you get" (`<ValueTabs>` with twelve pictures, `<ResultVisual>`) and "Four ways to get it" beside hiring, an agency and a freelancer (`<CompareTable>`).
+- Order: work, how it works, what you get, compare, proof or checks, testimonials, prices, related services, questions. On the website page "Our process" follows the work, on the gray background.
+- The introduction of both pages names the time and the price.
+- Brand identity: "Inside a brand", the weeks row and the "What you keep" chips are gone, and with them `<DecisionTable>` and `<KeepList>`.
+- Homepage: a new picture after "all" in the heading.
+- Logo strip: with reduced motion the logos stand in rows under their label on small screens, instead of being cut at the edge.
+- Lighter pages: a token that only one component reads travels with that component's styles, not with every page.
+- 9.45.0 is recorded as an approved baseline.
+
 ## 9.45.0 · 2026-12-30
 Prices in short on the pricing page, and new pictures at the top of the homepage.
 - Pricing: four facts in one thin frame under the introduction (`<StatList strip>`), and the switch between one-time projects and subscriptions now stands on top of the price cards.

@@ -464,17 +464,6 @@ Three Mist cards with small working product windows: a chat that edits the site,
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
 
-comp('KeepList', 'Content', 160, """
-# Keep list
-What the client keeps after a step, as flat chips under a small label.
-
-**Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
-
-**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). The other places for the extended palette are the schedule, the agent demos and the team plan. The color carries no meaning.
-
-**Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
-""", grab(BI, r'<div class="keep-list">.*?</ul></div>'))
-
 comp('CheckList', 'Content', 240, """
 # Check list
 What a service includes: one short item per row, each with a check mark, between hairlines in two columns.
@@ -485,12 +474,14 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
+**Plain** `layout="plain"` for a short list inside a panel, such as "What you keep" in the step tabs: two columns without lines, four labels of two to four words, named with `labelledby`.
+
 **Tokens** `--check-list-*`, `--check-mark-*`. One column up to 480px.
 """, grab(I, r'<ul class="check-list">.*?</ul>'), bg='var(--color-surface-muted)')
 
 comp('StepTabs', 'Content', 800, """
 # Step tabs
-The steps of a project as tabs on one line. The open step shows a picture, what happens and what the client keeps.
+The steps of a project as tabs on one line. The open step says what happens and what the client keeps on the left, and shows a real picture on the right. One white card with a light border, on a Mist section.
 
 **Markup** `<StepTabs steps={[{ id, when, name, icon, text, keep, note, image, link }]} label="Steps of a brand project" keep="What you keep" />`. Data in the page's JSON file.
 
@@ -500,25 +491,61 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 **Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
 
-**Size** all steps share one height on wide screens. Below 900px the picture stands above the text and only the open step takes space; on phones the tabs move sideways.
+**Writing** two or three lines for each step at desktop, and four things to keep, in two columns.
+
+**Size** all steps share one height on wide screens, and every picture is as tall as the text of the tallest step. Below 900px the picture stands under the text and only the open step takes space; on phones the tabs move sideways.
 
 **Pictures** real client work with a caption that names the client.
 
 **Tokens** `--step-tabs-*`.
 """, grab(BI, r'<div class="step-tabs">.*?</div>\s*</div>\s*</div>\s*(?=</section>|</div>|<script)'))
 
-comp('DecisionTable', 'Content', 520, """
-# Decision table
-The decisions behind a piece of work: what was decided on, the question and the answer, one row each. A darker gray header bar names the columns, over Mist rows with white icon tiles, in a hairline frame.
+comp('ValueTabs', 'Content', 640, """
+# Value tabs
+What you get, as six numbered results in one white frame. Each says what usually happens, what you get with us, and shows it in a picture.
 
-**Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
+**Markup** `<ValueTabs items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `example` is the content of `<ResultVisual>`.
 
-**Hover** the row under the pointer turns light gray. Rows are not links.
+**Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
-**Size** three equal columns. Below 900px each row stacks and both texts get their label.
+**Writing** at least two and a half lines in each text at desktop, three points of two to four words.
 
-**Tokens** `--decision-table-*`.
-""", grab(BI, r'<div class="decision-table".*?</div>\s*</div>\s*</div>(?=\s*<div)'))
+**Behaviour** (`src/scripts/lib/auto-tabs.ts`) while the block is in view the line of the open result fills, then the next one opens. A pointer or the keyboard inside holds it; choosing a result stops it. The new text rises and comes into focus while the pictures cross-fade. With reduced motion nothing moves on by itself.
+
+**Small screens** up to 1200px the list is a row that moves sideways; up to 900px the picture stands under the text.
+
+**Tokens** `--value-tabs-*`, `--auto-tabs-hold`.
+""", grab(WD, r'<div class="value-tabs".*?data-pause.*?</button>\s*</div>'), bg='var(--color-surface-muted)')
+
+comp('ResultVisual', 'Content', 560, """
+# Result visual
+The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
+
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. Kinds: `scale`, `logo`, `palette`, `rules`, `launch`, `folder` for a brand; `headline`, `answer`, `site`, `editor`, `booking`, `checks` for a website.
+
+**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown with a few parts of a real product.
+
+**Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
+
+**Motion** the parts arrive one after the other when the tab opens (`--i`, `--visual-stagger`). With reduced motion the finished picture stands still.
+
+**Tokens** `--visual-*`.
+""", grab(WD, r'<div class="visual visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
+
+comp('CompareTable', 'Content', 620, """
+# Compare table
+A project with us beside the other ways to get the work done: hiring, a large agency and a freelancer. For a black section.
+
+**Markup** `<CompareTable heads={['In-house hire', 'Agency', 'Freelancer']} rows={[['Price', 'From $4,500, fixed in writing', 'A salary, every month', ...]]} label="Four ways to get a website" />`. The first cell of a row is its name, the second is ours.
+
+**Our column** a lighter black, the logo as its head and a check mark in every row.
+
+**Writing** fair and short: how the others usually work, never a named competitor.
+
+**Small screens** up to 760px the table scrolls sideways under its fixed first column, with "Swipe to compare" below.
+
+**Tokens** `--compare-table-*`.
+""", grab(WD, r'<div class="compare-table".*?</table></div>'), bg='var(--color-surface-inverse)')
 
 comp('Schedule', 'Content', 760, """
 # Schedule
@@ -810,10 +837,11 @@ A11Y = {
  'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
  'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
- 'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
+ 'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
+ 'ResultVisual': 'One picture for screen readers: `role="img"` with a sentence that says what it shows. Nothing inside takes focus.',
+ 'CompareTable': 'A real `table` with column and row headers. Its frame is a named region that can take focus, so it scrolls with the keyboard. Our column says its answer in words; the check is decorative.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',
- 'DecisionTable': 'A `table` with column and row headers by role. On phones the visible labels are `aria-hidden`, because the headers already say it.',
  'Schedule': 'Every bar is a `<button>` described by its card. The switch is a group of buttons with `aria-pressed`. The week numbers and the line at the bottom are `aria-hidden`; the cards carry the same words.',
  'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',

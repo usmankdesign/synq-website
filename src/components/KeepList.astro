@@ -1,8 +1,0 @@
----
-// Keep list: what the client keeps after a step, as flat colored chips. The four light tints repeat in order; the color carries no meaning.
-// See design-system/components/keep-list.md.
-import '../../css/components/keep-list.css';
-interface Props { id: string; label: string; items: string[] }
-const { id, label, items } = Astro.props;
----
-<div class="keep-list"><p class="keep-list-label" id={id}>{label}</p><ul class="keep-list-items" aria-labelledby={id}>{items.map(k => <li class="keep-list-item">{k}</li>)}</ul></div>

@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.46.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Brand identity and Website design rebuilt in a new order with three new sections | Usman, 2026-12-30: one pattern for every service page | Both pages |
+| A new picture after "all" in the home heading | Usman, 2026-12-30 | Homepage hero |
+| Logos in rows on small screens with reduced motion | They were cut at the edge | Pages with the logo strip, reduced motion only |
+
 ## 9.41.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -33,7 +40,6 @@ Places where the approved design does not follow the system's own rules perfectl
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
 | The service pills of `<TeamPlan>` use the extended palette | Usman, 2026-12-30 | Pricing |
 | The picture on an offer card stands in a browser window as wide as the text, not 16px from the edge | Usman, 2026-12-30: like the reference | Pricing |
-| "What you keep" chips have no border and use the extended palette | Usman, 2026-12-29: colored like the reference, in very light tints | Brand identity |
 | Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
 
 ## 9.34.0 changes

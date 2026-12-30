@@ -16,6 +16,6 @@
 .trust-marquee .trust-wordmark{font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);color:var(--color-text-tertiary)}
 .trust-marquee li:hover,.trust-marquee li:hover .trust-wordmark{color:var(--color-text-primary)}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.trust-marquee ul{animation:none;flex-wrap:wrap;width:auto}.trust-marquee ul li[aria-hidden]{display:none}}
-@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.trust-marquee ul{animation:none;flex-wrap:wrap;width:auto}.trust-marquee ul li[aria-hidden]{display:none}.trust-marquee{-webkit-mask:none;mask:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){.trust{flex-wrap:wrap;gap:var(--space-16)}.trust-marquee{flex-basis:100%}.trust-marquee ul{gap:var(--space-8) var(--space-24)}.trust-marquee li{padding:0}}
 }
