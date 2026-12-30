@@ -5,7 +5,7 @@ const SAID: Record<string, string> = { live: 'Published.', changed: 'Claude made
 /** What happens after the story is told: the states a window passes through, and when it starts again (ms). */
 const AFTER: Record<string, [string, number][]> = { claude: [['ready', 4000], ['preview', 5600], ['live', 8600], ['', 11000]], slack: [['ready', 4000], ['changed', 5800], ['live', 8000], ['', 10400]] };
 /** The tokens Claude picks, one every two seconds, in a loop. */
-const PICKS = ['[data-corner=round]', '[data-color=pink]', '[data-corner=square]', '[data-color=orange]', '[data-corner=soft]', '[data-color=blue]'];
+const PICKS = ['[data-corner=round]', '[data-color=gray]', '[data-corner=square]', '[data-color=black]', '[data-corner=soft]', '[data-color=yellow]'];
 const HOLD = 8000;
 
 export const agentDemo = (root: HTMLElement): void => {

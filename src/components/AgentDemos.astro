@@ -1,7 +1,7 @@
 ---
 // Agent demos: three cards, each with a small working product window: a chat that edits the site, a design token that changes a page, and a Slack thread with an agent.
 // Each keeps playing while it is in view, with a pause button; a press on a control stops it, and it goes on a few seconds after the last one. Every line is in the page from the start, so it reads without scripts and with reduced motion.
-// Each card has one color of the extended palette. The whole card opens its link; the controls in the window stay on top of it.
+// Black, white, gray and yellow only. The whole card opens its link; the controls in the window stay on top of it.
 // data-at: when a line appears (ms). data-in: the states in which an element shows. See design-system/components/agent-demos.md.
 // The page starts its script: see src/scripts/pages/pricing.ts.
 import Icon from './Icon.astro';
@@ -13,7 +13,7 @@ import '../../css/components/agent-demo.css';
 interface Props { items: { id: string; label: string; title: string; text: string; link: { href: string; label: string } }[] }
 const { items } = Astro.props;
 const bars = [32, 48, 40, 64, 56, 88];
-const colors = [['orange', 'Bright Orange'], ['blue', 'Bright Blue'], ['pink', 'Bright Pink']] as const;
+const colors = [['yellow', 'Bright Yellow'], ['black', 'Black'], ['gray', 'Gray']] as const;
 const corners = [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']] as const;
 ---
 <ul class="agent-demos">{items.map(x => <li class={`agent-card agent-card--${x.id}`}>
@@ -43,9 +43,9 @@ const corners = [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']] as 
 {x.id === 'system' && <Fragment>
 <div class="agent-bar"><Icon name="service/swatches" /><b>Design system</b><span class="agent-bar-path">color and corners</span><button class="agent-pause" type="button" aria-label="Pause the design system example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
 <div class="agent-body agent-body--system">
-<div class="agent-tokens"><div role="group" aria-label="Brand color"><span aria-hidden="true">Color</span>{colors.map(([id, name], i) => <button class={`agent-swatch agent-swatch--${id}`} type="button" aria-label={name} aria-pressed={String(i === 1)} data-color={id}></button>)}</div>
+<div class="agent-tokens"><div role="group" aria-label="Brand color"><span aria-hidden="true">Color</span>{colors.map(([id, name], i) => <button class={`agent-swatch agent-swatch--${id}`} type="button" aria-label={name} aria-pressed={String(i === 0)} data-color={id}></button>)}</div>
 <div role="group" aria-label="Corners"><span aria-hidden="true">Corners</span>{corners.map(([id, name], i) => <button class={`agent-corner agent-corner--${id}`} type="button" aria-label={name} aria-pressed={String(i === 1)} data-corner={id}></button>)}</div></div>
-<div class="agent-site" data-color="blue" data-corner="soft" aria-hidden="true">
+<div class="agent-site" data-color="yellow" data-corner="soft" aria-hidden="true">
 <div class="agent-tile agent-tile--page"><p class="agent-site-nav"><i></i><span>Product</span><span>Pricing</span><em>Book</em></p><p class="agent-site-title">Ship your next launch on brand</p></div>
 <div class="agent-tile"><p>Signups</p><p class="agent-chart">{bars.map(h => <i style={`height:${h}%`}></i>)}</p></div>
 <div class="agent-tile"><p class="agent-switch">Remind<i></i></p><em>Save a seat</em></div>

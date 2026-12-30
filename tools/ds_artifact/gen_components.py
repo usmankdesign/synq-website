@@ -457,7 +457,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** the window, rows and panels are white and gray. Each card has one color of the extended palette, only as a small accent on what changes: Claude orange (labels), design system blue (the brand color you pick), Slack pink (the mention, the reaction, the button). The names and pages in the windows are examples, never clients.
+**Color** the window, rows and panels are white and gray. Yellow is the one accent, on what changes: labels, the mention, the reaction and the button. The brand colors you can pick are yellow, black and gray. No extended palette. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
