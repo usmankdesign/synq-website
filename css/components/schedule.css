@@ -1,4 +1,4 @@
-/* Schedule: lanes of work on a grid of weeks or days, in a white panel on Mist. The client's lane is neutral;
+/* Schedule: lanes of work on a grid of weeks or days, in a white panel, on white or on Mist. The client's lane is neutral;
    strategy is a light pink, design a light orange, build a light blue. The stripes in the bars keep moving, except with reduced motion. Below 1000px the grid keeps its size and moves sideways under the row names. */
 @layer components {
 .schedule-lane--neutral{--schedule-tone-soft:var(--color-surface-muted);--schedule-tone-line:var(--color-surface-muted-hover);--schedule-tone-strong:var(--color-text-primary)}

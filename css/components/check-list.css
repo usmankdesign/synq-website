@@ -1,9 +1,9 @@
-/* Check list: what a service includes. --plain: one column without lines, inside a panel. Hairline rows in two columns, each with the check mark (check-mark.css),
+/* Check list: what a service includes. --plain: two columns without lines, inside a panel. Hairline rows in two columns, each with the check mark (check-mark.css),
    which stays on the first line when a label wraps. */
 @layer components {
 .check-list{display:grid;grid-template-columns:var(--grid-cols-2);column-gap:var(--check-list-column-gap);margin:0;padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--check-list-line)}
 .check-list-item{display:flex;align-items:flex-start;gap:var(--check-list-gap);padding:var(--check-list-padding-y) 0;border-bottom:var(--border-width-thin) solid var(--check-list-line);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary)}
-.check-list--plain{grid-template-columns:var(--grid-cols-1);row-gap:var(--space-12);border:0}
+.check-list--plain{row-gap:var(--space-12);border:0}
 .check-list--plain .check-list-item{padding:0;border:0}
 @media (max-width:480px){.check-list{grid-template-columns:var(--grid-cols-1)}}
 }

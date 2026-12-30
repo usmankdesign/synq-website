@@ -99,9 +99,9 @@ const ld = {
 <ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
 </Section>
 
-<Section id="checks" labelledby="checks-h">
-<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
+<Section id="timeline" labelledby="timeline-h">
+<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
+<Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
 <Section tone="inverse" id="compare" labelledby="compare-h">
@@ -109,9 +109,9 @@ const ld = {
 <CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
 
-<Section tone="muted" id="timeline" labelledby="timeline-h">
-<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
-<Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
+<Section id="checks" labelledby="checks-h">
+<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
+<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
 <Section tone="inverse" id="pricing" labelledby="pricing-h">
