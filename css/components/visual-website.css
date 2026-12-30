@@ -53,4 +53,7 @@
 @keyframes visual-out{from{opacity:1}}
 @keyframes visual-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media (max-width:480px){.visual-phone{left:var(--space-8);width:var(--size-80)}.visual .visual-source{grid-template-columns:auto minmax(0,1fr)}.visual .visual-source .visual-pill{display:none}}
+.visual-switch{display:flex;justify-content:space-between}
+.visual-rows--icons li{grid-template-columns:auto minmax(0,1fr) auto auto}
+@media (max-width:480px){.visual .visual-switch ul+ul{display:none}}
 }

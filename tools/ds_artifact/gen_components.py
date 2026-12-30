@@ -525,7 +525,13 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`intro`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
 
-**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown with a few parts of a real product.
+**On a phone** the mobile pages have no window: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage, a black phone (`src/components/visuals/Phone.astro`) with white cards beside or in front of it.
+
+**Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a photo tile, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
+
+**Photos** `img/example-*.webp` are free Pexels photos for made-up products. Client work appears only as that client's real pictures.
+
+**Same in every one** much room around the window, a 40px title bar, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices, photos and controls, never gray bars in place of text.
 
 **Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
 

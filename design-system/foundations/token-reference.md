@@ -858,9 +858,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--visual-dot` | `var(--size-8)` |
 | `--visual-edge` | `var(--color-border-default)` |
 | `--visual-mark` | `var(--color-accent-soft)` |
+| `--visual-shade` | `var(--color-black-a6)` |
 | `--visual-stage` | `var(--color-surface-muted)` |
 | `--visual-stagger` | `var(--duration-200)` |
 | `--visual-width` | `var(--size-560)` |
+| `--visual-zoom` | `.62` |
 
 ### Deck slide
 

@@ -47,4 +47,19 @@
 .visual-files img{width:100%;height:var(--size-80);object-fit:cover;object-position:50% 25%}
 .visual .visual-files p{display:flex;align-items:center;justify-content:space-between;padding:var(--space-8) var(--space-8) var(--space-8) var(--space-12)}
 @media (max-width:480px){.visual-swatches li:not(:first-child){color:transparent!important}.visual-files img{height:var(--size-64)}}
+.visual-cursor{position:absolute;left:18%;top:var(--space-12);color:var(--color-surface-inverse)}
+.visual .visual-cursor svg{width:var(--size-20);height:var(--size-20);stroke:var(--color-surface-raised);stroke-width:2;paint-order:stroke}
+.visual-cursor span{display:block;margin-left:var(--space-16);padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-rows--pictures li{grid-template-columns:auto minmax(0,1fr) auto auto;min-height:var(--size-56)}
+.visual-rows--pictures img{width:var(--size-56);height:var(--size-40);object-fit:cover;border-radius:var(--radius-badge)}
+.visual-progress{display:grid;gap:var(--space-8)}
+.visual-progress p:first-child{display:flex;justify-content:space-between}
+.visual-meter{height:var(--size-8);overflow:hidden;border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.visual-meter i{display:block;height:100%;border-radius:inherit;background:var(--color-accent)}
+.visual-guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-16)}
+.visual-guide>div{display:grid;align-content:start;gap:var(--space-12)}
+.visual .visual-menu{display:grid;align-content:start;gap:var(--space-4);padding-right:var(--space-16);border-right:var(--border-width-thin) solid var(--visual-edge);color:var(--color-text-secondary)}
+.visual-menu li{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12) var(--space-8) var(--space-8);border-radius:var(--radius-badge)}
+.visual-menu .is-on{background:var(--color-surface-muted);color:var(--color-text-primary)}
+@media (max-width:480px){.visual .visual-menu{display:none}.visual-guide{grid-template-columns:var(--grid-cols-1)}.visual-rows--pictures li{grid-template-columns:auto minmax(0,1fr) auto}}
 }

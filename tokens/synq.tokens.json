@@ -6971,6 +6971,17 @@
     }
    }
   },
+  "shade": {
+   "$value": "{color.black.a6}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-black-a6)",
+     "name": "--visual-shade"
+    }
+   }
+  },
   "stage": {
    "$value": "{color.surface-muted}",
    "$extensions": {
@@ -7000,6 +7011,17 @@
      "layer": "component",
      "css": "var(--size-560)",
      "name": "--visual-width"
+    }
+   }
+  },
+  "zoom": {
+   "$value": 0.62,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": ".62",
+     "name": "--visual-zoom"
     }
    }
   }

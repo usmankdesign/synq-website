@@ -600,19 +600,18 @@
         ],
         "example": {
           "kind": "intro",
-          "title": "First minute",
-          "done": "Value first, account second",
-          "alt": "The first minute of an app. After ten seconds a person has picked a goal, after thirty-five they see a plan for it, and after fifty they save it with an account. The phone shows the plan with the buttons to save it",
+          "phone": true,
+          "alt": "The first minute of a savings app. After ten seconds a person has picked a goal, after thirty-five they see a plan for it, and after fifty they save it with an account. The phone shows the plan, and the sheet to save it on top",
           "moments": [
             [
               "0:10",
               "Picks a goal",
-              "One tap, no account yet"
+              "One tap, no account"
             ],
             [
               "0:35",
               "Sees a real plan",
-              "Made from that answer"
+              "Made from that tap"
             ],
             [
               "0:50",
@@ -620,44 +619,37 @@
               "The account comes last"
             ]
           ],
-          "clock": "9:41",
           "ask": [
             "What are you saving for?",
             [
               [
-                "devices",
+                "img/example-laptop.webp",
                 "A new laptop"
               ],
               [
-                "compass",
-                "A big trip"
+                "img/example-japan.webp",
+                "A trip to Japan"
               ],
               [
-                "cloud",
-                "A rainy day"
+                "img/example-beach.webp",
+                "Time off"
               ]
             ],
             "Continue"
           ],
           "plan": [
-            "A big trip",
+            "img/example-japan.webp",
+            "A trip to Japan",
             "$2,400",
-            "$200 a month, ready in 12 months",
-            [
-              "Now",
-              "6 months",
-              "12 months"
-            ],
-            "Start this plan"
+            "$200 a month, 12 months"
           ],
           "save": [
-            "Save your plan",
-            "A big trip",
-            "$2,400 in 12 months",
+            "Keep this plan",
             "Continue with Apple",
             "Use my email",
             "Not now"
-          ]
+          ],
+          "done": "Value first, account second"
         }
       },
       {
@@ -673,18 +665,49 @@
         ],
         "example": {
           "kind": "platforms",
-          "title": "One app, two platforms",
-          "alt": "The same settings screen on iOS and on Android: the same content and look, with the title, switches and navigation each platform uses",
+          "phone": true,
+          "alt": "The same settings screen on iOS and on Android: the same content and look, with the title, lists, switches and navigation each platform uses",
+          "back": "Account",
           "heading": "Settings",
+          "search": "Search",
+          "face": [
+            "img/team-shah.webp",
+            "Shah",
+            "Your profile"
+          ],
           "rows": [
-            "Face unlock",
-            "Price alerts",
-            "Dark mode"
+            [
+              "accessibility",
+              "Face unlock",
+              "On",
+              1
+            ],
+            [
+              "trend-up",
+              "Price alerts",
+              "On",
+              1
+            ],
+            [
+              "cloud",
+              "Dark mode",
+              "Off",
+              0
+            ]
           ],
           "tabs": [
-            "window",
-            "chart-bar",
-            "users"
+            [
+              "window",
+              "Home"
+            ],
+            [
+              "chart-bar",
+              "Invest"
+            ],
+            [
+              "users",
+              "Account"
+            ]
           ],
           "names": [
             "iOS",
@@ -705,21 +728,48 @@
         ],
         "example": {
           "kind": "reach",
-          "title": "Thumb reach",
-          "alt": "A phone with the area a thumb reaches marked in yellow, and the main button inside it",
+          "phone": true,
+          "alt": "The home screen of a money app with the area a thumb reaches marked in yellow. The button to add money and the menu are inside it, the balance is outside",
+          "label": "Balance",
+          "value": "$4,820.50",
+          "rows": [
+            [
+              "storefront",
+              "Groceries",
+              "Today",
+              "$42.10"
+            ],
+            [
+              "transfer",
+              "Savings",
+              "Yesterday",
+              "+$300.00"
+            ],
+            [
+              "signpost",
+              "Train",
+              "Monday",
+              "$18.00"
+            ]
+          ],
           "button": "Add money",
+          "tabs": [
+            "window",
+            "chart-bar",
+            "users"
+          ],
           "legend": [
             [
               "Easy to reach",
-              "Main action"
+              "Main action, menu"
             ],
             [
               "A stretch",
-              "Search and filters"
+              "Lists and filters"
             ],
             [
               "Out of reach",
-              "Titles and account"
+              "Balance, titles"
             ]
           ],
           "done": "One thumb is enough"
@@ -738,28 +788,45 @@
         ],
         "example": {
           "kind": "offline",
-          "title": "Offline",
-          "alt": "An app without a connection: two changes are saved on the phone and wait to be sent, one is already sent",
-          "banner": [
-            "No connection",
-            "We will send these when you are back online."
+          "phone": true,
+          "alt": "An expense app without a connection: two expenses are saved on the phone and wait. A message shows that both were sent once the signal was back",
+          "banner": "No signal. Your work is saved.",
+          "heading": "Expenses",
+          "sum": [
+            "This trip",
+            "$186.40"
           ],
           "rows": [
             [
-              "Photo of the receipt",
-              "Saved",
+              "signpost",
+              "Taxi",
+              "Receipt added",
+              "$24.00",
               0
             ],
             [
-              "Note for Anna",
-              "Saved",
+              "storefront",
+              "Lunch",
+              "Receipt added",
+              "$86.40",
               0
             ],
             [
-              "Expense, $48",
-              "Sent",
+              "compass",
+              "Hotel tax",
+              "Yesterday",
+              "$76.00",
               1
             ]
+          ],
+          "states": [
+            "Waiting",
+            "Sent"
+          ],
+          "button": "Add expense",
+          "toast": [
+            "Back online",
+            "2 expenses sent"
           ],
           "done": "Nothing is lost"
         }
@@ -776,13 +843,18 @@
         ],
         "example": {
           "kind": "notify",
-          "title": "Notifications",
-          "alt": "One useful notification on a lock screen, and settings where someone keeps two kinds of message on and turns one off",
+          "phone": true,
+          "alt": "A phone's lock screen with one useful message about a transfer that arrived, and the settings where someone keeps two kinds of message on and turns one off",
+          "picture": "img/example-night.webp",
+          "day": "Thursday",
+          "clock": "9:41",
           "message": [
+            "Your app",
             "Your transfer has arrived",
             "$250 is ready to use.",
             "now"
           ],
+          "label": "Tell me about",
           "choices": [
             [
               "Money in and out",
@@ -797,7 +869,6 @@
               0
             ]
           ],
-          "label": "What should we tell you about?",
           "done": "Only what matters"
         }
       },
@@ -814,17 +885,36 @@
         ],
         "example": {
           "kind": "store",
-          "title": "App page",
-          "alt": "An app store page with an icon, a name, a Get button and three pictures, each with one short line",
+          "phone": true,
+          "alt": "An app store page on a phone with an icon, a name, a Get button and pictures with one short line each. Beside it, the icon is tested at three sizes",
           "app": [
             "Your app",
-            "Invest from $10"
+            "Invest from $10",
+            "Get"
           ],
-          "button": "Get",
+          "facts": [
+            [
+              "Finance",
+              "Category"
+            ],
+            [
+              "48 MB",
+              "Size"
+            ]
+          ],
           "shots": [
             "Start with $10",
             "See it grow",
-            "Take it out anytime"
+            "Take it out"
+          ],
+          "about": "Pick an amount, choose a plan and see where your money goes.",
+          "query": "invest", "sizes": [
+            "Icon, three sizes",
+            [
+              56,
+              40,
+              24
+            ]
           ],
           "done": "Clear in three pictures"
         }

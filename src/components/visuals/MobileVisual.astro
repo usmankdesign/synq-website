@@ -4,6 +4,7 @@
 import Icon from '../Icon.astro';
 import CheckMark from '../CheckMark.astro';
 import Growth from './Growth.astro';
+import Phone from './Phone.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-mobile.css';
 interface Props { example: Example }
@@ -12,32 +13,56 @@ const at = (i: number) => `--i:${i}`;
 type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `service/${name}` as IconName;
 ---
-<ResultVisual example={x}>
-{x.kind === 'intro' && <div class="visual-first">
-<ol>{x.moments.map(([time, name, text]: string[], i: number) => <li style={at([0, 7, 15][i])}><b class="visual-pill">{time}</b><p><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>
-<div class="visual-phone-screen">
-<p class="visual-status"><span>{x.clock}</span><i></i></p>
-<div class="visual-page"><strong class="visual-ask">{x.ask[0]}</strong><ul>{x.ask[1].map(([mark, name]: string[], i: number) => <li class:list={[i === 1 && 'is-on']}><Icon name={icon(mark)} />{name}</li>)}</ul><b class="visual-button">{x.ask[2]}</b></div>
-<div class="visual-page"><span class="visual-quiet">{x.plan[0]}</span><b class="visual-amount">{x.plan[1]}</b><span>{x.plan[2]}</span><Growth steady /><p class="visual-ends">{x.plan[3].map((t: string) => <span>{t}</span>)}</p><b class="visual-button">{x.plan[4]}</b></div>
-<div class="visual-page"><strong class="visual-ask">{x.save[0]}</strong><div class="visual-goal"><i class="visual-tile"><Icon name="service/compass" /></i><p><strong>{x.save[1]}</strong><span class="visual-quiet">{x.save[2]}</span></p><Growth steady /></div><b class="visual-button">{x.save[3]}</b><b class="visual-button is-light">{x.save[4]}</b><span class="visual-quiet visual-later">{x.save[5]}</span></div>
-</div>
+<ResultVisual example={x}><Fragment slot="over">
+{x.kind === 'intro' && <div class="visual-scene">
+<ol class="visual-moments">{x.moments.map(([time, name, text]: string[], i: number) => <li class="visual-card is-float" style={at([0, 7, 15][i])}><b class="visual-pill">{time}</b><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>
+<Phone>
+<div class="visual-choose"><strong class="visual-screen-title">{x.ask[0]}</strong><ul>{x.ask[1].map(([src, name]: string[], i: number) => <li class:list={['visual-card visual-row', i === 1 && 'is-on']}><img class="visual-thumb" src={src} alt="" loading="lazy">{name}</li>)}</ul><b class="visual-button">{x.ask[2]}</b></div>
+<p class="visual-place"><img src={x.plan[0]} alt="" loading="lazy"><strong>{x.plan[1]}</strong><span class="visual-line">{x.plan[2]}</span><span>{x.plan[3]}</span></p>
+<div class="visual-sheet"><strong class="visual-screen-title">{x.save[0]}</strong><b class="visual-button">{x.save[1]}</b><b class="visual-button is-light">{x.save[2]}</b><span class="visual-quiet">{x.save[3]}</span></div>
+</Phone>
 </div>}
-{x.kind === 'platforms' && <ul class="visual-phones visual-phones--two">{x.names.map((n: string, p: number) => <li style={at(p * 3)}><div class:list={['visual-phone-screen', p ? 'is-android' : 'is-ios']}><p class="visual-top"><Icon name="arrow-right" /><strong>{x.heading}</strong></p><ul>{x.rows.map((t: string, i: number) => <li>{t}<i class:list={['visual-toggle', i < 2 && 'is-on']}></i></li>)}</ul><p class="visual-dock">{x.tabs.map((t: string, i: number) => <i class:list={[i === 2 && 'is-on']}><Icon name={icon(t)} /></i>)}</p></div><span class="visual-quiet">{n}</span></li>)}</ul>}
-{x.kind === 'reach' && <div class="visual-reach">
-<div class="visual-phone-screen"><svg viewBox="0 0 100 170" preserveAspectRatio="none" aria-hidden="true"><path d="M100 30A140 140 0 0 0 0 100V170H100Z" /><path d="M100 78A92 92 0 0 0 8 170H100Z" /></svg><b class="visual-button" style={at(6)}>{x.button}</b></div>
-<ul>{x.legend.map(([name, text]: string[], i: number) => <li style={at(2 + i * 2)}><i class={`is-${i}`}></i><p><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ul>
+{x.kind === 'platforms' && <ul class="visual-pair">{x.names.map((n: string, p: number) => <li class={p ? 'is-android' : 'is-ios'} style={at(p * 3)}><span class="visual-quiet">{n}</span><Phone>
+{p ? <p class="visual-row visual-back"><Icon name="arrow-right" /><strong class="visual-screen-title">{x.heading}</strong></p> : <div><p class="visual-row visual-back"><Icon name="arrow-right" />{x.back}</p><strong class="visual-screen-title">{x.heading}</strong></div>}
+{p === 1 && <p class="visual-search visual-row"><Icon name="search" />{x.search}</p>}
+<div class="visual-row visual-group"><img class="visual-face" src={x.face[0]} alt="" loading="lazy"><p class="visual-name"><strong>{x.face[1]}</strong><span class="visual-quiet">{x.face[2]}</span></p></div>
+<ul class:list={[!p && 'visual-group', 'visual-stack-rows']}>{x.rows.map(([mark, t, state, on]: [string, string, string, number]) => <li class="visual-row">{p ? <p class="visual-name"><span>{t}</span><span class="visual-quiet">{state}</span></p> : <span class="visual-grow">{t}</span>}<i class:list={['visual-toggle', on && 'is-on']}></i></li>)}</ul>
+<ul class="visual-dock">{x.tabs.map(([mark, t]: string[], i: number) => <li class:list={[i === 2 && 'is-on']}><Icon name={icon(mark)} /><span>{t}</span></li>)}</ul>
+</Phone></li>)}</ul>}
+{x.kind === 'reach' && <div class="visual-scene">
+<ul class="visual-legend">{x.legend.map(([name, text]: string[], i: number) => <li class="visual-row" style={at(3 + i * 2)}><i class={`is-${i}`}></i><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ul>
+<Phone>
+<svg class="visual-reach" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M100 52A150 150 0 0 0 0 116V200H100Z" /><path d="M100 108A92 92 0 0 0 6 200H100Z" /></svg>
+<p class="visual-name"><span class="visual-quiet">{x.label}</span><span class="visual-line">{x.value}</span></p>
+<ul class="visual-entries">{x.rows.map(([mark, name, day, sum]: string[]) => <li class="visual-row"><i class="visual-tile"><Icon name={icon(mark)} /></i><p class="visual-name"><span>{name}</span><span class="visual-quiet">{day}</span></p><span>{sum}</span></li>)}</ul>
+<b class="visual-button">{x.button}</b>
+<ul class="visual-dock">{x.tabs.map((mark: string, i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(mark)} /></li>)}</ul>
+</Phone>
 </div>}
-{x.kind === 'offline' && <>
-<div class="visual-offline"><i class="visual-tile"><Icon name="service/plugs" /></i><p><strong>{x.banner[0]}</strong><span class="visual-quiet">{x.banner[1]}</span></p></div>
-<ul class="visual-rows">{x.rows.map(([name, state, sent]: [string, string, number], i: number) => <li style={at(3 + i * 2)}><span>{name}</span><b>{state}</b>{sent ? <CheckMark /> : <i class="visual-wait"></i>}</li>)}</ul>
-</>}
-{x.kind === 'notify' && <>
-<div class="visual-lock"><div class="visual-note" style={at(2)}><i class="visual-tile"><Icon name="service/transfer" /></i><p><strong>{x.message[0]}</strong><span class="visual-quiet">{x.message[1]}</span></p><span class="visual-quiet">{x.message[2]}</span></div></div>
-<p class="visual-quiet">{x.label}</p>
-<ul class="visual-rows visual-rows--two">{x.choices.map(([name, on]: [string, number], i: number) => <li style={at(5 + i * 2)}><span>{name}</span><i class:list={['visual-toggle', on && 'is-on']}></i></li>)}</ul>
-</>}
-{x.kind === 'store' && <>
-<div class="visual-app"><i><Icon name="service/trend-up" /></i><p><strong>{x.app[0]}</strong><span class="visual-quiet">{x.app[1]}</span></p><b class="visual-button">{x.button}</b></div>
-<ul class="visual-shots">{x.shots.map((t: string, i: number) => <li style={at(2 + i * 2)}><strong>{t}</strong><div>{i === 0 ? <><u></u><u></u><u></u></> : i === 1 ? <Growth /> : <CheckMark />}</div></li>)}</ul>
-</>}
-</ResultVisual>
+{x.kind === 'offline' && <div class="visual-scene is-center"><Phone>
+<p class="visual-notice">{x.banner}</p>
+<strong class="visual-screen-title">{x.heading}</strong>
+<p class="visual-row is-between"><span class="visual-quiet">{x.sum[0]}</span><strong>{x.sum[1]}</strong></p>
+<ul class="visual-entries">{x.rows.map(([mark, name, note, sum, sent]: [string, string, string, string, number], i: number) => <li class="visual-row" style={at(i * 2)}><i class="visual-tile"><Icon name={icon(mark)} /></i><p class="visual-name"><span>{name}</span><span class="visual-quiet">{sum}</span></p><b class:list={['visual-pill', sent && 'is-on']}>{x.states[sent]}</b></li>)}</ul>
+<b class="visual-button" style="margin-top:auto">{x.button}</b>
+</Phone>
+<div class="visual-card is-float visual-row visual-aside is-right" style={at(8)}><CheckMark /><p class="visual-name"><strong>{x.toast[0]}</strong><span class="visual-quiet">{x.toast[1]}</span></p></div>
+</div>}
+{x.kind === 'notify' && <div class="visual-scene is-center"><Phone>
+<img class="visual-wall" src={x.picture} alt="" loading="lazy">
+<p class="visual-clock"><span>{x.day}</span><b>{x.clock}</b></p>
+<div class="visual-message visual-stack" style={at(3)}><p class="visual-row"><i class="visual-icon" style="--visual-icon:20px"><Icon name="service/trend-up" /></i><span class="visual-grow visual-quiet">{x.message[0]}</span><span class="visual-quiet">{x.message[3]}</span></p><p class="visual-name"><strong>{x.message[1]}</strong><span>{x.message[2]}</span></p></div>
+</Phone>
+<div class="visual-card is-float visual-aside" style={at(7)}><strong>{x.label}</strong><ul class="visual-entries">{x.choices.map(([name, on]: [string, number]) => <li class="visual-row"><span class="visual-grow">{name}</span><i class:list={['visual-toggle', on && 'is-on']}></i></li>)}</ul></div>
+</div>}
+{x.kind === 'store' && <div class="visual-scene">
+<div class="visual-stack"><div class="visual-card is-float visual-stack" style={at(6)}><span class="visual-quiet">{x.sizes[0]}</span><p class="visual-row">{x.sizes[1].map((n: number) => <i class="visual-icon" style={`--visual-icon:${n}px`}><Icon name="service/trend-up" /></i>)}</p></div>
+<div class="visual-card is-float visual-stack visual-extra" style={at(9)}><p class="visual-row visual-search"><Icon name="search" />{x.query}</p><p class="visual-row"><i class="visual-icon" style="--visual-icon:40px"><Icon name="service/trend-up" /></i><span class="visual-name"><strong>{x.app[0]}</strong><span class="visual-quiet">{x.app[1]}</span></span></p></div></div>
+<Phone>
+<div class="visual-row"><i class="visual-icon"><Icon name="service/trend-up" /></i><p class="visual-name"><strong>{x.app[0]}</strong><span class="visual-quiet">{x.app[1]}</span></p></div>
+<b class="visual-button">{x.app[2]}</b>
+<ul class="visual-facts">{x.facts.map(([a, b]: string[]) => <li class="visual-name"><strong>{a}</strong><span class="visual-quiet">{b}</span></li>)}</ul>
+<ul class="visual-shots">{x.shots.map((t: string, i: number) => <li style={at(2 + i * 2)}><strong>{t}</strong><div>{i === 0 ? <><span class="visual-line">$10</span><b class="visual-button">Add</b></> : i === 1 ? <Growth /> : <CheckMark />}</div></li>)}</ul>
+</Phone>
+</div>}
+</Fragment></ResultVisual>

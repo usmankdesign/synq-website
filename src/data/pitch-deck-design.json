@@ -257,29 +257,34 @@
         ],
         "example": {
           "kind": "outline",
-          "title": "Deck outline",
-          "alt": "The outline of a pitch deck in five slides: problem, why now, product, proof and the ask, each with the one sentence it has to say",
+          "title": "Seed deck",
+          "alt": "A presentation tool with the five main slides of a pitch deck on the left. The first one is open: a headline over a photo of an empty desk, and the note the founder says with it",
           "slides": [
             [
               "Problem",
-              "New hires wait nine days for a laptop"
+              "img/example-desk.webp"
             ],
             [
               "Why now",
-              "Teams hire in more countries"
+              "img/example-van.webp"
             ],
             [
               "Product",
-              "One place to order and track"
+              "img/example-order.webp"
             ],
             [
               "Proof",
-              "Growth over four quarters"
+              ""
             ],
             [
               "The ask",
-              "How much, and what it pays for"
+              ""
             ]
+          ],
+          "line": "New hires wait nine days for a laptop.",
+          "note": [
+            "Say it in one breath",
+            "Ask who in the room has waited too."
           ],
           "done": "Reads like one story"
         }
@@ -297,13 +302,20 @@
         "example": {
           "kind": "slide",
           "title": "Slide 4, two versions",
-          "alt": "The same slide before and after: first a page full of text, then one short headline with one large picture",
+          "alt": "The same slide before and after: first a page with four bullet points, a small chart and clip art, then one short headline over one large photo",
           "labels": [
             "Before",
             "After"
           ],
+          "old": [
+            "Our solution: key features",
+            "Global device ordering",
+            "Multi-country logistics",
+            "Asset lifecycle control"
+          ],
           "line": "Laptops arrive on day one.",
-          "picture": "img/workwize-new-hire.webp",
+          "picture": "img/example-sofa.webp",
+          "page": "4",
           "done": "Clear in three seconds"
         }
       },
@@ -320,10 +332,16 @@
         "example": {
           "kind": "growth",
           "title": "Traction slide",
-          "alt": "A line chart of revenue over four quarters, with a note at the point where paid plans started",
+          "alt": "A slide with the headline that growth started with paid plans. Below it a line chart of monthly revenue over four quarters, with a note where paid plans started and the last value written at the end of the line",
           "headline": "Growth started with paid plans",
           "label": "Monthly revenue",
           "note": "Paid plans",
+          "values": [
+            "$60k",
+            "$30k",
+            "$0"
+          ],
+          "end": "$54k",
           "axis": [
             "Q1",
             "Q2",
@@ -331,6 +349,7 @@
             "Q4"
           ],
           "source": "Source: your own numbers",
+          "page": "7",
           "done": "The point, at a glance"
         }
       },
@@ -348,10 +367,12 @@
         "example": {
           "kind": "mail",
           "title": "Inbox",
-          "alt": "An email with a deck attached is forwarded to a partner, who can read the first slide in the message",
+          "alt": "An email with a pitch deck, forwarded by one investor to a partner. The first slide shows in the message, with two more next to it",
+          "face": "Investor",
           "sender": [
             "Investor",
-            "To: Partner"
+            "To: Partner",
+            "9:41"
           ],
           "subject": "Fwd: Worth a look before Monday",
           "text": "Short read. The third slide says it all.",
@@ -359,7 +380,18 @@
             "Deck.pdf",
             "12 slides, 3 MB"
           ],
-          "slide": "Send every new hire a laptop before day one.",
+          "slide": [
+            "Every new hire, ready on day one.",
+            "img/example-team.webp"
+          ],
+          "next": [
+            "img/example-desk.webp",
+            "img/example-van.webp"
+          ],
+          "buttons": [
+            "Reply",
+            "Forward"
+          ],
           "done": "Survives being forwarded"
         }
       },
@@ -376,7 +408,7 @@
         "example": {
           "kind": "match",
           "title": "Aliando, one look",
-          "alt": "Four pieces from Aliando with the same look: website, business cards, a poster and a social post",
+          "alt": "Five pieces from Aliando with the same look: the website, business cards, a poster, a social post and posters in the street",
           "items": [
             [
               "img/aliando-cover.webp",
@@ -393,6 +425,10 @@
             [
               "img/aliando-social.webp",
               "Social"
+            ],
+            [
+              "img/aliando-posters.webp",
+              "Street"
             ]
           ],
           "done": "One company everywhere"
@@ -410,22 +446,38 @@
         ],
         "example": {
           "kind": "master",
-          "title": "Add a slide",
-          "alt": "A picker with six slide layouts. One with a headline and a chart is selected, ready to add in the presentation tool the team uses",
+          "title": "Your template",
+          "alt": "A slide in a presentation tool. The headline and the chart can be edited: a small table holds the four numbers, one of them is being changed, and the layouts of the template are listed beside it",
           "tools": [
             "Keynote",
             "PowerPoint",
             "Slides"
           ],
+          "line": "Orders doubled in a year",
+          "rows": [
+            [
+              "Q1",
+              40
+            ],
+            [
+              "Q2",
+              52
+            ],
+            [
+              "Q3",
+              66
+            ],
+            [
+              "Q4",
+              84
+            ]
+          ],
           "layouts": [
             "Title",
             "Picture",
             "Chart",
-            "Quote",
-            "Team",
-            "Numbers"
+            "Quote"
           ],
-          "button": "Add slide",
           "done": "Edit it in a minute"
         }
       }

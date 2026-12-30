@@ -11,26 +11,34 @@ type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `service/${name}` as IconName;
 ---
 <ResultVisual example={x}>
-{x.kind === 'outline' && <ol class="visual-outline">{x.slides.map(([name, text]: string[], i: number) => <li class:list={[i === 2 && 'is-on']} style={at(i * 2)}><i>{i + 1}</i><p><strong>{name}</strong><span class="visual-quiet">{text}</span></p></li>)}</ol>}
+{x.kind === 'outline' && <div class="visual-shell visual-deck">
+<ol class="visual-sorter">{x.slides.map(([name, src]: string[], i: number) => <li class:list={[!i && 'is-on']} style={at(i)}><span>{i + 1}</span><div class:list={['visual-mini', i === 4 && 'is-ask']}>{src ? <img src={src} alt="" loading="lazy"> : i === 3 ? [30, 45, 62, 85].map(h => <i style={`height:${h}%`}></i>) : name}</div></li>)}</ol>
+<div class="visual-pane"><div class="visual-slide" style={at(3)}><img src={x.slides[0][1]} alt="" loading="lazy"><p class="visual-line">{x.line}</p></div>
+<div class="visual-row visual-note" style={at(6)}><i class="visual-tile"><Icon name="service/note" /></i><p class="visual-name"><strong>{x.note[0]}</strong><span class="visual-quiet">{x.note[1]}</span></p></div></div>
+</div>}
 {x.kind === 'slide' && <div class="visual-versions">
-<div><p class="visual-quiet">{x.labels[0]}</p><div class="visual-slide is-old">{[1, .9, .96, .7, 1, .86, .94, .5].map(w => <i style={`width:${w * 100}%`}></i>)}</div></div>
-<div style={at(4)}><p class="visual-quiet">{x.labels[1]}</p><div class="visual-slide"><p class="visual-line">{x.line}</p><img src={x.picture} alt="" loading="lazy"></div></div>
+<div><p class="visual-quiet">{x.labels[0]}</p><div class="visual-slide is-old"><strong>{x.old[0]}</strong><ul>{x.old.slice(1).map((t: string) => <li>{t}</li>)}</ul><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20V0A20 20 0 0 1 37.300 30Z" /><path d="M20 20L37.300 30A20 20 0 0 1 2.700 30Z" /><path d="M20 20L2.700 30A20 20 0 0 1 20 0Z" /></svg></div></div>
+<div style={at(4)}><b class="visual-pill is-on">{x.labels[1]}</b><div class="visual-slide is-photo"><img src={x.picture} alt="" loading="lazy"><p class="visual-line">{x.line}</p><span class="visual-page-number">{x.page}</span></div></div>
 </div>}
 {x.kind === 'growth' && <>
-<p class="visual-line">{x.headline}</p>
-<div class="visual-chart"><span class="visual-quiet">{x.label}</span><svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H400M0 43H400M0 86H400M0 129H400" /><path d="M0 129V112C50 110 90 108 134 104S220 88 267 62S350 24 400 12V129Z" /><path d="M0 112C50 110 90 108 134 104S220 88 267 62S350 24 400 12" pathLength="100" /></svg><p style={at(6)}>{x.note}</p></div>
-<ol class="visual-axis">{x.axis.map((t: string) => <li>{t}</li>)}</ol>
-<p class="visual-quiet">{x.source}</p>
+<p class="visual-line">{x.headline}</p><p class="visual-quiet">{x.label}</p>
+<div class="visual-plot"><ul class="visual-scale visual-quiet">{x.values.map((v: string) => <li>{v}</li>)}</ul>
+<div class="visual-chart"><svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H400M0 65H400M0 129H400" /><path d="M0 129V112C50 110 90 108 134 104S220 88 267 62S350 24 400 12V129Z" /><path d="M0 112C50 110 90 108 134 104S220 88 267 62S350 24 400 12" pathLength="100" /></svg><i style="left:33.500%;top:80%"></i><i style="left:100%;top:9%"></i><p style={at(6)}>{x.note}</p></div>
+<strong>{x.end}</strong>
+<ol class="visual-axis visual-quiet">{x.axis.map((t: string) => <li>{t}</li>)}</ol></div>
+<p class="visual-row is-between visual-foot visual-quiet"><span>{x.source}</span><span>{x.page}</span></p>
 </>}
 {x.kind === 'mail' && <>
-<div class="visual-from"><i class="visual-tile"><Icon name="service/users" /></i><p><strong>{x.sender[0]}</strong><span class="visual-quiet">{x.sender[1]}</span></p></div>
-<p><strong>{x.subject}</strong></p><p class="visual-quiet">{x.text}</p>
-<div class="visual-file" style={at(4)}><p class="visual-cover">{x.slide}</p><p><Icon name="service/slides" /><strong>{x.file[0]}</strong><span class="visual-quiet">{x.file[1]}</span></p></div>
+<div class="visual-row"><i class="visual-tile"><Icon name="service/user" /></i><p class="visual-name"><strong>{x.sender[0]}</strong><span class="visual-quiet">{x.sender[1]}</span></p><span class="visual-quiet">{x.sender[2]}</span></div>
+<p class="visual-name"><strong>{x.subject}</strong><span class="visual-quiet">{x.text}</span></p>
+<div class="visual-file" style={at(4)}><div class="visual-covers"><div class="visual-slide is-photo"><img src={x.slide[1]} alt="" loading="lazy"><p class="visual-line">{x.slide[0]}</p></div><div>{x.next.map((src: string) => <img src={src} alt="" loading="lazy">)}</div></div><p class="visual-row"><Icon name="service/slides" /><strong class="visual-grow">{x.file[0]}</strong><span class="visual-quiet">{x.file[1]}</span></p></div>
+<p class="visual-buttons">{x.buttons.map((t: string) => <b class="visual-button is-light">{t}</b>)}</p>
 </>}
-{x.kind === 'match' && <ul class="visual-family">{x.items.map(([src, name]: string[], i: number) => <li style={at(i * 2)}><img src={src} alt="" loading="lazy"><span class="visual-quiet">{name}</span></li>)}</ul>}
+{x.kind === 'match' && <ul class="visual-family">{x.items.map(([src, name]: string[], i: number) => <li style={at(i * 2)}><img src={src} alt="" loading="lazy"><b class="visual-pill">{name}</b></li>)}</ul>}
 {x.kind === 'master' && <>
 <ul class="visual-tabs">{x.tools.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>
-<ul class="visual-layouts">{x.layouts.map((t: string, i: number) => <li class:list={[i === 2 && 'is-on']} style={at(i)}><div class={`is-${t.toLowerCase()}`}>{Array.from({ length: [2, 2, 5, 2, 4, 4][i] }, () => <i></i>)}</div><span class="visual-quiet">{t}</span></li>)}</ul>
-<p class="visual-buttons"><b class="visual-button" style={at(8)}>{x.button}</b></p>
+<div class="visual-edit"><div class="visual-slide"><strong class="is-edited">{x.line}</strong><ul class="visual-columns">{x.rows.map(([, n]: [string, number], i: number) => <li style={`height:${n}%;${at(2 + i)}`}></li>)}</ul></div>
+<ul class="visual-table">{x.rows.map(([q, n]: [string, number]) => <li><span>{q}</span><b>{n}</b></li>)}</ul></div>
+<ul class="visual-layouts">{x.layouts.map((t: string, i: number) => <li class:list={[i === 2 && 'is-on']}><div class={`visual-mini is-${t.toLowerCase()}`}>{i === 1 ? <img src="img/example-team.webp" alt="" loading="lazy"> : i === 2 ? [30, 45, 62, 85].map(h => <i style={`height:${h}%`}></i>) : [0, 1].map(() => <i></i>)}</div><span class:list={[i !== 2 && 'visual-quiet']}>{t}</span></li>)}</ul>
 </>}
 </ResultVisual>

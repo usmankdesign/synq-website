@@ -554,26 +554,37 @@
         "example": {
           "kind": "player",
           "title": "Launch film",
-          "alt": "A video player with a product film. Under the picture, the timeline is split into problem, product, proof and next step",
-          "picture": "img/workwize-new-hire.webp",
-          "caption": "A laptop on day one, in any country.",
-          "time": "0:14 / 1:00",
+          "alt": "A video player with a product film. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step",
+          "picture": "img/example-order.webp",
+          "caption": "Order a laptop in two minutes.",
+          "time": [
+            "0:14",
+            "1:00"
+          ],
           "parts": [
             [
               "Problem",
-              18
+              "0:00",
+              18,
+              "img/example-desk.webp"
             ],
             [
               "Product",
-              46
+              "0:11",
+              46,
+              "img/example-order.webp"
             ],
             [
               "Proof",
-              20
+              "0:38",
+              20,
+              "img/example-van.webp"
             ],
             [
               "Next step",
-              16
+              "0:50",
+              16,
+              "img/example-sofa.webp"
             ]
           ],
           "done": "Clear in 60 seconds"
@@ -592,16 +603,43 @@
         "example": {
           "kind": "board",
           "title": "Storyboard",
-          "alt": "A storyboard with six scenes in order. Five are approved and one has a note to make the text shorter",
+          "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line",
           "scenes": [
-            "Empty desk",
-            "Order",
-            "On the way",
-            "Laptop arrives",
-            "First login",
-            "Logo"
+            [
+              "Empty desk",
+              "0:00",
+              "img/example-desk.webp"
+            ],
+            [
+              "Order",
+              "0:08",
+              "img/example-order.webp"
+            ],
+            [
+              "Packed",
+              "0:18",
+              "img/example-packing.webp"
+            ],
+            [
+              "On the way",
+              "0:28",
+              "img/example-van.webp"
+            ],
+            [
+              "First day",
+              "0:40",
+              "img/example-sofa.webp"
+            ],
+            [
+              "Your logo",
+              "0:54",
+              ""
+            ]
           ],
-          "note": "Shorter text here",
+          "note": [
+            "Scene 4",
+            "Can this line be shorter?"
+          ],
           "status": "5 of 6 approved",
           "done": "No surprises at the end"
         }
@@ -619,7 +657,12 @@
         "example": {
           "kind": "curve",
           "title": "Motion rules",
-          "alt": "A curve that starts fast and lands softly, and three timings: enter 240, move 320 and leave 160 milliseconds",
+          "alt": "An easing editor. The curve starts fast and lands softly, a card shows the movement below it, and three timings are set: enter 240, move 320 and leave 160 milliseconds",
+          "axes": [
+            "Progress",
+            "Time"
+          ],
+          "label": "Fast start, soft landing",
           "rules": [
             [
               "Enter",
@@ -634,7 +677,10 @@
               160
             ]
           ],
-          "label": "Fast start, soft landing",
+          "token": [
+            "--ease-out",
+            "cubic-bezier(.17, .9, .58, 1)"
+          ],
           "done": "One rhythm everywhere"
         }
       },
@@ -651,7 +697,13 @@
         "example": {
           "kind": "timeline",
           "title": "Add to order",
-          "alt": "An animation timeline with four parts of a screen. Each part starts a little after the one before, and the whole movement takes 0.6 seconds",
+          "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part starts a little after the one before, over 0.6 seconds in all",
+          "card": [
+            "img/example-headphones.webp",
+            "Headphones",
+            "$180",
+            "Add to order"
+          ],
           "layers": [
             [
               "Card",
@@ -700,8 +752,10 @@
         "example": {
           "kind": "formats",
           "title": "Cuts for each channel",
-          "alt": "The same film in three shapes: wide for the website, square for LinkedIn and tall for stories",
-          "picture": "img/workwize-new-hire.webp",
+          "alt": "The same film cut for three places: a wide player on the website, a square post in a feed and a tall story with its progress bars",
+          "picture": "img/example-sofa.webp",
+          "name": "You",
+          "line": "Ready on day one.",
           "cuts": [
             [
               "wide",
@@ -710,12 +764,12 @@
             ],
             [
               "square",
-              "LinkedIn",
+              "Feed",
               "30 s"
             ],
             [
               "tall",
-              "Stories",
+              "Story",
               "15 s"
             ]
           ],
@@ -736,18 +790,18 @@
         "example": {
           "kind": "export",
           "title": "Files for the website",
-          "alt": "Three animation files with their small sizes, and a switch for reduced motion that shows a still picture",
+          "alt": "Three animation files with previews and their small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture",
           "rows": [
             [
-              "film",
+              "img/example-order.webp",
               "Hero film",
-              "WebM",
+              "WebM, 8 seconds",
               "640 KB"
             ],
             [
               "sparkle",
               "Icon set",
-              "Lottie",
+              "Lottie, 6 icons",
               "18 KB"
             ],
             [
@@ -756,6 +810,10 @@
               "CSS",
               "1 KB"
             ]
+          ],
+          "sum": [
+            "659 KB of 1 MB",
+            66
           ],
           "switch": [
             "Reduced motion",
