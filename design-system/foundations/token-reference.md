@@ -817,11 +817,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--tab-switch-active-color` | `var(--color-text-inverse)` |
+| `--tab-switch-badge-height` | `var(--size-20)` |
 | `--tab-switch-bg` | `var(--color-surface-raised)` |
 | `--tab-switch-color` | `var(--color-text-primary)` |
 | `--tab-switch-gap` | `var(--space-content-gap)` |
-| `--tab-switch-height` | `var(--size-48)` |
-| `--tab-switch-inset` | `var(--space-8)` |
+| `--tab-switch-height` | `var(--size-40)` |
+| `--tab-switch-inset` | `var(--space-4)` |
 | `--tab-switch-thumb` | `var(--color-surface-inverse)` |
 
 ### Team plan

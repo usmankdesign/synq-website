@@ -6512,6 +6512,17 @@
     }
    }
   },
+  "switch-badge-height": {
+   "$value": "{size.20}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-20)",
+     "name": "--tab-switch-badge-height"
+    }
+   }
+  },
   "switch-bg": {
    "$value": "{color.surface-raised}",
    "$extensions": {
@@ -6543,23 +6554,23 @@
    }
   },
   "switch-height": {
-   "$value": "{size.48}",
+   "$value": "{size.40}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-48)",
+     "css": "var(--size-40)",
      "name": "--tab-switch-height"
     }
    }
   },
   "switch-inset": {
-   "$value": "{space.8}",
+   "$value": "{space.4}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-8)",
+     "css": "var(--space-4)",
      "name": "--tab-switch-inset"
     }
    }
