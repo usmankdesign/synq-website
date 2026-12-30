@@ -879,6 +879,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--check-mark-bg` | `var(--color-accent-soft)` |
 | `--check-mark-color` | `var(--color-text-accent-strong)` |
 | `--check-mark-icon-size` | `var(--size-12)` |
+| `--check-mark-raised-bg` | `var(--color-surface-raised)` |
+| `--check-mark-raised-color` | `var(--color-text-primary)` |
 | `--check-mark-size` | `var(--size-16)` |
 
 ### Check list
@@ -1330,6 +1332,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-item-gap` | `var(--space-8)` |
 | `--stat-list-padding-top` | `var(--space-16-24)` |
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
+| `--stat-list-strip-bg` | `var(--color-surface-raised)` |
+| `--stat-list-strip-padding` | `var(--space-24-32)` |
+| `--stat-list-strip-value-size` | `var(--text-heading-4-size)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
 
 ### Stat card
@@ -1520,6 +1525,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--page-header-actions-gap` | `var(--space-24-32)` |
+| `--page-header-facts-gap` | `var(--space-content-gap)` |
 | `--page-header-lede-color` | `var(--color-text-secondary)` |
 | `--page-header-lede-gap` | `var(--space-heading-gap)` |
 | `--page-header-lede-line-height` | `var(--text-lead-line-height)` |
