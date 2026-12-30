@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.47.1 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| Six new pictures under "What you get", without phones, 80% black, white, gray and yellow and 20% extended color | Usman, 2026-12-31 | Mobile app design |
+| The iOS and the Android dialog differ in alignment and padding | The picture shows how each platform asks the same question (`tools/consistency.py`) | Mobile app design |
+
 ## 9.47.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -12,7 +19,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Four service names, the service rows and the footer open their own pages | The pages now exist | Services, footer |
 | On phones the Aliando clip in the service rows has 16px corners, like the pictures around it (was 24px) | One corner size for all pictures in the rows | Services, open rows below 900px |
 | Pictures of the value tabs: screens inside them differ in padding, gaps and alignment | Each picture is another product screen; the texts beside it are still compared (`tools/consistency.py`) | None |
-| The two phones side by side are drawn at 62% on small screens (`--visual-zoom`) | Both platforms have to be seen together; the picture has a full text alternative | None |
+| The iOS and the Android parts side by side are drawn at 62% on small screens (`--visual-zoom`) | Both platforms have to be seen together; the picture has a full text alternative | None |
 | The names on plan cards and the lane labels of the new pages are measured like those of the first two | Same components, same reasons as before (`tools/consistency.py`) | None |
 
 ## 9.46.0 changes
