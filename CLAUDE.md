@@ -2,7 +2,7 @@
 
 The approved design is final. Your job is to keep it consistent, not to reinterpret it.
 
-The approved website is the version Usman finalised from 17 to 24 December 2026: homepage headline "Design, build and growth, all in sync." (changed on 2026-12-29; until then "Design that turns attention into revenue."), nav Work, Services, Testimonials, Why Synq, Process, FAQ, Contact. The 24 December redesign ("From first pixel to production code.") is superseded; never use it or the tag `superseded-dec24-homepage` as a starting point. If you are unsure which version is approved, stop and ask Usman.
+The approved website is the version Usman finalised from 17 to 24 December 2026: homepage headline "Design, build and growth, all in sync." (changed on 2026-12-29; until then "Design that turns attention into revenue."), nav Work, Services, Testimonials, Pricing, Process, FAQ, Contact (Pricing took the place of Why Synq on 2026-12-30; the Why Synq section stays on the homepage). The 24 December redesign ("From first pixel to production code.") is superseded; never use it or the tag `superseded-dec24-homepage` as a starting point. If you are unsure which version is approved, stop and ask Usman.
 
 ## The design system is the only way to build
 - Every page, section and component is built from the Synq design system: `css/tokens.css`, `css/components/` and the docs in `design-system/`. The browsable version with live previews is the Claude design system "Synq": https://claude.ai/artifact/GvrDqFQabNbh7RGTuriXTm. Read its README before designing.

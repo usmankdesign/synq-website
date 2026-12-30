@@ -737,7 +737,7 @@ Sticky translucent header: logo, pill navigation with a sliding indicator, avail
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
 
-**Navigation** always: Work, Services, Testimonials, Why Synq, Process, FAQ, Contact.
+**Navigation** always: Work, Services, Testimonials, Pricing, Process, FAQ, Contact.
 
 **Tokens** `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
