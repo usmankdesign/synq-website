@@ -423,9 +423,9 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Layouts** default: one of three in a row. `layout="media"`: one of two in a row, with the price on its own row at the right and only "What's in it" under the promise; the button is in the dialog. It can have a picture on top: a low view of a client page in a browser window, with "Client / page" in its bar. `layout="wide"`: alone on a row.
 
-**Border** white offers have a light gray line (`--offer-ring`).
+**Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, beside a Dark Gold tile with a yellow shield, as tall as the text.
+**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, beside a Dark Gold tile with a yellow shield at the top left, 48px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
