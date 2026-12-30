@@ -1,6 +1,6 @@
 ---
 // Agent demos: three cards, each with a small working product window: a chat that edits the site, a design token that changes a page, and a Slack thread with an agent.
-// Each plays once, in under five seconds, when it comes into view; then the visitor can use it. Every line is in the page from the start, so it reads without scripts and with reduced motion.
+// Each keeps playing while it is in view, with a pause button; a press on a control stops it, and it goes on a few seconds after the last one. Every line is in the page from the start, so it reads without scripts and with reduced motion.
 // Each card has one color of the extended palette. The whole card opens its link; the controls in the window stay on top of it.
 // data-at: when a line appears (ms). data-in: the states in which an element shows. See design-system/components/agent-demos.md.
 // The page starts its script: see src/scripts/pages/pricing.ts.
@@ -12,13 +12,14 @@ import Eyebrow from './Eyebrow.astro';
 import '../../css/components/agent-demo.css';
 interface Props { items: { id: string; label: string; title: string; text: string; link: { href: string; label: string } }[] }
 const { items } = Astro.props;
+const bars = [32, 48, 40, 64, 56, 88];
 const colors = [['orange', 'Bright Orange'], ['blue', 'Bright Blue'], ['pink', 'Bright Pink']] as const;
 const corners = [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']] as const;
 ---
 <ul class="agent-demos">{items.map(x => <li class={`agent-card agent-card--${x.id}`}>
 <div class="agent-stage"><div class:list={['agent-demo', `agent-demo--${x.id}`]} role="group" aria-label={`${x.title}, a small working example`} data-demo={x.id} data-state="ready">
 {x.id === 'claude' && <Fragment>
-<div class="agent-bar"><img src="img/ai/claude.svg" alt="" width="20" height="20"><b>Claude</b><span class="agent-bar-path">marketing-site</span><span class="agent-badge" data-in="type work ready preview">Draft</span><span class="agent-badge agent-badge--live" data-in="live" hidden>Live</span><button class="agent-replay" type="button" aria-label="Play the Claude example again"><Icon name="service/repeat" /></button></div>
+<div class="agent-bar"><img src="img/ai/claude.svg" alt="" width="20" height="20"><b>Claude</b><span class="agent-bar-path">marketing-site</span><span class="agent-badge" data-in="type work ready preview">Draft</span><span class="agent-badge agent-badge--live" data-in="live" hidden>Live</span><button class="agent-pause" type="button" aria-label="Pause the Claude example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
 <div class="agent-body">
 <div class="agent-view" data-in="type work ready live">
 <p class="agent-bubble" data-at="1100">Add a pricing FAQ about yearly billing.</p>
@@ -40,20 +41,21 @@ const corners = [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']] as 
 </div>
 </Fragment>}
 {x.id === 'system' && <Fragment>
-<div class="agent-bar"><Icon name="service/swatches" /><b>Design system</b><span class="agent-bar-path">color and corners</span><button class="agent-replay" type="button" aria-label="Play the design system example again"><Icon name="service/repeat" /></button></div>
+<div class="agent-bar"><Icon name="service/swatches" /><b>Design system</b><span class="agent-bar-path">color and corners</span><button class="agent-pause" type="button" aria-label="Pause the design system example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
 <div class="agent-body agent-body--system">
-<div class="agent-tokens"><div role="group" aria-label="Brand color">{colors.map(([id, name], i) => <button class={`agent-swatch agent-swatch--${id}`} type="button" aria-label={name} aria-pressed={String(i === 1)} data-color={id}></button>)}</div>
-<div role="group" aria-label="Corners">{corners.map(([id, name], i) => <button class={`agent-corner agent-corner--${id}`} type="button" aria-pressed={String(i === 1)} data-corner={id}>{name}</button>)}</div></div>
+<div class="agent-tokens"><div role="group" aria-label="Brand color"><span aria-hidden="true">Color</span>{colors.map(([id, name], i) => <button class={`agent-swatch agent-swatch--${id}`} type="button" aria-label={name} aria-pressed={String(i === 1)} data-color={id}></button>)}</div>
+<div role="group" aria-label="Corners"><span aria-hidden="true">Corners</span>{corners.map(([id, name], i) => <button class={`agent-corner agent-corner--${id}`} type="button" aria-label={name} aria-pressed={String(i === 1)} data-corner={id}></button>)}</div></div>
 <div class="agent-site" data-color="blue" data-corner="soft" aria-hidden="true">
-<div class="agent-site-nav"><span></span><i></i><i></i><em>Book</em></div>
-<p class="agent-site-title">Ship your next launch on brand</p><em class="agent-site-cta">Save a seat</em>
-<div class="agent-site-cards">{[0, 1, 2].map(() => <span><em></em><i></i><i></i></span>)}</div>
+<div class="agent-tile agent-tile--page"><p class="agent-site-nav"><i></i><span>Product</span><span>Pricing</span><em>Book</em></p><p class="agent-site-title">Ship your next launch on brand</p></div>
+<div class="agent-tile"><p>Signups</p><p class="agent-chart">{bars.map(h => <i style={`height:${h}%`}></i>)}</p></div>
+<div class="agent-tile"><p class="agent-switch">Remind<i></i></p><p class="agent-field">Work email</p><em>Save a seat</em></div>
 </div>
+<span class="agent-cursor" aria-hidden="true"><Icon name="service/cursor" /><b>Claude</b></span>
 </div>
 <div class="agent-foot"><p class="agent-status"><CheckMark /><b><span data-count>12</span> pages updated</b><span data-from>from one color change</span></p></div>
 </Fragment>}
 {x.id === 'slack' && <Fragment>
-<div class="agent-bar"><Icon name="service/chat" /><b>Thread</b><span class="agent-bar-path"># marketing</span><button class="agent-replay" type="button" aria-label="Play the Slack example again"><Icon name="service/repeat" /></button></div>
+<div class="agent-bar"><Icon name="service/chat" /><b>Thread</b><span class="agent-bar-path"># marketing</span><button class="agent-pause" type="button" aria-label="Pause the Slack example" data-pause><Icon name="pause" /><Icon name="play-solid" /></button></div>
 <div class="agent-body">
 <div class="agent-message" data-at="200"><span class="agent-face" aria-hidden="true">N</span><div><p><b>Nora</b> <small>10:42</small></p><p><mark>@Claude</mark> new landing page for the webinar</p><span class="agent-reaction" data-at="900"><Icon name="service/eye" />1</span></div></div>
 <div class="agent-message" data-at="1200"><span class="agent-face agent-face--app"><img src="img/ai/claude.svg" alt="" width="20" height="20"></span><div><p><b>Claude</b> <span class="agent-app">App</span> <small>10:43</small></p>

@@ -839,7 +839,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-demo-bg` | `var(--color-surface-raised)` |
 | `--agent-demo-height` | `var(--size-400)` |
 | `--agent-line` | `var(--color-border-default)` |
-| `--agent-stage-bg` | `var(--color-surface-muted-strong)` |
 
 ### Step tabs
 
