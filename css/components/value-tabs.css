@@ -1,5 +1,5 @@
 /* Value tabs: numbered results in one white frame. Left the list, in the middle what usually happens and what you get with us, right an example.
-   The list and the example share one height; the text starts at the top and may be shorter or longer from one result to the next.
+   The list and the example share one height; the text stands in the middle of its column, with the same space above and below, and may be shorter or longer from one result to the next.
    When the tab changes, the text rises and comes into focus line by line while the old one leaves, and the pictures cross-fade.
    Up to 1200px the list becomes a row that moves sideways; up to 900px the example stands under the text and fills what the text leaves, so the page never jumps. On a Mist section. */
 @layer components {
@@ -20,7 +20,7 @@
 .value-panel-text>*,.value-panel-media{transition:opacity var(--motion-moderate) var(--motion-ease),transform var(--motion-moderate) var(--motion-ease),filter var(--motion-moderate) var(--motion-ease)}
 .value-panel:not(.is-active) .value-panel-text>*{opacity:var(--opacity-0);filter:var(--value-tabs-blur);transform:translateY(calc(-1*var(--value-tabs-shift)));transition-duration:var(--motion-base)}
 .value-panel:not(.is-active) .value-panel-media{opacity:var(--opacity-0)}
-.value-panel-text{display:flex;flex-direction:column;gap:var(--space-24);padding:var(--space-24-40)}
+.value-panel-text{display:flex;flex-direction:column;justify-content:center;gap:var(--space-24);padding:var(--space-24-40)}
 .value-panel-text p,.value-panel-text h3{margin:0}
 .value-panel-text div>p:last-child{margin-top:var(--space-12);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing)}
 .value-panel-usual{margin-bottom:var(--space-8)}
