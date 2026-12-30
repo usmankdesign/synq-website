@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.47.1 · 2026-12-31
+Mobile app design: the six pictures of "What you get" are redrawn.
+- No phones any more. The parts of an app stand on the stage by themselves, as large as on a real screen: a savings plan, one question on iOS and Android, a keypad, a list without a signal, a message with its settings, and the store page.
+- One lead color in each picture, about 20% beside 80% black, white, gray and yellow.
+- `Phone.astro` is gone; new parts `.visual-kit` and `.visual-widget`.
+
 ## 9.47.0 · 2026-12-30
 The four remaining design services get their own pages.
 - New pages: `/services/product-design`, `/services/mobile-app-design`, `/services/motion-design` and `/services/pitch-deck-design`, on the same pattern as brand identity and website design, each with its own plan, steps, comparison, prices, questions and six pictures of its own.

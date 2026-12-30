@@ -529,11 +529,11 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
 
-**On a phone** the mobile pages have no window: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage, a black phone (`src/components/visuals/Phone.astro`) with white cards beside or in front of it.
+**Parts of an app** the mobile page has no window and no phone: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage. The parts of an app stand there by themselves, as large as on a real screen (`.visual-kit` lays them out, `.visual-widget` is one part with the 24px corners of a phone): a plan with its amount, one question on two platforms, a keypad, a saved list, a message, store pictures. One part in each picture carries the lead color in full.
 
 **Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 80% and 20% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 
