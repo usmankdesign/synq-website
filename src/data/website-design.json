@@ -128,24 +128,17 @@
           "One idea in each section"
         ],
         "example": {
-          "kind": "page",
-          "alt": "The first screen of the Workwize website with three numbered notes: what you do, what people gain and what to do next",
-          "address": "goworkwize.com",
-          "picture": "img/workwize-page-hero.webp",
-          "notes": [
-            [
-              "What you do",
-              "One line, no jargon"
-            ],
-            [
-              "What they gain",
-              "No more spreadsheets"
-            ],
-            [
-              "What to do next",
-              "One clear button"
-            ]
-          ]
+          "kind": "headline",
+          "title": "First line of a homepage",
+          "alt": "A vague first line, and the clear line that replaces it",
+          "from": "Smarter solutions for modern teams.",
+          "to": "Send every new hire a laptop before day one.",
+          "tags": [
+            "What it does",
+            "Who it is for",
+            "Why now"
+          ],
+          "done": "Clear at first sight"
         }
       },
       {
@@ -160,22 +153,15 @@
         ],
         "example": {
           "kind": "answer",
-          "example": true,
-          "alt": "A buyer asks an AI assistant how remote teams get laptops to new hires on time. It answers in three steps and names your company's guide as the source",
-          "ask": "How do remote teams get laptops to new hires on time?",
-          "answer": "Most teams stop shipping from one office. A setup that works in every country has three parts:",
-          "steps": [
-            "Order in the country where the person works.",
-            "Start two weeks early, with one spare.",
-            "Set it up remotely, so it is ready to open."
-          ],
-          "sourceLabel": "The answer comes from",
+          "title": "AI assistant",
+          "alt": "A question to an AI assistant, and an answer that names a page of your website as its source",
+          "ask": "How do remote teams get laptops to new hires?",
+          "answer": "Order in the country where the person works, start two weeks early and set the laptop up remotely, so it is ready to open.",
           "source": [
             "Laptops for new hires, a guide",
-            "yourcompany.com",
-            "“Order in the country where the person works.”"
+            "yourcompany.com"
           ],
-          "prompt": "Ask a follow-up"
+          "done": "Your page is the source"
         }
       },
       {
@@ -190,15 +176,12 @@
           "Designed for phones too"
         ],
         "example": {
-          "kind": "compare",
-          "alt": "The Workwize website before and after: gray wireframes on the left of a handle, the final pages in full color on the right, and the phone version in front",
-          "before": "img/workwize-wireframes-detail.webp",
-          "after": "img/workwize-pages-detail.webp",
-          "labels": [
-            "Wireframe",
-            "Final design"
-          ],
-          "phone": "img/workwize-pricing.webp"
+          "kind": "site",
+          "title": "AI Penguin",
+          "alt": "The AI Penguin homepage on a laptop, and one of its pages on a phone in front",
+          "picture": "img/ai-penguin-homepage.webp",
+          "phone": "img/ai-penguin-mobile.webp",
+          "done": "Designed and built"
         }
       },
       {
@@ -213,27 +196,15 @@
           "Walkthrough and written notes"
         ],
         "example": {
-          "kind": "builder",
-          "example": true,
-          "alt": "A page being edited: the heading is typed in place, a new section is picked from four ready-made ones, and the page is published without a developer",
-          "heading": "6 reasons remote work helps your company",
-          "text": "People choose where they work best, and the company hires from anywhere.",
-          "tools": [
-            "H2",
-            "B",
-            "I",
-            "Link"
-          ],
-          "picture": "img/workwize-team-at-work.webp",
-          "parts": [
-            "Quote",
-            "Pricing",
-            "Logos",
-            "Questions"
-          ],
-          "pick": 1,
-          "status": "Edited by your marketing team",
-          "action": "Publish"
+          "kind": "editor",
+          "title": "Page editor",
+          "alt": "Someone changes a headline in the page editor, sees it on the page and publishes it",
+          "label": "Headline",
+          "from": "Built for remote teams",
+          "to": "Built for teams everywhere",
+          "note": "Saved just now",
+          "button": "Publish",
+          "done": "Live, no developer"
         }
       },
       {
@@ -248,63 +219,19 @@
           "Tracking from day one"
         ],
         "example": {
-          "kind": "phone",
-          "example": true,
-          "alt": "A visitor books a product demo on a phone for Tuesday at 11:30. Beside it, the way there: a question on Google, a guide, the pricing page and the booked demo",
-          "host": "arslan",
-          "heading": "Book a demo",
-          "text": "30 minutes, video call",
-          "days": [
-            [
-              "Mon",
-              "18"
-            ],
-            [
-              "Tue",
-              "19"
-            ],
-            [
-              "Wed",
-              "20"
-            ],
-            [
-              "Thu",
-              "21"
-            ]
-          ],
-          "day": 1,
+          "kind": "booking",
+          "title": "Book a demo",
+          "alt": "A calendar where a visitor picks a day and a time for a demo",
+          "month": "Pick a day",
+          "day": "Pick a time",
           "times": [
             "10:00",
             "10:30",
             "11:30",
             "14:00",
-            "15:30",
-            "16:00"
+            "15:30"
           ],
-          "time": "11:30",
-          "action": "Confirm Tuesday, 11:30",
-          "steps": [
-            [
-              "magnifier",
-              "Google",
-              "A question"
-            ],
-            [
-              "article",
-              "Guide",
-              "4 min read"
-            ],
-            [
-              "tag",
-              "Pricing",
-              "2 visits"
-            ],
-            [
-              "calendar",
-              "Demo",
-              "Booked"
-            ]
-          ]
+          "done": "Demo booked"
         }
       },
       {
@@ -318,39 +245,32 @@
           "WCAG 2.2 checked"
         ],
         "example": {
-          "kind": "dial",
-          "example": true,
-          "alt": "A speed score of 98 out of 100 on a dial, four measurements well within their limits, and a button reached with the Tab key",
-          "score": 98,
-          "label": "Speed score",
-          "meters": [
+          "kind": "checks",
+          "title": "Launch checks",
+          "alt": "A list of launch checks: page speed, phones and tablets, keyboard use, contrast and forms, all passed",
+          "rows": [
             [
-              "Main content",
-              "1.4 s",
-              "Limit 2.5 s",
-              "56"
+              "Page speed",
+              "Passed"
             ],
             [
-              "Answers a tap",
-              "80 ms",
-              "Limit 200 ms",
-              "40"
+              "Phones and tablets",
+              "Passed"
             ],
             [
-              "Page weight",
-              "420 KB",
-              "Limit 1 MB",
-              "42"
+              "Keyboard use",
+              "Passed"
             ],
             [
-              "Layout shift",
-              "0.01",
-              "Limit 0.1",
-              "10"
+              "Contrast",
+              "Passed"
+            ],
+            [
+              "Forms and tracking",
+              "Passed"
             ]
           ],
-          "keys": "Every button works from the keyboard",
-          "button": "Book a demo"
+          "done": "Ready to go live"
         }
       }
     ]

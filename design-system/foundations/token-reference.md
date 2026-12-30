@@ -854,16 +854,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--visual-bg` | `var(--color-surface-muted)` |
-| `--visual-dots` | `radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)` |
-| `--visual-edge` | `var(--border-width-thin) solid var(--color-border-default)` |
-| `--visual-height` | `calc(var(--size-560) + 2*var(--space-24))` |
-| `--visual-inset` | `var(--space-32)` |
+| `--visual-bg` | `var(--color-surface-raised)` |
+| `--visual-dot` | `var(--size-8)` |
+| `--visual-edge` | `var(--color-border-default)` |
+| `--visual-mark` | `var(--color-accent-soft)` |
+| `--visual-stage` | `var(--color-surface-muted)` |
 | `--visual-stagger` | `var(--duration-200)` |
-| `--visual-wall-lead` | `#7573ff` |
-| `--visual-wall-rows` | `repeat(4,minmax(0,1fr))` |
-| `--visual-week` | `repeat(6,minmax(0,1fr))` |
-| `--visual-zoom` | `.8` |
+| `--visual-width` | `var(--size-560)` |
 
 ### Auto tabs
 
