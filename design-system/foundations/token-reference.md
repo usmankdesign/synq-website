@@ -1066,7 +1066,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--icon-tile-ring` | `var(--ring-control)` |
 | `--icon-tile-size` | `var(--size-40)` |
 | `--icon-tile-size-sm` | `var(--size-32)` |
-| `--icon-tile-solid-bg` | `var(--color-accent-strong)` |
+| `--icon-tile-solid-bg` | `var(--color-surface-inverse)` |
 | `--icon-tile-solid-color` | `var(--color-accent)` |
 
 ### Motion clip

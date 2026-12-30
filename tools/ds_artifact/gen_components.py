@@ -220,7 +220,7 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a Dark Gold tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
@@ -425,7 +425,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a Dark Gold tile with a yellow shield at the top left, 48px.
+**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a black tile with a yellow shield at the top left, 48px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
@@ -451,7 +451,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Markup** `<AgentDemos items={[{ id: 'claude', label, title, text, link }, { id: 'system', ... }, { id: 'slack', ... }]} />`.
 
-**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a pointer named Claude picks a color, then a corner, and the small site follows. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. The button at the top right pauses it.
+**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a pointer named Claude picks a color, then a corner, and the small site follows. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. A pause button at the top right shows only for keyboard users, when it has focus, and stays while the window is paused.
 
 **Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
 

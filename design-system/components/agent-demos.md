@@ -3,7 +3,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Markup** `<AgentDemos items={[{ id: 'claude', label, title, text, link }, { id: 'system', ... }, { id: 'slack', ... }]} />`.
 
-**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a pointer named Claude picks a color, then a corner, and the small site follows. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. The button at the top right pauses it.
+**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a pointer named Claude picks a color, then a corner, and the small site follows. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. A pause button at the top right shows only for keyboard users, when it has focus, and stays while the window is paused.
 
 **Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
 
