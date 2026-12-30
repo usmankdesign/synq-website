@@ -52,6 +52,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
 | The service pills of `<TeamPlan>` use the extended palette | Usman, 2026-12-30 | Pricing |
+| The pictures of `<ResultVisual>` use the extended palette, about 30% | Usman, 2026-12-30 | The six design service pages |
 | The picture on an offer card stands in a browser window as wide as the text, not 16px from the edge | Usman, 2026-12-30: like the reference | Pricing |
 | Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
 

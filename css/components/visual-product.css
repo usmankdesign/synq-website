@@ -6,10 +6,6 @@
 .visual .visual-menu{display:grid;align-content:start;gap:var(--space-2);padding:var(--space-12) var(--space-8);border-right:var(--border-width-thin) solid var(--visual-edge);color:var(--color-text-secondary)}
 .visual-menu li{display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-8);border-radius:var(--radius-badge)}
 .visual-menu .is-on{background:var(--color-surface-muted);color:var(--color-text-primary)}
-.visual-records{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
-.visual .visual-records p{display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-12)}
-.visual .visual-records p:first-child{min-height:var(--size-32);background:var(--color-surface-muted);color:var(--color-text-secondary)}
-.visual-records p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
 .visual-records .is-on{background:var(--visual-mark)}
 .visual .visual-records .is-on .visual-pill{background:var(--visual-bg)}
 .visual--dash .visual-records span:last-child,.visual--agent .visual-records p>span:last-child{text-align:right}
@@ -20,6 +16,7 @@
 /* First steps: what is done, and the one thing that is next */
 .visual-pane{gap:var(--space-12)}
 .visual .visual-steps{padding:0}
+.visual-steps .visual-tile,.visual-records .visual-tile{width:var(--size-24);height:var(--size-24)}
 .visual-steps li{min-height:var(--size-40);padding:0 var(--space-12)}
 .visual-steps li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
 .visual-steps li:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8);padding-block:var(--space-12)}
@@ -30,7 +27,6 @@
 .visual-node:nth-child(-n+2){grid-column:2/4;grid-row:1}
 .visual-node:nth-child(2){grid-row:2;margin-top:var(--space-24);box-shadow:0 0 0 var(--border-width-thick) var(--color-surface-inverse)}
 .visual-node .visual-tile{flex:none;width:var(--size-32);height:var(--size-32)}
-.visual-node:nth-child(3) .visual-tile{background:var(--visual-mark)}
 .visual-node:nth-child(2):before,.visual-turns:before{content:"";position:absolute;bottom:100%;left:50%;height:var(--space-24);border-left:var(--border-width-thin) solid var(--color-border-hover)}
 .visual .visual-turns{position:relative;display:flex;align-items:center;justify-content:space-around;grid-column:1/-1;grid-row:3;height:var(--size-56);margin-top:var(--space-24)}
 .visual-turns:after{content:"";position:absolute;inset:0 calc(25% - var(--space-4));border:var(--border-width-thin) solid var(--color-border-hover);border-bottom:0;border-radius:var(--radius-badge) var(--radius-badge) 0 0}
@@ -47,7 +43,7 @@
 .visual-chart{position:relative;height:var(--size-80);background:linear-gradient(var(--visual-edge) var(--size-1),transparent 0) 0 0/100% 50%;border-bottom:var(--border-width-thin) solid var(--visual-edge)}
 .visual .visual-chart svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--border-width-thick);stroke-linejoin:round}
 .visual-chart polyline{vector-effect:non-scaling-stroke}
-.visual-chart polygon{fill:var(--visual-mark);fill-opacity:.5;stroke:none}
+.visual-chart polygon{fill:var(--color-accent-blue-soft);stroke:none}
 .visual-chart i{position:absolute;top:0;right:0;width:var(--size-12);height:var(--size-12);box-sizing:border-box;translate:50% -50%;border:var(--border-width-thick) solid var(--visual-bg);border-radius:var(--radius-round);background:var(--color-surface-inverse)}
 .visual .visual-months{display:flex;justify-content:space-between;grid-column:2}
 /* An assistant that asks first */
@@ -63,7 +59,6 @@
 .visual-states li:nth-child(2n) div p{min-height:var(--size-40)}
 .visual-states div p{white-space:nowrap}
 .visual-states div p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
-.visual-danger{color:var(--color-text-danger)}
 .visual-bones{display:grid;grid-template-columns:minmax(0,1fr) var(--size-40);align-items:center;gap:var(--space-16)}
 .visual-bones i{height:var(--size-8);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
 /* A component: every variant in every state, and its names in design and code */

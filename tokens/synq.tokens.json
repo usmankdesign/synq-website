@@ -6971,17 +6971,6 @@
     }
    }
   },
-  "shade": {
-   "$value": "{color.black.a6}",
-   "$type": "color",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-black-a6)",
-     "name": "--visual-shade"
-    }
-   }
-  },
   "stage": {
    "$value": "{color.surface-muted}",
    "$extensions": {
@@ -7000,6 +6989,26 @@
      "layer": "component",
      "css": "var(--duration-200)",
      "name": "--visual-stagger"
+    }
+   }
+  },
+  "tone": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--visual-tone"
+    }
+   }
+  },
+  "tone-soft": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--visual-tone-soft"
     }
    }
   },

@@ -11,7 +11,8 @@ The four remaining design services get their own pages.
 - Product and mobile app design: "What we fix first", and a plan that ends with "Handoff and build", where the build is marked optional (`optional` on a step of `<Schedule>`). The monthly cards are called "Ongoing product design" and "Ongoing app design".
 - Motion design: "How we ship motion" takes the place of "What we make".
 - Pitch deck design: "How it works" in five steps and a new section "Deck anatomy" with three example slides (`<DeckSlides>`).
-- The 24 pictures of "What you get" on the four new pages are product screens. Those of the product design page are six dashboard screens from one kit (header, side menu, table, chart, canvas) with outline icons (`src/icons/ui/`). The mobile page shows them on phones (`Phone.astro`), and each page still loads only its own styles.
+- The 24 pictures of "What you get" on the four new pages are product screens. They are drawn like a dashboard from one kit (header, side menu, table, chart, canvas) with outline icons (`src/icons/ui/`), about 70% in black, white, gray and yellow and 30% in the extended colors. The mobile page shows them on phones (`Phone.astro`), and each page still loads only its own styles.
+- Brand identity and website design: the same product header, outline icons and colors in their twelve pictures.
 - Contact form: the two steps have an icon in place of their number.
 - Logo strip: DBtune and Artisting are gone.
 - Lighter pages: the styles of the service rows, the team reel and the number lists load only where they are used, about 2 KB less on every page.

@@ -1,0 +1,7 @@
+---
+// Still: one picture of a film or a slide, drawn from the kit: a colored ground and a white card with an icon. `name` and `text` only in a large one.
+import Tile from './Tile.astro';
+interface Props { icon: string; tone: string; name?: string; text?: string; class?: string }
+const { icon, tone, name, text, class: c } = Astro.props;
+---
+<div class:list={['visual-still', `is-${tone}`, c]}><div class="visual-card visual-row"><Tile icon={icon} tone={tone} />{name && <p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{text}</span></p>}</div><slot /></div>

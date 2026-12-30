@@ -3,13 +3,14 @@
 // One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
 import CheckMark from '../CheckMark.astro';
+import Tile from './Tile.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-website.css';
 interface Props { example: Example }
 const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
 type IconName = Parameters<typeof Icon>[0]['name'];
-const icon = (name: string) => `service/${name}` as IconName;
+const icon = (name: string) => `ui/${name}` as IconName;
 ---
 <ResultVisual example={x}>
 {x.kind === 'headline' && <>
@@ -19,12 +20,12 @@ const icon = (name: string) => `service/${name}` as IconName;
 </>}
 {x.kind === 'answer' && <>
 <p class="visual-ask" style={at(0)}>{x.ask}</p>
-<div class="visual-reply" style={at(3)}><i class="visual-tile"><Icon name="service/sparkle" /></i><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
-<p class="visual-source" style={at(8)}><i class="visual-tile"><Icon name="service/book-open" /></i><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
+<div class="visual-reply" style={at(3)}><Tile icon="sparkle" tone="blue" /><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
+<p class="visual-source" style={at(8)}><Tile icon="book" /><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
 <p class="visual-prompt"><span>{x.prompt}</span><i><Icon name="arrow-right" /></i></p>
 </>}
 {x.kind === 'site' && <>
-<div class="visual-switch"><ul class="visual-tabs">{x.pages.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul><ul class="visual-tabs">{['browser', 'device'].map((t, i) => <li class:list={[!i && 'is-on']}><Icon name={t as 'browser'} /></li>)}</ul></div>
+<div class="visual-switch"><ul class="visual-tabs">{x.pages.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul><ul class="visual-tabs">{['ui/globe', 'ui/phone'].map((t, i) => <li class:list={[!i && 'is-on']}><Icon name={t} /></li>)}</ul></div>
 <img class="visual-site" src={x.picture} alt="" loading="lazy">
 </>}
 {x.kind === 'editor' && <>
@@ -39,7 +40,7 @@ const icon = (name: string) => `service/${name}` as IconName;
 </div>}
 {x.kind === 'checks' && <>
 <div class="visual-score"><p><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><strong>{x.score[0]}</strong></p><p><strong>{x.score[1]}</strong><span class="visual-quiet">{x.score[2]}</span></p></div>
-<ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text]: string[], n: number) => <li style={at(n * 2)}><Icon name={icon(i)} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
+<ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text, tone]: string[], n: number) => <li style={at(n * 2)}><Tile icon={i} tone={tone} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
 </>}
 {x.phone && <img slot="over" class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
 </ResultVisual>

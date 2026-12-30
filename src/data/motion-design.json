@@ -551,44 +551,7 @@
           "Works without sound",
           "One clear next step"
         ],
-        "example": {
-          "kind": "player",
-          "title": "Launch film",
-          "alt": "A video player with a product film. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step",
-          "picture": "img/example-order.webp",
-          "caption": "Order a laptop in two minutes.",
-          "time": [
-            "0:14",
-            "1:00"
-          ],
-          "parts": [
-            [
-              "Problem",
-              "0:00",
-              18,
-              "img/example-desk.webp"
-            ],
-            [
-              "Product",
-              "0:11",
-              46,
-              "img/example-order.webp"
-            ],
-            [
-              "Proof",
-              "0:38",
-              20,
-              "img/example-van.webp"
-            ],
-            [
-              "Next step",
-              "0:50",
-              16,
-              "img/example-sofa.webp"
-            ]
-          ],
-          "done": "Clear in 60 seconds"
-        }
+        "example": {"kind": "player", "title": "Launch film", "alt": "A video player with an animated product film: a laptop order on a blue ground. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step", "time": ["0:14", "1:00"], "parts": [["Problem", "0:00", 18, "wait", "orange"], ["Product", "0:11", 46, "laptop", "blue"], ["Proof", "0:38", 20, "growth", "pink"], ["Next step", "0:50", 16, "cursor", "yellow"]], "done": "Clear in 60 seconds", "app": "film", "tool": ["60 s", "blue"], "still": ["laptop", "Laptop 14", "Ordered in two minutes"]}
       },
       {
         "id": "approve",
@@ -600,49 +563,7 @@
           "Script first, then pictures",
           "Notes in one place"
         ],
-        "example": {
-          "kind": "board",
-          "title": "Storyboard",
-          "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line",
-          "scenes": [
-            [
-              "Empty desk",
-              "0:00",
-              "img/example-desk.webp"
-            ],
-            [
-              "Order",
-              "0:08",
-              "img/example-order.webp"
-            ],
-            [
-              "Packed",
-              "0:18",
-              "img/example-packing.webp"
-            ],
-            [
-              "On the way",
-              "0:28",
-              "img/example-van.webp"
-            ],
-            [
-              "First day",
-              "0:40",
-              "img/example-sofa.webp"
-            ],
-            [
-              "Your logo",
-              "0:54",
-              ""
-            ]
-          ],
-          "note": [
-            "Scene 4",
-            "Can this line be shorter?"
-          ],
-          "status": "5 of 6 approved",
-          "done": "No surprises at the end"
-        }
+        "example": {"kind": "board", "title": "Storyboard", "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line", "scenes": [["Empty desk", "0:00", "wait", "orange"], ["Order", "0:08", "cart", "blue"], ["Packed", "0:18", "orders", "pink"], ["On the way", "0:28", "truck", "blue"], ["First day", "0:40", "laptop", "orange"], ["Your logo", "0:54", "sparkle", "yellow"]], "note": ["Scene 4", "Can this line be shorter?"], "done": "No surprises at the end", "app": "board", "tool": ["5 of 6 approved", "yellow"]}
       },
       {
         "id": "rhythm",
@@ -654,35 +575,7 @@
           "Timings and curves written down",
           "Ready to use in code"
         ],
-        "example": {
-          "kind": "curve",
-          "title": "Motion rules",
-          "alt": "An easing editor. The curve starts fast and lands softly, a card shows the movement below it, and three timings are set: enter 240, move 320 and leave 160 milliseconds",
-          "axes": [
-            "Progress",
-            "Time"
-          ],
-          "label": "Fast start, soft landing",
-          "rules": [
-            [
-              "Enter",
-              240
-            ],
-            [
-              "Move",
-              320
-            ],
-            [
-              "Leave",
-              160
-            ]
-          ],
-          "token": [
-            "--ease-out",
-            "cubic-bezier(.17, .9, .58, 1)"
-          ],
-          "done": "One rhythm everywhere"
-        }
+        "example": {"kind": "curve", "title": "Motion rules", "alt": "An easing editor. The curve starts fast and lands softly, a card shows the movement below it, and three timings are set: enter 240, move 320 and leave 160 milliseconds", "axes": ["Progress", "Time"], "label": "Fast start, soft landing", "rules": [["Enter", 240, "blue"], ["Move", 320, "orange"], ["Leave", 160, "pink"]], "token": ["--ease-out", "cubic-bezier(.17, .9, .58, 1)"], "done": "One rhythm everywhere", "app": "curve", "tool": ["Shared", "blue"]}
       },
       {
         "id": "guide",
@@ -694,50 +587,7 @@
           "Shows cause and effect",
           "Never makes people wait"
         ],
-        "example": {
-          "kind": "timeline",
-          "title": "Add to order",
-          "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part starts a little after the one before, over 0.6 seconds in all",
-          "card": [
-            "img/example-headphones.webp",
-            "Headphones",
-            "$180",
-            "Add to order"
-          ],
-          "layers": [
-            [
-              "Card",
-              "layout-page",
-              0,
-              46
-            ],
-            [
-              "Picture",
-              "image",
-              14,
-              60
-            ],
-            [
-              "Price",
-              "tag",
-              34,
-              74
-            ],
-            [
-              "Button",
-              "cursor",
-              52,
-              92
-            ]
-          ],
-          "marks": [
-            "0 s",
-            "0.2",
-            "0.4",
-            "0.6 s"
-          ],
-          "done": "Over in 0.6 seconds"
-        }
+        "example": {"kind": "timeline", "title": "Add to order", "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part, in its own color, starts a little after the one before, over 0.6 seconds in all", "card": ["headphones", "Headphones", "$180", "Add to order"], "layers": [["Card", "layout", 0, 46, "blue"], ["Picture", "image", 14, 60, "orange"], ["Price", "title", 34, 74, "pink"], ["Button", "cursor", 52, 92, "yellow"]], "marks": ["0 s", "0.2", "0.4", "0.6 s"], "done": "Over in 0.6 seconds", "app": "layers", "tool": ["0.6 s"]}
       },
       {
         "id": "sizes",
@@ -749,32 +599,7 @@
           "Website, LinkedIn, X, stories",
           "Subtitles included"
         ],
-        "example": {
-          "kind": "formats",
-          "title": "Cuts for each channel",
-          "alt": "The same film cut for three places: a wide player on the website, a square post in a feed and a tall story with its progress bars",
-          "picture": "img/example-sofa.webp",
-          "name": "You",
-          "line": "Ready on day one.",
-          "cuts": [
-            [
-              "wide",
-              "Website",
-              "60 s"
-            ],
-            [
-              "square",
-              "Feed",
-              "30 s"
-            ],
-            [
-              "tall",
-              "Story",
-              "15 s"
-            ]
-          ],
-          "done": "One film, three cuts"
-        }
+        "example": {"kind": "formats", "title": "Cuts for each channel", "alt": "The same film cut for three places: a wide player on the website, a square post in a feed and a tall story with its progress bars", "name": "You", "line": "Ready on day one.", "cuts": [["wide", "Website", "60 s", "blue"], ["square", "Feed", "30 s", "orange"], ["tall", "Story", "15 s", "pink"]], "done": "One film, three cuts", "app": "devices", "tool": ["3 cuts", "blue"], "still": ["laptop"]}
       },
       {
         "id": "light",
@@ -787,40 +612,7 @@
           "A still version for everyone",
           "Pause where it loops"
         ],
-        "example": {
-          "kind": "export",
-          "title": "Files for the website",
-          "alt": "Three animation files with previews and their small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture",
-          "rows": [
-            [
-              "img/example-order.webp",
-              "Hero film",
-              "WebM, 8 seconds",
-              "640 KB"
-            ],
-            [
-              "sparkle",
-              "Icon set",
-              "Lottie, 6 icons",
-              "18 KB"
-            ],
-            [
-              "cursor",
-              "Button",
-              "CSS",
-              "1 KB"
-            ]
-          ],
-          "sum": [
-            "659 KB of 1 MB",
-            66
-          ],
-          "switch": [
-            "Reduced motion",
-            "Shows a still picture"
-          ],
-          "done": "Fast on any phone"
-        }
+        "example": {"kind": "export", "title": "Files for the website", "alt": "A table with three animation files, their types and small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture", "rows": [["Hero film", "WebM", "640 KB", "film", "blue"], ["Icon set", "Lottie", "18 KB", "sparkle", "orange"], ["Button", "CSS", "1 KB", "cursor", "pink"]], "sum": ["659 KB of 1 MB", 66], "switch": ["Reduced motion", "Shows a still picture"], "done": "Fast on any phone", "app": "export", "tool": ["Ready", "yellow"], "cols": ["File", "Type", "Size"]}
       }
     ]
   },
