@@ -158,14 +158,40 @@
           "Short enough to remember"
         ],
         "example": {
-          "kind": "picture",
-          "caption": "Nexigence, street banner",
-          "alt": "A street banner for Nexigence with one clear line: Specializing in developing and implementing generative AI applications",
-          "pictures": [
-            {
-              "src": "img/nexigence-banner.webp",
-              "at": "26% 50%"
-            }
+          "kind": "board",
+          "tone": "dark",
+          "caption": "Example, positioning workshop",
+          "alt": "A positioning workshop: Usman and a founder fill four cards together, for whom, the problem, why you and the one line, until the founder says that this is how to explain it",
+          "title": "Positioning",
+          "person": {
+            "photo": "img/team-usman.webp",
+            "name": "Usman"
+          },
+          "cards": [
+            [
+              "For whom",
+              "Finance teams at growing SaaS companies"
+            ],
+            [
+              "The problem",
+              "Closing the books takes two weeks"
+            ],
+            [
+              "Why you",
+              "It checks every entry while you work"
+            ],
+            [
+              "The one line",
+              "Close your books in two days"
+            ]
+          ],
+          "cursors": [
+            "Usman",
+            "Founder"
+          ],
+          "says": [
+            "Founder",
+            "That is it. This is how we should say it."
           ]
         }
       },
@@ -181,22 +207,20 @@
           "Works on any background"
         ],
         "example": {
-          "kind": "pictures",
+          "kind": "mark",
           "caption": "Aliando, logo",
-          "alt": "The Aliando logo with its construction lines, on business cards and as a symbol in four colors",
-          "pictures": [
-            {
-              "src": "img/aliando-logo-construction.webp"
-            },
-            {
-              "src": "img/aliando-business-cards.webp",
-              "at": "50% 60%"
-            },
-            {
-              "src": "img/aliando-symbol-colors.webp"
-            }
-          ],
-          "layout": "wide"
+          "alt": "The Aliando logo with its construction lines, then its symbol in a browser tab and at 80, 48, 24 and 16 pixels, clear at every size",
+          "picture": "img/aliando-logo-lines.webp",
+          "person": {
+            "photo": "img/aliando-icon.webp",
+            "name": "Aliando"
+          },
+          "sizes": [
+            80,
+            48,
+            24,
+            16
+          ]
         }
       },
       {
@@ -211,22 +235,25 @@
           "Layouts to start from"
         ],
         "example": {
-          "kind": "pictures",
+          "kind": "fan",
+          "tone": "dark",
           "caption": "AI Penguin, one identity",
-          "alt": "The AI Penguin identity on a bus stop, a social post and a bottle",
-          "pictures": [
-            {
-              "src": "img/ai-penguin-bus-stop.webp"
-            },
-            {
-              "src": "img/ai-penguin-social.webp"
-            },
-            {
-              "src": "img/ai-penguin-bottle.webp",
-              "at": "50% 35%"
-            }
-          ],
-          "layout": "tall"
+          "alt": "The AI Penguin identity on a bus stop, a bottle and a social post",
+          "cards": [
+            [
+              "img/ai-penguin-bus-stop.webp",
+              "Bus stop"
+            ],
+            [
+              "img/ai-penguin-bottle.webp",
+              "Bottle"
+            ],
+            [
+              "img/ai-penguin-social.webp",
+              "Social post",
+              "The same color, type and shapes as the bottle and the poster"
+            ]
+          ]
         }
       },
       {
@@ -240,14 +267,36 @@
           "Easy to share with partners"
         ],
         "example": {
-          "kind": "picture",
-          "caption": "Nexigence, brand guidelines",
-          "alt": "Pages from the Nexigence brand guidelines: contents, patterns, color combinations and an ad",
-          "pictures": [
-            {
-              "src": "img/nexigence-guidelines.webp",
-              "at": "40% 50%"
-            }
+          "kind": "guide",
+          "caption": "Nexigence, logo rules",
+          "alt": "A page of logo rules for Nexigence: white on dark and dark on light are right, stretched and faint are wrong",
+          "title": "Using the logo",
+          "action": "Page 6",
+          "rows": [
+            [
+              "img/logos/nexigence-on-dark.svg",
+              "Do",
+              "White on dark",
+              "dark"
+            ],
+            [
+              "img/logos/nexigence.svg",
+              "Do",
+              "Dark on light",
+              "light"
+            ],
+            [
+              "img/logos/nexigence.svg",
+              "Don't",
+              "Never stretch it",
+              "stretched"
+            ],
+            [
+              "img/logos/nexigence.svg",
+              "Don't",
+              "Never fade it",
+              "faint"
+            ]
           ]
         }
       },
@@ -263,23 +312,39 @@
           "Events and print"
         ],
         "example": {
-          "kind": "pictures",
+          "kind": "launch",
+          "tone": "dark",
           "caption": "Workwize, in use",
-          "alt": "The Workwize brand on a laptop, a street poster and a business card",
-          "pictures": [
-            {
-              "src": "img/workwize-laptop.webp",
-              "at": "70% 50%"
-            },
-            {
-              "src": "img/workwize-business-card.webp"
-            },
-            {
-              "src": "img/workwize-street-poster.webp",
-              "at": "50% 25%"
-            }
-          ],
-          "layout": "wide"
+          "alt": "A launch list for the Workwize brand: website, LinkedIn page, social ads, street poster and business card, checked one after the other",
+          "title": "Launch day",
+          "action": "Workwize",
+          "rows": [
+            [
+              "img/workwize-laptop.webp",
+              "Website",
+              "Every page in the new look"
+            ],
+            [
+              "img/workwize-linkedin.webp",
+              "LinkedIn page",
+              "Cover, picture and text"
+            ],
+            [
+              "img/workwize-stories.webp",
+              "Stories",
+              "Three to start with"
+            ],
+            [
+              "img/workwize-street-poster.webp",
+              "Street poster",
+              "Ready for print"
+            ],
+            [
+              "img/workwize-business-card.webp",
+              "Business card",
+              "Ready for print"
+            ]
+          ]
         }
       },
       {
@@ -341,6 +406,10 @@
               "img/aliando-business-cards.webp",
               "Cards.pdf"
             ]
+          ],
+          "action": "9 files",
+          "cursors": [
+            "Your designer"
           ]
         }
       }

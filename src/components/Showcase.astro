@@ -1,44 +1,91 @@
 ---
-// Showcase: what stands on the right of a ValueTabs panel. It fills the height it is given.
-// Real work first: one picture edge to edge (picture) or three beside each other (pictures), with a caption that names the client.
-// Only what a picture can't show is drawn, as a plain product screen: chat (an AI assistant), posts (a list of articles in a CMS), report (a page test), folder (brand files).
-// It is one picture for a screen reader: `alt` says what it shows. See design-system/components/showcase.md.
+// Showcase: the stage on the right of a ValueTabs panel. A dark or light stage with a soft glow, and on it one object that plays a short story
+// about the result when its tab opens: a workshop being filled, an article going live, a request arriving. It fills the height it is given.
+// Real work and real people come first: client pictures, client logos, our team. A made-up company is always marked "Example" in the caption.
+// Scenes: board, mark, fan, guide, launch, folder, page, chat, posts, request, report.
+// It is one picture for a screen reader: `alt` tells the story. `--i` is a part's turn in the story. See design-system/components/showcase.md.
 import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
 import '../../css/components/showcase.css';
-interface Picture { src: string; at?: string }
+interface Person { photo: string; name: string }
 export interface Example {
-  kind: 'picture' | 'pictures' | 'chat' | 'posts' | 'report' | 'folder';
-  alt: string; caption: string; pictures?: Picture[]; layout?: 'wide' | 'tall';
-  title?: string; action?: string; ask?: string; answer?: string[]; source?: string[]; prompt?: string;
-  posts?: string[][]; scores?: [string, number][]; rows?: string[][]; side?: string[]; files?: string[][];
+  kind: 'board' | 'mark' | 'fan' | 'guide' | 'launch' | 'folder' | 'page' | 'chat' | 'posts' | 'request' | 'report';
+  tone?: 'dark'; alt: string; caption: string; title?: string; action?: string; end?: string; picture?: string; person?: Person;
+  cards?: string[][]; cursors?: string[]; says?: string[]; sizes?: number[]; notes?: string[]; rows?: string[][];
+  ask?: string; answer?: string[]; source?: string[]; prompt?: string; fields?: string[][]; news?: string[]; path?: string[];
+  scores?: [string, number][]; side?: string[]; files?: string[][];
 }
 interface Props { example: Example }
 const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
 ---
-<div class:list={['showcase', `showcase--${x.kind}`, x.layout && `showcase--${x.layout}`]} role="img" aria-label={x.alt}>
-{x.pictures?.map(p => <figure class="showcase-picture"><img src={p.src} alt="" loading="lazy" style={p.at ? `object-position:${p.at}` : undefined}></figure>)}
+<div class:list={['showcase', `showcase--${x.kind}`, x.tone && `showcase--${x.tone}`]} role="img" aria-label={x.alt}>
 <p class="showcase-caption tag tag--sm">{x.caption}</p>
-{x.kind === 'chat' && <div class="showcase-screen">
+<div class="showcase-object">
+{x.kind === 'board' && <>
+<div class="showcase-window">
+<p class="showcase-head"><span class="showcase-icon"><Icon name="service/lightbulb" /></span><b>{x.title}</b></p>
+<ul class="showcase-notes">{x.cards?.map(([name, text], i) => <li style={at(3 + i * 4)}><b>{name}</b>{text}</li>)}</ul>
+{x.cursors?.map((name, i) => <span class="showcase-cursor" style={at(2 + i * 8)}><Icon name="pointer" /><b>{name}</b></span>)}
+</div>
+{x.person && <figure class="showcase-call" style={at(0)}><img src={x.person.photo} alt="" loading="lazy"><figcaption>{x.person.name}</figcaption></figure>}
+<p class="showcase-says" style={at(19)}><b>{x.says?.[0]}</b>{x.says?.[1]}</p>
+</>}
+{x.kind === 'mark' && <>
+<img class="showcase-shot" src={x.picture} alt="" loading="lazy">
+<div class="showcase-window showcase-sizes" style={at(3)}>
+<p class="showcase-browser"><span><img src={x.person?.photo} alt="" loading="lazy">{x.person?.name}</span></p>
+<ul>{x.sizes?.map((n, i) => <li style={at(6 + i * 2)}><img src={x.person?.photo} alt="" loading="lazy" style={`width:var(--size-${n})`}><span>{n}px</span></li>)}</ul>
+</div>
+</>}
+{x.kind === 'fan' && <>
+<ul class="showcase-fan">{x.cards?.map(([src, name, text], i) => <li style={at(i * 3)}><img src={src} alt="" loading="lazy">{text && <p><b>{name}</b>{text}</p>}</li>)}</ul>
+<ul class="showcase-names">{x.cards?.map(([, name], i) => <li style={at(9 + i)}>{name}</li>)}</ul>
+</>}
+{x.kind === 'guide' && <div class="showcase-window">
+<p class="showcase-head"><b>{x.title}</b><span>{x.action}</span></p>
+<ul class="showcase-rules">{x.rows?.map(([src, verdict, text, look], i) => <li style={at(2 + i * 3)}><p class:list={['showcase-rule', `is-${look}`]}><img src={src} alt="" loading="lazy"></p><p class="showcase-verdict">{verdict === 'Do' ? <CheckMark /> : <span class="showcase-no"><Icon name="close" /></span>}{text}</p></li>)}</ul>
+</div>}
+{x.kind === 'launch' && <div class="showcase-window">
+<p class="showcase-head"><b>{x.title}</b><span>{x.action}</span></p>
+<ul class="showcase-rows">{x.rows?.map(([src, name, text], i) => <li><img src={src} alt="" loading="lazy"><p><b>{name}</b>{text}</p><span class="showcase-tick" style={at(3 + i * 3)}><CheckMark /></span></li>)}</ul>
+</div>}
+{x.kind === 'folder' && <div class="showcase-window">
+<ul class="showcase-side">{x.side?.map((n, i) => <li class:list={[i === 0 && 'is-picked']}><Icon name="service/folder" />{n}</li>)}</ul>
+<div class="showcase-files"><p class="showcase-head"><b>{x.title}</b><span>{x.action}</span></p>
+<ul>{x.files?.map(([src, name], i) => <li style={at(1 + i)}><img src={src} alt="" loading="lazy"><span>{name}</span></li>)}</ul></div>
+{x.cursors?.map(name => <span class="showcase-cursor" style={at(10)}><Icon name="pointer" /><b>{name}</b></span>)}
+</div>}
+{x.kind === 'page' && <>
+<div class="showcase-window"><p class="showcase-browser"><span>{x.title}</span></p><img class="showcase-shot" src={x.picture} alt="" loading="lazy">
+{x.notes?.map((n, i) => <p class="showcase-note" style={at(4 + i * 5)}><b>{n}</b></p>)}</div>
+<p class="showcase-comment" style={at(18)}><img src={x.person?.photo} alt="" loading="lazy"><span><b>{x.person?.name}</b>{x.says?.[0]}</span></p>
+</>}
+{x.kind === 'chat' && <div class="showcase-window">
 <div class="showcase-talk">
-<p class="showcase-ask" style={at(0)}>{x.ask}</p>
-{x.answer?.map((t, i) => <p style={at(2 + i)}>{t}</p>)}
-<p class="showcase-source" style={at(6)}><b>{x.source?.[0]}</b><span>{x.source?.[1]}<small>{x.source?.[2]}</small></span></p>
+<p class="showcase-ask" style={at(1)}>{x.ask}</p>
+{x.answer?.map((t, i) => <p class="showcase-type" style={at(5 + i * 4)}>{t}</p>)}
+<p class="showcase-source" style={at(14)}><b>{x.source?.[0]}</b><span>{x.source?.[1]}<small>{x.source?.[2]}</small></span></p>
 </div>
 <p class="showcase-prompt"><span>{x.prompt}</span><b><Icon name="arrow-right" /></b></p>
 </div>}
-{x.kind === 'posts' && <div class="showcase-screen">
-<p class="showcase-head"><b>{x.title}</b><span class="showcase-action">{x.action}</span></p>
-<ul>{x.posts?.map(([src, name, topic, state], i) => <li style={at(i)}><img src={src} alt="" loading="lazy"><span>{name}<small>{topic}</small></span><em class:list={[state === 'Draft' && 'is-draft']}>{state}</em></li>)}</ul>
+{x.kind === 'posts' && <div class="showcase-window">
+<p class="showcase-head"><b>{x.title}</b><span class="showcase-action" style={at(9)}>{x.action}</span></p>
+<ul class="showcase-rows">{x.rows?.map(([src, name, text, state]) => <li><img src={src} alt="" loading="lazy"><p><b>{name}</b>{text}</p>{state === 'Draft' ? <span class="showcase-state"><em style={at(11)}>Draft</em><em style={at(11)}>Live</em></span> : <span class="showcase-state"><em>{state}</em></span>}</li>)}</ul>
+{x.cursors?.map(name => <span class="showcase-cursor" style={at(3)}><Icon name="pointer" /><b>{name}</b></span>)}
 </div>}
-{x.kind === 'report' && <div class="showcase-screen">
+{x.kind === 'request' && <>
+<div class="showcase-window"><div class="showcase-form"><p class="showcase-title">{x.title}</p>
+{x.fields?.map(([name, value], i) => <p class="showcase-field">{name}<span><i class="showcase-type" style={at(2 + i * 3)}>{value}</i></span></p>)}
+<p class="showcase-send" style={at(9)}>{x.action}</p></div></div>
+<div class="showcase-window" style={at(12)}><div class="showcase-news"><p><span class="showcase-icon"><Icon name="service/chat" /></span><span><b>{x.news?.[0]}</b>{x.news?.[1]}</span></p>
+<ol>{x.path?.map((n, i) => <li style={at(15 + i * 2)}>{n}</li>)}</ol></div></div>
+</>}
+{x.kind === 'report' && <div class="showcase-window">
 <p class="showcase-head"><b>{x.title}</b><span>{x.action}</span></p>
-<div class="showcase-scores">{x.scores?.map(([name, n], i) => <p style={at(i)}><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${n} 100`} /></svg><b>{n}</b><span>{name}</span></p>)}</div>
-<ul>{x.rows?.map(([name, value], i) => <li style={at(4 + i)}><span>{name}</span><b>{value}</b></li>)}</ul>
+<div class="showcase-scores">{x.scores?.map(([name, n], i) => <p style={at(1 + i)}><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${n} 100`} style={at(2 + i * 2)} /></svg><b>{n}</b><span>{name}</span></p>)}</div>
+<ul class="showcase-lines">{x.rows?.map(([name, value], i) => <li style={at(9 + i * 2)}><span>{name}</span><b>{value}</b></li>)}</ul>
 </div>}
-{x.kind === 'folder' && <div class="showcase-screen">
-<ul class="showcase-side">{x.side?.map((n, i) => <li class:list={[i === 0 && 'is-picked']}><Icon name="service/folder" />{n}</li>)}</ul>
-<div class="showcase-files"><p class="showcase-head"><b>{x.title}</b></p>
-<ul>{x.files?.map(([src, name], i) => <li style={at(i * .5)}><img src={src} alt="" loading="lazy"><span>{name}</span></li>)}</ul></div>
-</div>}
+</div>
+{x.end && <p class="showcase-end" style={at(20)}>{x.end}</p>}
 </div>

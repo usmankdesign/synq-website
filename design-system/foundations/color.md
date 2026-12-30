@@ -87,6 +87,7 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-bg-page` | `#fff` | Page background |
 | `--color-surface-disabled` | `rgba(0,0,0,.06)` | Disabled field fill |
 | `--color-surface-glass` | `rgba(255,255,255,.15)` | Frosted controls on video and photos |
+| `--color-surface-glow` | `rgba(255,235,105,.2)` |  |
 | `--color-surface-hover-subtle` | `rgba(0,0,0,.043)` | Row hover in tables |
 | `--color-surface-inverse` | `#000` | Black sections, top bar, footer |
 | `--color-surface-inverse-raised` | `rgba(255,255,255,.1)` | Raised card on black |

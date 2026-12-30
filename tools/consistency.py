@@ -40,6 +40,7 @@ ON_PURPOSE = [
     ('titles', '"Design"', 'the same lane label in the schedule'),
     ('titles', '"Build"', 'the same lane label in the schedule'),
     ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),
+    ('siblings', 'ul.showcase-fan', 'the two pictures behind the front card of the fan stand in a white frame, like prints'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
     ('siblings', '.lg2', 'the two halves of the 80/20 figure mirror each other'),

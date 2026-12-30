@@ -483,6 +483,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-bg-page` | `var(--color-gray-1)` |
 | `--color-surface-disabled` | `var(--color-gray-a3)` |
 | `--color-surface-glass` | `var(--color-white-a3)` |
+| `--color-surface-glow` | `var(--color-yellow-a3)` |
 | `--color-surface-hover-subtle` | `var(--color-gray-a2)` |
 | `--color-surface-inverse` | `var(--color-black)` |
 | `--color-surface-inverse-raised` | `var(--color-white-a2)` |
@@ -704,6 +705,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--ring-media` | `0 0 0 1px var(--color-border-default)` |
 | `--ring-media-inverse` | `0 0 0 1px var(--color-white-a3)` |
 | `--ring-none` | `inset 0 0 0 1px transparent` |
+| `--ring-note` | `0 0 0 2px var(--color-yellow-9)` |
 | `--ring-pulse-end` | `0 0 0 8px transparent` |
 | `--ring-pulse-start` | `0 0 0 0 var(--color-yellow-a6)` |
 | `--ring-selected` | `0 0 0 2px var(--color-black)` |
@@ -853,11 +855,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--showcase-bg` | `var(--color-surface-muted)` |
-| `--showcase-gap` | `var(--space-8)` |
-| `--showcase-height` | `var(--size-320-480)` |
+| `--showcase-bg-dark` | `var(--color-surface-inverse)` |
+| `--showcase-card` | `58%` |
+| `--showcase-glow` | `radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent)` |
+| `--showcase-glow-dark` | `radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent)` |
+| `--showcase-height` | `var(--size-480)` |
+| `--showcase-inset` | `var(--space-24-40)` |
 | `--showcase-line` | `var(--color-border-default)` |
 | `--showcase-side` | `var(--size-120)` |
-| `--showcase-stagger` | `var(--duration-100)` |
+| `--showcase-stagger` | `var(--duration-200)` |
 
 ### Auto tabs
 

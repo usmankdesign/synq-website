@@ -343,6 +343,11 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 | Work and "More work" cards for Workwize and AI Penguin show real project images; AI Penguin's year reads 2024–2025 | The cards now open full case studies | Work and Compound pages, those two cards only |
 | Homepage links for the two projects read "Read the case study" and open the new pages | The case studies now exist | Homepage, those two links only |
 
+## 9.46.0 additions
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Showcase, the fan: the two pictures behind the front card stand in a white frame, the front one fills its card | They read as prints lying behind the card that carries the text | Service pages, "What you get" only |
+
 ## Consolidation candidates
 | Pattern | Where | Plan |
 |---|---|---|

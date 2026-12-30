@@ -7,13 +7,13 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | Tier | What changes | Rules per stylesheet |
 |---|---|---|
 | 1360px | Header drops the second avatar | face-wall (1), header (1) |
-| 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | agent-demo (4), home (3), section-head (2), showcase (1), value-tabs (8) |
+| 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | agent-demo (4), home (3), section-head (2), value-tabs (8) |
 | 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), offer-card (7), pricing (1), project-card (1), quote-cards (1), stat-list (1), team-list (3) |
 | 1000px | Dense rows reflow | about (1), case-study (4), compare-table (3), contact (3), face-wall (8), footer (2), header (1), home (9), plan-cards (2), point-list (1), pricing (1), result-cards (1), review-columns (2), schedule (13), team-plan (2), website-design (1) |
 | 900px | Two-column grids stack; section heads stack | art (1), composition (3), decision-table (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), step-tabs (5), team-list (3), value-tabs (3) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | agent-demo (1), art (2), collage (2), compare-table (5), home (18), intro (6), location (7), offer-card (2), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), sync-wave (3), webflow-to-astro (1) |
 | 620px | Large phone: stacked actions, smaller media | about (1), art (5), case-study (3), contact (5), face-wall (1), filter (3), footer (1), home (11), link-cards (1), offer-card (1), point-list (2), pricing (1), project-card (1), result-cards (1), review-columns (2), review-strip (1), schedule (3), services (1), team-list (3), topbar (3), website-design (1), work (3) |
-| 480px | Phone: one column everywhere, compact controls | case-study (5), check-list (1), contact (5), footer (1), home (9), offer-card (1), service (1), showcase (6), stat-list (1), tab-switch (3), work (1) |
+| 480px | Phone: one column everywhere, compact controls | case-study (5), check-list (1), contact (5), footer (1), home (9), offer-card (1), service (1), showcase (9), stat-list (1), tab-switch (3), work (1) |
 | 360px | Small phone: last tightening | agent-demo (5), contact (3), footer (6), home (5), location (1), offer-card (1), process-step (1) |
 
 ## Fluid tokens

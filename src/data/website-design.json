@@ -128,14 +128,23 @@
           "One idea in each section"
         ],
         "example": {
-          "kind": "picture",
+          "kind": "page",
+          "tone": "dark",
           "caption": "Workwize, first screen",
-          "alt": "The first screen of a Workwize page: Distribute and Install IT Assets Without Complex Logistics, a short text and a Request a Demo button",
-          "pictures": [
-            {
-              "src": "img/workwize-first-screen.webp",
-              "at": "11% 50%"
-            }
+          "alt": "The first screen of a Workwize page with three notes on it: what you do, what people gain and what to do next",
+          "title": "Workwize",
+          "picture": "img/workwize-page-hero.webp",
+          "notes": [
+            "What you do",
+            "What people gain",
+            "What to do next"
+          ],
+          "person": {
+            "photo": "img/team-sibghat.webp",
+            "name": "Sibghat"
+          },
+          "says": [
+            "Three questions, answered before anyone scrolls."
           ]
         }
       },
@@ -178,14 +187,24 @@
           "Designed for phones too"
         ],
         "example": {
-          "kind": "picture",
-          "caption": "AI Penguin, on a phone",
-          "alt": "A hand holding a phone with the AI Penguin website",
-          "pictures": [
-            {
-              "src": "img/ai-penguin-mobile.webp",
-              "at": "50% 30%"
-            }
+          "kind": "fan",
+          "tone": "dark",
+          "caption": "Our work",
+          "alt": "Three websites we designed: Workwize, AI Penguin and Aliando",
+          "cards": [
+            [
+              "img/workwize-cover.webp",
+              "Workwize"
+            ],
+            [
+              "img/aliando-cover.webp",
+              "Aliando"
+            ],
+            [
+              "img/ai-penguin-mobile.webp",
+              "AI Penguin",
+              "50% more engagement after the relaunch"
+            ]
           ]
         }
       },
@@ -203,10 +222,13 @@
         "example": {
           "kind": "posts",
           "caption": "Example, Workwize blog",
-          "alt": "A list of Workwize blog posts in the editor, each with its picture, topic and status, and a button to add a post",
+          "alt": "A marketing lead opens the list of Workwize blog posts and publishes a draft. It is live at once",
           "title": "Blog posts",
-          "action": "New post",
-          "posts": [
+          "action": "Publish",
+          "cursors": [
+            "Your marketing lead"
+          ],
+          "rows": [
             [
               "img/workwize-post-travel.webp",
               "Time for a workation? The best destinations",
@@ -246,13 +268,34 @@
           "Tracking from day one"
         ],
         "example": {
-          "kind": "picture",
-          "caption": "Workwize, pricing page",
-          "alt": "The Workwize pricing page on a phone, with one clear button for each plan",
-          "pictures": [
-            {
-              "src": "img/workwize-pricing.webp"
-            }
+          "kind": "request",
+          "tone": "dark",
+          "caption": "Example",
+          "alt": "A visitor fills in a short form and asks for a demo. The team gets the request at once, with the pages the visitor read before",
+          "title": "Book a demo",
+          "action": "Book a demo",
+          "fields": [
+            [
+              "Work email",
+              "maya@yourclient.com"
+            ],
+            [
+              "Team size",
+              "50 to 200"
+            ],
+            [
+              "What would you like to see?",
+              "The reports, please"
+            ]
+          ],
+          "news": [
+            "New demo request",
+            "Maya, 50 to 200 people"
+          ],
+          "path": [
+            "Google",
+            "Guide",
+            "Pricing"
           ]
         }
       },

@@ -34,5 +34,9 @@ export const autoTabs = (root: HTMLElement): void => {
     show(to, true);
   });
   root.addEventListener('animationend', e => { if (e.target instanceof Element && e.target.matches('[data-progress]')) show(open + 1); });
-  new IntersectionObserver(([e]) => root.classList.toggle('is-seen', Boolean(e?.isIntersecting)), { threshold: .3 }).observe(root);
+  root.classList.add('is-waiting'); // the first example starts to play when the block is first seen
+  new IntersectionObserver(([e]) => {
+    root.classList.toggle('is-seen', Boolean(e?.isIntersecting));
+    if (e?.isIntersecting) root.classList.remove('is-waiting');
+  }, { threshold: .3 }).observe(root);
 };

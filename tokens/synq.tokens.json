@@ -2095,6 +2095,17 @@
     }
    }
   },
+  "surface-glow": {
+   "$value": "{color.yellow.a3}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-yellow-a3)",
+     "name": "--color-surface-glow"
+    }
+   }
+  },
   "surface-hover-subtle": {
    "$value": "{color.gray.a2}",
    "$type": "color",
@@ -5695,6 +5706,16 @@
     }
    }
   },
+  "note": {
+   "$value": "0 0 0 2px var(--color-yellow-9)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "0 0 0 2px var(--color-yellow-9)",
+     "name": "--ring-note"
+    }
+   }
+  },
   "pulse-end": {
    "$value": "0 0 0 8px transparent",
    "$extensions": {
@@ -6919,25 +6940,65 @@
     }
    }
   },
-  "gap": {
-   "$value": "{space.8}",
-   "$type": "dimension",
+  "bg-dark": {
+   "$value": "{color.surface-inverse}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-8)",
-     "name": "--showcase-gap"
+     "css": "var(--color-surface-inverse)",
+     "name": "--showcase-bg-dark"
+    }
+   }
+  },
+  "card": {
+   "$value": "58%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "58%",
+     "name": "--showcase-card"
+    }
+   }
+  },
+  "glow": {
+   "$value": "radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "radial-gradient(70% 50% at 90% 0,var(--color-accent-faint),transparent)",
+     "name": "--showcase-glow"
+    }
+   }
+  },
+  "glow-dark": {
+   "$value": "radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "radial-gradient(80% 60% at 90% 0,var(--color-surface-glow),transparent)",
+     "name": "--showcase-glow-dark"
     }
    }
   },
   "height": {
-   "$value": "{size.320-480}",
+   "$value": "{size.480}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-320-480)",
+     "css": "var(--size-480)",
      "name": "--showcase-height"
+    }
+   }
+  },
+  "inset": {
+   "$value": "{space.24-40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-40)",
+     "name": "--showcase-inset"
     }
    }
   },
@@ -6963,12 +7024,12 @@
    }
   },
   "stagger": {
-   "$value": "{duration.100}",
+   "$value": "{duration.200}",
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--duration-100)",
+     "css": "var(--duration-200)",
      "name": "--showcase-stagger"
     }
    }

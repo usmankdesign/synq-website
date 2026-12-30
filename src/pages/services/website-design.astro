@@ -83,6 +83,12 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
+<Section id="work" labelledby="work-h">
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
+<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
+<Cluster class="website-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
+</Section>
+
 <Section tone="muted" id="how-it-works" labelledby="steps-h">
 <SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
 <StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
@@ -91,6 +97,11 @@ const ld = {
 <Section tone="muted" space="continue" id="what-you-get" labelledby="value-h">
 <SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
 <ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section id="checks" labelledby="checks-h">
+<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
+<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>
 
 <Section tone="inverse" id="compare" labelledby="compare-h">
@@ -103,10 +114,9 @@ const ld = {
 <Schedule plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </Section>
 
-<Section id="work" labelledby="work-h">
-<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
-<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
-<Cluster class="website-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
+<Section id="reviews" labelledby="reviews-h">
+<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
+<ReviewStrip />
 </Section>
 
 <Section tone="inverse" id="pricing" labelledby="pricing-h">
@@ -114,27 +124,17 @@ const ld = {
 <PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
 </Section>
 
-<Section id="checks" labelledby="checks-h">
-<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<div class="website-checks">{data.checks.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-</Section>
-
-<Section space="continue" id="reviews" labelledby="reviews-h">
-<SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
-<ReviewStrip />
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
 </Section>
 
 <Section tone="muted" id="keep-exploring" labelledby="explore-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
 <LinkCards items={data.explore.items} />
-</AsideSplit>
-</Section>
-
-<Section id="questions" labelledby="questions-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
-<AccordionList items={data.faq.items} />
 </AsideSplit>
 </Section>
 
