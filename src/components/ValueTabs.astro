@@ -3,7 +3,7 @@
 // It moves on by itself while in view and stops when someone chooses a result. See design-system/components/value-tabs.md.
 import Icon from './Icon.astro';
 import CheckMark from './CheckMark.astro';
-import ExampleWindow, { type Example } from './ExampleWindow.astro';
+import Showcase, { type Example } from './Showcase.astro';
 import '../../css/components/auto-tabs.css';
 import '../../css/components/value-tabs.css';
 interface Value { id: string; name: string; topic: string; usual: string; ours: string; points: string[]; example: Example }
@@ -19,7 +19,7 @@ const { items, label, usualLabel, oursLabel } = Astro.props;
 <div class="value-panel-ours"><p class="tag tag--sm tag--accent">{oursLabel}</p><p>{x.ours}</p></div>
 <ul>{x.points.map(p => <li><CheckMark />{p}</li>)}</ul>
 </div>
-<div class="value-panel-media"><span class="tag tag--sm" aria-hidden="true">Example</span><ExampleWindow example={x.example} /></div>
+<div class="value-panel-media"><Showcase example={x.example} /></div>
 </div>)}</div>
 <button class="auto-tabs-pause" type="button" aria-label="Pause the results" data-pause><Icon name="pause" /><Icon name="play-solid" /></button>
 </div>

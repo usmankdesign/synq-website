@@ -1,0 +1,44 @@
+---
+// Showcase: what stands on the right of a ValueTabs panel. It fills the height it is given.
+// Real work first: one picture edge to edge (picture) or three beside each other (pictures), with a caption that names the client.
+// Only what a picture can't show is drawn, as a plain product screen: chat (an AI assistant), posts (a list of articles in a CMS), report (a page test), folder (brand files).
+// It is one picture for a screen reader: `alt` says what it shows. See design-system/components/showcase.md.
+import Icon from './Icon.astro';
+import '../../css/components/showcase.css';
+interface Picture { src: string; at?: string }
+export interface Example {
+  kind: 'picture' | 'pictures' | 'chat' | 'posts' | 'report' | 'folder';
+  alt: string; caption: string; pictures?: Picture[]; layout?: 'wide' | 'tall';
+  title?: string; action?: string; ask?: string; answer?: string[]; source?: string[]; prompt?: string;
+  posts?: string[][]; scores?: [string, number][]; rows?: string[][]; side?: string[]; files?: string[][];
+}
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+---
+<div class:list={['showcase', `showcase--${x.kind}`, x.layout && `showcase--${x.layout}`]} role="img" aria-label={x.alt}>
+{x.pictures?.map(p => <figure class="showcase-picture"><img src={p.src} alt="" loading="lazy" style={p.at ? `object-position:${p.at}` : undefined}></figure>)}
+<p class="showcase-caption tag tag--sm">{x.caption}</p>
+{x.kind === 'chat' && <div class="showcase-screen">
+<div class="showcase-talk">
+<p class="showcase-ask" style={at(0)}>{x.ask}</p>
+{x.answer?.map((t, i) => <p style={at(2 + i)}>{t}</p>)}
+<p class="showcase-source" style={at(6)}><b>{x.source?.[0]}</b><span>{x.source?.[1]}<small>{x.source?.[2]}</small></span></p>
+</div>
+<p class="showcase-prompt"><span>{x.prompt}</span><b><Icon name="arrow-right" /></b></p>
+</div>}
+{x.kind === 'posts' && <div class="showcase-screen">
+<p class="showcase-head"><b>{x.title}</b><span class="showcase-action">{x.action}</span></p>
+<ul>{x.posts?.map(([src, name, topic, state], i) => <li style={at(i)}><img src={src} alt="" loading="lazy"><span>{name}<small>{topic}</small></span><em class:list={[state === 'Draft' && 'is-draft']}>{state}</em></li>)}</ul>
+</div>}
+{x.kind === 'report' && <div class="showcase-screen">
+<p class="showcase-head"><b>{x.title}</b><span>{x.action}</span></p>
+<div class="showcase-scores">{x.scores?.map(([name, n], i) => <p style={at(i)}><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${n} 100`} /></svg><b>{n}</b><span>{name}</span></p>)}</div>
+<ul>{x.rows?.map(([name, value], i) => <li style={at(4 + i)}><span>{name}</span><b>{value}</b></li>)}</ul>
+</div>}
+{x.kind === 'folder' && <div class="showcase-screen">
+<ul class="showcase-side">{x.side?.map((n, i) => <li class:list={[i === 0 && 'is-picked']}><Icon name="service/folder" />{n}</li>)}</ul>
+<div class="showcase-files"><p class="showcase-head"><b>{x.title}</b></p>
+<ul>{x.files?.map(([src, name], i) => <li style={at(i * .5)}><img src={src} alt="" loading="lazy"><span>{name}</span></li>)}</ul></div>
+</div>}
+</div>

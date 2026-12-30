@@ -1,0 +1,71 @@
+/* Showcase: the right side of a ValueTabs panel. Real client pictures stand edge to edge; the four drawn screens are plain product screens
+   in black, white and gray that run off the bottom of the panel. The parts of a drawn screen arrive one after the other when their tab opens (--i sets the order). */
+@layer components {
+.showcase{position:relative;display:grid;grid-template-columns:var(--grid-cols-1);grid-template-rows:var(--grid-cols-1);gap:var(--showcase-gap);width:100%;height:100%;min-height:var(--showcase-height);overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--showcase-bg);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);text-align:start}
+.showcase p,.showcase figure,.showcase ul{margin:0;padding:0;list-style:none}
+.showcase b{font-weight:var(--font-weight-semibold)}
+.showcase small{display:block;font-size:var(--text-caption-size);color:var(--color-text-secondary)}
+.showcase .showcase-caption{position:absolute;left:var(--space-20);z-index:1;padding:0 var(--space-12);background:var(--color-surface-raised)}
+.showcase--picture .showcase-caption,.showcase--pictures .showcase-caption{bottom:var(--space-20)}
+.showcase:not(.showcase--picture,.showcase--pictures) .showcase-caption{top:var(--space-20)}
+/* Pictures: they take the space and never set the height. */
+.showcase-picture{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--color-surface-placeholder)}
+.showcase-picture img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.showcase--pictures{grid-template-columns:var(--grid-cols-2)}
+.showcase--wide{grid-template-rows:var(--grid-split-6-5)}
+.showcase--wide .showcase-picture:first-child{grid-column:1/-1}
+.showcase--tall{grid-template-columns:var(--grid-split-6-5);grid-template-rows:var(--grid-cols-2)}
+.showcase--tall .showcase-picture:first-child{grid-row:1/-1}
+/* Drawn screens */
+.showcase-screen{position:absolute;inset:var(--space-64) var(--space-16-24) 0;display:grid;grid-template-columns:var(--grid-cols-1);align-content:start;overflow:hidden;border-radius:var(--radius-surface-sm) var(--radius-surface-sm) 0 0;background:var(--color-surface-raised);box-shadow:var(--elevation-float)}
+.showcase .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:var(--size-56);padding:0 var(--space-16-20);border-bottom:var(--border-width-thin) solid var(--showcase-line)}
+.showcase-head span{color:var(--color-text-secondary)}
+.showcase-head b{font-size:var(--text-body-size)}
+.showcase-head .showcase-action{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* An AI assistant */
+.showcase--chat .showcase-screen{grid-template-rows:minmax(0,1fr) auto;bottom:var(--space-16-24);border-radius:var(--radius-surface-sm)}
+.showcase-talk{display:grid;align-content:start;gap:var(--space-16);padding:var(--space-20);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.showcase .showcase-ask{justify-self:end;max-width:80%;margin-bottom:var(--space-8);padding:var(--space-8) var(--space-16);border-radius:var(--radius-surface-sm);background:var(--color-surface-muted)}
+.showcase-source{display:flex;align-items:center;gap:var(--space-12)}
+.showcase .showcase-source{padding:var(--space-12);border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
+.showcase-source b{flex:none;display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.showcase .showcase-prompt{display:flex;align-items:center;justify-content:space-between;margin:0 var(--space-12) var(--space-12);padding:var(--space-8) var(--space-8) var(--space-8) var(--space-16);border-radius:var(--radius-control);box-shadow:var(--ring-control);color:var(--color-text-secondary)}
+.showcase-prompt b{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.showcase-prompt svg{width:var(--size-16);height:var(--size-16);transform:rotate(-90deg)}
+/* Articles in a CMS */
+.showcase--posts li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-16-20)}
+.showcase--posts li+li,.showcase--report li+li{border-top:var(--border-width-thin) solid var(--showcase-line)}
+.showcase--posts li img{display:block;width:var(--size-96);height:auto;border-radius:var(--radius-badge)}
+.showcase--posts em{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);box-shadow:var(--ring-control);font-style:normal}
+.showcase--posts .is-draft{background:var(--color-accent-soft)}
+/* A page test */
+.showcase-scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);padding:var(--space-24) var(--space-12);text-align:center}
+.showcase-scores p{display:grid;justify-items:center;gap:var(--space-8)}
+.showcase-scores svg,.showcase-scores b{grid-area:1/1;align-self:center}
+.showcase-scores b{font-size:var(--text-lead-size);font-weight:var(--font-weight-regular)}
+.showcase-scores svg{display:block;width:var(--size-64);height:var(--size-64);fill:none;stroke:var(--showcase-line);stroke-width:4;transform:rotate(-90deg)}
+.showcase-scores circle+circle{stroke:var(--color-surface-inverse);stroke-linecap:round}
+.showcase--report ul{border-top:var(--border-width-thin) solid var(--showcase-line)}
+.showcase--report li{display:flex;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-16-20)}
+/* Brand files */
+.showcase--folder .showcase-screen{grid-template-columns:var(--showcase-side) minmax(0,1fr);align-content:stretch}
+.showcase .showcase-side{display:grid;align-content:start;gap:var(--space-2);padding:var(--space-12) var(--space-8);border-right:var(--border-width-thin) solid var(--showcase-line);background:var(--color-surface-muted)}
+.showcase-side li{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge)}
+.showcase-side .is-picked{background:var(--color-surface-placeholder)}
+.showcase-side svg{flex:none;width:var(--size-16);height:var(--size-16);color:var(--color-text-secondary)}
+.showcase-files ul{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-20) var(--space-12)}
+.showcase .showcase-files ul{padding:var(--space-16-20)}
+.showcase-files li{display:grid;justify-items:center;gap:var(--space-8);min-width:0;text-align:center}
+.showcase-files img{display:block;width:100%;height:var(--size-64);object-fit:cover;border-radius:var(--radius-4);box-shadow:var(--elevation-raised)}
+.showcase-files span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+.showcase-picture img{transform:scale(1.08);transition:transform var(--motion-entrance) var(--motion-ease)}
+.is-active .showcase-picture img{transform:none}
+.is-changed .is-active .showcase [style*="--i"]{animation:showcase-in var(--motion-slow) var(--motion-ease) backwards;animation-delay:calc((var(--i) + 1)*var(--showcase-stagger))}
+.is-changed .is-active .showcase circle+circle{animation:showcase-score var(--motion-entrance) var(--motion-ease) var(--motion-base) backwards}
+}
+@keyframes showcase-in{from{opacity:0;transform:translateY(var(--motion-distance-md))}}
+@keyframes showcase-score{from{stroke-dasharray:0 100}}
+@media (max-width:1200px){.showcase-talk{gap:var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}}
+@media (max-width:480px){.showcase-talk p:nth-child(3),.showcase--posts small{display:none}.showcase--folder .showcase-screen{grid-template-columns:var(--grid-cols-1)}.showcase .showcase-side{display:none}.showcase--posts li img{width:var(--size-64)}.showcase-scores{gap:var(--space-4)}.showcase-scores svg{width:var(--size-56);height:var(--size-56)}}
+}

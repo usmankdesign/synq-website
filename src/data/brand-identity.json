@@ -7,7 +7,7 @@
       "Brand identity ready for",
       "your next stage of growth."
     ],
-    "lede": "Brand strategy, visual identity and guidelines for startups, scale-ups and larger teams. One system that everyone in your company can use."
+    "lede": "Strategy, visual identity and guidelines that your whole company can use. A brand sprint takes two weeks, from $2,500. A full brand system takes about four."
   },
   "steps": {
     "eyebrow": "How it works",
@@ -150,80 +150,53 @@
         "id": "position",
         "name": "A clear position",
         "topic": "Strategy",
-        "usual": "The logo comes first. Everyone likes it, but nobody can say what the company stands for or why a buyer should care.",
-        "ours": "We agree on who you serve and why they choose you before anyone draws. That page then guides every word, color and picture, so your whole team tells one story.",
+        "usual": "The logo comes first. Everyone likes it, but nobody can say what the company stands for.",
+        "ours": "Before anyone draws, we agree on who you serve and why they choose you. It fits in one line, and every word, color and picture follows from it.",
         "points": [
           "Agreed with the founders",
           "Checked against competitors",
           "Short enough to remember"
         ],
         "example": {
-          "kind": "sheet",
-          "title": "Position on one page",
-          "alt": "The Aliando position on one page: the line Two Partners, One Force, for enterprise IT leaders, after a merger, with a steady and warm feeling shown in dark blue, blue, gold and orange",
-          "image": "img/aliando-team-photo.webp",
-          "label": "The line",
-          "to": "Two Partners, One Force",
-          "cells": [
-            [
-              "users",
-              "Audience",
-              "Enterprise IT leaders"
-            ],
-            [
-              "handshake",
-              "Moment",
-              "A fresh merger"
-            ],
-            [
-              "lightbulb",
-              "Idea",
-              "Two circles, one ring"
-            ],
-            [
-              "palette",
-              "Feeling",
-              "Steady and warm"
-            ]
-          ],
-          "done": "Two companies, one position"
+          "kind": "picture",
+          "caption": "Nexigence, street banner",
+          "alt": "A street banner for Nexigence with one clear line: Specializing in developing and implementing generative AI applications",
+          "pictures": [
+            {
+              "src": "img/nexigence-banner.webp",
+              "at": "26% 50%"
+            }
+          ]
         }
       },
       {
         "id": "mark",
         "name": "A mark people remember",
         "topic": "Logo",
-        "usual": "You get a nice symbol that looks good in the presentation, then blurs in a browser tab and gets lost on dark colors.",
-        "ours": "You get a logo with one clear idea behind it. We test it large, small, light and dark, on a phone and as an app icon, so it stays clear in every place where people see it.",
+        "usual": "A symbol that looks good in the presentation, then blurs in a browser tab.",
+        "ours": "A logo with one clear idea, tested large and small, light and dark.",
         "points": [
           "Wordmark, symbol and app icon",
           "Clear at small sizes",
           "Works on any background"
         ],
         "example": {
-          "kind": "mark",
-          "title": "Aliando logo",
-          "alt": "The Aliando symbol with its construction lines, its app icon, the symbol on four colors and the logo at three sizes",
-          "images": [
+          "kind": "pictures",
+          "caption": "Aliando, logo",
+          "alt": "The Aliando logo with its construction lines, on business cards and as a symbol in four colors",
+          "pictures": [
             {
-              "src": "img/aliando-logo-construction.webp",
-              "label": "Construction",
-              "w": 0
+              "src": "img/aliando-logo-construction.webp"
             },
             {
-              "src": "img/aliando-app-icon.webp",
-              "label": "",
-              "w": 0
+              "src": "img/aliando-business-cards.webp",
+              "at": "50% 60%"
             },
             {
-              "src": "img/aliando-symbol-colors.webp",
-              "label": "",
-              "w": 0
+              "src": "img/aliando-symbol-colors.webp"
             }
           ],
-          "logo": "img/logos/aliando.svg",
-          "label": "Three sizes",
-          "done": "Clear at every size"
+          "layout": "wide"
         }
       },
       {
@@ -231,164 +204,144 @@
         "name": "One look everywhere",
         "topic": "Visual identity",
         "usual": "Every new page, post and slide starts from zero. Soon your website, deck and ads look like three different companies.",
-        "ours": "Color, type, icons and pictures are designed together as one family. People recognize you before they read your name, on your website, in a feed or at an event.",
+        "ours": "Color, type, icons and pictures are designed as one family, so people recognize you before they read your name.",
         "points": [
           "Color and type",
           "Icons and pictures",
           "Layouts to start from"
         ],
         "example": {
-          "kind": "gallery",
-          "title": "AI Penguin identity",
-          "alt": "Five parts of the AI Penguin identity: color palette, typeface, labels, app and social post",
-          "images": [
+          "kind": "pictures",
+          "caption": "AI Penguin, one identity",
+          "alt": "The AI Penguin identity on a bus stop, a social post and a bottle",
+          "pictures": [
             {
-              "src": "img/ai-penguin-palette.webp",
-              "label": "Color",
-              "w": 4
+              "src": "img/ai-penguin-bus-stop.webp"
             },
             {
-              "src": "img/ai-penguin-type.webp",
-              "label": "Type",
-              "w": 2
+              "src": "img/ai-penguin-social.webp"
             },
             {
-              "src": "img/ai-penguin-labels.webp",
-              "label": "Labels",
-              "w": 2
-            },
-            {
-              "src": "img/ai-penguin-app.webp",
-              "label": "App",
-              "w": 2
-            },
-            {
-              "src": "img/ai-penguin-social.webp",
-              "label": "Social",
-              "w": 2
+              "src": "img/ai-penguin-bottle.webp",
+              "at": "50% 35%"
             }
           ],
-          "done": "One family"
+          "layout": "tall"
         }
       },
       {
         "id": "rules",
         "name": "Rules your team follows",
         "topic": "Guidelines",
-        "usual": "A long PDF arrives at the end and is filed away. A week later, people are guessing again about the logo and the colors.",
-        "ours": "You get a short guide built around real examples. Anyone on your team, or a partner in another country, can open it and make something that fits on the first try.",
+        "usual": "A long PDF arrives at the end and is filed away.",
+        "ours": "A short guide built around real examples. Anyone on your team, or a partner in another country, can open it and make something that fits on the first try.",
         "points": [
           "Clear dos and don'ts",
-          "Examples from real use",
           "Easy to share with partners"
         ],
         "example": {
-          "kind": "guide",
-          "title": "Workwize guidelines",
-          "alt": "The Workwize brand guidelines with a list of chapters, pages from the guide, and a right and a wrong way to use the logo",
-          "nav": [
-            "Logo",
-            "Color",
-            "Type",
-            "Patterns",
-            "In use"
-          ],
-          "image": "img/workwize-guidelines.webp",
-          "logo": "img/logos/workwize.svg",
-          "done": "Ready to share"
+          "kind": "picture",
+          "caption": "Nexigence, brand guidelines",
+          "alt": "Pages from the Nexigence brand guidelines: contents, patterns, color combinations and an ad",
+          "pictures": [
+            {
+              "src": "img/nexigence-guidelines.webp",
+              "at": "40% 50%"
+            }
+          ]
         }
       },
       {
         "id": "ready",
         "name": "Ready for real use",
         "topic": "Website, product, social",
-        "usual": "The new logo is finished, but the website, the product and the sales deck still look old, so the launch has to wait.",
-        "ours": "We design the brand on the things you are about to launch: your website, your product, your ads and your events. Your team can start using all of it on day one.",
+        "usual": "The new logo is finished, but the website, the product and the sales deck still look old. The launch has to wait.",
+        "ours": "We design the brand on the things you are about to launch, so your team can use all of it on day one.",
         "points": [
           "Website and product",
           "Sales and social",
           "Events and print"
         ],
         "example": {
-          "kind": "gallery",
-          "title": "Workwize in use",
-          "alt": "The Workwize brand on a laptop, a business card, a T-shirt, a street poster and an ad",
-          "images": [
+          "kind": "pictures",
+          "caption": "Workwize, in use",
+          "alt": "The Workwize brand on a laptop, a street poster and a business card",
+          "pictures": [
             {
               "src": "img/workwize-laptop.webp",
-              "label": "Website",
-              "w": 4
+              "at": "70% 50%"
             },
             {
-              "src": "img/workwize-business-card.webp",
-              "label": "Cards",
-              "w": 2
-            },
-            {
-              "src": "img/workwize-t-shirt.webp",
-              "label": "Events",
-              "w": 2
+              "src": "img/workwize-business-card.webp"
             },
             {
               "src": "img/workwize-street-poster.webp",
-              "label": "Street",
-              "w": 2
-            },
-            {
-              "src": "img/workwize-product-story.webp",
-              "label": "Ads",
-              "w": 2
+              "at": "50% 25%"
             }
           ],
-          "done": "Ready on day one"
+          "layout": "wide"
         }
       },
       {
         "id": "files",
         "name": "Files that are yours",
         "topic": "Ownership",
-        "usual": "Months later you need the logo in another format. You ask for the files, and get a flat picture or another invoice.",
-        "ours": "Every source file is handed over in clear order, with the rights to use it. Your team, or any agency that comes after us, can open the files and carry on right away.",
+        "usual": "Months later you need the logo in another format, and get a flat picture or another invoice.",
+        "ours": "Every source file is yours, in clear order, with the rights to use it. Any team can carry on from there.",
         "points": [
           "Editable Figma files",
-          "Exports for web and print",
-          "No fee to use them later"
+          "Exports for web and print"
         ],
         "example": {
-          "kind": "files",
-          "title": "Brand files",
-          "alt": "A folder of brand files with logo, colors, type, templates and guidelines, each with its file formats",
+          "kind": "folder",
+          "caption": "Example, Aliando files",
+          "alt": "A folder of Aliando brand files: logo, app icon, symbols, colors, type, pattern, guidelines, social templates and business cards",
+          "title": "Aliando brand",
+          "side": [
+            "Brand",
+            "Logo",
+            "Web",
+            "Social",
+            "Print"
+          ],
           "files": [
             [
+              "img/aliando-logo.webp",
+              "Logo.svg"
+            ],
+            [
+              "img/aliando-app-icon.webp",
+              "App icon.png"
+            ],
+            [
               "img/aliando-symbol-colors.webp",
-              "Logo",
-              "SVG",
-              "PNG"
+              "Symbols.svg"
             ],
             [
               "img/aliando-palette.webp",
-              "Colors",
-              "Figma",
-              "CSS"
+              "Colors.fig"
             ],
             [
               "img/aliando-type.webp",
-              "Type",
-              "Figma"
+              "Type.fig"
             ],
             [
-              "img/aliando-social.webp",
-              "Templates",
-              "Figma"
+              "img/aliando-pattern.webp",
+              "Pattern.svg"
             ],
             [
               "img/aliando-guidelines.webp",
-              "Guidelines",
-              "PDF",
-              "Link"
+              "Guide.pdf"
+            ],
+            [
+              "img/aliando-social.webp",
+              "Social.fig"
+            ],
+            [
+              "img/aliando-business-cards.webp",
+              "Cards.pdf"
             ]
-          ],
-          "done": "All yours"
+          ]
         }
       }
     ]

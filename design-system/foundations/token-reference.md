@@ -617,12 +617,16 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |
 | `--grid-columns` | `12` |
 | `--grid-split-2-1` | `minmax(0,2fr) minmax(0,1fr)` |
+| `--grid-split-2-3` | `minmax(0,2fr) minmax(0,3fr)` |
+| `--grid-split-3-2` | `minmax(0,3fr) minmax(0,2fr)` |
 | `--grid-split-3-8` | `minmax(0,3fr) minmax(0,8fr)` |
 | `--grid-split-4-7` | `minmax(0,4fr) minmax(0,7fr)` |
 | `--grid-split-5-6` | `minmax(0,5fr) minmax(0,6fr)` |
+| `--grid-split-5-7` | `minmax(0,5fr) minmax(0,7fr)` |
 | `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
 | `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
+| `--grid-split-3-2-1` | `minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 | `--layout-gutter` | `clamp(20px,12.0000px + 2.5000vw,48px)` |
 | `--layout-max-width` | `1560px` |
@@ -844,20 +848,60 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-yellow` | `var(--color-accent-soft)` |
 | `--agent-yellow-label` | `var(--color-accent-faint)` |
 
+### Showcase
+
+| Token | Value |
+|---|---|
+| `--showcase-bg` | `var(--color-surface-muted)` |
+| `--showcase-gap` | `var(--space-8)` |
+| `--showcase-height` | `var(--size-320-480)` |
+| `--showcase-line` | `var(--color-border-default)` |
+| `--showcase-side` | `var(--size-120)` |
+| `--showcase-stagger` | `var(--duration-100)` |
+
+### Auto tabs
+
+| Token | Value |
+|---|---|
+| `--auto-tabs-hold` | `var(--motion-loop-drift)` |
+
+### Value tabs
+
+| Token | Value |
+|---|---|
+| `--value-tabs-active-bg` | `var(--color-surface-muted)` |
+| `--value-tabs-blur` | `blur(var(--space-4))` |
+| `--value-tabs-columns` | `minmax(0,3fr) minmax(0,4fr) minmax(0,5fr)` |
+| `--value-tabs-inset` | `var(--space-16-24)` |
+| `--value-tabs-line` | `var(--color-border-default)` |
+| `--value-tabs-panel-columns` | `minmax(0,4fr) minmax(0,5fr)` |
+| `--value-tabs-shift` | `var(--motion-distance-lg)` |
+
+### Compare table
+
+| Token | Value |
+|---|---|
+| `--compare-table-cell-padding` | `var(--space-16-20) var(--space-16-24)` |
+| `--compare-table-label-width` | `var(--size-160-200)` |
+| `--compare-table-label-width-compact` | `var(--size-120)` |
+| `--compare-table-line` | `var(--color-border-inverse-default)` |
+| `--compare-table-own-bg` | `var(--color-surface-inverse-raised)` |
+| `--compare-table-width` | `var(--size-880)` |
+
 ### Step tabs
 
 | Token | Value |
 |---|---|
 | `--step-tabs-bg` | `var(--color-surface-raised)` |
-| `--step-tabs-gap` | `var(--space-32)` |
-| `--step-tabs-inset` | `var(--space-16)` |
+| `--step-tabs-gap` | `var(--space-48-80)` |
+| `--step-tabs-inset` | `var(--space-24-40)` |
 | `--step-tabs-line` | `var(--color-border-default)` |
 | `--step-tabs-line-active` | `var(--color-border-strong)` |
 | `--step-tabs-line-offset` | `calc(.5*var(--size-40) + var(--space-8))` |
 | `--step-tabs-name-size` | `var(--text-heading-4-size)` |
 | `--step-tabs-radius` | `var(--radius-surface)` |
 | `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-8))` |
-| `--step-tabs-top` | `var(--space-32)` |
+| `--step-tabs-top` | `var(--space-32-48)` |
 
 ### Keep list
 

@@ -34,12 +34,16 @@ Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split o
 | `--grid-cols-3` | `repeat(3,minmax(0,1fr))` |
 | `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |
 | `--grid-split-2-1` | `minmax(0,2fr) minmax(0,1fr)` |
+| `--grid-split-2-3` | `minmax(0,2fr) minmax(0,3fr)` |
+| `--grid-split-3-2` | `minmax(0,3fr) minmax(0,2fr)` |
 | `--grid-split-3-8` | `minmax(0,3fr) minmax(0,8fr)` |
 | `--grid-split-4-7` | `minmax(0,4fr) minmax(0,7fr)` |
 | `--grid-split-5-6` | `minmax(0,5fr) minmax(0,6fr)` |
+| `--grid-split-5-7` | `minmax(0,5fr) minmax(0,7fr)` |
 | `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
 | `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
+| `--grid-split-3-2-1` | `minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 
 Grids stack to one column at the 900 tier (see [responsive.md](responsive.md)).

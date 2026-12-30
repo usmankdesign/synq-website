@@ -7,7 +7,7 @@
       "Website design for",
       "complex tech products."
     ],
-    "lede": "We design and build websites that get a complex product understood, trusted and bought, for AI and tech teams from seed stage to scale-up."
+    "lede": "We design and build websites that get a complex product understood, trusted and bought. Live in four to six weeks, from $4,500."
   },
   "steps": {
     "eyebrow": "How it works",
@@ -120,7 +120,7 @@
         "id": "message",
         "name": "Understood in seconds",
         "topic": "Message",
-        "usual": "The first line could belong to any company. Visitors try to guess what you do and leave, even when they need your product.",
+        "usual": "The first line could belong to any company, so visitors guess what you do and leave.",
         "ours": "Your first screen says what you do, who it is for and what to do next. We write the words before we design the page, so every picture supports the message.",
         "points": [
           "Words before visuals",
@@ -128,18 +128,14 @@
           "One idea in each section"
         ],
         "example": {
-          "kind": "homepage",
-          "title": "First screen of a homepage",
-          "alt": "A homepage with a vague first line crossed out and a clear one in its place, a short text, a button and a picture, with notes on what it does, who it is for and the next step",
-          "from": "Smarter solutions for modern teams",
-          "to": "Send every new hire a laptop before day one",
-          "text": "For IT teams that hire in many countries.",
-          "button": "Book a demo",
-          "image": "img/workwize-new-hire.webp",
-          "tags": [
-            "What it does",
-            "Who it is for",
-            "What to do next"
+          "kind": "picture",
+          "caption": "Workwize, first screen",
+          "alt": "The first screen of a Workwize page: Distribute and Install IT Assets Without Complex Logistics, a short text and a Request a Demo button",
+          "pictures": [
+            {
+              "src": "img/workwize-deployment-page.webp",
+              "at": "11% 50%"
+            }
           ]
         }
       },
@@ -147,72 +143,50 @@
         "id": "found",
         "name": "Found by Google and AI",
         "topic": "Search",
-        "usual": "The site looks good, but Google and AI assistants can't tell what it is about, so buyers find another company instead.",
-        "ours": "Every page answers one real question your buyers ask, in a form that Google and AI tools can read. Old addresses are redirected, so you keep the visits you have.",
+        "usual": "The site looks good, but Google and AI assistants can't tell what it is about.",
+        "ours": "Every page answers one real question your buyers ask, in a form that Google and AI tools can read.",
         "points": [
           "Titles and structured data",
-          "Old addresses redirected",
-          "Answers written out in full"
+          "Old addresses redirected"
         ],
         "example": {
-          "kind": "answer",
-          "title": "AI assistant",
-          "alt": "A question to an AI assistant about getting laptops to new hires, an answer in three steps, and a page of your website as its first source",
-          "question": "How do remote teams get laptops to new hires?",
-          "answer": "Most use one tool that does it in three steps:",
-          "steps": [
-            "Order from a local supplier",
-            "Set up and ship before day one",
-            "Collect it when someone leaves"
+          "kind": "chat",
+          "caption": "Example",
+          "alt": "A buyer asks an AI assistant how remote teams get laptops to new hires. The answer names your company's guide as its source",
+          "ask": "How do remote teams get laptops to new hires on time?",
+          "answer": [
+            "Most teams stop shipping from one office. They order from a supplier in the new hire's country and set the laptop up remotely.",
+            "Start about two weeks before the first day, so customs and delivery don't delay it."
           ],
-          "source": "yourcompany.com",
-          "text": "How to send laptops to new hires",
-          "label": "Source 1",
-          "tags": [
-            "Clear headings",
-            "Structured data",
-            "Short answers"
-          ]
+          "source": [
+            "Y",
+            "Laptops for new hires, a guide",
+            "yourcompany.com"
+          ],
+          "prompt": "Ask anything"
         }
       },
       {
         "id": "level",
         "name": "Looks like you today",
         "topic": "Design",
-        "usual": "The company has grown and moved on, but the website still looks like the first version, so buyers think you are small.",
-        "ours": "Your site gets a look of its own, with pictures that explain the product at a glance. Phones get their own full design, not a desktop page that has been shrunk.",
+        "usual": "The company has moved on, but the website still looks like the first version.",
+        "ours": "A look of its own, with pictures that explain the product at a glance. Phones get their own full design.",
         "points": [
           "No templates",
           "Product pictures and motion",
           "Designed for phones too"
         ],
         "example": {
-          "kind": "gallery",
-          "title": "AI Penguin website",
-          "alt": "The AI Penguin website: homepage on a laptop, phone version, more pages and styles",
-          "images": [
-            {
-              "src": "img/ai-penguin-homepage.webp",
-              "label": "Homepage",
-              "w": 4
-            },
+          "kind": "picture",
+          "caption": "AI Penguin, on a phone",
+          "alt": "A hand holding a phone with the AI Penguin website",
+          "pictures": [
             {
               "src": "img/ai-penguin-mobile.webp",
-              "label": "Phone",
-              "w": 2
-            },
-            {
-              "src": "img/ai-penguin-pages.webp",
-              "label": "Pages",
-              "w": 3
-            },
-            {
-              "src": "img/ai-penguin-web-styles.webp",
-              "label": "Styles",
-              "w": 3
+              "at": "50% 30%"
             }
-          ],
-          "done": "Designed and built"
+          ]
         }
       },
       {
@@ -227,53 +201,59 @@
           "Walkthrough and written notes"
         ],
         "example": {
-          "kind": "editor",
-          "title": "Page editor",
-          "alt": "A page editor with a list of sections. Someone changes the headline, sees it on the page and publishes it",
-          "nav": [
-            "Hero",
-            "Product",
-            "Reviews",
-            "Pricing",
-            "Contact"
-          ],
-          "label": "Headline",
-          "from": "Built for remote teams",
-          "to": "Built for teams in every country",
-          "button": "Publish",
-          "image": "img/workwize-team-at-work.webp",
-          "done": "Live, no developer"
+          "kind": "posts",
+          "caption": "Example, Workwize blog",
+          "alt": "A list of Workwize blog posts in the editor, each with its picture, topic and status, and a button to add a post",
+          "title": "Blog posts",
+          "action": "New post",
+          "posts": [
+            [
+              "img/workwize-post-travel.webp",
+              "Time for a workation? The best destinations",
+              "Equipment retrieval",
+              "Draft"
+            ],
+            [
+              "img/workwize-post-team.webp",
+              "6 reasons why remote working will benefit your company",
+              "Asset management",
+              "Live"
+            ],
+            [
+              "img/workwize-post-process.webp",
+              "Employee offboarding: 6 best practices",
+              "Onboarding",
+              "Live"
+            ],
+            [
+              "img/workwize-post-laptop.webp",
+              "Hardware procurement: avoid these 4 things",
+              "Procurement",
+              "Live"
+            ]
+          ]
         }
       },
       {
         "id": "calls",
         "name": "Visits become calls",
         "topic": "Conversion",
-        "usual": "People read, look around and leave, and nobody knows why. The form is long and nothing on the page is measured.",
-        "ours": "Each page leads to one clear next step, with a short form that also works well on a phone. You can see how many people take that step, and where the others stop.",
+        "usual": "People read, look around and leave, and nobody knows why.",
+        "ours": "Each page leads to one clear next step that also works well on a phone. You can see how many people take it, and where the others stop.",
         "points": [
           "One main action a page",
           "Short forms that work",
           "Tracking from day one"
         ],
         "example": {
-          "kind": "booking",
-          "title": "Book a demo",
-          "alt": "A demo booking page where a visitor picks a day and a time, above a chart with the steps from visit to booked call",
-          "text": "Product demo",
-          "label": "30 minutes, video call",
-          "tags": [
-            "10:00",
-            "11:30",
-            "14:00",
-            "15:30"
-          ],
-          "steps": [
-            "Visit",
-            "Demo page",
-            "Booked"
-          ],
-          "done": "Demo booked"
+          "kind": "picture",
+          "caption": "Workwize, pricing page",
+          "alt": "The Workwize pricing page on a phone, with one clear button for each plan",
+          "pictures": [
+            {
+              "src": "img/workwize-pricing.webp"
+            }
+          ]
         }
       },
       {
@@ -281,61 +261,53 @@
         "name": "Fast and easy to use",
         "topic": "Speed and access",
         "usual": "Heavy pictures and scripts slow the site down, and people who use a keyboard or a screen reader can't get through.",
-        "ours": "We test speed, phones, keyboard use, contrast and forms before the site goes live. You get the results in writing, and we fix every failed check before the launch.",
+        "ours": "We test speed, phones, keyboard use and contrast before the site goes live, and fix what fails.",
         "points": [
           "Pictures sized for each screen",
-          "WCAG 2.2 checked",
-          "Every screen size"
+          "WCAG 2.2 checked"
         ],
         "example": {
-          "kind": "checks",
-          "title": "Launch checks",
-          "alt": "A website on a laptop, a tablet and a phone, above five launch checks that all passed: page speed, screens, keyboard use, contrast and forms",
-          "images": [
-            {
-              "src": "img/workwize-laptop.webp",
-              "label": "Desktop",
-              "w": 0
-            },
-            {
-              "src": "img/workwize-tablet.webp",
-              "label": "Tablet",
-              "w": 0
-            },
-            {
-              "src": "img/workwize-pricing.webp",
-              "label": "Phone",
-              "w": 0
-            }
-          ],
-          "cells": [
+          "kind": "report",
+          "caption": "Example",
+          "alt": "A page test with high scores for speed, access, good practice and search, and short loading times",
+          "title": "yourcompany.com",
+          "action": "Mobile",
+          "scores": [
             [
-              "gauge",
-              "Page speed",
-              "Main picture in 2.5 s"
+              "Speed",
+              98
             ],
             [
-              "devices",
-              "Every screen",
-              "280 to 1920 px"
+              "Access",
+              100
             ],
             [
-              "accessibility",
-              "Keyboard use",
-              "Every link and button"
+              "Quality",
+              100
             ],
             [
-              "eye",
-              "Contrast",
-              "4.5 to 1 or more"
-            ],
-            [
-              "chart-line",
-              "Forms",
-              "Sent and counted"
+              "Search",
+              100
             ]
           ],
-          "done": "Ready to go live"
+          "rows": [
+            [
+              "Main content shows",
+              "1.4 s"
+            ],
+            [
+              "Answers a tap",
+              "80 ms"
+            ],
+            [
+              "Layout shift",
+              "0.01"
+            ],
+            [
+              "Page weight",
+              "420 KB"
+            ]
+          ]
         }
       }
     ]

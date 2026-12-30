@@ -7,6 +7,7 @@ export const autoTabs = (root: HTMLElement): void => {
   let open = 0;
   const show = (to: number, focus = false): void => {
     open = (to + tabs.length) % tabs.length;
+    root.classList.add('is-changed'); // the first panel stands still; from here on panels arrive with their animation
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === open));
       tab.tabIndex = i === open ? 0 : -1;
