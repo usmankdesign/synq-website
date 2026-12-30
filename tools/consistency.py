@@ -198,7 +198,7 @@ if __name__ == '__main__':
         for rows, n in pool.map(measure, [(base, w, names) for w in WIDTHS]):
             seen += n
             for page, w, kind, where, what in rows:
-                why = next((r for k, t, r in ON_PURPOSE if k == kind and t in where), None)
+                why = next((r for k, t, r in ON_PURPOSE if k == kind and (t in where or t in what)), None)
                 if why: purpose.add((kind, where.split(' > ')[0], why)); continue
                 bad.setdefault((kind, where, page), []).append((w, what))
     for (kind, where, page), rows in sorted(bad.items()):

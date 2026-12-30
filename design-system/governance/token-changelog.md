@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.46.0
+**Added, semantic:** `--color-surface-glow`, `--ring-note`, `--grid-split-2-3`, `--grid-split-3-2`, `--grid-split-5-7`, `--grid-split-3-2-1`. **Added, component:** `--visual-*` (7), `--auto-tabs-hold`, `--value-tabs-*` (7), `--compare-table-*` (6). **Changed, component:** `--step-tabs-gap`, `--step-tabs-inset`, `--step-tabs-top` (more room). **Removed, component:** `--keep-list-*` (8), `--decision-table-*` (8).
+
 ## 9.45.0
 - Added `--stat-list-strip-bg`, `--stat-list-strip-padding`, `--stat-list-strip-value-size`: the framed strip of facts.
 - Added `--page-header-facts-gap`: from the introduction of a page header to its facts.

@@ -149,13 +149,32 @@ const synq = () => ({
           text.set(f, t);
         }
       }
+      // 5. a token that only one part's own sheet reads moves from the shared sheet into that sheet, so the other pages don't download it.
+      //    Tokens declared twice (they change with the screen) and tokens the shared sheet, a page or a script reads stay where they are.
+      const shared = sheets.find(f => basename(f).startsWith('Page.'));
+      let moved = 0;
+      if (shared) {
+        const sheet = text.get(shared), start = sheet.indexOf(':root{') + 6, end = sheet.indexOf('}', start);
+        const own = new Map(sheet.slice(start, end).split(';').filter(d => d.startsWith('--')).map(d => [d.slice(0, d.indexOf(':')), d]));
+        const names = t => [...t.matchAll(/--[\w-]+(?![\w-]|\s*:)/g)].map(m => m[0]).filter(n => own.has(n));
+        const reach = from => { const all = new Set(from); for (const n of all) for (const m of names(own.get(n))) all.add(m); return all; };
+        const elsewhere = sheet.slice(0, start) + sheet.slice(end);
+        const stay = reach([...names(elsewhere), ...[...text].filter(([f]) => !f.endsWith('.css')).flatMap(([, t]) => names(t)),
+          ...[...own.keys()].filter(n => [elsewhere, ...sheets.filter(f => f !== shared).map(f => text.get(f))].some(t => t.includes(`${n}:`)))]);
+        for (const f of sheets) {
+          if (f === shared) continue;
+          const extra = [...reach(names(text.get(f)))].filter(n => !stay.has(n));
+          if (extra.length) text.set(f, `${text.get(f)}:root{${extra.map(n => own.get(n)).join(';')}}`);
+        }
+        text.set(shared, sheet.slice(0, start) + sheet.slice(start, end).split(';').filter(d => !d.startsWith('--') || stay.has(d.slice(0, d.indexOf(':'))) || !++moved).join(';') + sheet.slice(end));
+      }
       // browsers keep /assets for a year, so a sheet is named by what is left in it
       for (const f of sheets) {
         const old = basename(f), name = old.replace(/\.[\w-]+\.css$/, `.${createHash('sha1').update(text.get(f)).digest('hex').slice(0, 8)}.css`);
         rmSync(f); writeFileSync(join(dirname(f), name), text.get(f));
         for (const [p, t] of text) if (p !== f && t.includes(old)) { text.set(p, t.replaceAll(old, name)); if (!p.endsWith('.css')) writeFileSync(p, text.get(p)); }
       }
-      logger.info(`tokens: ${dropped} unused ones left out of the built CSS`);
+      logger.info(`tokens: ${dropped} unused ones left out of the built CSS, ${moved} moved to the only parts that read them`);
       logger.info(`photos: ${enriched} tags, ${variants.size} sources; sitemap: ${urls.length} URLs; target: ${ARTIFACT ? 'artifact' : 'production'}`);
     },
   },

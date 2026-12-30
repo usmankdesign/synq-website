@@ -1,5 +1,5 @@
 # Step tabs
-The steps of a project as tabs on one line. The open step shows a picture, what happens and what the client keeps.
+The steps of a project as tabs on one line. The open step says what happens and what the client keeps on the left, and shows a real picture on the right. One white card with a light border, on a Mist section.
 
 **Markup** `<StepTabs steps={[{ id, when, name, icon, text, keep, note, image, link }]} label="Steps of a brand project" keep="What you keep" />`. Data in the page's JSON file.
 
@@ -9,7 +9,9 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 **Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
 
-**Size** all steps share one height on wide screens. Below 900px the picture stands above the text and only the open step takes space; on phones the tabs move sideways.
+**Writing** two or three lines for each step at desktop, and four things to keep, in two columns.
+
+**Size** all steps share one height on wide screens, and every picture is as tall as the text of the tallest step. Below 900px the picture stands under the text and only the open step takes space; on phones the tabs move sideways.
 
 **Pictures** real client work with a caption that names the client.
 

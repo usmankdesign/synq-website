@@ -6,6 +6,7 @@ image is the largest in the first screen (the likely LCP element). Output: src/d
 (for the homepage's cropped images (case cards, stories, services, How it works) it records the width before the crop, so they stay sharp),
 read by the build (astro.config.mjs). Re-run after a layout change:  npm run build && python3 tools/image_plan.py
 """
+from concurrent.futures import ProcessPoolExecutor
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serve import url, local_only
@@ -16,12 +17,12 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'webflow-to-astro', 'services/website-design', 'services/brand-identity', 'reviews', 'pricing', 'process', 'about', 'privacy', 'terms']
 WIDTHS = [320, 390, 768, 1024, 1440, 1920]
 JS = """() => (document.querySelectorAll('.reel figure[hidden], .collage img[hidden], .location-shots[hidden]').forEach(f => { f.hidden = false; }), [...document.querySelectorAll('img')].filter(i => /(^|\\/)img\\/[^"]+\\.webp$/.test(i.getAttribute('src') || ''))
-  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), small: Boolean(i.closest('[data-count], .collage-tile') && r.width < innerWidth * .6), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.case .media, .hcm, .sty .md, .col, .collage, .location-photo') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
+  .map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src').replace(/^[/]/, ''), small: Boolean(i.closest('[data-count], .collage-tile') && r.width < innerWidth * .6), w: Math.round(getComputedStyle(i).objectFit === 'cover' && i.closest('.visual, .case .media, .hcm, .sty .md, .col, .collage, .location-photo') ? Math.max(r.width, r.height * (+i.getAttribute('width') || 0) / (+i.getAttribute('height') || 1)) : r.width), top: Math.round(r.top + scrollY), area: i.closest('.reel figure:not(.is-active)') ? 0 : r.width * r.height }; }))"""
 
 plan = {}
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    for page in PAGES:
+def measure(page):
+    with sync_playwright() as p:
+        b = p.chromium.launch()
         rows = None
         for w in WIDTHS:
             ctx = b.new_context(viewport={'width': w, 'height': 900}); ctx.route('**/*', local_only)
@@ -38,8 +39,13 @@ with sync_playwright() as p:
         for k, row in enumerate(rows):
             row['priority'] = k == lcp and row['area'] > 0
             del row['area']
-        plan[page] = rows
-    b.close()
-out = os.path.join(ROOT, 'src/data/image-plan.json')
-json.dump(plan, open(out, 'w'), indent=1)
-print(f'{out}: ' + ', '.join(f'{k} {len(v)}' for k, v in plan.items()))
+        b.close()
+    return page, rows
+
+
+if __name__ == '__main__':
+    with ProcessPoolExecutor(4) as pool:  # one browser per page, four at a time
+        plan = dict(pool.map(measure, PAGES))
+    out = os.path.join(ROOT, 'src/data/image-plan.json')
+    json.dump(plan, open(out, 'w'), indent=1)
+    print(f'{out}: ' + ', '.join(f'{k} {len(v)}' for k, v in plan.items()))

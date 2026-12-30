@@ -1,5 +1,6 @@
 ---
 // Brand identity: the service page. All copy is in src/data/brand-identity.json.
+import type { ComponentProps } from 'astro/types';
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -9,13 +10,12 @@ import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
 import Cluster from '../../components/Cluster.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
-import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
 import TextLink from '../../components/TextLink.astro';
-import IconTile from '../../components/IconTile.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import StepTabs from '../../components/StepTabs.astro';
-import DecisionTable from '../../components/DecisionTable.astro';
+import ValueTabs from '../../components/ValueTabs.astro';
+import CompareTable from '../../components/CompareTable.astro';
 import ResultCards from '../../components/ResultCards.astro';
 import PlanCards from '../../components/PlanCards.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -28,6 +28,7 @@ import data from '../../data/brand-identity.json';
 import projects from '../../data/projects.json';
 import '../../../css/pages/brand-identity.css';
 
+type Values = ComponentProps<typeof ValueTabs>['items'];
 const work = data.work.projects.map(w => ({ ...projects.find(p => p.name === w.name)!, image: w.image }));
 const URL = 'https://synq.design/services/brand-identity';
 const ld = {
@@ -72,33 +73,30 @@ const ld = {
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="bi-h" lines={data.hero.title} />
 <p class="page-header-lede brand-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#weeks">See how it works</Button></Cluster>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#how-it-works">See how it works</Button></Cluster>
 </PageHeader>
 
 <div class="container"><TrustStrip /></div>
 
-<Section tone="muted" id="weeks" labelledby="weeks-h">
-<SectionHead eyebrow={data.weeks.eyebrow} title={data.weeks.title} titleGrey={data.weeks.titleGrey} lede={data.weeks.lede} id="weeks-h" layout="center" />
-<StepTabs steps={data.weeks.steps} label={data.weeks.label} keep={data.weeks.keep} />
-</Section>
-
-<Section id="inside" labelledby="inside-h">
-<SectionHead eyebrow={data.case.eyebrow} title={data.case.title} titleGrey={data.case.titleGrey} lede={data.case.lede} id="inside-h" layout="split" />
-<div class="brand-start">{data.case.start.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-<div class="brand-gallery">{data.case.gallery.map(g => <figure><img src={g.src} alt={g.alt} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}</div>
-<DecisionTable rows={data.case.rows} heads={data.case.heads as [string, string, string]} label="Decisions behind the Aliando brand" />
-<Cluster class="brand-more"><TextLink href={data.case.link.href}>{data.case.link.label}</TextLink></Cluster>
-</Section>
-
-<Section space="continue" id="work" labelledby="work-h">
+<Section id="work" labelledby="work-h">
 <SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
 <ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
 <Cluster class="brand-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
 </Section>
 
-<Section tone="inverse" id="sprints" labelledby="sprints-h">
-<SectionHead eyebrow={data.sprints.eyebrow} title={data.sprints.title} titleGrey={data.sprints.titleGrey} lede={data.sprints.lede} id="sprints-h" layout="split" inverse />
-<PlanCards plans={data.sprints.plans} listLabel={data.sprints.listLabel} />
+<Section tone="muted" id="how-it-works" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
+</Section>
+
+<Section tone="muted" space="continue" id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section tone="inverse" id="compare" labelledby="compare-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
+<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
 
 <Section id="results" labelledby="results-h">
@@ -109,6 +107,11 @@ const ld = {
 <Section space="continue" id="reviews" labelledby="reviews-h">
 <SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
 <ReviewStrip />
+</Section>
+
+<Section tone="inverse" id="sprints" labelledby="sprints-h">
+<SectionHead eyebrow={data.sprints.eyebrow} title={data.sprints.title} titleGrey={data.sprints.titleGrey} lede={data.sprints.lede} id="sprints-h" layout="split" inverse />
+<PlanCards plans={data.sprints.plans} listLabel={data.sprints.listLabel} />
 </Section>
 
 <Section tone="muted" id="keep-exploring" labelledby="explore-h">

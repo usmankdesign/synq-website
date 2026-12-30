@@ -1,10 +1,11 @@
 ---
 // Check list: what a service includes, one short item per row with a check mark, in two columns.
 // <CheckList items={['Logo and visual identity', 'Brand guidelines']} />. The check is decorative; the label is the text.
+// layout="plain": two columns without lines, for a short list inside a panel.
 // See design-system/components/check-list.md.
 import '../../css/components/check-list.css';
 import CheckMark from './CheckMark.astro';
-interface Props { items: string[]; tone?: 'raised' }
-const { items, tone } = Astro.props;
+interface Props { items: string[]; tone?: 'raised'; layout?: 'plain'; labelledby?: string }
+const { items, tone, layout, labelledby } = Astro.props;
 ---
-<ul class="check-list">{items.map(x => <li class="check-list-item"><CheckMark tone={tone} />{x}</li>)}</ul>
+<ul class:list={['check-list', layout && `check-list--${layout}`]} aria-labelledby={labelledby}>{items.map(x => <li class="check-list-item"><CheckMark tone={tone} />{x}</li>)}</ul>
