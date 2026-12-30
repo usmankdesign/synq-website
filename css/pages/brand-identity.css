@@ -1,12 +1,5 @@
 /* Brand identity page: everything is components; page CSS only sets widths. */
 @layer pages {
 .brand-lede{max-width:var(--measure-lg)}
-.brand-start{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap)}
-.brand-gallery{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-row-gap) var(--space-card-gap);margin:var(--space-card-gap) 0 var(--space-row-gap)}
-.brand-gallery figure{margin:0}
-.brand-gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--card-radius);background:var(--color-surface-muted)}
-.brand-gallery figcaption{margin-top:var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .brand-more{margin-top:var(--space-content-gap)}
-@media (max-width:1000px){.brand-start,.brand-gallery{grid-template-columns:var(--grid-cols-2)}}
-@media (max-width:620px){.brand-start{grid-template-columns:var(--grid-cols-1)}}
 }

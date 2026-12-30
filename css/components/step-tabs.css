@@ -18,7 +18,7 @@
 .step-tab:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--space-4);border-radius:var(--radius-8)}
 .step-tab-name{white-space:nowrap;font-weight:var(--font-weight-semibold);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .step-tab-when{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.step-tabs-panels{display:grid;margin:0 var(--step-tabs-inset);border-top:var(--border-width-thin) solid var(--step-tabs-line)}
+.step-tabs-panels{display:grid;margin:0 var(--step-tabs-inset)}
 .step-panel{grid-area:1/1;display:grid;grid-template-columns:var(--grid-split-5-7);align-items:center;gap:var(--step-tabs-gap);padding:var(--step-tabs-inset) 0;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
 .step-panel.is-active{visibility:visible;opacity:var(--opacity-1)}
 .step-panel-media{margin:0}
@@ -28,7 +28,8 @@
 .step-panel-when{margin:0 0 var(--space-eyebrow-gap)}
 .step-panel-name{margin:0 0 var(--space-heading-gap);font-weight:var(--font-weight-regular);font-size:var(--step-tabs-name-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
 .step-panel-summary{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
-.step-panel-text .keep-list{margin-top:var(--space-32)}
+.step-panel-keep{margin-top:var(--space-32)}
+.step-panel-keep p{margin:0 0 var(--space-12);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .step-panel-note{margin:var(--space-32) 0 0;padding:var(--space-16) var(--space-20);border-radius:var(--radius-12);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .step-panel-note strong{display:block;font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
 .step-tabs-foot{display:flex;align-items:center;gap:var(--space-16);margin:0 var(--step-tabs-inset);padding:var(--space-16) 0;border-top:var(--border-width-thin) solid var(--step-tabs-line)}

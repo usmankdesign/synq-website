@@ -10,15 +10,12 @@ import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
 import Cluster from '../../components/Cluster.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
-import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
 import TextLink from '../../components/TextLink.astro';
-import IconTile from '../../components/IconTile.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import StepTabs from '../../components/StepTabs.astro';
 import ValueTabs from '../../components/ValueTabs.astro';
 import CompareTable from '../../components/CompareTable.astro';
-import DecisionTable from '../../components/DecisionTable.astro';
 import ResultCards from '../../components/ResultCards.astro';
 import PlanCards from '../../components/PlanCards.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -81,7 +78,12 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
-<Section tone="muted" id="what-you-get" labelledby="value-h">
+<Section tone="muted" id="how-it-works" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
+</Section>
+
+<Section tone="muted" space="continue" id="what-you-get" labelledby="value-h">
 <SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
 <ValueTabs items={data.value.items as Values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
 </Section>
@@ -91,20 +93,7 @@ const ld = {
 <CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
 
-<Section tone="muted" id="how-it-works" labelledby="steps-h">
-<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
-<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
-</Section>
-
-<Section id="inside" labelledby="inside-h">
-<SectionHead eyebrow={data.case.eyebrow} title={data.case.title} titleGrey={data.case.titleGrey} lede={data.case.lede} id="inside-h" layout="split" />
-<div class="brand-start">{data.case.start.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-<div class="brand-gallery">{data.case.gallery.map(g => <figure><img src={g.src} alt={g.alt} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}</div>
-<DecisionTable rows={data.case.rows} heads={data.case.heads as [string, string, string]} label="Decisions behind the Aliando brand" />
-<Cluster class="brand-more"><TextLink href={data.case.link.href}>{data.case.link.label}</TextLink></Cluster>
-</Section>
-
-<Section space="continue" id="work" labelledby="work-h">
+<Section id="work" labelledby="work-h">
 <SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
 <ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
 <Cluster class="brand-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>

@@ -2,7 +2,7 @@
 // Step tabs: the steps of a project as tabs on one line, each with an icon on a line that fills as you move on, what happens, what the client keeps and a real picture on the right.
 // See design-system/components/step-tabs.md. Arrow keys move between tabs; the two buttons at the bottom go one step back or on.
 import Icon from './Icon.astro';
-import KeepList from './KeepList.astro';
+import CheckList from './CheckList.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/step-tabs.css';
 interface Step { id: string; when: string; name: string; icon: string; text: string; keep: string[]; note?: { title: string; text: string }; image: { src: string; alt: string; caption: string }; link: { href: string; label: string } }
@@ -16,7 +16,7 @@ const { steps, label, keep } = Astro.props;
 <p class="step-panel-when tag tag--muted tag--pill">{s.when}</p>
 <h3 class="step-panel-name">{s.name}</h3>
 <p class="step-panel-summary">{s.text}</p>
-<KeepList id={`keep-${s.id}`} label={keep} items={s.keep} />
+<div class="step-panel-keep"><p id={`keep-${s.id}`}>{keep}</p><CheckList layout="plain" labelledby={`keep-${s.id}`} items={s.keep} /></div>
 {s.note && <p class="step-panel-note"><strong>{s.note.title}</strong>{s.note.text}</p>}
 </div>
 <figure class="step-panel-media"><img src={s.image.src} alt={s.image.alt} loading="lazy"><figcaption>{s.image.caption}</figcaption></figure>

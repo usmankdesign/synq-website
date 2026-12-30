@@ -15,10 +15,8 @@ const { items, label, usualLabel, oursLabel } = Astro.props;
 <div class="value-panels">{items.map((x, i) => <div class:list={['value-panel', i === 0 && 'is-active']} role="tabpanel" id={`value-${x.id}`} aria-labelledby={`value-tab-${x.id}`}>
 <div class="value-panel-text">
 <h3 class="sr-only">{x.name}</h3>
-<p class="tag tag--sm tag--muted">{usualLabel}</p>
-<p class="value-panel-usual">{x.usual}</p>
-<p class="tag tag--sm tag--accent">{oursLabel}</p>
-<p class="value-panel-ours">{x.ours}</p>
+<div class="value-panel-usual"><p class="tag tag--sm tag--muted">{usualLabel}</p><p>{x.usual}</p></div>
+<div class="value-panel-ours"><p class="tag tag--sm tag--accent">{oursLabel}</p><p>{x.ours}</p></div>
 <ul>{x.points.map(p => <li><CheckMark />{p}</li>)}</ul>
 </div>
 <div class="value-panel-media"><span class="tag tag--sm" aria-hidden="true">Example</span><ExampleWindow example={x.example} /></div>
