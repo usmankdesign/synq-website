@@ -30,9 +30,10 @@
 /* The same parts on two platforms */
 .visual-ground{display:grid;align-items:center;min-height:var(--size-160-200);box-sizing:border-box;padding:var(--space-12-16);border-radius:var(--radius-control);background:var(--visual-tone)}
 .visual-dialog{display:grid;gap:var(--space-12);padding:var(--space-16);border-radius:var(--radius-control);background:var(--visual-bg);box-shadow:var(--elevation-overlay)}
-.visual .visual-choice{display:flex;justify-content:end;gap:var(--space-20)}
+.visual .visual-choice{display:flex;justify-content:end}
+.is-android .visual-choice strong{margin-left:var(--space-20)}
 .is-ios .visual-dialog{padding-bottom:0;text-align:center}
-.visual .is-ios .visual-choice{margin:0 calc(-1*var(--space-16));border-top:var(--border-width-thin) solid var(--visual-edge);gap:0}
+.visual .is-ios .visual-choice{margin:0 calc(-1*var(--space-16));border-top:var(--border-width-thin) solid var(--visual-edge)}
 .is-ios .visual-choice>*{flex:1;padding:var(--space-12) 0}
 .is-ios .visual-choice strong{border-left:var(--border-width-thin) solid var(--visual-edge)}
 .is-android .visual-toggle.is-on{background:var(--color-accent-blue)}
