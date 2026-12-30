@@ -346,7 +346,8 @@ No element changed size on any page at any of the five snapshot widths. Remainin
 ## 9.46.0 additions
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| App screen: the windows on the service pages are laid out with the 14px caption size and shown at 80%, about 11px on the screen | They are pictures of apps, read as one image with a text description; every fact they show is also in the text beside them | Service pages, "What you get" only |
+| Result visuals: the pictures on the service pages are laid out with the 14px caption size and shown at 80%, about 11px on the screen | They are pictures, read as one image with a text description; every fact they show is also in the text beside them | Service pages, "What you get" only |
+| Result visuals: the space inside the stage differs from picture to picture (0, 12, 32 or 64px) | Usman, 2026-12-30: each visual is different, the design language is the same. Some pictures run to the edge, others stand free. `tools/consistency.py` lists it as on purpose | Service pages, "What you get" only |
 
 ## Consolidation candidates
 | Pattern | Where | Plan |

@@ -850,24 +850,20 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-yellow` | `var(--color-accent-soft)` |
 | `--agent-yellow-label` | `var(--color-accent-faint)` |
 
-### App screen
+### Visual
 
 | Token | Value |
 |---|---|
-| `--app-screen-bg` | `var(--color-surface-muted)` |
-| `--app-screen-calendar` | `minmax(0,2fr) minmax(0,1fr)` |
-| `--app-screen-dots` | `radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)` |
-| `--app-screen-edge` | `var(--border-width-thin) solid var(--color-border-default)` |
-| `--app-screen-face-ring` | `0 0 0 2px var(--color-surface-raised)` |
-| `--app-screen-film` | `repeat(5,minmax(0,1fr))` |
-| `--app-screen-gutter` | `var(--space-20)` |
-| `--app-screen-height` | `calc(var(--size-560) + 2*var(--space-24))` |
-| `--app-screen-inset` | `var(--space-16-24)` |
-| `--app-screen-side` | `calc(var(--size-120) + var(--space-24))` |
-| `--app-screen-stagger` | `var(--duration-200)` |
-| `--app-screen-swatches` | `minmax(0,1.4fr) repeat(3,minmax(0,1fr))` |
-| `--app-screen-week` | `repeat(7,minmax(0,1fr))` |
-| `--app-screen-zoom` | `.8` |
+| `--visual-bg` | `var(--color-surface-muted)` |
+| `--visual-dots` | `radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)` |
+| `--visual-edge` | `var(--border-width-thin) solid var(--color-border-default)` |
+| `--visual-height` | `calc(var(--size-560) + 2*var(--space-24))` |
+| `--visual-inset` | `var(--space-32)` |
+| `--visual-stagger` | `var(--duration-200)` |
+| `--visual-wall-lead` | `#7573ff` |
+| `--visual-wall-rows` | `repeat(4,minmax(0,1fr))` |
+| `--visual-week` | `repeat(6,minmax(0,1fr))` |
+| `--visual-zoom` | `.8` |
 
 ### Auto tabs
 

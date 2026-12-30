@@ -6929,148 +6929,107 @@
    }
   }
  },
- "app": {
-  "screen-bg": {
+ "visual": {
+  "bg": {
    "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--color-surface-muted)",
-     "name": "--app-screen-bg"
+     "name": "--visual-bg"
     }
    }
   },
-  "screen-calendar": {
-   "$value": "minmax(0,2fr) minmax(0,1fr)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "minmax(0,2fr) minmax(0,1fr)",
-     "name": "--app-screen-calendar"
-    }
-   }
-  },
-  "screen-dots": {
+  "dots": {
    "$value": "radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "radial-gradient(var(--color-border-default) 1px,transparent 1px) 0 0/16px 16px var(--color-surface-muted)",
-     "name": "--app-screen-dots"
+     "name": "--visual-dots"
     }
    }
   },
-  "screen-edge": {
+  "edge": {
    "$value": "var(--border-width-thin) solid var(--color-border-default)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--border-width-thin) solid var(--color-border-default)",
-     "name": "--app-screen-edge"
+     "name": "--visual-edge"
     }
    }
   },
-  "screen-face-ring": {
-   "$value": "0 0 0 2px var(--color-surface-raised)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "0 0 0 2px var(--color-surface-raised)",
-     "name": "--app-screen-face-ring"
-    }
-   }
-  },
-  "screen-film": {
-   "$value": "repeat(5,minmax(0,1fr))",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "repeat(5,minmax(0,1fr))",
-     "name": "--app-screen-film"
-    }
-   }
-  },
-  "screen-gutter": {
-   "$value": "{space.20}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--space-20)",
-     "name": "--app-screen-gutter"
-    }
-   }
-  },
-  "screen-height": {
+  "height": {
    "$value": "calc(var(--size-560) + 2*var(--space-24))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "calc(var(--size-560) + 2*var(--space-24))",
-     "name": "--app-screen-height"
+     "name": "--visual-height"
     }
    }
   },
-  "screen-inset": {
-   "$value": "{space.16-24}",
+  "inset": {
+   "$value": "{space.32}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-16-24)",
-     "name": "--app-screen-inset"
+     "css": "var(--space-32)",
+     "name": "--visual-inset"
     }
    }
   },
-  "screen-side": {
-   "$value": "calc(var(--size-120) + var(--space-24))",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "calc(var(--size-120) + var(--space-24))",
-     "name": "--app-screen-side"
-    }
-   }
-  },
-  "screen-stagger": {
+  "stagger": {
    "$value": "{duration.200}",
    "$type": "duration",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": "var(--duration-200)",
-     "name": "--app-screen-stagger"
+     "name": "--visual-stagger"
     }
    }
   },
-  "screen-swatches": {
-   "$value": "minmax(0,1.4fr) repeat(3,minmax(0,1fr))",
+  "wall-lead": {
+   "$value": "#7573ff",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "minmax(0,1.4fr) repeat(3,minmax(0,1fr))",
-     "name": "--app-screen-swatches"
+     "css": "#7573ff",
+     "name": "--visual-wall-lead"
     }
    }
   },
-  "screen-week": {
-   "$value": "repeat(7,minmax(0,1fr))",
+  "wall-rows": {
+   "$value": "repeat(4,minmax(0,1fr))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "repeat(7,minmax(0,1fr))",
-     "name": "--app-screen-week"
+     "css": "repeat(4,minmax(0,1fr))",
+     "name": "--visual-wall-rows"
     }
    }
   },
-  "screen-zoom": {
+  "week": {
+   "$value": "repeat(6,minmax(0,1fr))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "repeat(6,minmax(0,1fr))",
+     "name": "--visual-week"
+    }
+   }
+  },
+  "zoom": {
    "$value": 0.8,
    "$type": "number",
    "$extensions": {
     "design.synq": {
      "layer": "component",
      "css": ".8",
-     "name": "--app-screen-zoom"
+     "name": "--visual-zoom"
     }
    }
   }

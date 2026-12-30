@@ -158,98 +158,58 @@
           "Short enough to remember"
         ],
         "example": {
-          "kind": "doc",
-          "title": "Aliando brand strategy",
-          "logo": "img/aliando-icon.webp",
+          "kind": "map",
           "example": true,
-          "people": [
+          "alt": "A map of the market on two axes, team size and regions. Four competitors stand elsewhere; Aliando takes the free corner with the full team in every region. Below, the position in one line: Two Partners, One Force",
+          "axes": [
+            "Every region",
+            "Full team",
+            "One region",
+            "Small team"
+          ],
+          "others": [
+            [
+              "Competitor A",
+              "20",
+              "18"
+            ],
+            [
+              "Competitor B",
+              "30",
+              "70"
+            ],
+            [
+              "Competitor C",
+              "14",
+              "84"
+            ],
+            [
+              "Competitor D",
+              "42",
+              "36"
+            ]
+          ],
+          "name": "Aliando",
+          "logo": "img/aliando-icon.webp",
+          "says": [
             "usman",
-            "shah",
-            "arslan"
+            "Usman",
+            "Nobody stands here yet. This is our line."
           ],
-          "action": "Share",
-          "alt": "A brand strategy document for Aliando: the position is Two Partners, One Force, with the audience, the moment and what clients gain, and comments from Usman and Shah",
-          "side": [
-            {
-              "name": "Strategy",
-              "items": [
-                [
-                  "01",
-                  "Audience"
-                ],
-                [
-                  "02",
-                  "Market"
-                ],
-                [
-                  "03",
-                  "Position"
-                ],
-                [
-                  "04",
-                  "Proof"
-                ],
-                [
-                  "05",
-                  "Voice"
-                ]
-              ]
-            },
-            {
-              "name": "Next",
-              "items": [
-                [
-                  "pen",
-                  "Logo"
-                ],
-                [
-                  "palette",
-                  "Identity"
-                ]
-              ]
-            }
-          ],
-          "on": "Position",
-          "crumb": "Strategy / Position",
-          "heading": "Two Partners, One Force",
+          "label": "The position",
+          "line": "Two Partners, One Force",
           "facts": [
             [
-              "users",
               "For whom",
               "Enterprise IT leaders"
             ],
             [
-              "handshake",
               "Moment",
               "Two companies have merged"
             ],
             [
-              "trend-up",
               "They gain",
               "More people, more regions"
-            ]
-          ],
-          "photo": "img/aliando-team-photo.webp",
-          "text": [
-            "Most merged companies hope nobody asks about it.",
-            "We make the merger the reason to choose them.",
-            "Clients get one team for all of their Microsoft work."
-          ],
-          "checks": [
-            "True for both companies",
-            "Says what clients gain",
-            "Short enough to remember"
-          ],
-          "thread": [
-            [
-              "usman",
-              "Usman",
-              "This is the line. The logo can start from it."
-            ],
-            [
-              "shah",
-              "Shah",
-              "Two circles that close into one ring?"
             ]
           ]
         }
@@ -266,94 +226,28 @@
           "Works on any background"
         ],
         "example": {
-          "kind": "logo",
-          "title": "Aliando logo",
-          "logo": "img/aliando-icon.webp",
-          "people": [
-            "shah",
-            "usman"
-          ],
-          "action": "Share",
-          "alt": "The Aliando logo in a design tool: the logo with its construction lines, the symbol at four sizes down to 16 pixels, and the logo on white and on black",
-          "side": [
-            {
-              "name": "Layers",
-              "items": [
-                [
-                  "pen",
-                  "Logo"
-                ],
-                [
-                  "compass",
-                  "Symbol"
-                ],
-                [
-                  "article",
-                  "Wordmark"
-                ],
-                [
-                  "phone",
-                  "App icon"
-                ],
-                [
-                  "blocks",
-                  "Grid"
-                ]
-              ]
-            }
-          ],
-          "on": "Logo",
-          "frames": [
-            "Logo, construction",
-            "Symbol, every size"
-          ],
+          "kind": "proof",
+          "alt": "The Aliando logo with its construction lines, then tested in the smallest places: a browser tab, a phone screen, on white and on black",
           "picture": "img/aliando-logo-lines.webp",
-          "sizes": [
-            96,
-            56,
-            32,
-            16
-          ],
-          "pair": [
-            [
-              "On white",
-              "img/logos/aliando.svg"
-            ],
-            [
-              "On black",
-              "img/logos/aliando.svg"
-            ]
-          ],
           "cursor": "Shah",
-          "fills": [
+          "logo": "img/aliando-icon.webp",
+          "name": "Aliando",
+          "wordmark": "img/logos/aliando.svg",
+          "tests": [
             [
-              "#0e3c65"
+              "Browser tab",
+              "16 px"
             ],
             [
-              "#1ca0fb"
+              "App icon",
+              "56 px"
             ],
             [
-              "#fec846"
+              "One color",
+              "Light and dark"
             ]
           ],
-          "exports": [
-            "SVG, PNG, PDF"
-          ],
-          "size": [
-            [
-              "W",
-              "1200"
-            ],
-            [
-              "H",
-              "540"
-            ]
-          ],
-          "tested": [
-            "Browser",
-            "Phone",
-            "Print"
-          ]
+          "tint": "#1ca0fb"
         }
       },
       {
@@ -368,94 +262,45 @@
           "Layouts to start from"
         ],
         "example": {
-          "kind": "library",
-          "title": "AI Penguin brand library",
+          "kind": "wall",
+          "alt": "The AI Penguin identity on many pieces that belong together: a bus stop, a bottle, a social post, phone stories and labels, with its colors, letters and symbol",
           "logo": "img/logos/aipenguin-mark.svg",
-          "people": [
-            "zeeshan",
-            "shah"
+          "color": [
+            "Penguin Purple",
+            "7573FF"
           ],
-          "action": "Use library",
-          "alt": "The AI Penguin brand library: six colors with their codes, the typeface, the shapes, and the identity on a bus stop, a social post and a bottle",
-          "side": [
-            {
-              "name": "Library",
-              "items": [
-                [
-                  "palette",
-                  "Color"
-                ],
-                [
-                  "article",
-                  "Type"
-                ],
-                [
-                  "blocks",
-                  "Shapes"
-                ],
-                [
-                  "image",
-                  "Pictures"
-                ],
-                [
-                  "sparkle",
-                  "Icons"
-                ],
-                [
-                  "layout-page",
-                  "Layouts"
-                ]
-              ]
-            }
-          ],
-          "on": "Color",
-          "note": "6 colors",
           "colors": [
-            [
-              "Penguin Purple",
-              "#7573ff",
-              "#000"
-            ],
-            [
-              "Yellow",
-              "#e2f058",
-              "#000"
-            ],
-            [
-              "Green",
-              "#05d59b",
-              "#000"
-            ],
-            [
-              "Orange",
-              "#ff7d2d",
-              "#000"
-            ],
-            [
-              "Pink",
-              "#fdcff3",
-              "#000"
-            ],
-            [
-              "Black",
-              "#000000",
-              "#fff"
-            ]
+            "#e2f058",
+            "#05d59b",
+            "#ff7d2d",
+            "#fdcff3"
           ],
-          "type": "img/ai-penguin-type.webp",
-          "shapes": "img/ai-penguin-labels.webp",
-          "shots": [
+          "tiles": [
             [
-              "img/ai-penguin-bus-stop.webp",
-              "Bus stop"
+              "big",
+              "img/ai-penguin-bus-stop.webp"
             ],
             [
-              "img/ai-penguin-social.webp",
-              "Social post"
+              "name"
             ],
             [
-              "img/ai-penguin-bottle.webp",
-              "Bottle"
+              "letters",
+              "img/ai-penguin-type.webp"
+            ],
+            [
+              "colors"
+            ],
+            [
+              "tall",
+              "img/ai-penguin-bottle.webp"
+            ],
+            [
+              "tall",
+              "img/ai-penguin-social.webp"
+            ],
+            [
+              "labels",
+              "img/ai-penguin-labels.webp"
             ]
           ]
         }
@@ -472,41 +317,17 @@
         ],
         "example": {
           "kind": "guide",
-          "title": "Nexigence brand guide",
           "example": true,
-          "address": "Nexigence brand guide",
-          "action": "Download",
-          "alt": "The Nexigence brand guide in a browser, open at the logo page: the space to keep around the logo, two right uses and two wrong ones",
-          "side": [
-            {
-              "name": "Guide",
-              "items": [
-                [
-                  "01",
-                  "Logo"
-                ],
-                [
-                  "02",
-                  "Color"
-                ],
-                [
-                  "03",
-                  "Type"
-                ],
-                [
-                  "04",
-                  "Patterns"
-                ],
-                [
-                  "05",
-                  "In use"
-                ]
-              ]
-            }
+          "alt": "The logo page of the Nexigence guide, with index tabs at the side: the space to keep around the logo, two right uses and two wrong ones",
+          "index": [
+            "Logo",
+            "Color",
+            "Type",
+            "Patterns",
+            "In use"
           ],
-          "on": "Logo",
           "heading": "Give the logo room",
-          "mark": "img/logos/nexigence.svg",
+          "logo": "img/logos/nexigence.svg",
           "text": "Keep the yellow area clear. Nothing else goes inside it.",
           "rules": [
             [
@@ -548,91 +369,44 @@
           "Events and print"
         ],
         "example": {
-          "kind": "kit",
-          "title": "Workwize launch kit",
-          "logo": "img/logos/workwize-mark.svg",
-          "people": [
-            "sibghat",
-            "zeeshan"
+          "kind": "plan",
+          "alt": "A launch week plan for Workwize: website, LinkedIn page, stories, posters and T-shirts, one after the other, all ready on launch day",
+          "heading": "Launch week",
+          "done": "All 5 ready",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Launch"
           ],
-          "alt": "The Workwize launch kit: website, LinkedIn page, stories, street poster, business card and T-shirt, with three picked to download",
-          "side": [
-            {
-              "name": "Launch kit",
-              "items": [
-                [
-                  "checks",
-                  "Everything"
-                ],
-                [
-                  "window",
-                  "Website"
-                ],
-                [
-                  "devices",
-                  "Product"
-                ],
-                [
-                  "megaphone",
-                  "Social"
-                ],
-                [
-                  "slides",
-                  "Sales"
-                ],
-                [
-                  "storefront",
-                  "Events"
-                ]
-              ]
-            }
-          ],
-          "on": "Everything",
-          "chips": [
-            "All",
-            "Web",
-            "Social",
-            "Print"
-          ],
-          "shots": [
+          "pieces": [
             [
               "img/workwize-laptop.webp",
               "Website",
-              "Every page",
-              "y"
+              "Every page"
             ],
             [
               "img/workwize-linkedin.webp",
-              "LinkedIn page",
-              "Cover and picture",
-              "y"
+              "LinkedIn",
+              "Company page"
             ],
             [
               "img/workwize-stories.webp",
               "Stories",
-              "1080 × 1920",
-              "y"
+              "For phones"
             ],
             [
               "img/workwize-street-poster.webp",
-              "Street poster",
-              "Ready for print"
-            ],
-            [
-              "img/workwize-business-card.webp",
-              "Business card",
-              "Ready for print"
+              "Posters",
+              "For print"
             ],
             [
               "img/workwize-t-shirt.webp",
-              "T-shirt",
-              "Events"
+              "T-shirts",
+              "For the team"
             ]
-          ],
-          "picked": "3 selected",
-          "actions": [
-            "Share",
-            "Download"
           ]
         }
       },
@@ -647,112 +421,65 @@
           "Exports for web and print"
         ],
         "example": {
-          "kind": "drive",
-          "title": "Aliando brand files",
-          "logo": "img/aliando-icon.webp",
+          "kind": "files",
           "example": true,
-          "action": "Download all",
-          "alt": "A drive with all Aliando brand files: folders for logo, social and print, and the source files with their formats. A menu offers to open the logo in Figma, download it or copy a link",
-          "side": [
-            {
-              "name": "Your files",
-              "items": [
-                [
-                  "folder",
-                  "Brand"
-                ],
-                [
-                  "pen",
-                  "Logo"
-                ],
-                [
-                  "window",
-                  "Web"
-                ],
-                [
-                  "megaphone",
-                  "Social"
-                ],
-                [
-                  "article",
-                  "Print"
-                ]
-              ]
-            },
-            {
-              "items": [
-                [
-                  "share",
-                  "Shared"
-                ],
-                [
-                  "repeat",
-                  "Older files"
-                ]
-              ]
-            }
-          ],
-          "on": "Brand",
-          "crumb": "Your files / Brand",
-          "folders": [
+          "alt": "The Aliando brand files as sheets with their formats, and a dialog that hands them over: you are the owner, Synq can only view",
+          "papers": [
             [
-              "Logo",
-              "img/aliando-logo-construction.webp"
+              "img/aliando-logo-construction.webp",
+              "fig",
+              "logo"
             ],
             [
-              "Social",
-              "img/aliando-social.webp"
+              "img/aliando-symbol-colors.webp",
+              "svg",
+              "symbol"
             ],
             [
-              "Print",
-              "img/aliando-business-cards.webp"
+              "img/aliando-type.webp",
+              "fig",
+              "type"
+            ],
+            [
+              "img/aliando-pattern.webp",
+              "svg",
+              "pattern"
+            ],
+            [
+              "img/aliando-business-cards.webp",
+              "pdf",
+              "print"
+            ],
+            [
+              "img/aliando-social.webp",
+              "fig",
+              "social"
+            ],
+            [
+              "img/aliando-story.webp",
+              "png",
+              "stories"
+            ],
+            [
+              "img/aliando-tote.webp",
+              "pdf",
+              "events"
             ]
           ],
-          "files": [
-            [
-              "FIG",
-              "Logo and symbol",
-              "SVG, PNG, PDF"
-            ],
-            [
-              "FIG",
-              "Colors and type",
-              "CSS, ASE"
-            ],
-            [
-              "FIG",
-              "Social templates",
-              "PNG, JPG"
-            ],
-            [
-              "PDF",
-              "Brand guidelines",
-              "PDF, link"
-            ],
-            [
-              "SVG",
-              "Pattern",
-              "SVG, PNG"
-            ]
+          "heading": "Hand over the files",
+          "folder": [
+            "Aliando brand",
+            "Source files, exports and rights"
           ],
-          "open": 0,
-          "menu": [
+          "people": [
             [
-              "pen",
-              "Open in Figma"
+              "You",
+              "Owner"
             ],
             [
-              "cloud",
-              "Download"
-            ],
-            [
-              "share",
-              "Copy link"
+              "Synq",
+              "Can view"
             ]
-          ],
-          "note": [
-            "You own every file here",
-            "Source files and rights included"
           ]
         }
       }

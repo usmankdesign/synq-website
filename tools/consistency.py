@@ -28,6 +28,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
+    ('siblings', 'div.visual > div.visual-scene', 'each picture of a result has its own layout; only its frame, cards and type are shared (Usman, 2026-12-30)'),
     ('siblings', 'div.pricing-offers > div.pricing-row', 'the offers in pairs have the price at the right and no button; the three main offers have both under the name'),
     ('siblings', 'face-wall-column', 'the columns of the face wall start at different heights, like tiles in motion'),
     ('titles', '"Landing page"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
@@ -198,7 +199,7 @@ if __name__ == '__main__':
         for rows, n in pool.map(measure, [(base, w, names) for w in WIDTHS]):
             seen += n
             for page, w, kind, where, what in rows:
-                why = next((r for k, t, r in ON_PURPOSE if k == kind and t in where), None)
+                why = next((r for k, t, r in ON_PURPOSE if k == kind and (t in where or t in what)), None)
                 if why: purpose.add((kind, where.split(' > ')[0], why)); continue
                 bad.setdefault((kind, where, page), []).append((w, what))
     for (kind, where, page), rows in sorted(bad.items()):
