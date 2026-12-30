@@ -1,6 +1,6 @@
 ---
 // Offer card: one thing we sell. Icon and name, who it suits, the price and time, what is included, one promise, the call and "What's in it", which opens the full list and the people in a dialog.
-// layout: default (one of three) | media (one of two in a row, with or without a picture in a browser window on top; the price on its own row, no button: the dialog has it) | wide (alone on a row). featured: dark gold, one per row. See design-system/components/offer-card.md.
+// layout: default (one of three) | media (one of two in a row, with or without a picture in a browser window on top; the price on its own row, no button: the dialog has it) | wide (alone on a row). featured: black, one per row. See design-system/components/offer-card.md.
 // The page starts its script: see src/scripts/pages/pricing.ts.
 import Button from './Button.astro';
 import CheckMark from './CheckMark.astro';
@@ -10,11 +10,11 @@ import Tag from './Tag.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/offer-card.css';
 interface Point { name: string; text: string }
-export interface Offer { id: string; icon: string; name: string; text: string; from?: string; price: string; per: string; time: string; badge?: string; points: string[]; note: { title: string; text: string }; cta: string; how: Point[]; items: Point[]; team: (Point & { icon: string })[]; link?: { href: string; label: string };
+export interface Offer { id: string; icon: string; name: string; text: string; from?: string; price: string; per: string; time: string; badge?: string; featured?: boolean; points: string[]; note: { title: string; text: string }; cta: string; how: Point[]; items: Point[]; team: (Point & { icon: string })[]; link?: { href: string; label: string };
   media?: { src: string; alt: string; caption: string } }
 interface Props { offer: Offer; layout?: 'default' | 'media' | 'wide'; labels: { how: string; items: string; team: string; more: string }; href?: string }
 const { offer: o, layout = 'default', labels, href = 'intro.html' } = Astro.props;
-const featured = Boolean(o.badge);
+const featured = Boolean(o.featured);
 const media = layout === 'media';
 ---
 <article class:list={['offer', layout !== 'default' && `offer--${layout}`, featured && 'offer--featured']} id={o.id} aria-labelledby={`${o.id}-h`}>

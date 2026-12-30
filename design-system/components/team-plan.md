@@ -1,5 +1,5 @@
 # Team plan
-How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On a Mist section, above the monthly offers.
+How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On white, above the monthly offers.
 
 **Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
 

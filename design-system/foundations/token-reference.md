@@ -802,11 +802,11 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-bg` | `var(--color-surface-raised)` |
 | `--offer-color` | `var(--color-text-primary)` |
 | `--offer-dialog-backdrop` | `var(--color-black-a9)` |
-| `--offer-featured-bg` | `var(--color-accent-strong)` |
+| `--offer-featured-bg` | `var(--color-surface-inverse)` |
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
 | `--offer-price-size` | `var(--text-heading-3-size)` |
-| `--offer-promise-bg` | `color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))` |
+| `--offer-promise-bg` | `var(--color-surface-muted)` |
 | `--offer-ring` | `var(--ring-control)` |
 | `--offer-window-bg` | `var(--color-surface-muted)` |
 | `--offer-window-dot` | `var(--size-8)` |
@@ -821,7 +821,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tab-switch-color` | `var(--color-text-primary)` |
 | `--tab-switch-gap` | `var(--space-content-gap)` |
 | `--tab-switch-height` | `var(--size-48)` |
-| `--tab-switch-inset` | `var(--space-4)` |
+| `--tab-switch-inset` | `var(--space-8)` |
 | `--tab-switch-thumb` | `var(--color-surface-inverse)` |
 
 ### Team plan
@@ -837,7 +837,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--agent-card-bg` | `var(--color-surface-muted)` |
 | `--agent-demo-bg` | `var(--color-surface-raised)` |
-| `--agent-demo-height` | `var(--size-400)` |
+| `--agent-demo-height` | `var(--size-320)` |
 | `--agent-line` | `var(--color-border-default)` |
 
 ### Step tabs

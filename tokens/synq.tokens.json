@@ -6410,11 +6410,11 @@
    }
   },
   "featured-bg": {
-   "$value": "{color.accent-strong}",
+   "$value": "{color.surface-inverse}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-accent-strong)",
+     "css": "var(--color-surface-inverse)",
      "name": "--offer-featured-bg"
     }
    }
@@ -6450,11 +6450,11 @@
    }
   },
   "promise-bg": {
-   "$value": "color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))",
+   "$value": "{color.surface-muted}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "color-mix(in srgb,var(--color-accent-strong) 10%,var(--color-surface-raised))",
+     "css": "var(--color-surface-muted)",
      "name": "--offer-promise-bg"
     }
    }
@@ -6554,12 +6554,12 @@
    }
   },
   "switch-inset": {
-   "$value": "{space.4}",
+   "$value": "{space.8}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-4)",
+     "css": "var(--space-8)",
      "name": "--tab-switch-inset"
     }
    }
@@ -6806,12 +6806,12 @@
    }
   },
   "demo-height": {
-   "$value": "{size.400}",
+   "$value": "{size.320}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-400)",
+     "css": "var(--size-320)",
      "name": "--agent-demo-height"
     }
    }

@@ -30,7 +30,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 ON_PURPOSE = [
     ('siblings', 'div.pricing-offers > div.pricing-row', 'the offers in pairs have the price at the right and no button; the three main offers have both under the name'),
     ('siblings', 'face-wall-column', 'the columns of the face wall start at different heights, like tiles in motion'),
-    ('titles', '"Launch Sprint"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Landing page"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Website Build"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Ongoing partnership"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Fast brand sprint"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),

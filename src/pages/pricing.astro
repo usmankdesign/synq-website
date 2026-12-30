@@ -48,7 +48,7 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing for startup websites, brand and product | Synq</title>
-<meta name="description" content="Every Synq price on one page. Landing pages and brand sprints from $2,500, full websites from $4,500, and an ongoing partnership for $5,500 a month.">
+<meta name="description" content="Every Synq price on one page. Landing pages from $1,500, brand sprints from $2,500, websites from $4,500, and design plus development for $5,500 a month.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
@@ -72,7 +72,7 @@ const ld = {
 <div class="page-header-actions"><TabSwitch label={o.tabsLabel} tabs={[{ id: 'projects', label: o.projects.label }, { id: 'monthly', label: o.monthly.label }]} /></div>
 </PageHeader>
 
-<Section tone="muted" id="prices" labelledby="prices-h">
+<Section space="continue" id="prices" labelledby="prices-h">
 <h2 class="sr-only" id="prices-h">{o.title}</h2>
 <div class="pricing-offers" role="tabpanel" id="projects" aria-labelledby="tab-projects">
 <div class="pricing-row pricing-row--three">{projects.main.map(x => <OfferCard offer={x} labels={labels} />)}</div>
@@ -85,7 +85,7 @@ const ld = {
 </div>
 </Section>
 
-<Section id="agents" labelledby="agents-h">
+<Section space="continue" id="agents" labelledby="agents-h">
 <SectionHead eyebrow={data.agents.eyebrow} title={data.agents.title} titleGrey={data.agents.titleGrey} lede={data.agents.lede} id="agents-h" layout="split" />
 <AgentDemos items={data.agents.items} />
 </Section>

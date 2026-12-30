@@ -1,5 +1,5 @@
 # Tab switch
-Two or three views of one section, chosen with a pill whose dark thumb slides under the open tab. On a Mist section, centered above the panels.
+Two or three views of one section, chosen with a pill whose dark thumb slides under the open tab. Centered above the panels.
 
 **Markup** `<TabSwitch label="Projects or monthly plans" tabs={[{ id: 'projects', label: 'One-time projects' }, { id: 'monthly', label: 'Monthly plans' }]} />`. Each panel is `<div role="tabpanel" id="projects" aria-labelledby="tab-projects">`; every panel but the first starts `hidden`.
 

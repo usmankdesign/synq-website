@@ -1,5 +1,5 @@
 # Offer card
-One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On white; the light gray border holds the card.
 
 **Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
 
@@ -7,7 +7,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** an offer with a `badge` is Dark Gold with a yellow price; one per row, never two next to each other. The promise stands on a gray mixed from Dark Gold, beside a Dark Gold tile with a yellow shield at the top left, 48px.
+**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge, on a white or a black offer. The promise stands on Mist, beside a Dark Gold tile with a yellow shield at the top left, 48px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
