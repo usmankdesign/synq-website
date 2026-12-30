@@ -2,10 +2,12 @@
 // Section head: eyebrow, section title with an optional grey second line, optional lede or action. See design-system/components/section-head.md.
 // Renders the homepage structure: the eyebrow sits above .section-head, and the title and lede are its direct children,
 // so the split, between and center layouts place them. layout: split | between | center. level: h2 by default. gap: lg leaves more space before the content. inverse: on a black section.
+// link: the section's own text link ("See all projects"). It always stands here, under the lede, never at the end of the section.
 import Eyebrow from './Eyebrow.astro';
-interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: string; id: string; layout?: 'split' | 'between' | 'center'; level?: 'h1' | 'h2'; inverse?: boolean; gap?: 'default' | 'lg' }
-const { eyebrow, title, titleGrey, lede, id, layout, level = 'h2', inverse = false, gap = 'default' } = Astro.props;
+import TextLink from './TextLink.astro';
+interface Props { eyebrow?: string; title: string; titleGrey?: string; lede?: string; link?: { href: string; label: string }; id: string; layout?: 'split' | 'between' | 'center'; level?: 'h1' | 'h2'; inverse?: boolean; gap?: 'default' | 'lg' }
+const { eyebrow, title, titleGrey, lede, link, id, layout, level = 'h2', inverse = false, gap = 'default' } = Astro.props;
 const H = level;
 ---
 {eyebrow && layout !== 'center' && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}
-<div class={['section-head', layout && `section-head--${layout}`, inverse && 'section-head--inverse', gap === 'lg' && 'section-head--gap-lg'].filter(Boolean).join(' ')}>{eyebrow && layout === 'center' && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}<H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{lede && <p>{lede}</p>}<slot /></div>
+<div class={['section-head', layout && `section-head--${layout}`, inverse && 'section-head--inverse', gap === 'lg' && 'section-head--gap-lg'].filter(Boolean).join(' ')}>{eyebrow && layout === 'center' && <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>}<H class="section-title" id={id}>{title}{titleGrey && <span>{titleGrey}</span>}</H>{link ? <div class="section-head-text">{lede && <p>{lede}</p>}<p><TextLink href={link.href} inverse={inverse}>{link.label}</TextLink></p></div> : lede && <p>{lede}</p>}<slot /></div>

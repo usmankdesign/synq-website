@@ -2,7 +2,6 @@
 @layer pages {
 .website-lede{max-width:var(--measure-lg)}
 .website-checks{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap)}
-.website-more{margin-top:var(--space-content-gap)}
 @media (max-width:1000px){.website-checks{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:620px){.website-checks{grid-template-columns:var(--grid-cols-1)}}
 }

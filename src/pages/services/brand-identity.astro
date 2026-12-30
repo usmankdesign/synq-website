@@ -79,9 +79,8 @@ const ld = {
 <div class="container"><TrustStrip /></div>
 
 <Section id="work" labelledby="work-h">
-<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} id="work-h" layout="split" />
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} link={data.work.link} id="work-h" layout="split" />
 <ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
-<Cluster class="brand-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
 </Section>
 
 <Section tone="muted" id="how-it-works" labelledby="steps-h">
