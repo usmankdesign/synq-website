@@ -72,7 +72,7 @@ const ld = {
 <div class="page-header-actions"><TabSwitch label={o.tabsLabel} tabs={[{ id: 'projects', label: o.projects.label }, { id: 'monthly', label: o.monthly.label }]} /></div>
 </PageHeader>
 
-<Section space="continue" id="prices" labelledby="prices-h">
+<Section tone="muted" id="prices" labelledby="prices-h">
 <h2 class="sr-only" id="prices-h">{o.title}</h2>
 <div class="pricing-offers" role="tabpanel" id="projects" aria-labelledby="tab-projects">
 <div class="pricing-row pricing-row--three">{projects.main.map(x => <OfferCard offer={x} labels={labels} />)}</div>
@@ -85,7 +85,7 @@ const ld = {
 </div>
 </Section>
 
-<Section space="continue" id="agents" labelledby="agents-h">
+<Section id="agents" labelledby="agents-h">
 <SectionHead eyebrow={data.agents.eyebrow} title={data.agents.title} titleGrey={data.agents.titleGrey} lede={data.agents.lede} id="agents-h" layout="split" />
 <AgentDemos items={data.agents.items} />
 </Section>

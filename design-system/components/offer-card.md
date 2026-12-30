@@ -1,5 +1,5 @@
 # Offer card
-One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On white; the light gray border holds the card.
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
 
 **Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
 

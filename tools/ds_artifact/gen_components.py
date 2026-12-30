@@ -417,7 +417,7 @@ Two or three views of one section, chosen with a pill whose dark thumb slides un
 
 comp('OfferCard', 'Content', 1240, """
 # Offer card
-One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On white; the light gray border holds the card.
+One thing we sell: icon and name, what it is, the price and the time, what is included, one promise, the call to action and "What's in it", which opens a dialog with three lists: how it works, what you get, and the specialists on it. On a Mist section.
 
 **Markup** `<OfferCard offer={offer} labels={{ how, items, team, more }} />`, data in `src/data/pricing.json`.
 
@@ -436,7 +436,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 comp('TeamPlan', 'Content', 420, """
 # Team plan
-How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On white, above the monthly offers.
+How a monthly plan works: the client's teams, Synq under them with the people and what they do, and one paragraph beside it. On a Mist section, above the monthly offers.
 
 **Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
 
