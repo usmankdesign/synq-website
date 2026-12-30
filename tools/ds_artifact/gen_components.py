@@ -427,7 +427,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
+**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on light yellow with a light yellow line in every offer, the black one too, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
@@ -449,17 +449,17 @@ How a monthly plan works: the client's teams, Synq under them with the people an
 
 comp('AgentDemos', 'Content', 720, """
 # Agent demos
-Three Mist cards with small working product windows: a chat that edits the site, brand tokens that change a page, and a Slack thread with an agent. On a white section.
+Three Mist cards with small working product windows: a chat that edits the site, a button built from the design system's rules, and a Slack thread with an agent. On a white section.
 
 **Markup** `<AgentDemos items={[{ id: 'claude', label, title, text, link }, { id: 'system', ... }, { id: 'slack', ... }]} />`.
 
-**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a pointer named Claude picks a color, then a corner, and the small site follows. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. A pause button at the top right shows only for keyboard users, when it has focus, and stays while the window is paused.
+**Behaviour** (`src/scripts/lib/agent-demo.ts`) each window keeps playing while it is in view, in a loop of about eleven seconds. In the design system window a plain button takes the color, the corners and the wording from the rules, one after the other; then it turns black on request. A press on a control, or keyboard focus on one, holds the window; it goes on eight seconds after the last press. A pause button at the top right shows only for keyboard users, when it has focus, and stays while the window is paused.
 
 **Link** the whole card opens its link, which stretches over the card; the buttons in the window stay above it.
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** the window, rows and panels are white and gray. Yellow is the one accent, on what changes: labels, the mention, the reaction and the button. The brand colors you can pick are yellow, black and gray. No extended palette. The names and pages in the windows are examples, never clients.
+**Color** the window, rows and panels are white and gray. Light yellow is the one accent, on what changes: labels (`--agent-yellow-label`), the mention and the buttons (`--agent-yellow`). No extended palette. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
@@ -808,7 +808,7 @@ A11Y = {
  'TabSwitch': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. Left and right arrows, Home and End move between tabs. The thumb is decorative; the open tab carries `aria-selected`.',
  'OfferCard': 'An `<article>` named by its heading. "What\'s in it" is a button named with the offer that opens a native modal `<dialog>`: focus stays inside, Escape closes it and focus returns to the button. The long list can be scrolled with the keyboard.',
  'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
- 'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Colors have names, chosen options carry `aria-pressed`, and focus moves to the next button when the pressed one goes away.',
+ 'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',

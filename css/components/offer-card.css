@@ -1,8 +1,8 @@
 /* Offer card: one thing we sell, with its price. White on Mist; --featured is black. In a row every card has the same parts in the same order,
    and the promise and the buttons stand on one line at the bottom. --media can have a picture in a browser window on top; --wide fills a row. */
 @layer components {
-.offer{--offer-secondary:var(--color-text-secondary);--offer-line:var(--color-border-default);--offer-note-bg:var(--offer-promise-bg);position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--offer-bg);box-shadow:var(--offer-ring);color:var(--offer-color);scroll-margin-top:var(--space-96);transition:box-shadow var(--motion-moderate) var(--motion-ease)}
-.offer--featured{--offer-secondary:var(--color-text-inverse-secondary);--offer-line:var(--color-border-inverse-default);--offer-note-bg:var(--color-surface-inverse-raised);background:var(--offer-featured-bg);box-shadow:var(--ring-none);color:var(--offer-featured-color)}
+.offer{--offer-secondary:var(--color-text-secondary);--offer-line:var(--color-border-default);position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--offer-bg);box-shadow:var(--offer-ring);color:var(--offer-color);scroll-margin-top:var(--space-96);transition:box-shadow var(--motion-moderate) var(--motion-ease)}
+.offer--featured{--offer-secondary:var(--color-text-inverse-secondary);--offer-line:var(--color-border-inverse-default);background:var(--offer-featured-bg);box-shadow:var(--ring-none);color:var(--offer-featured-color)}
 @media (hover:hover){.offer:hover{box-shadow:var(--offer-ring),var(--elevation-raised)}.offer--featured:hover{box-shadow:var(--ring-none),var(--elevation-raised)}}
 .offer-badge{position:absolute;left:var(--card-padding);top:0;transform:translateY(-50%)}
 .offer-title{display:flex;align-items:center;gap:var(--space-12-16)}
@@ -15,9 +15,8 @@
 .offer-time{margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--offer-secondary)}
 .offer-points{display:grid;gap:var(--space-12);margin:var(--space-24) 0;padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .offer-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12)}
-.offer-note{display:flex;align-items:flex-start;gap:var(--space-12-16);margin:auto 0 0;padding:var(--space-16);border-radius:var(--radius-surface-sm);background:var(--offer-note-bg);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--offer-secondary)}
-.offer-note b{display:block;font-weight:var(--font-weight-semibold);color:var(--offer-color)}
-.offer--featured .offer-note b{color:var(--offer-featured-color)}
+.offer-note{display:flex;align-items:flex-start;gap:var(--space-12-16);margin:auto 0 0;padding:var(--space-16);border-radius:var(--radius-surface-sm);background:var(--offer-promise-bg);box-shadow:var(--offer-promise-ring);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.offer-note b{display:block;font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
 .offer--featured .offer-title .icon-tile{background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--offer-featured-price-color)}
 .offer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12) var(--space-24);margin-top:var(--space-24)}
 .offer-actions .button{flex:1;justify-content:center}

@@ -5535,6 +5535,16 @@
   }
  },
  "ring": {
+  "accent": {
+   "$value": "inset 0 0 0 1px var(--color-yellow-6)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "inset 0 0 0 1px var(--color-yellow-6)",
+     "name": "--ring-accent"
+    }
+   }
+  },
   "bevel-dark": {
    "$value": "inset 0 1px 0 var(--color-white-a4)",
    "$extensions": {
@@ -6450,12 +6460,22 @@
    }
   },
   "promise-bg": {
-   "$value": "{color.surface-muted}",
+   "$value": "{color.accent-faint}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-surface-muted)",
+     "css": "var(--color-accent-faint)",
      "name": "--offer-promise-bg"
+    }
+   }
+  },
+  "promise-ring": {
+   "$value": "{ring.accent}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--ring-accent)",
+     "name": "--offer-promise-ring"
     }
    }
   },
@@ -6834,6 +6854,26 @@
      "layer": "component",
      "css": "var(--color-border-default)",
      "name": "--agent-line"
+    }
+   }
+  },
+  "yellow": {
+   "$value": "{color.accent-soft}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent-soft)",
+     "name": "--agent-yellow"
+    }
+   }
+  },
+  "yellow-label": {
+   "$value": "{color.accent-faint}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent-faint)",
+     "name": "--agent-yellow-label"
     }
    }
   }

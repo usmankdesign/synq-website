@@ -688,6 +688,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--elevation-hairline` | `0 var(--border-width-thin) 0 var(--color-border-default)` |
 | `--elevation-overlay` | `var(--shadow-2)` |
 | `--elevation-raised` | `var(--shadow-1)` |
+| `--ring-accent` | `inset 0 0 0 1px var(--color-yellow-6)` |
 | `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
 | `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
 | `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
@@ -806,7 +807,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
 | `--offer-price-size` | `var(--text-heading-3-size)` |
-| `--offer-promise-bg` | `var(--color-surface-muted)` |
+| `--offer-promise-bg` | `var(--color-accent-faint)` |
+| `--offer-promise-ring` | `var(--ring-accent)` |
 | `--offer-ring` | `var(--ring-control)` |
 | `--offer-window-bg` | `var(--color-surface-muted)` |
 | `--offer-window-dot` | `var(--size-8)` |
@@ -840,6 +842,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-demo-bg` | `var(--color-surface-raised)` |
 | `--agent-demo-height` | `var(--size-320)` |
 | `--agent-line` | `var(--color-border-default)` |
+| `--agent-yellow` | `var(--color-accent-soft)` |
+| `--agent-yellow-label` | `var(--color-accent-faint)` |
 
 ### Step tabs
 
