@@ -44,6 +44,7 @@ const places = [
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
 <div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
+{share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name}><Icon name={a.icon} /></a></li>)}</ul></div>}
 <p class="article-intro">{intro}</p>
 </header>
 <aside class="article-aside" aria-label="Contents and next step"><div class:list={['article-aside-inner', share && 'article-aside-inner--long']}>
@@ -58,7 +59,6 @@ const places = [
 {!share && <Card as="div" size="sm" class="article-next"><p class="article-next-title">{next.title}</p><p class="article-next-text">{next.text}</p><Button href="intro.html" variant="primary">Book a call</Button>{next.link && <p class="article-next-link"><TextLink href={next.link.href}>{next.link.label}</TextLink></p>}</Card>}
 </div></aside>
 <div class="article-body">
-{share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name}><Icon name={a.icon} /></a></li>)}</ul></div>}
 <Prose class="prose--rich"><slot /></Prose>
 <slot name="after" />
 <Card as="div" class="article-about">

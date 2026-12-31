@@ -26,7 +26,7 @@
 .article-icons button[hidden]{display:none}
 .article-icons button svg+svg,.article-icons button.is-copied svg{opacity:var(--opacity-0)}
 .article-icons button.is-copied svg+svg{opacity:1}
-.article-summarize{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12) var(--space-24);margin:var(--space-24-32) 0;padding:var(--space-12) var(--space-12) var(--space-12) var(--space-24);border-radius:var(--radius-surface-sm);background:var(--color-surface-muted)}
+.article-summarize{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12) var(--space-24);margin:var(--space-24-32) 0 0;padding:var(--space-12) var(--space-12) var(--space-12) var(--space-24);border-radius:var(--radius-surface-sm);background:var(--color-surface-muted)}
 .article-summarize p{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .article-aside-inner--long{position:static;grid-template-rows:auto auto 1fr;height:100%}
 .article-aside-inner--long>nav{position:sticky;top:var(--space-96);align-self:start}
