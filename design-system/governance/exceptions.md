@@ -2,12 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
-## 9.47.1 changes
+## 9.48.0 changes
 
 | Change | Reason | Where |
 |---|---|---|
 | Six new pictures under "What you get", without phones, 80% black, white, gray and yellow and 20% extended color | Usman, 2026-12-31 | Mobile app design |
-| The iOS and the Android dialog differ in alignment and padding | The picture shows how each platform asks the same question (`tools/consistency.py`) | Mobile app design |
+| A services menu under "Services" in the header, and the list inside the phone menu | Usman, 2026-12-31 | All pages |
+| No gaps between the numbered results, closed ones in a lighter gray | Usman, 2026-12-31 | Service pages |
 
 ## 9.47.0 changes
 | Change | Reason | Screenshot diff |

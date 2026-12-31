@@ -11019,6 +11019,16 @@
     }
    }
   },
+  "menu-width": {
+   "$value": "min(var(--size-960),100vw - 2*var(--layout-gutter))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "min(var(--size-960),100vw - 2*var(--layout-gutter))",
+     "name": "--nav-menu-width"
+    }
+   }
+  },
   "radius": {
    "$value": "{radius.16}",
    "$type": "dimension",

@@ -508,7 +508,7 @@ What you get, as six numbered results in one white frame. Each says what usually
 
 **Markup** `<ValueTabs visual={WebsiteVisual} items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `visual` is the page's own set of pictures from `src/components/visuals/`, `example` what one picture shows.
 
-**Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
+**Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The results stand against each other without gaps; a closed one is in tertiary gray, the lightest that is still easy to read. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
 **Writing** at least two and a half lines in each text at desktop, three points of two to four words.
 
@@ -529,7 +529,7 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
 
-**Parts of an app** the mobile page has no window and no phone: without a `title` the frame stays empty and the picture in the `over` slot stands on the stage. The parts of an app stand there by themselves, as large as on a real screen (`.visual-kit` lays them out, `.visual-widget` is one part with the 24px corners of a phone): a plan with its amount, one question on two platforms, a keypad, a saved list, a message, store pictures. One part in each picture carries the lead color in full.
+**Pictures of an app** the mobile page shows no phone. Each picture is one view from the work on an app, drawn large in the same window: a chart of the first visit, a table of the same parts on iOS and Android, the rings a thumb reaches, the signal on a train ride with what waits on the phone, a week of messages, a test of two store pages.
 
 **Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
@@ -793,11 +793,13 @@ comp('Header', 'Navigation', 150, """
 # Header
 Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
 **Navigation** always: Work, Services, Testimonials, Pricing, Process, FAQ, Contact.
 
-**Tokens** `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
+**Services menu** `<ServicesMenu>`: a white panel, 960px wide, under the navigation. Three practices side by side with a hairline between them, each service with its icon tile and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself), a yellow card in the shortest group, and a Mist row of links below. It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
+
+**Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
  script="(()=>{const n=document.getElementById('nav');if(!n)return;const ind=n.querySelector('.ind');n.querySelectorAll('a').forEach(a=>a.addEventListener('mouseenter',()=>{const r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform='translateX('+(r.left-nr.left)+'px)';n.classList.add('has')}));n.addEventListener('mouseleave',()=>n.classList.remove('has'))})()")
 
@@ -888,7 +890,7 @@ A11Y = {
  'Eyebrow': 'Plain text, read before the heading. The square marker is decorative (`aria-hidden`).',
  'TextStyles': 'Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 14px; secondary and tertiary text meet WCAG AA contrast on white and Mist.',
  'TopBar': 'One link with one message. The short label replaces the long one on phones; both are the same sentence, so screen readers get the full one.',
- 'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
+ 'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The services menu has its own button (`aria-expanded`, `aria-controls`) next to the link; Escape closes it and returns focus to the button. The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
  'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',

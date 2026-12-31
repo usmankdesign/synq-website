@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "intro", "alt": "The first minute of a savings app, as widgets: after 35 seconds a person sees a real plan for a trip to Japan, $200 a month for twelve months, and can change the amount. Only then the app asks if it may send a reminder on payday, and they can skip it", "goal": ["plane", "A trip to Japan", "The goal you picked"], "sum": "$2,400", "ready": "In 12 months", "span": ["Month 1", "Month 12"], "monthly": ["Each month", "$200"], "button": "Keep this plan", "time": ["0:35", "from the first tap to a real plan"], "ask": ["Remind you on payday?", "You can turn it off later.", "Yes", "Skip"], "done": "Value first, account second"}
+        "example": {"kind": "intro", "title": "First visit", "app": "flow", "tool": ["Example data", ""], "alt": "A chart of a first visit in five steps: open, pick a goal, see a plan, save it, sign up. When the account comes last, 64 of 100 people stay. When the account comes first, 31 do", "score": ["64%", "stay with sign-up last"], "before": ["31%", "stay with sign-up first"], "steps": [["phone", "Open", 100, 100], ["savings", "Goal", 92, 58], ["growth", "Plan", 84, 44], ["done", "Save", 76, 36], ["user", "Sign up", 64, 31]], "done": "Value first, account second"}
       },
       {
         "id": "native",
@@ -611,7 +611,7 @@
           "One shared design system",
           "Ready for large screens"
         ],
-        "example": {"kind": "platforms", "alt": "The same four parts of an app on iOS and on Android: a question, a switch, a time and a menu. The words and the look are the same, and each follows the habits of its platform", "names": ["iOS", "Android"], "dialog": ["Pause this plan?", "Your money stays where it is.", "Cancel", "Pause"], "remind": "Reminder", "time": [["8", "40"], ["9", "41"], ["10", "42"]], "tabs": [["home", "Home"], ["reports", "Plans"], ["user", "You"]], "done": "Feels native on both"}
+        "example": {"kind": "platforms", "title": "App components", "app": "component", "tool": ["One system", ""], "alt": "A table of the same five parts of an app on iOS and on Android: button, switch, choice, slider and menu. The color and the words are the same, the shape follows each platform", "names": ["Part", "iOS", "Android"], "rows": ["Button", "Switch", "Choice", "Slider", "Menu"], "button": "Continue", "choice": ["Day", "Week"], "tabs": ["home", "reports", "user"], "done": "Feels native on both"}
       },
       {
         "id": "reach",
@@ -623,7 +623,7 @@
           "Designed for one hand",
           "Large, clear touch areas"
         ],
-        "example": {"kind": "reach", "alt": "A keypad to send money. The keys and the button stand in the pink area that a thumb reaches, and every key is 56 points high instead of 32", "to": ["img/team-shah.webp", "To Shah", "Balance $4,820"], "sum": "$250", "keys": ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0"], "button": "Send $250", "size": ["56 pt", "for every key, not the usual 32"], "legend": [["Easy to reach", "Keys and button"], ["A stretch", "Amount"], ["Out of reach", "Name, balance"]], "done": "One thumb is enough"}
+        "example": {"kind": "reach", "title": "Reach of one thumb", "app": "phone", "tool": ["Right hand", ""], "alt": "The lower corner of an app with rings around the thumb. The plus button opens four actions, and all of them stand in the first pink ring, the one a thumb reaches without moving the hand. Settings and help stand further away", "head2": ["56 pt", "for every touch area"], "actions": [["export", "Send"], ["receipt", "Request"], ["card", "Pay"], ["savings", "Save"]], "zones": ["Easy", "A stretch"], "far": [["sliders", "Settings"], ["chat", "Help"]], "done": "One thumb is enough"}
       },
       {
         "id": "offline",
@@ -636,7 +636,7 @@
           "Clear words, not error codes",
           "Fast even while loading"
         ],
-        "example": {"kind": "offline", "alt": "An expense app without a signal. A black message says that everything is saved. One of three expenses is sent, two wait and go out by themselves when the signal is back", "banner": ["No signal", "Keep going, everything is saved on this phone."], "sum": ["This trip", "$186.40"], "rows": [["car", "Taxi", "$24.00", 0], ["food", "Lunch", "$86.40", 0], ["bed", "Hotel tax", "$76.00", 1]], "states": ["Waiting", "Sent"], "button": "Add expense", "sent": ["1 of 3", "sent, the rest goes by itself"], "toast": ["Receipts kept", "Also if you close the app"], "done": "Nothing is lost"}
+        "example": {"kind": "offline", "title": "Train to work", "app": "train", "tool": ["All sent", "blue"], "alt": "The signal of a phone on a train ride, minute by minute. In a tunnel it is gone for six minutes. A photo, a note and a form saved in that time wait on the phone and are sent as soon as the signal is back", "gap": ["No signal", "6 min"], "rows": [["image", "Photo", 38, "Kept"], ["edit", "Note", 48, "Kept"], ["form", "Form", 56, "Kept"]], "times": ["8:40", "8:46", "8:52", "8:58"], "done": "Nothing is lost"}
       },
       {
         "id": "notify",
@@ -648,7 +648,7 @@
           "Written with care",
           "Choices people understand"
         ],
-        "example": {"kind": "notify", "alt": "The only message of the day says that a transfer has arrived, with a button to see it. Below, someone chooses for each kind of message if it comes now, in the evening or not at all", "day": "Thursday", "count": "1 message", "message": ["Your app", "Your transfer has arrived", "$250 is ready to use.", "now"], "buttons": ["See it", "Move to savings"], "label": "When should we tell you?", "when": ["Now", "6 pm", "Off"], "choices": [["Money in and out", 0, "wallet"], ["Price alerts", 1, "growth"], ["News and offers", 2, "chat"]], "done": "Only what matters"}
+        "example": {"kind": "notify", "title": "Messages this week", "app": "bell", "tool": ["3 sent", ""], "alt": "A week of messages from a savings app. Payday, a goal and a price change each send one message on one day, offers are switched off. The payday message is open and asks one clear question", "days": ["M", "T", "W", "T", "F", "S", "S"], "rows": [["wallet", "Payday", 4], ["savings", "Goals", 1], ["growth", "Prices", 2], ["chat", "Offers", -1]], "message": ["Your salary is in", "Put $200 towards Japan?", "Friday, 9:00"], "buttons": ["Yes, save it", "Not now"], "done": "Three messages, three reasons"}
       },
       {
         "id": "store",
@@ -661,7 +661,7 @@
           "One short line on each picture",
           "Sized for both stores"
         ],
-        "example": {"kind": "store", "alt": "An app's store page: the icon at three sizes, the name and a Get button, and three pictures with one short line each: start with $10, see it grow, take it out any time", "app": ["Your app", "Invest from $10", "Get"], "shots": ["Start with $10", "See it grow", "Take it out any time"], "sums": ["$10", "$25", "$50"], "out": ["$250", "To your bank"], "done": "Clear in three pictures"}
+        "example": {"kind": "store", "title": "Store page test", "app": "shop", "tool": ["Example data", ""], "alt": "Two versions of an app's store pictures side by side. Plain screenshots: 28 of 1,000 visitors install. The same pictures with one short line each: 46 do. Above them the app icon at four sizes, still clear at the smallest", "icon": ["App icon", "Clear at every size"], "sizes": [56, 40, 24, 16], "versions": [["Plain screenshots", "2.8%"], ["One line on each", "4.6%"]], "lines": ["Start with $10", "See it grow"], "sum": ["Japan", "$1,400"], "done": "More installs, same visitors"}
       }
     ]
   },

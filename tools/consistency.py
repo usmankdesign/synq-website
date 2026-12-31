@@ -57,7 +57,6 @@ ON_PURPOSE = [
     ('titles', '"Story"', 'the same lane label in the schedule'),
     ('titles', '"Motion"', 'the same lane label in the schedule'),
     ('siblings', '.visual-versions', 'one slide drawn twice, before and after: the difference is the picture'),
-    ('siblings', 'div.visual-ground > div.visual-dialog', 'one question drawn as iOS and as Android ask it: centered with two halves, and at the left; that difference is the picture'),
     ('siblings', '.visual-layouts', 'six small drawings of slide layouts, each with its own shapes'),
     ('siblings', '.deck-slide-', 'the vision slide is one large line over a photo, the other two have a small line above a drawing'),
     ('siblings', 'div.visual-frame > ', 'inside the picture of a tab: each shows a different screen, some fill their window from edge to edge; the texts beside it are still compared'),
