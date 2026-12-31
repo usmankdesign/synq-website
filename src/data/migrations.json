@@ -14,11 +14,8 @@
     "eyebrow": "Your route",
     "title": "Pick where you are",
     "titleGrey": "and see where you can go.",
-    "lede": "Choose the platform you are on today. You see every route we take from there, and what moves with you.",
+    "lede": "Choose the platform you are on today and see every route we take from there.",
     "from": "Moving from",
-    "price": "From $4,500",
-    "time": "Four to six weeks",
-    "cta": "Plan your migration",
     "routes": [
       {
         "from": "webflow",
@@ -31,24 +28,6 @@
       {
         "id": "wordpress",
         "name": "WordPress",
-        "rows": [
-          [
-            "Comes along",
-            "Posts, pages, comments, categories and tags, in one XML file."
-          ],
-          [
-            "Built again",
-            "The theme, page builder layouts, plugins and forms."
-          ],
-          [
-            "Watch for",
-            "Titles, descriptions and redirects often sit in a plugin. We save them separately."
-          ]
-        ],
-        "source": [
-          "WordPress on exports",
-          "https://wordpress.org/documentation/article/tools-export-screen/"
-        ],
         "routes": [
           {
             "to": "webflow",
@@ -71,24 +50,6 @@
       {
         "id": "webflow",
         "name": "Webflow",
-        "rows": [
-          [
-            "Comes along",
-            "Every CMS Collection, as a CSV file. The page code too, on a paid Workspace plan."
-          ],
-          [
-            "Built again",
-            "Forms, site search and interactions."
-          ],
-          [
-            "Watch for",
-            "The exported code has no CMS content in it. The two have to be joined again."
-          ]
-        ],
-        "source": [
-          "Webflow on code export",
-          "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export"
-        ],
         "routes": [
           {
             "to": "astro",
@@ -107,24 +68,6 @@
       {
         "id": "framer",
         "name": "Framer",
-        "rows": [
-          [
-            "Comes along",
-            "Text, images and page titles, collected from your live pages."
-          ],
-          [
-            "Built again",
-            "The pages and their animations. Framer has no HTML export."
-          ],
-          [
-            "Watch for",
-            "Plan the content first, because there is no file of the whole site to start from."
-          ]
-        ],
-        "source": [
-          "Framer on HTML export",
-          "https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/"
-        ],
         "routes": [
           {
             "to": "webflow",
@@ -143,24 +86,6 @@
       {
         "id": "wix",
         "name": "Wix",
-        "rows": [
-          [
-            "Comes along",
-            "CMS collections, as CSV files."
-          ],
-          [
-            "Built again",
-            "The pages and the design. Wix has no export of blog posts to other platforms."
-          ],
-          [
-            "Watch for",
-            "Blog posts are moved one by one, with their dates, pictures and addresses."
-          ]
-        ],
-        "source": [
-          "Wix on blog posts",
-          "https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms"
-        ],
         "routes": [
           {
             "to": "webflow",
@@ -183,24 +108,6 @@
       {
         "id": "squarespace",
         "name": "Squarespace",
-        "rows": [
-          [
-            "Comes along",
-            "Layout pages and one blog, in one XML file."
-          ],
-          [
-            "Built again",
-            "Product pages, portfolio pages and custom CSS stay behind."
-          ],
-          [
-            "Watch for",
-            "Drafts and any second blog are not in the file. We list them before we start."
-          ]
-        ],
-        "source": [
-          "Squarespace on exports",
-          "https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site"
-        ],
         "routes": [
           {
             "to": "webflow",
@@ -258,7 +165,6 @@
         "site": "your-startup.com",
         "from": "wordpress",
         "to": "webflow",
-        "text": "Every address of the old site, and what happens to it.",
         "count": "126",
         "label": "addresses found",
         "rows": [
@@ -281,8 +187,7 @@
       "text": "Moving from somewhere else, like HubSpot, Shopify, Drupal or a custom CMS? The method is the same.",
       "href": "contact.html",
       "label": "Tell us what you're on"
-    },
-    "moves": "What moves with you from"
+    }
   },
   "why": {
     "eyebrow": "Why teams move",
@@ -976,19 +881,19 @@
     "listLabel": "What's included",
     "plans": [
       {
-        "id": "audit",
-        "name": "UX audit",
-        "price": "$1,500",
-        "per": "per audit",
-        "time": "five to seven days, flat price",
-        "text": "Not sure you should move? Find out what is wrong first.",
-        "cta": "Book a UX audit",
+        "id": "plan",
+        "name": "Migration plan",
+        "price": "Free",
+        "per": "30-minute call",
+        "time": "in writing within 48 hours",
+        "text": "Not sure you should move? Find out where, how and for how much.",
+        "cta": "Get your free plan",
         "items": [
-          "Findings ranked by what to fix first",
-          "Every issue shown on your own screens",
-          "One screen redesigned as proof",
-          "A plan for the next sprint",
-          "Fee credited if you continue with us"
+          "The platform that fits, and why",
+          "A count of your pages and templates",
+          "What moves and what is built again",
+          "A fixed price and a timeline",
+          "Yours to keep, with no obligation"
         ]
       },
       {
@@ -1011,7 +916,7 @@
       },
       {
         "id": "monthly",
-        "name": "Design + Development",
+        "name": "Ongoing partnership",
         "price": "$5,500",
         "per": "per month",
         "time": "billed monthly",
