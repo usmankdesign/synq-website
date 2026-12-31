@@ -8,6 +8,8 @@
 //   ```scale     LCP | loading | 2.5 s | 4 s   good, needs work and poor on one line
 //   ```pair      "+ Title" (check marks) and "- Title" (crosses) each open a card, the lines under them are its points
 //   ```swap      Weak | Better   the same thing written twice
+//   ```prompt    # name, then a prompt, a file or a script exactly as it is, with a button that copies it (src/scripts/pages/article.ts)
+//   ```script    the same for code: long lines scroll sideways, where a prompt wraps
 //   ```file      # name, then the file as it is; two or more spaces inside a line start the next column
 const check = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4 6.8 11 12 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const cross = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m5 5 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -41,6 +43,7 @@ function figure(kind: string, body: string): string {
   const lines = body.replace(/\n$/, '').split('\n');
   const title = lines[0]?.startsWith('# ') ? inline(lines.shift()!.slice(2)) : '';
   if (kind === 'file') return `<figure class="figure figure--file"><figcaption class="figure-title">${title}</figcaption><pre tabindex="0"><code>${lines.map(l => l.replace(/(\S) {2,}/g, '$1\t')).join('\n')}</code></pre></figure>`;
+  if (kind === 'prompt' || kind === 'script') return `<figure class="figure figure--file figure--copy${kind === 'prompt' ? ' figure--wrap' : ''}"><figcaption class="figure-title">${title}</figcaption><button type="button" class="button button--sm figure-copy" aria-label="Copy: ${title.replace(/<[^>]+>/g, '')}" hidden>Copy</button><pre tabindex="0"><code>${lines.join('\n')}</code></pre></figure>`;
   const draw = kinds[kind];
   if (!draw) throw new Error(`Figure: there is no kind "${kind}"`);
   const options: Record<string, string> = {}, rows: string[] = [];

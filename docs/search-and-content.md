@@ -23,11 +23,14 @@ URLs are lowercase and hyphenated. Service pages live in `src/pages/services/` a
 | Service | `/services/<service>` | what it is, for whom, price or range, time | scope, what's not included, process, proof, honest "not a fit if" | Service, BreadcrumbList | Book a call |
 | Case study | `/projects/<company>` | the client, the problem, the reported result with its timeframe | what we made, decisions and why, real images | Article, BreadcrumbList | the matching service |
 | Guide | `/guide-<topic>` | the direct answer in 2 or 3 sentences | first-hand numbers or examples, sources, author, date | Article, BreadcrumbList | the matching service |
+| Insight article | `/insights/<topic>` | the direct answer in 2 or 3 sentences | steps or numbers with a source each, something the other results lack (a tested script, a comparison of published figures), limits, common questions, sources, author, date | Article, BreadcrumbList | the matching service and glossary terms |
 | Glossary term | `/glossary/<term>` | the definition in one or two sentences | question headings, a comparison table or list, limits, how Synq handles it, common questions, sources, author, date | Article, DefinedTerm, BreadcrumbList | the matching service and related terms |
 | Comparison | `/<a>-vs-<b>` | who should choose which | one table, cases where we are the wrong choice | Article, BreadcrumbList | the matching service |
 | Industry | `/<industry>-website-design` | what is different about this industry | at least two relevant projects; without them the page waits | Service, BreadcrumbList | case studies |
 
 A glossary term gets a page when founders look it up before a decision we can help with, and when the page can say something beyond the definition. Add it as `src/data/glossary/<term>.md` (the fields are described in `src/data/glossary.ts`), then to the search map and `llms.txt`. The index, the letters, the counts and the sitemap follow by themselves.
+
+An insight article is `src/data/insights/<topic>.md` (the fields are described in `src/data/insights.ts`). Add it to the search map and `llms.txt`, and draw its share picture with `tools/share_picture.cjs`. The index, the reading time and the sitemap follow by themselves. A topic filter comes when there are enough articles to filter.
 
 A service gets its own page when it has its own buyer question, real proof and something first-hand to say. Until then it stays a row on `/services`.
 

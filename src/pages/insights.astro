@@ -1,0 +1,72 @@
+---
+// Insights: the newest article wide, the others in a grid, then glossary terms to start with. The articles are files in src/data/insights/ (see src/data/insights.ts).
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import AutoGrid from '../components/AutoGrid.astro';
+import InsightCard from '../components/InsightCard.astro';
+import LinkCards from '../components/LinkCards.astro';
+import Cta from '../components/Cta.astro';
+import { insights } from '../data/insights';
+import { bySlug as term } from '../data/glossary';
+
+const URL = 'https://synq.design/insights';
+const [first, ...others] = insights;
+const start = [['website-migration', 'transfer'], ['301-redirect', 'signpost'], ['astro', 'code'], ['answer-engine-optimization', 'magnifier']]
+  .map(([slug, icon]) => { const t = term(slug!); return { icon: icon!, name: t.term, text: t.definition, href: t.href }; });
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': ['CollectionPage', 'Blog'], '@id': URL + '#page', url: URL, name: 'Synq insights', description: 'Guides on websites, design and growth with AI for startups.', inLanguage: 'en',
+      dateModified: insights.map(a => a.updated).sort().at(-1), isPartOf: { '@id': 'https://synq.design/#site' }, publisher: { '@id': 'https://synq.design/#org' },
+      blogPost: insights.map(a => ({ '@type': 'BlogPosting', '@id': `${URL}/${a.slug}#article`, headline: a.headline, url: `${URL}/${a.slug}`, datePublished: a.published, author: { '@id': 'https://synq.design/#founder' } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights on design, websites and AI for startups | Synq</title>
+<meta name="description" content="Guides for founders and marketing teams on websites, design and growth with AI, with steps to follow, figures and sources.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Insights on design, websites and AI for startups | Synq">
+<meta property="og:description" content="Guides on websites, design and growth with AI, written by the people who do the work.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="center" labelledby="in-h">
+<Eyebrow marker={false}>Insights</Eyebrow>
+<PageTitle id="in-h" lines={['Guides on design,', 'websites and AI.']} />
+<p class="page-header-lede">Steps to follow, figures and sources, for founders and marketing teams at startups.</p>
+</PageHeader>
+
+<Section space="flush-top">
+{first && <InsightCard article={first} featured />}
+{others.length > 0 && <AutoGrid>{others.map(a => <InsightCard article={a} />)}</AutoGrid>}
+</Section>
+
+<Section tone="muted" labelledby="terms-h">
+<SectionHead id="terms-h" title="New to these words?" titleGrey="Start with the glossary." lede="Short definitions with examples, for the terms our guides use most." link={{ href: 'glossary.html', label: 'See all terms' }} layout="split" />
+<LinkCards items={start} />
+</Section>
+
+<Cta />
+</Page>

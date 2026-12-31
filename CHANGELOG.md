@@ -2,6 +2,14 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.50.0 · 2026-12-31
+Insights, with a first article.
+- New page `/insights`: the newest article as a wide card, the others in a grid, and four glossary terms. It is in the footer and `llms.txt`; the menu is unchanged.
+- First article, `/insights/migrate-website-with-claude-code`: eight steps with prompts, a CLAUDE.md file and a tested script that compares old and new pages, plus the reported time and cost of six published migrations. Articles are Markdown files in `src/data/insights/`.
+- `<Article>` takes `share`: "Summarize with AI" on top of the text and "Share this article" above the contents. Glossary articles are unchanged.
+- New component `<InsightCard>`, cover `InsightVisual`, figure kinds `prompt` and `script` with a Copy button, and `tools/share_picture.cjs` for share pictures.
+- The glossary term on website migrations links to the article.
+
 ## 9.49.6 · 2026-12-31
 - Glossary articles: the text column is 810px wide, about 80 characters (6% over `--measure-xl`, chosen by Usman by eye).
 

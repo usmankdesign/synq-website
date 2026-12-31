@@ -1,0 +1,23 @@
+---
+// InsightVisual: the covers of the articles in /insights. kind: migration. An article names its kind in the front matter (`cover`).
+// The window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import CheckMark from '../CheckMark.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-window.css';
+interface Props { kind: string }
+const { kind } = Astro.props;
+const covers: Record<string, Example> = {
+  migration: { kind: 'move', title: 'Website migration', app: 'globe', tool: ['On preview', 'yellow'], done: 'Ready to go live',
+    alt: 'Example of a migration check: four old addresses beside their new ones, two unchanged and two redirected, and 250 of 250 pages match.',
+    head: ['Old page', 'New page', 'Result'],
+    rows: [['/pricing', '/pricing', 'Same'], ['/pay', '/payroll', '301'], ['/hiring', '/hiring', 'Same'], ['/about-us', '/about', '301']],
+    total: ['Pages that match', '250 of 250'] },
+};
+const cover = covers[kind];
+if (!cover) throw new Error(`Insights: there is no cover "${kind}"`);
+const { head, ...x } = cover;
+---
+<ResultVisual example={x}>
+<div class="visual-records"><p>{head.map((h: string) => <span>{h}</span>)}</p>{x.rows.map(([from, to, result]: string[]) => <p><span class="visual-quiet">{from}</span><span>{to}</span><span class="visual-row"><CheckMark />{result}</span></p>)}</div>
+<p class="visual-row is-between"><span class="visual-quiet">{x.total[0]}</span><strong>{x.total[1]}</strong></p>
+</ResultVisual>
