@@ -2,7 +2,7 @@
    The arrow tile is the one on project cards. The whole card is one link; on hover the arrow tile turns black.
    <ul class="link-cards"><li><a class="link-card" href="..."><span class="link-card-top"><span class="icon-tile" aria-hidden="true">svg</span><span class="link-card-arrow" aria-hidden="true">svg</span></span>
      <span class="link-card-name">Name</span><span class="link-card-text">Text</span></a></li></ul>
-   One in a row below 620px. */
+   --three: three in a row across the full width, two up to 1000px. One in a row below 620px. */
 @layer components {
 .link-cards{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
 .link-card{display:flex;flex-direction:column;height:100%;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--link-card-bg);color:var(--color-text-primary);text-decoration:none}
@@ -12,6 +12,8 @@
 .link-card-arrow{display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);box-shadow:var(--ring-control);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
 .link-card-arrow svg{display:block;width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base) var(--motion-ease)}
 @media (hover:hover){.link-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}.link-card:hover .link-card-arrow svg{transform:translateX(var(--motion-distance-nudge))}}
+.link-cards--three{grid-template-columns:var(--grid-cols-3)}
+@media (max-width:1000px){.link-cards--three{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:620px){.link-cards{grid-template-columns:var(--grid-cols-1)}}
 @media (prefers-reduced-motion:reduce){.link-card-arrow,.link-card-arrow svg{transition:none}}
 }

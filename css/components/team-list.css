@@ -7,6 +7,9 @@
 .team-list-row{padding:var(--team-list-row-padding);border-radius:var(--team-list-row-radius);display:grid;grid-template-columns:var(--team-list-columns);align-items:center;column-gap:var(--team-list-column-gap)}
 .team-list-photo{grid-row:1/span 2;display:block;width:var(--team-list-photo-size);height:var(--team-list-photo-size);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--team-list-radius);background:var(--color-surface-placeholder)}
 .team-list-name{align-self:end;margin:0;font-size:var(--team-list-name-size);font-weight:var(--text-heading-6-weight);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.team-list-row:has(.team-list-name a){position:relative}
+.team-list-name a{color:inherit;text-decoration:none}
+.team-list-name a::after{content:"";position:absolute;inset:0;border-radius:var(--team-list-row-radius)}
 .team-list-role{grid-column:2;align-self:start;margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .team-list .tag-list{grid-column:3;grid-row:1/span 2}
 .team-list-row,.team-list-role,.team-list .tag{transition:background-color var(--motion-slower) var(--motion-ease),color var(--motion-slower) var(--motion-ease)}

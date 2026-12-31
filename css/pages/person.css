@@ -1,0 +1,18 @@
+/* A person's page: the portrait beside the name, the articles with the glossary as the third card. Everything else is components. */
+@layer pages {
+.person-hero{display:grid;grid-template-columns:var(--grid-split-5-7);gap:var(--space-48-80);align-items:center}
+.person-portrait{overflow:hidden;aspect-ratio:1;border-radius:var(--card-radius);background:var(--color-surface-muted)}
+.person-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.person-links{display:flex;flex-wrap:wrap;gap:var(--space-24);margin:var(--space-32) 0 0;padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height)}
+.person-story p{margin:0;color:var(--color-text-secondary)}
+.person-story p:first-child{color:var(--color-text-primary)}
+.person-articles{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.person-glossary{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;height:100%}
+.person-glossary>p{margin:var(--space-title-gap) 0 var(--space-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);color:var(--color-text-inverse-secondary)}
+.person-glossary .tag{text-decoration:none}
+.person-glossary .button{margin-top:auto}
+.person-glossary .tag-list{margin-bottom:var(--space-32)}
+@media (max-width:1000px){.person-articles{grid-template-columns:var(--grid-cols-2)}.person-articles>li:last-child{grid-column:1/-1}}
+@media (max-width:760px){.person-hero{grid-template-columns:var(--grid-cols-1);gap:var(--space-32)}}
+@media (max-width:620px){.person-articles{grid-template-columns:var(--grid-cols-1)}}
+}

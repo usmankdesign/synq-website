@@ -1,7 +1,7 @@
 # Link cards
 Related pages as white cards on a Mist section, two in a row: an icon and an arrow on top, then the name and one sentence. The whole card is the link. Four to six cards, near the end of a page.
 
-**Markup** `<LinkCards items={[{ icon, name, text, href }]} />`, usually in `<AsideSplit>` with the heading beside it. `icon` is a name from `src/icons/service/`.
+**Markup** `<LinkCards items={[{ icon, name, text, href }]} />`, usually in `<AsideSplit>` with the heading beside it. `icon` is a name from `src/icons/service/`. `columns={3}` sets six cards across the full width, two in a row up to 1000px.
 
 **Hover** the arrow tile turns black. No outline and no divider: the card is told apart by its fill.
 
