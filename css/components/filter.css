@@ -1,6 +1,7 @@
 /* Filter: a row of toggle buttons above a list, each with its count. One is on at a time (aria-pressed).
    <div class="filter" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span>6</span></button>...</div>
-   Below 620px the row scrolls sideways, edge to edge. --filter-bg: white on a Mist section. */
+   Below 620px the row scrolls sideways, edge to edge. --filter-bg: white on a Mist section.
+   .filter--joined: the choices of one setting side by side in one box (years, order). .filter-bar: a row of filters, the topics at the left, the settings at the right. */
 @layer components {
 .filter{--filter-bg:var(--color-surface-muted);display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .filter button{display:inline-flex;align-items:center;gap:var(--space-8);height:var(--size-40);padding:0 var(--space-16);border:0;border-radius:var(--radius-12);background:var(--filter-bg);box-shadow:var(--ring-control);font:var(--font-weight-regular) var(--text-caption-size)/1 var(--font-family-sans);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}
@@ -10,4 +11,10 @@
 .filter button[aria-pressed="true"] span{color:var(--color-text-accent-on-dark)}
 .filter button:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 @media (max-width:620px){.filter{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(var(--layout-gutter)*-1);margin-right:calc(var(--layout-gutter)*-1);padding:var(--space-2) var(--layout-gutter);scrollbar-width:none}.filter::-webkit-scrollbar{display:none}.filter button{flex:none}}
+.filter--joined{flex:none;flex-wrap:nowrap;gap:0;width:fit-content;margin:0;padding:0;overflow:hidden;border-radius:var(--radius-12);background:var(--filter-bg);box-shadow:var(--ring-control)}
+.filter--joined button{background:none;box-shadow:var(--ring-none)}
+.filter--joined button:focus-visible{outline-offset:calc(-1*var(--focus-ring-offset-2))}
+.filter-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-16) var(--space-24)}
+.filter-bar-settings{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-16)}
+@media (max-width:900px){.filter-bar{flex-direction:column;align-items:stretch}}
 }
