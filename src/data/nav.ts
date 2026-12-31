@@ -1,12 +1,12 @@
 // The main navigation, shared by the header and the mobile menu. An item with a page opens that page from everywhere,
-// the homepage included; the others are homepage sections.
+// the homepage included; one without a page is a homepage section.
 export const nav: { id: string; label: string; page?: string }[] = [
   { id: 'services', label: 'Services', page: 'services.html' },
   { id: 'pricing', label: 'Pricing', page: 'pricing.html' },
   { id: 'work', label: 'Our work', page: 'projects.html' },
   { id: 'about', label: 'Company', page: 'about.html' },
   { id: 'how', label: 'Process', page: 'process.html' },
-  { id: 'stories', label: 'Testimonials' },
+  { id: 'stories', label: 'Testimonials', page: 'reviews.html' },
   { id: 'faq', label: 'FAQs', page: 'faq.html' },
   { id: 'contact', label: 'Contact', page: 'contact.html' },
 ];
