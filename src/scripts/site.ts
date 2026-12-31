@@ -1,4 +1,5 @@
 import { $, $$, byId, reducedMotion } from './lib/dom';
+import { start as analytics } from './lib/analytics';
 /* Synq site runtime — shared behaviour for every page.
  * Modules run only when their markup is present, so every page can load this file.
  *   header      sticky header: .sc after 8px, hides on scroll down past 400px
@@ -207,4 +208,4 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
 })();
 
 // Google Analytics (lib/analytics.ts), after the page has loaded; only on the live site, so previews and tests are never counted
-if (location.hostname === 'synq.design') addEventListener('load', () => void import('./lib/analytics').then(a => a.start()));
+if (location.hostname === 'synq.design') addEventListener('load', () => void analytics());

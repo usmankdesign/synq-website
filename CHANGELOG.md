@@ -6,6 +6,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - Google Analytics on synq.design (`src/scripts/lib/analytics.ts`), without advertising features. In the EU, UK, Switzerland, Brazil, Canada, Turkey and South Korea it loads only after a yes; elsewhere it starts by itself. Global Privacy Control counts as a no. Previews, tests and the artifact are never counted. How it works: `docs/analytics.md`.
 - New component: consent card (`<ConsentCard>`), shown only where a yes is needed.
 - Events: `generate_lead` (finished project form), `book_call` (booked call), `start_inquiry` (step 1 done), `email_click`.
+- The script budget goes from 10 to 14 KB a page (home is at 13.2): 1.5 KB for consent and Analytics, and the longer security policy, counted with every file.
 - Privacy policy describes it, with a button to change the choice. The security policy allows Google's documented Analytics addresses.
 
 ## 9.49.6 · 2026-12-31

@@ -1,4 +1,4 @@
-/* Google Analytics with the visitor's say. Loaded by site.ts on synq.design only, so previews, the artifact and tests are never counted.
+/* Google Analytics with the visitor's say. Started by site.ts on synq.design only, so previews, the artifact and tests are never counted.
  *   where the law asks for a yes (OPT_IN), nothing from Google loads and no cookie is set until the visitor accepts on the consent card
  *   elsewhere it starts by itself; Global Privacy Control counts as a no, and the privacy page can switch it off or on anywhere
  * No advertising features. Events hold no names, emails or messages. See docs/analytics.md. */
