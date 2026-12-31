@@ -65,9 +65,9 @@
 .prose .figure-table tr:last-child td{border-bottom:0}
 .prose .figure-table :is(th,td){hyphens:manual}
 .figure-table td:first-child{color:var(--color-text-primary)}
-.prose :is(.figure,.figure-table){margin-top:var(--space-24)}
-.prose :is(.figure,.figure-table)+*{margin-top:var(--space-24)}
-.prose :is(.figure,.figure-table)+h2{margin-top:var(--prose-heading-space)}
+.prose :is(.figure,.figure-table,.figure-cta){margin-top:var(--space-24)}
+.prose :is(.figure,.figure-table,.figure-cta)+*{margin-top:var(--space-24)}
+.prose :is(.figure,.figure-table,.figure-cta)+h2{margin-top:var(--prose-heading-space)}
 .prose--rich>:is(ul,ol){padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--color-border-default)}
 .prose--rich>:is(ul,ol)>li{position:relative;margin:0;padding:var(--space-12) 0 var(--space-12) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-default)}
 .prose--rich>ul>li::before{content:"";position:absolute;left:0;top:calc(var(--space-12) + .5lh - var(--space-4));width:var(--size-8);height:var(--size-8);border-radius:var(--space-2);background:var(--color-accent);box-shadow:var(--ring-control)}
@@ -91,4 +91,25 @@
   .figure-table td:first-child::before,.figure-table td:empty{display:none}
 }
 @media (max-width:360px){.figure-scale-line{grid-template-columns:var(--grid-cols-1)}}
+/* An invitation between two sections: light gray, or light yellow with the author and the rating (--offer). The button carries an arrow in a small tile and, with --photo, the author (asked for by Usman). */
+.figure-cta{padding:var(--space-24-32);border:var(--border-width-thin) solid var(--color-border-default);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.figure-cta--offer{border-color:var(--color-accent-soft);background:var(--color-accent-faint)}
+.figure-cta p{margin:0}
+.figure-cta strong{color:var(--color-text-primary)}
+.figure-cta .figure-cta-title{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-primary)}
+.figure-cta .figure-cta-text{max-width:var(--measure-lg);margin-top:var(--space-title-gap)}
+.figure-cta-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-24);margin-top:var(--space-24)}
+.figure-cta-button{gap:var(--space-12);padding-right:var(--space-8)}
+.figure-cta-button--photo{padding-left:var(--space-8)}
+.figure-cta-button img{width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);object-fit:cover}
+.figure-cta-arrow{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);background:var(--color-surface-raised);color:var(--color-text-primary)}
+.figure-cta-arrow svg{width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base) var(--motion-ease)}
+.figure-cta-button:hover .figure-cta-arrow svg{transform:translateX(var(--motion-distance-nudge))}
+.figure-cta .figure-cta-link{margin-top:var(--space-16)}
+.figure-cta-person{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-24);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.figure-cta-person img{display:block;box-sizing:border-box;width:var(--size-48);height:var(--size-48);border:var(--border-width-thick) solid var(--color-accent);border-radius:var(--radius-12);object-fit:cover}
+.figure-cta-person strong{display:block;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.figure-cta-rating{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.figure-cta-rating .clutch-logo{display:block;width:auto;height:var(--size-20)}
+@media (prefers-reduced-motion:reduce){.figure-cta-arrow svg{transition:none}}
 }

@@ -11,11 +11,14 @@
 //   ```prompt    # name, then a prompt, a file or a script exactly as it is, with a button that copies it (src/scripts/pages/article.ts)
 //   ```script    the same for code: long lines scroll sideways, where a prompt wraps
 //   ```file      # name, then the file as it is, columns included
+//   ```cta       # title, a line of text, "> Button | address", then "> Link | address": an invitation between two sections, with the author's photo in the button
+//   ```offer     the same with the author's name on top and the Clutch rating beside the button
 import { createCssVariablesTheme, createHighlighterCoreSync } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import bash from 'shiki/langs/bash.mjs';
 import js from 'shiki/langs/javascript.mjs';
 import json from 'shiki/langs/json.mjs';
+import { usman } from './authors';
 
 const check = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4 6.8 11 12 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const cross = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m5 5 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -23,6 +26,9 @@ const inline = (s: string) => s.trim()
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>')
   .replace(/\[(.+?)\]\((.+?)\)/g, (_, t: string, u: string) => `<a href="${u}">${t}</a>`);
 const cells = (l: string) => l.split('|').map(inline);
+
+const arrow = '<span class="figure-cta-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg></span>';
+const photo = `<img src="${usman.photo}" alt="" width="200" height="200" loading="lazy">`;
 
 type Draw = (rows: string[], options: Record<string, string>) => string;
 const kinds: Record<string, Draw> = {
@@ -60,7 +66,23 @@ function code(lines: string[], title: string): string {
   }).join('\n');
 }
 
+// An invitation inside the article. No figure: it is an aside with links, and its title is no heading, so it stays out of the contents list.
+function invitation(kind: string, body: string): string {
+  const lines = unescape(body).split('\n').map(l => l.trim()).filter(Boolean);
+  const title = lines.find(l => l.startsWith('# '))?.slice(2) ?? '';
+  const [button, link] = lines.filter(l => l.startsWith('> ')).map(l => l.slice(2).split('|').map(s => s.trim()));
+  const text = lines.filter(l => !/^[#>] /.test(l)).map(inline).join(' ');
+  if (!title || !text || !button?.[1]) throw new Error(`Figure: "${title}" needs a title, a text and "> Button | address"`);
+  const offer = kind === 'offer';
+  const person = offer ? `<div class="figure-cta-person">${photo}<p><strong>${usman.name}</strong>${usman.role}</p></div>` : '';
+  const rating = offer ? '<p class="figure-cta-rating"><img class="clutch-stars" src="img/logos/clutch-stars.svg" alt="" width="88" height="16"><strong>5.0</strong><span>on</span><img class="clutch-logo" src="img/logos/clutch.svg" alt="Clutch" width="70" height="20"></p>' : '';
+  return `<aside class="figure-cta${offer ? ' figure-cta--offer' : ''}" aria-label="${escape(title)}">${person}<p class="figure-cta-title">${title}</p><p class="figure-cta-text">${text}</p>`
+    + `<div class="figure-cta-foot"><a class="button button--primary figure-cta-button${offer ? '' : ' figure-cta-button--photo'}" href="${button[1]}">${offer ? '' : photo}<span>${button[0]}</span>${arrow}</a>${rating}</div>`
+    + `${link?.[1] ? `<p class="figure-cta-link"><a href="${link[1]}">${link[0]}</a></p>` : ''}</aside>`;
+}
+
 function figure(kind: string, body: string): string {
+  if (kind === 'cta' || kind === 'offer') return invitation(kind, body);
   const lines = body.replace(/\n$/, '').split('\n');
   const title = lines[0]?.startsWith('# ') ? inline(lines.shift()!.slice(2)) : '';
   if (kind === 'file') return `<figure class="figure figure--file"><figcaption class="figure-title">${title}</figcaption><pre tabindex="0"><code>${code(lines, title)}</code></pre></figure>`;

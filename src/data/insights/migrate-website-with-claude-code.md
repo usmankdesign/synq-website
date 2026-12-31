@@ -75,6 +75,13 @@ The smallest site took the longest, because it was redesigned on the way and bui
 
 The tool itself is a small part of the bill. Claude Code is included in the [paid Claude plans](https://claude.com/pricing), which start at $20 a month when paid monthly. A large move that runs for hours can need a bigger plan or usage-based billing, as Omnia's $1,200 shows. The larger cost is the time of the people who review.
 
+```cta
+# Want to know the price before you start?
+Book a 30-minute call. We look at your pages, content and addresses, and you get a scope, a timeline and a fixed price within 48 hours.
+> Get a fixed price | /intro
+> See how we move a website | /webflow-to-astro
+```
+
 ## What do you need before you start?
 
 - **Admin access to the old website**, so you can export content, titles and descriptions.
@@ -338,6 +345,12 @@ There is a fixed date, such as a launch or a fundraise
 And sometimes the answer is to stay. If your team publishes every day in Webflow or Framer and the site is fast enough, a move costs weeks and gains little.
 
 Synq moves marketing websites for AI and tech startups, with the address list, the redirects and the page comparison as part of the work. This website is built the same way: Astro pages in Git, rules in a CLAUDE.md file, and automated checks that must pass before a change goes live. The page on [moving from Webflow to Astro](/webflow-to-astro) shows the price, the timeline and when we advise against it.
+
+```offer
+# Rather hand the move over?
+Your old site stays live until the new one matches. You review real pages on a preview address every week, and nothing changes for visitors until you say so.
+> Book a 30-minute call | /intro
+```
 
 ## Common questions about the move
 
