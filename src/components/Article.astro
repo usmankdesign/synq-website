@@ -40,7 +40,7 @@ const { back, name, lines, lede, intro, author, updated, contents, next } = Astr
 <h2 class="article-about-label" id="author">About the author</h2>
 <div class="article-about-row"><Avatar initials={author.initials} photo={author.photo} /><p class="article-about-name">{author.name}<span>{author.role}</span></p>
 <ul class="article-about-links"><li><a href={`mailto:${author.email}`} aria-label={`Email ${author.name}`}><Icon name="ui/mail" /></a></li><li><a href={author.linkedin} target="_blank" rel="noopener" aria-label={`${author.name} on LinkedIn`}><Icon name="social-linkedin" /></a></li></ul></div>
-<p class="article-about-bio">{author.bio} <TextLink href="about.html">More about Synq</TextLink></p>
+<div class="article-about-bio">{author.bio.map(p => <p>{p}</p>)}<p><TextLink href="about.html">More about Synq</TextLink></p></div>
 </Card>
 </div>
 </div>

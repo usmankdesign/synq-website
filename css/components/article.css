@@ -31,7 +31,7 @@
 .article-pills a:hover{background:var(--color-surface-muted-hover)}
 .article-sources{margin:0;padding-left:var(--space-16-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .article-sources li+li{margin-top:var(--space-8)}
-.article-about{margin-top:var(--space-64-96)}
+.article-about{margin-top:var(--article-about-gap)}
 .article-about h2{margin:0;font-size:var(--text-body-size);font-weight:var(--font-weight-regular);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .article-about-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-16);margin-top:var(--space-16)}
 .article-about-name{margin:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
@@ -40,7 +40,8 @@
 .article-about-links a{display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary);transition:background var(--motion-fast) var(--motion-ease)}
 .article-about-links a:hover{background:var(--color-surface-muted-hover)}
 .article-about-links svg{width:var(--size-16);height:var(--size-16)}
-.article-about-bio{margin:var(--space-16) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.article-about-bio{display:grid;gap:var(--space-16);margin-top:var(--space-16);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.article-about-bio p{margin:0}
 .article :is(.article-contents,.article-pills,.article-about-links) a:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 @media (max-width:1000px){
   .article-layout{grid-template-columns:var(--grid-cols-1);grid-template-rows:none}

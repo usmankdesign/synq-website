@@ -995,6 +995,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--article-about-gap` | `calc(var(--space-64-96)*2)` |
 | `--article-column-gap` | `var(--space-64-96)` |
 | `--article-columns` | `var(--grid-split-2-1)` |
 | `--article-padding-top` | `var(--space-24-40)` |
