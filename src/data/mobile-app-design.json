@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "intro", "alt": "The first screen of an app, for any kind of product. It asks where a person wants to start, with three choices, a button to continue and a way to skip. A note says the first result is ready, and that the account comes later", "note": ["Your first result is ready", "No form, no password"], "question": "Where shall we start?", "options": [["sparkle", "See an example", "Ready to look around"], ["edit", "Start my own", "Takes about a minute"], ["people", "Join my team", "With an invite"]], "button": "Continue", "skip": "Skip for now", "later": ["user", "Account", "Comes later, to save your work"], "done": "Value first, account second"}
+        "example": {"kind": "first", "app": "phone", "title": "First visit", "views": ["New", "Returning"], "alt": "A plan of the first visit to an app. Four steps on one line: open, example, result after 40 seconds, account later. Below them the result people came for, with a button to keep it, and a table of what the app asks: email, alerts and photos, each only when it is needed and each with a way to skip", "steps": [["phone", "Open", "0:00"], ["eye", "Example", "0:10"], ["done", "Result", "0:40", "yellow"], ["user", "Account", "Later"]], "result": ["sparkle", "First result is ready", "No account needed yet"], "buttons": ["Keep it", "Later"], "cols": ["We ask for", "When people", "If skipped"], "rows": [["mail", "Email", "Save a result", "Kept here", "blue"], ["bell", "Alerts", "Wait for news", "Stays quiet", "orange"], ["image", "Photos", "Add a photo", "Still works", "pink"]], "done": "A result before sign-up"}
       },
       {
         "id": "native",
