@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.3 · 2026-12-31
+- Glossary articles: the text column is a bit wider, halfway between `--measure-lg` and `--measure-xl` (about 70 characters instead of 66).
+- `tools/format_tokens.py` knows the article and price tokens again (it stopped on them), so `tokens/tokens.json` is current.
+
 ## 9.49.2 · 2026-12-31
 - Glossary articles: the contents column is narrower (320px, was a third of the page), the gap between the columns is one step of the scale (64 to 96px), and both columns stand together in the center. New token `--article-aside-width`.
 - Twice the space between the header and the article (48 to 80px). The space above "About the author" is back to 64 to 96px and `--article-about-gap` is gone: the request was for the top of the page.
