@@ -8,7 +8,6 @@
 .route-pick{grid-column:1/-1;display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-card-gap)}
 /* Holds the gradient of the Astro logo, which every route to Astro uses */
 .route-flame{position:absolute;width:0;height:0}
-.route-source .icon-tile{background:var(--color-surface-raised)}
 /* The platforms: one radio button each, the chosen one on black */
 .route-sources{display:grid;gap:var(--space-8);min-width:0;margin:0;padding:0;border:0}
 .route-source{position:relative;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}

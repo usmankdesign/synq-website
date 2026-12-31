@@ -20,18 +20,18 @@ const href = (from: string, to: string) => p.routes.find(r => r.from === from &&
 <div class="route-planner">
 <svg class="route-flame" aria-hidden="true"><defs><linearGradient id="astro-flame" x1="0" y1=".91" x2="1.17" y2=".41"><stop stop-color="#D83333" /><stop offset="1" stop-color="#F041FF" /></linearGradient></defs></svg>
 <div class="route-pick">
-<fieldset class="route-sources"><legend class="sr-only">{p.from}</legend>{p.sources.map((s, i) => <label class="route-source"><input type="radio" name="route-from" value={s.id} checked={i === 0}><PlatformLogo id={s.id} color /><span>{s.name}</span><b>{s.routes.length}<span class="sr-only"> routes</span></b></label>)}</fieldset>
+<fieldset class="route-sources"><legend class="sr-only">{p.from}</legend>{p.sources.map((s, i) => <label class="route-source"><input type="radio" name="route-from" value={s.id} checked={i === 0}><PlatformLogo id={s.id} /><span>{s.name}</span><b>{s.routes.length}<span class="sr-only"> routes</span></b></label>)}</fieldset>
 <div class="route-panel">
 {p.sources.map(s => <div class="route-from" data-from={s.id} role="group" aria-label={`Routes from ${s.name}`}>
-<div class="route-head"><PlatformLogo id={s.id} size="md" inverse /><h3><span>{p.from}</span>{s.name}</h3></div>
-<ul>{s.routes.map(r => { const t = target(r.to); return <li><a class="route-card" href={href(s.id, r.to)}><PlatformLogo id={r.to} size="md" color /><span class="route-card-text"><strong>{s.name} to {t.name}</strong><span>{r.text}</span></span><span class="tag tag--sm">{t.kind}</span><span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></li>; })}</ul>
+<div class="route-head"><PlatformLogo id={s.id} size="md" /><h3><span>{p.from}</span>{s.name}</h3></div>
+<ul>{s.routes.map(r => { const t = target(r.to); return <li><a class="route-card" href={href(s.id, r.to)}><PlatformLogo id={r.to} size="md" /><span class="route-card-text"><strong>{s.name} to {t.name}</strong><span>{r.text}</span></span><span class="tag tag--sm">{t.kind}</span><span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></li>; })}</ul>
 </div>)}
 </div>
 </div>
 <div class="route-help">
 <div class="route-help-stage"><div class="route-plan" role="img" aria-label={x.alt}>
 <p class="route-plan-bar"><span>{x.title}</span><span class="tag tag--sm">Example</span></p>
-<div class="route-plan-site"><strong>{x.site}</strong><p><PlatformLogo id={x.from} color />{p.sources.find(s => s.id === x.from)!.name}<Icon name="arrow-right" /><PlatformLogo id={x.to} color />{target(x.to).name}</p><span>{x.text}</span></div>
+<div class="route-plan-site"><strong>{x.site}</strong><p><PlatformLogo id={x.from} />{p.sources.find(s => s.id === x.from)!.name}<Icon name="arrow-right" /><PlatformLogo id={x.to} />{target(x.to).name}</p><span>{x.text}</span></div>
 <p class="route-plan-count"><strong>{x.count}</strong>{x.label}</p>
 <p class="route-plan-share">{x.rows.map(([n]) => <i style={`flex-grow:${n}`}></i>)}</p>
 <ul>{x.rows.map(([n, name]) => <li><i></i>{name}<b>{n}</b></li>)}</ul>

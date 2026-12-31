@@ -3,7 +3,7 @@
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
 ## 9.56.1 · 2027-01-01
-- `/migrations`: the platform marks in "Your route" have their own colors (Usman). A route lifts under a pointer: white, a light border and a soft shadow (Usman). `<PlatformLogo color>`, `src/icons/platform/color/`.
+- `/migrations` (Usman): every platform logo has its own colors, in the hero, "Your route", the stack cards and the choice table; the marks stand on light gray tiles with a light border. A route lifts under a pointer: white, a light border and a soft shadow. `<PlatformLogo>` has only `size` and `wordmark` left; `<IconTile inverse>` removed.
 
 ## 9.56.0 · 2026-12-31
 - Homepage heading (Usman, after Awesomic): the two pictures link to the case they show, run through the cases every few seconds and name the case in a black tag on hover and focus. New `<HeadingPicture>`, `src/data/hero-pictures.ts`, `src/scripts/lib/heading-pictures.ts`. The heading's own words are unchanged.
