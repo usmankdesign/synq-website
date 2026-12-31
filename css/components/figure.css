@@ -79,5 +79,5 @@
   .figure-table td:not([data-label=""])::before{content:attr(data-label);display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-tertiary)}
   .figure-table td:first-child::before,.figure-table td:empty{display:none}
 }
-@media (max-width:360px){.figure-scale-line span{padding-inline:var(--space-8)}}
+@media (max-width:360px){.figure-scale-line{grid-template-columns:var(--grid-cols-1)}}
 }
