@@ -16,7 +16,7 @@ export const navHref = (item: { id: string; page?: string }, home: boolean) => i
 import data from './services.json';
 export const serviceGroups = data.practices.map(p => ({ id: p.id, name: p.name, items: p.services.map(s => {
   const page = 'more' in s ? s.more?.href : undefined;
-  return { id: s.id, name: s.name, line: s.line, icon: `service/${s.icon}`, href: page?.startsWith('services/') ? page : `services.html#${s.id}` };
+  return { id: s.id, name: s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: `service/${s.icon}`, href: page?.startsWith('services/') ? page : `services.html#${s.id}` };
 }) }));
 
 // The work menu: pages about our work, the case studies with their result, and one featured case (its picture and title). Coming-soon projects stay out.

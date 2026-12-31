@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.48.1 · 2026-12-31
+- Services menu: a yellow "New" tag beside Astro development, on phones too (`badge` of a service in `src/data/services.json`).
+
 ## 9.48.0 · 2026-12-31
 A work menu and a services menu in the header, and new pictures on the mobile app design page.
 - Header: the navigation is now Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company is new and opens About us. The gray pill behind the links and the yellow dot under the open page are gone; the hover mark is light gray instead of white.

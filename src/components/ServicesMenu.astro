@@ -9,7 +9,7 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
 ---
 <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-services" aria-label="Show all services"></button>
 <div class="nav-menu" id="nav-services"><div class="nav-menu-panel">
-<div class="nav-menu-groups">{serviceGroups.map(g => <div class="nav-menu-group"><p id={`nav-${g.id}`}>{g.name}</p><ul aria-labelledby={`nav-${g.id}`}>{g.items.map(s => <li><a class="nav-menu-item" href={s.href} aria-current={here.endsWith(`/services/${s.id}`) ? 'page' : undefined}><IconTile name={s.icon} /><span>{s.name}<small>{s.line}</small></span></a></li>)}</ul>
+<div class="nav-menu-groups">{serviceGroups.map(g => <div class="nav-menu-group"><p id={`nav-${g.id}`}>{g.name}</p><ul aria-labelledby={`nav-${g.id}`}>{g.items.map(s => <li><a class="nav-menu-item" href={s.href} aria-current={here.endsWith(`/services/${s.id}`) ? 'page' : undefined}><IconTile name={s.icon} /><span>{s.name}{s.badge && <> <span class="badge">{s.badge}</span></>}<small>{s.line}</small></span></a></li>)}</ul>
 {g.id === 'growth' && <a class="nav-menu-help" href={bookHref}><span>Not sure where to start?<small>Book a call. We look at your product and name the first step.</small></span></a>}</div>)}</div>
 <div class="nav-menu-more"><a href="services.html">All services</a><a href="pricing.html">Pricing</a><a href="process.html">How we work</a><a href="reviews.html">Client reviews</a></div>
 </div></div>

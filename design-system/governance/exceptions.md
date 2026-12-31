@@ -2,6 +2,12 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.48.1 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| "New" tag beside Astro development in the services menu | Usman, 2026-12-31 | All pages |
+
 ## 9.48.0 changes
 
 | Change | Reason | Where |
