@@ -1,8 +1,8 @@
 ---
 // Page title: the h1 of an inner page, in two lines of nearly the same length. See design-system/components/page-header.md.
 // lines: the two halves; choose the break so that both are about as wide. Up to 760px the browser balances the lines itself.
-// grey: words at the end in the secondary color. class: text style (text-heading-1 by default).
+// one entry: a title in one line, on a page header--wide. grey: words at the end in the secondary color. class: text style (text-heading-1 by default).
 interface Props { id: string; lines: string[]; grey?: string; class?: string }
 const { id, lines, grey, class: style = 'text-heading-1' } = Astro.props;
 ---
-<h1 class:list={['page-header-title', style, grey && 'headline-inline']} id={id}>{lines[0]}<br class="page-header-break" /> {lines[1]}{grey && <Fragment> <span>{grey}</span></Fragment>}</h1>
+<h1 class:list={['page-header-title', style, grey && 'headline-inline']} id={id}>{lines[0]}{lines[1] && <Fragment><br class="page-header-break" /> {lines[1]}</Fragment>}{grey && <Fragment> <span>{grey}</span></Fragment>}</h1>

@@ -191,15 +191,15 @@ Long-form text set from the type scale: policies, guides and articles. One measu
 
 comp('Article', 'Content', 760, """
 # Article
-The body of one long text beside its contents list: glossary terms today, guides later. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
+The body of one long text beside its contents list: glossary terms and insight articles. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
 
-**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. Authors live in `src/data/authors.ts`.
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar above the first paragraph with one icon tile for each assistant (in the company's own color on hover), and "Share this article" above the contents (LinkedIn, X, email, copy link). The next step is then a light yellow box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
 
 **Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
 
 **Rules** `intro` answers the title in one or two sentences and makes sense quoted alone. h2 headings are questions. `updated` changes only when the content does.
 
-**Script** `src/scripts/pages/article.ts` marks the section being read.
+**Script** `src/scripts/pages/article.ts` marks the section being read and copies the link and the prompts. The copy buttons stay hidden without it.
 """, '<div class="article container"><div class="article-layout"><header class="article-head"><h1 class="page-header-title text-heading-2">What is Astro, the web framework?</h1><p class="article-lede">Here is what makes it fast and what to check before you choose it.</p><p class="article-intro">Astro is an open source web framework for content-driven websites.</p></header><aside class="article-aside"><div class="article-aside-inner"><nav><h2 class="article-contents-title">Table of contents</h2><ul class="article-contents"><li><a href="#">Why does Astro matter?</a></li><li><a href="#" aria-current="true">When is Astro a good fit?</a></li><li><a href="#">Common questions</a></li></ul></nav><div class="card card--sm article-next"><p class="article-next-title">Working on this right now?</p><p class="article-next-text">Tell us where you are.</p><a class="button button--primary" href="#">Book a call</a></div></div></aside><div class="article-body"><div class="prose"><h2>When is Astro a good fit?</h2><p>A marketing site, blog or documentation.</p></div><section class="article-more"><h2>Which related terms should you read next?</h2><ul class="article-pills"><li><a href="#">Static site generator</a></li><li><a href="#">Headless CMS</a></li></ul></section></div></div></div>')
 
 comp('Figure', 'Content', 620, """
@@ -213,12 +213,26 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `flow` three or four steps in a row, joined by a line; from top to bottom on phones.
 - `stats` two or three large numbers. `scale` good, needs work and poor.
 - `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
-- `file` a file as it is; two or more spaces start the next column.
+- `prompt` a prompt or a text file with a Copy button; long lines wrap. `script` the same for code; long lines scroll sideways.
+- `file` a file as it is, columns included.
+- `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light yellow one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
+- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings yellow, language words semibold, punctuation gray.
 
-Tables become a rounded card with a darker header over Mist rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
+Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes the accordion.
 
 **Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
 """, '<div class="prose prose--rich" style="padding:24px"><figure class="figure figure--chart"><p class="figure-title">Share of websites with a good score on phones</p><ul class="figure-chart"><li><span class="figure-chart-label">CLS, stability</span><span class="figure-chart-value">81%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:81%"></i></span></li><li class="is-on"><span class="figure-chart-label">LCP, loading</span><span class="figure-chart-value">62%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:62%"></i></span></li></ul><figcaption class="figure-note">Web Almanac 2025.</figcaption></figure><figure class="figure figure--flow"><p class="figure-title">From an idea to a decision</p><ol class="figure-flow" style="--flow-count:3"><li><span class="figure-number" aria-hidden="true">1</span><strong>Hypothesis</strong><span>What you will change and why.</span></li><li><span class="figure-number" aria-hidden="true">2</span><strong>Run</strong><span>Both versions at once.</span></li><li><span class="figure-number" aria-hidden="true">3</span><strong>Decide</strong><span>Keep the winner.</span></li></ol></figure></div>')
+
+comp('InsightCard', 'Content', 460, """
+# Insight card
+One article on `/insights`: its cover, topic, title, summary, date and reading time.
+
+**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow. `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+
+**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px, centers the text on the picture and adds a button. The cover is inset by `--card-media-inset`.
+
+**Rules** the whole card is one link. The title is the article's h1, in the same two lines.
+""", '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><span class="tag tag--sm">Website and code</span><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p><div class="insight-card-meta">December 31, 2026<span class="reading-time">13 min read</span></div></div></article></div>')
 
 comp('TermList', 'Content', 420, """
 # Term list
@@ -899,11 +913,11 @@ comp('PageHeader', 'Layout', 300, """
 # Page header
 The opening block of an inner page: eyebrow, title, a one- or two-sentence lede and, optionally, actions or filters below.
 
-**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
+**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--wide` (title and lede may each run in one line across the page, as on Insights), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
 **Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><PageTitle id="wh-h" lines={[...]} /><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`.
 
-**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
+**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. With `--wide`, one entry gives a title in one line. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 
@@ -991,6 +1005,7 @@ A11Y = {
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
  'Article': 'One `<article>` named by its title. The contents list is a `<nav>` named by its heading; the section being read has `aria-current`. Headings follow the page outline and stop below the header when jumped to. Icon links say what they open.',
  'Figure': 'A `<figure>` with its source as `<figcaption>`. Bars are decoration: label and value are text. Tables keep their roles when they stack on phones. A file can be scrolled with the keyboard. Check marks and crosses only repeat what the title of the list says.',
+ 'InsightCard': 'One `<article>` with one link, the title, that covers the card. The cover is a picture with a text alternative; author photo and arrow are decoration.',
  'TermList': 'The letters are a labelled `<nav>`; letters without terms are hidden from screen readers. Each letter is an h2, each term an h3 with the only link of its card. The number of matches is announced through an `aria-live` line on the page.',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',

@@ -1,0 +1,72 @@
+---
+// One insight article. The text is src/data/insights/<slug>.md; the page is the glossary's article with ways to summarize and share it.
+import Page from '../../layouts/Page.astro';
+import Article from '../../components/Article.astro';
+import Cta from '../../components/Cta.astro';
+import { insights, bySlug } from '../../data/insights';
+import { bySlug as term } from '../../data/glossary';
+import { articleHtml } from '../../data/figures';
+import { usman } from '../../data/authors';
+export const getStaticPaths = () => insights.map(e => ({ params: { slug: e.slug } }));
+const t = bySlug(Astro.params.slug!);
+const text = articleHtml(await t.compiledContent());
+const URL = `https://synq.design/insights/${t.slug}`;
+const picture = `https://synq.design/og/${t.slug}.png`;
+const more = [{ slug: 'related', text: 'Related terms' }, { slug: 'sources', text: 'Sources' }];
+const contents = [...t.headings.filter(h => h.depth === 2).map(h => ({ slug: h.slug, text: h.text })), ...more];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', '@id': URL + '#article', url: URL, mainEntityOfPage: URL, headline: t.headline, description: t.description, inLanguage: 'en',
+      datePublished: t.published, dateModified: t.updated, image: picture, articleSection: t.category, isPartOf: { '@id': 'https://synq.design/insights#page' },
+      author: { '@type': 'Person', '@id': usman.id, name: usman.name, jobTitle: usman.role, url: usman.url, award: usman.awards, sameAs: [usman.linkedin] },
+      publisher: { '@id': 'https://synq.design/#org' }, about: t.related.map(r => ({ '@type': 'DefinedTerm', '@id': `https://synq.design/glossary/${r}#term`, name: term(r).term })), citation: t.sources.map(s => ({ '@type': 'WebPage', name: s.name, url: s.url })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://synq.design/insights' },
+      { '@type': 'ListItem', position: 3, name: t.name, item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={t.headline}>
+<meta property="og:description" content={t.lede}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content={picture}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={t.headline}>
+<meta property="article:published_time" content={t.published}>
+<meta property="article:modified_time" content={t.updated}>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<Article back={{ href: 'insights.html', label: 'Insights' }} name={t.name} lines={t.lines} lede={t.lede} intro={t.intro} author={usman} updated={t.updated} minutes={t.minutes} contents={contents} share={{ url: URL, title: t.headline }}
+  next={{ title: t.ask, text: t.offer, link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
+<Fragment set:html={text} />
+<Fragment slot="after">
+<section class="article-more" aria-labelledby="related">
+<h2 id="related">Related terms from the glossary</h2>
+<ul class="article-pills">{t.related.map(r => term(r)).map(r => <li><a href={r.href}>{r.term}</a></li>)}</ul>
+</section>
+<section class="article-more" aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="article-sources">{t.sources.map(s => <li><a class="link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+</section>
+</Fragment>
+</Article>
+<Cta />
+<script>import '../../scripts/pages/article.ts';</script>
+</Page>

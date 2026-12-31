@@ -56,6 +56,10 @@ def run(site):
             pg.click('.filter button[data-f="ai"]');R['glossary:filter']=pg.evaluate(shown+"===+document.querySelector('.filter button[data-f=ai] span').textContent");c.close()
             c,pg=page('glossary/astro');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('.article-body h2')[2].scrollIntoView()");pg.wait_for_timeout(400)
             R['glossary:contents']=pg.evaluate("(a=>a.length===1&&a[0].hash==='#'+document.querySelectorAll('.article-body h2')[2].id)(document.querySelectorAll('#contents a[aria-current]'))");c.close()
+        if os.path.exists(site+'/insights'):
+            # every copy button takes exactly the text of its own block
+            c,pg=page('insights/migrate-website-with-claude-code');pg.evaluate("navigator.clipboard.writeText=async t=>{window.taken=t}")
+            R['insights:copy']=pg.evaluate("async()=>{for(const b of document.querySelectorAll('.figure-copy')){if(b.hidden)return false;b.click();await new Promise(r=>setTimeout(r));if(taken!==b.parentElement.querySelector('pre').textContent||b.textContent!=='Copied')return false}document.getElementById('copy-link').click();await new Promise(r=>setTimeout(r));return taken===document.querySelector('link[rel=canonical]').href}");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")

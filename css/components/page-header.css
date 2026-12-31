@@ -1,5 +1,5 @@
 /* Page header: the opening block of an inner page (eyebrow, title, lede, actions).
-   <section class="page-header [page-header--center] [page-header--tall]"><div class="container">
+   <section class="page-header [page-header--center] [page-header--tall] [page-header--wide]"><div class="container">
      <p class="eyebrow">Eyebrow</p>
      <h1 class="page-header-title">Title</h1>
      <p class="page-header-lede">One or two sentences.</p>
@@ -7,7 +7,8 @@
      <dl class="stat-list stat-list--sm stat-list--strip page-header-facts">facts</dl>  (optional)
    </div></section>
    --center  centred text, for headers that stand alone (Work, Intro).
-   --tall    a full section's bottom padding, for headers that carry content below them (Contact).
+   --wide    title and lede may each run in one line across the page (Insights).
+  --tall    a full section's bottom padding, for headers that carry content below them (Contact).
    The title is the <PageTitle> component: two lines of nearly the same length, never a narrow column of words. */
 @layer components {
 .page-header{padding:var(--page-header-padding-top) 0 var(--page-header-padding-bottom)}
@@ -17,6 +18,7 @@
 .page-header-lede{margin:var(--page-header-lede-gap) 0 0;max-width:var(--page-header-lede-width);font-size:var(--page-header-lede-size);line-height:var(--page-header-lede-line-height);color:var(--page-header-lede-color)}
 .page-header-actions{margin-top:var(--page-header-actions-gap)}
 .page-header-facts.stat-list{margin-top:var(--page-header-facts-gap)}
+.page-header--wide{--page-header-lede-width:none;--page-header-padding-bottom:var(--space-40-64)}
 .page-header--center{text-align:center}
 .page-header--center .eyebrow,.page-header--center .page-header-actions{justify-content:center}
 .page-header--center .eyebrow,.page-header--center .page-header-title,.page-header--center .page-header-lede{margin-inline:auto}

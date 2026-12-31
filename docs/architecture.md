@@ -13,7 +13,7 @@ How synq.design is engineered, and why. The visual design is fixed (the approved
 
 Hosting: **Cloudflare Pages** with Git integration (every push to `main` deploys; every branch and pull request gets a preview URL), Pages Functions for the one dynamic endpoint (`/api/contact`), Cloudflare DNS, CDN and TLS. Workers with Static Assets is the alternative; Pages is simpler for a static site with one function and needs no extra config.
 
-**No CMS yet.** Case studies are data files and the glossary is one Markdown file per term (`src/data/glossary/`, read by `src/data/glossary.ts`). A blog would work the same way. Move to a headless CMS only when non-developers publish weekly.
+**No CMS yet.** Case studies are data files and the glossary is one Markdown file per term (`src/data/glossary/`, read by `src/data/glossary.ts`). Insights, the articles, work the same way (`src/data/insights/`, read by `src/data/insights.ts`). Move to a headless CMS only when non-developers publish weekly.
 
 ## Project structure
 

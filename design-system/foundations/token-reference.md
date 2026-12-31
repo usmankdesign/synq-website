@@ -10,6 +10,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--font-family-mono` | `"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace` |
 | `--font-family-sans` | `"Messina Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
 
 ### Colour: base
