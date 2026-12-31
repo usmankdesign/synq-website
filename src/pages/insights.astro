@@ -1,22 +1,17 @@
 ---
-// Insights: the newest article wide, the others in a grid, then glossary terms to start with. The articles are files in src/data/insights/ (see src/data/insights.ts).
+// Insights: the newest article wide, the others in a grid. The articles are files in src/data/insights/ (see src/data/insights.ts).
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
-import SectionHead from '../components/SectionHead.astro';
 import AutoGrid from '../components/AutoGrid.astro';
 import InsightCard from '../components/InsightCard.astro';
-import LinkCards from '../components/LinkCards.astro';
 import Cta from '../components/Cta.astro';
 import { insights } from '../data/insights';
-import { bySlug as term } from '../data/glossary';
 
 const URL = 'https://synq.design/insights';
 const [first, ...others] = insights;
-const start = [['website-migration', 'transfer'], ['301-redirect', 'signpost'], ['astro', 'code'], ['answer-engine-optimization', 'magnifier']]
-  .map(([slug, icon]) => { const t = term(slug!); return { icon: icon!, name: t.term, text: t.definition, href: t.href }; });
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -52,20 +47,15 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader variant="center" labelledby="in-h">
+<PageHeader variant="wide" labelledby="in-h">
 <Eyebrow marker={false}>Insights</Eyebrow>
-<PageTitle id="in-h" lines={['Guides on design,', 'websites and AI.']} />
+<PageTitle id="in-h" lines={['Guides on design, websites and AI.']} />
 <p class="page-header-lede">Steps to follow, figures and sources, for founders and marketing teams at startups.</p>
 </PageHeader>
 
 <Section space="flush-top">
 {first && <InsightCard article={first} featured />}
 {others.length > 0 && <AutoGrid>{others.map(a => <InsightCard article={a} />)}</AutoGrid>}
-</Section>
-
-<Section tone="muted" labelledby="terms-h">
-<SectionHead id="terms-h" title="New to these words?" titleGrey="Start with the glossary." lede="Short definitions with examples, for the terms our guides use most." link={{ href: 'glossary.html', label: 'See all terms' }} layout="split" />
-<LinkCards items={start} />
 </Section>
 
 <Cta />

@@ -2,8 +2,6 @@
    One Mist card with a title, the drawing and a note. Black, white, gray and light yellow only: yellow marks what the text is about.
    .prose--rich: the lists of an article, as hairline rows with a small mark or a number. */
 @layer components {
-/* The code font: Geist Mono (SIL Open Font License), 400 to 600, only the characters code needs (8 KB). It loads only where an article shows code. */
-@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400 600;src:url("../../src/assets/fonts/geist-mono-basic.woff2") format("woff2")}
 .figure{margin:0;padding:var(--space-16-24);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .figure :is(ul,ol,p){margin:0;padding:0;list-style:none}
 .figure li+li{margin-top:0}

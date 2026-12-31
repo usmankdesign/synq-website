@@ -1,23 +1,36 @@
 ---
 // InsightVisual: the covers of the articles in /insights. kind: migration. An article names its kind in the front matter (`cover`).
-// The window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+// A finished page in a browser window, and in front of it the black window where the work is done. Black, white, gray and yellow only.
+// For a screen reader it is one picture: `alt`. See design-system/components/insight-card.md.
 import CheckMark from '../CheckMark.astro';
-import ResultVisual, { type Example } from '../ResultVisual.astro';
-import '../../../css/components/visual-window.css';
+import Icon from '../Icon.astro';
+import '../../../css/components/visual.css';
+import '../../../css/components/code-font.css';
+import '../../../css/components/insight-visual.css';
 interface Props { kind: string }
 const { kind } = Astro.props;
-const covers: Record<string, Example> = {
-  migration: { kind: 'move', title: 'Website migration', app: 'globe', tool: ['On preview', 'yellow'], done: 'Ready to go live',
-    alt: 'Example of a migration check: four old addresses beside their new ones, two unchanged and two redirected, and 250 of 250 pages match.',
-    head: ['Old page', 'New page', 'Result'],
-    rows: [['/pricing', '/pricing', 'Same'], ['/pay', '/payroll', '301'], ['/hiring', '/hiring', 'Same'], ['/about-us', '/about', '301']],
-    total: ['Pages that match', '250 of 250'] },
+interface Cover { alt: string; address: string; status: string; headline: string[]; text: string[]; button: string; ask: string; steps: [string, string][] }
+const covers: Record<string, Cover> = {
+  migration: {
+    alt: 'Example of a website migration with Claude Code: the finished page on a preview address, and the four steps that led to it, from the list of 250 addresses to a comparison with 0 problems.',
+    address: 'preview.yoursite.com', status: '250 of 250 pages match',
+    headline: ['Same website,', 'new code.'], text: ['Every page and', 'address came along.'], button: 'Get started',
+    ask: 'Move yoursite.com to Astro', steps: [['List addresses', '250'], ['Import articles', '212'], ['Write redirects', '38'], ['Compare pages', '0 problems']] },
 };
-const cover = covers[kind];
-if (!cover) throw new Error(`Insights: there is no cover "${kind}"`);
-const { head, ...x } = cover;
+const x = covers[kind];
+if (!x) throw new Error(`Insights: there is no cover "${kind}"`);
 ---
-<ResultVisual example={x}>
-<div class="visual-records"><p>{head.map((h: string) => <span>{h}</span>)}</p>{x.rows.map(([from, to, result]: string[]) => <p><span class="visual-quiet">{from}</span><span>{to}</span><span class="visual-row"><CheckMark />{result}</span></p>)}</div>
-<p class="visual-row is-between"><span class="visual-quiet">{x.total[0]}</span><strong>{x.total[1]}</strong></p>
-</ResultVisual>
+<div class="visual visual--cover" role="img" aria-label={x.alt}>
+<span class="tag tag--sm">Example</span>
+<div class="cover">
+<div class="cover-page">
+<p class="cover-bar"><span class="cover-dots"><i></i><i></i><i></i></span><span class="cover-address"><Icon name="ui/lock" />{x.address}</span></p>
+<div class="cover-body"><strong>{x.headline.map(l => <span>{l} </span>)}</strong><p class="visual-quiet">{x.text.map(l => <span>{l} </span>)}</p><b>{x.button}</b></div>
+</div>
+<div class="cover-work">
+<p class="cover-ask"><Icon name="ai/claude" />{x.ask}</p>
+<ul>{x.steps.map(([name, result]) => <li><CheckMark />{name}<span>{result}</span></li>)}</ul>
+</div>
+<p class="visual-done"><CheckMark />{x.status}</p>
+</div>
+</div>

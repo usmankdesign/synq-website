@@ -1,11 +1,11 @@
 # Page header
 The opening block of an inner page: eyebrow, title, a one- or two-sentence lede and, optionally, actions or filters below.
 
-**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
+**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--wide` (title and lede may each run in one line across the page, as on Insights), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
 **Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><PageTitle id="wh-h" lines={[...]} /><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`.
 
-**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
+**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. With `--wide`, one entry gives a title in one line. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 

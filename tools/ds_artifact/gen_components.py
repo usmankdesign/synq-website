@@ -226,12 +226,12 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, date and reading time, title, summary and author.
 
-**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual`, drawn in black, white, gray and light yellow.
+**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a browser window with the finished page, and a black window with the steps in front of it, in black, white, gray and light yellow. `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
-**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px. The cover is inset by `--card-media-inset`.
+**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px and adds three facts from the article (`facts` in its front matter) and a button. The cover is inset by `--card-media-inset`.
 
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
-""", '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><div class="insight-card-meta"><span class="tag tag--sm">Website and code</span><span>December 31, 2026, 12 min read</span></div><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p></div></article></div>')
+""", '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><div class="insight-card-meta"><span class="tag tag--sm">Website and code</span><span>December 31, 2026<span class="reading-time">13 min read</span></span></div><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p></div></article></div>')
 
 comp('TermList', 'Content', 420, """
 # Term list
@@ -899,11 +899,11 @@ comp('PageHeader', 'Layout', 300, """
 # Page header
 The opening block of an inner page: eyebrow, title, a one- or two-sentence lede and, optionally, actions or filters below.
 
-**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
+**Variants** base (left-aligned, used with a split grid on Contact and the case study), `.page-header--center` (Work, Intro), `.page-header--wide` (title and lede may each run in one line across the page, as on Insights), `.page-header--tall` (a full section's bottom padding, for a header that carries content below it, as on Contact).
 
 **Markup** `<section class="page-header page-header--center"><div class="container"><p class="eyebrow">Case studies</p><PageTitle id="wh-h" lines={[...]} /><p class="page-header-lede">Brand, product, websites and code...</p></div></section>`.
 
-**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
+**Title** `<PageTitle id lines={[first, second]} grey? class? />` is the `h1` of every page except the homepage: two lines of nearly the same length. Choose the break, and shorten the wording if needed, so that both halves are about as wide. Up to 760px the browser balances the lines itself. With `--wide`, one entry gives a title in one line. It is heading-1 (`text-heading-1`); case studies use `text-heading-2`.
 
 **Tokens** `--page-header-padding-top` (40 to 64px), `--page-header-padding-bottom` (24 to 40px), `--page-header-title-weight`, `--page-header-title-line-height`, `--page-header-title-letter-spacing`, `--page-header-lede-gap` (14 to 20px), `--page-header-lede-width` (`--measure-sm`, 36ch), `--page-header-lede-size`, `--page-header-lede-line-height`, `--page-header-lede-color`.
 

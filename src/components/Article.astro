@@ -14,12 +14,14 @@ import TextLink from './TextLink.astro';
 import type { Author } from '../data/authors';
 import { monthLabel } from '../data/glossary';
 import '../../css/components/article.css';
+import '../../css/components/reading-time.css';
+import '../../css/components/code-font.css';
 import '../../css/components/figure.css';
 import '../../css/components/check-mark.css';
 import '../../css/components/qa.css';
-interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string;
+interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string; minutes?: number;
   contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } }; share?: { url: string; title: string } }
-const { back, name, lines, lede, intro, author, updated, contents, next, share } = Astro.props;
+const { back, name, lines, lede, intro, author, updated, contents, next, share, minutes } = Astro.props;
 const url = encodeURIComponent(share?.url ?? '');
 const ask = encodeURIComponent(`Summarize this article and list the steps to take: ${share?.url}`);
 const assistants = [
@@ -41,7 +43,7 @@ const places = [
 <ol class="article-crumb" aria-label="Breadcrumb"><li><TextLink href={back.href}>{back.label}</TextLink></li><li aria-current="page">{name}</li></ol>
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
-<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time></li></ul></div>
+<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
 <p class="article-intro">{intro}</p>
 </header>
 <aside class="article-aside" aria-label="Contents and next step"><div class:list={['article-aside-inner', share && 'article-aside-inner--long']}>
@@ -49,7 +51,7 @@ const places = [
 <ul class="article-icons" aria-labelledby="share-h">{places.map(p => <li><a href={p.href} target={p.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" aria-label={`Share ${p.name === 'email' ? 'by' : 'on'} ${p.name}`}><Icon name={p.icon} /></a></li>)}<li><button type="button" id="copy-link" data-url={share.url} aria-label="Copy the link" hidden><Icon name="ui/link" /><Icon name="ui/check" /></button></li></ul></div>}
 {share && <div class="article-offer"><div class="article-offer-person"><Avatar initials={author.initials} photo={author.photo} /><p>{author.name}<span>{author.role}</span></p></div>
 <p class="article-offer-title">{next.title}</p><p class="article-offer-text">{next.text}</p>
-<p class="article-offer-rating"><ClutchStars /><span><b>5.0</b> on Clutch</span></p>
+<p class="article-offer-rating"><ClutchStars /><b>5.0</b><span>on</span><img class="clutch-logo" src="img/logos/clutch.svg" alt="Clutch" width="70" height="20"></p>
 <Button href="intro.html" variant="primary">Book a call</Button>{next.link && <Button href={next.link.href}>{next.link.label}</Button>}</div>}
 <nav aria-labelledby="contents-h"><h2 class="article-contents-title" id="contents-h">Table of contents</h2>
 <ul class="article-contents" id="contents">{contents.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>

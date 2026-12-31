@@ -11,6 +11,11 @@
 .insight-card h2 a:focus-visible{border-radius:var(--radius-4);outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
 .insight-card-body>p{margin:var(--space-title-gap) 0 var(--space-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .insight-card-foot{--avatar-radius-sm:var(--radius-round);display:flex;align-items:center;gap:var(--space-12);width:100%;margin-top:auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.insight-card-foot p{margin:0}
+.insight-card-foot p span{display:block;color:var(--color-text-secondary)}
+.insight-card-foot .button{margin-left:auto}
+.insight-card-facts{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-16);width:100%;margin:0 0 var(--space-32);padding:var(--space-24) 0 0;border-top:var(--border-width-thin) solid var(--color-border-default);list-style:none;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.insight-card-facts b{display:block;margin-bottom:var(--space-4);font-size:var(--text-heading-4-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);color:var(--color-text-primary)}
 .insight-card-arrow{display:grid;place-items:center;width:var(--size-40);height:var(--size-40);margin-left:auto;border-radius:var(--radius-12);box-shadow:var(--ring-control);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
 .insight-card-arrow svg{width:var(--size-16);height:var(--size-16)}
 @media (hover:hover){.insight-card:hover .insight-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
@@ -21,5 +26,6 @@
   .insight-card--featured h2{margin-top:var(--space-24);font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
   .insight-card--featured .insight-card-body>p{margin-top:var(--space-heading-gap);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing)}
 }
+@media (max-width:480px){.insight-card-foot{flex-wrap:wrap}.insight-card-foot .button{width:100%;margin:var(--space-12) 0 0}}
 @media (prefers-reduced-motion:reduce){.insight-card-arrow{transition:none}}
 }

@@ -53,7 +53,7 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<Article back={{ href: 'insights.html', label: 'Insights' }} name={t.name} lines={t.lines} lede={t.lede} intro={t.intro} author={usman} updated={t.updated} contents={contents} share={{ url: URL, title: t.headline }}
+<Article back={{ href: 'insights.html', label: 'Insights' }} name={t.name} lines={t.lines} lede={t.lede} intro={t.intro} author={usman} updated={t.updated} minutes={t.minutes} contents={contents} share={{ url: URL, title: t.headline }}
   next={{ title: t.ask, text: t.offer, link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
 <Fragment set:html={text} />
 <Fragment slot="after">
