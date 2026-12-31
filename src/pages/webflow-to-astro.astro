@@ -100,8 +100,8 @@ const ld = {
 <Fragment slot="aside"><Eyebrow marker={false}>{data.proof.eyebrow}</Eyebrow><h2 class="section-title" id="proof-h">{data.proof.title}</h2></Fragment>
 <Stack gap="xl">
 <Stack gap="md">{data.proof.text.map(t => <p class="text-lead text-secondary">{t}</p>)}</Stack>
+<Cluster><TextLink href="projects/compound.html">See a site we built in Webflow</TextLink><TextLink href="services.html#website-migrations">All migration services</TextLink></Cluster>
 <StatList items={data.proof.items} size="sm" label="Checks on synq.design" />
-<Cluster><TextLink href="guide-ai-website-editing.html">How to let AI edit your site safely</TextLink><TextLink href="projects/compound.html">See a site we built in Webflow</TextLink><TextLink href="services.html#website-migrations">All migration services</TextLink></Cluster>
 </Stack>
 </AsideSplit>
 </Section>

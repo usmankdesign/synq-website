@@ -4,6 +4,7 @@
      <h1 class="page-header-title">Title</h1>
      <p class="page-header-lede">One or two sentences.</p>
      <div class="cluster page-header-actions">buttons</div>  (optional)
+     <dl class="stat-list stat-list--sm stat-list--strip page-header-facts">facts</dl>  (optional)
    </div></section>
    --center  centred text, for headers that stand alone (Work, Intro).
    --tall    a full section's bottom padding, for headers that carry content below them (Contact).
@@ -15,7 +16,8 @@
 @media (max-width:760px){.page-header-break{display:none}}
 .page-header-lede{margin:var(--page-header-lede-gap) 0 0;max-width:var(--page-header-lede-width);font-size:var(--page-header-lede-size);line-height:var(--page-header-lede-line-height);color:var(--page-header-lede-color)}
 .page-header-actions{margin-top:var(--page-header-actions-gap)}
+.page-header-facts.stat-list{margin-top:var(--page-header-facts-gap)}
 .page-header--center{text-align:center}
 .page-header--center .eyebrow,.page-header--center .page-header-actions{justify-content:center}
-.page-header--center .page-header-title,.page-header--center .page-header-lede{margin-inline:auto}
+.page-header--center .eyebrow,.page-header--center .page-header-title,.page-header--center .page-header-lede{margin-inline:auto}
 }

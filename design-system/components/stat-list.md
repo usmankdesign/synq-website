@@ -1,9 +1,9 @@
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review. `strip`: four short facts in one thin rounded frame with a line between each, heading-4 values, for the hero of a page (Pricing); two columns below 1080px, one below 480px. Two to four words per value, one line per label.
 
-**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? strip? label? />`.
 
-**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
+**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` and `-strip` variants.
 
 **Accessibility** A `<dl>`: the label (`<dt>`) comes first in the markup so it reads "label, value"; the value shows on top visually. An optional `label` names the list.
 

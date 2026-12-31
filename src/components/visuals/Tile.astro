@@ -1,0 +1,7 @@
+---
+// Tile: an outline icon (src/icons/ui) on a small square, in a tint of the extended palette when `tone` is blue, orange or pink; "yellow" is our own, no tone is gray.
+import Icon from '../Icon.astro';
+interface Props { icon: string; tone?: string; class?: string }
+const { icon, tone, class: c } = Astro.props;
+---
+<i class:list={['visual-tile', tone && `is-${tone}`, c]}><Icon name={`ui/${icon}`} /></i>

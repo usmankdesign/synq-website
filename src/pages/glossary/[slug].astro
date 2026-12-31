@@ -1,0 +1,75 @@
+---
+// One glossary term. The text is src/data/glossary/<slug>.md; the page (layout, contents, sources, structured data) is the same for every term.
+import Page from '../../layouts/Page.astro';
+import Article from '../../components/Article.astro';
+import TextLink from '../../components/TextLink.astro';
+import Cta from '../../components/Cta.astro';
+import { entries, bySlug } from '../../data/glossary';
+import { articleHtml } from '../../data/figures';
+import { usman } from '../../data/authors';
+export const getStaticPaths = () => entries.map(e => ({ params: { slug: e.slug } }));
+const t = bySlug(Astro.params.slug!);
+const text = articleHtml(await t.compiledContent());
+const full = t.abbr ? `${t.term} (${t.abbr})` : t.term;
+const question = t.lines.join(' ');
+const URL = `https://synq.design/glossary/${t.slug}`;
+const more = [{ slug: 'related', text: 'Related terms' }, { slug: 'sources', text: 'Sources' }];
+const contents = [...t.headings.filter(h => h.depth === 2).map(h => ({ slug: h.slug, text: h.text })), ...more];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', '@id': URL + '#article', url: URL, mainEntityOfPage: URL, headline: question, description: t.description, inLanguage: 'en',
+      datePublished: '2026-12-31', dateModified: t.updated, image: 'https://synq.design/og.png', isPartOf: { '@id': 'https://synq.design/#site' },
+      author: { '@type': 'Person', '@id': usman.id, name: usman.name, jobTitle: usman.role, url: usman.url, award: usman.awards, sameAs: [usman.linkedin] },
+      publisher: { '@id': 'https://synq.design/#org' }, about: { '@id': URL + '#term' }, citation: t.sources.map(s => ({ '@type': 'WebPage', name: s.name, url: s.url })) },
+    { '@type': 'DefinedTerm', '@id': URL + '#term', name: t.term, ...(t.abbr && { alternateName: t.abbr }), description: t.definition, url: URL,
+      inDefinedTermSet: { '@id': 'https://synq.design/glossary#terms' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Glossary', item: 'https://synq.design/glossary' },
+      { '@type': 'ListItem', position: 3, name: full, item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={question}>
+<meta property="og:description" content={t.lede}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta property="article:modified_time" content={t.updated}>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<Article back={{ href: 'glossary.html', label: 'Glossary' }} name={full} lines={t.lines} lede={t.lede} intro={t.definition} author={usman} updated={t.updated} contents={contents}
+  next={{ title: 'Working on this right now?', text: 'Tell us where you are. You get a scope, a timeline and a fixed price within 48 hours.', link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
+<Fragment set:html={text} />
+<Fragment slot="after">
+<section class="article-more" aria-labelledby="related">
+<h2 id="related">Which related terms should you read next?</h2>
+<ul class="article-pills">{t.related.map(r => bySlug(r)).map(r => <li><a href={r.href}>{r.term}</a></li>)}</ul>
+<p>Or browse <TextLink href="glossary.html">all {entries.length} terms in the glossary</TextLink>.</p>
+</section>
+<section class="article-more" aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="article-sources">{t.sources.map(s => <li><a class="link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+</section>
+</Fragment>
+</Article>
+<Cta />
+<script>import '../../scripts/pages/article.ts';</script>
+</Page>

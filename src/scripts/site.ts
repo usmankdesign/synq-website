@@ -5,6 +5,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
  *   mobileNav   .mb toggles #mnav, closes on link click and Escape
  *   reveal      .rv, .cv and .code elements get .in once 15% is in view (8% above the fold edge)
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
+ *   menus       .has-menu (Services, Work) opens its panel on hover or with .nav-menu-button
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
  *   accordion   .accordion items open and close from their .accordion-trigger
  *   services    .service-showcase: one open row (first by default), the stage follows it; #id links open their row
@@ -51,7 +52,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
   // nav indicator + optional scroll spy
   const n = byId('nav');
   if (n) {
-    const ind = $('.site-nav-indicator', n), as = $$('a', n);
+    const ind = $('.site-nav-indicator', n), as = $$(':scope>li>a', n);
     let cur: HTMLElement | null = null;
     const mv = (a: HTMLElement | null) => {
       if (!ind) return;
@@ -77,6 +78,24 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
       spy();
     }
   }
+
+  // work and services menus: a panel opens under the pointer or with its button; Escape, a click outside and leaving with Tab close it
+  $$('.has-menu').forEach(item => {
+    const toggle = $('.nav-menu-button', item)!;
+    let wait = 0;
+    const set = (open: boolean, delay = 0) => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => toggle.setAttribute('aria-expanded', String(item.classList.toggle('is-open', open))), delay);
+    };
+    (['pointerenter', 'pointerleave'] as const).forEach((type, i) => item.addEventListener(type, e => { if (e.pointerType === 'mouse') set(!i, 120); }));
+    toggle.addEventListener('click', () => set(!item.classList.contains('is-open')));
+    // a click or the focus somewhere else, or Escape
+    ['pointerdown', 'focusin', 'keydown'].forEach(type => document.addEventListener(type, e => {
+      const key = (e as KeyboardEvent).key;
+      if (key === 'Escape' && $('.nav-menu :focus', item)) toggle.focus();
+      if (key ? key === 'Escape' : !item.contains(e.target as Node)) set(false);
+    }));
+  });
 
   // CTA parallax
   const ci = byId('ctaimg');
@@ -175,12 +194,10 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
   const L = $$('.location-card');
   if (L.length) {
     const up = () => L.forEach(l => {
-      const tz = l.dataset.tz, d = new Date();
-      const t = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d);
-      const h = +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }).format(d) % 24;
-      const part = (k: Intl.DateTimeFormatPartTypes) => t.find(x => x.type === k)?.value ?? '';
+      const at = (parts: Intl.DateTimeFormatOptions) => new Date().toLocaleTimeString('en-US', { timeZone: l.dataset.tz, hour: 'numeric', ...parts });
+      const h = parseInt(at({ hour12: false })) % 24, [clock, half] = at({ minute: '2-digit' }).split(/\s/);
       const time = $('.location-card-time', l), status = $('.location-card-status em', l);
-      if (time) time.innerHTML = part('hour') + ':' + part('minute') + '<small>' + part('dayPeriod') + '</small>';
+      if (time) time.innerHTML = `${clock}<small>${half}</small>`;
       const on = h >= Number(l.dataset.from) && h < Number(l.dataset.to);
       l.classList.toggle('is-active', on);
       if (status) status.textContent = on ? 'Online' : 'Offline';

@@ -13,7 +13,6 @@ import Stack from '../components/Stack.astro';
 import Cluster from '../components/Cluster.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
-import TextLink from '../components/TextLink.astro';
 import IconTile from '../components/IconTile.astro';
 import Collage from '../components/Collage.astro';
 import SyncWave from '../components/SyncWave.astro';
@@ -47,7 +46,7 @@ const ld = {
   ],
 };
 ---
-<Page>
+<Page current="about">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -102,10 +101,10 @@ const ld = {
 </Section>
 
 <Section space="flush-top" id="ai" labelledby="ai-h" container={false}>
-<FaceWall people={team.members} label="The people who make the calls"><SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} id="ai-h" layout="center" />
+<FaceWall people={team.members} label="The people who make the calls"><SectionHead eyebrow={data.ai.eyebrow} title={data.ai.title} titleGrey={data.ai.titleGrey} lede={data.ai.lede} link={data.ai.link} id="ai-h" layout="center" />
 <div class="about-ai-human"><p class="text-body text-secondary">{data.ai.human.label}</p><ul class="tag-list">{data.ai.human.words.map(w => <li class="tag tag--lg tag--muted">{w}</li>)}</ul></div></FaceWall>
 <div class="container about-ai-after"><div class="about-ai-cards">{data.ai.cards.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
-<Cluster class="about-more" justify="center"><TextLink href={data.ai.link.href}>{data.ai.link.label}</TextLink></Cluster></div>
+</div>
 </Section>
 
 <Section space="continue" id="together" labelledby="together-h">

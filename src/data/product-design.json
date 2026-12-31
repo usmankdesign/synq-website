@@ -1,0 +1,918 @@
+{
+  "updated": "2026-12-30",
+  "note": "Built 2026-12-30 on the shared service page. Subjects follow other studios' service pages (Usman, 2026-12-30: study DesignMe, Goodspeed and other competitors, then do better); the words and pictures are our own. Facts about clients come from src/data/case-studies.json. Not confirmed by Usman yet: product design from $4,500 in four to six weeks (based on the website price); Design at $3,000 a month comes from pricing.json, also unconfirmed.",
+  "seo": {
+    "slug": "product-design",
+    "name": "Product design",
+    "serviceType": "UX and UI product design",
+    "title": "Product design for SaaS and AI software | Synq",
+    "description": "UX and UI design for SaaS, AI tools and web apps. See the plan week by week, what you keep and the price. From $4,500 in four to six weeks.",
+    "ogTitle": "Product design for SaaS and AI software | Synq",
+    "ogDescription": "Flows, screens, states and a design system your engineers can build from. See the plan, the price and the work.",
+    "offers": [
+      {
+        "name": "UX audit",
+        "minPrice": 1500
+      },
+      {
+        "name": "Product design project",
+        "minPrice": 4500
+      },
+      {
+        "name": "Ongoing product design",
+        "monthly": 3000
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Product design",
+    "title": [
+      "Product design that makes",
+      "complex software simple."
+    ],
+    "lede": "We design SaaS platforms, dashboards and AI tools that people understand on the first day. A project takes four to six weeks, from $4,500."
+  },
+  "work": {
+    "eyebrow": "Recent product work",
+    "title": "A few of our",
+    "titleGrey": "recent interfaces.",
+    "lede": "Product screens and page systems from recent projects, with the results each company reported.",
+    "projects": [
+      {
+        "name": "Workwize",
+        "image": "img/workwize-ui-scenes.webp"
+      },
+      {
+        "name": "Compound Real Estate Bonds",
+        "image": "img/compound-app.webp"
+      },
+      {
+        "name": "Nexigence AI",
+        "image": "img/nexigence-homepage.webp"
+      }
+    ],
+    "link": {
+      "href": "projects.html",
+      "label": "See all projects"
+    }
+  },
+  "schedule": {
+    "eyebrow": "Our process",
+    "title": "How your product",
+    "titleGrey": "project works.",
+    "lede": "A full project in four to six weeks, or an audit in one. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+    "hint": "Choose any step to see what happens there.",
+    "keep": "What you keep",
+    "note": "A typical plan. The dates for your project are in your written scope.",
+    "plans": [
+      {
+        "id": "product",
+        "name": "Product design",
+        "time": "4 to 6 weeks",
+        "summary": "From the first look to handoff",
+        "unit": "Week",
+        "count": 6,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Access, notes and sign-offs",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.08,
+                "end": 0.9,
+                "row": 1,
+                "text": "One call on the product, the people who use it, your goals and where they get stuck.",
+                "keep": [
+                  "Written scope",
+                  "Dates",
+                  "Shared channel"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Product access",
+                "icon": "folder",
+                "start": 0.3,
+                "end": 1.6,
+                "row": 2,
+                "text": "A demo account, your analytics and the requests your team hears most.",
+                "keep": [
+                  "List of open questions"
+                ]
+              },
+              {
+                "name": "Flows OK",
+                "icon": "checks",
+                "start": 2.03,
+                "end": 2.9,
+                "row": 1,
+                "text": "You approve the main journeys, and your engineers confirm what the data allows.",
+                "keep": [
+                  "Approved flows"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Wireframes OK",
+                "icon": "checks",
+                "start": 3.2,
+                "end": 4.2,
+                "row": 1,
+                "text": "You approve the structure in gray, before we add color and detail.",
+                "keep": [
+                  "Approved wireframes"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Your notes",
+                "icon": "pencil",
+                "start": 3.8,
+                "end": 4.9,
+                "row": 2,
+                "text": "You comment on the final screens once a week, all in one place.",
+                "keep": [
+                  "One list of changes"
+                ]
+              },
+              {
+                "name": "Handoff",
+                "icon": "rocket-launch",
+                "start": 5.05,
+                "end": 5.96,
+                "row": 1,
+                "text": "The Figma file, the components and the notes are yours.",
+                "keep": [
+                  "Figma file",
+                  "Component library",
+                  "Walkthrough"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Research and UX",
+            "text": "Audit, flows, wireframes",
+            "icon": "path",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "Product audit",
+                "icon": "magnifier",
+                "start": 0.08,
+                "end": 1.2,
+                "row": 1,
+                "text": "We use the product like a new customer, look at your numbers and rank every place people get stuck.",
+                "keep": [
+                  "Ranked list of problems"
+                ]
+              },
+              {
+                "name": "User flows",
+                "icon": "path",
+                "start": 0.9,
+                "end": 1.9,
+                "row": 2,
+                "text": "How people get from the first screen to the result they came for, and how the screens connect.",
+                "keep": [
+                  "Flow map",
+                  "Screen list"
+                ]
+              },
+              {
+                "name": "Wireframes",
+                "icon": "layout-dashboard",
+                "start": 1.9,
+                "end": 3.1,
+                "row": 1,
+                "text": "Gray screens for the layout, the order and the states, linked so you can click through them.",
+                "keep": [
+                  "Wireframes",
+                  "Clickable prototype"
+                ],
+                "image": {
+                  "src": "img/workwize-wireframes.webp",
+                  "caption": "Wireframes, Workwize"
+                }
+              },
+              {
+                "name": "User test",
+                "icon": "users",
+                "start": 2.5,
+                "end": 3.6,
+                "row": 2,
+                "text": "A few people from outside the team try the prototype. We fix what they stumble on.",
+                "keep": [
+                  "Test notes"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "UI design",
+            "text": "Look, screens, components",
+            "icon": "palette",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Visual direction",
+                "icon": "swatches",
+                "start": 2.6,
+                "end": 3.7,
+                "row": 1,
+                "text": "Two or three looks on one of your own screens, so you compare real options.",
+                "keep": [
+                  "Approved look"
+                ]
+              },
+              {
+                "name": "Final screens",
+                "icon": "layout-dashboard",
+                "start": 3.75,
+                "end": 5,
+                "row": 1,
+                "text": "Every screen in full, for each size and role, with its empty, loading and error states.",
+                "keep": [
+                  "Final screens",
+                  "Every state"
+                ],
+                "image": {
+                  "src": "img/workwize-ui-scenes.webp",
+                  "caption": "Product scenes, Workwize"
+                }
+              },
+              {
+                "name": "Components",
+                "icon": "components",
+                "start": 4,
+                "end": 5.2,
+                "row": 2,
+                "text": "The repeated parts become one library, with names your developers use too.",
+                "keep": [
+                  "Component library",
+                  "Design tokens"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Specs, review, optional build",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Specs",
+                "icon": "note",
+                "start": 4.1,
+                "end": 5,
+                "row": 1,
+                "text": "Spacing, behavior and edge cases, written next to each screen.",
+                "keep": [
+                  "Specs for developers"
+                ]
+              },
+              {
+                "name": "Build review",
+                "icon": "eye",
+                "start": 5.05,
+                "end": 5.96,
+                "row": 1,
+                "text": "We go through the first built screens with your engineers and list what is off.",
+                "keep": [
+                  "Review list"
+                ]
+              },
+              {
+                "name": "Front-end build",
+                "icon": "code",
+                "start": 4.1,
+                "end": 5.96,
+                "row": 2,
+                "text": "Our engineers turn the approved screens into front-end code, together with your team. You decide after the design, and it has its own quote.",
+                "keep": [
+                  "Code in your repository"
+                ],
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "audit",
+        "name": "UX audit",
+        "time": "5 to 7 days",
+        "summary": "What to fix first, and why",
+        "unit": "Day",
+        "count": 7,
+        "lanes": [
+          {
+            "name": "You",
+            "text": "Access and one call",
+            "icon": "users",
+            "hue": "neutral",
+            "steps": [
+              {
+                "name": "Kickoff",
+                "icon": "chat",
+                "start": 0.08,
+                "end": 0.95,
+                "row": 1,
+                "text": "One short call on your goals and what worries you.",
+                "keep": [
+                  "Written scope"
+                ],
+                "milestone": true
+              },
+              {
+                "name": "Product access",
+                "icon": "folder",
+                "start": 0.5,
+                "end": 1.9,
+                "row": 2,
+                "text": "A demo account and your analytics, if you have them.",
+                "keep": [
+                  "List of open questions"
+                ]
+              },
+              {
+                "name": "Results call",
+                "icon": "rocket-launch",
+                "start": 6,
+                "end": 6.95,
+                "row": 1,
+                "text": "We go through the findings together and agree on what comes first.",
+                "keep": [
+                  "Ranked findings",
+                  "Plan for the next step"
+                ],
+                "milestone": true,
+                "ink": true
+              }
+            ]
+          },
+          {
+            "name": "Review",
+            "text": "Every main task, step by step",
+            "icon": "magnifier",
+            "hue": "pink",
+            "steps": [
+              {
+                "name": "Walkthrough",
+                "icon": "cursor",
+                "start": 0.6,
+                "end": 2.6,
+                "row": 1,
+                "text": "We go through each main task as a new user, on a computer and a phone.",
+                "keep": [
+                  "Notes on every step"
+                ]
+              },
+              {
+                "name": "Numbers",
+                "icon": "chart-bar",
+                "start": 1.9,
+                "end": 3.2,
+                "row": 2,
+                "text": "Where people leave, and what your support team hears.",
+                "keep": [
+                  "Drop-off points"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Findings",
+            "text": "Ranked by impact",
+            "icon": "ranking",
+            "hue": "orange",
+            "steps": [
+              {
+                "name": "Marked-up screens",
+                "icon": "note",
+                "start": 2.6,
+                "end": 4.3,
+                "row": 1,
+                "text": "Each problem marked on your own screens, with a reason and a fix.",
+                "keep": [
+                  "Marked-up screens"
+                ]
+              },
+              {
+                "name": "Ranking",
+                "icon": "ranking",
+                "start": 3.9,
+                "end": 5,
+                "row": 2,
+                "text": "What to fix first, by impact and effort.",
+                "keep": [
+                  "Ranked list"
+                ]
+              },
+              {
+                "name": "One redesign",
+                "icon": "palette",
+                "start": 4.4,
+                "end": 5.9,
+                "row": 1,
+                "text": "One screen redesigned in full, so you see the direction and not only read about it.",
+                "keep": [
+                  "One final screen"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Handoff and build",
+            "text": "Report, optional fixes",
+            "icon": "code",
+            "hue": "blue",
+            "steps": [
+              {
+                "name": "Report",
+                "icon": "article",
+                "start": 4.9,
+                "end": 6.3,
+                "row": 1,
+                "text": "Everything in one file that your team can work from, with or without us.",
+                "keep": [
+                  "Report",
+                  "List of tasks"
+                ]
+              },
+              {
+                "name": "Fixes",
+                "icon": "wrench",
+                "start": 5.3,
+                "end": 6.95,
+                "row": 2,
+                "text": "We can design and build the first fixes with you. The price of the audit is credited, and the work has its own quote.",
+                "keep": [
+                  "Fixed screens"
+                ],
+                "optional": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Four steps from",
+    "titleGrey": "first look to handoff.",
+    "lede": "You get a written scope and a fixed price within 48 hours of our first call.",
+    "label": "Steps of a product design project",
+    "keep": "What you keep",
+    "steps": [
+      {
+        "id": "understand",
+        "when": "Week 1",
+        "name": "Understand",
+        "icon": "magnifier",
+        "text": "We use your product the way a new customer would, read what support hears and talk to your team. Then we rank the problems by how much each one costs you.",
+        "keep": [
+          "Product audit",
+          "Ranked problems",
+          "Main user tasks",
+          "Goals to measure"
+        ],
+        "image": {
+          "src": "img/workwize-team-at-work.webp",
+          "alt": "Two colleagues at a shared desk with laptops",
+          "caption": "People at work, from the Workwize project"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "map",
+        "when": "Week 1 to 3",
+        "name": "Map",
+        "icon": "path",
+        "text": "Every flow is drawn in gray first, from the first login to the result. You click through it and change the order while changing it is still cheap.",
+        "keep": [
+          "User flows",
+          "Screen list",
+          "Wireframes",
+          "Clickable prototype"
+        ],
+        "image": {
+          "src": "img/workwize-wireframes.webp",
+          "alt": "Gray wireframes of the Workwize website pages, shown at an angle",
+          "caption": "Wireframes, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "design",
+        "when": "Week 2 to 5",
+        "name": "Design",
+        "icon": "palette",
+        "text": "We design the final screens with real data in them, long names and empty lists too. People from outside your team try them before your engineers start.",
+        "keep": [
+          "Final screens",
+          "Every state",
+          "User test notes",
+          "Light and dark"
+        ],
+        "image": {
+          "src": "img/workwize-ui.webp",
+          "alt": "Workwize interface scene listing devices with repair and replace actions",
+          "caption": "Device list, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "handoff",
+        "when": "Week 4 to 6",
+        "name": "Hand off",
+        "icon": "components",
+        "text": "The repeated parts become one library with clear names. We walk your engineers through it and review the first screens they build.",
+        "keep": [
+          "Component library",
+          "Design tokens",
+          "Written specs",
+          "Build review"
+        ],
+        "image": {
+          "src": "img/ai-penguin-spec.webp",
+          "alt": "AI Penguin page sections with spacing measurements for the build",
+          "caption": "Measurements for the build, AI Penguin"
+        },
+        "link": {
+          "href": "projects/ai-penguin.html",
+          "label": "See the AI Penguin case study"
+        }
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "A product people learn",
+    "titleGrey": "without a manual.",
+    "lede": "Six results from every product project. Choose one to see what usually happens and what you get with us.",
+    "label": "What you get from a product design project",
+    "usual": "What usually happens",
+    "ours": "What you get with us",
+    "items": [
+      {
+        "id": "win",
+        "name": "A first win, sooner",
+        "topic": "Onboarding",
+        "usual": "New users land on an empty dashboard with ten things to click. Most look around for a minute, plan to come back later and never do.",
+        "ours": "The first session leads to one real result. We cut every step that can wait, fill the screen with an example and show people how far they have come.",
+        "points": [
+          "One goal for the first session",
+          "Example data, not a blank page",
+          "Setup people can finish later"
+        ],
+        "example": {"kind": "onboard", "app": "cube", "title": "Fleet", "search": "Search", "alt": "The home screen of a product for company devices. A side menu, a setup list with three of four steps done, and the last step open with one button: place the first order", "face": "img/team-shah.webp", "menu": [["home", "Home"], ["devices", "Devices"], ["orders", "Orders"], ["people", "People"], ["reports", "Reports"]], "lead": "Get set up", "count": "3 of 4 done", "tasks": [["Create your workspace", "globe", "blue"], ["Invite your team", "people", "orange"], ["Choose who approves", "form", "pink"]], "now": ["Place your first order", "Pick a laptop. We filled in the rest."], "buttons": ["Choose a laptop", "Later"], "done": "First order in 4 minutes"}
+      },
+      {
+        "id": "flow",
+        "name": "No dead ends",
+        "topic": "User flows",
+        "usual": "Each screen looks fine alone, but nobody drew the way between them. People reach a page with no next step and write to support.",
+        "ours": "We draw the whole way first, with the turns that go wrong: a card that fails, a role without access, a plan that runs out. Each one leads somewhere.",
+        "points": [
+          "Mapped from start to result",
+          "Checked with your engineers"
+        ],
+        "example": {"kind": "flow", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": ["100%"], "nodes": [["cart", "Cart", "1 item, $1,200", "blue"], ["card", "Payment", "Card or invoice", "orange"], ["done", "Order placed", "Receipt sent", "yellow"], ["retry", "Try another card", "Cart is saved", "pink"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
+      },
+      {
+        "id": "data",
+        "name": "Dashboards people read",
+        "topic": "Data",
+        "usual": "Twelve charts, all the same size, and a filter nobody touches. Your customers export everything to a spreadsheet and build their own.",
+        "ours": "We start from the question people open the page with. The answer is the biggest thing on the screen, and the rest is one click deeper.",
+        "points": [
+          "One question for each view",
+          "Clear on a laptop and a phone",
+          "Tables that stay readable"
+        ],
+        "example": {"kind": "dash", "app": "devices", "title": "Devices", "alt": "A dashboard that opens with one answer: 12 devices need attention, 4 more than last month. A line chart shows the last six months, and a short table lists the first devices to fix", "label": "Devices that need attention", "value": "12", "delta": "4 more than in November", "ranges": ["6 months", "Year"], "points": [5, 6, 5, 8, 8, 12], "months": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "scale": ["12", "6", "0"], "cols": ["Device", "Team", "Issue"], "rows": [["Laptop 14", "Design", "Battery", "pink"], ["Laptop 16", "Sales", "Screen", "orange"], ["Phone 8", "Support", "Update", "blue"]], "done": "The answer comes first"}
+      },
+      {
+        "id": "ai",
+        "name": "AI people can trust",
+        "topic": "AI interfaces",
+        "usual": "A chat box is added in the corner. It answers with confidence, nobody can tell where the answer came from, and people stop using it.",
+        "ours": "The AI shows what it wants to do, why, and what it looked at. People approve, change or undo it, so it earns its place in their day.",
+        "points": [
+          "Sources in plain sight",
+          "Approve, edit or undo",
+          "Clear when it is not sure"
+        ],
+        "example": {"kind": "agent", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "tool": ["To review", "yellow"], "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
+      },
+      {
+        "id": "states",
+        "name": "Every state designed",
+        "topic": "Edge cases",
+        "usual": "The design shows a perfect day: full lists, short names, fast loading. Your engineers invent the rest late in the sprint.",
+        "ours": "Empty, loading, error and success are drawn next to the main screen. Each one says what happened and what to do next, in words people use.",
+        "points": [
+          "Empty, loading, error, success",
+          "Long names and missing pictures"
+        ],
+        "example": {"kind": "states", "alt": "The same orders card in four states: empty with a first action, loading, an error with a way to try again, and filled with two orders", "name": "Orders", "names": ["Empty", "Loading", "Error", "Success"], "empty": ["No orders yet", "New order"], "error": ["Orders did not load", "Try again"], "rows": [["Laptop 14", "New"], ["Keyboard", "Sent"], ["Phone 8", "Arrived"]], "done": "No surprises in the build"}
+      },
+      {
+        "id": "system",
+        "name": "One system, design and code",
+        "topic": "Design system",
+        "usual": "Five kinds of buttons and three date pickers. Every new feature starts from zero, and the product slowly stops looking like one product.",
+        "ours": "One library that design and code share, with the same names on both sides. Your team, or an AI agent, can build the next screen from it.",
+        "points": [
+          "Components and tokens",
+          "Same names in Figma and code",
+          "Ready for AI tools"
+        ],
+        "example": {"kind": "system", "app": "component", "title": "Button", "alt": "The button in a component library: three variants in four states, and a table with the same token names in design and in code", "tool": ["Stable", "blue"], "states": ["Default", "Hover", "Focus", "Disabled"], "variants": ["Primary", "Secondary", "Quiet"], "text": "Save", "cols": ["Token", "Figma", "Code"], "rows": [["Fill", "action/primary", "action-primary", "palette", "blue"], ["Corner", "radius/small", "radius-small", "board", "orange"], ["Height", "size/medium", "size-medium", "sliders", "pink"]], "done": "Same in Figma and code"}
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "title": "Four ways to get",
+    "titleGrey": "your product designed.",
+    "lede": "Hiring, a large agency and a freelancer can all work. This is how they usually differ from a project with us.",
+    "label": "Ways to get a product designed, compared",
+    "heads": [
+      "In-house hire",
+      "Agency",
+      "Freelancer"
+    ],
+    "rows": [
+      [
+        "Price",
+        "From $4,500, fixed in writing",
+        "A salary, every month",
+        "A quote after a long pitch",
+        "By the hour or the day"
+      ],
+      [
+        "First screens",
+        "In the second week",
+        "After hiring and onboarding",
+        "After a longer discovery",
+        "Depends on their calendar"
+      ],
+      [
+        "Who does the work",
+        "Senior people you meet",
+        "One person, with one set of skills",
+        "Often a junior team",
+        "One person"
+      ],
+      [
+        "User testing",
+        "Part of every project",
+        "If there is time",
+        "Often an extra service",
+        "Rarely included"
+      ],
+      [
+        "Design system",
+        "Built with the screens",
+        "Grows slowly, if at all",
+        "Usually a separate phase",
+        "Often only a style page"
+      ],
+      [
+        "Working with engineers",
+        "Specs, then a build review",
+        "Every day",
+        "A handoff file",
+        "Depends on the person"
+      ],
+      [
+        "Files and rights",
+        "All yours",
+        "All yours",
+        "Check the contract",
+        "Check the contract"
+      ]
+    ]
+  },
+  "cards": {
+    "id": "fix-first",
+    "eyebrow": "What we fix first",
+    "title": "The places where",
+    "titleGrey": "products lose people.",
+    "lede": "An audit ranks every problem by impact and effort. These six come up first most often.",
+    "items": [
+      {
+        "icon": "signpost",
+        "name": "Onboarding",
+        "text": "Long sign-ups that people quit, and a first session that ends before the product makes sense."
+      },
+      {
+        "icon": "path",
+        "name": "Core flows",
+        "text": "The everyday task people came for, buried under years of features and extra steps."
+      },
+      {
+        "icon": "rocket-launch",
+        "name": "Activation",
+        "text": "How quickly a new user gets to the first win, and everything that stands in the way."
+      },
+      {
+        "icon": "note",
+        "name": "Empty and error states",
+        "text": "A dashboard with no next step, or an error that never says what to do. People meet these every day."
+      },
+      {
+        "icon": "users",
+        "name": "Roles that share one flow",
+        "text": "Admins, members and guests pushed through a flow that was made for only one of them."
+      },
+      {
+        "icon": "components",
+        "name": "Design system drift",
+        "text": "Five button styles and three ways to do one thing. It slows your team down and confuses users."
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say.",
+    "titleGrey": "In their own words.",
+    "lede": "Reviews from the teams behind our brand and website projects."
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One project,",
+    "titleGrey": "or a team every month.",
+    "lede": "Start with an audit if you are not sure what to fix. Choose a project for a new product or a redesign, and a monthly plan for everything after it.",
+    "listLabel": "What's included",
+    "plans": [
+      {
+        "id": "audit",
+        "name": "UX audit",
+        "price": "$1,500",
+        "per": "per audit",
+        "time": "five to seven days",
+        "text": "What to fix first, and one screen redesigned.",
+        "cta": "Start the audit",
+        "items": [
+          "Every main task reviewed",
+          "Findings ranked by impact",
+          "Notes on your own screens",
+          "One screen redesigned in full",
+          "Credited if you continue with us"
+        ]
+      },
+      {
+        "id": "project",
+        "name": "Product design project",
+        "from": "From",
+        "price": "$4,500",
+        "per": "per project",
+        "time": "four to six weeks",
+        "text": "A new product or a full redesign of its main flows, ready to build.",
+        "cta": "Plan your product work",
+        "featured": true,
+        "items": [
+          "Audit, user flows and wireframes",
+          "Final screens and every state",
+          "A prototype tested with users",
+          "Component library and tokens",
+          "Specs and a review of the build"
+        ]
+      },
+      {
+        "id": "monthly",
+        "name": "Ongoing product design",
+        "price": "$3,000",
+        "per": "per month",
+        "time": "billed monthly",
+        "text": "Part of our Design plan: your product designers, every month.",
+        "cta": "Talk about monthly work",
+        "items": [
+          "New features in existing flows",
+          "User tests, fixes and UX cleanup",
+          "Design system upkeep and growth",
+          "Reviews of what your team builds",
+          "Month to month, pause or stop anytime"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Related services",
+    "title": "What should come next?",
+    "lede": "The same team can build it, launch it and explain it, so nothing gets lost between two companies.",
+    "link": {
+      "href": "intro.html",
+      "label": "Discuss the full scope"
+    },
+    "items": [
+      {
+        "icon": "code",
+        "name": "Custom development",
+        "text": "The approved screens as real components, in your own repository.",
+        "href": "services.html#custom-development"
+      },
+      {
+        "icon": "phone",
+        "name": "Mobile app design",
+        "text": "The same product on iOS and Android, with one shared system.",
+        "href": "services/mobile-app-design.html"
+      },
+      {
+        "icon": "layout-page",
+        "name": "Website design",
+        "text": "A website that explains the product as clearly as the product works.",
+        "href": "services/website-design.html"
+      },
+      {
+        "icon": "magic-wand",
+        "name": "AI MVP cleanup",
+        "text": "A prototype built with AI tools, turned into a product you can grow.",
+        "href": "services.html#ai-mvp-cleanup"
+      },
+      {
+        "icon": "film",
+        "name": "Motion design",
+        "text": "Launch videos and product animations made from the real screens.",
+        "href": "services/motion-design.html"
+      },
+      {
+        "icon": "pen",
+        "name": "Brand identity",
+        "text": "A brand that looks the same in the product and everywhere around it.",
+        "href": "services/brand-identity.html"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you start",
+    "title": "Questions about product design.",
+    "items": [
+      {
+        "id": "what",
+        "q": "What does a product design project include?",
+        "a": "<p>An audit of what you have, user flows, wireframes, final screens with every state, a prototype tested with people, a component library and a handoff to your engineers. If you are starting from an idea, we replace the audit with a closer look at your users and the products they use today.</p>"
+      },
+      {
+        "id": "ux-ui",
+        "q": "Is this UX or UI design?",
+        "a": "<p>Both, done by the same people. UX is how the product works and in what order. UI is what people see and touch. Splitting them between two teams is how good flows end up as confusing screens.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does it take?",
+        "a": "<p>Four to six weeks for one product area or a first version. A product with many roles or a lot of old features takes longer. We split it into parts and finish the most valuable one first.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does product design cost?",
+        "a": "<p>A project starts at $4,500 and a UX audit costs $1,500. The price depends on the number of flows and roles, not on how many screens we draw. It is fixed in writing before we start. Ongoing design work is $3,000 a month.</p>"
+      },
+      {
+        "id": "learn",
+        "q": "How do you learn a complicated product quickly?",
+        "a": "<p>We use it. You give us a demo account, a call with someone who sells or supports it, and the questions customers ask most. By the end of the first week we should be able to demo it back to you. If we can’t, we say so.</p>"
+      },
+      {
+        "id": "engineers",
+        "q": "Can you work with our engineers and product managers?",
+        "a": "<p>Yes, from the first week. Engineers check the flows before we draw final screens, so nothing depends on data you don’t have. We join your Slack and your planning, and we review the first screens you build.</p>"
+      },
+      {
+        "id": "system",
+        "q": "Can you use the design system we already have?",
+        "a": "<p>Yes. We build with your components and only add what is missing. If the system has drifted apart from the code, we will show you where and suggest what to clean up first.</p>"
+      },
+      {
+        "id": "build",
+        "q": "Can you also build it?",
+        "a": "<p>Yes. Our engineers turn the approved screens into React and TypeScript components in your repository. The Design + Development plan covers both for $5,500 a month.</p>"
+      },
+      {
+        "id": "fit",
+        "q": "When are we not the right choice?",
+        "a": "<p>If you need a full-time designer in the office every day, hire one. We can help you until they start. And if your main problem is a missing feature, not a confusing one, talk to your engineers first.</p>"
+      }
+    ]
+  }
+}

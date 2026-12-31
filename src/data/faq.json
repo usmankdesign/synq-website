@@ -101,12 +101,12 @@
         {
           "id": "seo-aeo",
           "q": "Will our website be built for SEO and AI answers?",
-          "a": "<p>Yes. Synq websites ship with fast, accessible front ends, a clear heading structure, page-level metadata, structured data (schema.org JSON-LD), an XML sitemap and an llms.txt file, so they can be found in Google and cited in AI answers from tools such as ChatGPT, Perplexity and Google AI Overviews.</p>"
+          "a": "<p>Yes. Synq websites ship with fast, accessible front ends, a clear heading structure, page-level metadata, <a href='/glossary/schema-markup'>structured data</a> (schema.org JSON-LD), an XML sitemap and an llms.txt file, so they can be found in Google and cited in AI answers from tools such as ChatGPT, Perplexity and Google AI Overviews.</p>"
         },
         {
           "id": "what-is-aeo",
           "q": "What are AEO and GEO?",
-          "a": "<p>Answer engine optimization (AEO) and generative engine optimization (GEO) are the practice of making content easy for AI systems to find, trust and quote in their answers, alongside ranking in traditional search. In controlled tests, adding statistics, citing sources and adding quotations improved how visible a source was in generative engine answers by roughly 30 to 40% (<a href=\"https://arxiv.org/abs/2311.09735\" rel=\"noopener\">Aggarwal et al., GEO, KDD 2024</a>). A 2026 study found that fixing why a page was being passed over, such as a missing detail like price, raised citations far more than adding statistics or quotes (<a href=\"https://www.searchenginejournal.com/adding-stats-quotes-barely-moved-ai-citations-study-finds/600401/\" rel=\"noopener\">Search Engine Journal</a>). So the best FAQ answers are direct, complete and specific.</p>"
+          "a": "<p><a href='/glossary/answer-engine-optimization'>Answer engine optimization (AEO)</a> and <a href='/glossary/generative-engine-optimization'>generative engine optimization (GEO)</a> are the practice of making content easy for AI systems to find, trust and quote in their answers, alongside ranking in traditional search. In controlled tests, adding statistics, citing sources and adding quotations improved how visible a source was in generative engine answers by roughly 30 to 40% (<a href=\"https://arxiv.org/abs/2311.09735\" rel=\"noopener\">Aggarwal et al., GEO, KDD 2024</a>). A 2026 study found that fixing why a page was being passed over, such as a missing detail like price, raised citations far more than adding statistics or quotes (<a href=\"https://www.searchenginejournal.com/adding-stats-quotes-barely-moved-ai-citations-study-finds/600401/\" rel=\"noopener\">Search Engine Journal</a>). So the best FAQ answers are direct, complete and specific.</p>"
         },
         {
           "id": "edit-with-ai",
@@ -148,7 +148,7 @@
         {
           "id": "ai-mvp-cleanup",
           "q": "Can Synq turn our AI-built prototype into a real product?",
-          "a": "<p>Yes. AI MVP cleanup takes a prototype built with AI coding tools and turns it into a product that scales: a consistent design system, components in React, Next.js and TypeScript inside your repository, and accessible, fast front ends your team can keep building on.</p>"
+          "a": "<p>Yes. AI MVP cleanup takes a prototype built with AI coding tools and turns it into a product that scales: a consistent <a href='/glossary/design-system'>design system</a>, components in React, Next.js and TypeScript inside your repository, and accessible, fast front ends your team can keep building on.</p>"
         },
         {
           "id": "ai-and-taste",

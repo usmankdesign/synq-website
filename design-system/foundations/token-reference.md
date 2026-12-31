@@ -483,6 +483,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-bg-page` | `var(--color-gray-1)` |
 | `--color-surface-disabled` | `var(--color-gray-a3)` |
 | `--color-surface-glass` | `var(--color-white-a3)` |
+| `--color-surface-glow` | `var(--color-yellow-a3)` |
 | `--color-surface-hover-subtle` | `var(--color-gray-a2)` |
 | `--color-surface-inverse` | `var(--color-black)` |
 | `--color-surface-inverse-raised` | `var(--color-white-a2)` |
@@ -617,12 +618,16 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--grid-cols-4` | `repeat(4,minmax(0,1fr))` |
 | `--grid-columns` | `12` |
 | `--grid-split-2-1` | `minmax(0,2fr) minmax(0,1fr)` |
+| `--grid-split-2-3` | `minmax(0,2fr) minmax(0,3fr)` |
+| `--grid-split-3-2` | `minmax(0,3fr) minmax(0,2fr)` |
 | `--grid-split-3-8` | `minmax(0,3fr) minmax(0,8fr)` |
 | `--grid-split-4-7` | `minmax(0,4fr) minmax(0,7fr)` |
 | `--grid-split-5-6` | `minmax(0,5fr) minmax(0,6fr)` |
+| `--grid-split-5-7` | `minmax(0,5fr) minmax(0,7fr)` |
 | `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
 | `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
+| `--grid-split-3-2-1` | `minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 | `--layout-gutter` | `clamp(20px,12.0000px + 2.5000vw,48px)` |
 | `--layout-max-width` | `1560px` |
@@ -700,6 +705,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--ring-media` | `0 0 0 1px var(--color-border-default)` |
 | `--ring-media-inverse` | `0 0 0 1px var(--color-white-a3)` |
 | `--ring-none` | `inset 0 0 0 1px transparent` |
+| `--ring-note` | `0 0 0 2px var(--color-yellow-9)` |
 | `--ring-pulse-end` | `0 0 0 8px transparent` |
 | `--ring-pulse-start` | `0 0 0 0 var(--color-yellow-a6)` |
 | `--ring-selected` | `0 0 0 2px var(--color-black)` |
@@ -747,6 +753,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--z-mobile-nav` | `79` |
 | `--z-overlay` | `90` |
 | `--z-skip-link` | `300` |
+| `--z-sticky` | `10` |
 | `--z-topbar` | `81` |
 
 ## 3. Component
@@ -758,6 +765,24 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--booking-inset` | `var(--size-40)` |
 | `--booking-width` | `calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))` |
+
+### Article
+
+| Token | Value |
+|---|---|
+| `--article-aside-width` | `var(--size-320)` |
+| `--article-column-gap` | `var(--space-64-96)` |
+| `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
+| `--article-padding-top` | `var(--space-48-80)` |
+| `--article-width` | `calc(var(--measure-xl)*1.06)` |
+
+### Price
+
+| Token | Value |
+|---|---|
+| `--price-color` | `var(--color-text-primary)` |
+| `--price-secondary` | `var(--color-text-secondary)` |
+| `--price-size` | `var(--text-heading-3-size)` |
 
 ### Schedule
 
@@ -792,7 +817,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-featured-bg` | `var(--color-surface-raised)` |
 | `--plan-featured-color` | `var(--color-text-primary)` |
 | `--plan-price-gap` | `var(--space-32)` |
-| `--plan-price-size` | `var(--text-heading-3-size)` |
 | `--plan-text-width` | `var(--measure-title-lg)` |
 | `--plan-text-width-two` | `var(--measure-sm)` |
 
@@ -806,7 +830,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-featured-bg` | `var(--color-surface-inverse)` |
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
-| `--offer-price-size` | `var(--text-heading-3-size)` |
 | `--offer-promise-bg` | `var(--color-surface-muted)` |
 | `--offer-ring` | `var(--ring-control)` |
 | `--offer-window-bg` | `var(--color-surface-muted)` |
@@ -822,7 +845,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tab-switch-bg` | `var(--color-surface-raised)` |
 | `--tab-switch-color` | `var(--color-text-primary)` |
 | `--tab-switch-gap` | `var(--space-content-gap)` |
-| `--tab-switch-height` | `var(--size-40)` |
+| `--tab-switch-height` | `var(--size-48)` |
 | `--tab-switch-inset` | `var(--space-4)` |
 | `--tab-switch-thumb` | `var(--color-surface-inverse)` |
 
@@ -844,33 +867,70 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--agent-yellow` | `var(--color-accent-soft)` |
 | `--agent-yellow-label` | `var(--color-accent-faint)` |
 
+### Visual
+
+| Token | Value |
+|---|---|
+| `--visual-bg` | `var(--color-surface-raised)` |
+| `--visual-dot` | `var(--size-8)` |
+| `--visual-edge` | `var(--color-border-default)` |
+| `--visual-mark` | `var(--color-accent-soft)` |
+| `--visual-stage` | `var(--color-surface-muted)` |
+| `--visual-stagger` | `var(--duration-200)` |
+| `--visual-tone` | `var(--color-surface-muted)` |
+| `--visual-tone-soft` | `var(--color-surface-muted)` |
+| `--visual-width` | `var(--size-560)` |
+| `--visual-zoom` | `.62` |
+
+### Deck slide
+
+| Token | Value |
+|---|---|
+| `--deck-slide-scrim` | `var(--color-black-a7)` |
+
+### Auto tabs
+
+| Token | Value |
+|---|---|
+| `--auto-tabs-hold` | `var(--motion-loop-drift)` |
+
+### Value tabs
+
+| Token | Value |
+|---|---|
+| `--value-tabs-active-bg` | `var(--color-surface-muted)` |
+| `--value-tabs-blur` | `blur(var(--space-4))` |
+| `--value-tabs-columns` | `minmax(0,3fr) minmax(0,4fr) minmax(0,5fr)` |
+| `--value-tabs-inset` | `var(--space-16-24)` |
+| `--value-tabs-line` | `var(--color-border-default)` |
+| `--value-tabs-panel-columns` | `minmax(0,4fr) minmax(0,5fr)` |
+| `--value-tabs-shift` | `var(--motion-distance-lg)` |
+
+### Compare table
+
+| Token | Value |
+|---|---|
+| `--compare-table-cell-padding` | `var(--space-16-20) var(--space-16-24)` |
+| `--compare-table-label-width` | `var(--size-160-200)` |
+| `--compare-table-label-width-compact` | `var(--size-120)` |
+| `--compare-table-line` | `var(--color-border-inverse-default)` |
+| `--compare-table-own-bg` | `var(--color-surface-inverse-raised)` |
+| `--compare-table-width` | `var(--size-880)` |
+
 ### Step tabs
 
 | Token | Value |
 |---|---|
 | `--step-tabs-bg` | `var(--color-surface-raised)` |
-| `--step-tabs-gap` | `var(--space-32)` |
-| `--step-tabs-inset` | `var(--space-16)` |
+| `--step-tabs-gap` | `var(--space-48-80)` |
+| `--step-tabs-inset` | `var(--space-24-40)` |
 | `--step-tabs-line` | `var(--color-border-default)` |
 | `--step-tabs-line-active` | `var(--color-border-strong)` |
 | `--step-tabs-line-offset` | `calc(.5*var(--size-40) + var(--space-8))` |
 | `--step-tabs-name-size` | `var(--text-heading-4-size)` |
 | `--step-tabs-radius` | `var(--radius-surface)` |
 | `--step-tabs-tab-width` | `calc(var(--size-120) + var(--space-8))` |
-| `--step-tabs-top` | `var(--space-32)` |
-
-### Keep list
-
-| Token | Value |
-|---|---|
-| `--keep-list-gap` | `var(--space-8)` |
-| `--keep-list-height` | `var(--size-32)` |
-| `--keep-list-padding-x` | `var(--space-12)` |
-| `--keep-list-radius` | `var(--radius-badge)` |
-| `--keep-list-tint-1` | `var(--color-accent-blue-faint)` |
-| `--keep-list-tint-2` | `var(--color-accent-pink-faint)` |
-| `--keep-list-tint-3` | `var(--color-accent-orange-faint)` |
-| `--keep-list-tint-4` | `var(--color-accent-faint)` |
+| `--step-tabs-top` | `var(--space-32-48)` |
 
 ### Check mark
 
@@ -879,6 +939,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--check-mark-bg` | `var(--color-accent-soft)` |
 | `--check-mark-color` | `var(--color-text-accent-strong)` |
 | `--check-mark-icon-size` | `var(--size-12)` |
+| `--check-mark-raised-bg` | `var(--color-surface-raised)` |
+| `--check-mark-raised-color` | `var(--color-text-primary)` |
 | `--check-mark-size` | `var(--size-16)` |
 
 ### Check list
@@ -889,19 +951,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--check-list-gap` | `var(--space-12)` |
 | `--check-list-line` | `var(--color-border-default)` |
 | `--check-list-padding-y` | `var(--space-12-16)` |
-
-### Decision table
-
-| Token | Value |
-|---|---|
-| `--decision-table-bg` | `var(--color-surface-muted)` |
-| `--decision-table-border` | `var(--color-border-default)` |
-| `--decision-table-head-bg` | `var(--color-surface-muted-strong)` |
-| `--decision-table-head-padding-y` | `var(--space-16)` |
-| `--decision-table-padding-x` | `var(--space-24-32)` |
-| `--decision-table-padding-y` | `var(--space-24)` |
-| `--decision-table-radius` | `var(--radius-surface)` |
-| `--decision-table-row-hover` | `var(--color-surface-hover-subtle)` |
 
 ### Result card
 
@@ -1330,6 +1379,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--stat-list-item-gap` | `var(--space-8)` |
 | `--stat-list-padding-top` | `var(--space-16-24)` |
 | `--stat-list-padding-top-sm` | `var(--space-16)` |
+| `--stat-list-strip-bg` | `var(--color-surface-raised)` |
+| `--stat-list-strip-padding` | `var(--space-24-32)` |
+| `--stat-list-strip-value-size` | `var(--text-heading-4-size)` |
 | `--stat-list-value-size` | `var(--text-heading-1-size)` |
 
 ### Stat card
@@ -1485,9 +1537,9 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--nav-bg` | `var(--color-gray-a3)` |
 | `--nav-item-radius` | `var(--radius-12)` |
-| `--nav-radius` | `var(--radius-16)` |
+| `--nav-menu-veil` | `var(--color-black-a4)` |
+| `--nav-menu-width` | `calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))` |
 
 ### Footer
 
@@ -1520,6 +1572,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--page-header-actions-gap` | `var(--space-24-32)` |
+| `--page-header-facts-gap` | `var(--space-content-gap)` |
 | `--page-header-lede-color` | `var(--color-text-secondary)` |
 | `--page-header-lede-gap` | `var(--space-heading-gap)` |
 | `--page-header-lede-line-height` | `var(--text-lead-line-height)` |

@@ -1,0 +1,37 @@
+---
+// BrandVisual: the pictures of the brand identity page. kind: scale | logo | palette | rules | launch | folder.
+// One kind for each result of the page; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-brand.css';
+import '../../../css/components/visual-window.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `ui/${name}` as IconName;
+---
+<ResultVisual example={x}>
+{x.kind === 'scale' && <ul class="visual-scales">{x.scales.map(([from, to, own, ...others]: string[], i: number) => <li><p><span>{from}</span><span>{to}</span></p><p class="visual-scale"><u class={`is-${x.tones[i]}`} style={`left:${Math.max(...others.map(Number).filter(o => o < Number(own)))}%;right:${100 - Number(own)}%;${at(4 + i * 2)}`}></u>{others.map(o => <i style={`left:${o}%`}></i>)}<b style={`left:${own}%;${at(3 + i * 2)}`}><img src={x.logo} alt="" loading="lazy"></b></p></li>)}</ul>}
+{x.kind === 'scale' && <p class="visual-legend"><span><img src={x.logo} alt="" loading="lazy">{x.legend[0]}</span><span><i></i>{x.legend[1]}</span></p>}
+{x.kind === 'logo' && <>
+<ul class="visual-tabs">{x.tabs.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>
+<div class="visual-canvas"><img class="visual-picture" src={x.picture} alt="" loading="lazy"><p class="visual-select" style={at(1)}><i></i><i></i><i></i><i></i></p></div>
+<ul class="visual-sizes">{x.sizes.map((s: string, i: number) => <li style={at(2 + i * 2)}><p><img src={x.logo} width={s} height={s} alt="" loading="lazy"></p><span class="visual-quiet">{s} px</span></li>)}</ul>
+</>}
+{x.kind === 'palette' && <>
+<div class="visual-canvas"><ul class="visual-swatches">{x.colors.map(([name, color, ink]: string[], i: number) => <li style={`background:${color};color:${ink};${at(i)}`}>{name}{!i && <span>{color.toUpperCase()}</span>}</li>)}</ul><b class="visual-cursor" style={at(8)}><Icon name="pointer" /><span>{x.copied}</span></b></div>
+<ul class="visual-pictures">{x.images.map(([src, name]: string[], i: number) => <li style={at(5 + i)}><img src={src} alt="" loading="lazy"><span class="visual-quiet">{name}</span></li>)}</ul>
+</>}
+{x.kind === 'rules' && <div class="visual-guide">
+<ul class="visual-menu">{x.menu.map(([i, t]: string[], n: number) => <li class:list={[!n && 'is-on']}><Icon name={icon(i)} />{t}</li>)}</ul>
+<div><p><strong>{x.heading}</strong></p>
+<ul class="visual-rules">{x.rules.map(([src, text, look]: string[], i: number) => <li style={at(i * 2)}><p class={`is-${look}`}><img src={src} alt="" loading="lazy"></p><p>{i < 2 ? <CheckMark /> : <i class="visual-no"><Icon name="close" /></i>}{text}</p></li>)}</ul></div>
+</div>}
+{x.kind === 'launch' && <>
+<div class="visual-progress"><p><strong>{x.progress}</strong><span class="visual-quiet">100%</span></p><p class="visual-meter"><i style={at(8)}></i></p></div>
+<ul class="visual-rows visual-rows--pictures">{x.rows.map(([src, name, text]: string[], i: number) => <li style={at(i * 2)}><img src={src} alt="" loading="lazy"><p>{name}<span class="visual-quiet">{text}</span></p><b class={`visual-pill is-${x.tones[i]}`}>{x.status}</b><CheckMark /></li>)}</ul>
+</>}
+{x.kind === 'folder' && <ul class="visual-files">{x.files.map(([src, name, type, y]: string[], i: number) => <li style={at(i * 2)}><img src={src} style={y && `object-position:50% ${y}`} alt="" loading="lazy"><p>{name}<b class={`visual-pill is-${x.tones[i]}`}>{type}</b></p></li>)}</ul>}
+</ResultVisual>

@@ -1,0 +1,35 @@
+---
+// ResultVisual: the picture on the right of a ValueTabs panel. One white window floats in the middle of a Mist stage, with room on every side,
+// and a small note on its corner says the outcome. That frame, its spacing and its type never change; what is inside does: every result shows one idea in its own way, with the parts a real product has.
+// This is the frame. What is inside lives in src/components/visuals/, one file for each service page with its own CSS, so a page only loads its own pictures.
+// slots: the parts of the window, and "over" for something that stands in front of it. Without a title there is no window: the four states of the product page stand in "over".
+// The bar is the header of a product: `app` (an outline icon of src/icons/ui) and the title on the left; on the right `tool`, a status with its tone, or the slot "tools".
+// Tones: about 70% black, white, gray and yellow, 30% orange, blue and pink of the extended palette (Usman, 2026-12-30); 90% and 10% on the mobile page (2026-12-31).
+// For a screen reader it is one picture: `alt`. `--i` is a part's turn when the tab opens. See design-system/components/result-visual.md.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import Tile from './visuals/Tile.astro';
+import '../../css/components/visual.css';
+export interface Example {
+  kind: string;
+  title?: string; app?: string; alt: string; done?: string;
+  [part: string]: any;
+}
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+---
+<div class={`visual visual--${x.kind}`} role="img" aria-label={x.alt}>
+<span class="tag tag--sm">Example</span>
+<div class="visual-frame">
+{x.title && <div class="visual-window">
+<div class="visual-bar"><Icon name={`ui/${x.app}`} /><strong>{x.title}</strong><slot name="tools" />{x.tool && <b class:list={['visual-pill', x.tool[1] && `is-${x.tool[1]}`]}>{x.tool[0]}</b>}</div>
+<div class="visual-body">
+{x.head && <div class="visual-head">{x.head[0].startsWith('img/') ? <i class="visual-tile"><img src={x.head[0]} alt="" loading="lazy"></i> : <Tile icon={x.head[0]} tone={x.head[5]} />}<p><strong>{x.head[1]}</strong><span class="visual-quiet">{x.head[2]}</span></p>{x.head[3] && <b class:list={['visual-pill', x.head[4] && 'is-on']} style={at(10)}>{x.head[3]}</b>}</div>}
+<slot />
+</div>
+</div>}
+<slot name="over" />
+{x.done && <p class="visual-done" style={at(12)}><CheckMark />{x.done}</p>}
+</div>
+</div>

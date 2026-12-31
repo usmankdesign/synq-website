@@ -1,5 +1,6 @@
 /* Section head: the heading block that opens a section. Holds an optional .eyebrow eyebrow, an .section-title
    (a <span> inside it sets a second line in grey) and an optional lede <p> or action.
+   With a link the lede and the link share .section-head-text: the link stands under the lede, at the same place in every section.
    Layouts: .section-head--split (heading left, lede right on the 12-column grid),
    .section-head--between (heading left, lede or button right), .section-head--center.
    .section-head--gap-lg: more space below, before content without a panel or cards of its own.
@@ -7,17 +8,18 @@
 @layer components {
 .section-head{margin-bottom:var(--section-head-gap)}
 .section-head--gap-lg{--section-head-gap:var(--space-content-gap-lg)}
-.section-head>p{margin:0;color:var(--color-text-secondary)}
+.section-head>p,.section-head-text>p{margin:0;color:var(--color-text-secondary)}
+.section-head-text{display:flex;flex-direction:column;gap:var(--space-16)}
 .section-head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
 .section-head--split>.section-title{grid-column:1/span 8;align-self:start}
-.section-head--split>p{grid-column:9/span 4}
+.section-head--split>p,.section-head--split>.section-head-text{grid-column:9/span 4}
 .section-head--between{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-16-24)}
 .section-head--between>p{max-width:var(--section-head-lede-width)}
 .section-head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-heading-gap);margin-inline:auto;max-width:var(--container-lg)}
-.section-head--center>p{max-width:var(--measure-lg)}
+.section-head--center>p,.section-head--center>.section-head-text{max-width:var(--measure-lg)}
 .section-head--center>.eyebrow{margin-bottom:calc(var(--space-eyebrow-gap) - var(--space-heading-gap));justify-content:center}
 .section-head--inverse .section-title span{color:var(--color-text-inverse-tertiary)}
-.section-head--inverse>p{color:var(--color-text-inverse-secondary)}
-@media (max-width:1200px){.section-head--split>.section-title,.section-head--split>p{grid-column:1/-1}.section-head--split>p{margin-top:var(--space-heading-gap)}}
+.section-head--inverse>p,.section-head--inverse>.section-head-text>p{color:var(--color-text-inverse-secondary)}
+@media (max-width:1200px){.section-head--split>:is(.section-title,p,.section-head-text){grid-column:1/-1}.section-head--split>:is(p,.section-head-text){margin-top:var(--space-heading-gap)}}
 @media (max-width:760px){.section-head--between{flex-direction:column;align-items:flex-start}}
 }

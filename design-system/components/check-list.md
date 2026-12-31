@@ -3,9 +3,11 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. On a gray (Mist) surface it takes `tone="raised"`: a black check in a white mark, so it stands out from the gray. On white and black it stays light yellow. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
+
+**Plain** `layout="plain"` for a short list inside a panel, such as "What you keep" in the step tabs: two columns without lines, four labels of two to four words, named with `labelledby`.
 
 **Tokens** `--check-list-*`, `--check-mark-*`. One column up to 480px.
 

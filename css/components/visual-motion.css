@@ -1,0 +1,79 @@
+/* Pictures of the motion design page: a film, a storyboard, a curve, a timeline, three cuts, light files. The window and its parts: visual.css. */
+@layer components {
+/* A film with its controls and four chapters; a storyboard with one remark */
+.visual .visual-film{aspect-ratio:16/7}
+.visual-scrub{display:flex;flex:1;gap:var(--space-2)}
+.visual-scrub i{flex:1;height:var(--size-4);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+.visual-scrub [class^=is-]{background:var(--visual-tone)}
+.visual-scrub i.is-done{background:var(--color-surface-inverse)}
+.visual .visual-chapters{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12)}
+.visual-chapters .visual-still{margin-bottom:var(--space-8)}
+.visual :is(.visual-chapters,.visual-board) .is-on .visual-still{box-shadow:0 0 0 var(--space-2) var(--visual-bg),0 0 0 var(--space-4) var(--color-surface-inverse)}
+.visual .visual-board{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.visual-board li{position:relative}
+.visual-board li p{margin-top:var(--space-4)}
+.visual-board li>:is(.check-mark,b){position:absolute;top:var(--space-8);right:var(--space-8)}
+.visual-board b{display:grid;place-items:center;width:var(--size-20);height:var(--size-20);border-radius:var(--radius-pill) var(--radius-pill) var(--radius-pill) 0;background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-remark{background:var(--color-surface-muted)}
+.visual .visual-remark .visual-tile{width:var(--size-32);height:var(--size-32);background:var(--visual-bg)}
+/* A curve, what it does to a card, and three timings */
+.visual-ease{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;gap:var(--space-32)}
+.visual-graph{position:relative;padding:0 0 var(--space-24) var(--space-24)}
+.visual-graph>span{position:absolute;bottom:0;left:var(--space-24)}
+.visual-graph>span:first-child{bottom:var(--space-24);left:0;writing-mode:sideways-lr}
+.visual .visual-graph svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linecap:round}
+.visual-graph path:nth-child(1){stroke:var(--visual-edge)}
+.visual-graph path:nth-child(2){stroke:var(--color-border-hover)}
+.visual-graph path:nth-child(3){stroke:var(--color-surface-inverse);stroke-width:3;stroke-dasharray:100}
+.visual-graph circle{fill:var(--color-accent);stroke:var(--color-surface-inverse)}
+.visual-ghosts{position:relative;height:var(--size-40);margin-bottom:var(--space-12)}
+.visual .visual-ease ul{margin-top:var(--space-8)}
+.visual-ghosts i{position:absolute;width:var(--size-32);height:var(--size-40);border-radius:var(--radius-badge);background:var(--color-accent);opacity:var(--visual-ghost)}
+.visual-ghosts i:last-child{opacity:var(--opacity-1);box-shadow:var(--ring-control-active)}
+.visual .visual-ease li{display:grid;grid-template-columns:var(--size-40) minmax(0,1fr) auto;gap:var(--space-8);align-items:center;min-height:var(--size-40);border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-ease li i{display:block;height:var(--size-8);border-radius:var(--radius-pill);background:var(--visual-tone)}
+.visual .visual-token{margin:var(--space-12) calc(-1*var(--space-16-24)) calc(-1*var(--space-16-24));padding:var(--space-12) var(--space-16-24);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual-token b{color:var(--color-accent)}
+/* A timeline under the card it moves: each part starts a little later */
+.visual-body:has(>.visual-paper+.visual-keys){gap:0}
+.visual-paper:has(.visual-product){justify-items:center}
+.visual-product{display:grid;grid-template-columns:auto auto;align-items:center;gap:var(--space-16);padding:var(--space-8) var(--space-16) var(--space-8) var(--space-8)}
+.visual .visual-product .visual-tile{width:var(--size-80);height:var(--size-80)}
+.visual .visual-product .visual-tile svg{width:var(--size-40);height:var(--size-40)}
+.visual-product .visual-button{margin-top:var(--space-8)}
+.visual-keys{--visual-names:var(--size-96);position:relative;padding:var(--space-12) var(--space-16-24) var(--space-16);border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual .visual-marks{display:flex;justify-content:space-between;padding:0 0 var(--space-8) var(--visual-names);color:var(--color-text-secondary)}
+.visual-keys li:has(>p){display:grid;grid-template-columns:var(--visual-names) minmax(0,1fr);align-items:center;min-height:var(--size-40);border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-keys li>p{position:relative;height:var(--size-20)}
+.visual-keys li i{position:absolute;inset-block:0;border-radius:var(--radius-4);background:var(--visual-tone)}
+.visual-keys li i:before,.visual-keys li i:after{content:"";position:absolute;top:50%;left:0;width:var(--size-8);height:var(--size-8);background:var(--color-surface-inverse);translate:-50% -50%;rotate:45deg}
+.visual-keys li i:after{left:100%}
+.visual-head-line{position:absolute;inset:var(--space-32) var(--space-16-24) 0 calc(var(--visual-names) + var(--space-16-24));pointer-events:none}
+.visual-head-line i{position:absolute;inset-block:0;left:52%;border-left:var(--border-width-thick) solid var(--color-surface-inverse)}
+.visual-head-line i:before{content:"";position:absolute;top:0;left:calc(-1*var(--border-width-thin));width:var(--size-12);height:var(--size-12);border-radius:var(--radius-round);background:var(--color-surface-inverse);translate:-50% -50%}
+/* One film, cut for three places */
+.visual .visual-cuts{display:grid;grid-template-columns:13fr 10fr 8fr;align-items:end;gap:var(--space-16)}
+.visual-cuts li{display:grid;gap:var(--space-12)}
+.visual-cuts .visual-card{position:relative;padding:0;overflow:hidden}
+.visual-cuts .visual-still{border-radius:0}
+.visual-cuts .is-square .visual-still{aspect-ratio:1}
+.visual-cuts .is-tall .visual-still{aspect-ratio:9/17}
+.visual-cuts .visual-card>.visual-row{padding:var(--space-8);white-space:nowrap}
+.visual-cuts .visual-still>:is(.visual-scrub,strong){position:absolute;right:var(--space-8);left:var(--space-8)}
+.visual-cuts .visual-still>.visual-scrub{top:var(--space-8)}
+.visual-still>.visual-scrub i:not(.is-done){background:var(--visual-bg)}
+.visual-cuts .visual-still>strong{bottom:var(--space-12)}
+.visual-logo{flex:none;width:var(--size-20);height:var(--size-20);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--ring-control)}
+/* Files that stay under a limit, and a page that can stand still */
+.visual-records .visual-tile{width:var(--size-24);height:var(--size-24)}
+.visual-records span:last-child{text-align:right}
+.visual-limit{height:var(--size-8);margin-top:var(--space-8);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.visual-limit i{display:block;height:100%;border-radius:inherit;background:var(--color-accent-blue)}
+@media (prefers-reduced-motion:no-preference){
+.is-active .visual-graph path:nth-child(3){animation:visual-draw var(--motion-loop-pulse) var(--motion-ease) backwards}
+.is-active .visual-head-line i{animation:visual-play var(--motion-loop-pulse) var(--motion-ease-linear) backwards}
+}
+@keyframes visual-draw{from{stroke-dashoffset:100}}
+@keyframes visual-play{from{left:0}}
+@media (max-width:480px){.visual-ease{grid-template-columns:var(--grid-cols-1);gap:var(--space-16)}.visual-graph{max-width:var(--size-160-200)}.visual .visual-film{aspect-ratio:16/9}.visual :is(.visual-chapters,.visual-board) .visual-card{padding:0}.visual-board :is(.check-mark,.visual-quiet),.visual-cuts .is-square .visual-card>.visual-row,.visual-cuts .visual-still>strong,.visual-records .visual-tile{display:none}.visual :is(.visual-chapters,.visual-cuts){gap:var(--space-8)}.visual-keys{--visual-names:var(--size-80)}}
+}

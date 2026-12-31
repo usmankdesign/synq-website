@@ -40,7 +40,7 @@ jobs:
         run: |
           npm ci
           pip install playwright pillow
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium   # the runner has Chrome's system libraries; --with-deps waited up to 6 minutes on apt
 
       # Resized photos are named by their content, so copies from an earlier run are always right.
       - uses: actions/cache@v4

@@ -1,0 +1,41 @@
+/* Parts of a product window in a result visual: the window and its bar, a head, tabs, a side bar, a canvas, a table, rows, buttons, a film frame.
+   Loaded by the pictures that show a window; the mobile page has none. Stage and small parts: visual.css. */
+@layer components {
+.visual-window{overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float)}
+.visual-bar{display:flex;align-items:center;gap:var(--space-8);height:var(--size-48);padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual-bar strong{flex:1}
+.visual-body{display:grid;grid-template-columns:var(--grid-cols-1);align-content:center;gap:var(--space-12);min-height:var(--size-240-280);box-sizing:border-box;padding:var(--space-16-24)}
+.visual-line{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.visual-head,.visual-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-12)}
+.visual :is(.visual-head,.visual-score,.visual-rows,.visual-source) :is(strong,p>span,span>strong){display:block}
+.visual .visual-tabs{display:flex;justify-self:start;gap:var(--space-2);padding:var(--space-2);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary)}
+.visual-tabs li{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);white-space:nowrap}
+.visual-tabs .is-on{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.visual-tabs svg{height:var(--text-caption-line-height)}
+.visual-body:has(>:is(.visual-shell,.visual-paper)){align-content:stretch;padding:0}
+.visual-shell{display:grid;grid-template-columns:var(--size-56) minmax(0,1fr)}
+.visual-pane{display:grid;align-content:center;gap:var(--space-16);padding:var(--space-16-24) var(--space-16-20)}
+/* A design canvas */
+.visual-paper{display:grid;align-content:center;box-sizing:border-box;padding:var(--space-16-20);background:radial-gradient(var(--color-border-default) var(--size-1),transparent var(--size-1)) 0 0/var(--size-16) var(--size-16) var(--color-surface-muted)}
+/* A table with a gray header row */
+.visual-records{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
+.visual .visual-records p{display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-12)}
+.visual .visual-records p:first-child{min-height:var(--size-32);background:var(--color-surface-muted);color:var(--color-text-secondary)}
+.visual-records p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
+/* Rows: a name, a status and a check */
+.visual-rows{display:grid}
+.visual-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--space-12);min-height:var(--size-40)}
+.visual-rows li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual-rows b:not(.visual-pill){color:var(--color-text-secondary)}
+.visual .visual-buttons{display:flex;gap:var(--space-8);margin-top:var(--space-8)}
+.visual-button.is-light{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.visual-button{display:grid;white-space:nowrap;place-items:center;height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* A frame of a film or a slide: a tinted ground, a white card in the middle (Still.astro). Its shape comes from where it stands. */
+.visual-still{position:relative;display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-8);background:var(--visual-tone-soft)}
+.visual-still>.visual-card{padding:var(--space-4)}
+.visual-still .visual-tile{width:var(--size-32);height:var(--size-32)}
+.visual-still .visual-card:has(.visual-name){gap:var(--space-12);padding:var(--space-12) var(--space-16) var(--space-12) var(--space-12)}
+.visual-still .visual-card:has(.visual-name) .visual-tile{width:var(--size-56);height:var(--size-56)}
+.visual .visual-still .visual-card:has(.visual-name) svg{width:var(--size-24);height:var(--size-24)}
+@media (max-width:480px){.visual-shell{grid-template-columns:var(--grid-cols-1)}.visual .visual-rows .visual-pill{display:none}.visual-button{padding:0 var(--space-12)}}
+}

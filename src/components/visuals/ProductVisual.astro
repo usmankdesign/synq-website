@@ -1,0 +1,73 @@
+---
+// ProductVisual: the pictures of the product design page. kind: onboard | flow | dash | agent | states | system.
+// Six screens of one product for company devices, built from one small kit: header, side menu, table, pill, button, node.
+// One kind for each result of the page; the window around it and its shared parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import Tile from './Tile.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-product.css';
+import '../../../css/components/visual-window.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `ui/${name}` as IconName;
+const points: number[] = x.points ?? [];
+const line = points.map((n, i) => `${i * 20},${100 - n / 12 * 100}`).join(' ');
+---
+<ResultVisual example={x}>
+{x.kind === 'onboard' && <span slot="tools" class="visual-search visual-row visual-quiet"><Icon name="ui/search" />{x.search}</span>}
+{x.kind === 'onboard' && <img slot="tools" class="visual-face" src={x.face} alt="" loading="lazy">}
+{x.kind === 'dash' && <ul slot="tools" class="visual-tabs">{x.ranges.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
+
+{x.kind === 'onboard' && <div class="visual-shell">
+<ul class="visual-menu">{x.menu.map(([name, text]: string[], i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(name)} />{text}</li>)}</ul>
+<div class="visual-pane">
+<p class="visual-row is-between"><strong>{x.lead}</strong><span class="visual-quiet">{x.count}</span></p>
+<p class="visual-setup"><i></i></p>
+<ul class="visual-card visual-steps">{x.tasks.map(([t, name, tone]: string[], i: number) => <li class="visual-row" style={at(i * 2)}><CheckMark /><span class="visual-quiet visual-grow">{t}</span><Tile icon={name} tone={tone} /></li>)}
+<li style={at(7)}><i class="visual-ring"></i><div><p class="visual-name"><strong>{x.now[0]}</strong><span class="visual-quiet">{x.now[1]}</span></p><p class="visual-buttons"><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p></div></li></ul>
+</div>
+</div>}
+
+{x.kind === 'flow' && <div class="visual-paper"><div class="visual-flow">
+{x.nodes.map(([name, title, text, tone]: string[], i: number) => <div class:list={['visual-card visual-node', i === 1 && 'is-on']} style={at(i * 2)}><Tile icon={name} tone={tone} /><p class="visual-name"><strong>{title}</strong><span class="visual-quiet">{text}</span></p></div>)}
+<p class="visual-turns">{x.turns.map((t: string) => <b class="visual-pill">{t}</b>)}</p><i class="visual-back"></i>
+</div></div>}
+
+{x.kind === 'dash' && <>
+<div class="visual-answer"><span class="visual-quiet">{x.label}</span><p class="visual-row"><strong class="visual-value">{x.value}</strong><b class="visual-pill is-on visual-row"><Icon name="ui/trend-up" />{x.delta}</b></p></div>
+<div class="visual-graph"><ol class="visual-scale-y">{x.scale.map((t: string) => <li>{t}</li>)}</ol>
+<div class="visual-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={`0,100 ${line} 100,100`} /><polyline points={line} /></svg><i></i></div>
+<ol class="visual-months">{x.months.map((t: string) => <li>{t}</li>)}</ol></div>
+</>}
+{(x.kind === 'dash' || x.kind === 'agent') && <div class="visual-records">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{(x.rows ?? x.lines).map((r: string[], i: number) => <p class:list={[x.flag && i === 1 && 'is-on']} style={at(6 + i)}>
+{x.kind === 'dash' ? <><span>{r[0]}</span><span class="visual-quiet">{r[1]}</span><span><b class={`visual-pill is-${r[3]}`}>{r[2]}</b></span></> : <><span class="visual-row">{r[0]}{i === 1 && <b class="visual-pill">{x.flag}</b>}</span><span>{r[1]}</span><span>{r[2]}</span></>}
+</p>)}
+</div>}
+{x.kind === 'agent' && <div class="visual-card visual-stack visual-helper" style={at(9)}>
+<div class="visual-row"><Tile icon="sparkle" /><p class="visual-name"><strong>{x.ask}</strong><span class="visual-quiet">{x.why}</span></p></div>
+<p class="visual-row"><span class="visual-quiet visual-grow">{x.label}</span>{x.files.map((t: string, i: number) => <b class={`visual-pill visual-row is-${['blue', 'orange'][i]}`}><Icon name="ui/file" />{t}</b>)}</p>
+<p class="visual-row"><span class="visual-quiet visual-grow">{x.total[0]}</span><s class="visual-quiet">{x.total[1]}</s><strong>{x.total[2]}</strong></p>
+<p class="visual-buttons">{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
+</div>}
+
+{x.kind === 'states' && <ul slot="over" class="visual-states">{x.names.map((name: string, i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><strong>{x.name}</strong><b class={`visual-pill is-${['blue', 'orange', 'pink', 'yellow'][i]}`}>{name}</b></p><div>
+{i === 0 && <><Tile icon="orders" tone="blue" /><span>{x.empty[0]}</span><b class="visual-button">{x.empty[1]}</b></>}
+{i === 1 && [72, 48, 60].map(w => <p class="visual-bones"><i style={`width:${w}%`}></i><i></i></p>)}
+{i === 2 && <><Tile icon="offline" tone="pink" /><span>{x.error[0]}</span><b class="visual-button is-light">{x.error[1]}</b></>}
+{i === 3 && x.rows.map(([a, b]: string[]) => <p class="visual-row is-between"><span>{a}</span><span class="visual-quiet">{b}</span></p>)}
+</div></li>)}</ul>}
+
+{x.kind === 'system' && <>
+<div class="visual-matrix"><span></span>{x.states.map((t: string) => <span class="visual-quiet">{t}</span>)}
+{x.variants.map((v: string, i: number) => <><span class="visual-quiet">{v}</span>{x.states.map((t: string) => <b class={`visual-button is-${v.toLowerCase()} is-${t.toLowerCase()}`} style={at(i * 2)}>{x.text}</b>)}</>)}</div>
+<div class="visual-records">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{x.rows.map((r: string[], i: number) => <p style={at(7 + i)}><span class="visual-row visual-quiet"><Tile icon={r[3]} tone={r[4]} />{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span></p>)}
+</div>
+</>}
+</ResultVisual>

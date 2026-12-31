@@ -1,0 +1,46 @@
+/* Result visual: the picture on the right of ValueTabs. A white window floats in the middle of a Mist stage and a note on its corner says the outcome.
+   The frame, the 24px inside, the 12px between parts, the 40px rows and the caption text are the same in all of them; each shows one idea in its own way.
+   While its tab is open the parts arrive one after the other: --i is a part's turn. With reduced motion the finished picture stands still. */
+@layer components {
+.visual{position:relative;display:grid;grid-template-columns:var(--grid-cols-1);align-items:center;height:100%;box-sizing:border-box;padding:var(--space-64) var(--space-24-32);overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--visual-stage);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);text-align:start}
+.visual>.tag{position:absolute;top:var(--space-16);left:var(--space-16)}
+.visual :is(p,ul,ol){margin:0;padding:0;list-style:none}
+.visual :is(b,u){font-weight:var(--font-weight-regular);text-decoration:none}
+.visual strong{font-weight:var(--font-weight-semibold)}
+.visual svg:where(:not(.check-mark svg)){flex:none;width:var(--size-16);height:var(--size-16)}
+.visual img{display:block;max-width:none}
+.visual-frame{position:relative;width:100%;max-width:var(--visual-width);margin:0 auto}
+/* The extended palette: a tone for a tile, a pill, a picture */
+.visual .is-blue{--visual-tone:var(--color-accent-blue);--visual-tone-soft:var(--color-accent-blue-soft)}
+.visual .is-orange{--visual-tone:var(--color-accent-orange);--visual-tone-soft:var(--color-accent-orange-soft)}
+.visual .is-pink{--visual-tone:var(--color-accent-pink);--visual-tone-soft:var(--color-accent-pink-soft)}
+.visual .is-yellow{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
+.visual .visual-done{position:absolute;right:var(--space-n8);bottom:calc(-1*var(--space-32));display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float);font-weight:var(--font-weight-semibold)}
+.visual .visual-quiet{color:var(--color-text-secondary)}
+/* Parts every picture may use: a tile, a pill, a face, a row, a card. The parts of a product window: visual-window.css */
+.visual-tile{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-badge);background:var(--visual-tone);box-shadow:var(--ring-control)}
+.visual-tile img{width:var(--size-24);height:var(--size-24);object-fit:contain}
+.visual-pill{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--visual-tone-soft);box-shadow:var(--ring-control);white-space:nowrap}
+.visual-pill.is-on{background:var(--visual-mark)}
+.visual-face{width:var(--size-24);height:var(--size-24);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--radius-round);background:var(--color-surface-placeholder)}
+.visual-row{display:flex;align-items:center;gap:var(--space-8)}
+.visual-row>:is(p,.visual-grow){flex:1;min-width:0}
+.visual-row.is-between{justify-content:space-between}
+.visual-name :is(strong,span){display:block}
+.visual-stack{display:grid;gap:var(--space-12)}
+.visual-card{box-sizing:border-box;padding:var(--space-12);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control)}
+.visual-card.is-float{box-shadow:var(--ring-control),var(--elevation-overlay)}
+/* A switch, on or off */
+.visual-toggle{display:block;flex:none;width:var(--size-32);height:var(--size-20);box-sizing:border-box;padding:var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+.visual-toggle:before{content:"";display:block;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:var(--visual-bg)}
+.visual-toggle.is-on{background:var(--color-surface-inverse)}
+.visual-toggle.is-on:before{margin-left:auto}
+@media (prefers-reduced-motion:no-preference){
+.is-active .visual [style*="--i"]{animation:visual-in var(--motion-moderate) var(--motion-ease) backwards;animation-delay:calc((var(--i) + 1)*var(--visual-stagger))}
+/* Below the screen the story waits on its first frame. */
+.is-waiting .visual *{animation-play-state:paused!important}
+}
+@keyframes visual-in{from{opacity:0;transform:translateY(var(--motion-distance-sm))}}
+@media (max-width:620px){.visual{padding-inline:var(--space-16)}}
+@media (max-width:480px){.visual .visual-done{right:var(--space-8)}}
+}

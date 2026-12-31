@@ -2,6 +2,54 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.49.0 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| Titles of glossary terms are heading-2, left aligned, and the text is 18px | Article layout asked for by Usman, 2026-12-31 (after goodspeed.studio/glossary/astro) | `/glossary/<term>` |
+| The contents list, the row of letters, the related-term chips and the whole-card links of the term list have no underline | They are menus, chips and card links, like those elsewhere (`tools/consistency.py`) | Glossary |
+| "Glossary" in the footer under Resources; words in five answers link to their term | The pages need to be found | All pages; FAQ, Website design, Brand identity |
+
+## 9.48.1 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| "New" tag beside Astro development in the services menu | Usman, 2026-12-31 | All pages |
+| "How we work" is called "Our process" in both menus | Usman, 2026-12-31 | All pages |
+
+## 9.48.0 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| Six new pictures under "What you get", without phones, 90% black, white, gray and yellow and 10% extended color, with content that fits every kind of client | Usman, 2026-12-31 | Mobile app design |
+| The mobile pictures have no outcome note, stand in 24px corners, and the second message card leans by 2 degrees | Usman's references, 2026-12-31 | Mobile app design |
+| Navigation: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact, without the gray pill behind it and without the yellow dot | Usman, 2026-12-31 | All pages |
+| The eyebrow above a page title is a light gray pill | Usman, 2026-12-31 | All pages with an eyebrow in the hero |
+| Two small lines beside every price: what it covers over how long it takes | Usman, 2026-12-31 | Pricing, Service pages |
+| Pricing switch 48px tall, 16 to 20px at the sides | Usman, 2026-12-31 | Pricing |
+| A work menu under "Work" and a services menu under "Services" in the header with a veil over the page while it is open, and the list inside the phone menu. Case photos in the work menu are 40px thumbnails | Usman, 2026-12-31 | All pages |
+| No gaps between the numbered results, closed ones in a lighter gray | Usman, 2026-12-31 | Service pages |
+
+## 9.47.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Section links stand under the text at the top right | Usman, 2026-12-30 | Website design, Brand identity, Reviews, About, Services, Webflow to Astro |
+| DBtune and Artisting leave the logo strip | Usman, 2026-12-30 | Every page with the strip |
+| White, dashed bars in the schedule for optional work | Usman, 2026-12-30: the build is mentioned as optional | Product design, Mobile app design |
+| Icons in place of the numbers 1 and 2 in the contact form | Usman, 2026-12-30 | Contact |
+| Four service names, the service rows and the footer open their own pages | The pages now exist | Services, footer |
+| On phones the Aliando clip in the service rows has 16px corners, like the pictures around it (was 24px) | One corner size for all pictures in the rows | Services, open rows below 900px |
+| Pictures of the value tabs: screens inside them differ in padding, gaps and alignment | Each picture is another product screen; the texts beside it are still compared (`tools/consistency.py`) | None |
+| The iOS and the Android parts side by side are drawn at 62% on small screens (`--visual-zoom`) | Both platforms have to be seen together; the picture has a full text alternative | None |
+| The names on plan cards and the lane labels of the new pages are measured like those of the first two | Same components, same reasons as before (`tools/consistency.py`) | None |
+
+## 9.46.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| Brand identity and Website design rebuilt in a new order with three new sections | Usman, 2026-12-30: one pattern for every service page | Both pages |
+| A new picture after "all" in the home heading | Usman, 2026-12-30 | Homepage hero |
+| Logos in rows on small screens with reduced motion | They were cut at the edge | Pages with the logo strip, reduced motion only |
+
 ## 9.41.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
@@ -32,8 +80,8 @@ Places where the approved design does not follow the system's own rules perfectl
 | Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
 | The service pills of `<TeamPlan>` use the extended palette | Usman, 2026-12-30 | Pricing |
+| The pictures of `<ResultVisual>` use the extended palette, about 30%, on the mobile app page 10% | Usman, 2026-12-30 and 31 | The six design service pages |
 | The picture on an offer card stands in a browser window as wide as the text, not 16px from the edge | Usman, 2026-12-30: like the reference | Pricing |
-| "What you keep" chips have no border and use the extended palette | Usman, 2026-12-29: colored like the reference, in very light tints | Brand identity |
 | Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
 
 ## 9.34.0 changes

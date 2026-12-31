@@ -1,0 +1,117 @@
+/* Pictures of the mobile app page: finished interface cards on the stage. A flow, a settings window, a gauge, a list, two message cards, a small dashboard. At most about 340px high. The stage and shared parts: visual.css. */
+@layer components {
+.app{position:relative;display:grid;gap:var(--space-12);height:calc(var(--size-320) + var(--size-24));box-sizing:border-box}
+.app-card,.app--platforms,.app--store{box-sizing:border-box;border-radius:var(--radius-surface);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-raised),var(--elevation-overlay)}
+.app-card{display:grid;padding:var(--space-16) var(--space-20)}
+.app-title{font-size:var(--text-lead-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.app-head{display:flex;align-items:center;gap:var(--space-8)}
+.app-head .app-title{flex:1}
+.visual .app-head>svg{width:var(--size-20);height:var(--size-20)}
+.app-round{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-round);background:var(--visual-bg)}
+.visual :is(.app-round,.visual-tile) svg{width:var(--size-20);height:var(--size-20)}
+.app-ends{display:flex;justify-content:space-between}
+/* A flow: a colored head on each node, dashed lines between them */
+.app--first{grid-template-columns:var(--grid-cols-2);justify-items:center;align-content:space-between;gap:0 var(--space-24)}
+.app--first:before{content:"";position:absolute;inset:calc(-1*var(--space-96));background:radial-gradient(var(--color-border-default) var(--size-1),transparent var(--size-1)) 0 0/var(--size-16) var(--size-16)}
+.app-node{position:relative;width:calc(var(--size-240) - var(--space-32));max-width:100%;box-sizing:border-box;overflow:hidden;border:var(--border-width-thin) solid var(--visual-tone);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--elevation-overlay)}
+.app-node:is(:nth-of-type(1),:nth-of-type(4)){grid-column:1/-1}
+.app-node:nth-of-type(2){justify-self:start}
+.app-node:nth-of-type(3){justify-self:end}
+.visual .app-node>p:first-child{display:flex;justify-content:space-between;padding:var(--space-4) var(--space-12);background:var(--visual-tone-soft)}
+.visual .app-node>p+p{gap:var(--space-12);padding:var(--space-8)}
+.visual .app-node.is-dark{--visual-tone:var(--color-surface-inverse);--visual-tone-soft:var(--color-surface-inverse)}
+.app-node.is-dark :is(p:first-child,svg){color:var(--color-accent)}
+.visual .app-links{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--color-text-secondary);stroke-width:1.5;stroke-dasharray:4 4}
+.app-links path{vector-effect:non-scaling-stroke}
+.app-or{position:absolute;top:50%;left:50%;border-radius:var(--radius-pill);background:var(--visual-bg);translate:-50% -50%}
+/* A settings window */
+.app--platforms{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;overflow:hidden}
+.app-side{padding:var(--space-16) var(--space-12);border-right:var(--border-width-thin) solid var(--visual-edge)}
+.visual .app-side>p{padding:0 var(--space-8) var(--space-4)}
+.visual .app-side ul+p{padding-top:var(--space-12)}
+.app-side li{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-32);padding:0 var(--space-8);border-radius:var(--radius-badge)}
+.app-side .is-on{background:var(--color-surface-muted)}
+.app-side li b{margin-left:auto;color:var(--color-text-secondary)}
+.app-check{display:grid;place-items:center;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-4);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual .app-check svg{width:var(--size-12);height:var(--size-12)}
+.app-parts{display:grid;gap:var(--space-12);padding:var(--space-12)}
+.app-parts .app-card{align-content:space-between;padding:var(--space-12);border-radius:var(--radius-surface-sm);box-shadow:var(--ring-control)}
+.app-both{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8)}
+.app-both>div{position:relative;display:grid;align-items:center;height:calc(var(--size-80) + var(--space-8));box-sizing:border-box;padding:var(--space-16) var(--space-8) var(--space-4);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
+.app-both>div>svg{position:absolute;top:var(--space-8);left:var(--space-8);color:var(--color-text-secondary)}
+.app-nav{display:flex;align-items:center;gap:var(--space-4);height:var(--size-32);border-radius:var(--radius-badge);background:var(--visual-bg);box-shadow:var(--elevation-raised)}
+.visual .app-nav{padding:0 var(--space-8)}
+.app-nav span{margin-left:var(--space-4)}
+.app-wheel{display:grid;text-align:center;line-height:var(--size-20);mask:linear-gradient(transparent,var(--color-surface-inverse) 35% 65%,transparent)}
+.app-days{display:flex;justify-content:space-between}
+.app-days span{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round)}
+.app-days .is-on{background:var(--color-accent-blue)}
+.app-date{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);box-shadow:var(--ring-control)}
+/* A gauge, and a card for each hand */
+.app--reach{grid-template-columns:minmax(0,5fr) minmax(0,3fr);grid-template-rows:var(--grid-cols-2)}
+.app--reach>:first-child{grid-row:span 2;align-content:space-between}
+.app-pick{display:grid;place-items:center;width:var(--size-20);height:var(--size-20);border-radius:var(--radius-round);box-shadow:inset 0 0 0 var(--border-width-thin) var(--color-border-hover)}
+.app-pick.is-on{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual .app-pick svg{width:var(--size-12);height:var(--size-12)}
+.app-gauge{position:relative}
+.visual .app-gauge svg{display:block;width:100%;height:auto;stroke:var(--color-border-default);stroke-width:1.8;stroke-linecap:round}
+.app-gauge .is-in{stroke:var(--color-accent-blue)}
+.app-gauge .is-at{stroke:var(--color-surface-inverse);stroke-width:3}
+.app-gauge circle{fill:var(--color-border-hover);stroke:none}
+.visual .app-gauge{margin-bottom:var(--space-n8)}
+.visual .app-gauge p{position:absolute;inset:auto 0 0;text-align:center}
+.app-gauge :is(strong,span){display:block}
+.visual .app-gauge strong{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);font-weight:var(--font-weight-regular)}
+.visual .app--reach .app-ends{margin-top:var(--space-n12)}
+.app--reach>:nth-child(n+2){align-content:space-between;padding:var(--space-16)}
+.app--reach .is-blue{background:var(--color-accent-blue)}
+.app--reach>:last-child .app-round{background:var(--color-accent)}
+.app--reach>:last-child .app-round svg{scale:-1 1}
+.visual .app-bar{padding:var(--space-4) var(--space-16) var(--space-4) var(--space-4);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.app-bar .app-round{background:var(--color-surface-inverse);color:var(--color-accent)}
+.app--reach .app-pick{margin-left:auto;align-self:start}
+/* A list that waits for the signal */
+.app--offline{grid-template-rows:auto minmax(0,1fr)}
+.app-hello{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.app-hello b{position:absolute;top:50%;right:var(--space-20);padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);background:var(--visual-bg);translate:0 -50%}
+.app-hello .app-round{width:var(--size-64);height:var(--size-64);box-shadow:var(--ring-control)}
+.visual .app-hello p{display:grid;align-content:center;padding:0 var(--space-24);border-radius:var(--radius-pill);background:var(--color-accent)}
+.app--offline .app-card{align-content:space-between;padding:var(--space-16)}
+.visual .app--offline ul{display:grid;gap:var(--space-8)}
+.app--offline li{min-height:var(--size-56);box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-12);padding:var(--space-4) var(--space-16) var(--space-4) var(--space-8);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.app--offline .visual-quiet i{display:inline-block;height:var(--size-12);margin:0 var(--space-8);border-left:var(--border-width-thin) solid var(--color-border-hover)}
+.app-ring{width:var(--size-20);height:var(--size-20);border-radius:var(--radius-round);background:radial-gradient(var(--color-surface-muted) 52%,transparent 55%),conic-gradient(var(--color-surface-inverse) var(--done),var(--color-surface-placeholder) 0)}
+/* Two messages, one leans */
+.app--notify{grid-template-rows:var(--grid-cols-2)}
+.app--notify .app-card{align-content:space-between;padding:var(--space-12) var(--space-20)}
+.app--notify .app-card+.app-card{rotate:-2deg;box-shadow:var(--ring-control),var(--elevation-raised),var(--elevation-overlay)}
+.app-tag{padding:var(--space-2) var(--space-12);border-radius:var(--radius-pill);background:var(--visual-tone)}
+.app--notify dl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--space-8);margin:0;padding:var(--space-8) 0;border:solid var(--visual-edge);border-width:var(--border-width-thin) 0}
+.app--notify dt{color:var(--color-text-secondary)}
+.app--notify dd{margin:0}
+.app-faces{display:flex}
+.app-faces img{width:var(--size-32);height:var(--size-32);box-sizing:border-box;border:var(--border-width-thick) solid var(--visual-bg)}
+.app-faces img+img{margin-left:var(--space-n8)}
+.app-button{display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.app-button.is-dark{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-button svg{color:var(--color-accent)}
+/* A small dashboard */
+.app--store{grid-template-rows:auto auto minmax(0,1fr);padding:var(--space-16)}
+.visual .app--store ul{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8)}
+.app--store .app-card{border-radius:var(--radius-surface-sm);box-shadow:var(--ring-control)}
+.app--store li{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-12);padding:var(--space-12)}
+.app--store .app-plot{grid-template:minmax(0,1fr) auto/auto minmax(0,1fr);gap:var(--space-8) var(--space-12);padding:var(--space-16) var(--space-16) var(--space-12)}
+.app-plot>p:first-child{display:grid;align-content:space-between;margin-block:var(--space-n8);text-align:end}
+.app-plot .app-ends{grid-column:2}
+.app-chart{position:relative;background:repeating-linear-gradient(var(--visual-edge) 0 var(--size-1),transparent var(--size-1) calc((100% - var(--size-1))/3))}
+.app-chart:before{content:"";position:absolute;inset:0 27% 0 60.4%;border-radius:var(--radius-badge) var(--radius-badge) 0 0;background:linear-gradient(var(--color-accent-orange-soft),transparent)}
+.visual .app-chart svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--size-2)}
+.app-chart path{vector-effect:non-scaling-stroke}
+.app-chart path:first-child{fill:var(--color-accent-orange-faint);stroke:none;opacity:.5}
+.app-chart>i{position:absolute;top:37%;left:67%;width:var(--size-12);height:var(--size-12);box-sizing:border-box;border:var(--border-width-thick) solid var(--visual-bg);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--elevation-overlay);translate:-50% -50%}
+.visual .app-tip{white-space:nowrap;position:absolute;top:0;right:calc(33% + var(--space-20));display:grid;gap:var(--space-4);padding:var(--space-8) var(--space-12);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-raised),var(--elevation-overlay)}
+.app-tip .visual-row>b:first-child{font-size:var(--text-lead-size)}
+@media (prefers-reduced-motion:no-preference){.is-active .app-links{animation:app-flow var(--duration-1200) linear 3}}
+@keyframes app-flow{to{stroke-dashoffset:-16}}
+@media (max-width:480px){.app-title{font-size:var(--text-body-size)}.app-node:is(:nth-of-type(2),:nth-of-type(3)) .visual-tile,.app-side,.app--reach .app-ends,.app-hello b,.app-or,.app-plot .app-ends span:is(:nth-child(2),:nth-child(3)),.app--reach .visual-name span+span,.app--notify dl :nth-child(3),.app--notify .visual-quiet,.app--store .visual-tile,.app-tip>.visual-quiet{display:none}.app--first{gap:0 var(--space-12)}.app--platforms{grid-template-columns:var(--grid-cols-1)}.app--reach{grid-template-columns:var(--grid-cols-2);grid-template-rows:auto minmax(0,1fr)}.app--reach>:first-child{grid-area:auto/span 2;padding-bottom:var(--space-12)}.app--reach>:nth-child(n+2){padding:var(--space-12)}.visual .app-gauge{width:68%;margin:0 auto var(--space-8)}.app-faces{flex:1}.app--notify dl{grid-template-columns:var(--grid-cols-2)}.app--store li{grid-template-columns:auto}}
+}

@@ -2,9 +2,84 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.6 · 2026-12-31
+- Glossary articles: the text column is 810px wide, about 80 characters (6% over `--measure-xl`, chosen by Usman by eye).
+
+## 9.49.5 · 2026-12-31
+- Glossary articles: the text column is 787px wide, about 77 characters (3% over `--measure-xl`, a width Usman chose by eye).
+
+## 9.49.4 · 2026-12-31
+- Glossary articles: the text column is a little wider again, about 73 characters (741px).
+- GitHub checks: the test browser installs without the slow system package step.
+
+## 9.49.3 · 2026-12-31
+- Glossary articles: the text column is a bit wider, halfway between `--measure-lg` and `--measure-xl` (about 70 characters instead of 66).
+- `tools/format_tokens.py` knows the article and price tokens again (it stopped on them), so `tokens/tokens.json` is current.
+
+## 9.49.2 · 2026-12-31
+- Glossary articles: the contents column is narrower (320px, was a third of the page), the gap between the columns is one step of the scale (64 to 96px), and both columns stand together in the center. New token `--article-aside-width`.
+- Twice the space between the header and the article (48 to 80px). The space above "About the author" is back to 64 to 96px and `--article-about-gap` is gone: the request was for the top of the page.
+
+## 9.49.1 · 2026-12-31
+- Glossary articles: a longer "About the author" with the Iconic Branding feature, and twice the space above it (token `--article-about-gap`). The author's awards are in the structured data.
+
+## 9.49.0 · 2026-12-31
+A glossary of 32 terms.
+- New page `/glossary`: every term by letter with its definition and topic, a search field, five topics and a row of letters. Search and topic are kept in the address (`?q=`, `?f=`).
+- 32 new pages at `/glossary/<term>`, each with the direct answer first, question headings, tables, common questions, sources, the author and the date. The text of a term is one Markdown file in `src/data/glossary/`. Structured data: `Article`, `DefinedTerm`, `DefinedTermSet` and breadcrumbs.
+- New components `<Article>` and `<TermList>`; tokens `--article-*` and `--z-sticky`.
+- Every article opens with "In short" and explains with figures: charts, steps, comparisons, numbers, scales and files, written as fenced blocks in the Markdown (`src/data/figures.ts`, new component Figure). Tables, lists and common questions get the same style; on phones the rows of a table stack.
+- Menus: the page you are on has a light gray background, the links at the bottom of the services menu have plain icons, and the "New" tag moved from Astro development to Website migrations.
+- Links to the glossary: the footer under Resources, and words in the answers on the FAQ, website design and brand identity pages. `llms.txt` lists every term.
+
+## 9.48.1 · 2026-12-31
+- Services menu: a yellow "New" tag beside Astro development, on phones too (`badge` of a service in `src/data/services.json`).
+- Both menus: the link to the process page is called "Our process" instead of "How we work".
+
+## 9.48.0 · 2026-12-31
+A work menu and a services menu in the header, and new pictures on the mobile app design page.
+- Header: the navigation is now Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company is new and opens About us. The gray pill behind the links and the yellow dot under the open page are gone; the hover mark is light gray instead of white.
+- The eyebrow above every page title is a light gray pill with a light border.
+- Prices: beside the amount stand two small lines, "per project" over "four to six weeks", on every card of the pricing page and the service pages (`<Price>`).
+- Pricing switch: 48px tall instead of 40, with less space at the sides.
+- Header: "Services" opens a panel with the sixteen services in three groups (Design, Development, Growth), each with its icon and one short line, a yellow card for people who don't know where to start, and links to all services, pricing, process and reviews (`<ServicesMenu>`). It opens on hover, or with the small button beside the word; Escape closes it. While it is open the page behind the header dims softly (`--nav-menu-veil`). On phones "Services" opens the same list inside the menu.
+- Header: "Work" opens a panel of the same kind (`<WorkMenu>`): pages about our work, the case studies with a small picture and their result, and one featured case with its picture. The photos load only when the panel opens. On phones "Work" opens the same list. The result line of a case is `line` in `src/data/projects.json`.
+- Mobile app design: the six pictures of "What you get" are drawn again as finished interface cards, after references from Usman: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard. No phones, no tables. They show what every app has, never one product or one trade, with about 10% extended color beside 90% black, white, gray and yellow.
+- "What you get" on every service page: no gaps between the numbered results, and the ones that are not open are a lighter gray.
+- Lighter pages: the styles of a page's own parts are joined into one file at build time, 1 to 2 KB less per page and fewer requests. The parts of a product window moved from `visual.css` to `visual-window.css`, which only pages with such pictures load; `prose.css` and `motion-clip.css` load only where they are used; scripts for two homepage parts that no longer exist are gone.
+
+## 9.47.0 · 2026-12-30
+The four remaining design services get their own pages.
+- New pages: `/services/product-design`, `/services/mobile-app-design`, `/services/motion-design` and `/services/pitch-deck-design`, on the same pattern as brand identity and website design, each with its own plan, steps, comparison, prices, questions and six pictures of its own.
+- `<ServicePage>` holds the sections of a service page and their order; a page is now a data file and its pictures (`src/components/visuals/`). `<ResultVisual>` is the frame of a picture, and a page loads only its own six.
+- The service rows, the footer and the related services link to the new pages.
+- A text link that belongs to a section stands under the text at the top right, no longer at the end of the section (`<SectionHead link>`).
+- Product and mobile app design: "What we fix first", and a plan that ends with "Handoff and build", where the build is marked optional (`optional` on a step of `<Schedule>`). The monthly cards are called "Ongoing product design" and "Ongoing app design".
+- Motion design: "How we ship motion" takes the place of "What we make".
+- Pitch deck design: "How it works" in five steps and a new section "Deck anatomy" with three example slides (`<DeckSlides>`).
+- The 24 pictures of "What you get" on the four new pages are product screens. They are drawn like a dashboard from one kit (header, side menu, table, chart, canvas) with outline icons (`src/icons/ui/`), about 70% in black, white, gray and yellow and 30% in the extended colors. The mobile page shows them on phones (`Phone.astro`), and each page still loads only its own styles.
+- Brand identity and website design: the same product header, outline icons and colors in their twelve pictures.
+- Contact form: the two steps have an icon in place of their number.
+- Logo strip: DBtune and Artisting are gone.
+- Lighter pages: the styles of the service rows, the team reel and the number lists load only where they are used, about 2 KB less on every page.
+
+## 9.46.0 · 2026-12-30
+The brand identity and website design pages, rebuilt on one pattern for every service page.
+- Both pages: "How it works" (`<StepTabs>`, picture on the right, four things you keep), "What you get" (`<ValueTabs>` with twelve pictures, `<ResultVisual>`) and "Four ways to get it" beside hiring, an agency and a freelancer (`<CompareTable>`).
+- Order: work, how it works, what you get, compare, proof or checks, testimonials, prices, related services, questions. On the website page "Our process" follows the work, on the gray background.
+- The introduction of both pages names the time and the price.
+- Brand identity: "Inside a brand", the weeks row and the "What you keep" chips are gone, and with them `<DecisionTable>` and `<KeepList>`.
+- Homepage: a new picture after "all" in the heading.
+- Logo strip: with reduced motion the logos stand in rows under their label on small screens, instead of being cut at the edge.
+- Lighter pages: a token that only one component reads travels with that component's styles, not with every page.
+- 9.45.0 is recorded as an approved baseline.
+
 ## 9.45.0 · 2026-12-30
-- New guide `/guide-ai-website-editing`: how to let AI agents edit a marketing site safely (a five-part setup, the checks to add, six ways it fails, what a person decides). Written for the reader's own site, with sourced examples from Sentry, Whitespectre, Warp and others. Built from existing components with no page CSS. Linked from the Webflow to Astro page; the navigation is unchanged.
-- `tools/a11y.py` also loads every page with reduced motion on and fails when content stays invisible (the 9.11.0 homepage bug).
+Prices in short on the pricing page, and new pictures at the top of the homepage.
+- Pricing: four facts in one thin frame under the introduction (`<StatList strip>`), and the switch between one-time projects and subscriptions now stands on top of the price cards.
+- Homepage heading: the Nexigence laptop after "build" and a person from the Workwize case after "all". "About Synq" shows the Aliando posters and the AI Penguin photo.
+- Check marks on a gray background are a black check in a white mark (`<CheckMark tone="raised">`): the open service rows and the comparison table on the homepage. On white and black they stay light yellow.
+- 9.44.0 is recorded as an approved baseline.
 
 ## 9.44.0 · 2026-12-30
 A pricing page, and our own case pictures at the top of the homepage.

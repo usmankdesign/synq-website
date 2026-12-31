@@ -39,6 +39,30 @@ ON_PURPOSE = [
     ('titles', '"Strategy"', 'the same lane label in the schedule'),
     ('titles', '"Design"', 'the same lane label in the schedule'),
     ('titles', '"Build"', 'the same lane label in the schedule'),
+    ('titles', '"UX audit"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Product design project"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Mobile app design"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Design + Development"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Ongoing product design"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Ongoing app design"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Short animation"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Product launch video"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Seed deck"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Series A deck"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Research and UX"', 'the same lane label in the schedule'),
+    ('titles', '"UI design"', 'the same lane label in the schedule'),
+    ('titles', '"Handoff and build"', 'the same lane label in the schedule'),
+    ('titles', '"Review"', 'the same lane label in the schedule'),
+    ('titles', '"Findings"', 'the same lane label in the schedule'),
+    ('titles', '"Story"', 'the same lane label in the schedule'),
+    ('titles', '"Motion"', 'the same lane label in the schedule'),
+    ('siblings', '.visual-versions', 'one slide drawn twice, before and after: the difference is the picture'),
+    ('siblings', '.visual-layouts', 'six small drawings of slide layouts, each with its own shapes'),
+    ('siblings', '.deck-slide-', 'the vision slide is one large line over a photo, the other two have a small line above a drawing'),
+    ('siblings', 'div.visual-frame > ', 'inside the picture of a tab: each shows a different screen, some fill their window from edge to edge; the texts beside it are still compared'),
+    ('siblings', 'div.visual-flow', 'the steps of one flow: the chosen step has a black outline, the good end a yellow icon'),
+    ('siblings', 'div.visual-stack > div.visual-card', 'the store card has a search field, the card above it does not'),
+    ('siblings', 'ul.visual-states', 'one card in four states: a message stands in the center, a list starts at the edge'),
     ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
     ('siblings', '.hc', 'the open step is laid out differently from the closed ones'),
@@ -141,10 +165,10 @@ JS = r"""() => {
   for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
   if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
 
-  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row, .link-card)
+  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row, .link-card, .term-card); .article-contents and .term-letters are menus, .article-pills are chips
   const linkColor = (() => { const a = document.createElement('a'); a.className = 'link'; main.append(a); const c = css(a).color; a.remove(); return c; })();
   for (const a of main.querySelectorAll('a')) {
-    if (!a.textContent.trim() || a.matches('.button, .avail, .link-row, .link-card, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc')) continue; measured++;
+    if (!a.textContent.trim() || a.matches('.button, .avail, .link-row, .link-card, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc, .article-contents, .article-pills, .term-letters, .term-card')) continue; measured++;
     const s = css(a), wrong = [];
     if (!s.backgroundImage.startsWith('linear-gradient') || s.backgroundSize !== '100% 1px') wrong.push('no moving underline');
     if (s.textDecorationLine !== 'none') wrong.push('browser underline');
@@ -198,7 +222,7 @@ if __name__ == '__main__':
         for rows, n in pool.map(measure, [(base, w, names) for w in WIDTHS]):
             seen += n
             for page, w, kind, where, what in rows:
-                why = next((r for k, t, r in ON_PURPOSE if k == kind and t in where), None)
+                why = next((r for k, t, r in ON_PURPOSE if k == kind and (t in where or t in what)), None)
                 if why: purpose.add((kind, where.split(' > ')[0], why)); continue
                 bad.setdefault((kind, where, page), []).append((w, what))
     for (kind, where, page), rows in sorted(bad.items()):

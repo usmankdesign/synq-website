@@ -2,6 +2,17 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.47.0
+**Added, component:** `--deck-slide-scrim` (black at 50%): the overlay between a photo and the white line of an example slide.
+
+## 9.46.0
+**Added, semantic:** `--color-surface-glow`, `--ring-note`, `--grid-split-2-3`, `--grid-split-3-2`, `--grid-split-5-7`, `--grid-split-3-2-1`. **Added, component:** `--visual-*` (7), `--auto-tabs-hold`, `--value-tabs-*` (7), `--compare-table-*` (6). **Changed, component:** `--step-tabs-gap`, `--step-tabs-inset`, `--step-tabs-top` (more room). **Removed, component:** `--keep-list-*` (8), `--decision-table-*` (8).
+
+## 9.45.0
+- Added `--stat-list-strip-bg`, `--stat-list-strip-padding`, `--stat-list-strip-value-size`: the framed strip of facts.
+- Added `--page-header-facts-gap`: from the introduction of a page header to its facts.
+- Added `--check-mark-raised-bg`, `--check-mark-raised-color`: the check mark on a gray surface.
+
 ## 9.44.0
 **Added, semantic:** `--ring-accent` (yellow-6). **Added, component:** `--offer-*`, `--tab-switch-*`, `--team-plan-*` (2), `--agent-*`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`. **Changed, component:** `--check-mark-icon-size` (8 to 12px), `--check-mark-bg` and `--check-mark-color` (now light yellow with a dark gold check).
 

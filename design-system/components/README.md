@@ -30,14 +30,15 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 | Link cards | [link-cards.md](link-cards.md) | `<LinkCards>` | `link-cards.css` | `.link-cards`, `.link-card` | hover | Website design, Brand identity |
 | Result cards | [result-cards.md](result-cards.md) | `<ResultCards>` | `result-cards.css` | `.result-cards`, `.result-card` | `--rating`, count-up | Brand identity |
 | Plan cards | [plan-cards.md](plan-cards.md) | `<PlanCards>` | `plan-cards.css` | `.plan-cards`, `.plan` | `--two`, `--featured` | Website design, Brand identity |
-| Keep list | [keep-list.md](keep-list.md) | `<KeepList>` | `keep-list.css` | `.keep-list` | four tints in turn | Brand identity |
-| Check list | [check-list.md](check-list.md) | `<CheckList>` | `check-list.css` | `.check-list` | none | Homepage services |
+| Check list | [check-list.md](check-list.md) | `<CheckList>` | `check-list.css` | `.check-list` | `--plain` | Homepage services, step tabs |
 | Tab switch | [tab-switch.md](tab-switch.md) | `<TabSwitch>` | `tab-switch.css` | `.tab-switch`, `.tab-switch-tab` | `aria-selected` | Pricing |
 | Offer card | [offer-card.md](offer-card.md) | `<OfferCard>` | `offer-card.css` | `.offer`, `.offer-dialog` | `--featured`, `--media`, `--wide` | Pricing |
 | Team plan | [team-plan.md](team-plan.md) | `<TeamPlan>` | `team-plan.css` | `.team-plan` | none | Pricing |
 | Agent demos | [agent-demos.md](agent-demos.md) | `<AgentDemos>` | `agent-demo.css` | `.agent-demos`, `.agent-demo` | `data-state` | Pricing |
-| Step tabs | [step-tabs.md](step-tabs.md) | `<StepTabs>` | `step-tabs.css` | `.step-tabs`, `.step-tab`, `.step-panel` | `.is-done`, `.is-active` | Brand identity |
-| Decision table | [decision-table.md](decision-table.md) | `<DecisionTable>` | `decision-table.css` | `.decision-table` | hover, stacked | Brand identity |
+| Step tabs | [step-tabs.md](step-tabs.md) | `<StepTabs>` | `step-tabs.css` | `.step-tabs`, `.step-tab`, `.step-panel` | `.is-done`, `.is-active` | Website design, Brand identity |
+| Value tabs | [value-tabs.md](value-tabs.md) | `<ValueTabs>` | `value-tabs.css`, `auto-tabs.css` | `.value-tabs`, `.value-tab`, `.value-panel` | `.is-active`, `.is-stopped` | Website design, Brand identity |
+| Result visual | [result-visual.md](result-visual.md) | `<ResultVisual>` | `visual.css` | `.visual`, `.visual-window` | twelve kinds | Website design, Brand identity |
+| Compare table | [compare-table.md](compare-table.md) | `<CompareTable>` | `compare-table.css` | `.compare-table` | `.is-own` | Website design, Brand identity |
 | Schedule | [schedule.md](schedule.md) | `<Schedule>` | `schedule.css` | `.schedule` | plan switch, open card | Website design |
 | CTA | [cta.md](cta.md) | `<Cta>` | `cta.css` | `.cta` | parallax `#ctaimg` | Home, Work, case study |
 | Footer | [footer.md](footer.md) | `<SiteFooter>` | `footer.css` | `footer`, `.location-card` | live clocks, `data-svc` | all |

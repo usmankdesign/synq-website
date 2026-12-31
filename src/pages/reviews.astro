@@ -10,7 +10,6 @@ import Stack from '../components/Stack.astro';
 import Cluster from '../components/Cluster.astro';
 import AsideSplit from '../components/AsideSplit.astro';
 import Button from '../components/Button.astro';
-import TextLink from '../components/TextLink.astro';
 import QuoteCards from '../components/QuoteCards.astro';
 import ReviewColumns from '../components/ReviewColumns.astro';
 import LinkRows from '../components/LinkRows.astro';
@@ -74,9 +73,8 @@ const ld = {
 </Section>
 
 <Section id="work" labelledby="work-h">
-<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} id="work-h" />
+<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} link={data.work.link} id="work-h" layout="split" />
 <LinkRows items={data.work.items} />
-<Cluster class="reviews-more"><TextLink href={data.work.link.href}>{data.work.link.label}</TextLink></Cluster>
 </Section>
 
 <Section space="continue" id="questions" labelledby="questions-h">

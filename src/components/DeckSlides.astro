@@ -1,0 +1,20 @@
+---
+// DeckSlides: three cards, each with one example slide on top and the rule behind it below. kind: problem | vision | proof.
+// The slides are drawn in HTML, so their words stay sharp at every width. See design-system/components/deck-slides.md.
+import Card from './Card.astro';
+import '../../css/components/deck-slides.css';
+interface Slide { line: string; center?: string; nodes?: string[]; image?: string; bars?: (string | number)[][]; note?: string }
+interface Props { items: { kind: string; name: string; text: string; alt: string; slide: Slide }[] }
+const { items } = Astro.props;
+---
+<ul class="deck-slides">{items.map(({ kind, name, text, alt, slide: s }, i) => <Card as="li" flush class="deck-slides-item">
+<div class={`deck-slide deck-slide--${kind}`} role="img" aria-label={alt}>
+{s.image && <img src={s.image} alt="" loading="lazy">}
+<p class="deck-slide-line">{s.line}</p>
+{s.note && <p class="deck-slide-note">{s.note}</p>}
+{s.nodes && <div class="deck-slide-map"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 30 14 8M50 30V8M50 30 86 8M50 30 14 52M50 30V52M50 30 86 52" /></svg>{s.nodes.map(n => <span>{n}</span>)}<b>{s.center}</b></div>}
+{s.bars && <div class="deck-slide-chart">{s.bars.map(([label, size]) => <p style={`--size:${size}%`}><i></i><span>{label}</span></p>)}</div>}
+<p class="deck-slide-foot"><span>Example</span><span>{[2, 5, 8][i]}</span></p>
+</div>
+<div class="deck-slides-text"><h3 class="text-heading-6">{name}</h3><p class="text-body text-secondary">{text}</p></div>
+</Card>)}</ul>

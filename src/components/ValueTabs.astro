@@ -1,0 +1,28 @@
+---
+// Value tabs: what you get, as numbered results beside each other in one frame. Each says what usually happens, what you get with us, and shows it.
+// It moves on by itself while in view and stops when someone chooses a result. See design-system/components/value-tabs.md.
+import Icon from './Icon.astro';
+import TabScripts from './TabScripts.astro';
+import CheckMark from './CheckMark.astro';
+import type { Example } from './ResultVisual.astro';
+import '../../css/components/auto-tabs.css';
+import '../../css/components/value-tabs.css';
+interface Value { id: string; name: string; topic: string; usual: string; ours: string; points: string[]; example: Example }
+// visual: the page's own pictures, from src/components/visuals/.
+interface Props { visual: (props: { example: Example }) => any; items: Value[]; label: string; usualLabel: string; oursLabel: string }
+const { visual: Visual, items, label, usualLabel, oursLabel } = Astro.props;
+---
+<div class="value-tabs" data-auto-tabs>
+<div class="value-tabs-list" role="tablist" aria-label={label} aria-orientation="vertical">{items.map((x, i) => <button class="value-tab" type="button" role="tab" id={`value-tab-${x.id}`} aria-controls={`value-${x.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}><span class="value-tab-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="value-tab-name">{x.name}<small>{x.topic}</small></span><span class="value-tab-line" aria-hidden="true"><i data-progress></i></span></button>)}</div>
+<div class="value-panels">{items.map((x, i) => <div class:list={['value-panel', i === 0 && 'is-active']} role="tabpanel" id={`value-${x.id}`} aria-labelledby={`value-tab-${x.id}`}>
+<div class="value-panel-text">
+<h3 class="sr-only">{x.name}</h3>
+<div class="value-panel-usual"><p class="tag tag--sm tag--muted">{usualLabel}</p><p>{x.usual}</p></div>
+<div class="value-panel-ours"><p class="tag tag--sm tag--accent">{oursLabel}</p><p>{x.ours}</p></div>
+<ul>{x.points.map(p => <li><CheckMark />{p}</li>)}</ul>
+</div>
+<div class="value-panel-media"><Visual example={x.example} /></div>
+</div>)}</div>
+<button class="auto-tabs-pause" type="button" aria-label="Pause the results" data-pause><Icon name="pause" /><Icon name="play-solid" /></button>
+</div>
+<TabScripts />

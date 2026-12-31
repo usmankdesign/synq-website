@@ -1,0 +1,13 @@
+/* Glossary page: the search field and topics in the page header, above the term list. Everything else is components. */
+@layer pages {
+.glossary-tools{display:flex;flex-direction:column;align-items:center;gap:var(--space-16-24);margin-top:var(--space-32-48);text-align:left}
+.glossary-tools .filter{justify-content:center}
+.glossary-search{position:relative;width:100%;max-width:var(--size-560);margin:0}
+.glossary-search input{padding-left:var(--size-48)}
+.glossary-search input:not(:focus){border-color:var(--color-border-default)}
+.glossary-search svg{position:absolute;z-index:1;left:var(--space-16);top:50%;width:var(--size-16);height:var(--size-16);transform:translateY(-50%);color:var(--color-text-secondary);pointer-events:none}
+.glossary-count{margin:0 0 var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.glossary-empty{padding-top:var(--space-32-48);text-align:center}
+.glossary-empty p{margin:0 0 var(--space-16-24);color:var(--color-text-secondary)}
+@media (max-width:620px){.glossary-tools .filter{align-self:stretch;justify-content:flex-start}}
+}

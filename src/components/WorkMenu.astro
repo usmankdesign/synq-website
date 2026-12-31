@@ -1,0 +1,14 @@
+---
+// WorkMenu: the panel under "Work" in the header. Pages about our work, the case studies with a small picture and their result, and one featured case.
+// Same panel and behavior as ServicesMenu; site.ts opens and closes both. The photos load when the panel opens. See design-system/components/header.md.
+import IconTile from './IconTile.astro';
+import { workPages, workCases, workFeatured } from '../data/nav';
+const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+const now = (href: string) => here.endsWith(`/${href.replace('.html', '')}`) ? 'page' as const : undefined;
+---
+<button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-work" aria-label="Show our work"></button>
+<div class="nav-menu" id="nav-work"><div class="nav-menu-panel nav-menu-groups">
+<div class="nav-menu-group"><p id="nav-pages">Our work</p><ul aria-labelledby="nav-pages">{workPages.map(p => <li><a class="nav-menu-item" href={p.href} aria-current={now(p.href)}><IconTile name={p.icon} /><span>{p.name}<small>{p.line}</small></span></a></li>)}</ul></div>
+<div class="nav-menu-group"><p id="nav-cases">Case studies</p><ul aria-labelledby="nav-cases">{workCases.map(c => <li><a class="nav-menu-item" href={c.href} aria-current={now(c.href)}><img src={c.image} alt="" data-width="40" loading="lazy"><span>{c.name}<small>{c.line}</small></span></a></li>)}</ul></div>
+<div class="nav-menu-group"><p>Featured case study</p><a class="nav-menu-item nav-menu-feature" href={workFeatured.href} aria-current={now(workFeatured.href)}><span class="nav-menu-photo"><img src={workFeatured.image} alt="" data-width="420" loading="lazy"></span><span>{workFeatured.name}<small>{workFeatured.title}</small></span></a></div>
+</div></div>

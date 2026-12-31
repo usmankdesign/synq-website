@@ -42,6 +42,7 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--ring-media` | `0 0 0 1px rgba(0,0,0,.125)` |
 | `--ring-media-inverse` | `0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-none` | `inset 0 0 0 1px transparent` |
+| `--ring-note` | `0 0 0 2px #FFEB69` |
 | `--ring-pulse-end` | `0 0 0 8px transparent` |
 | `--ring-pulse-start` | `0 0 0 0 rgba(255,235,105,.6)` |
 | `--ring-selected` | `0 0 0 2px #000` |

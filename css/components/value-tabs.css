@@ -1,0 +1,37 @@
+/* Value tabs: numbered results in one white frame. Left the list, in the middle what usually happens and what you get with us, right an example.
+   The list and the example share one height; the text stands in the middle of its column, with the same space above and below, and may be shorter or longer from one result to the next.
+   When the tab changes, the text rises and comes into focus line by line while the old one leaves, and the pictures cross-fade.
+   Up to 1200px the list becomes a row that moves sideways; up to 900px the example stands under the text and fills what the text leaves, so the page never jumps. On a Mist section. */
+@layer components {
+.value-tabs{display:grid;grid-template-columns:var(--value-tabs-columns);border-radius:var(--radius-surface);background:var(--color-surface-raised);box-shadow:var(--ring-control);overflow:hidden}
+.value-tabs-list{display:grid;align-content:stretch;padding:var(--value-tabs-inset);border-right:var(--border-width-thin) solid var(--value-tabs-line)}
+.value-tab{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;align-content:center;gap:0 var(--space-12);padding:var(--space-16);border:0;border-radius:var(--radius-control);background:none;font:inherit;text-align:start;color:var(--color-text-tertiary);cursor:pointer;transition:background var(--motion-base),color var(--motion-base)}
+.value-tab[aria-selected="true"]{background:var(--value-tabs-active-bg)}
+.value-tab[aria-selected="true"],.value-tab:hover{color:var(--color-text-primary)}
+.value-tab-number{font-size:var(--text-caption-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-caption-letter-spacing);font-variant-numeric:tabular-nums;padding-top:var(--space-4)}
+.value-tab-name{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.value-tab-name small{display:block;margin-top:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+[aria-selected="true"]>.value-tab-name small{color:var(--color-text-secondary)}
+.value-tab-line{position:absolute;left:var(--space-16);right:var(--space-16);bottom:0;height:var(--border-width-thick)}
+.value-tab:not([aria-selected="true"]) .value-tab-line{opacity:var(--opacity-0)}
+.value-tab:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:calc(-1*var(--focus-ring-width))}
+.value-panels{grid-column:span 2;display:grid;grid-template-columns:var(--grid-cols-1)}
+.value-panel{grid-area:1/1;display:grid;grid-template-columns:var(--value-tabs-panel-columns);visibility:hidden;transition:visibility var(--motion-none) var(--motion-moderate)}
+.value-panel.is-active{visibility:visible;transition-delay:var(--motion-none)}
+.value-panel-text>*,.value-panel-media{transition:opacity var(--motion-moderate) var(--motion-ease),transform var(--motion-moderate) var(--motion-ease),filter var(--motion-moderate) var(--motion-ease)}
+.value-panel:not(.is-active) .value-panel-text>*{opacity:var(--opacity-0);filter:var(--value-tabs-blur);transform:translateY(calc(-1*var(--value-tabs-shift)));transition-duration:var(--motion-base)}
+.value-panel:not(.is-active) .value-panel-media{opacity:var(--opacity-0)}
+.value-panel-text{display:flex;flex-direction:column;justify-content:center;gap:var(--space-24);padding:var(--space-24-40)}
+.value-panel-text p,.value-panel-text h3{margin:0}
+.value-panel-text div>p:last-child{margin-top:var(--space-12);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing)}
+.value-panel-usual{margin-bottom:var(--space-8)}
+.value-panel-usual>p:last-child{color:var(--color-text-secondary)}
+.value-panel-text ul{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);margin:0;padding:0;list-style:none}
+.value-panel-text li{display:flex;gap:var(--space-8);padding:var(--space-8) var(--space-16) var(--space-8) var(--space-12);border-radius:var(--radius-chip);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.value-panel-media{min-width:0;margin:var(--value-tabs-inset) var(--value-tabs-inset) var(--value-tabs-inset) 0}
+@media (prefers-reduced-motion:no-preference){.is-changed .value-panel.is-active .value-panel-text>*{animation:value-in var(--motion-slow) var(--motion-ease) backwards}.is-changed .value-panel-text>:nth-child(2){animation-delay:var(--motion-instant)!important}.is-changed .value-panel-text>:nth-child(3){animation-delay:calc(2*var(--motion-instant))!important}.is-changed .value-panel-text>:nth-child(4){animation-delay:calc(3*var(--motion-instant))!important}}
+@keyframes value-in{from{opacity:0;filter:var(--value-tabs-blur);transform:translateY(var(--value-tabs-shift))}}
+@media (max-width:1200px){.value-tabs{grid-template-columns:var(--grid-cols-1)}.value-tabs-list{display:flex;border-right:0;border-bottom:var(--border-width-thin) solid var(--value-tabs-line);overflow-x:auto;scrollbar-width:none}.value-tabs-list::-webkit-scrollbar{display:none}.value-tab{flex:none;white-space:nowrap;padding:var(--space-12) var(--space-16)}.value-tab-name{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}.value-tab-number{padding-top:0;line-height:var(--text-body-line-height)}.value-tab-name small{display:none}.value-panels{grid-column:auto}}
+@media (max-width:900px){.value-panel{grid-template-columns:var(--grid-cols-1);grid-template-rows:auto minmax(0,1fr)}.value-panel-text{padding:var(--space-24-40) var(--value-tabs-inset)}.value-panel-media{margin:0 var(--value-tabs-inset) var(--value-tabs-inset)}}
+@media (prefers-reduced-motion:reduce){.value-panel,.value-panel-text>*,.value-panel-media,.value-tab{transition:none}}
+}

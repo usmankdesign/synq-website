@@ -5,6 +5,8 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
+**Link** `link={{ href, label }}` puts the section's own text link ("See all projects") under the lede, 16px below it (`.section-head-text`), in every layout. A text link never stands at the end of a section.
+
 **Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
 
 **Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.

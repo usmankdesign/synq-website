@@ -1,8 +1,6 @@
 /* Homepage behaviour. Shared behaviour lives in src/scripts/site.ts.
  *   reel     hero slideshow with progress bars, captions and play/pause (#reel)
  *   cursor   custom cursor over case-study media (#cur)
- *   code     staggered line timing in the design-to-code panel (.code .ln)
- *   dots     dot field that starts once in view (#dots)
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
  *   counts   stat cards count up ([data-count-up])
@@ -16,9 +14,6 @@ import { countUp } from '../lib/dom';
 const RM = reducedMotion();
 const fine = finePointer();
 const hoverable = matchMedia('(hover:hover)').matches;
-
-// code panel
-$$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
 
 // hero reel
 {
@@ -89,15 +84,6 @@ $$('.code .ln').forEach((l, i) => { l.style.transitionDelay = i * 70 + 'ms'; });
       c.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
     });
   } else media.forEach(c => { c.style.cursor = 'pointer'; });
-}
-
-// dot field
-{
-  const d = byId('dots');
-  if (d) {
-    const io = new IntersectionObserver(e => { if (e[0]?.isIntersecting) { d.classList.add('go'); io.disconnect(); } }, { threshold: .6 });
-    io.observe(d);
-  }
 }
 
 // image swaps

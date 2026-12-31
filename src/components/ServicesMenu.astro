@@ -1,0 +1,16 @@
+---
+// ServicesMenu: the panel under "Services" in the header. Three practices side by side, each service with its icon and one short line, and a row of links below.
+// It opens when the pointer rests on Services, or with the small button beside it; site.ts opens and closes it. See design-system/components/services-menu.md.
+interface Props { bookHref: string }
+const { bookHref } = Astro.props;
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import { serviceGroups, serviceMore } from '../data/nav';
+const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+---
+<button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-services" aria-label="Show all services"></button>
+<div class="nav-menu" id="nav-services"><div class="nav-menu-panel">
+<div class="nav-menu-groups">{serviceGroups.map(g => <div class="nav-menu-group"><p id={`nav-${g.id}`}>{g.name}</p><ul aria-labelledby={`nav-${g.id}`}>{g.items.map(s => <li><a class="nav-menu-item" href={s.href} aria-current={here.endsWith(`/services/${s.id}`) ? 'page' : undefined}><IconTile name={s.icon} /><span>{s.name}{s.badge && <> <span class="badge">{s.badge}</span></>}<small>{s.line}</small></span></a></li>)}</ul>
+{g.id === 'growth' && <a class="nav-menu-help" href={bookHref}><span>Not sure where to start?<small>Book a call. We look at your product and name the first step.</small></span></a>}</div>)}</div>
+<div class="nav-menu-more">{serviceMore.map(m => <a href={m.href} aria-current={here.endsWith(`/${m.href.replace('.html', '')}`) ? 'page' : undefined}><Icon name={m.icon} />{m.label}</a>)}</div>
+</div></div>

@@ -6,6 +6,7 @@ import Button from './Button.astro';
 import CheckMark from './CheckMark.astro';
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
+import Price from './Price.astro';
 import Tag from './Tag.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/offer-card.css';
@@ -21,13 +22,13 @@ const media = layout === 'media';
 {o.badge && <span class="offer-badge"><Tag tone="accent">{o.badge}</Tag></span>}
 {o.media && <figure class="offer-media"><figcaption>{o.media.caption}</figcaption><img src={o.media.src} alt={o.media.alt} loading="lazy"></figure>}
 <div class="offer-head"><div class="offer-title"><IconTile name={`service/${o.icon}`} /><h3 id={`${o.id}-h`}>{o.name}</h3></div><p class="offer-text">{o.text}</p></div>
-<div class="offer-cost"><p class="offer-price">{o.from && <span>{o.from}</span>}<b>{o.price}</b>{!media && <span>{o.per}</span>}</p><p class="offer-time">{o.time}</p></div>
+<div class="offer-cost"><Price from={o.from} price={o.price} per={o.per} time={o.time} /></div>
 <ul class="offer-points">{o.points.map(p => <li><CheckMark />{p}</li>)}</ul>
 <p class="offer-note"><IconTile name="service/shield" solid /><span><b>{o.note.title}</b>{o.note.text}</span></p>
 <div class="offer-actions">{!media && <Button href={href} variant={featured ? 'inverse' : 'primary'}>{o.cta}</Button>}<button class:list={['link', 'offer-more', featured && 'link--inverse']} type="button" aria-haspopup="dialog" aria-label={`${labels.more}: ${o.name}`} data-offer={o.id}>{labels.more}</button></div>
 </article>
 <dialog class="offer-dialog" id={`${o.id}-more`} aria-labelledby={`${o.id}-more-h`}>
-<div class="offer-dialog-head"><div><h3 id={`${o.id}-more-h`}>{o.name}</h3><p class="offer-price">{o.from && <span>{o.from}</span>}<b>{o.price}</b><span>{o.per}</span></p></div><button class="offer-dialog-close" type="button" aria-label="Close"><Icon name="close" /></button></div>
+<div class="offer-dialog-head"><div><h3 id={`${o.id}-more-h`}>{o.name}</h3><p class="offer-dialog-price">{o.from} <b>{o.price}</b> {o.per}, {o.time}</p></div><button class="offer-dialog-close" type="button" aria-label="Close"><Icon name="close" /></button></div>
 <div class="offer-dialog-body" tabindex="0" role="group" aria-label={`${o.name}, details`}>{[[labels.how, o.how], [labels.items, o.items]].map(([label, list]) => <div><h4>{label as string}</h4><ul>{(list as Point[]).map(p => <li><CheckMark /><span><b>{p.name}</b>{p.text}</span></li>)}</ul></div>)}<div><h4>{labels.team}</h4><ul class="offer-team">{o.team.map(p => <li><IconTile name={`service/${p.icon}`} /><span><b>{p.name}</b>{p.text}</span></li>)}</ul></div></div>
 <div class="offer-dialog-foot"><Button href={href} variant="primary">{o.cta}</Button>{o.link && <TextLink href={o.link.href}>{o.link.label}</TextLink>}</div>
 </dialog>

@@ -10,7 +10,7 @@ def blob(path):
     grp = 'Logos' if name.startswith('synq-') else 'Client logos' if '/logos/' in path else 'Ask AI icons' if '/ai/' in path else 'Imagery'
     return '/_blob/' + B[grp][name][0]
 # the design system stores one file per picture, so previews drop the responsive variants
-def fix(html): return re.sub(r'(src|href)="/?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
+def fix(html): return re.sub(r'(src|href)="(?:/|(?:\.\./)+)?(img/[^"]+)"', lambda m: f'{m.group(1)}="{blob(m.group(2))}"', re.sub(r' (srcset|sizes)="[^"]*"', '', html))
 # markup comes from the built site (npm run build), so previews show exactly what the components render
 D = ROOT + '/dist'
 W = open(D + '/projects.html').read(); I = open(D + '/index.html').read(); S = open(D + '/services.html').read(); AB = open(D + '/about.html').read(); C = open(D + '/contact.html').read(); PR = open(D + '/process.html').read(); K = open(D + '/projects/compound.html').read(); RV = open(D + '/reviews.html').read(); WD = open(D + '/services/website-design.html').read(); BI = open(D + '/services/brand-identity.html').read(); PP = open(D + '/pricing.html').read()
@@ -124,6 +124,8 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 
 **Markup** `<div class="section-head section-head--split"><h2 class="section-title">Launch faster.<span>Run it yourself, with AI.</span></h2><p>Lede.</p></div>`. A `<span>` in the `.section-title` sets the second line in `--color-text-disabled`.
 
+**Link** `link={{ href, label }}` puts the section's own text link ("See all projects") under the lede, 16px below it (`.section-head-text`), in every layout. A text link never stands at the end of a section.
+
 **Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
 
 **Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.
@@ -187,6 +189,48 @@ Long-form text set from the type scale: policies, guides and articles. One measu
 """, '<div class="prose"><h2>What we collect</h2><h3>When you send an enquiry</h3><p>The project form asks for your name, email address and, optionally, your website. <a href="#">Read the policy</a>.</p><ul><li>No cookies of our own</li><li>No analytics or advertising trackers</li></ul>'
  '<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Reply to your enquiry</td><td>Legitimate interest</td></tr></tbody></table></div>')
 
+comp('Article', 'Content', 760, """
+# Article
+The body of one long text beside its contents list: glossary terms today, guides later. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
+
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. Authors live in `src/data/authors.ts`.
+
+**Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
+
+**Rules** `intro` answers the title in one or two sentences and makes sense quoted alone. h2 headings are questions. `updated` changes only when the content does.
+
+**Script** `src/scripts/pages/article.ts` marks the section being read.
+""", '<div class="article container"><div class="article-layout"><header class="article-head"><h1 class="page-header-title text-heading-2">What is Astro, the web framework?</h1><p class="article-lede">Here is what makes it fast and what to check before you choose it.</p><p class="article-intro">Astro is an open source web framework for content-driven websites.</p></header><aside class="article-aside"><div class="article-aside-inner"><nav><h2 class="article-contents-title">Table of contents</h2><ul class="article-contents"><li><a href="#">Why does Astro matter?</a></li><li><a href="#" aria-current="true">When is Astro a good fit?</a></li><li><a href="#">Common questions</a></li></ul></nav><div class="card card--sm article-next"><p class="article-next-title">Working on this right now?</p><p class="article-next-text">Tell us where you are.</p><a class="button button--primary" href="#">Book a call</a></div></div></aside><div class="article-body"><div class="prose"><h2>When is Astro a good fit?</h2><p>A marketing site, blog or documentation.</p></div><section class="article-more"><h2>Which related terms should you read next?</h2><ul class="article-pills"><li><a href="#">Static site generator</a></li><li><a href="#">Headless CMS</a></li></ul></section></div></div></div>')
+
+comp('Figure', 'Content', 620, """
+# Figure
+Charts, steps, comparisons, tables and files inside an article. Someone writes a fenced block in the Markdown; `src/data/figures.ts` turns it into a figure while the site is built. No script and no picture: everything is real text that search engines and AI crawlers can read.
+
+**Markup** in the Markdown file: a fence with the kind, `# Title` in the first line, `^ note` for the source, one row per line with `|` between the parts.
+
+- `short` takeaways with check marks; every glossary article opens with one ("In short").
+- `chart` bars drawn to their number, with the value as text. `*` marks the one the text is about, `max: 100` sets the scale.
+- `flow` three or four steps in a row, joined by a line; from top to bottom on phones.
+- `stats` two or three large numbers. `scale` good, needs work and poor.
+- `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
+- `file` a file as it is; two or more spaces start the next column.
+
+Tables become a rounded card with a darker header over Mist rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
+
+**Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
+""", '<div class="prose prose--rich" style="padding:24px"><figure class="figure figure--chart"><p class="figure-title">Share of websites with a good score on phones</p><ul class="figure-chart"><li><span class="figure-chart-label">CLS, stability</span><span class="figure-chart-value">81%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:81%"></i></span></li><li class="is-on"><span class="figure-chart-label">LCP, loading</span><span class="figure-chart-value">62%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:62%"></i></span></li></ul><figcaption class="figure-note">Web Almanac 2025.</figcaption></figure><figure class="figure figure--flow"><p class="figure-title">From an idea to a decision</p><ol class="figure-flow" style="--flow-count:3"><li><span class="figure-number" aria-hidden="true">1</span><strong>Hypothesis</strong><span>What you will change and why.</span></li><li><span class="figure-number" aria-hidden="true">2</span><strong>Run</strong><span>Both versions at once.</span></li><li><span class="figure-number" aria-hidden="true">3</span><strong>Decide</strong><span>Keep the winner.</span></li></ol></figure></div>')
+
+comp('TermList', 'Content', 420, """
+# Term list
+Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white bar with rounded corners while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
+
+**Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
+
+**Layout** three columns, two below 1200px, one below 760px, where the letters scroll sideways.
+
+**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards, and marks the letters `.is-stuck` while they stick. Without it every term shows and the row stays a plain line.
+""", '<div style="padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><div class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm">AI</span></div></li><li><div class="card card--sm term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm">Website and code</span></div></li></ul></div></div>')
+
 comp('ContactCard', 'Content', 330, """
 # Contact card
 The founder's photo with a LinkedIn badge, a short question, Book a call and the email address. It closes a set of answers: the homepage FAQ, the FAQ page and the services page.
@@ -242,7 +286,7 @@ A silent, looping clip over its still image, with a round pause button. Used for
 
 comp('Filter', 'Actions', 120, """
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page and on the reviews page.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
 
 **Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
@@ -391,7 +435,7 @@ comp('PlanCards', 'Content', 700, """
 # Plan cards
 Our engagements side by side on a black section: name, price, one line, a button and what is included.
 
-**Markup** `<PlanCards plans={[{ id, name, from, price, per, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
+**Markup** `<PlanCards plans={[{ id, name, from, price, per, time, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
 
 **Featured** the plan that the page is about, as a white card with the primary button. One per section.
 
@@ -401,6 +445,17 @@ Our engagements side by side on a black section: name, price, one line, a button
 
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
+
+comp('Price', 'Content', 100, """
+# Price
+An amount with two short lines beside it: what it covers, then how long it takes or how it is billed. The one way a card shows a price.
+
+**Markup** `<Price from="From" price="$4,500" per="per project" time="four to six weeks" />`. `per` is "per project", "per audit" or "per month"; `time` starts with a small letter. "From" only when the price can go up.
+
+**Used by** Plan cards and Offer card. The card sets the colors with `--price-color` and `--price-secondary`.
+
+**Tokens** `--price-*`.
+""", grab(PP, r'<p class="price">.*?</p>'))
 
 comp('TabSwitch', 'Navigation', 90, """
 # Tab switch
@@ -415,7 +470,7 @@ Two or three views of one section, chosen with a pill whose dark thumb slides un
 **Use** for two views of the same kind of thing. To filter a list use the filter; for steps in order use the step tabs.
 
 **Tokens** `--tab-switch-*`.
-""", grab(PP, r'<div class="tab-switch".*?</div>'), bg='var(--color-surface-muted)')
+""", grab(PP, r'<div class="tab-switch[^"]*".*?</div>'), bg='var(--color-surface-muted)')
 
 comp('OfferCard', 'Content', 1240, """
 # Offer card
@@ -464,33 +519,24 @@ Three Mist cards with small working product windows: a chat that edits the site,
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
 
-comp('KeepList', 'Content', 160, """
-# Keep list
-What the client keeps after a step, as flat chips under a small label.
-
-**Markup** `<KeepList id="keep-logo" label="What you keep" items={['Logo concepts', 'App icon tests']} />`.
-
-**Color** four very light tints in turn: blue, pink, orange, yellow (`--keep-list-tint-1` to `-4`). The other places for the extended palette are the schedule, the agent demos and the team plan. The color carries no meaning.
-
-**Chips** 32px high, 8px corners, no border, semibold caption text in black. Three to five, two to four words each.
-""", grab(BI, r'<div class="keep-list">.*?</ul></div>'))
-
 comp('CheckList', 'Content', 240, """
 # Check list
 What a service includes: one short item per row, each with a check mark, between hairlines in two columns.
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. It looks the same on white, gray and black. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. On a gray (Mist) surface it takes `tone="raised"`: a black check in a white mark, so it stands out from the gray. On white and black it stays light yellow. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
+
+**Plain** `layout="plain"` for a short list inside a panel, such as "What you keep" in the step tabs: two columns without lines, four labels of two to four words, named with `labelledby`.
 
 **Tokens** `--check-list-*`, `--check-mark-*`. One column up to 480px.
 """, grab(I, r'<ul class="check-list">.*?</ul>'), bg='var(--color-surface-muted)')
 
 comp('StepTabs', 'Content', 800, """
 # Step tabs
-The steps of a project as tabs on one line. The open step shows a picture, what happens and what the client keeps.
+The steps of a project as tabs on one line. The open step says what happens and what the client keeps on the left, and shows a real picture on the right. One white card with a light border, on a Mist section.
 
 **Markup** `<StepTabs steps={[{ id, when, name, icon, text, keep, note, image, link }]} label="Steps of a brand project" keep="What you keep" />`. Data in the page's JSON file.
 
@@ -500,25 +546,88 @@ The steps of a project as tabs on one line. The open step shows a picture, what 
 
 **Behaviour** (`src/scripts/lib/step-tabs.ts`) click, arrow keys, Home and End, or the two buttons at the bottom. The case study link beside the count follows the open step.
 
-**Size** all steps share one height on wide screens. Below 900px the picture stands above the text and only the open step takes space; on phones the tabs move sideways.
+**Writing** two or three lines for each step at desktop, and four things to keep, in two columns.
+
+**Size** all steps share one height on wide screens, and every picture is as tall as the text of the tallest step. Below 900px the picture stands under the text and only the open step takes space; on phones the tabs move sideways.
 
 **Pictures** real client work with a caption that names the client.
 
 **Tokens** `--step-tabs-*`.
 """, grab(BI, r'<div class="step-tabs">.*?</div>\s*</div>\s*</div>\s*(?=</section>|</div>|<script)'))
 
-comp('DecisionTable', 'Content', 520, """
-# Decision table
-The decisions behind a piece of work: what was decided on, the question and the answer, one row each. A darker gray header bar names the columns, over Mist rows with white icon tiles, in a hairline frame.
+comp('ValueTabs', 'Content', 640, """
+# Value tabs
+What you get, as six numbered results in one white frame. Each says what usually happens, what you get with us, and shows it in a picture.
 
-**Markup** `<DecisionTable rows={[{ icon, name, question, answer }]} heads={['Decision', 'The question', 'What we decided']} label="Decisions behind the Aliando brand" />`.
+**Markup** `<ValueTabs visual={WebsiteVisual} items={[{ id, name, topic, usual, ours, points, example }]} label="What you get from a website project" usualLabel="What usually happens" oursLabel="What you get with us" />`. Data in the page's JSON file; `visual` is the page's own set of pictures from `src/components/visuals/`, `example` what one picture shows.
 
-**Hover** the row under the pointer turns light gray. Rows are not links.
+**Layout** the numbered list, the text and the picture, 3, 4 and 5 parts wide. The results stand against each other without gaps; a closed one is in tertiary gray, the lightest that is still easy to read. The picture is as tall as the list. The text stands in the middle of its column and may be shorter or longer from one result to the next; its gaps never stretch.
 
-**Size** three equal columns. Below 900px each row stacks and both texts get their label.
+**Writing** at least two and a half lines in each text at desktop, three points of two to four words.
 
-**Tokens** `--decision-table-*`.
-""", grab(BI, r'<div class="decision-table".*?</div>\s*</div>\s*</div>(?=\s*<div)'))
+**Behaviour** (`src/scripts/lib/auto-tabs.ts`) while the block is in view the line of the open result fills, then the next one opens. A pointer or the keyboard inside holds it; choosing a result stops it. The new text rises and comes into focus while the pictures cross-fade. With reduced motion nothing moves on by itself.
+
+**Small screens** up to 1200px the list is a row that moves sideways; up to 900px the picture stands under the text.
+
+**Tokens** `--value-tabs-*`, `--auto-tabs-hold`.
+""", grab(WD, r'<div class="value-tabs".*?data-pause.*?</button>\s*</div>'), bg='var(--color-surface-muted)')
+
+comp('ResultVisual', 'Content', 560, """
+# Result visual
+The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
+
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
+
+**A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
+
+**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
+
+**Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
+
+**Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
+
+**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+
+**Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
+
+**Same in every one** much room around the window, a 48px header, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
+
+**Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
+
+**Motion** the parts arrive one after the other when the tab opens (`--i`, `--visual-stagger`). With reduced motion the finished picture stands still.
+
+**Tokens** `--visual-*`.
+""", grab(WD, r'<div class="visual visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
+
+comp('CompareTable', 'Content', 620, """
+# Compare table
+A project with us beside the other ways to get the work done: hiring, a large agency and a freelancer. For a black section.
+
+**Markup** `<CompareTable heads={['In-house hire', 'Agency', 'Freelancer']} rows={[['Price', 'From $4,500, fixed in writing', 'A salary, every month', ...]]} label="Four ways to get a website" />`. The first cell of a row is its name, the second is ours.
+
+**Our column** a lighter black, the logo as its head and a check mark in every row.
+
+**Writing** fair and short: how the others usually work, never a named competitor.
+
+**Small screens** up to 760px the table scrolls sideways under its fixed first column, with "Swipe to compare" below.
+
+**Tokens** `--compare-table-*`.
+""", grab(WD, r'<div class="compare-table".*?</table></div>'), bg='var(--color-surface-inverse)')
+
+comp('DeckSlides', 'Content', 520, """
+# Deck slides
+Three example slides from an investor deck, each on a card with the rule behind it.
+
+**Markup** `<DeckSlides items={[{ kind: 'problem' | 'vision' | 'proof', name, text, alt, slide }]} />`. The slide data: `line` for every kind, `nodes` and `center` for the problem map, `image` for the vision, `bars` and `note` for the proof.
+
+**Slides** 4 by 3, drawn in HTML so their words stay sharp. One line says the point, one picture shows it. The photo carries a dark overlay so the white line can be read.
+
+**Content** every slide is marked "Example". Never show a client's figures here.
+
+**Small screens** up to 1000px a card has the slide beside its text; up to 620px the slide stands on top again.
+
+**Tokens** `--deck-slide-scrim`.
+""", grab(open(D + '/services/pitch-deck-design.html').read(), r'<ul class="deck-slides">.*?</li>\s*</ul>'))
 
 comp('Schedule', 'Content', 760, """
 # Schedule
@@ -527,6 +636,8 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
 **Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+
+**Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 
 **Behaviour** (`src/scripts/lib/schedule.ts`) bars grow in once and their stripes keep moving. Hover or focus on a bar opens a card with the details; Escape closes it. With reduced motion nothing moves.
 
@@ -627,11 +738,11 @@ The team as a list, one person per row: portrait, name with the title under it, 
 
 comp('StatList', 'Content', 300, """
 # Stat list
-Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review.
+Figures or credentials as a definition list: a hairline above each, the value large, the label below. Default: heading-1 values in four columns (two below 900px, one below 480px). `size="sm"`: heading-5 values in two columns, for credentials beside other content. `panel`: the small size on a white panel without hairlines, inside a homepage case card whose client has no review. `strip`: four short facts in one thin rounded frame with a line between each, heading-4 values, for the hero of a page (Pricing); two columns below 1080px, one below 480px. Two to four words per value, one line per label.
 
-**Markup** `<StatList items={[{ value, label }]} size? panel? label? />`.
+**Markup** `<StatList items={[{ value, label }]} size? panel? strip? label? />`.
 
-**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` variants.
+**Tokens** `--stat-list-columns`, `--stat-list-gap`, `--stat-list-value-size`, `--stat-list-border`, `--stat-list-padding-top`, and `-sm` and `-strip` variants.
 """, grab(AB, r'<dl class="stat-list">.*?</dl>'))
 
 comp('StatCards', 'Content', 330, """
@@ -711,6 +822,8 @@ Plain-text label above a section heading with a small square marker.
 **Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
 **Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
+
+**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text.
 """, '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-24);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """
@@ -733,13 +846,17 @@ Black announcement bar above the header: one badge, one message, one link.
 
 comp('Header', 'Navigation', 150, """
 # Header
-Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
+Sticky translucent header: logo, navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet.
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Work, Services, Testimonials, Pricing, Process, FAQ, Contact.
+**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
 
-**Tokens** `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
+**Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
+
+**Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself; `badge` puts one short word such as "New" beside a name, on phones too), a yellow card in the shortest group, and a Mist row of links below, each with a plain icon and no tile (`serviceMore` in `src/data/nav.ts`). It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
+
+**Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
  script="(()=>{const n=document.getElementById('nav');if(!n)return;const ind=n.querySelector('.ind');n.querySelectorAll('a').forEach(a=>a.addEventListener('mouseenter',()=>{const r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform='translateX('+(r.left-nr.left)+'px)';n.classList.add('has')}));n.addEventListener('mouseleave',()=>n.classList.remove('has'))})()")
 
@@ -809,11 +926,14 @@ A11Y = {
  'OfferCard': 'An `<article>` named by its heading. "What\'s in it" is a button named with the offer that opens a native modal `<dialog>`: focus stays inside, Escape closes it and focus returns to the button. The long list can be scrolled with the keyboard.',
  'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
  'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
+ 'Price': 'Plain text in reading order: From, the amount, what it covers, the time. The amount is `<b>` for its look only; the name of the card is the heading above it. Secondary text keeps 4.5:1 on white, Mist and black.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
- 'KeepList': 'A `<ul>` labelled by its caption. Black text on every tint is above 15:1. Color is never the only signal.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
+ 'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
+ 'DeckSlides': 'A list of three. Each slide is one picture with `role="img"` and a sentence that says what it shows; the name and the rule are real text below it. Nothing takes focus.',
+ 'ResultVisual': 'One picture for screen readers: `role="img"` with a sentence that says what it shows. Nothing inside takes focus.',
+ 'CompareTable': 'A real `table` with column and row headers. Its frame is a named region that can take focus, so it scrolls with the keyboard. Our column says its answer in words; the check is decorative.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',
- 'DecisionTable': 'A `table` with column and row headers by role. On phones the visible labels are `aria-hidden`, because the headers already say it.',
  'Schedule': 'Every bar is a `<button>` described by its card. The switch is a group of buttons with `aria-pressed`. The week numbers and the line at the bottom are `aria-hidden`; the cards carry the same words.',
  'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
@@ -828,7 +948,7 @@ A11Y = {
  'Eyebrow': 'Plain text, read before the heading. The square marker is decorative (`aria-hidden`).',
  'TextStyles': 'Text styles change the look, not the meaning: choose the heading element for the outline and the style for the size. Body text is at least 14px; secondary and tertiary text meet WCAG AA contrast on white and Mist.',
  'TopBar': 'One link with one message. The short label replaces the long one on phones; both are the same sentence, so screen readers get the full one.',
- 'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
+ 'Header': 'A `<header>` with the logo link, the primary nav (`aria-current="page"` on the current item) and the menu button (`aria-expanded`, `aria-controls="mnav"`). Each menu (Work, Services) has its own button (`aria-expanded`, `aria-controls`) next to the link; Escape closes it and returns focus to the button. The mobile menu closes with Escape and returns focus to the button. A skip link to `#main` comes first.',
  'TrustStrip': 'Logos have their company name as `alt`. The marquee pauses on hover and stops under reduced motion; its duplicate set is `aria-hidden`.',
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
@@ -855,6 +975,9 @@ A11Y = {
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
+ 'Article': 'One `<article>` named by its title. The contents list is a `<nav>` named by its heading; the section being read has `aria-current`. Headings follow the page outline and stop below the header when jumped to. Icon links say what they open.',
+ 'Figure': 'A `<figure>` with its source as `<figcaption>`. Bars are decoration: label and value are text. Tables keep their roles when they stack on phones. A file can be scrolled with the keyboard. Check marks and crosses only repeat what the title of the list says.',
+ 'TermList': 'The letters are a labelled `<nav>`; letters without terms are hidden from screen readers. Each letter is an h2, each term an h3 with the only link of its card. The number of matches is announced through an `aria-live` line on the page.',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',
