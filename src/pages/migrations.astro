@@ -80,8 +80,10 @@ const ld = {
 <PageTitle id="mig-h" lines={data.hero.title} />
 <p class="page-header-lede migration-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Plan your migration</Button><Button href="#route">Find your route</Button></Cluster>
-<p class="migration-platforms-label text-caption text-secondary" id="platforms-h">{data.hero.platforms}</p>
-<ul class="migration-platforms" aria-labelledby="platforms-h">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
+<div class="migration-platforms">
+<p class="text-caption text-secondary" id="platforms-h">{data.hero.platforms}</p>
+<ul aria-labelledby="platforms-h">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
+</div>
 </PageHeader>
 
 <Section id="why-teams-move" labelledby="why-h">
