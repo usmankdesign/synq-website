@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.50.1 · 2026-12-31
+- "Testimonials" in the menu opens the reviews page (`/reviews`) instead of the homepage section.
+
 ## 9.50.0 · 2026-12-31
 Insights, with a first article.
 - New page `/insights`: the newest article as a wide card with its text centered on the picture and a button, and the others in a grid. Its title and lede are left aligned and take one line each (`page-header--wide`, one entry in `<PageTitle lines>`). It is in the footer and `llms.txt`; the menu is unchanged.
