@@ -30,14 +30,15 @@
 .route-head h3 span,.route-card-text>span,.route-moves :is(dd,p),.route-help-text>p,.route-other{color:var(--color-text-secondary)}
 .route-planner .route-foot strong{color:var(--color-text-primary)}
 .route-from ul{flex:1;display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
-.route-card{display:flex;box-sizing:border-box;height:100%;align-items:center;gap:var(--space-16);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-muted);color:var(--color-text-primary);text-decoration:none}
+.route-card{display:flex;box-sizing:border-box;height:100%;align-items:center;gap:var(--space-16);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-muted);color:var(--color-text-primary);text-decoration:none;transition:background var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
 .route-card .icon-tile{background:var(--color-surface-raised)}
 .route-card-text{flex:1;min-width:0}
 .route-card-text strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .route-card .tag{background:var(--color-surface-raised)}
 .route-card .link-card-arrow{flex:none;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
 .route-card .link-card-arrow svg{width:var(--size-16);height:var(--size-16)}
-@media (hover:hover){.route-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
+/* Under a pointer the row lifts: white, with a light border and a soft shadow */
+@media (hover:hover){.route-card:hover{position:relative;z-index:1;background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-overlay)}.route-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
 /* Help: an example plan that runs out of its stage, then the words */
 .route-help{display:flex;flex-direction:column;padding:var(--card-media-inset)}
 .route-help-stage{overflow:hidden;height:var(--size-400);padding:var(--space-24) var(--space-24-40) 0;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
@@ -74,5 +75,5 @@
 @media (max-width:900px){.route-planner,.route-pick{grid-template-columns:var(--grid-cols-1)}.route-sources{display:flex;flex-wrap:wrap}}
 @media (max-width:620px){.route-card .tag{display:none}.route-card{align-items:flex-start;gap:var(--space-12)}}
 @media (max-width:480px){.route-moves dl div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}}
-@media (prefers-reduced-motion:reduce){.route-source{transition:none}}
+@media (prefers-reduced-motion:reduce){.route-source,.route-card{transition:none}}
 }
