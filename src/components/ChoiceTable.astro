@@ -1,0 +1,15 @@
+---
+// ChoiceTable: a few questions down the side, the options across the top, and a check where an option is a first choice. On a white section.
+// Looks like the decisions table: a darker gray header over light gray rows. On phones each row lists only the options that fit.
+// See design-system/components/choice-table.md.
+import CheckMark from './CheckMark.astro';
+import IconTile from './IconTile.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import '../../css/components/choice-table.css';
+interface Props { label: string; head: string; options: { id: string; name: string; marks: string[] }[]; rows: { icon: string; name: string; text: string; fits: string[] }[] }
+const { label, head, options, rows } = Astro.props;
+---
+<div class="choice-table"><table aria-label={label}>
+<thead><tr><th scope="col">{head}</th>{options.map(o => <th scope="col"><div><span class="choice-marks" aria-hidden="true">{o.marks.map(m => <PlatformLogo id={m} inverse />)}</span>{o.name}</div></th>)}</tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row"><div><IconTile name={`service/${r.icon}`} raised /><div><strong>{r.name}</strong><span>{r.text}</span></div></div></th>{options.map(o => r.fits.includes(o.id) ? <td data-label={o.name}><CheckMark tone="raised" label="Yes" /></td> : <td class="is-no"><span class="sr-only">No</span></td>)}</tr>)}</tbody>
+</table></div>

@@ -1,7 +1,7 @@
 # Route planner
 Where a website is now and where it moves to, with the plan of that move under it. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
 **Behaviour** one bar with two native selects and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
 

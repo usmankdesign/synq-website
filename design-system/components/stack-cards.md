@@ -1,5 +1,5 @@
 # Stack cards
-The platforms we build on, as white cards in a row: the logo mark, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
+The platforms we build on, as white cards in a row: the logo in white on a black tile, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
 
 **Markup** `<StackCards items={[{ marks, name, suits, text, link }]} suits="Suits" price="From $4,500" />`. `marks` are the ids of `<PlatformLogo>`; a stack of two tools shows two.
 

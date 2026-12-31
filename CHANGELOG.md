@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.54.0 · 2026-12-31
+- `/migrations` (Usman): platform logos in the hero pill and white on black tiles on the stack cards; icons on the six method cards; "Why teams move" and "Why now" right after the hero; new section "How we choose"; "Before you leave" removed.
+- New component `<ChoiceTable>` with the token `--choice-table-question-width`, in place of `<DataTable>`, which no page used anymore. `<IconTile inverse>`, `<PlatformLogo inverse>`, `<Eyebrow marks>`. (9.53.0 is kept for analytics.)
+
 ## 9.52.0 · 2026-12-31
 - New page `/migrations`, in the order Usman asked for: hero with the platforms' own logos, the route planner with "Not sure where to switch?", why teams move, why now, which stack, what you get (six pictures), how it works, how we migrate websites in six steps, what each platform exports with its sources, prices and ten questions. (9.51.0 is kept for analytics.)
 - The Webflow to Astro page moved to `/migrations/webflow-to-astro`; the old address redirects with a 301. "Website migrations" in the menu and the footer opens the new page.

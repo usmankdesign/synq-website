@@ -15,7 +15,7 @@ import TextLink from '../components/TextLink.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
 import RowList from '../components/RowList.astro';
 import RoutePlanner from '../components/RoutePlanner.astro';
-import DataTable from '../components/DataTable.astro';
+import ChoiceTable from '../components/ChoiceTable.astro';
 import MigrationVisual from '../components/visuals/MigrationVisual.astro';
 import ShiftCards from '../components/ShiftCards.astro';
 import StackCards from '../components/StackCards.astro';
@@ -33,7 +33,7 @@ import '../../css/pages/migrations.css';
 
 const URL = 'https://synq.design/migrations';
 const ORG = { '@id': 'https://synq.design/#org' };
-// The order follows what a buyer asks: my route, why, why now, which platform, what I get, how it goes, what it costs (Usman, 2026-12-31).
+// The order follows what a buyer asks: why, why now, my route, which platform, what I get, how it goes, what it costs (Usman, 2026-12-31).
 const values = data.value.items as unknown as ComponentProps<typeof ValueTabs>['items'];
 const platforms = [...new Map([...data.planner.sources, ...data.planner.targets].map(p => [p.id, p.name]))];
 const ld = {
@@ -76,17 +76,12 @@ const ld = {
 </Fragment>
 
 <PageHeader variant="center" labelledby="mig-h">
-<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<Eyebrow marker={false} marks={data.hero.marks}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="mig-h" lines={data.hero.title} />
 <p class="page-header-lede migration-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Plan your migration</Button><Button href="#route">Find your route</Button></Cluster>
 <ul class="migration-platforms" aria-label="Platforms we move between">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
 </PageHeader>
-
-<Section tone="muted" id="route" labelledby="route-h">
-<SectionHead eyebrow={data.planner.eyebrow} title={data.planner.title} titleGrey={data.planner.titleGrey} lede={data.planner.lede} id="route-h" layout="split" />
-<RoutePlanner planner={data.planner} />
-</Section>
 
 <Section id="why-teams-move" labelledby="why-h">
 <AsideSplit>
@@ -100,10 +95,20 @@ const ld = {
 <ShiftCards cards={data.now.cards} />
 </Section>
 
+<Section tone="muted" id="route" labelledby="route-h">
+<SectionHead eyebrow={data.planner.eyebrow} title={data.planner.title} titleGrey={data.planner.titleGrey} lede={data.planner.lede} id="route-h" layout="split" />
+<RoutePlanner planner={data.planner} />
+</Section>
+
 <Section id="which-stack" labelledby="stack-h">
 <SectionHead eyebrow={data.stack.eyebrow} title={data.stack.title} titleGrey={data.stack.titleGrey} lede={data.stack.lede} id="stack-h" layout="center" />
 <StackCards items={data.stack.items} suits={data.stack.suits} price={data.stack.price} />
 <p class="migration-other text-body text-secondary">{data.stack.other.text} <TextLink href={data.stack.other.href}>{data.stack.other.label}</TextLink></p>
+</Section>
+
+<Section space="continue" id="how-we-choose" labelledby="choose-h">
+<SectionHead eyebrow={data.choose.eyebrow} title={data.choose.title} titleGrey={data.choose.titleGrey} lede={data.choose.lede} id="choose-h" layout="split" />
+<ChoiceTable label={data.choose.label} head={data.choose.head} options={data.choose.options} rows={data.choose.rows} />
 </Section>
 
 <Section tone="muted" id="what-you-get" labelledby="value-h">
@@ -119,11 +124,6 @@ const ld = {
 <Section id="method" labelledby="method-h">
 <SectionHead eyebrow={data.method.eyebrow} title={data.method.title} titleGrey={data.method.titleGrey} lede={data.method.lede} id="method-h" layout="split" />
 <MethodCards items={data.method.items} />
-</Section>
-
-<Section space="continue" id="exports" labelledby="exports-h">
-<SectionHead eyebrow={data.take.eyebrow} title={data.take.title} titleGrey={data.take.titleGrey} lede={data.take.lede} id="exports-h" layout="split" />
-<DataTable label={data.take.label} heads={data.take.heads} rows={data.take.rows} />
 </Section>
 
 <Section tone="inverse" id="pricing" labelledby="pricing-h">
