@@ -7747,16 +7747,6 @@
   }
  },
  "article": {
-  "about-gap": {
-   "$value": "calc(var(--space-64-96)*2)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "calc(var(--space-64-96)*2)",
-     "name": "--article-about-gap"
-    }
-   }
-  },
   "column-gap": {
    "$value": "{space.64-96}",
    "$type": "dimension",
@@ -7768,23 +7758,34 @@
     }
    }
   },
-  "columns": {
-   "$value": "{grid.split-2-1}",
+  "aside-width": {
+   "$value": "{size.320}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--grid-split-2-1)",
+     "css": "var(--size-320)",
+     "name": "--article-aside-width"
+    }
+   }
+  },
+  "columns": {
+   "$value": "minmax(0,var(--article-width)) var(--article-aside-width)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "minmax(0,var(--article-width)) var(--article-aside-width)",
      "name": "--article-columns"
     }
    }
   },
   "padding-top": {
-   "$value": "{space.24-40}",
+   "$value": "{space.48-80}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-40)",
+     "css": "var(--space-48-80)",
      "name": "--article-padding-top"
     }
    }
