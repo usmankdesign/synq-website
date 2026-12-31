@@ -1522,6 +1522,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--nav-bg` | `var(--color-gray-a3)` |
 | `--nav-item-radius` | `var(--radius-12)` |
+| `--nav-menu-veil` | `var(--color-black-a4)` |
 | `--nav-menu-width` | `calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))` |
 | `--nav-radius` | `var(--radius-16)` |
 

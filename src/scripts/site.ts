@@ -5,7 +5,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
  *   mobileNav   .mb toggles #mnav, closes on link click and Escape
  *   reveal      .rv, .cv and .code elements get .in once 15% is in view (8% above the fold edge)
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
- *   services menu  .has-menu opens its panel on hover or with .nav-menu-button
+ *   menus       .has-menu (Work, Services) opens its panel on hover or with .nav-menu-button
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
  *   accordion   .accordion items open and close from their .accordion-trigger
  *   services    .service-showcase: one open row (first by default), the stage follows it; #id links open their row
@@ -79,9 +79,9 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
     }
   }
 
-  // services menu: opens under the pointer or with its button; Escape, a click outside and leaving with Tab close it
-  const item = $('.has-menu'), toggle = $('.nav-menu-button');
-  if (item && toggle) {
+  // work and services menus: a panel opens under the pointer or with its button; Escape, a click outside and leaving with Tab close it
+  $$('.has-menu').forEach(item => {
+    const toggle = $('.nav-menu-button', item)!;
     let wait = 0;
     const set = (open: boolean, delay = 0) => {
       clearTimeout(wait);
@@ -95,7 +95,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
       if (key === 'Escape' && $('.nav-menu :focus', item)) toggle.focus();
       if (key ? key === 'Escape' : !item.contains(e.target as Node)) set(false);
     }));
-  }
+  });
 
   // CTA parallax
   const ci = byId('ctaimg');

@@ -65,14 +65,19 @@ const synq = () => ({
       };
       let enriched = 0;
       for (const f of pages) {
-        const rows = plan[f.replace(/\.html$/, '')];
-        if (!rows) continue;
+        const rows = plan[f.replace(/\.html$/, '')] ?? [];
         let html = readFileSync(join(out, f), 'utf8'), k = 0;
         const tags = [...html.matchAll(/<img\b[^>]*\bsrc="(img\/[^"]+\.webp)"[^>]*>/g)];
         let result = '', last = 0;
         for (const m of tags) {
-          const row = rows[k++];
           let tag = m[0];
+          // a photo that starts hidden (the work menu) says its own width and has no row in the plan
+          const own = tag.match(/ data-width="(\d+)"/);
+          if (own) {
+            const v = await variantsFor(m[1]);
+            tag = tag.replace(own[0], ` srcset="${v.srcset}" sizes="${own[1]}px" width="${v.w}" height="${v.h}" decoding="async"`);
+          }
+          const row = own ? undefined : rows[k++];
           if (row && row.src === m[1] && !/\ssrcset=/.test(tag)) {
             const v = await variantsFor(m[1]);
             const add = [`srcset="${v.srcset}"`, `sizes="${sizesFor(row.width)}"`];
@@ -134,7 +139,7 @@ const synq = () => ({
       // 4. tokens nothing on the built site uses (the design system keeps complete scales; visitors only download what a rule reads)
       const files = readdirSync(out, { recursive: true }).map(f => join(out, f)).filter(f => /\.(css|js|html)$/.test(f));
       const text = new Map(files.map(f => [f, readFileSync(f, 'utf8')]));
-      const sheets = files.filter(f => f.endsWith('.css'));
+      let sheets = files.filter(f => f.endsWith('.css'));
       let dropped = 0;
       for (let again = true; again;) {                 // a dropped token may have been the only user of another
         again = false;
@@ -149,6 +154,27 @@ const synq = () => ({
           text.set(f, t);
         }
       }
+      // 4b. the sheets of a page's own parts become one file per page, in the same order: fewer requests, and shared words are packed once.
+      //     The sheet every page shares stays apart, so it is downloaded once for the whole site.
+      const joined = new Map();     // the sheets a page links -> their joined file
+      for (const [f, t] of [...text]) {
+        if (!f.endsWith('.html')) continue;
+        const links = [...t.matchAll(/<link\b[^>]*\bhref="[^"]*?assets\/([^"\/]+\.css)"[^>]*>/g)];
+        if (links.length < 3 || !links[0][1].startsWith('Page.')) continue;
+        const parts = links.slice(1), key = parts.map(m => m[1]).join();
+        if (!joined.has(key)) {
+          const file = join(out, 'assets', `${basename(f, '.html')}-parts.${joined.size}.css`);
+          writeFileSync(file, '');
+          text.set(file, parts.map(m => text.get(join(out, 'assets', m[1]))).join('\n'));
+          joined.set(key, file);
+        }
+        let page = t.replace(parts[0][0], parts[0][0].replace(parts[0][1], basename(joined.get(key))));
+        for (const m of parts.slice(1)) page = page.replace(m[0], '');
+        text.set(f, page);
+      }
+      const linked = [...text].filter(([f]) => f.endsWith('.html')).map(([, t]) => t).join();
+      for (const f of sheets) if (!linked.includes(basename(f))) { rmSync(f); text.delete(f); }
+      sheets = [...text.keys()].filter(f => f.endsWith('.css'));
       // 5. a token that only one part's own sheet reads moves from the shared sheet into that sheet, so the other pages don't download it.
       //    Tokens declared twice (they change with the screen) and tokens the shared sheet, a page or a script reads stay where they are.
       const shared = sheets.find(f => basename(f).startsWith('Page.'));

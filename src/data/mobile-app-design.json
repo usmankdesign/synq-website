@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "first", "alt": "The first minute of an app as a flow. People open the app, then answer three questions or try an example, and both ways lead to a first result after 40 seconds, before any sign-up", "nodes": [["phone", "yellow", "0:00", "Start", "Open the app"], ["form", "orange", "0:10", "Quick way", "Three questions"], ["eye", "pink", "0:10", "Easy way", "Try an example"], ["done", "dark", "0:40, before sign-up", "Ready", "First result"]]}
+        "example": {"kind": "first", "alt": "The first minute of an app as a flow. People open the app, then answer three questions or try an example, and both ways lead to a first result after 40 seconds, before any sign-up", "or": "or", "nodes": [["phone", "yellow", "Start", "0:00", "Open the app", "No sign-up"], ["form", "orange", "Choice", "0:10", "Three questions", "Tap to answer"], ["eye", "pink", "Choice", "0:10", "Try an example", "Nothing to fill in"], ["done", "dark", "Result", "0:40", "Something to keep", "Account comes later"]]}
       },
       {
         "id": "native",
@@ -611,7 +611,7 @@
           "One shared design system",
           "Ready for large screens"
         ],
-        "example": {"kind": "platforms", "alt": "A window with the parts of an app. On the left the shared parts and those made for iOS, Android and tablets, and the phone settings the app follows. On the right two parts, going back and choosing a date, each with its own way on iOS and on Android", "side": "Parts", "menu": [["component", "Shared", "24"], ["apple", "iOS", "6"], ["android", "Android", "6"], ["tablet", "Tablet", "4"]], "follows": "Follows the phone", "checks": ["Text size", "Dark mode", "Language"], "parts": [["retry", "blue", "Going back", "Swipe from the edge on iOS, the back button on Android."], ["calendar", "", "Choosing a date", "A wheel on iOS, a calendar on Android. Same words on both."]], "both": [["apple", "iOS"], ["android", "Android"]]}
+        "example": {"kind": "platforms", "alt": "A window with the parts of an app. On the left the shared parts and those made for iOS, Android and tablets, and the phone settings the app follows. On the right two parts, going back and choosing a date, each with its own way on iOS and on Android", "side": "Parts", "menu": [["component", "Shared", "24"], ["apple", "iOS", "6"], ["android", "Android", "6"], ["tablet", "Tablet", "4"]], "follows": "Follows the phone", "checks": ["Text size", "Dark mode", "Language"], "sync": "In sync", "parts": [["back", "Going back"], ["calendar", "Choosing a date"]], "nav": ["Back", "Details"], "wheel": ["11 March", "12 March", "13 March"], "days": ["11", "12", "13"]}
       },
       {
         "id": "reach",
@@ -623,7 +623,7 @@
           "Designed for one hand",
           "Large, clear touch areas"
         ],
-        "example": {"kind": "reach", "alt": "A gauge for the reach of one thumb: 9 of 10 actions are easy to reach. Beside it two cards, one for the right hand, which is chosen, and one for the left hand", "name": "Thumb reach", "on": "On", "value": "9 of 10", "label": "actions in easy reach", "ends": ["Easy", "Stretch"], "main": ["Main button", "48 px"], "hands": [["tap", "Right hand", "Menu at the right"], ["tap", "Left hand", "Menu moves over"]]}
+        "example": {"kind": "reach", "alt": "A gauge for the reach of one thumb: 9 of 10 actions are easy to reach. Beside it two cards, one for the right hand, which is chosen, and one for the left hand", "name": "Thumb reach", "value": "9 of 10", "label": "actions in easy reach", "ends": ["Easy", "Stretch"], "main": ["Main button", "48 px"], "hands": [["tap", "Right hand", "Menu at the right"], ["tap", "Left hand", "Menu moves over"]]}
       },
       {
         "id": "offline",
@@ -636,7 +636,7 @@
           "Clear words, not error codes",
           "Fast even while loading"
         ],
-        "example": {"kind": "offline", "alt": "An app without a connection. A yellow bar says that three changes are saved on the phone. Below it the list that waits to be sent: a note, a photo that is 64 percent sent, and a form", "hello": ["You are offline", "3 changes are saved on this phone"], "name": "Sends by itself later", "rows": [["edit", "Note", "2 KB", "Ready", 100], ["image", "Photo", "3 MB", "64% sent", 64], ["form", "Form", "8 KB", "Waiting", 12]]}
+        "example": {"kind": "offline", "alt": "An app without a connection. A yellow bar says that three changes are saved on the phone. Below it the list that waits to be sent: a note, a photo that is 64 percent sent, and a form", "hello": ["You are offline", "3 changes are saved on this phone", "Saved"], "name": "Waiting to send", "count": "3", "rows": [["edit", "Note", "2 KB", "Ready", 100], ["image", "Photo", "3 MB", "64% sent", 64], ["form", "Form", "8 KB", "Next", 0]]}
       },
       {
         "id": "notify",
@@ -661,7 +661,7 @@
           "One short line on each picture",
           "Sized for both stores"
         ],
-        "example": {"kind": "store", "alt": "A small dashboard for a store page over four weeks: 8,200 views, 380 installs, 4.6 percent install the app. A chart rises after the new pictures went live, from 2.8 to 4.6 percent", "name": "Store page", "date": "Last 4 weeks", "stats": [["eye", "", "8,200", "Views"], ["phone", "orange", "380", "Installs"], ["trend-up", "yellow", "4.6%", "Install it"]], "tip": ["Week 3", "New pictures live", "2.8% to 4.6%"], "weeks": ["Week 1", "Week 2", "Week 3", "Week 4"]}
+        "example": {"kind": "store", "alt": "A small dashboard for a store page over four weeks: 8,200 views, 290 installs, a rate of 4.6 percent at the end. A chart rises after new pictures go live in week 3, from 2.8 to 4.6 percent", "name": "Store page", "date": "Last 4 weeks", "stats": [["eye", "", "8,200", "Views"], ["phone", "orange", "290", "Installs"], ["trend-up", "yellow", "4.6%", "Rate"]], "scale": ["5%", "4%", "3%", "2%"], "tip": ["New pictures live", "3.9%", "+1.1"], "weeks": ["Week 1", "Week 2", "Week 3", "Week 4"]}
       }
     ]
   },

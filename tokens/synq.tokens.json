@@ -11019,6 +11019,17 @@
     }
    }
   },
+  "menu-veil": {
+   "$value": "{color.black.a4}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-black-a4)",
+     "name": "--nav-menu-veil"
+    }
+   }
+  },
   "menu-width": {
    "$value": "calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))",
    "$extensions": {
