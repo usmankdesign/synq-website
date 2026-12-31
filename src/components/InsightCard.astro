@@ -1,0 +1,23 @@
+---
+// InsightCard: one article of /insights: its cover, topic, title, summary, date and reading time. The whole card is the link.
+// featured: one wide card with the cover at the left and a button. See design-system/components/insight-card.md.
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
+import InsightVisual from './visuals/InsightVisual.astro';
+import type { InsightEntry } from '../data/insights';
+import { dateLabel } from '../data/glossary';
+import '../../css/components/reading-time.css';
+import '../../css/components/insight-card.css';
+interface Props { article: InsightEntry; featured?: boolean }
+const { article: a, featured = false } = Astro.props;
+---
+<article class:list={['insight-card', featured && 'insight-card--featured']}>
+<InsightVisual kind={a.cover} />
+<div class="insight-card-body">
+<Tag size="sm">{a.category}</Tag>
+<h2><a href={a.href}>{a.headline}</a></h2>
+<p>{a.summary}</p>
+<div class="insight-card-meta"><time datetime={a.published}>{dateLabel(a.published)}</time><span class="reading-time"><Icon name="ui/clock" />{a.minutes} min read</span></div>
+{featured && <span class="button button--primary" aria-hidden="true">Read the article</span>}
+</div>
+</article>

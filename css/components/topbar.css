@@ -6,5 +6,5 @@
 .topbar:hover svg{transform:translateX(var(--motion-distance-nudge))}
 .topbar:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:var(--focus-ring-offset-n4)}
 .topbar .topbar-label-short{display:none}
-@media (max-width:620px){.topbar{justify-content:flex-start;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}.topbar .topbar-label{display:none}.topbar .topbar-label-short{display:inline}}
+@media (max-width:620px){.topbar .topbar-label{display:none}.topbar .topbar-label-short{display:inline}}
 }
