@@ -10,7 +10,7 @@ import PageTitle from './PageTitle.astro';
 import Prose from './Prose.astro';
 import TextLink from './TextLink.astro';
 import type { Author } from '../data/authors';
-import { dateLabel } from '../data/glossary';
+import { monthLabel } from '../data/glossary';
 import '../../css/components/article.css';
 interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string;
   contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } } }
@@ -22,7 +22,7 @@ const { back, name, lines, lede, intro, author, updated, contents, next } = Astr
 <header class="article-head">
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
-<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><p><TextLink href="#author">{author.name}</TextLink><span>{author.role}</span></p><p class="article-date">Last updated <time datetime={updated}>{dateLabel(updated)}</time></p></div>
+<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time></li></ul></div>
 <p class="article-intro">{intro}</p>
 </header>
 <aside class="article-aside" aria-label="Contents and next step"><div class="article-aside-inner">
