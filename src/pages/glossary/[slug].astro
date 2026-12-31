@@ -20,7 +20,7 @@ const ld = {
   '@graph': [
     { '@type': 'Article', '@id': URL + '#article', url: URL, mainEntityOfPage: URL, headline: question, description: t.description, inLanguage: 'en',
       datePublished: '2026-12-31', dateModified: t.updated, image: 'https://synq.design/og.png', isPartOf: { '@id': 'https://synq.design/#site' },
-      author: { '@type': 'Person', '@id': usman.id, name: usman.name, jobTitle: usman.role, url: usman.url, sameAs: [usman.linkedin] },
+      author: { '@type': 'Person', '@id': usman.id, name: usman.name, jobTitle: usman.role, url: usman.url, award: usman.awards, sameAs: [usman.linkedin] },
       publisher: { '@id': 'https://synq.design/#org' }, about: { '@id': URL + '#term' }, citation: t.sources.map(s => ({ '@type': 'WebPage', name: s.name, url: s.url })) },
     { '@type': 'DefinedTerm', '@id': URL + '#term', name: t.term, ...(t.abbr && { alternateName: t.abbr }), description: t.definition, url: URL,
       inDefinedTermSet: { '@id': 'https://synq.design/glossary#terms' } },

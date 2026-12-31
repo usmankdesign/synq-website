@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.1 · 2026-12-31
+- Glossary articles: a longer "About the author" with the Iconic Branding feature, and twice the space above it (token `--article-about-gap`). The author's awards are in the structured data.
+
 ## 9.49.0 · 2026-12-31
 A glossary of 32 terms.
 - New page `/glossary`: every term by letter with its definition and topic, a search field, five topics and a row of letters. Search and topic are kept in the address (`?q=`, `?f=`).

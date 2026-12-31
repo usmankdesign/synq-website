@@ -14,7 +14,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 | 760px | Tablet portrait: cards go full width, carousels narrow | agent-demo (1), art (2), collage (2), compare-table (5), home (18), intro (6), location (7), offer-card (2), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), sync-wave (3), term-list (2), webflow-to-astro (1) |
 | 620px | Large phone: stacked actions, smaller media | about (1), art (5), article (1), case-study (3), contact (5), deck-slides (1), face-wall (1), figure (10), filter (3), footer (1), glossary (1), home (11), link-cards (1), offer-card (1), point-list (2), pricing (1), project-card (1), result-cards (1), review-columns (2), review-strip (1), schedule (3), service-page (1), services (1), team-list (3), topbar (3), visual (1), work (3) |
 | 480px | Phone: one column everywhere, compact controls | case-study (5), check-list (1), contact (5), footer (1), home (9), offer-card (1), service (1), stat-list (1), tab-switch (3), visual (1), visual-brand (5), visual-deck (12), visual-mobile (11), visual-motion (7), visual-product (9), visual-website (4), visual-window (3), work (1) |
-| 360px | Small phone: last tightening | agent-demo (5), contact (3), footer (6), home (5), location (1), offer-card (1), process-step (1) |
+| 360px | Small phone: last tightening | agent-demo (5), contact (3), figure (1), footer (6), home (5), location (1), offer-card (1), process-step (1) |
 
 ## Fluid tokens
 Every fluid token is `clamp(min, preferred, max)`: the minimum holds on a 320px phone, the maximum from 1440px, on a straight line between the two. Headings also snap to 4px.

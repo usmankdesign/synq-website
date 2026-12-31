@@ -7747,6 +7747,16 @@
   }
  },
  "article": {
+  "about-gap": {
+   "$value": "calc(var(--space-64-96)*2)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(var(--space-64-96)*2)",
+     "name": "--article-about-gap"
+    }
+   }
+  },
   "column-gap": {
    "$value": "{space.64-96}",
    "$type": "dimension",
