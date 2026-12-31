@@ -1,17 +1,12 @@
-/* Website migrations: everything is components; page CSS only lays them out. The two-card grid is shared with /migrations/webflow-to-astro. */
+/* Website migrations: everything is components; page CSS only lays them out. The two-card grid belongs to /migrations/webflow-to-astro. */
 @layer pages {
-.migration-lede{max-width:var(--measure-lg)}
-.migration-platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-16) var(--space-32-48);margin:var(--space-32-48) 0 0;padding:0;list-style:none;font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing)}
-.migration-platforms li{display:flex;align-items:center;gap:var(--space-12)}
-.migration-platforms svg{display:block;width:var(--size-24);height:var(--size-24)}
-.migration-fit,.migration-redirects{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap)}
+.migration-lede{max-width:var(--measure-lg);text-wrap:balance}
+/* Every logo file has the same height with its own room around it, so that the names look equally large. */
+.migration-platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-16) var(--space-32-48);margin:var(--space-48-80) 0 0;padding:0;list-style:none}
+.migration-platforms svg{display:block;width:auto;height:var(--size-32)}
+.migration-other{max-width:var(--measure-lg);margin:var(--space-32-48) auto 0;text-align:center;text-wrap:balance}
+.migration-fit{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap)}
 .migration-fit .card{box-sizing:border-box;height:100%}
-.migration-redirects{gap:var(--space-32-48)}
-.migration-rules{display:grid;align-content:space-between;gap:var(--space-24);margin:0;padding:0;list-style:none}
-.migration-rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-16)}
-.migration-where{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap)}
-@media (max-width:1080px){.migration-where{grid-template-columns:var(--grid-cols-2)}}
-@media (max-width:900px){.migration-redirects{grid-template-columns:var(--grid-cols-1)}}
 @media (max-width:760px){.migration-fit{grid-template-columns:var(--grid-cols-1)}}
-@media (max-width:620px){.migration-where{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:620px){.migration-platforms svg{height:var(--size-24)}}
 }

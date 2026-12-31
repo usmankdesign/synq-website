@@ -1,0 +1,46 @@
+/* Pictures of the migrations page (MigrationVisual): two versions compared, a content transfer, a speed comparison, a change with its preview and the weeks after a launch.
+   The redirect list is visual-redirects.css, the window and its parts visual-window.css. */
+@layer components {
+.visual :is(.move-page,.move-checks,.move-legend,.move-measure),.visual :is(.move-diff p,.move-checks span,.move-legend span,.move-transfer li),.visual .move-transfer p:first-child{display:flex;align-items:center;gap:var(--space-8)}
+/* One page in its old and its new version */
+.visual .move-page{min-height:var(--size-40);padding:0 var(--space-8) 0 var(--space-12);border-radius:var(--radius-chip);background:var(--color-surface-muted)}
+.move-page span{flex:1}
+.visual .move-compare p{display:grid;grid-template-columns:var(--grid-cols-3) var(--check-mark-size);align-items:center;gap:var(--space-12);min-height:var(--size-40)}
+.visual .move-compare p:first-child{min-height:0;color:var(--color-text-secondary)}
+.move-compare p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
+/* What has arrived */
+.move-transfer{display:grid;gap:var(--space-20)}
+.visual .move-transfer li{gap:var(--space-12)}
+.move-transfer li>div{flex:1;display:grid;gap:var(--space-8)}
+.move-transfer strong{margin-right:auto}
+.move-bar{height:var(--size-6);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.move-bar i{display:block;height:100%;border-radius:inherit;background:var(--visual-tone)}
+/* Before in gray, after in yellow */
+.visual p.move-legend{gap:var(--space-16);color:var(--color-text-secondary)}
+.move-legend span::before{content:"";width:var(--visual-dot);height:var(--visual-dot);border-radius:var(--radius-round);background:var(--color-surface-placeholder)}
+.move-legend span+span::before{background:var(--color-accent)}
+.move-speed,.move-speed li{display:grid;gap:var(--space-4)}
+.visual .move-speed{gap:var(--space-16)}
+.move-measure i{width:75%;height:var(--size-12);border-radius:var(--radius-4);background:var(--color-surface-placeholder)}
+.move-measure+.move-measure i{background:var(--color-accent)}
+/* A change asked for in words, its lines and its checks */
+.visual .move-ask{justify-self:end;max-width:85%;padding:var(--space-8) var(--space-16);border-radius:var(--radius-surface-sm) var(--radius-surface-sm) var(--radius-4);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.move-diff{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
+.visual .move-diff p{min-height:var(--size-40);padding:0 var(--space-12)}
+.visual .move-diff p:first-child{background:var(--color-surface-muted)}
+.move-diff p:first-child b{margin-left:auto}
+.visual .move-diff p:nth-child(2){color:var(--color-text-secondary)}
+.visual .move-diff p:nth-child(3){background:var(--visual-mark)}
+.visual p.move-checks{gap:var(--space-16)}
+/* The weeks after the launch */
+.move-count{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-8)}
+.visual .move-count strong{margin-right:var(--space-8);font-size:var(--text-heading-4-size);font-weight:var(--text-heading-4-weight);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.move-chart{position:relative;border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual .move-chart svg{display:block;width:100%;height:var(--size-96);fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--border-width-thick)}
+.move-chart path{vector-effect:non-scaling-stroke}
+.move-chart path:first-child{fill:var(--color-accent-blue-soft);stroke:none}
+/* The launch stands at 36% of the weeks shown */
+.move-chart span{position:absolute;top:0;bottom:0;left:36.4%;padding-left:var(--space-8);border-left:var(--border-width-thin) dashed var(--color-border-hover);color:var(--color-text-secondary)}
+.visual .move-rows li{grid-template-columns:auto minmax(0,1fr) auto auto;min-height:var(--size-48)}
+@media (max-width:480px){.visual .move-compare p{gap:var(--space-8)}.move-count>.visual-quiet{display:none}}
+}

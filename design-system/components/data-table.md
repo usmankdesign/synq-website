@@ -1,5 +1,5 @@
 # Data table
-Facts side by side on a white section, such as what each platform exports or what published moves took.
+Facts side by side on a white section, such as what each platform lets you export.
 
 **Markup** `<DataTable label heads={['Platform', 'You can export']} rows={[['webflow', 'Webflow', 'Collections as CSV']]} />`. The first value of a row is a platform mark or empty, the second names the row. Cells may hold links (trusted HTML from `src/data`).
 

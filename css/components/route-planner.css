@@ -1,36 +1,60 @@
-/* Route planner: where a website is now and where it moves to, as two groups of radio buttons, with the plan of that move beside them.
+/* Route planner: where a website is now and where it moves to, in one bar with two selects. Under it the plan of that move, and help for who doesn't know where to go.
    Every plan is in the page; the ones that are not chosen are hidden with :has(), without a script. In a browser without :has() all of them show.
    On a Mist section. One column below 900px. */
 @layer components {
-.route-planner{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-24-40);padding:var(--card-media-inset);border-radius:var(--card-radius);background:var(--color-surface-raised);box-shadow:var(--ring-control)}
-.route-choices{display:grid;align-content:space-between;gap:var(--space-24-32);padding:var(--space-8-12)}
-.route-choices fieldset{min-width:0;margin:0;padding:0;border:0}
-.route-choices legend{margin-bottom:var(--space-16);padding:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.route-options{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8)}
-.route-options label{position:relative}
-.route-options input{position:absolute;opacity:var(--opacity-0);width:var(--size-1);height:var(--size-1)}
-.route-options label>span{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8);border-radius:var(--radius-surface-sm);box-shadow:var(--ring-control);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease)}
-.route-options label>span:hover{background:var(--color-surface-muted)}
-.route-options input:checked+span{background:var(--color-surface-muted);box-shadow:var(--ring-control-active)}
-.route-options input:checked+span .icon-tile{background:var(--icon-tile-active-bg);color:var(--icon-tile-active-color)}
-.route-options input:focus-visible+span{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
-.route-plan{display:flex;flex-direction:column;gap:var(--space-24);padding:var(--space-24-32);border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
-.route-plan :is(p,dl,dd){margin:0}
-.route-plan-head,.route-plan-head p{display:flex;align-items:center;gap:var(--space-12)}
-.route-plan-head{flex-wrap:wrap;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.route-plan-head>span{color:var(--color-text-secondary)}
-.route-plan-rows div{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.route-plan-rows dd{color:var(--color-text-secondary)}
-.route-plan-links{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-24);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.route-plan-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16);margin-top:auto}
-.route-plan-foot p{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.route-planner{display:grid;grid-template-columns:var(--grid-split-7-5);gap:var(--space-card-gap)}
+.route-planner :is(p,dl,dd,ul,h3){margin:0;padding:0;list-style:none;font-weight:var(--font-weight-regular)}
+.route-bar{grid-column:1/-1;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);border-radius:var(--card-radius);background:var(--color-surface-raised);box-shadow:var(--ring-control)}
+.route-field{--route-inset:calc(var(--icon-tile-size) + var(--space-20));position:relative;flex:none;display:grid;border-radius:var(--radius-surface-sm);background:var(--color-surface-muted);transition:background var(--motion-fast) var(--motion-ease)}
+.route-field:hover{background:var(--color-surface-muted-strong)}
+.route-field>:is(span,label){position:absolute;pointer-events:none}
+.route-field>span{top:var(--space-8);left:var(--space-8)}
+.route-field>label{top:var(--space-8);left:var(--route-inset)}
+.route-field label,.route-note,.route-plan-links,.route-help-example{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.route-field label,.route-note,.route-plan-head i,.route-plan-rows dd,.route-plan-links,.route-plan-foot p,.route-other{color:var(--color-text-secondary)}
+/* The select covers its field, under the mark and the label */
+.route-field select{width:100%;margin:0;padding:calc(var(--space-8) + var(--text-caption-size)*var(--text-caption-line-height)) var(--space-32-48) var(--space-8) var(--route-inset);border:0;border-radius:inherit;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") right var(--space-16) center/var(--size-12) no-repeat;font:inherit;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);color:var(--color-text-primary);cursor:pointer}
+.route-field select:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+.route-arrow svg{display:block;width:var(--size-20);height:var(--size-20)}
+.route-note{flex:1;max-width:var(--measure-xs);margin-left:auto!important}
+.route-bar .button{flex:none}
+.route-plan,.route-help{display:flex;flex-direction:column;border-radius:var(--card-radius)}
+.route-plan{gap:var(--space-24);padding:var(--card-padding);background:var(--color-surface-raised);box-shadow:var(--ring-control);scroll-margin-top:var(--space-96)}
+.route-plan:focus{outline:0}
+.route-plan-head,.route-plan-head span:not(.icon-tile){display:flex;align-items:center;gap:var(--space-12)}
+.route-plan-head{flex-wrap:wrap;font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.route-plan-head i{font-style:normal}
+.route-plan-rows div{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width-thin) solid var(--color-border-default)}
+.route-plan :is(.route-plan-rows div,.route-plan-foot,.route-plan-same),.route-other,.route-help-text{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.route-plan-links{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-24)}
+.route-plan-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16);margin-top:auto;padding-top:var(--space-24);border-top:var(--border-width-thin) solid var(--color-border-default)}
 .route-plan-foot strong{display:block;font-size:var(--text-heading-5-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-primary)}
+/* Help: an example of what the call leads to, on black */
+.route-help{gap:var(--space-24);padding:var(--card-media-inset) var(--card-media-inset) var(--card-padding);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.route-help-example{display:grid;gap:var(--space-16);padding:var(--space-16-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);color:var(--color-text-primary)}
+.route-help-bar,.route-help-example li{display:flex;align-items:center;gap:var(--space-8)}
+.route-help-bar{justify-content:space-between}
+.route-help-count strong{margin-right:var(--space-8);font-size:var(--text-heading-3-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing)}
+.route-help-share{display:flex;gap:var(--space-2);height:var(--size-8)}
+.route-help-example i{--route-tone:var(--color-surface-inverse);border-radius:var(--radius-pill);background:var(--route-tone)}
+.route-help-example :is(i,li):nth-child(2),.route-help-example li:nth-child(2) i{--route-tone:var(--color-accent)}
+.route-help-example :is(i,li):nth-child(3),.route-help-example li:nth-child(3) i{--route-tone:var(--color-surface-placeholder)}
+.route-help-example li{padding:var(--space-8) 0;border-top:var(--border-width-thin) solid var(--color-border-default)}
+.route-help-example li i{width:var(--size-8);height:var(--size-8)}
+.route-help-example b{margin-left:auto;font-weight:var(--font-weight-semibold)}
+.route-help-text{display:grid;gap:var(--space-title-gap);margin-top:auto;padding:0 var(--space-8-12);color:var(--color-text-inverse-secondary)}
+.route-help-text h3{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-inverse)}
+.route-help-text p:last-child{margin-top:var(--space-8)}
+.route-help-text .link{color:var(--color-text-inverse)}
+.route-other{grid-column:1/-1;justify-self:center;max-width:var(--measure-lg);margin-top:var(--space-24)!important;text-align:center;text-wrap:balance}
 /* Only the chosen platforms */
-.route-planner:not(:has(#from-wordpress:checked)) [data-from=wordpress],.route-planner:not(:has(#from-webflow:checked)) [data-from=webflow],.route-planner:not(:has(#from-framer:checked)) [data-from=framer],.route-planner:not(:has(#from-wix:checked)) [data-from=wix],.route-planner:not(:has(#from-squarespace:checked)) [data-from=squarespace],
-.route-planner:not(:has(#to-webflow:checked)) [data-to=webflow],.route-planner:not(:has(#to-framer:checked)) [data-to=framer],.route-planner:not(:has(#to-astro:checked)) [data-to=astro],.route-planner:not(:has(#to-nextjs:checked)) [data-to=nextjs]{display:none}
+.route-planner:not(:has(#route-from [value=wordpress]:checked)) [data-from=wordpress],.route-planner:not(:has(#route-from [value=webflow]:checked)) [data-from=webflow],.route-planner:not(:has(#route-from [value=framer]:checked)) [data-from=framer],.route-planner:not(:has(#route-from [value=wix]:checked)) [data-from=wix],.route-planner:not(:has(#route-from [value=squarespace]:checked)) [data-from=squarespace],
+.route-planner:not(:has(#route-to [value=webflow]:checked)) [data-to=webflow],.route-planner:not(:has(#route-to [value=framer]:checked)) [data-to=framer],.route-planner:not(:has(#route-to [value=astro]:checked)) [data-to=astro],.route-planner:not(:has(#route-to [value=nextjs]:checked)) [data-to=nextjs]{display:none!important}
 /* The same platform twice: a word of advice instead of a plan */
-.route-planner:not(:has(#from-webflow:checked):has(#to-webflow:checked)):not(:has(#from-framer:checked):has(#to-framer:checked)) .route-plan-same,
-.route-planner:is(:has(#from-webflow:checked):has(#to-webflow:checked),:has(#from-framer:checked):has(#to-framer:checked)) :is(.route-plan-rows,.route-plan-links,.route-plan-foot){display:none}
+.route-planner:not(:has(#route-from [value=webflow]:checked):has(#route-to [value=webflow]:checked)):not(:has(#route-from [value=framer]:checked):has(#route-to [value=framer]:checked)) .route-plan-same,
+.route-planner:is(:has(#route-from [value=webflow]:checked):has(#route-to [value=webflow]:checked),:has(#route-from [value=framer]:checked):has(#route-to [value=framer]:checked)) :is(.route-plan-rows,.route-plan-links,.route-plan-foot){display:none}
+@media (max-width:1080px){.route-note{display:none}.route-bar .button{margin-left:auto}}
 @media (max-width:900px){.route-planner{grid-template-columns:var(--grid-cols-1)}}
-@media (max-width:480px){.route-planner{--icon-tile-size:var(--icon-tile-size-sm);--icon-tile-icon-size:var(--icon-tile-icon-size-sm)}.route-options label>span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}.route-plan-rows div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}.route-options label>span{gap:var(--space-8)}}
+@media (max-width:760px){.route-bar{flex-direction:column;align-items:stretch;gap:var(--space-8)}.route-arrow{align-self:center;transform:rotate(90deg)}.route-bar .button{justify-content:center;margin:var(--space-8) 0 0}}
+@media (max-width:480px){.route-plan-rows div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}}
 }

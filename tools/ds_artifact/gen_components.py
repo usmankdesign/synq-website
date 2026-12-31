@@ -236,22 +236,59 @@ One article on `/insights`: its cover, topic, title, summary, date and reading t
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
 """, '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><span class="tag tag--sm">Website and code</span><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p><div class="insight-card-meta">December 31, 2026<span class="reading-time">13 min read</span></div></div></article></div>')
 
-comp('RoutePlanner', 'Content', 720, """
+comp('RoutePlanner', 'Content', 860, """
 # Route planner
-Where a website is now and where it moves to, with the plan of that move beside it. Used on `/migrations`.
+Where a website is now and where it moves to, with the plan of that move under it. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile; the name always stands beside it.
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
-**Behaviour** two groups of radio buttons and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
+**Behaviour** one bar with two native selects and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
 
-**Layout** a white card on a Mist section, choices and plan side by side, one below the other up to 900px. A new platform needs its mark, its data and its line under "Only the chosen platforms" in the stylesheet.
+**Layout** the bar, then the plan with the black help card beside it, one below the other up to 900px, and a line for every other platform. The numbers in the help card carry an "Example" tag. A new platform needs its mark, its data and its line under "Only the chosen platforms" in the stylesheet.
 
-**Accessibility** two fieldsets with legends; arrow keys move inside a group. The plan is a live region with a name, so a change is read out.
-""", grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?</div>\s*</div>\s*</div>(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+**Accessibility** two labelled selects. The plan is a live region with a name, so a change is read out.
+""", grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+
+comp('ShiftCards', 'Content', 560, """
+# Shift cards
+Then, now and with us: three cards on a line that fills as time passes. Used for "Why now" on `/migrations`.
+
+**Markup** `<ShiftCards cards={[{ when, title, text?, items?, points? }]} />`. `items` become check marks, `points` are pairs of a name and a text.
+
+**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined yellow, then full yellow.
+
+**Layout** three in a row, one below the other up to 1000px.
+
+**Accessibility** an ordered list; the dots and the line are decoration, the words Then, Now and With Synq carry the order.
+
+**Tokens** `--shift-dot`.
+""", grab(open(D + '/migrations.html').read(), r'<ol class="shift-cards">.*?</ol>'), bg='var(--color-black)')
+
+comp('StackCards', 'Content', 420, """
+# Stack cards
+The platforms we build on, as white cards in a row: the logo mark, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
+
+**Markup** `<StackCards items={[{ marks, name, suits, text, link }]} suits="Suits" price="From $4,500" />`. `marks` are the ids of `<PlatformLogo>`; a stack of two tools shows two.
+
+**Layout** four in a row, two up to 1200px, one up to 620px. The price and the link stand on one line along the bottom of all cards.
+
+**Accessibility** a list; the marks are hidden from screen readers because the heading names the platform. Every link names its platform.
+""", grab(open(D + '/migrations.html').read(), r'<ul class="stack-cards">.*?</ul>'))
+
+comp('MethodCards', 'Content', 520, """
+# Method cards
+The steps of a method as numbered Mist cards: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
+
+**Markup** `<MethodCards items={[{ name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+
+**Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
+
+**Accessibility** an ordered list, which announces the position; the visible number is hidden from screen readers.
+""", grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
 
 comp('DataTable', 'Content', 460, """
 # Data table
-Facts side by side on a white section, such as what each platform exports or what published moves took.
+Facts side by side on a white section, such as what each platform lets you export.
 
 **Markup** `<DataTable label heads={['Platform', 'You can export']} rows={[['webflow', 'Webflow', 'Collections as CSV']]} />`. The first value of a row is a platform mark or empty, the second names the row. Cells may hold links (trusted HTML from `src/data`).
 
@@ -694,7 +731,7 @@ comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for Working together on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text. `stacked` puts the text under the name, for a narrow column beside a section head (`/migrations`).
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
