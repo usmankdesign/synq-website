@@ -1,11 +1,11 @@
-/* Route planner: the platforms a website can be on, with every route from the chosen one beside them. Below: an example of a plan for who doesn't know where to go, and what moves along.
+/* Route planner: the platforms a website can be on, with every route from the chosen one beside them. On the right: an example of a plan for who doesn't know where to go.
    Every route is in the page; the platforms that are not chosen are hidden with :has(), without a script. In a browser without :has() all of them show.
-   On a Mist section. One column below 900px. The arrow tile is the one of link cards. */
+   On a Mist section. Up to 1200px the help stands below, up to 900px all is one column. The arrow tile is the one of link cards. */
 @layer components {
-.route-planner{display:grid;grid-template-columns:var(--grid-split-5-7);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.route-planner{display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .route-planner :is(p,dl,dd,ul,h3){margin:0;padding:0;list-style:none;font-weight:var(--font-weight-regular)}
 .route-planner strong{display:block;font-weight:var(--font-weight-regular)}
-.route-pick{grid-column:1/-1;display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-card-gap)}
+.route-pick{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-card-gap)}
 /* Holds the gradient of the Astro logo, which every route to Astro uses */
 .route-flame{position:absolute;width:0;height:0}
 /* The platforms: one radio button each, the chosen one on black */
@@ -18,20 +18,19 @@
 .route-source:has(:checked) b{background:var(--color-accent);color:var(--color-text-primary)}
 .route-source:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 /* The routes: one card each */
-.route-panel,.route-moves,.route-help{border-radius:var(--card-radius);background:var(--color-surface-raised)}
+.route-panel,.route-help{border-radius:var(--card-radius);background:var(--color-surface-raised)}
 .route-panel{display:grid;grid-template-columns:var(--grid-cols-1);padding:var(--card-media-inset)}
 /* The panels lie on one another, so the section keeps its height when another platform is chosen; three routes stretch to the height of four */
 .route-panel .route-from{grid-area:1/1;display:flex;flex-direction:column}
 .route-head{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-8) var(--space-8) var(--space-24)}
-.route-head h3,.route-moves h3,.route-help h3,.route-foot strong{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
-.route-head h3 span,.route-card .tag,.route-from>p,.route-plan,.route-help-label{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.route-head h3,.route-help h3{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.route-head h3 span,.route-card .tag,.route-plan,.route-help-label{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .route-head h3 span{display:block}
-.route-head h3 span,.route-card-text>span,.route-moves :is(dd,p),.route-help-text>p,.route-other{color:var(--color-text-secondary)}
-.route-planner .route-foot strong{color:var(--color-text-primary)}
-.route-from ul{flex:1;display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
+.route-head h3 span,.route-card-text>span,.route-help-text>p,.route-other{color:var(--color-text-secondary)}
+.route-from ul{flex:1;display:grid;grid-auto-rows:1fr;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
 .route-card{display:flex;box-sizing:border-box;height:100%;align-items:center;gap:var(--space-16);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-muted);color:var(--color-text-primary);text-decoration:none;transition:background var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
 .route-card .icon-tile{background:var(--color-surface-raised)}
-.route-card-text{flex:1;min-width:0}
+.route-card-text{flex:1;min-width:0;text-wrap:balance}
 .route-card-text strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .route-card .tag{background:var(--color-surface-raised)}
 .route-card .link-card-arrow{flex:none;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
@@ -40,8 +39,8 @@
 @media (hover:hover){.route-card:hover{position:relative;z-index:1;background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-overlay)}.route-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
 /* Help: an example plan that runs out of its stage, then the words */
 .route-help{display:flex;flex-direction:column;padding:var(--card-media-inset)}
-.route-help-stage{overflow:hidden;height:var(--size-400);padding:var(--space-24) var(--space-24-40) 0;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
-.route-plan{display:grid;gap:var(--space-16);padding:var(--space-16-20);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float);mask-image:var(--effect-mask-edge-fade-bottom)}
+.route-help-stage{overflow:hidden;flex:1 0 var(--size-320);height:var(--size-320);padding:var(--space-24) var(--space-16-24) 0;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
+.route-plan{display:grid;align-content:start;overflow:hidden;box-sizing:border-box;height:100%;gap:var(--space-16);padding:var(--space-16-20);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float);mask-image:var(--effect-mask-edge-fade-bottom)}
 .route-plan :is(.route-plan-bar,.route-plan-site p,li,.route-plan-count){display:flex;align-items:center;gap:var(--space-8)}
 .route-plan-bar{justify-content:space-between;color:var(--color-text-secondary)}
 .route-plan-site{display:grid;gap:var(--space-8);color:var(--color-text-secondary)}
@@ -60,19 +59,11 @@
 .route-help-text{display:grid;gap:var(--space-title-gap);padding:var(--space-24) var(--space-8) var(--space-8)}
 .route-help-label{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-8)!important}
 .route-help-text p:last-child{margin-top:var(--space-8)}
-/* What moves along */
-.route-moves{display:flex;flex-direction:column;padding:var(--card-padding)}
-.route-moves .route-from{flex:1;display:flex;flex-direction:column}
-.route-moves dl{flex:1;display:grid;margin:var(--space-24) 0 0}
-.route-moves dt{display:flex;align-items:center;gap:var(--space-12)}
-.route-moves dl div{display:grid;align-items:center;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width-thin) solid var(--color-border-default)}
-.route-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16);margin-top:var(--space-24);padding-top:var(--space-24);border-top:var(--border-width-thin) solid var(--color-border-default)}
 .route-other{grid-column:1/-1;justify-self:center;max-width:var(--measure-lg);margin-top:var(--space-24)!important;text-align:center;text-wrap:balance}
 /* Only the chosen platform */
 .route-planner:has([value=wordpress]:checked) .route-from:not([data-from=wordpress]),.route-planner:has([value=webflow]:checked) .route-from:not([data-from=webflow]),.route-planner:has([value=framer]:checked) .route-from:not([data-from=framer]),.route-planner:has([value=wix]:checked) .route-from:not([data-from=wix]),.route-planner:has([value=squarespace]:checked) .route-from:not([data-from=squarespace]){visibility:hidden}
-.route-planner:has([value=wordpress]:checked) .route-moves .route-from:not([data-from=wordpress]),.route-planner:has([value=webflow]:checked) .route-moves .route-from:not([data-from=webflow]),.route-planner:has([value=framer]:checked) .route-moves .route-from:not([data-from=framer]),.route-planner:has([value=wix]:checked) .route-moves .route-from:not([data-from=wix]),.route-planner:has([value=squarespace]:checked) .route-moves .route-from:not([data-from=squarespace]){display:none}
-@media (max-width:900px){.route-planner,.route-pick{grid-template-columns:var(--grid-cols-1)}.route-sources{display:flex;flex-wrap:wrap}}
-@media (max-width:620px){.route-card .tag{display:none}.route-card{align-items:flex-start;gap:var(--space-12)}}
-@media (max-width:480px){.route-moves dl div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}}
+@media (max-width:1200px){.route-planner{grid-template-columns:var(--grid-cols-1)}.route-help{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;gap:var(--space-16)}}
+@media (max-width:900px){.route-pick{grid-template-columns:var(--grid-cols-1)}.route-sources{display:flex;flex-wrap:wrap}}
+@media (max-width:620px){.route-from ul{grid-auto-rows:auto}.route-help{grid-template-columns:var(--grid-cols-1);gap:0}.route-card .tag{display:none}.route-card{align-items:flex-start;gap:var(--space-12)}}
 @media (prefers-reduced-motion:reduce){.route-source,.route-card{transition:none}}
 }

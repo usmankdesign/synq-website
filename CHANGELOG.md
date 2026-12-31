@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.56.2 · 2027-01-01
+- `/migrations` (Usman): "What moves with you" is gone from "Your route", with its price line; "Not sure where to switch?" stands to the right of the routes, so the section is one row. The text beside the heading no longer mentions what moves along.
+- `/migrations` prices (Usman): the first card is a free migration plan, in place of the UX audit; the third is named "Ongoing partnership".
+
 ## 9.56.1 · 2027-01-01
 - `/migrations` (Usman): every platform logo has its own colors, in the hero, "Your route", the stack cards and the choice table; the marks stand on light gray tiles with a light border. A route lifts under a pointer: white, a light border and a soft shadow. `<PlatformLogo>` has only `size` and `wordmark` left; `<IconTile inverse>` removed.
 

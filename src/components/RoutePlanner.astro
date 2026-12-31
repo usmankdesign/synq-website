@@ -1,9 +1,8 @@
 ---
-// RoutePlanner: choose the platform a website is on; beside it every route from there, below it what moves along, and help for who doesn't know where to go.
+// RoutePlanner: choose the platform a website is on; beside it every route from there, and help for who doesn't know where to go.
 // Radio buttons and CSS :has(), no script: every route is in the page for readers, search and AI. A route with a page of its own opens it, the others open the booking page.
 // See design-system/components/route-planner.md.
 import type data from '../data/migrations.json';
-import Button from './Button.astro';
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import PlatformLogo from './PlatformLogo.astro';
@@ -13,7 +12,6 @@ interface Props { planner: typeof data.planner }
 const { planner: p } = Astro.props;
 const { help, other } = p;
 const x = help.example;
-const icons = ['transfer', 'wrench', 'eye']; // comes along, built again, watch for
 const target = (id: string) => p.targets.find(t => t.id === id)!;
 const href = (from: string, to: string) => p.routes.find(r => r.from === from && r.to === to)?.href ?? 'intro.html';
 ---
@@ -31,16 +29,12 @@ const href = (from: string, to: string) => p.routes.find(r => r.from === from &&
 <div class="route-help">
 <div class="route-help-stage"><div class="route-plan" role="img" aria-label={x.alt}>
 <p class="route-plan-bar"><span>{x.title}</span><span class="tag tag--sm">Example</span></p>
-<div class="route-plan-site"><strong>{x.site}</strong><p><PlatformLogo id={x.from} />{p.sources.find(s => s.id === x.from)!.name}<Icon name="arrow-right" /><PlatformLogo id={x.to} />{target(x.to).name}</p><span>{x.text}</span></div>
+<div class="route-plan-site"><strong>{x.site}</strong><p><PlatformLogo id={x.from} />{p.sources.find(s => s.id === x.from)!.name}<Icon name="arrow-right" /><PlatformLogo id={x.to} />{target(x.to).name}</p></div>
 <p class="route-plan-count"><strong>{x.count}</strong>{x.label}</p>
 <p class="route-plan-share">{x.rows.map(([n]) => <i style={`flex-grow:${n}`}></i>)}</p>
 <ul>{x.rows.map(([n, name]) => <li><i></i>{name}<b>{n}</b></li>)}</ul>
 </div></div>
 <div class="route-help-text"><p class="route-help-label"><IconTile name={`service/${help.icon}`} size="sm" />{help.eyebrow}</p><h3>{help.title}</h3><p>{help.text}</p><p><TextLink href={help.link.href}>{help.link.label}</TextLink></p></div>
-</div>
-<div class="route-moves">
-{p.sources.map(s => <div class="route-from" data-from={s.id}><h3>{p.moves} {s.name}</h3><dl>{s.rows.map(([k, v], i) => <div><dt><IconTile name={`service/${icons[i]}`} size="sm" />{k}</dt><dd>{v}</dd></div>)}</dl><p>Source: <TextLink href={s.source[1]} target="_blank" rel="noopener">{s.source[0]}</TextLink></p></div>)}
-<div class="route-foot"><p><strong>{p.price}</strong>{p.time}</p><Button href="intro.html" variant="primary">{p.cta}</Button></div>
 </div>
 <p class="route-other">{other.text} <TextLink href={other.href}>{other.label}</TextLink></p>
 </div>
