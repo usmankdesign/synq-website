@@ -3,7 +3,7 @@
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
 ## 9.57.2 · 2027-01-01
-- `/team/usman-qureshi` (Usman): "3x design award winner" in the hero in place of the LogoLounge name, 20K+ followers across platforms, 3 design awards in the numbers, and "Articles by Usman." in one line.
+- `/team/usman-qureshi` (Usman): "3x design award winner" in the hero in place of the LogoLounge name, 20K+ followers across platforms, 3 design awards in the numbers, and "Articles by Usman." in one line. X joins the profile icons.
 
 ## 9.57.1 · 2027-01-01
 - `/team/usman-qureshi` (Usman): the hero has the name in one line, two short lines, the profiles as icon tiles and one button on the left, and the portrait on the right. The story heading is "From first sketch to live code." in two lines. The numbers stand on light gray, the projects section is gone.
