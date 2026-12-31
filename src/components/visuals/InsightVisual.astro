@@ -1,6 +1,7 @@
 ---
-// InsightVisual: the covers of the articles in /insights. kind: migration. An article names its kind in the front matter (`cover`).
+// InsightVisual: the covers of the articles in /insights. kinds: migration, agencies. An article names its kind in the front matter (`cover`).
 // A white window with the check of the move (pages that match, one tick for five pages, a row for each kind), and in front of it the black window where the work is done.
+// agencies: a white score sheet (five points, three agencies, the total of 100 under each) and in front of it the black brief. The scores and weights are the ones in the article.
 // Black, white, gray and yellow only. The numbers belong together: the rows add up to the total, and the black window repeats them.
 // For a screen reader it is one picture: `alt`. See design-system/components/insight-card.md.
 import CheckMark from '../CheckMark.astro';
@@ -18,11 +19,34 @@ const covers: Record<string, Cover> = {
     kinds: [['Articles', 212], ['Case studies', 16], ['Services', 9], ['Landing pages', 8], ['Company', 3], ['Legal', 2]],
     ask: 'Move yoursite.com to Astro', steps: [['List addresses', '250'], ['Import articles', '212'], ['Write redirects', '38'], ['Compare pages', '0 problems']] },
 };
-const x = covers[kind];
+const sheet = {
+  alt: 'Example of a score sheet for three web design agencies: agency B leads with 89 of 100 points, before agency A with 68 and agency C with 62. In front of it, the brief all three received.',
+  names: ['A', 'B', 'C'], best: 1,
+  rows: [['Similar work', 30, [2, 5, 4]], ['People', 20, [3, 4, 2]], ['Price', 20, [5, 4, 3]], ['Ownership', 15, [4, 5, 3]], ['Time', 15, [4, 4, 3]]] as [string, number, number[]][],
+  ask: 'One brief for all', brief: [['Pages', '12'], ['Budget', '$20,000'], ['Launch', '10 weeks']],
+};
+const totals = sheet.names.map((_, i) => sheet.rows.reduce((sum, [, weight, scores]) => sum + weight * scores[i]! / 5, 0));
+const isSheet = kind === 'agencies';
+const x = covers[isSheet ? 'migration' : kind];
 if (!x) throw new Error(`Insights: there is no cover "${kind}"`);
 const ticks = x.kinds.flatMap(([, n], i) => Array.from({ length: Math.round(n / 5) }, () => i + 1));
 ---
-<div class="visual visual--cover" role="img" aria-label={x.alt}>
+{isSheet ? <div class="visual visual--cover" role="img" aria-label={sheet.alt}>
+<div class="cover cover--sheet">
+<div class="cover-page">
+<p class="cover-bar"><span class="cover-logo"><Icon name="ui/layers" /></span><strong>Agency shortlist</strong><span class="cover-status">3 offers</span></p>
+<div class="cover-sheet">
+<p class="cover-sheet-row"><span>Score</span>{sheet.names.map((n, i) => <span class:list={['cover-sheet-cell', i === sheet.best && 'is-best']}><b>{n}</b></span>)}</p>
+{sheet.rows.map(([name, , scores]) => <p class="cover-sheet-row"><span>{name}</span>{scores.map((s, i) => <span class:list={['cover-sheet-cell', i === sheet.best && 'is-best']}>{[1, 2, 3, 4, 5].map(n => <i class={n <= s ? 'is-on' : undefined}></i>)}</span>)}</p>)}
+<p class="cover-sheet-row cover-sheet-total"><span>Of 100</span>{totals.map((t, i) => <span class:list={['cover-sheet-cell', i === sheet.best && 'is-best']}><strong>{t}</strong></span>)}</p>
+</div>
+</div>
+<div class="cover-work">
+<p class="cover-ask"><Icon name="ui/file" />{sheet.ask}</p>
+<ul>{sheet.brief.map(([name, value]) => <li><CheckMark />{name}<span>{value}</span></li>)}</ul>
+</div>
+</div>
+</div> : <div class="visual visual--cover" role="img" aria-label={x.alt}>
 <div class="cover">
 <div class="cover-page">
 <p class="cover-bar"><span class="cover-logo"><Icon name="ui/globe" /></span><span>{x.place[0]}</span><i>/</i><strong>{x.place[1]}</strong><span class="cover-status">{x.status}</span></p>
@@ -37,4 +61,4 @@ const ticks = x.kinds.flatMap(([, n], i) => Array.from({ length: Math.round(n / 
 <ul>{x.steps.map(([name, result]) => <li><CheckMark />{name}<span>{result}</span></li>)}</ul>
 </div>
 </div>
-</div>
+</div>}
