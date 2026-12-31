@@ -5,6 +5,8 @@ Plain-text label above a section heading with a small square marker.
 
 **Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
 
+**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text.
+
 **Accessibility** Plain text, read before the heading. The square marker is decorative (`aria-hidden`).
 
 ---

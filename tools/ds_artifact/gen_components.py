@@ -884,6 +884,7 @@ A11Y = {
  'OfferCard': 'An `<article>` named by its heading. "What\'s in it" is a button named with the offer that opens a native modal `<dialog>`: focus stays inside, Escape closes it and focus returns to the button. The long list can be scrolled with the keyboard.',
  'TeamPlan': 'The map is `aria-hidden`; the paragraph beside it says the same.',
  'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
+ 'Price': 'Plain text in reading order: From, the amount, what it covers, the time. The amount is `<b>` for its look only; the name of the card is the heading above it. Secondary text keeps 4.5:1 on white, Mist and black.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
  'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
  'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
