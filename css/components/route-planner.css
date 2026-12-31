@@ -17,6 +17,8 @@
 .route-source:has(:checked){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .route-source:has(:checked) b{background:var(--color-accent);color:var(--color-text-primary)}
 .route-source:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+/* Only the chosen platform shows its logo in color */
+.route-source:not(:has(:checked)) .icon-tile svg{fill:currentColor}
 /* The routes: one card each */
 .route-panel,.route-help{border-radius:var(--card-radius);background:var(--color-surface-raised)}
 .route-panel{display:grid;grid-template-columns:var(--grid-cols-1);padding:var(--card-media-inset)}
