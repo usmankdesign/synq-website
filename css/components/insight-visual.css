@@ -1,5 +1,5 @@
 /* Insight visual: the cover of an article. A browser window with the finished page (menu, photo, headline) stands at the back, a black window with the steps in front of it, a note in the address bar.
-   The windows overlap on the grid, so nothing is placed by hand. On phones the black window slides over the lower half of the page. */
+   The windows overlap on the grid, so nothing is placed by hand. On phones, and where the featured card is narrow, the black window slides over the lower half of the page. */
 @layer components {
 .visual--cover{padding:var(--space-24-40)}
 .cover{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:var(--size-240) auto;width:100%;max-width:var(--size-640);margin:0 auto}
@@ -15,9 +15,9 @@
 .visual .cover-menu strong{margin-right:auto;font-size:var(--text-body-size);color:var(--color-text-primary)}
 .cover-hero{position:relative;display:flex;flex:1;overflow:hidden;border-radius:var(--radius-12)}
 .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left 40%}
-.cover-body{position:relative;display:grid;align-content:end;justify-items:start;gap:var(--space-16);padding:var(--space-20)}
+.cover-body{position:relative;display:grid;align-content:end;justify-items:start;gap:var(--space-12);padding:var(--space-20)}
 .cover-body span{display:block}
-.visual .cover-body strong{font-size:var(--text-heading-4-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.visual .cover-body strong{font-size:var(--text-heading-5-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
 .cover-body b{padding:var(--space-8) var(--space-16);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .cover-work{position:relative;grid-column:5/13;grid-row:2;align-self:end;overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--color-surface-inverse);box-shadow:var(--elevation-float);color:var(--color-text-inverse);font-family:var(--font-family-mono)}
 .visual .cover-ask{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-bottom:var(--border-width-thin) solid var(--color-border-inverse-default)}
@@ -26,7 +26,7 @@
 .cover-work li{display:flex;align-items:center;gap:var(--space-12)}
 .cover-work li span:last-child{margin-left:auto;white-space:nowrap;color:var(--color-text-inverse-secondary)}
 .cover-work li:last-child span:last-child{color:var(--color-text-accent-on-dark)}
-@media (max-width:620px){
+@media (max-width:620px),(min-width:1001px) and (max-width:1200px){
   .visual--cover{padding:var(--space-24) var(--space-16)}
   .cover-page{grid-column:1/12}
   .cover-work{grid-column:2/13}

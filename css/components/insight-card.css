@@ -12,11 +12,11 @@
 .insight-card-body>p{margin:var(--space-title-gap) 0 var(--space-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .insight-card .button{margin-top:var(--space-32)}
 @media (min-width:1001px){
-  .insight-card--featured{display:grid;grid-template-columns:var(--grid-split-7-5);gap:var(--space-24-32)}
+  .insight-card--featured{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-24-32)}
   .insight-card--featured>.visual{height:100%}
   .insight-card--featured .insight-card-body{justify-content:center;padding:var(--space-16) var(--space-16) var(--space-16) 0}
   .insight-card--featured .insight-card-meta{margin-top:0}
-  .insight-card--featured h2{margin-top:var(--space-24);font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+  .insight-card--featured h2{margin-top:var(--space-24);font-size:var(--text-heading-3-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing)}
   .insight-card--featured .insight-card-body>p{margin-top:var(--space-heading-gap);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing)}
 }
 }
