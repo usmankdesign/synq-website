@@ -2,7 +2,7 @@
    Below 1000px one column: title and direct answer, then the contents, then the text; the next-step card is left out, the page ends with one. */
 @layer components {
 .article{padding-top:var(--article-padding-top);padding-bottom:var(--space-section)}
-.article-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin:0 0 var(--space-32-48);padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary)}
+.article-crumb{display:flex;align-items:baseline;gap:var(--space-8);margin:0 0 var(--space-32-48);padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary)}
 .article-crumb li+li::before{content:"/";margin-right:var(--space-8);color:var(--color-ornament-separator)}
 .article-layout{display:grid;grid-template-columns:var(--article-columns);grid-template-rows:auto 1fr;column-gap:var(--article-column-gap)}
 .article-head,.article-body{grid-column:1;min-width:0}

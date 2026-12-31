@@ -11,8 +11,8 @@ const id = (l: string) => `letter-${l === '#' ? 'number' : l.toLowerCase()}`;
 ---
 <nav class="term-letters" aria-label="Jump to a letter"><ul>{['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => <li>{letters.includes(l) ? <a href={`#${id(l)}`} aria-label={l === '#' ? 'Numbers' : l}>{l}</a> : <span aria-hidden="true">{l}</span>}</li>)}</ul></nav>
 {letters.map(l => (
-<section class="term-group" id={id(l)} aria-labelledby={`${id(l)}-h`}>
+<div class="term-group" id={id(l)}>
 <h2 class="term-group-letter" id={`${id(l)}-h`}>{l}{l === '#' && <span class="sr-only"> Numbers</span>}</h2>
 <ul class="term-group-list">{items.filter(i => i.letter === l).map(i => <li data-c={i.category}><Card as="div" size="sm" tone="raised" class="term-card"><h3><a href={i.href}>{i.term}{i.abbr && ` (${i.abbr})`}</a></h3><p>{i.definition}</p><Tag size="sm" tone="muted">{i.label}</Tag></Card></li>)}</ul>
-</section>
+</div>
 ))}
