@@ -1,9 +1,10 @@
-/* A person's page: the portrait beside the name, the articles with the glossary as the third card. Everything else is components. */
+/* A person's page: the name with the portrait on the right, the articles with the glossary as the third card. Everything else is components. */
 @layer pages {
-.person-hero{display:grid;grid-template-columns:var(--grid-split-5-7);gap:var(--space-48-80);align-items:center}
+.person-hero{--page-header-lede-width:none;display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-48-80);align-items:center}
+.person-links{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:var(--space-24) 0 0;padding:0;list-style:none}
+.person-links a:hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .person-portrait{overflow:hidden;aspect-ratio:1;border-radius:var(--card-radius);background:var(--color-surface-muted)}
 .person-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.person-links{display:flex;flex-wrap:wrap;gap:var(--space-24);margin:var(--space-32) 0 0;padding:0;list-style:none;font-size:var(--text-body-size);line-height:var(--text-body-line-height)}
 .person-story p{margin:0;color:var(--color-text-secondary)}
 .person-story p:first-child{color:var(--color-text-primary)}
 .person-articles{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}

@@ -1,6 +1,6 @@
 ---
 // Usman's page (Usman, 2027-01-01): the author page every article links to.
-// Order: portrait and name, client logos, story, numbers (black), selected work, recognition, expertise (Mist), articles, related pages, closing CTA.
+// Order: portrait and name, client logos, story, numbers (Mist), recognition, expertise (Mist), articles, related pages, closing CTA.
 // Content: src/data/usman-qureshi.json; name, role and links to profiles also in src/data/authors.ts.
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -12,30 +12,29 @@ import Stack from '../../components/Stack.astro';
 import Cluster from '../../components/Cluster.astro';
 import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
-import TextLink from '../../components/TextLink.astro';
+import Icon from '../../components/Icon.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import StatCards from '../../components/StatCards.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import RowList from '../../components/RowList.astro';
 import LinkCards from '../../components/LinkCards.astro';
 import LinkRows from '../../components/LinkRows.astro';
 import InsightCard from '../../components/InsightCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/usman-qureshi.json';
-import projects from '../../data/projects.json';
 import { usman } from '../../data/authors';
 import { insights } from '../../data/insights';
 import { entries, bySlug } from '../../data/glossary';
+import '../../../css/components/icon-tile.css';
 import '../../../css/pages/person.css';
 
 const URL = usman.url;
-const work = data.work.projects.map(n => projects.find(p => p.name === n)!);
+const lede = data.hero.lede.join(' ');
 const terms = data.articles.glossary.terms.map(bySlug);
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'ProfilePage', '@id': URL + '#page', url: URL, name: `${usman.name}, founder of Synq`, description: data.hero.lede, inLanguage: 'en',
+    { '@type': 'ProfilePage', '@id': URL + '#page', url: URL, name: `${usman.name}, founder of Synq`, description: lede, inLanguage: 'en',
       dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, mainEntity: { '@id': usman.id } },
     { '@type': 'Person', '@id': usman.id, name: usman.name, url: URL, jobTitle: usman.role, image: 'https://synq.design/img/team-usman.webp', description: usman.bio[0],
       worksFor: { '@id': 'https://synq.design/#org' }, award: usman.awards, sameAs: data.hero.links.map(l => l.href), knowsAbout: data.expertise.items.map(i => i.name) },
@@ -59,7 +58,7 @@ const ld = {
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Usman Qureshi, founder of Synq">
-<meta property="og:description" content={data.hero.lede}>
+<meta property="og:description" content={lede}>
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
 <meta property="og:image:width" content="1200">
@@ -70,34 +69,30 @@ const ld = {
 </Fragment>
 
 <PageHeader labelledby="person-h">
-<div class="person-hero"><div class="person-portrait"><img src="img/team-usman.webp" alt={data.hero.alt}></div>
-<div class="person-intro"><Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<div class="person-hero">
+<div><Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="person-h" lines={data.hero.title} />
-<p class="page-header-lede">{data.hero.lede}</p>
-<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#work">See the work</Button></Cluster>
-<ul class="person-links" aria-label="Usman elsewhere">{data.hero.links.map(l => <li><TextLink href={l.href} target="_blank" rel="noopener me">{l.label}</TextLink></li>)}</ul></div></div>
+<p class="page-header-lede">{data.hero.lede[0]}<br />{data.hero.lede[1]}</p>
+<ul class="person-links" aria-label="Usman elsewhere">{data.hero.links.map(l => <li><a class="icon-tile" href={l.href} target="_blank" rel="noopener me" aria-label={`Usman on ${l.label}`}><Icon name={l.icon} /></a></li>)}</ul>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button></Cluster></div>
+<div class="person-portrait"><img src="img/team-usman.webp" alt={data.hero.alt}></div></div>
 </PageHeader>
 
 <Section as="div" space="flush-top"><TrustStrip label="Worked with teams at" /></Section>
 
 <Section space="continue" id="story" labelledby="story-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.story.eyebrow}</Eyebrow><h2 class="section-title" id="story-h">{data.story.title}</h2></Fragment>
+<AsideSplit columns="wide-aside">
+<Fragment slot="aside"><Eyebrow marker={false}>{data.story.eyebrow}</Eyebrow><h2 class="section-title" id="story-h">{data.story.title}<br /><span>{data.story.titleGrey}</span></h2></Fragment>
 <div class="person-story"><Stack gap="lg">{data.story.text.map(p => <p class="text-lead">{p}</p>)}</Stack></div>
 </AsideSplit>
 </Section>
 
-<Section tone="inverse" id="numbers" labelledby="numbers-h">
-<SectionHead eyebrow={data.numbers.eyebrow} title={data.numbers.title} id="numbers-h" inverse />
-<StatCards items={data.numbers.items} />
+<Section tone="muted" id="numbers" labelledby="numbers-h">
+<SectionHead eyebrow={data.numbers.eyebrow} title={data.numbers.title} id="numbers-h" />
+<StatCards items={data.numbers.items} tone="light" />
 </Section>
 
-<Section id="work" labelledby="work-h">
-<SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} link={{ href: 'projects.html', label: 'See all projects' }} id="work-h" layout="split" />
-<ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
-</Section>
-
-<Section space="continue" id="recognition" labelledby="recognition-h">
+<Section id="recognition" labelledby="recognition-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.recognition.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="recognition-h">{data.recognition.title}</h2><p class="text-body text-secondary">{data.recognition.lede}</p></Stack></Fragment>
 <RowList items={data.recognition.items} html />

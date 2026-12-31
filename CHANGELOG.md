@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.57.1 · 2027-01-01
+- `/team/usman-qureshi` (Usman): the hero has the name in one line, two short lines, the profiles as icon tiles and one button on the left, and the portrait on the right. The story heading is "From first sketch to live code." in two lines. The numbers stand on light gray, the projects section is gone.
+- `<StatCards tone="light">`: white cards on a Mist section. New Dribbble icon.
+
 ## 9.57.0 · 2027-01-01
 - New page `/team/usman-qureshi` (Usman): portrait and name, client logos, story, numbers, selected work, awards and features, what to ask about, articles, related pages. Content in `src/data/usman-qureshi.json`, `ProfilePage` structured data. `/team` opens the team section of About.
 - Every glossary term and insight article links to it from the byline and from "About the author"; on `/about` Usman's row in the team list opens it. The founder's address in the structured data is this page.

@@ -2,19 +2,20 @@
   "updated": "2027-01-01",
   "note": "Usman's page, asked for on 2027-01-01. The order follows another studio's founder page; the words are our own. Facts: startups since 2016, LogoLounge Awards 2024 and 2025, the LogoLounge book and Behance come from Usman (src/data/authors.ts); the Workwize, Aliando and AI Penguin results from their case studies; the Dribbble figure was 12,293 followers on 2026-12-31. Write Usman or they, never he.",
   "hero": {
-    "eyebrow": "Founder and design engineer",
-    "title": ["Usman", "Qureshi"],
-    "lede": "Runs Synq, the design, engineering and growth partner for AI and tech startups. Working with startups since 2016, with two LogoLounge Awards along the way.",
+    "eyebrow": "Founder",
+    "title": ["Usman Qureshi"],
+    "lede": ["Design engineer and founder of Synq.", "Working with startups since 2016, with two LogoLounge Awards."],
     "alt": "Usman Qureshi in a black sweater, looking into the camera",
     "links": [
-      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/usmankqureshi" },
-      { "label": "Dribbble", "href": "https://dribbble.com/usmankqureshi" },
-      { "label": "Behance", "href": "https://www.behance.net/usmankqureshi" }
+      { "label": "LinkedIn", "icon": "social-linkedin", "href": "https://www.linkedin.com/in/usmankqureshi" },
+      { "label": "Dribbble", "icon": "social-dribbble", "href": "https://dribbble.com/usmankqureshi" },
+      { "label": "Behance", "icon": "social-behance", "href": "https://www.behance.net/usmankqureshi" }
     ]
   },
   "story": {
     "eyebrow": "Story",
-    "title": "Drawn and built by the same hands.",
+    "title": "From first sketch",
+    "titleGrey": "to live code.",
     "text": [
       "Usman has worked with startups since 2016, on brand identities, products and websites. The work includes the identity, website and investor story behind Workwize's $13M Series A, and one new brand for the two cloud companies that became Aliando, ready to launch in 90 days.",
       "As a design engineer, Usman works on both sides of the handoff. The person who draws a screen also knows how it will be built, so fewer details get lost between the design and the code that goes live.",
@@ -40,13 +41,6 @@
       { "name": "LogoLounge 2024", "text": "LogoLounge Award for logo design." },
       { "name": "Behance", "text": "Projects picked for Behance's curated galleries, the brand we made for <a class=\"link\" href=\"projects/workwize.html\">Workwize</a> among them." }
     ]
-  },
-  "work": {
-    "eyebrow": "Selected work",
-    "title": "Brands and websites",
-    "titleGrey": "Usman worked on.",
-    "lede": "Three projects, from the first sketch to the live result.",
-    "projects": ["Workwize", "AI Penguin", "Aliando"]
   },
   "expertise": {
     "eyebrow": "Expertise",
