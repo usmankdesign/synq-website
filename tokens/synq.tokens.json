@@ -6220,11 +6220,11 @@
    }
   },
   "width": {
-   "$value": "calc((var(--measure-lg) + var(--measure-xl)*3)/4)",
+   "$value": "calc(var(--measure-xl)*1.03)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "calc((var(--measure-lg) + var(--measure-xl)*3)/4)",
+     "css": "calc(var(--measure-xl)*1.03)",
      "name": "--article-width"
     }
    }
