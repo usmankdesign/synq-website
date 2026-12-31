@@ -1,10 +1,11 @@
 ---
 // Team reel: the team as one still row of portrait cards on a black section. It starts on the heading's left edge and
 // moves only by drag, swipe, scroll or arrow keys. See design-system/components/team-reel.md. Data: src/data/team.json.
+import RowScripts from './RowScripts.astro';
 import data from '../data/team.json';
 import '../../css/components/team-reel.css';
 interface Props { class?: string }
 const { class: extra } = Astro.props;
 ---
 <div class={['team-reel', extra].filter(Boolean).join(' ')} role="region" aria-label="The Synq team" tabindex="0" data-drag-scroll><ul class="team-reel-track">{data.members.map(m => <li class="team-card"><div class="team-card-photo"><img src={m.image} alt="" loading="lazy" draggable="false"></div><div class="team-card-text"><b>{m.name}</b><span>{m.role}</span></div><ul class="tag-list">{m.tags.map(t => <li class="tag tag--inverse">{t}</li>)}</ul></li>)}</ul></div>
-<script>import { dragScroll } from '../scripts/lib/drag-scroll'; document.querySelectorAll<HTMLElement>('[data-drag-scroll]').forEach(dragScroll);</script>
+<RowScripts />

@@ -9,13 +9,18 @@
  *   services expandable service rows, opened by #svc-* deep links (#sl)
  *   proof    hero proof cards (#hcs)
  */
-import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
-import { countUp } from '../lib/dom';
+import { $, $$, byId, countUp, reducedMotion, finePointer } from '../lib/dom';
 import { headingPictures } from '../lib/heading-pictures';
 
 const RM = reducedMotion();
 const fine = finePointer();
 const hoverable = matchMedia('(hover:hover)').matches;
+/** Runs the last thing a pointer asked for, after a short wait, so that crossing a row of cards doesn't open each one. */
+const soon = () => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return (el: HTMLElement, event: string, wait: number, run: () => void): void =>
+    el.addEventListener(event, () => { clearTimeout(timer); timer = setTimeout(run, wait); });
+};
 
 // hero reel
 {
@@ -24,13 +29,13 @@ const hoverable = matchMedia('(hover:hover)').matches;
     const figs = $$('figure', reel);
     const DUR = 5200;
     let cur = 0, t0 = performance.now(), elapsed = 0, paused = RM;
-    figs.forEach((_, i) => {
+    figs.forEach((f, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show ' + (figs[i]?.dataset.title ?? 'slide ' + (i + 1)));
-      b.innerHTML = '<i></i>';
+      b.ariaLabel = 'Show ' + f.dataset.title;
+      b.append(document.createElement('i'));
       b.addEventListener('click', () => go(i));
-      bars.appendChild(b);
+      bars.append(b);
     });
     const bs = [...bars.children] as HTMLElement[];
     const fill = (b: HTMLElement) => $('i', b);
@@ -59,9 +64,8 @@ const hoverable = matchMedia('(hover:hover)').matches;
     }
     const setPaused = (p: boolean) => {
       paused = p;
-      pp.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
-      pp.innerHTML = p ? '<svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>'
-                       : '<svg viewBox="0 0 12 12"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>';
+      pp.ariaLabel = (p ? 'Play' : 'Pause') + ' slideshow';
+      $('path', pp)?.setAttribute('d', p ? 'M3 2l7 4-7 4z' : 'M3 2h2v8H3zM7 2h2v8H7z');
     };
     pp.addEventListener('click', () => setPaused(!paused));
     setPaused(paused); go(0); requestAnimationFrame(tick);
@@ -69,12 +73,11 @@ const hoverable = matchMedia('(hover:hover)').matches;
 }
 
 // pictures in the heading
-{ const h = byId('h1'); if (h) headingPictures(h); }
+headingPictures();
 
 // custom cursor on case cards
 {
   const cursor = byId('cur');
-  const media = $$('.case .media');
   if (cursor && fine && !RM) {
     let x = 0, y = 0, cx = 0, cy = 0;
     addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
@@ -84,22 +87,17 @@ const hoverable = matchMedia('(hover:hover)').matches;
       requestAnimationFrame(loop);
     };
     loop();
-    media.forEach(c => {
-      c.addEventListener('pointerenter', () => cursor.classList.add('is-active'));
-      c.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
-    });
-  } else media.forEach(c => { c.style.cursor = 'pointer'; });
+    $$('.case .media').forEach(c => ['enter', 'leave'].forEach((when, i) => c.addEventListener('pointer' + when, () => cursor.classList.toggle('is-active', !i))));
+  }
 }
 
 // image swaps
 if (!RM) {
   $$('.swap').forEach((w, k) => {
-    const im = [...w.children];
     let i = 0;
     setTimeout(() => setInterval(() => {
-      im[i]?.removeAttribute('data-on');
-      i = (i + 1) % im.length;
-      im[i]?.setAttribute('data-on', '');
+      i++;
+      [...w.children].forEach((c, n, all) => c.toggleAttribute('data-on', n === i % all.length));
     }, 2000), k * 1000);
   });
 }
@@ -109,7 +107,7 @@ if (!RM) {
   const a = byId('acc');
   if (a) {
     const items = $$('.sty', a);
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const after = soon();
     const fit = () => {
       const open = $('.sty.is-active', a);
       if (!open) return;
@@ -128,7 +126,7 @@ if (!RM) {
     });
     items.forEach(x => {
       $('.tap', x)?.addEventListener('click', () => set(x));
-      if (hoverable) x.addEventListener('mouseenter', () => { clearTimeout(timer); timer = setTimeout(() => set(x), 140); });
+      if (hoverable) after(x, 'mouseenter', 140, () => set(x));
     });
   }
 }
@@ -157,14 +155,9 @@ $$('[data-count-up]').forEach(e => countUp(e));
       i.setAttribute('aria-expanded', String(o));
     });
     rows.forEach(i => {
-      i.addEventListener('click', e => {
-        if (e.target instanceof Element && e.target.closest('a')) return;
-        set(i.classList.contains('is-open') ? null : i);
-      });
-      i.addEventListener('keydown', e => {
-        if (e.target !== i) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(i.classList.contains('is-open') ? null : i); }
-      });
+      const toggle = () => set(i.classList.contains('is-open') ? null : i);
+      i.addEventListener('click', e => { if (!(e.target as Element).closest('a')) toggle(); });
+      i.addEventListener('keydown', e => { if (e.target === i && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
     });
     const go = (id: string) => {
       const r = byId(id);
@@ -185,15 +178,14 @@ $$('[data-count-up]').forEach(e => countUp(e));
   const w = byId('hcs');
   if (w) {
     const cards = $$('.hc', w);
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const after = soon();
     const fit = () => { const W = w.clientWidth, g = parseFloat(getComputedStyle(w).columnGap) || 0; w.style.setProperty('--pw', Math.max(300, (W - 2 * g) * 2.3 / 4.3) + 'px'); };
     fit(); addEventListener('resize', fit);
     const set = (x: HTMLElement | null) => cards.forEach(c => c.classList.toggle('is-active', c === x));
     cards.forEach(c => {
-      if (fine) c.addEventListener('mouseenter', () => { clearTimeout(timer); timer = setTimeout(() => set(c), 90); });
-      c.addEventListener('click', () => set(c));
-      c.addEventListener('focus', () => set(c));
+      if (fine) after(c, 'mouseenter', 90, () => set(c));
+      ['click', 'focus'].forEach(e => c.addEventListener(e, () => set(c)));
     });
-    if (fine) w.addEventListener('mouseleave', () => { clearTimeout(timer); timer = setTimeout(() => set(null), 160); });
+    if (fine) after(w, 'mouseleave', 160, () => set(null));
   }
 }

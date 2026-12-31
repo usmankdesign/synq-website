@@ -17,7 +17,7 @@
 .route-source:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 /* The routes: one card each */
 .route-panel,.route-moves,.route-help{border-radius:var(--card-radius);background:var(--color-surface-raised)}
-.route-panel{display:grid;padding:var(--card-media-inset)}
+.route-panel{display:grid;grid-template-columns:var(--grid-cols-1);padding:var(--card-media-inset)}
 /* The panels lie on one another, so the section keeps its height when another platform is chosen; three routes stretch to the height of four */
 .route-panel .route-from{grid-area:1/1;display:flex;flex-direction:column}
 .route-head{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-8) var(--space-8) var(--space-24)}
@@ -26,7 +26,7 @@
 .route-head h3 span{display:block}
 .route-head h3 span,.route-card-text>span,.route-moves :is(dd,p),.route-help-text>p,.route-other{color:var(--color-text-secondary)}
 .route-planner .route-foot strong{color:var(--color-text-primary)}
-.route-from ul{flex:1;display:grid;gap:var(--space-8)}
+.route-from ul{flex:1;display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
 .route-card{display:flex;box-sizing:border-box;height:100%;align-items:center;gap:var(--space-16);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-muted);color:var(--color-text-primary);text-decoration:none}
 .route-card .icon-tile{background:var(--color-surface-raised)}
 .route-card-text{flex:1;min-width:0}

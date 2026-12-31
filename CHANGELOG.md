@@ -4,6 +4,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.56.0 · 2026-12-31
 - Homepage heading (Usman, after Awesomic): the two pictures link to the case they show, run through the cases every few seconds and name the case in a black tag on hover and focus. New `<HeadingPicture>`, `src/data/hero-pictures.ts`, `src/scripts/lib/heading-pictures.ts`. The heading's own words are unchanged.
+- `<RowScripts>`: the scripts of the team row and the review strip in one file, one request less on the homepage; its own script is shorter.
 - `/migrations` (Usman): "Your route" is a list of platforms with every route from the chosen one beside it; "Not sure where to switch?" is a card with an example plan that fades out; no logos in the hero pill; "Platforms we migrate between" above the logos. `<Eyebrow marks>` removed. New token `--effect-mask-edge-fade-bottom`. (9.55.0 is kept for analytics.)
 
 ## 9.54.0 · 2026-12-31

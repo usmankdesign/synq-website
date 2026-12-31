@@ -3,6 +3,7 @@
 // Data: src/data/reviews.json (real reviews; the agency's name is replaced by they/them).
 // The set repeats until half the track is wider than the page, then the whole track repeats once, so the loop is
 // seamless; copies are aria-hidden, so screen readers hear each review once.
+import RowScripts from './RowScripts.astro';
 import data from '../data/reviews.json';
 import ReviewCard from './ReviewCard.astro';
 import '../../css/components/review-strip.css';
@@ -13,4 +14,4 @@ const cards = Array.from({ length: copies }, (_, n) => data.reviews.map(r => ({ 
 ---
 <div class={['review-strip', extra].filter(Boolean).join(' ')}><div class="review-strip-head"><p class="review-strip-title">{data.heading}</p><p class="review-strip-source">{data.source} <img src="img/logos/clutch.svg" alt="Clutch"></p></div>
 <div class="review-strip-track">{cards.map(({ r, hidden }) => <ReviewCard review={r} hidden={hidden} />)}</div></div>
-<script>import { reviewStrip } from '../scripts/lib/review-strip'; document.querySelectorAll<HTMLElement>('.review-strip').forEach(reviewStrip);</script>
+<RowScripts />
