@@ -529,7 +529,7 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
 
-**Pictures of an app** the mobile page shows no phone. Each picture is one view from the work on an app, drawn large in the same window: a chart of the first visit, a table of the same parts on iOS and Android, the rings a thumb reaches, the signal on a train ride with what waits on the phone, a week of messages, a test of two store pages.
+**Pictures of an app** the mobile page shows no phone and no window. Large parts of an app stand on the gray stage: one main card, small notes over its edges, one part in the full lead color, about 10% of the picture. The content is what every app has (start, continue, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it.
 
 **Shared parts** in `visual.css`: a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 

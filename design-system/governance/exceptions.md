@@ -6,7 +6,8 @@ Places where the approved design does not follow the system's own rules perfectl
 
 | Change | Reason | Where |
 |---|---|---|
-| Six new pictures under "What you get", without phones, 80% black, white, gray and yellow and 20% extended color | Usman, 2026-12-31 | Mobile app design |
+| Six new pictures under "What you get", without phones, 90% black, white, gray and yellow and 10% extended color, with content that fits every kind of client | Usman, 2026-12-31 | Mobile app design |
+| The switch, choice, slider and button of the iOS and the Android card differ in shape | The difference is what the picture shows | Mobile app design |
 | A services menu under "Services" in the header, and the list inside the phone menu | Usman, 2026-12-31 | All pages |
 | No gaps between the numbered results, closed ones in a lighter gray | Usman, 2026-12-31 | Service pages |
 
@@ -60,7 +61,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
 | The service pills of `<TeamPlan>` use the extended palette | Usman, 2026-12-30 | Pricing |
-| The pictures of `<ResultVisual>` use the extended palette, about 30%, on the mobile app page 20% with one part in the full color | Usman, 2026-12-30 and 31 | The six design service pages |
+| The pictures of `<ResultVisual>` use the extended palette, about 30%, on the mobile app page 10%, one lead color a picture | Usman, 2026-12-30 and 31 | The six design service pages |
 | The picture on an offer card stands in a browser window as wide as the text, not 16px from the edge | Usman, 2026-12-30: like the reference | Pricing |
 | Client logos in black on the result cards, not as an icon with the name | Usman, 2026-12-29 | Brand identity |
 

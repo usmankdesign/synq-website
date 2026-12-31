@@ -62,6 +62,7 @@ ON_PURPOSE = [
     ('siblings', 'div.visual-frame > ', 'inside the picture of a tab: each shows a different screen, some fill their window from edge to edge; the texts beside it are still compared'),
     ('siblings', 'div.visual-flow', 'the steps of one flow: the chosen step has a black outline, the good end a yellow icon'),
     ('siblings', 'div.visual-stack > div.visual-card', 'the store card has a search field, the card above it does not'),
+    ('siblings', 'div.visual-pair', 'the same parts on iOS and Android: the difference in shape is what the picture shows'),
     ('siblings', 'ul.visual-states', 'one card in four states: a message stands in the center, a list starts at the edge'),
     ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),
     ('siblings', '.sty', 'the open story is laid out differently from the closed ones'),
