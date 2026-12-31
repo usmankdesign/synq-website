@@ -1,0 +1,18 @@
+---
+// TermList: terms by first letter, each a card with its definition and topic. The whole card is the link. See design-system/components/term-list.md.
+import Card from './Card.astro';
+import Tag from './Tag.astro';
+import '../../css/components/term-list.css';
+interface Item { term: string; abbr?: string; definition: string; href: string; letter: string; category: string; label: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+const letters = [...new Set(items.map(i => i.letter))].sort();
+const id = (l: string) => `letter-${l === '#' ? 'number' : l.toLowerCase()}`;
+---
+<nav class="term-letters" aria-label="Jump to a letter"><ul>{['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => <li>{letters.includes(l) ? <a href={`#${id(l)}`} aria-label={l === '#' ? 'Numbers' : l}>{l}</a> : <span aria-hidden="true">{l}</span>}</li>)}</ul></nav>
+{letters.map(l => (
+<section class="term-group" id={id(l)} aria-labelledby={`${id(l)}-h`}>
+<h2 class="term-group-letter" id={`${id(l)}-h`}>{l}{l === '#' && <span class="sr-only"> Numbers</span>}</h2>
+<ul class="term-group-list">{items.filter(i => i.letter === l).map(i => <li data-c={i.category}><Card as="div" size="sm" tone="raised" class="term-card"><h3><a href={i.href}>{i.term}{i.abbr && ` (${i.abbr})`}</a></h3><p>{i.definition}</p><Tag size="sm" tone="muted">{i.label}</Tag></Card></li>)}</ul>
+</section>
+))}

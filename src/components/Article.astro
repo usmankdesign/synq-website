@@ -1,0 +1,44 @@
+---
+// Article: the page body of one long text (a glossary term, a guide). Way back, title, author and date, the text, sources in the slot,
+// the author's card, and beside it the contents list and one card with the next step. See design-system/components/article.md.
+// contents: the h2 headings of the text ({ slug, text }). intro: the direct answer, first paragraph of the text.
+import Avatar from './Avatar.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import Icon from './Icon.astro';
+import PageTitle from './PageTitle.astro';
+import Prose from './Prose.astro';
+import TextLink from './TextLink.astro';
+import type { Author } from '../data/authors';
+import { dateLabel } from '../data/glossary';
+import '../../css/components/article.css';
+interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string;
+  contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } } }
+const { back, name, lines, lede, intro, author, updated, contents, next } = Astro.props;
+---
+<article class="article container" aria-labelledby="article-h">
+<ol class="article-crumb" aria-label="Breadcrumb"><li><TextLink href={back.href}>{back.label}</TextLink></li><li aria-current="page">{name}</li></ol>
+<div class="article-layout">
+<header class="article-head">
+<PageTitle id="article-h" lines={lines} class="text-heading-2" />
+<p class="article-lede">{lede}</p>
+<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><p><TextLink href="#author">{author.name}</TextLink><span>{author.role}</span></p><p class="article-date">Last updated <time datetime={updated}>{dateLabel(updated)}</time></p></div>
+<p class="article-intro">{intro}</p>
+</header>
+<aside class="article-aside" aria-label="Contents and next step"><div class="article-aside-inner">
+<nav aria-labelledby="contents-h"><h2 class="article-contents-title" id="contents-h">Table of contents</h2>
+<ul class="article-contents" id="contents">{contents.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+<Card as="div" size="sm" class="article-next"><p class="article-next-title">{next.title}</p><p class="article-next-text">{next.text}</p><Button href="intro.html" variant="primary">Book a call</Button>{next.link && <p class="article-next-link"><TextLink href={next.link.href}>{next.link.label}</TextLink></p>}</Card>
+</div></aside>
+<div class="article-body">
+<Prose><slot /></Prose>
+<slot name="after" />
+<Card as="section" class="article-about">
+<h2 class="article-about-label" id="author">About the author</h2>
+<div class="article-about-row"><Avatar initials={author.initials} photo={author.photo} /><p class="article-about-name">{author.name}<span>{author.role}</span></p>
+<ul class="article-about-links"><li><a href={`mailto:${author.email}`} aria-label={`Email ${author.name}`}><Icon name="ui/mail" /></a></li><li><a href={author.linkedin} target="_blank" rel="noopener" aria-label={`${author.name} on LinkedIn`}><Icon name="social-linkedin" /></a></li></ul></div>
+<p class="article-about-bio">{author.bio} <TextLink href="about.html">More about Synq</TextLink></p>
+</Card>
+</div>
+</div>
+</article>

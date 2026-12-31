@@ -62,6 +62,7 @@ Inner pages open with the **page header** component (`.page-header`, `--center`,
 | `--z-mobile-nav` | 79 |
 | `--z-overlay` | 90 |
 | `--z-skip-link` | 300 |
+| `--z-sticky` | 10 |
 | `--z-topbar` | 81 |
 
 ## Intentional compositions

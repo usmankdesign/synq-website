@@ -621,6 +621,7 @@
   --z-mobile-nav:79;
   --z-overlay:90;
   --z-skip-link:300;
+  --z-sticky:10;
   --z-topbar:81;
 
   /* ======== 3. COMPONENT ======== */
@@ -796,6 +797,12 @@
   --prose-size:var(--text-body-size);
   --prose-space:var(--space-16);
   --prose-width:var(--measure-xl);
+
+  /* Article */
+  --article-column-gap:var(--space-64-96);
+  --article-columns:var(--grid-split-2-1);
+  --article-padding-top:var(--space-24-40);
+  --article-width:var(--measure-xl);
 
   /* Avatar */
   --avatar-bg:var(--color-surface-placeholder);

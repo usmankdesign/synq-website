@@ -1,0 +1,87 @@
+---
+// Glossary: every term with its definition, by letter, with search and topics. The terms are files in src/data/glossary/ (see src/data/glossary.ts).
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Filter from '../components/Filter.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import TermList from '../components/TermList.astro';
+import PointList from '../components/PointList.astro';
+import Cta from '../components/Cta.astro';
+import { entries, categories, updated, dateLabel } from '../data/glossary';
+import '../../css/components/field.css';
+import '../../css/pages/glossary.css';
+
+const URL = 'https://synq.design/glossary';
+const n = entries.length;
+const items = entries.map(e => ({ ...e, label: categories.find(c => c.id === e.category)!.label }));
+const options = [{ id: 'all', label: 'All', count: n }, ...categories.map(c => ({ ...c, count: entries.filter(e => e.category === c.id).length }))];
+const rules = [
+  { name: 'The answer comes first', text: 'Every page opens with the definition in one or two sentences. Read on only if you need more.' },
+  { name: 'Numbers have a source', text: 'Each figure links to the study or document it comes from, with its year, so you can check it yourself.' },
+  { name: 'The limits are included', text: 'We say when something is not worth your money or time, also when it is a service we sell.' },
+  { name: 'Pages carry a date', text: 'Search and AI change every few months. The date shows when we last checked the facts on a page.' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': URL + '#page', url: URL, name: 'Design, web and AI glossary for startups | Synq', inLanguage: 'en', dateModified: updated,
+      isPartOf: { '@id': 'https://synq.design/#site' }, publisher: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#terms' } },
+    { '@type': 'DefinedTermSet', '@id': URL + '#terms', url: URL, name: 'Synq glossary', description: 'Design, web, AI search and growth terms explained for startups.',
+      hasDefinedTerm: entries.map(e => ({ '@type': 'DefinedTerm', '@id': `${URL}/${e.slug}#term`, name: e.term, ...(e.abbr && { alternateName: e.abbr }), description: e.definition, url: `${URL}/${e.slug}` })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Glossary', item: URL } ] },
+  ],
+};
+---
+<Page>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design, web and AI glossary for startups | Synq</title>
+<meta name="description" content={`${n} design, web, AI search and growth terms explained in plain words for startup founders, each with a short definition, examples and sources.`}>
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Design, web and AI glossary for startups | Synq">
+<meta property="og:description" content={`From AEO to wireframe: ${n} terms you meet when you build and grow a startup, explained without jargon.`}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="center" labelledby="gl-h">
+<Eyebrow marker={false}>Glossary</Eyebrow>
+<PageTitle id="gl-h" lines={['Design, web and AI', 'terms made clear.']} />
+<p class="page-header-lede">{n} words you meet when you build and grow a startup, explained in plain English. Updated <time datetime={updated}>{dateLabel(updated)}</time>.</p>
+</PageHeader>
+
+<Section tone="muted" rounded space="compact" id="terms">
+<div class="glossary-tools">
+<div class="field glossary-search"><label class="sr-only" for="term-search">Search the glossary</label><Icon name="ui/search" /><input type="search" id="term-search" placeholder="Search a term, for example AEO" autocomplete="off"></div>
+<Filter label="Filter terms by topic" options={options} />
+</div>
+<p class="glossary-count" id="term-count" aria-live="polite">Showing {n} of {n} terms</p>
+<TermList items={items} />
+<div class="glossary-empty" id="term-empty" hidden><p>No term matches your search yet.</p><Button id="term-reset">Show all terms</Button></div>
+</Section>
+
+<Section labelledby="rules-h">
+<SectionHead eyebrow="How we write" title="Short answers" titleGrey="you can check." lede="Four rules every page in this glossary follows, so you can trust and quote it." id="rules-h" layout="split" />
+<PointList items={rules} />
+</Section>
+<Cta />
+<script>import '../scripts/pages/glossary.ts';</script>
+</Page>

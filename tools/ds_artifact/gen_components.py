@@ -189,6 +189,30 @@ Long-form text set from the type scale: policies, guides and articles. One measu
 """, '<div class="prose"><h2>What we collect</h2><h3>When you send an enquiry</h3><p>The project form asks for your name, email address and, optionally, your website. <a href="#">Read the policy</a>.</p><ul><li>No cookies of our own</li><li>No analytics or advertising trackers</li></ul>'
  '<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Reply to your enquiry</td><td>Legitimate interest</td></tr></tbody></table></div>')
 
+comp('Article', 'Content', 760, """
+# Article
+The body of one long text beside its contents list: glossary terms today, guides later. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
+
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. Authors live in `src/data/authors.ts`.
+
+**Layout** two thirds and one third (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
+
+**Rules** `intro` answers the title in one or two sentences and makes sense quoted alone. h2 headings are questions. `updated` changes only when the content does.
+
+**Script** `src/scripts/pages/article.ts` marks the section being read.
+""", '<div class="article container"><div class="article-layout"><header class="article-head"><h1 class="page-header-title text-heading-2">What is Astro, the web framework?</h1><p class="article-lede">Here is what makes it fast and what to check before you choose it.</p><p class="article-intro">Astro is an open source web framework for content-driven websites.</p></header><aside class="article-aside"><div class="article-aside-inner"><nav><h2 class="article-contents-title">Table of contents</h2><ul class="article-contents"><li><a href="#">Why does Astro matter?</a></li><li><a href="#" aria-current="true">When is Astro a good fit?</a></li><li><a href="#">Common questions</a></li></ul></nav><div class="card card--sm article-next"><p class="article-next-title">Working on this right now?</p><p class="article-next-text">Tell us where you are.</p><a class="button button--primary" href="#">Book a call</a></div></div></aside><div class="article-body"><div class="prose"><h2>When is Astro a good fit?</h2><p>A marketing site, blog or documentation.</p></div><section class="article-more"><h2>Which related terms should you read next?</h2><ul class="article-pills"><li><a href="#">Static site generator</a></li><li><a href="#">Headless CMS</a></li></ul></section></div></div></div>')
+
+comp('TermList', 'Content', 420, """
+# Term list
+Glossary terms by first letter. A row of letters to jump to stays under the header, then each letter with its terms as white cards: name, definition, topic. The whole card is the link. It stands on a Mist section.
+
+**Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
+
+**Layout** three columns, two below 1200px, one below 760px, where the letters scroll sideways.
+
+**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards. Without it every term shows.
+""", '<div style="background:var(--color-surface-muted);padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><section class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm card--raised term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm tag--muted">AI</span></div></li><li><div class="card card--sm card--raised term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm tag--muted">Website and code</span></div></li></ul></section></div>')
+
 comp('ContactCard', 'Content', 330, """
 # Contact card
 The founder's photo with a LinkedIn badge, a short question, Book a call and the email address. It closes a set of answers: the homepage FAQ, the FAQ page and the services page.
@@ -244,7 +268,7 @@ A silent, looping clip over its still image, with a round pause button. Used for
 
 comp('Filter', 'Actions', 120, """
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page and on the reviews page.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
 
 **Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
@@ -933,6 +957,8 @@ A11Y = {
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
+ 'Article': 'One `<article>` named by its title. The contents list is a `<nav>` named by its heading; the section being read has `aria-current`. Headings follow the page outline and stop below the header when jumped to. Icon links say what they open.',
+ 'TermList': 'The letters are a labelled `<nav>`; letters without terms are hidden from screen readers. Each letter is an h2, each term an h3 with the only link of its card. The number of matches is announced through an `aria-live` line on the page.',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',

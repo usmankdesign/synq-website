@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.0 · 2026-12-31
+A glossary of 32 terms.
+- New page `/glossary`: every term by letter with its definition and topic, a search field, five topics and a row of letters. Search and topic are kept in the address (`?q=`, `?f=`).
+- 32 new pages at `/glossary/<term>`, each with the direct answer first, question headings, tables, common questions, sources, the author and the date. The text of a term is one Markdown file in `src/data/glossary/`. Structured data: `Article`, `DefinedTerm`, `DefinedTermSet` and breadcrumbs.
+- New components `<Article>` and `<TermList>`; tokens `--article-*` and `--z-sticky`.
+- Links to the glossary: the footer under Resources, and words in the answers on the FAQ, website design and brand identity pages. `llms.txt` lists every term.
+
 ## 9.48.1 · 2026-12-31
 - Services menu: a yellow "New" tag beside Astro development, on phones too (`badge` of a service in `src/data/services.json`).
 - Both menus: the link to the process page is called "Our process" instead of "How we work".

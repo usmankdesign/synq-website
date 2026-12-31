@@ -65,7 +65,8 @@ const synq = () => ({
       };
       let enriched = 0;
       for (const f of pages) {
-        const rows = plan[f.replace(/\.html$/, '')] ?? [];
+        // every glossary term has the same photos in the same places, so one measured term serves them all
+        const rows = plan[f.replace(/\.html$/, '')] ?? (f.startsWith('glossary/') ? plan['glossary/astro'] : undefined) ?? [];
         let html = readFileSync(join(out, f), 'utf8'), k = 0;
         const tags = [...html.matchAll(/<img\b[^>]*\bsrc="(img\/[^"]+\.webp)"[^>]*>/g)];
         let result = '', last = 0;
