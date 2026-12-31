@@ -45,3 +45,11 @@ const f = from.get('f');
 if (f && topics.some(b => b.dataset.f === f)) topic = f;
 if (input && from.get('q')) input.value = from.get('q') ?? '';
 if (from.has('q') || from.has('f')) apply(false);
+
+// the row of letters is a pill while it sticks
+const bar = $('.term-letters');
+if (bar) {
+  const mark = () => bar.classList.toggle('is-stuck', scrollY > 0 && bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 1);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}

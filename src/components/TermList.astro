@@ -13,6 +13,6 @@ const id = (l: string) => `letter-${l === '#' ? 'number' : l.toLowerCase()}`;
 {letters.map(l => (
 <div class="term-group" id={id(l)}>
 <h2 class="term-group-letter" id={`${id(l)}-h`}>{l}{l === '#' && <span class="sr-only"> Numbers</span>}</h2>
-<ul class="term-group-list">{items.filter(i => i.letter === l).map(i => <li data-c={i.category}><Card as="div" size="sm" tone="raised" class="term-card"><h3><a href={i.href}>{i.term}{i.abbr && ` (${i.abbr})`}</a></h3><p>{i.definition}</p><Tag size="sm" tone="muted">{i.label}</Tag></Card></li>)}</ul>
+<ul class="term-group-list">{items.filter(i => i.letter === l).map(i => <li data-c={i.category}><Card as="div" size="sm" class="term-card"><h3><a href={i.href}>{i.term}{i.abbr && ` (${i.abbr})`}</a></h3><p>{i.definition}</p><Tag size="sm">{i.label}</Tag></Card></li>)}</ul>
 </div>
 ))}

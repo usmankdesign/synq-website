@@ -204,14 +204,14 @@ The body of one long text beside its contents list: glossary terms today, guides
 
 comp('TermList', 'Content', 420, """
 # Term list
-Glossary terms by first letter. A row of letters to jump to stays under the header, then each letter with its terms as white cards: name, definition, topic. The whole card is the link. It stands on a Mist section.
+Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white pill while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
 
 **Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
 
 **Layout** three columns, two below 1200px, one below 760px, where the letters scroll sideways.
 
-**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards. Without it every term shows.
-""", '<div style="background:var(--color-surface-muted);padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><div class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm card--raised term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm tag--muted">AI</span></div></li><li><div class="card card--sm card--raised term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm tag--muted">Website and code</span></div></li></ul></div></div>')
+**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards, and marks the letters `.is-stuck` while they stick. Without it every term shows and the row stays a plain line.
+""", '<div style="padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><div class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm">AI</span></div></li><li><div class="card card--sm term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm">Website and code</span></div></li></ul></div></div>')
 
 comp('ContactCard', 'Content', 330, """
 # Contact card

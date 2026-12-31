@@ -66,13 +66,13 @@ const ld = {
 <Eyebrow marker={false}>Glossary</Eyebrow>
 <PageTitle id="gl-h" lines={['Design, web and AI', 'terms made clear.']} />
 <p class="page-header-lede">{n} words you meet when you build and grow a startup, explained in plain English. Updated <time datetime={updated}>{dateLabel(updated)}</time>.</p>
-</PageHeader>
-
-<Section tone="muted" rounded id="terms">
 <div class="glossary-tools">
 <div class="field glossary-search"><label class="sr-only" for="term-search">Search the glossary</label><Icon name="ui/search" /><input type="search" id="term-search" placeholder="Search a term, for example AEO" autocomplete="off"></div>
 <Filter label="Filter terms by topic" options={options} />
 </div>
+</PageHeader>
+
+<Section space="flush-top" id="terms">
 <p class="glossary-count" id="term-count" aria-live="polite">Showing {n} of {n} terms</p>
 <TermList items={items} />
 <div class="glossary-empty" id="term-empty" hidden><p>No term matches your search yet.</p><Button id="term-reset">Show all terms</Button></div>

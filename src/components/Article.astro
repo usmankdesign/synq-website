@@ -17,9 +17,9 @@ interface Props { back: { href: string; label: string }; name: string; lines: st
 const { back, name, lines, lede, intro, author, updated, contents, next } = Astro.props;
 ---
 <article class="article container" aria-labelledby="article-h">
-<ol class="article-crumb" aria-label="Breadcrumb"><li><TextLink href={back.href}>{back.label}</TextLink></li><li aria-current="page">{name}</li></ol>
 <div class="article-layout">
 <header class="article-head">
+<ol class="article-crumb" aria-label="Breadcrumb"><li><TextLink href={back.href}>{back.label}</TextLink></li><li aria-current="page">{name}</li></ol>
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
 <div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time></li></ul></div>

@@ -1,11 +1,11 @@
 # Term list
-Glossary terms by first letter. A row of letters to jump to stays under the header, then each letter with its terms as white cards: name, definition, topic. The whole card is the link. It stands on a Mist section.
+Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white pill while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
 
 **Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
 
 **Layout** three columns, two below 1200px, one below 760px, where the letters scroll sideways.
 
-**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards. Without it every term shows.
+**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards, and marks the letters `.is-stuck` while they stick. Without it every term shows and the row stays a plain line.
 
 **Accessibility** The letters are a labelled `<nav>`; letters without terms are hidden from screen readers. Each letter is an h2, each term an h3 with the only link of its card. The number of matches is announced through an `aria-live` line on the page.
 
