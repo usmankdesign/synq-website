@@ -7,6 +7,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Change | Reason | Where |
 |---|---|---|
 | "New" tag beside Astro development in the services menu | Usman, 2026-12-31 | All pages |
+| "How we work" is called "Our process" in both menus | Usman, 2026-12-31 | All pages |
 
 ## 9.48.0 changes
 

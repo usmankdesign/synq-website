@@ -4,6 +4,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.48.1 · 2026-12-31
 - Services menu: a yellow "New" tag beside Astro development, on phones too (`badge` of a service in `src/data/services.json`).
+- Both menus: the link to the process page is called "Our process" instead of "How we work".
 
 ## 9.48.0 · 2026-12-31
 A work menu and a services menu in the header, and new pictures on the mobile app design page.

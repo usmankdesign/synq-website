@@ -24,7 +24,7 @@ import projects from './projects.json';
 export const workPages = [
   { name: 'All projects', line: 'Brands, products and websites', icon: 'service/layout-dashboard', href: 'projects.html' },
   { name: 'Client reviews', line: 'In their own words', icon: 'service/chat', href: 'reviews.html' },
-  { name: 'How we work', line: 'From first call to launch', icon: 'service/path', href: 'process.html' },
+  { name: 'Our process', line: 'From first call to launch', icon: 'service/path', href: 'process.html' },
   { name: 'About Synq', line: 'The team behind the work', icon: 'service/users', href: 'about.html' },
 ] as const;
 const cases = projects.flatMap(p => p.href && p.line ? [{ name: p.name, line: p.line, title: p.title, image: p.image, href: p.href }] : []);
