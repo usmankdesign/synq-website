@@ -7747,16 +7747,6 @@
   }
  },
  "article": {
-  "about-gap": {
-   "$value": "calc(var(--space-64-96)*2)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "calc(var(--space-64-96)*2)",
-     "name": "--article-about-gap"
-    }
-   }
-  },
   "column-gap": {
    "$value": "{space.64-96}",
    "$type": "dimension",
@@ -7790,12 +7780,12 @@
    }
   },
   "padding-top": {
-   "$value": "{space.24-40}",
+   "$value": "{space.48-80}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--space-24-40)",
+     "css": "var(--space-48-80)",
      "name": "--article-padding-top"
     }
    }

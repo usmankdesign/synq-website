@@ -995,11 +995,10 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--article-about-gap` | `calc(var(--space-64-96)*2)` |
 | `--article-column-gap` | `var(--space-64-96)` |
 | `--article-aside-width` | `var(--size-320)` |
 | `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
-| `--article-padding-top` | `var(--space-24-40)` |
+| `--article-padding-top` | `var(--space-48-80)` |
 | `--article-width` | `var(--measure-lg)` |
 
 ### Avatar
