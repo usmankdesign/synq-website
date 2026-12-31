@@ -1,13 +1,13 @@
 # Article
-The body of one long text beside its contents list: glossary terms today, guides later. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
+The body of one long text beside its contents list: glossary terms and insight articles. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
 
-**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. Authors live in `src/data/authors.ts`.
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar on top of the text with one icon tile for each assistant, and "Share this article" above the contents (LinkedIn, X, email, copy link). Authors live in `src/data/authors.ts`.
 
 **Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
 
 **Rules** `intro` answers the title in one or two sentences and makes sense quoted alone. h2 headings are questions. `updated` changes only when the content does.
 
-**Script** `src/scripts/pages/article.ts` marks the section being read.
+**Script** `src/scripts/pages/article.ts` marks the section being read and copies the link and the prompts. The copy buttons stay hidden without it.
 
 **Accessibility** One `<article>` named by its title. The contents list is a `<nav>` named by its heading; the section being read has `aria-current`. Headings follow the page outline and stop below the header when jumped to. Icon links say what they open.
 

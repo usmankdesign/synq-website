@@ -8,6 +8,7 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `flow` three or four steps in a row, joined by a line; from top to bottom on phones.
 - `stats` two or three large numbers. `scale` good, needs work and poor.
 - `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
+- `prompt` a prompt or a text file with a Copy button; long lines wrap. `script` the same for code; long lines scroll sideways.
 - `file` a file as it is; two or more spaces start the next column.
 
 Tables become a rounded card with a darker header over Mist rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
