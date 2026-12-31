@@ -1,13 +1,12 @@
 ---
 // MobileVisual: the pictures of the mobile app design page. kind: first | platforms | reach | offline | notify | store.
-// Real app interface, large and close, with one strong part in each: a sheet over a result, two native time pickers, a thumb menu,
-// photos on their way, a lock screen, a store page. No phones, no tables, at most about 340px high (Usman, 2026-12-31).
-// The content fits every kind of client: parts and states every app has, never one product, one trade or one story.
-// About 90% black, white, gray and yellow, 10% extended color. The photos are black and white for that reason.
+// Finished interface cards on the Mist stage, each kind built differently, after the references Usman sent on 2026-12-31:
+// a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two stacked cards, a small dashboard.
+// The craft they share: large corners, much air, an outline icon and a title in the head with a status on the right, a gray label over a black value.
+// No phones, at most about 340px high. The content fits every kind of client. About 90% black, white, gray and yellow, 10% extended color.
 // Shared parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
 import Tile from './Tile.astro';
-import CheckMark from '../CheckMark.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-mobile.css';
 interface Props { example: Example }
@@ -15,51 +14,49 @@ const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
 type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `ui/${name}` as IconName;
-// a plan that rises: a thin line over a soft ground, drawn once and used on the store page too
-const curve = 'M0 88C14 86 20 74 32 70S52 62 62 46S84 14 100 8';
-const hours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+// the gauge: 41 lines on a half circle, the first `share` of them in color
+const lines = Array.from({ length: 41 }, (_, i) => i);
+const share = 33;
+const turn = (i: number) => `rotate(${i * 4.5 - 90} 100 100)`;
+const chart = 'M0 78C8 76 12 66 20 66S32 72 40 68S52 44 60 40S72 24 80 20S94 14 100 10';
 ---
 <ResultVisual example={x}>
-<div slot="over" class={`visual-window app app--${x.kind}`}>
+<div slot="over" class={`app app--${x.kind}`}>
 {x.kind === 'first' && <Fragment>
-<div class="app-result"><p class="visual-line">{x.line}</p><p class="visual-quiet">{x.text}</p>
-<div class="app-plan"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${curve}V100H0Z`} /><path d={curve} /></svg><i></i><b class="visual-pill is-yellow" style={at(2)}>{x.mark}</b></div></div>
-<div class="app-sheet" style={at(5)}><i class="app-grip"></i><strong>{x.sheet[0]}</strong><p class="visual-quiet">{x.sheet[1]}</p>
-<b class="app-button"><Icon name="ui/mail" />{x.buttons[0]}</b><b class="app-button is-light"><Icon name="ui/lock" />{x.buttons[1]}</b><b>{x.buttons[2]}</b></div>
+<svg class="app-links" viewBox="0 0 472 340" preserveAspectRatio="none" aria-hidden="true">
+<path d="M236 84C236 108 104 98 104 122M236 84C236 108 368 98 368 122M104 214C104 238 236 228 236 252M368 214C368 238 236 228 236 252" /><path d="M99 119L104 126L109 119ZM363 119L368 126L373 119ZM231 249L236 256L241 249Z" /></svg>
+{x.nodes.map(([mark, tone, time, over, name]: string[], i: number) => <div class={`app-node is-${tone}`} style={at(i * 2)}><p>{time}</p><p class="visual-row"><Tile icon={mark} /><span class="visual-name"><span class="visual-quiet">{over}</span><span>{name}</span></span></p></div>)}
 </Fragment>}
 
 {x.kind === 'platforms' && <Fragment>
-<div class="app-side"><b class="tag tag--sm">iOS</b><ol class="app-wheel" style={at(1)}>{x.wheel.map(([h, m]: string[]) => <li><span>{h}</span><span>{m}</span></li>)}</ol><b class="app-button" style={at(2)}>{x.button}</b></div>
-<div class="app-side"><b class="tag tag--sm">Android</b><p class="app-time" style={at(3)}><b>09</b>:<b>30</b></p><div class="app-dial" style={at(4)}><i></i>{hours.map((h, i) => <span style={`--a:${i}`} class:list={[h === 9 && 'is-on']}>{h}</span>)}</div></div>
+<div class="app-side"><p class="visual-quiet">{x.side}</p><ul>{x.menu.map(([m, name, n]: string[], i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(m)} />{name}<b>{n}</b></li>)}</ul>
+<p class="visual-quiet">{x.follows}</p><ul>{x.checks.map((t: string) => <li><i class="app-check"><Icon name="check" /></i>{t}</li>)}</ul></div>
+<div class="app-parts">{x.parts.map(([m, tone, name, text]: string[], i: number) => <div class="app-card" style={at(1 + i * 2)}><p class="visual-row"><Tile icon={m} tone={tone} /><span class="app-title">{name}</span></p><p class="visual-quiet">{text}</p><p class="app-both">{x.both.map(([m, t]: string[]) => <b><Icon name={icon(m)} />{t}</b>)}</p></div>)}</div>
 </Fragment>}
 
 {x.kind === 'reach' && <Fragment>
-<p class="visual-line">{x.line}</p><p class="visual-quiet">{x.text}</p>
-<b class="visual-pill app-zone">{x.zones[0]}</b><b class="visual-pill app-zone">{x.zones[1]}</b>
-<ul class="app-menu">{x.menu.map(([m, name]: string[], i: number) => <li style={at(4 - i)}><b>{name}</b><i class:list={[i === 2 && 'is-pink']}><Icon name={icon(m)} /></i></li>)}</ul>
-<div class="app-dock">{x.tabs.map((m: string, i: number) => <span class:list={[!i && 'is-on']}><Icon name={icon(m)} /></span>)}<b><Icon name="ui/plus" /></b></div>
+<div class="app-card"><p class="app-head"><Icon name={icon('tap')} /><span class="app-title">{x.name}</span><b class="app-switch">{x.on}<i></i></b></p>
+<div class="app-gauge"><svg viewBox="0 0 200 108" aria-hidden="true">{lines.map(i => <path class:list={[i <= share && 'is-in', i === share && 'is-at']} d={i === share ? 'M0 100H26' : 'M4 100H22'} transform={turn(i).replace(/rotate\((\S+)/, (_, a) => `rotate(${Number(a) + 90}`)} />)}{lines.map(i => <circle cx="34" cy="100" r=".8" transform={`rotate(${i * 4.5} 100 100)`} />)}</svg>
+<p><strong>{x.value}</strong><span class="visual-quiet">{x.label}</span></p></div><p class="app-ends visual-quiet"><span>{x.ends[0]}</span><span>{x.ends[1]}</span></p>
+<p class="app-bar visual-row"><i class="app-round"><Icon name={icon('plus')} /></i><span class="visual-grow">{x.main[0]}</span><span class="visual-quiet">{x.main[1]}</span></p></div>
+{x.hands.map(([m, name, text]: string[], i: number) => <div class:list={['app-card', !i && 'is-blue']} style={at(2 + i * 2)}><p class="app-head"><i class="app-round"><Icon name={icon(m)} /></i><Icon name={icon('dots')} /></p><p class="visual-name"><span class="app-title">{name}</span><span>{text}</span></p></div>)}
 </Fragment>}
 
 {x.kind === 'offline' && <Fragment>
-<div class="app-banner"><Icon name="ui/offline" /><p><strong>{x.banner[0]}</strong><span>{x.banner[1]}</span></p></div>
-<ul class="app-photos">{x.photos.map(([src, state, tone]: string[], i: number) => <li style={at(1 + i)}><img src={src} alt="" loading="lazy">{!i && <i class="app-ring"><b>64%</b></i>}<b class="app-state">{tone === 'done' ? <CheckMark /> : <Icon name={icon(tone)} />}{state}</b></li>)}</ul>
+<div class="app-hello"><i class="app-round"><Icon name={icon('offline')} /></i><p class="visual-name"><span class="app-title">{x.hello[0]}</span><span>{x.hello[1]}</span></p></div>
+<div class="app-card"><p class="app-head"><Icon name={icon('layers')} /><span class="app-title">{x.name}</span><i class="app-round"><Icon name={icon('retry')} /></i></p>
+<ul>{x.rows.map(([m, name, size, state, done]: [string, string, string, string, number], i: number) => <li style={at(2 + i * 2)}><i class="app-round"><Icon name={icon(m)} /></i><p class="visual-name"><span>{name}</span><span class="visual-quiet">{size}<i></i>{state}</span></p><b class="app-ring" style={`--done:${done}%`}></b></li>)}</ul></div>
 </Fragment>}
 
-{x.kind === 'notify' && <Fragment>
-<img class="app-wall" src={x.wall} alt="" loading="lazy">
-<p class="app-clock"><span>{x.day}</span><b>9:41</b></p>
-<div class="app-note" style={at(2)}><Tile icon={x.note[0]} tone={x.note[1]} /><p class="visual-name"><strong>{x.note[2]}</strong><span>{x.note[3]}</span></p><span class="visual-quiet">{x.note[4]}</span>
-<p class="app-actions">{x.actions.map((t: string) => <b>{t}</b>)}</p></div>
-<div class="app-note" style={at(4)}><Tile icon={x.next[0]} /><p class="visual-name"><strong>{x.next[1]}</strong><span>{x.next[2]}</span></p><span class="visual-quiet">{x.next[3]}</span></div>
-</Fragment>}
+{x.kind === 'notify' && x.cards.map((c: any, i: number) => <div class="app-card" style={at(1 + i * 3)}><p class="app-head"><Icon name={icon(c.icon)} /><span class="app-title">{c.name}</span><b class={`app-tag is-${c.tone}`}>{c.tag}</b></p>
+<dl>{c.facts.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+<p class="visual-row"><span class="app-faces">{c.faces.map((f: string) => <img src={f} class="visual-face" alt="" loading="lazy">)}</span><span class="visual-quiet visual-grow">{c.text}</span><b class:list={['app-button', i && 'is-dark']}>{i > 0 && <Icon name={icon('sparkle')} />}{c.button}</b></p></div>)}
 
 {x.kind === 'store' && <Fragment>
-<div class="app-listing"><i class="app-icon"></i><p class="visual-name"><strong>{x.name}</strong><span class="visual-quiet">{x.text}</span></p><b class="app-get">{x.get}</b></div>
-<ol class="app-shots">{x.shots.map((t: string, i: number) => <li style={at(1 + i)}><strong>{t}</strong>
-{!i && <span class="app-plan"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${curve}V100H0Z`} /><path d={curve} /></svg></span>}
-{i === 1 && <img src={x.photo} alt="" loading="lazy">}
-{i === 2 && <span class="app-dock"><span class="is-on"><Icon name="ui/home" /></span><span><Icon name="ui/search" /></span><b><Icon name="ui/plus" /></b></span>}
-</li>)}</ol>
+<p class="app-head"><span class="app-title">{x.name}</span><b class="app-date"><Icon name={icon('calendar')} />{x.date}</b></p>
+<ul>{x.stats.map(([m, tone, n, t]: string[], i: number) => <li class="app-card" style={at(1 + i)}><Tile icon={m} tone={tone} /><p class="visual-name"><span class="app-title">{n}</span><span class="visual-quiet">{t}</span></p></li>)}</ul>
+<div class="app-card"><div class="app-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${chart}V100H0Z`} /><path d={chart} /></svg><i></i>
+<p class="app-tip" style={at(5)}><span class="visual-quiet">{x.tip[0]}</span><span>{x.tip[1]}</span><span>{x.tip[2]}</span></p></div><p class="app-ends visual-quiet">{x.weeks.map((w: string) => <span>{w}</span>)}</p></div>
 </Fragment>}
 </div>
 </ResultVisual>

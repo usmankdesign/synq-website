@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "first", "alt": "An app on the first visit. The result is already there: a plan as a rising line, made from three answers. A small sheet in front of it asks whether to keep the plan, with email, with a passkey, or not now", "line": "Your plan is ready", "text": "Made from your three answers", "mark": "You are here", "sheet": ["Keep your plan?", "Open it on every device."], "buttons": ["Continue with email", "Use a passkey", "Not now"], "done": "A result before sign-up"}
+        "example": {"kind": "first", "alt": "The first minute of an app as a flow. People open the app, then answer three questions or try an example, and both ways lead to a first result after 40 seconds, before any sign-up", "nodes": [["phone", "yellow", "0:00", "Start", "Open the app"], ["form", "orange", "0:10", "Quick way", "Three questions"], ["eye", "pink", "0:10", "Easy way", "Try an example"], ["done", "dark", "0:40, before sign-up", "Ready", "First result"]]}
       },
       {
         "id": "native",
@@ -611,7 +611,7 @@
           "One shared design system",
           "Ready for large screens"
         ],
-        "example": {"kind": "platforms", "alt": "The same choice, a time, on two platforms. On iOS a wheel that turns to 9:30, on Android a clock face with the hand on 9", "wheel": [["7", "28"], ["8", "29"], ["9", "30"], ["10", "31"], ["11", "32"]], "button": "Set time", "done": "Feels native on both"}
+        "example": {"kind": "platforms", "alt": "A window with the parts of an app. On the left the shared parts and those made for iOS, Android and tablets, and the phone settings the app follows. On the right two parts, going back and choosing a date, each with its own way on iOS and on Android", "side": "Parts", "menu": [["component", "Shared", "24"], ["apple", "iOS", "6"], ["android", "Android", "6"], ["tablet", "Tablet", "4"]], "follows": "Follows the phone", "checks": ["Text size", "Dark mode", "Language"], "parts": [["retry", "blue", "Going back", "Swipe from the edge on iOS, the back button on Android."], ["calendar", "", "Choosing a date", "A wheel on iOS, a calendar on Android. Same words on both."]], "both": [["apple", "iOS"], ["android", "Android"]]}
       },
       {
         "id": "reach",
@@ -623,7 +623,7 @@
           "Designed for one hand",
           "Large, clear touch areas"
         ],
-        "example": {"kind": "reach", "alt": "The lower part of an app with rings that show how far a thumb reaches. The menu of the main button, with message, photo and note, opens inside the nearest ring, right above the bar at the bottom", "line": "Good morning", "text": "Nothing to press up here", "zones": ["Stretch", "Easy"], "menu": [["file", "Note"], ["image", "Photo"], ["chat", "Message"]], "tabs": ["home", "search", "bell", "user"], "done": "One thumb is enough"}
+        "example": {"kind": "reach", "alt": "A gauge for the reach of one thumb: 9 of 10 actions are easy to reach. Beside it two cards, one for the right hand, which is chosen, and one for the left hand", "name": "Thumb reach", "on": "On", "value": "9 of 10", "label": "actions in easy reach", "ends": ["Easy", "Stretch"], "main": ["Main button", "48 px"], "hands": [["tap", "Right hand", "Menu at the right"], ["tap", "Left hand", "Menu moves over"]]}
       },
       {
         "id": "offline",
@@ -636,7 +636,7 @@
           "Clear words, not error codes",
           "Fast even while loading"
         ],
-        "example": {"kind": "offline", "alt": "An app without a connection. A black bar says that everything is saved on the phone. Below it three photos: one is 64 percent sent, one is sent and one waits", "banner": ["You are offline", "Keep going. Everything is saved on this phone."], "photos": [["img/app-peak.webp", "Paused", "wait"], ["img/app-moon.webp", "Sent", "done"], ["img/app-bridge.webp", "Saved", "phone"]], "done": "Nothing is lost"}
+        "example": {"kind": "offline", "alt": "An app without a connection. A yellow bar says that three changes are saved on the phone. Below it the list that waits to be sent: a note, a photo that is 64 percent sent, and a form", "hello": ["You are offline", "3 changes are saved on this phone"], "name": "Sends by itself later", "rows": [["edit", "Note", "2 KB", "Ready", 100], ["image", "Photo", "3 MB", "64% sent", 64], ["form", "Form", "8 KB", "Waiting", 12]]}
       },
       {
         "id": "notify",
@@ -648,7 +648,7 @@
           "Written with care",
           "Choices people understand"
         ],
-        "example": {"kind": "notify", "alt": "A lock screen at 9:41 with two messages. The first says that a file is ready, because the person asked for it, with the buttons open and later. The second is the week in one message", "wall": "img/app-ridges.webp", "day": "Tuesday", "note": ["file", "orange", "Your file is ready", "You asked us to tell you.", "now"], "actions": ["Open", "Remind me at 6"], "next": ["calendar", "Your week in one message", "Four things done, one to look at.", "8:00"], "done": "Two messages, both useful"}
+        "example": {"kind": "notify", "alt": "Two messages of an app as cards. The first is a reply, sent right away because the person asked for it. The second is a summary of the week, sent on Friday morning. Each says when it comes, why, and how to change it", "cards": [{"icon": "chat", "name": "New reply", "tag": "Right away", "tone": "blue", "facts": [["When", "Once per reply"], ["Why", "You asked a question"], ["Quiet hours", "22 to 8"]], "faces": ["img/team-shah.webp", "img/team-arslan.webp", "img/team-sibghat.webp"], "text": "3 people replied", "button": "Open"}, {"icon": "calendar", "name": "Your week", "tag": "Weekly", "tone": "yellow", "facts": [["When", "Friday, 9:00"], ["Why", "One summary, not ten"], ["Length", "Two lines"]], "faces": ["img/team-zeeshan.webp", "img/team-usman.webp"], "text": "Chosen by you", "button": "Read the summary"}]}
       },
       {
         "id": "store",
@@ -661,7 +661,7 @@
           "One short line on each picture",
           "Sized for both stores"
         ],
-        "example": {"kind": "store", "alt": "A store page: a bold icon, the name, one line and a button. Below it three pictures with one short line each: a plan in a minute, works offline, made for one thumb", "name": "Your app", "text": "What it does, in one line", "get": "Get", "shots": ["A plan in a minute", "Works offline", "Made for one thumb"], "photo": "img/app-peak.webp", "done": "Clear in three pictures"}
+        "example": {"kind": "store", "alt": "A small dashboard for a store page over four weeks: 8,200 views, 380 installs, 4.6 percent install the app. A chart rises after the new pictures went live, from 2.8 to 4.6 percent", "name": "Store page", "date": "Last 4 weeks", "stats": [["eye", "", "8,200", "Views"], ["phone", "orange", "380", "Installs"], ["trend-up", "yellow", "4.6%", "Install it"]], "tip": ["Week 3", "New pictures live", "2.8% to 4.6%"], "weeks": ["Week 1", "Week 2", "Week 3", "Week 4"]}
       }
     ]
   },

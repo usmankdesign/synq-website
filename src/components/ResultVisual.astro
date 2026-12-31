@@ -12,7 +12,7 @@ import Tile from './visuals/Tile.astro';
 import '../../css/components/visual.css';
 export interface Example {
   kind: string;
-  title?: string; app?: string; alt: string; done: string;
+  title?: string; app?: string; alt: string; done?: string;
   [part: string]: any;
 }
 interface Props { example: Example }
@@ -30,6 +30,6 @@ const at = (i: number) => `--i:${i}`;
 </div>
 </div>}
 <slot name="over" />
-<p class="visual-done" style={at(12)}><CheckMark />{x.done}</p>
+{x.done && <p class="visual-done" style={at(12)}><CheckMark />{x.done}</p>}
 </div>
 </div>
