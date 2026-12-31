@@ -37,7 +37,7 @@
 .nav-menu small{display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .nav-menu-help{display:grid;align-items:center;flex:1;margin:var(--space-8);padding:var(--space-12) var(--space-16);border-radius:var(--radius-control);background:var(--color-accent-soft);transition:background var(--motion-fast)}
 .nav-menu-help:hover{background:var(--color-accent)}
-.nav-menu .nav-menu-help small{color:inherit}
+.nav-menu .nav-menu-help small{color:inherit;text-wrap:balance}
 .nav-menu-more{display:flex;gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-surface-muted)}
 .nav-menu-more a{padding:var(--space-8);border-radius:var(--radius-badge);color:var(--color-text-secondary)}
 .nav-menu-more a:is(:hover,:first-child){color:var(--color-text-primary)}

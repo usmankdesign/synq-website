@@ -11020,11 +11020,11 @@
    }
   },
   "menu-width": {
-   "$value": "min(var(--size-960),100vw - 2*var(--layout-gutter))",
+   "$value": "calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "min(var(--size-960),100vw - 2*var(--layout-gutter))",
+     "css": "calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))",
      "name": "--nav-menu-width"
     }
    }

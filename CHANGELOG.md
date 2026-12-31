@@ -5,7 +5,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 ## 9.48.0 · 2026-12-31
 A services menu in the header, and new pictures on the mobile app design page.
 - Header: "Services" opens a panel with the sixteen services in three groups (Design, Development, Growth), each with its icon and one short line, a yellow card for people who don't know where to start, and links to all services, pricing, process and reviews (`<ServicesMenu>`). It opens on hover, or with the small button beside the word; Escape closes it. On phones "Services" opens the same list inside the menu.
-- Mobile app design: the six pictures of "What you get" are drawn again, without phones: large parts of an app on the gray stage (a first question, the same parts on iOS and Android, the reach of a thumb, work without a signal, messages with a choice, a store page). They show what every app has, never one product or one trade. One lead color in each, about 10% beside 90% black, white, gray and yellow. `Phone.astro` is gone.
+- Mobile app design: the six pictures of "What you get" are drawn again, without phones, in the window style of the product page. They show what every app has, never one product or one trade, with about 10% extended color beside 90% black, white, gray and yellow.
 - "What you get" on every service page: no gaps between the numbered results, and the ones that are not open are a lighter gray.
 - Lighter pages: `prose.css` and `motion-clip.css` load only where they are used; scripts for two homepage parts that no longer exist are gone.
 
