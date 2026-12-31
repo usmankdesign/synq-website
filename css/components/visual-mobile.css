@@ -1,58 +1,88 @@
-/* Pictures of the mobile app page: six product windows, each with one drawing and most with a table: a first visit, parts on two platforms, the reach of a thumb, a gap in the signal, a week of messages, a store test. At most about 340px high. The window and shared parts: visual.css. */
+/* Pictures of the mobile app page: real app interface, large and close. A sheet over a result, two time pickers, a thumb menu, photos on their way, a lock screen, a store page. At most about 340px high. The stage and shared parts: visual.css. */
 @layer components {
-.visual-records .visual-tile{width:var(--size-24);height:var(--size-24);background:var(--visual-tone,var(--color-surface-muted))}
-.visual-records span:last-child{justify-self:end}
-.visual-records .is-on{background:var(--visual-mark)}
-/* A first visit: the steps on one line, the one people came for in yellow */
-.visual .visual-path{display:grid;grid-template-columns:var(--grid-cols-4);text-align:center}
-.visual-path li{position:relative;display:grid;justify-items:center}
-.visual-path li+li:before{content:"";position:absolute;top:var(--size-20);right:calc(50% + var(--space-32));left:calc(-50% + var(--space-32));border-top:var(--border-width-thin) solid var(--color-border-hover)}
-.visual-path .visual-tile{margin-bottom:var(--space-4)}
-/* The same part on two platforms */
-.visual-body:has(>:is(.visual-parts,.visual-reach)){align-content:stretch;padding:0}
-.visual-parts{display:grid}
-.visual .visual-parts p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,2fr);min-height:var(--size-56)}
-.visual .visual-parts p:first-child{min-height:var(--size-40);background:var(--color-surface-muted);color:var(--color-text-secondary)}
-.visual-parts p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
-.visual-parts p>*{display:grid;align-items:center;padding:0 var(--space-20)}
-.visual-parts p>:nth-child(n+2){justify-items:center;border-left:var(--border-width-thin) solid var(--visual-edge)}
-.visual-parts .visual-button{width:100%;box-sizing:border-box}
-.is-android>.visual-button{width:auto;padding-inline:var(--space-24);border-radius:var(--radius-pill)}
-.visual .visual-parts .visual-toggle{width:var(--size-40);height:var(--size-24);background:var(--color-accent-blue)}
-.visual-parts .visual-toggle:before{width:var(--size-20);height:var(--size-20)}
-.is-android>.visual-toggle:before{background:var(--color-surface-inverse)}
-.visual-choice{display:grid;grid-template-columns:var(--grid-cols-2);width:100%;box-sizing:border-box;padding:var(--space-2);border-radius:var(--radius-badge);background:var(--color-surface-muted);text-align:center}
-.visual-choice b{padding:var(--space-2) 0;border-radius:var(--radius-badge)}
-.visual-choice .is-on{background:var(--visual-bg);box-shadow:var(--ring-control)}
-.is-android>.visual-choice{padding:0;border-radius:var(--radius-pill);background:none;box-shadow:inset 0 0 0 var(--border-width-thin) var(--color-border-hover);overflow:hidden}
-.is-android>.visual-choice b{padding:var(--space-4) 0;border-radius:0}
-.is-android>.visual-choice .is-on{background:var(--color-accent-blue)}
-.visual-range{position:relative;width:100%;height:var(--size-4);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent-blue) 60%,var(--color-surface-placeholder) 0)}
-.visual-range:before{content:"";position:absolute;top:50%;left:60%;width:var(--size-20);height:var(--size-20);border-radius:var(--radius-round);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-overlay);translate:-50% -50%}
-.is-android>.visual-range{height:var(--size-12)}
-.is-android>.visual-range:before{width:var(--size-4);height:var(--size-24);border-radius:var(--radius-4);background:var(--color-surface-inverse);box-shadow:0 0 0 var(--space-4) var(--visual-bg)}
-/* The reach of a thumb: a map of the lower corner beside a list. --a is an action's place on the ring. */
-.visual-reach{--ring:var(--size-120);--edge:var(--space-64);display:grid;grid-template-columns:var(--grid-cols-2)}
-.visual-reach>div{position:relative;overflow:hidden;border-right:var(--border-width-thin) solid var(--visual-edge);background:radial-gradient(circle at calc(100% - var(--edge)) calc(100% - var(--edge)),var(--color-accent-pink-soft) var(--ring),transparent 0),radial-gradient(var(--color-border-default) var(--size-1),transparent var(--size-1)) 0 0/var(--size-16) var(--size-16) var(--color-surface-muted)}
-.visual-reach>div b{position:absolute;right:var(--edge);bottom:var(--edge);display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-round);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-overlay);translate:calc(50% - cos(var(--a)*45deg)*var(--ring)*.75) calc(50% - sin(var(--a)*45deg)*var(--ring)*.75)}
-.visual-reach>div b:last-child{width:var(--size-56);height:var(--size-56);background:var(--color-surface-inverse);color:var(--color-accent);translate:50% 50%}
-.visual .visual-reach ul{padding:var(--space-8) var(--space-16)}
-.visual-reach li{min-height:var(--size-48)}
-.visual-reach li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
-/* A gap in the signal */
-.visual-signal{position:relative;display:flex;align-items:end;gap:var(--space-4);height:var(--size-80);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
-.visual-signal i{flex:1;border-radius:var(--radius-4) var(--radius-4) 0 0;background:var(--color-surface-inverse)}
-.visual-signal .is-out~i{background:var(--color-accent-blue)}
-.visual-signal i.is-out{background:var(--color-surface-placeholder)}
-.visual-signal b{position:absolute;bottom:var(--space-20);left:50%;translate:-50%}
-/* A week of messages */
-.visual .visual-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-8);text-align:center}
-.visual-week i{display:grid;place-items:center;height:var(--size-48);margin-top:var(--space-4);border-radius:var(--radius-badge);background:var(--visual-tone,var(--color-surface-muted));box-shadow:var(--ring-control)}
-/* A store test: three pictures, two versions */
-.visual .visual-shots{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8)}
-.visual-shots li{display:grid;align-content:space-between;height:var(--size-96);box-sizing:border-box;padding:var(--space-12);border-radius:var(--radius-chip);background:var(--color-accent-orange)}
-.visual-shots li:nth-child(2){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-.visual-shots li:last-child{background:var(--color-accent)}
-.visual .visual-shots svg{width:var(--size-20);height:var(--size-20)}
-@media (max-width:480px){.visual .visual-records:not(.visual--store *) p{grid-template-columns:auto auto;justify-content:space-between}.visual-records:not(.visual--store *) span:nth-child(2),.visual-reach li>svg{display:none}.visual-parts p>*{padding:0 var(--space-8)}.visual .visual-parts p{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr)}.is-android>.visual-button{padding-inline:var(--space-12)}.visual-reach{--ring:var(--size-80);--edge:var(--space-32);grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.visual-signal b{bottom:auto;top:var(--space-12)}.visual-signal{gap:var(--space-2)}.visual .visual-week{gap:var(--space-4)}.visual-shots li{height:var(--size-120);padding:var(--space-8)}}
+.app{--app-height:calc(var(--size-320) + var(--size-20));position:relative;display:grid;height:var(--app-height);box-sizing:border-box}
+.app-button{display:flex;align-items:center;justify-content:center;gap:var(--space-8);height:var(--size-40);border-radius:var(--radius-chip);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-button.is-light{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+/* A result, and the sheet that asks to keep it */
+.app-result{display:flex;flex-direction:column;padding:var(--space-24);background:var(--visual-bg)}
+.app-plan{position:absolute;inset:auto 0 0;height:70%}
+.visual .app-plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--size-2);vector-effect:non-scaling-stroke}
+.app-plan path{vector-effect:non-scaling-stroke}
+.app-plan path:first-child{fill:var(--color-accent-blue-soft);stroke:none}
+.app-plan i,.app-plan b{position:absolute;top:70%;left:32%;translate:-50% -50%}
+.app-plan i{width:var(--size-12);height:var(--size-12);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:0 0 0 var(--size-4) var(--visual-bg)}
+.visual .app-plan b{translate:-50% calc(-100% - var(--space-16))}
+.app-sheet{position:absolute;right:var(--space-16);bottom:var(--space-16);display:grid;gap:var(--space-8);width:var(--size-240);box-sizing:border-box;padding:var(--space-12) var(--space-16);border-radius:var(--radius-surface-sm);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float);text-align:center}
+.app-sheet strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height)}
+.app-grip{justify-self:center;width:var(--size-40);height:var(--size-4);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
+/* One choice, two platforms */
+.app--platforms{grid-template-columns:var(--grid-cols-2)}
+.app-side{position:relative;display:grid;align-content:space-between;justify-items:center;padding:var(--space-16)}
+.app-side+.app-side{border-left:var(--border-width-thin) solid var(--visual-edge)}
+.app-side>.tag{justify-self:start}
+.app-side>.app-button{width:100%}
+.visual .app-wheel{position:relative;width:100%;font-size:var(--text-heading-5-size);line-height:var(--size-40);mask:linear-gradient(transparent,var(--color-surface-inverse) 40% 60%,transparent)}
+.app-wheel li{position:relative;display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-32);text-align:center}
+.app-wheel li>:first-child{text-align:end}
+.app-wheel li>:last-child{text-align:start}
+.app-wheel:before{content:"";position:absolute;inset:40% 0;border-radius:var(--radius-badge);background:var(--color-surface-muted)}
+.visual .app-time{display:flex;align-items:center;gap:var(--space-4);font-size:var(--text-heading-4-size);line-height:var(--size-48)}
+.app-time b{padding:0 var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
+.app-time b:first-child{background:var(--color-accent-blue)}
+.app-dial{--r:calc(var(--size-80) - var(--size-4));position:relative;width:calc(var(--r)*2 + var(--size-40));aspect-ratio:1;border-radius:var(--radius-round);background:var(--color-surface-muted)}
+.app-dial span{position:absolute;inset:0;display:grid;place-items:center;width:var(--size-32);height:var(--size-32);margin:auto;border-radius:var(--radius-round);translate:calc(sin(var(--a)*30deg)*var(--r)) calc(cos(var(--a)*30deg)*var(--r)*-1)}
+.app-dial .is-on{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-dial i{position:absolute;top:calc(50% - var(--size-1));left:var(--size-32);right:50%;height:var(--size-2);background:var(--color-surface-inverse)}
+.app-dial i:after{content:"";position:absolute;right:calc(-1*var(--size-4));top:calc(-1*var(--size-2) - var(--size-1));width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:inherit}
+/* What a thumb reaches: rings from the lower corner, the menu inside them */
+.visual .app--reach{align-content:start;padding:var(--space-24);--at:circle at calc(100% - var(--size-48)) calc(100% - var(--size-48));background:radial-gradient(var(--at),var(--color-accent-faint) var(--size-240),transparent 0),radial-gradient(var(--at),var(--color-surface-muted) var(--size-400),transparent 0),var(--visual-bg)}
+.app-dock{position:absolute;inset:auto var(--space-16) var(--space-16);display:flex;align-items:center;justify-content:space-between;height:var(--size-64);box-sizing:border-box;padding:0 var(--space-8) 0 var(--space-12);border-radius:var(--radius-pill);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-dock>*{display:grid;place-items:center;width:var(--size-48);height:var(--size-48);border-radius:var(--radius-round)}
+.app-dock .is-on{background:var(--color-surface-inverse-raised)}
+.app-dock b{background:var(--color-accent);color:var(--color-text-primary)}
+.visual :is(.app-dock,.app-menu) svg{width:var(--size-20);height:var(--size-20)}
+.visual .app-menu{position:absolute;right:var(--space-24);bottom:calc(var(--space-96) + var(--space-n8) + var(--space-n8) + var(--space-12));display:grid;gap:var(--space-12)}
+.app-menu li{display:flex;align-items:center;justify-content:end;gap:var(--space-12)}
+.app-menu b{padding:var(--space-8) var(--space-16);border-radius:var(--radius-pill);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-overlay)}
+.app-menu i{display:grid;place-items:center;width:var(--size-48);height:var(--size-48);border-radius:var(--radius-round);background:var(--visual-tone,var(--visual-bg));box-shadow:var(--ring-control),var(--elevation-overlay)}
+.app-zone{position:absolute;top:calc(100% - var(--size-120));left:var(--space-24)}
+.app-zone+.app-zone{left:auto;right:calc(var(--size-240) - var(--space-24))}
+/* Photos on their way */
+.app--offline{grid-template-rows:auto minmax(0,1fr);gap:var(--space-8);padding:var(--space-12)}
+.app-banner{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual .app-banner svg{width:var(--size-24);height:var(--size-24);color:var(--color-accent)}
+.app-banner :is(strong,span){display:block}
+.visual .app-photos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:var(--grid-cols-2);gap:var(--space-8)}
+.app-photos li{position:relative;overflow:hidden;border-radius:var(--radius-chip)}
+.app-photos li:first-child{grid-row:span 2}
+.app-photos img,.app-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.app-state{position:absolute;left:var(--space-8);bottom:var(--space-8);display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--visual-bg)}
+.app-ring{position:absolute;inset:0;display:grid;place-items:center;width:var(--size-80);height:var(--size-80);margin:auto;border-radius:var(--radius-round);background:radial-gradient(var(--visual-bg) 60%,transparent 0),conic-gradient(var(--color-accent-blue) 64%,var(--color-surface-placeholder) 0);box-shadow:var(--elevation-overlay)}
+.app-ring b{font-weight:var(--font-weight-semibold)}
+/* A lock screen */
+.app--notify{align-content:end;gap:var(--space-8);padding:var(--space-16)}
+.visual .app-clock{position:relative;margin-bottom:var(--space-16);text-align:center;color:var(--color-text-inverse)}
+.app-clock :is(b,span){display:block}
+.app-clock b{font-size:var(--text-heading-2-size);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing)}
+.app-note{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-12);padding:var(--space-12);border-radius:var(--radius-surface-sm);background:var(--color-surface-translucent-hover);box-shadow:var(--elevation-overlay)}
+.visual .app-actions{grid-column:1/-1;display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8);line-height:var(--size-32);text-align:center}
+.app-actions b{border-radius:var(--radius-badge);background:var(--visual-bg)}
+.app-actions b:first-child{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* A store page */
+.app--store{grid-template-rows:auto minmax(0,1fr);gap:var(--space-16);padding:var(--space-20) var(--space-20) 0}
+.app-listing{display:flex;align-items:center;gap:var(--space-16)}
+.app-listing p{flex:1}
+.app-listing strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height)}
+.app-icon{width:var(--size-64);height:var(--size-64);border-radius:var(--radius-surface-sm);background:radial-gradient(circle at 50% 100%,var(--color-surface-inverse) 28%,var(--color-accent) 29% 50%,var(--color-surface-inverse) 51%)}
+.app-get{padding:var(--space-8) var(--space-24);border-radius:var(--radius-pill);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.visual .app-shots{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.app-shots li{position:relative;display:flex;flex-direction:column;gap:var(--space-16);overflow:hidden;padding:var(--space-16) var(--space-16) 0;border-radius:var(--radius-surface-sm) var(--radius-surface-sm) 0 0;background:var(--color-surface-muted)}
+.app-shots strong{position:relative;font-size:var(--text-body-size);line-height:var(--text-body-line-height)}
+.app-shots li:nth-child(2){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.app-shots li:last-child{background:var(--color-accent-orange)}
+.app-shots img{position:absolute;inset:auto 0 0;width:100%;height:65%;object-fit:cover}
+.app-shots .app-plan path:first-child{fill:var(--color-surface-placeholder)}
+.app-shots .app-dock{inset-inline:var(--space-12);bottom:var(--space-32);height:var(--size-48);padding:0 var(--space-4)}
+.app-shots .app-dock>*{width:var(--size-40);height:var(--size-40)}
+@media (max-width:480px){.app-state{left:var(--space-4);bottom:var(--space-4)}.app-shots .app-dock>*{flex:none;width:var(--size-32);height:var(--size-32)}.app-result{padding:var(--space-20)}.app-sheet{left:var(--space-16);width:auto}.app-sheet .is-light{display:none}.app-plan{height:75%}.app-side{padding:var(--space-12)}.app-dial{--r:var(--size-40);width:var(--size-120)}.app-dial span{width:var(--size-24);height:var(--size-24)}.app-dial i{left:var(--space-32)}.visual .app-time{font-size:var(--text-heading-5-size);line-height:var(--size-40)}.app-time b{padding:0 var(--space-8)}.app-wheel li{gap:var(--space-20)}.visual .app--reach{padding:var(--space-20)}.app-zone{display:none}.app--store{padding:var(--space-16) var(--space-12) 0}.app-listing{gap:var(--space-12)}.visual .app-shots{gap:var(--space-8)}.app-shots li{padding:var(--space-12) var(--space-8) 0;border-radius:var(--radius-chip) var(--radius-chip) 0 0}.app-shots strong{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}.visual .app-shots .app-dock{inset-inline:var(--space-8);height:var(--size-40);padding:0 var(--space-4)}.app-shots .app-dock span:not(.is-on){display:none}.app-get{padding-inline:var(--space-16)}}
 }

@@ -7,7 +7,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Change | Reason | Where |
 |---|---|---|
 | Six new pictures under "What you get", without phones, 90% black, white, gray and yellow and 10% extended color, with content that fits every kind of client | Usman, 2026-12-31 | Mobile app design |
-| The switch, choice, slider and button in the iOS and the Android column differ in shape | The difference is what the picture shows | Mobile app design |
+| The time picker is a wheel on iOS and a clock face on Android | The difference is what the picture shows | Mobile app design |
 | A services menu under "Services" in the header, and the list inside the phone menu | Usman, 2026-12-31 | All pages |
 | No gaps between the numbered results, closed ones in a lighter gray | Usman, 2026-12-31 | Service pages |
 

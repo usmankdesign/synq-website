@@ -1,11 +1,13 @@
 ---
 // MobileVisual: the pictures of the mobile app design page. kind: first | platforms | reach | offline | notify | store.
-// The same product window as on the product page (Usman, 2026-12-31): a header, one drawing, one table, at most about 340px high. No phones.
-// The content fits every kind of client: steps, parts and states every app has, never one product, one trade or one story (Usman, 2026-12-31).
-// About 90% black, white, gray and yellow, 10% extended color, on small tiles and pills only.
+// Real app interface, large and close, with one strong part in each: a sheet over a result, two native time pickers, a thumb menu,
+// photos on their way, a lock screen, a store page. No phones, no tables, at most about 340px high (Usman, 2026-12-31).
+// The content fits every kind of client: parts and states every app has, never one product, one trade or one story.
+// About 90% black, white, gray and yellow, 10% extended color. The photos are black and white for that reason.
 // Shared parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
 import Tile from './Tile.astro';
+import CheckMark from '../CheckMark.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-mobile.css';
 interface Props { example: Example }
@@ -13,39 +15,51 @@ const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
 type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `ui/${name}` as IconName;
-// signal strength, minute by minute; the gap is in the middle
-const signal = [62, 70, 78, 74, 84, 90, 82, 88, 76, 64, 46, 28, 8, 8, 8, 8, 8, 8, 8, 8, 34, 58, 72, 80, 88, 84, 92, 86, 94, 88, 90, 96];
+// a plan that rises: a thin line over a soft ground, drawn once and used on the store page too
+const curve = 'M0 88C14 86 20 74 32 70S52 62 62 46S84 14 100 8';
+const hours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 ---
 <ResultVisual example={x}>
-{x.views && <ul slot="tools" class="visual-tabs">{x.views.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
+<div slot="over" class={`visual-window app app--${x.kind}`}>
+{x.kind === 'first' && <Fragment>
+<div class="app-result"><p class="visual-line">{x.line}</p><p class="visual-quiet">{x.text}</p>
+<div class="app-plan"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${curve}V100H0Z`} /><path d={curve} /></svg><i></i><b class="visual-pill is-yellow" style={at(2)}>{x.mark}</b></div></div>
+<div class="app-sheet" style={at(5)}><i class="app-grip"></i><strong>{x.sheet[0]}</strong><p class="visual-quiet">{x.sheet[1]}</p>
+<b class="app-button"><Icon name="ui/mail" />{x.buttons[0]}</b><b class="app-button is-light"><Icon name="ui/lock" />{x.buttons[1]}</b><b>{x.buttons[2]}</b></div>
+</Fragment>}
 
-{x.kind === 'first' && <ol class="visual-path">{x.steps.map(([mark, name, time, tone]: string[], i: number) => <li style={at(i)}><Tile icon={mark} tone={tone} /><strong>{name}</strong><span class="visual-quiet">{time}</span></li>)}</ol>}
+{x.kind === 'platforms' && <Fragment>
+<div class="app-side"><b class="tag tag--sm">iOS</b><ol class="app-wheel" style={at(1)}>{x.wheel.map(([h, m]: string[]) => <li><span>{h}</span><span>{m}</span></li>)}</ol><b class="app-button" style={at(2)}>{x.button}</b></div>
+<div class="app-side"><b class="tag tag--sm">Android</b><p class="app-time" style={at(3)}><b>09</b>:<b>30</b></p><div class="app-dial" style={at(4)}><i></i>{hours.map((h, i) => <span style={`--a:${i}`} class:list={[h === 9 && 'is-on']}>{h}</span>)}</div></div>
+</Fragment>}
 
-{x.kind === 'platforms' && <div class="visual-parts">
-<p>{x.names.map((n: string) => <span>{n}</span>)}</p>
-{x.rows.map((n: string, r: number) => <p style={at(1 + r)}><span class="visual-quiet">{n}</span>{[0, 1].map(android => <span class:list={[android && 'is-android']}>
-{r === 0 && <b class="visual-button">{x.button}</b>}
-{r === 1 && <i class="visual-toggle is-on"></i>}
-{r === 2 && <span class="visual-choice">{x.choice.map((t: string, i: number) => <b class:list={[i && 'is-on']}>{t}</b>)}</span>}
-{r === 3 && <i class="visual-range"></i>}
-</span>)}</p>)}
-</div>}
+{x.kind === 'reach' && <Fragment>
+<p class="visual-line">{x.line}</p><p class="visual-quiet">{x.text}</p>
+<b class="visual-pill app-zone">{x.zones[0]}</b><b class="visual-pill app-zone">{x.zones[1]}</b>
+<ul class="app-menu">{x.menu.map(([m, name]: string[], i: number) => <li style={at(4 - i)}><b>{name}</b><i class:list={[i === 2 && 'is-pink']}><Icon name={icon(m)} /></i></li>)}</ul>
+<div class="app-dock">{x.tabs.map((m: string, i: number) => <span class:list={[!i && 'is-on']}><Icon name={icon(m)} /></span>)}<b><Icon name="ui/plus" /></b></div>
+</Fragment>}
 
-{x.kind === 'reach' && <div class="visual-reach">
-<div>{x.near.map((m: string, i: number) => <b style={`--a:${i};${at(1 + i)}`}><Icon name={icon(m)} /></b>)}<b><Icon name="ui/plus" /></b></div>
-<ul>{x.rows.map(([m, name, zone, tone]: string[], i: number) => <li class="visual-row" style={at(3 + i)}><Icon name={icon(m)} /><span class="visual-grow">{name}</span><b class:list={['visual-pill', tone && `is-${tone}`]}>{zone}</b></li>)}</ul>
-</div>}
+{x.kind === 'offline' && <Fragment>
+<div class="app-banner"><Icon name="ui/offline" /><p><strong>{x.banner[0]}</strong><span>{x.banner[1]}</span></p></div>
+<ul class="app-photos">{x.photos.map(([src, state, tone]: string[], i: number) => <li style={at(1 + i)}><img src={src} alt="" loading="lazy">{!i && <i class="app-ring"><b>64%</b></i>}<b class="app-state">{tone === 'done' ? <CheckMark /> : <Icon name={icon(tone)} />}{state}</b></li>)}</ul>
+</Fragment>}
 
-{x.kind === 'offline' && <div class="visual-signal">{signal.map(h => <i class:list={[h === 8 && 'is-out']} style={`height:${h}%`}></i>)}<b class="visual-pill">{x.gap}</b></div>}
+{x.kind === 'notify' && <Fragment>
+<img class="app-wall" src={x.wall} alt="" loading="lazy">
+<p class="app-clock"><span>{x.day}</span><b>9:41</b></p>
+<div class="app-note" style={at(2)}><Tile icon={x.note[0]} tone={x.note[1]} /><p class="visual-name"><strong>{x.note[2]}</strong><span>{x.note[3]}</span></p><span class="visual-quiet">{x.note[4]}</span>
+<p class="app-actions">{x.actions.map((t: string) => <b>{t}</b>)}</p></div>
+<div class="app-note" style={at(4)}><Tile icon={x.next[0]} /><p class="visual-name"><strong>{x.next[1]}</strong><span>{x.next[2]}</span></p><span class="visual-quiet">{x.next[3]}</span></div>
+</Fragment>}
 
-{x.kind === 'notify' && <ol class="visual-week">{x.days.map((d: string, i: number) => <li><span class="visual-quiet">{d}</span>{x.on[i] ? <i class={`is-${x.on[i][1]}`} style={at(1 + i)}><Icon name={icon(x.on[i][0])} /></i> : <i></i>}</li>)}</ol>}
-
-{x.kind === 'store' && <ol class="visual-shots">{x.shots.map(([m, t]: string[], i: number) => <li style={at(1 + i)}><strong>{t}</strong><Icon name={icon(m)} /></li>)}</ol>}
-
-{x.cols && <div class="visual-records">
-<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
-{x.kind === 'store'
-  ? x.rows.map((r: string[], i: number) => <p class:list={[i && 'is-on']} style={at(5 + i)}>{r.map(t => <span>{t}</span>)}</p>)
-  : x.rows.map(([mark, name, when, state, tone]: [string, string, string, string | number, string?], i: number) => <p style={at(5 + i)}><span class="visual-row"><Tile icon={mark} tone={tone} />{name}</span><span class="visual-quiet">{when}</span><span>{typeof state === 'number' ? <i class:list={['visual-toggle', state && 'is-on']}></i> : <b class={`visual-pill is-${tone}`}>{state}</b>}</span></p>)}
-</div>}
+{x.kind === 'store' && <Fragment>
+<div class="app-listing"><i class="app-icon"></i><p class="visual-name"><strong>{x.name}</strong><span class="visual-quiet">{x.text}</span></p><b class="app-get">{x.get}</b></div>
+<ol class="app-shots">{x.shots.map((t: string, i: number) => <li style={at(1 + i)}><strong>{t}</strong>
+{!i && <span class="app-plan"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${curve}V100H0Z`} /><path d={curve} /></svg></span>}
+{i === 1 && <img src={x.photo} alt="" loading="lazy">}
+{i === 2 && <span class="app-dock"><span class="is-on"><Icon name="ui/home" /></span><span><Icon name="ui/search" /></span><b><Icon name="ui/plus" /></b></span>}
+</li>)}</ol>
+</Fragment>}
+</div>
 </ResultVisual>
