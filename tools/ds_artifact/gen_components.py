@@ -189,6 +189,48 @@ Long-form text set from the type scale: policies, guides and articles. One measu
 """, '<div class="prose"><h2>What we collect</h2><h3>When you send an enquiry</h3><p>The project form asks for your name, email address and, optionally, your website. <a href="#">Read the policy</a>.</p><ul><li>No cookies of our own</li><li>No analytics or advertising trackers</li></ul>'
  '<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Reply to your enquiry</td><td>Legitimate interest</td></tr></tbody></table></div>')
 
+comp('Article', 'Content', 760, """
+# Article
+The body of one long text beside its contents list: glossary terms today, guides later. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
+
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. Authors live in `src/data/authors.ts`.
+
+**Layout** two thirds and one third (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
+
+**Rules** `intro` answers the title in one or two sentences and makes sense quoted alone. h2 headings are questions. `updated` changes only when the content does.
+
+**Script** `src/scripts/pages/article.ts` marks the section being read.
+""", '<div class="article container"><div class="article-layout"><header class="article-head"><h1 class="page-header-title text-heading-2">What is Astro, the web framework?</h1><p class="article-lede">Here is what makes it fast and what to check before you choose it.</p><p class="article-intro">Astro is an open source web framework for content-driven websites.</p></header><aside class="article-aside"><div class="article-aside-inner"><nav><h2 class="article-contents-title">Table of contents</h2><ul class="article-contents"><li><a href="#">Why does Astro matter?</a></li><li><a href="#" aria-current="true">When is Astro a good fit?</a></li><li><a href="#">Common questions</a></li></ul></nav><div class="card card--sm article-next"><p class="article-next-title">Working on this right now?</p><p class="article-next-text">Tell us where you are.</p><a class="button button--primary" href="#">Book a call</a></div></div></aside><div class="article-body"><div class="prose"><h2>When is Astro a good fit?</h2><p>A marketing site, blog or documentation.</p></div><section class="article-more"><h2>Which related terms should you read next?</h2><ul class="article-pills"><li><a href="#">Static site generator</a></li><li><a href="#">Headless CMS</a></li></ul></section></div></div></div>')
+
+comp('Figure', 'Content', 620, """
+# Figure
+Charts, steps, comparisons, tables and files inside an article. Someone writes a fenced block in the Markdown; `src/data/figures.ts` turns it into a figure while the site is built. No script and no picture: everything is real text that search engines and AI crawlers can read.
+
+**Markup** in the Markdown file: a fence with the kind, `# Title` in the first line, `^ note` for the source, one row per line with `|` between the parts.
+
+- `short` takeaways with check marks; every glossary article opens with one ("In short").
+- `chart` bars drawn to their number, with the value as text. `*` marks the one the text is about, `max: 100` sets the scale.
+- `flow` three or four steps in a row, joined by a line; from top to bottom on phones.
+- `stats` two or three large numbers. `scale` good, needs work and poor.
+- `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
+- `file` a file as it is; two or more spaces start the next column.
+
+Tables become a rounded card with a darker header over Mist rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
+
+**Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
+""", '<div class="prose prose--rich" style="padding:24px"><figure class="figure figure--chart"><p class="figure-title">Share of websites with a good score on phones</p><ul class="figure-chart"><li><span class="figure-chart-label">CLS, stability</span><span class="figure-chart-value">81%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:81%"></i></span></li><li class="is-on"><span class="figure-chart-label">LCP, loading</span><span class="figure-chart-value">62%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:62%"></i></span></li></ul><figcaption class="figure-note">Web Almanac 2025.</figcaption></figure><figure class="figure figure--flow"><p class="figure-title">From an idea to a decision</p><ol class="figure-flow" style="--flow-count:3"><li><span class="figure-number" aria-hidden="true">1</span><strong>Hypothesis</strong><span>What you will change and why.</span></li><li><span class="figure-number" aria-hidden="true">2</span><strong>Run</strong><span>Both versions at once.</span></li><li><span class="figure-number" aria-hidden="true">3</span><strong>Decide</strong><span>Keep the winner.</span></li></ol></figure></div>')
+
+comp('TermList', 'Content', 420, """
+# Term list
+Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white bar with rounded corners while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
+
+**Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
+
+**Layout** three columns, two below 1200px, one below 760px, where the letters scroll sideways.
+
+**Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards, and marks the letters `.is-stuck` while they stick. Without it every term shows and the row stays a plain line.
+""", '<div style="padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><div class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm">AI</span></div></li><li><div class="card card--sm term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm">Website and code</span></div></li></ul></div></div>')
+
 comp('ContactCard', 'Content', 330, """
 # Contact card
 The founder's photo with a LinkedIn badge, a short question, Book a call and the email address. It closes a set of answers: the homepage FAQ, the FAQ page and the services page.
@@ -244,7 +286,7 @@ A silent, looping clip over its still image, with a round pause button. Used for
 
 comp('Filter', 'Actions', 120, """
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page and on the reviews page.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
 
 **Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
@@ -808,11 +850,11 @@ Sticky translucent header: logo, navigation with a sliding indicator, availabili
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us. The links stand on the header itself, without a pill behind them; the link of the open page is black, the others gray, without a dot.
+**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
 
 **Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
-**Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself; `badge` puts one short word such as "New" beside a name, on phones too), a yellow card in the shortest group, and a Mist row of links below. It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
+**Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself; `badge` puts one short word such as "New" beside a name, on phones too), a yellow card in the shortest group, and a Mist row of links below, each with a plain icon and no tile (`serviceMore` in `src/data/nav.ts`). It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
 
 **Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
@@ -933,6 +975,9 @@ A11Y = {
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',
  'ReviewStrip': 'The cards repeat so the marquee loops; the copies are `aria-hidden`, so each review is read once. Initials are decorative; the Clutch logo has `alt="Clutch"` inside the link text. Hover pauses the motion. "Read more" is a button with `aria-expanded`; focus brings its card into view and pauses the strip, and Escape closes the review. `prefers-reduced-motion` stops it and the track scrolls.',
  'Service': 'Each row is an `article` labelled by its name (a real heading, h3 under the practice h2) and has an `id` for deep links. The deliverables list is named ("What you get with brand identity") and the tag list "Tools and focus". The call to action is a text link that says what it plans ("Plan your Webflow site").',
+ 'Article': 'One `<article>` named by its title. The contents list is a `<nav>` named by its heading; the section being read has `aria-current`. Headings follow the page outline and stop below the header when jumped to. Icon links say what they open.',
+ 'Figure': 'A `<figure>` with its source as `<figcaption>`. Bars are decoration: label and value are text. Tables keep their roles when they stack on phones. A file can be scrolled with the keyboard. Check marks and crosses only repeat what the title of the list says.',
+ 'TermList': 'The letters are a labelled `<nav>`; letters without terms are hidden from screen readers. Each letter is an h2, each term an h3 with the only link of its card. The number of matches is announced through an `aria-live` line on the page.',
  'Prose': 'Headings follow the page outline (h2, then h3). Links are underlined, not colour-only. Tables use `th` header cells.',
  'PageHeader': 'Holds the page `h1`. The eyebrow comes before it in reading order, and the lede follows the title directly.',
  'CTA': 'The background photo is decorative (`alt=""`). Text sits on the scrim, so contrast holds over any image.',

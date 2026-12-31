@@ -49,6 +49,13 @@ def run(site):
         # the 80/20 strip fills when it comes into view, and the figures end on their real values
         c,pg=page('index');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('.split').scrollIntoView({block:'center'})");pg.wait_for_timeout(3600)
         R['index:strip']=pg.evaluate("(s=>!s.classList.contains('is-waiting')&&[...s.querySelectorAll('.pc2')].map(e=>e.textContent).join()==='80%,20%')(document.querySelector('.split'))");c.close()
+        if os.path.exists(site+'/glossary.html'):
+            c,pg=page('glossary');shown="document.querySelectorAll('.term-group-list>li:not([hidden])').length"
+            pg.fill('#term-search','aeo');R['glossary:search']=pg.evaluate(shown+">0&&"+shown+"<10&&location.search==='?q=aeo'")
+            pg.fill('#term-search','zzzz');R['glossary:empty']=pg.evaluate(shown+"===0&&!document.getElementById('term-empty').hidden");pg.click('#term-reset')
+            pg.click('.filter button[data-f="ai"]');R['glossary:filter']=pg.evaluate(shown+"===+document.querySelector('.filter button[data-f=ai] span').textContent");c.close()
+            c,pg=page('glossary/astro');pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('.article-body h2')[2].scrollIntoView()");pg.wait_for_timeout(400)
+            R['glossary:contents']=pg.evaluate("(a=>a.length===1&&a[0].hash==='#'+document.querySelectorAll('.article-body h2')[2].id)(document.querySelectorAll('#contents a[aria-current]'))");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")

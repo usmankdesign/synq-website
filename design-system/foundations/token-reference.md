@@ -753,6 +753,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--z-mobile-nav` | `79` |
 | `--z-overlay` | `90` |
 | `--z-skip-link` | `300` |
+| `--z-sticky` | `10` |
 | `--z-topbar` | `81` |
 
 ## 3. Component
@@ -989,6 +990,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--prose-size` | `var(--text-body-size)` |
 | `--prose-space` | `var(--space-16)` |
 | `--prose-width` | `var(--measure-xl)` |
+
+### Article
+
+| Token | Value |
+|---|---|
+| `--article-column-gap` | `var(--space-64-96)` |
+| `--article-columns` | `var(--grid-split-2-1)` |
+| `--article-padding-top` | `var(--space-24-40)` |
+| `--article-width` | `var(--measure-lg)` |
 
 ### Avatar
 

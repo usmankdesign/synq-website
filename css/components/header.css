@@ -10,6 +10,7 @@
 .site-nav>li{position:relative;z-index:1}
 .site-nav>li>a{display:block;padding:var(--space-8) var(--space-12);white-space:nowrap;border-radius:var(--nav-item-radius);text-decoration:none;color:var(--color-text-secondary);transition:color var(--motion-fast)}
 .site-nav>li>a:hover,.site-nav>li>a.is-active{color:var(--color-text-primary)}
+.site-nav>li>a.is-active{background:var(--color-surface-muted)}
 .site-nav .site-nav-indicator{position:absolute;z-index:0;top:var(--space-4);bottom:var(--space-4);left:0;width:0;border-radius:var(--radius-12);background:var(--color-surface-muted);opacity:var(--opacity-0);transition:transform var(--motion-moderate) var(--motion-ease),width var(--motion-moderate) var(--motion-ease),opacity var(--motion-fast)}
 .site-nav.is-hovered .site-nav-indicator{opacity:var(--opacity-1)}
 /* Work and services menus: a white panel under the navigation, as wide as three columns. The space above it belongs to it, so the pointer can cross. */
@@ -49,8 +50,10 @@ body:has(.site-header:not(.is-hidden) .has-menu.is-open):after{opacity:var(--opa
 .nav-menu-help:hover{background:var(--color-accent)}
 .nav-menu .nav-menu-help small{color:inherit;text-wrap:balance}
 .nav-menu-more{display:flex;gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-surface-muted)}
-.nav-menu-more a{padding:var(--space-8);border-radius:var(--radius-badge);color:var(--color-text-secondary)}
-.nav-menu-more a:is(:hover,:first-child){color:var(--color-text-primary)}
+.nav-menu-more a{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12) var(--space-8) var(--space-8);border-radius:var(--radius-badge);color:var(--color-text-secondary)}
+.nav-menu-more svg{flex:none;width:var(--size-16);height:var(--size-16)}
+.nav-menu-more a:is(:hover,:first-child,[aria-current]){color:var(--color-text-primary)}
+.nav-menu-more [aria-current]{background:var(--color-surface-raised)}
 .site-header .site-header-actions{margin-left:auto;display:flex;align-items:center;gap:var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .availability{display:inline-flex;align-items:center;gap:var(--space-8);color:var(--color-text-secondary);white-space:nowrap}
 .availability i{position:relative;width:var(--size-6);height:var(--size-6);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--ring-dot)}

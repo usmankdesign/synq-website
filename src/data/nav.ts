@@ -19,6 +19,14 @@ export const serviceGroups = data.practices.map(p => ({ id: p.id, name: p.name, 
   return { id: s.id, name: s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: `service/${s.icon}`, href: page?.startsWith('services/') ? page : `services.html#${s.id}` };
 }) }));
 
+// The row of links under the services
+export const serviceMore = [
+  { label: 'All services', href: 'services.html', icon: 'service/layout-dashboard' },
+  { label: 'Pricing', href: 'pricing.html', icon: 'service/tag' },
+  { label: 'Our process', href: 'process.html', icon: 'service/path' },
+  { label: 'Client reviews', href: 'reviews.html', icon: 'service/chat' },
+] as const;
+
 // The work menu: pages about our work, the case studies with their result, and one featured case (its picture and title). Coming-soon projects stay out.
 import projects from './projects.json';
 export const workPages = [

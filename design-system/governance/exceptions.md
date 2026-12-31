@@ -2,6 +2,14 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.49.0 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| Titles of glossary terms are heading-2, left aligned, and the text is 18px | Article layout asked for by Usman, 2026-12-31 (after goodspeed.studio/glossary/astro) | `/glossary/<term>` |
+| The contents list, the row of letters, the related-term chips and the whole-card links of the term list have no underline | They are menus, chips and card links, like those elsewhere (`tools/consistency.py`) | Glossary |
+| "Glossary" in the footer under Resources; words in five answers link to their term | The pages need to be found | All pages; FAQ, Website design, Brand identity |
+
 ## 9.48.1 changes
 
 | Change | Reason | Where |
