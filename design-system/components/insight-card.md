@@ -1,7 +1,7 @@
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow; or a score sheet for three offers with the brief in front of it (`.cover--sheet`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px, centers the text on the picture and adds a button. The cover is inset by `--card-media-inset`.
 

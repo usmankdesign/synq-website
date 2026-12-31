@@ -5,7 +5,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 ## 9.50.2 · 2026-12-31
 - Second article, `/insights/best-web-design-agencies-for-startups-usa`: ten agencies in order of their published starting price, Synq included and disclosed, each number linked to its source, with a score sheet and a brief to copy.
 - `/insights`: with two articles both cards are wide, with an even gap; from three on, the older ones stand in a grid.
-- New cover `agencies`: a score sheet for three offers with the brief in front of it.
+- New cover `agencies`: the United States in dots, with a pin in each city of the article.
 
 ## 9.50.1 · 2026-12-31
 - "Testimonials" in the menu opens the reviews page (`/reviews`) instead of the homepage section.
