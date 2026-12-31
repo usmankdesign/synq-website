@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.57.3 · 2027-01-01
+- Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.
+- Process is gone from the main menu (Usman); it stays in the Our work menu, the services menu and the footer. On `/process`, Our work is marked as the open item.
+
 ## 9.57.2 · 2027-01-01
 - `/team/usman-qureshi` (Usman): "3x design award winner" in the hero in place of the LogoLounge name, 20K+ followers across platforms, 3 design awards in the numbers, and "Articles by Usman." in one line. X joins the profile icons.
 

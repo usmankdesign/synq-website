@@ -378,11 +378,11 @@ Toggle buttons with a count, above a list the reader can narrow down. Used on th
 
 comp('QuoteCards', 'Content', 620, """
 # Quote cards
-A wall of client reviews with a filter: the client's full logo in our black, the review, and the person at the bottom.
+A wall of client reviews with a filter: the client's full logo (our black, its own colors on hover), the review, and the person at the bottom.
 
 **Markup** `<QuoteCards cards={[{ id, opening, href, figures, kinds }]} filters={[['brand', 'Brand']]} />` on a Mist section. `id` is a review in `src/data/reviews.json`, `opening` is how many of its sentences show first, `figures` are numbers from the client's case study, `kinds` are the filters it answers to. Never reword a review.
 
-**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, the logo white, and shows the figures. On touch screens the figures are always there.
+**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, shows the logo in its own colors with white letters (`img/logos/<client>-color-on-dark.svg`, needed for every client on the wall), and shows the figures. On touch screens the figures are always there.
 
 **Size** three columns, two below 1080px, one below 760px. The person is written as on the review card.
 
@@ -503,7 +503,7 @@ What clients got, one large figure per card, three in a row on a white section. 
 
 **Markup** `<ResultCards items={[{ company, logo: { src, width, height }, value, to, pre, suf, text, href, label }]} />`. `rating: true` makes the one black card with the Clutch logo and stars.
 
-**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
+**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, in its own colors while the card is hovered, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
 
 **Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/dom.ts`); not with reduced motion.
 
@@ -935,7 +935,7 @@ Sticky translucent header: logo, navigation with a sliding indicator, availabili
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us, Testimonials opens the reviews page. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
+**Navigation** always: Services, Pricing, Our work, Company, Testimonials, FAQs, Contact. Our process is in the work menu. Company opens About us, Testimonials opens the reviews page. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
 
 **Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
@@ -949,7 +949,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`). `<TrustStrip label="Worked with teams at" />` changes the words before the logos.
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo shows its own colors on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`). `<TrustStrip label="Worked with teams at" />` changes the words before the logos.
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')

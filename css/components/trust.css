@@ -7,8 +7,8 @@
 .trust-marquee:hover ul{animation-play-state:paused}
 .trust-marquee li{flex:none;padding:0 var(--space-24-32)}
 .trust-marquee li{display:flex;align-items:center;height:var(--size-32)}
-.trust-marquee .trust-logo{display:block;height:var(--size-24);width:auto;filter:brightness(0);opacity:var(--opacity-0p4);transition:opacity var(--motion-base)}
-.trust-marquee li:hover .trust-logo{opacity:var(--opacity-1)}
+.trust-marquee .trust-logo{display:block;height:var(--size-24);width:auto;filter:brightness(0);opacity:var(--opacity-0p4);transition:opacity var(--motion-base),filter var(--motion-base)}
+.trust-marquee li:hover .trust-logo{opacity:var(--opacity-1);filter:none}
 .trust-marquee .trust-logo[src*="compound"]{height:var(--size-32)}
 .trust-marquee .trust-logo[src*="workwize"]{height:var(--size-24)}
 .trust-marquee .trust-logo[src*="aipenguin"]{height:var(--size-24)}

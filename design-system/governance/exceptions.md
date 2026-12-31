@@ -23,7 +23,7 @@ Places where the approved design does not follow the system's own rules perfectl
 |---|---|---|
 | Six new pictures under "What you get", without phones, 90% black, white, gray and yellow and 10% extended color, with content that fits every kind of client | Usman, 2026-12-31 | Mobile app design |
 | The mobile pictures have no outcome note, stand in 24px corners, and the second message card leans by 2 degrees | Usman's references, 2026-12-31 | Mobile app design |
-| Navigation: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact, without the gray pill behind it and without the yellow dot | Usman, 2026-12-31 | All pages |
+| Navigation: Services, Pricing, Our work, Company, Testimonials, FAQs, Contact, without the gray pill behind it and without the yellow dot; Process is only in the Our work menu | Usman, 2026-12-31 and 2027-01-01 | All pages |
 | The eyebrow above a page title is a light gray pill | Usman, 2026-12-31 | All pages with an eyebrow in the hero |
 | Platform logos in their own colors | Usman, 2027-01-01 | `/migrations` |
 | The pictures in the homepage heading are links with a tag on hover | Usman, 2026-12-31, after awesomic.com | Homepage hero |

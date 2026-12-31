@@ -1,7 +1,7 @@
 ---
 // QuoteCards: a wall of client reviews with a filter. See design-system/components/quote-cards.md.
 // Data: reviews from src/data/reviews.json (never reword one). opening: how many sentences show first; the rest opens with "Read full review".
-// The client's full logo stands on top in our black (white on hover); the person is written as on the review card (review-strip.css).
+// The client's full logo stands on top in our black, and in its own colors with white letters on the black hover card (img/logos/<client>-color-on-dark.svg); the person is written as on the review card (review-strip.css).
 // figures: numbers from the client's case study, shown on hover and focus, and always on touch screens. href: the case study.
 import data from '../data/reviews.json';
 import Avatar from './Avatar.astro';
@@ -22,7 +22,7 @@ const options = [{ id: 'all', label: 'All', count: cards.length }, ...filters.ma
 ---
 <div class="quote-wall"><Filter label="Filter reviews" options={options} />
 <ul class="quote-cards">{items.map(({ r, first, rest, href, figures, kinds }) => <li data-c={kinds.join(' ')}><article class="quote-card" aria-label={`Review by ${r.name}, ${r.company}`}>
-<div class="quote-card-top"><img class="quote-card-logo" src={r.logo.src} alt={r.company} width={r.logo.width} height={r.logo.height}>{href && <a class="quote-card-arrow" href={href} aria-label={`Read the ${r.company} case study`}><Icon name="arrow-right" /></a>}</div>
+<div class="quote-card-top"><img class="quote-card-logo" src={r.logo.src} alt={r.company} width={r.logo.width} height={r.logo.height}><img class="quote-card-logo quote-card-logo--hover" src={r.logo.src.replace('.svg', '-color-on-dark.svg')} alt="" width={r.logo.width} height={r.logo.height} loading="lazy">{href && <a class="quote-card-arrow" href={href} aria-label={`Read the ${r.company} case study`}><Icon name="arrow-right" /></a>}</div>
 <blockquote class="quote-card-quote">“{first}<span class="quote-card-rest" id={`rest-${r.id}`} hidden={rest ? true : undefined}>{rest && ` ${rest}`}</span>”</blockquote>
 {rest && <button class="quote-card-more link" type="button" aria-expanded="false" aria-controls={`rest-${r.id}`}><span data-label>Read full review</span><span class="sr-only"> by {r.name}</span></button>}
 {figures && <dl class="quote-card-figures">{figures.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>}

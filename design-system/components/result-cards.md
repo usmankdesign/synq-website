@@ -3,7 +3,7 @@ What clients got, one large figure per card, three in a row on a white section. 
 
 **Markup** `<ResultCards items={[{ company, logo: { src, width, height }, value, to, pre, suf, text, href, label }]} />`. `rating: true` makes the one black card with the Clutch logo and stars.
 
-**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
+**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, in its own colors while the card is hovered, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
 
 **Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/dom.ts`); not with reduced motion.
 
