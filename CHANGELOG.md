@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.4 · 2026-12-31
+- Glossary articles: the text column is a little wider again, about 73 characters (741px).
+- GitHub checks: the test browser installs without the slow system package step.
+
 ## 9.49.3 · 2026-12-31
 - Glossary articles: the text column is a bit wider, halfway between `--measure-lg` and `--measure-xl` (about 70 characters instead of 66).
 - `tools/format_tokens.py` knows the article and price tokens again (it stopped on them), so `tokens/tokens.json` is current.
