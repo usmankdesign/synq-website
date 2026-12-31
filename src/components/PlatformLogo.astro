@@ -1,0 +1,7 @@
+---
+// PlatformLogo: the mark of a website platform on an icon tile, in the text color. id: a file in src/icons/platform. The name always stands beside it. See design-system/components/route-planner.md.
+import IconTile from './IconTile.astro';
+interface Props { id: string; size?: 'md' | 'sm'; raised?: boolean }
+const { id, size = 'sm', raised = false } = Astro.props;
+---
+<IconTile name={`platform/${id}`} size={size} raised={raised} />

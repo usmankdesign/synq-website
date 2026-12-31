@@ -1,28 +1,28 @@
 ---
 // Webflow to Astro: the service page for moving a marketing site. All copy is in src/data/webflow-to-astro.json,
 // with its sources; JSON-LD (Service, BreadcrumbList) is generated from the same data.
-import Page from '../layouts/Page.astro';
-import PageHeader from '../components/PageHeader.astro';
-import PageTitle from '../components/PageTitle.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import Section from '../components/Section.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Stack from '../components/Stack.astro';
-import Cluster from '../components/Cluster.astro';
-import AsideSplit from '../components/AsideSplit.astro';
-import Card from '../components/Card.astro';
-import LineList from '../components/LineList.astro';
-import Button from '../components/Button.astro';
-import TextLink from '../components/TextLink.astro';
-import StatList from '../components/StatList.astro';
-import RowList from '../components/RowList.astro';
-import AccordionList from '../components/AccordionList.astro';
-import ContactCard from '../components/ContactCard.astro';
-import Cta from '../components/Cta.astro';
-import data from '../data/webflow-to-astro.json';
-import '../../css/pages/webflow-to-astro.css';
+import Page from '../../layouts/Page.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Section from '../../components/Section.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stack from '../../components/Stack.astro';
+import Cluster from '../../components/Cluster.astro';
+import AsideSplit from '../../components/AsideSplit.astro';
+import Card from '../../components/Card.astro';
+import LineList from '../../components/LineList.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import StatList from '../../components/StatList.astro';
+import RowList from '../../components/RowList.astro';
+import AccordionList from '../../components/AccordionList.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import Cta from '../../components/Cta.astro';
+import data from '../../data/webflow-to-astro.json';
+import '../../../css/pages/migrations.css';
 
-const URL = 'https://synq.design/webflow-to-astro';
+const URL = 'https://synq.design/migrations/webflow-to-astro';
 const ORG = { '@id': 'https://synq.design/#org' };
 const ld = {
   '@context': 'https://schema.org',
@@ -34,7 +34,7 @@ const ld = {
       offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 4500, priceCurrency: 'USD' } } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://synq.design/services' },
+      { '@type': 'ListItem', position: 2, name: 'Migrations', item: 'https://synq.design/migrations' },
       { '@type': 'ListItem', position: 3, name: 'Webflow to Astro migration', item: URL } ] },
   ],
 };
@@ -100,7 +100,7 @@ const ld = {
 <Fragment slot="aside"><Eyebrow marker={false}>{data.proof.eyebrow}</Eyebrow><h2 class="section-title" id="proof-h">{data.proof.title}</h2></Fragment>
 <Stack gap="xl">
 <Stack gap="md">{data.proof.text.map(t => <p class="text-lead text-secondary">{t}</p>)}</Stack>
-<Cluster><TextLink href="projects/compound.html">See a site we built in Webflow</TextLink><TextLink href="services.html#website-migrations">All migration services</TextLink></Cluster>
+<Cluster><TextLink href="projects/compound.html">See a site we built in Webflow</TextLink><TextLink href="migrations.html">All migration services</TextLink></Cluster>
 <StatList items={data.proof.items} size="sm" label="Checks on synq.design" />
 </Stack>
 </AsideSplit>

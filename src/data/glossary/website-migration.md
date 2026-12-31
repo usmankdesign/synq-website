@@ -7,7 +7,7 @@ lede: "A migration is the riskiest thing you can do to a site that already gets 
 definition: "A website migration is a major change to a website's platform, domain, structure or design that affects how people and search engines reach its pages."
 category: website
 related: [301-redirect, astro, headless-cms, technical-debt]
-service: { label: "Webflow to Astro migration", href: "/webflow-to-astro" }
+service: { label: "Website migrations", href: "/migrations" }
 sources:
   - { name: "Google Search Central: How to move a site", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
   - { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" }
@@ -110,7 +110,7 @@ Avoid moving in the month before a launch or a fundraise. You want attention for
 
 ## How does Synq handle migrations?
 
-Synq maps every address before any design work, moves the content with its metadata and checks each redirect on a preview before launch. After launch we watch Search Console and fix what appears. If you are on Webflow, start with the page on [moving to Astro](/webflow-to-astro). To do it yourself, follow our steps to [migrate a website with Claude Code](/insights/migrate-website-with-claude-code). Other platforms are under [website migrations](/services#website-migrations).
+Synq maps every address before any design work, moves the content with its metadata and checks each redirect on a preview before launch. After launch we watch Search Console and fix what appears. If you are on Webflow, start with the page on [moving to Astro](/migrations/webflow-to-astro). To do it yourself, follow our steps to [migrate a website with Claude Code](/insights/migrate-website-with-claude-code). Other platforms are under [website migrations](/services#website-migrations).
 
 ## Common questions about website migrations
 

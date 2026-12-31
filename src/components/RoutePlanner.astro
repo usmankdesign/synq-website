@@ -1,0 +1,26 @@
+---
+// RoutePlanner: choose the platform a website leaves and the one it moves to; the plan beside it shows what comes along, what is built again and what to watch.
+// Radio buttons and CSS :has(), no script: every plan is in the page for readers, search and AI. A route with a page of its own links to it. See design-system/components/route-planner.md.
+import type data from '../data/migrations.json';
+import Button from './Button.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/route-planner.css';
+interface Props { planner: typeof data.planner }
+const { planner: p } = Astro.props;
+const first = p.routes[0]!;
+const sides = [{ key: 'from', legend: p.from, items: p.sources, on: first.from }, { key: 'to', legend: p.to, items: p.targets, on: first.to }];
+---
+<div class="route-planner">
+<div class="route-choices">{sides.map(s => <fieldset><legend>{s.legend}</legend><div class="route-options">{s.items.map(x => <label><input type="radio" name={`route-${s.key}`} id={`${s.key}-${x.id}`} value={x.id} checked={x.id === s.on}><span><PlatformLogo id={x.id} size="md" />{x.name}</span></label>)}</div></fieldset>)}</div>
+<div class="route-plan" role="region" aria-label={p.plan} aria-live="polite">
+<div class="route-plan-head">{p.sources.map(x => <p data-from={x.id}><PlatformLogo id={x.id} size="md" raised />{x.name}</p>)}<span>to</span>{p.targets.map(x => <p data-to={x.id}><PlatformLogo id={x.id} size="md" raised />{x.name}</p>)}</div>
+<p class="route-plan-same">{p.same} <TextLink href={p.sameLink.href}>{p.sameLink.label}</TextLink></p>
+<div class="route-plan-rows">
+{p.sources.map(x => <dl data-from={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
+{p.targets.map(x => <dl data-to={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
+</div>
+<div class="route-plan-links">{p.sources.map(x => <p data-from={x.id}>Source: <TextLink href={x.source[1]} target="_blank" rel="noopener">{x.source[0]}</TextLink></p>)}{p.routes.map(r => <p data-from={r.from}><span data-to={r.to}><TextLink href={r.href}>{r.label}</TextLink></span></p>)}</div>
+<div class="route-plan-foot"><p><strong>{p.price}</strong>{p.time}</p><Button href="intro.html" variant="primary">{p.cta}</Button></div>
+</div>
+</div>

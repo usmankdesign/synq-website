@@ -227,12 +227,40 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 
+**Hover** the arrow tile turns black with a white arrow and the cover comes 4% closer; with reduced motion the cover stands still.
+
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
 """, '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><span class="tag tag--sm">Website and code</span><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p><div class="insight-card-meta">December 31, 2026<span class="reading-time">13 min read</span></div></div></article></div>')
+
+comp('RoutePlanner', 'Content', 720, """
+# Route planner
+Where a website is now and where it moves to, with the plan of that move beside it. Used on `/migrations`.
+
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile; the name always stands beside it.
+
+**Behaviour** two groups of radio buttons and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
+
+**Layout** a white card on a Mist section, choices and plan side by side, one below the other up to 900px. A new platform needs its mark, its data and its line under "Only the chosen platforms" in the stylesheet.
+
+**Accessibility** two fieldsets with legends; arrow keys move inside a group. The plan is a live region with a name, so a change is read out.
+""", grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?</div>\s*</div>\s*</div>(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+
+comp('DataTable', 'Content', 460, """
+# Data table
+Facts side by side on a white section, such as what each platform exports or what published moves took.
+
+**Markup** `<DataTable label heads={['Platform', 'You can export']} rows={[['webflow', 'Webflow', 'Collections as CSV']]} />`. The first value of a row is a platform mark or empty, the second names the row. Cells may hold links (trusted HTML from `src/data`).
+
+**Look** a darker gray header over light gray rows with hairlines, like the decisions table (Usman, 2026-12-30). For Synq beside other options on black, use the compare table.
+
+**Small screens** up to 760px every row is a block and each cell carries the name of its column.
+
+**Accessibility** a real table with a name, column headers and row headers; the header stays in the page for screen readers on phones.
+""", grab(open(D + '/migrations.html').read(), r'<div class="data-table">.*?</table>\s*</div>'))
 
 comp('TermList', 'Content', 420, """
 # Term list
@@ -598,6 +626,8 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
+**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
+
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
 **Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
@@ -786,7 +816,7 @@ Short points as hairline rows, usually inside a card. Used for "Where AI helps" 
 **Markup** `<LineList items={['Point', 'Point']} />`. On an inverse card the lines turn light by themselves.
 
 **Tokens** `--line-list-gap`, `--line-list-size`, `--line-list-border`, `--line-list-inverse-border`.
-""", '<div class="card card--lg" style="max-width:520px">' + grab(open(D + '/webflow-to-astro.html').read(), r'<ul class="line-list">.*?</ul>') + '</div>')
+""", '<div class="card card--lg" style="max-width:520px">' + grab(open(D + '/migrations/webflow-to-astro.html').read(), r'<ul class="line-list">.*?</ul>') + '</div>')
 
 comp('Card', 'Layout', 200, """
 # Card

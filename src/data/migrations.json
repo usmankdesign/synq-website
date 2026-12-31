@@ -1,0 +1,672 @@
+{
+  "updated": "2026-12-31",
+  "note": "Platform facts were read from the linked pages on 2026-12-31. Prices match src/data/pricing.json.",
+  "hero": {
+    "eyebrow": "Website migrations",
+    "title": [
+      "Move your website.",
+      "Keep your traffic."
+    ],
+    "lede": "We move marketing sites for AI and tech startups from WordPress, Webflow, Framer, Wix or Squarespace to the platform that fits you now. Every address is kept or redirected. From $4,500, in four to six weeks."
+  },
+  "short": {
+    "eyebrow": "In short",
+    "title": "What is a website migration?",
+    "text": [
+      "A website migration moves a live site to another platform, domain or structure. The pages, content, files and search details go along, and every old address either stays the same or sends visitors to its new one.",
+      "The design is the visible part. The addresses are what your traffic depends on: a page that has moved without a redirect is a dead end for people, for Google and for AI assistants that cite it. So we start with the list of addresses, not with the design."
+    ]
+  },
+  "facts": [
+    {
+      "value": "$4,500",
+      "label": "Starting price for a full move, fixed in writing"
+    },
+    {
+      "value": "4 to 6",
+      "label": "Weeks from kickoff to launch"
+    },
+    {
+      "value": "48 hours",
+      "label": "From the first call to scope, timeline and price"
+    },
+    {
+      "value": "1 year",
+      "label": "The least time Google advises to keep redirects"
+    }
+  ],
+  "planner": {
+    "eyebrow": "Your route",
+    "title": "Where are you now?",
+    "titleGrey": "Where do you want to go?",
+    "lede": "Pick both platforms. The plan shows what comes along, what is built again and what to watch on the way.",
+    "from": "Move from",
+    "to": "Move to",
+    "plan": "Your migration plan",
+    "price": "From $4,500",
+    "time": "Four to six weeks",
+    "cta": "Plan this move",
+    "same": "You are already there. Better pages or a clearer message may do more for you than a move.",
+    "sameLink": {
+      "href": "services/website-design.html",
+      "label": "See website design"
+    },
+    "routes": [
+      {
+        "from": "webflow",
+        "to": "astro",
+        "href": "migrations/webflow-to-astro.html",
+        "label": "Webflow to Astro in detail"
+      }
+    ],
+    "sources": [
+      {
+        "id": "wordpress",
+        "name": "WordPress",
+        "rows": [
+          [
+            "Comes along",
+            "Posts, pages, comments, categories and tags, in one XML file."
+          ],
+          [
+            "Built again",
+            "The theme, page builder layouts, plugins and forms."
+          ],
+          [
+            "Watch for",
+            "Titles, descriptions and redirects often sit in a plugin. We save them separately."
+          ]
+        ],
+        "source": [
+          "WordPress on exports",
+          "https://wordpress.org/documentation/article/tools-export-screen/"
+        ]
+      },
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "rows": [
+          [
+            "Comes along",
+            "Every CMS Collection, as a CSV file. The page code too, on a paid Workspace plan."
+          ],
+          [
+            "Built again",
+            "Forms, site search and interactions."
+          ],
+          [
+            "Watch for",
+            "The exported code has no CMS content in it. The two have to be joined again."
+          ]
+        ],
+        "source": [
+          "Webflow on code export",
+          "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export"
+        ]
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "rows": [
+          [
+            "Comes along",
+            "Text, images and page titles, collected from your live pages."
+          ],
+          [
+            "Built again",
+            "The pages and their animations. Framer has no HTML export."
+          ],
+          [
+            "Watch for",
+            "Plan the content first, because there is no file of the whole site to start from."
+          ]
+        ],
+        "source": [
+          "Framer on HTML export",
+          "https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/"
+        ]
+      },
+      {
+        "id": "wix",
+        "name": "Wix",
+        "rows": [
+          [
+            "Comes along",
+            "CMS collections, as CSV files."
+          ],
+          [
+            "Built again",
+            "The pages and the design. Wix has no export of blog posts to other platforms."
+          ],
+          [
+            "Watch for",
+            "Blog posts are moved one by one, with their dates, pictures and addresses."
+          ]
+        ],
+        "source": [
+          "Wix on blog posts",
+          "https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms"
+        ]
+      },
+      {
+        "id": "squarespace",
+        "name": "Squarespace",
+        "rows": [
+          [
+            "Comes along",
+            "Layout pages and one blog, in one XML file."
+          ],
+          [
+            "Built again",
+            "Product pages, portfolio pages and custom CSS stay behind."
+          ],
+          [
+            "Watch for",
+            "Drafts and any second blog are not in the file. We list them before we start."
+          ]
+        ],
+        "source": [
+          "Squarespace on exports",
+          "https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "rows": [
+          [
+            "You get",
+            "A visual CMS where marketing edits pages and publishes without a developer."
+          ]
+        ]
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "rows": [
+          [
+            "You get",
+            "A fast site with motion, which your designers change on a canvas and publish themselves."
+          ]
+        ]
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "rows": [
+          [
+            "You get",
+            "Quick, light pages in a repository you own, ready for changes with an AI agent."
+          ]
+        ]
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "rows": [
+          [
+            "You get",
+            "A site that shares its code and components with your React product."
+          ]
+        ]
+      }
+    ]
+  },
+  "redirects": {
+    "eyebrow": "Addresses first",
+    "title": "Every old address",
+    "titleGrey": "gets an answer.",
+    "lede": "Before a page is designed, you get a list of every address on your site and what happens to it. Nothing moves until you have signed it off.",
+    "items": [
+      [
+        "signpost",
+        "Straight to the final page",
+        "Each old address leads to its new one in a single step, never to the homepage as a catch-all."
+      ],
+      [
+        "calendar",
+        "Kept for at least a year",
+        "<a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects as long as possible, generally at least one year."
+      ],
+      [
+        "checks",
+        "Compared page by page",
+        "Titles, descriptions, headings, links and structured data match before we improve anything."
+      ],
+      [
+        "pulse",
+        "Watched after launch",
+        "We follow indexing in Search Console and fix addresses that lead nowhere."
+      ]
+    ],
+    "example": {
+      "kind": "redirects",
+      "app": "link",
+      "title": "Redirect list",
+      "tool": [
+        "Signed off",
+        "yellow"
+      ],
+      "alt": "Example of a redirect list: 248 addresses, of which 210 are kept, 36 are redirected and 2 are removed, with five of them shown beside their new address.",
+      "counts": [
+        [
+          "210",
+          "kept"
+        ],
+        [
+          "36",
+          "redirected"
+        ],
+        [
+          "2",
+          "removed"
+        ]
+      ],
+      "rows": [
+        [
+          "/pricing",
+          "/pricing",
+          "Kept",
+          ""
+        ],
+        [
+          "/about-us",
+          "/about",
+          "301",
+          "is-on"
+        ],
+        [
+          "/blog/first-post",
+          "/insights/first-post",
+          "301",
+          "is-on"
+        ],
+        [
+          "/customers",
+          "/customers",
+          "Kept",
+          ""
+        ],
+        [
+          "/old-offer",
+          "No longer needed",
+          "410",
+          ""
+        ]
+      ],
+      "done": "No address left open"
+    }
+  },
+  "steps": {
+    "eyebrow": "How we move a website",
+    "title": "The old site stays live until the new one matches.",
+    "intro": "You review real pages on a preview address. Visitors see no change until you say so.",
+    "items": [
+      {
+        "name": "List every address",
+        "text": "We go through the live site, the sitemap, Search Console and your analytics, and mark the pages that bring visitors and leads."
+      },
+      {
+        "name": "Agree what moves",
+        "text": "Each address is kept, redirected or retired. You sign off the list, the scope and a fixed price."
+      },
+      {
+        "name": "Export the content",
+        "text": "Copy, CMS entries, images and files leave the old platform, with their titles, dates and descriptions."
+      },
+      {
+        "name": "Build the new site",
+        "text": "Design system first, then page types, then the pages. Forms, consent and tracking are connected and tested."
+      },
+      {
+        "name": "Compare old and new",
+        "text": "Every page is checked against the original: content, search details, links and speed."
+      },
+      {
+        "name": "Launch and watch",
+        "text": "We switch the domain in a quiet hour, test the redirects and send Google the new sitemap. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> a medium-sized site can take a few weeks to settle."
+      },
+      {
+        "name": "Hand it over",
+        "text": "Your team gets the accounts, the redirect list and a session on making its first change."
+      }
+    ]
+  },
+  "take": {
+    "eyebrow": "Before you leave",
+    "title": "What each platform",
+    "titleGrey": "lets you take along.",
+    "lede": "An export is never the whole site. This is what each platform hands over, in its own words, checked in December 2026.",
+    "label": "What each platform lets you export",
+    "heads": [
+      "Platform",
+      "You can export",
+      "Stays behind",
+      "Source"
+    ],
+    "rows": [
+      [
+        "wordpress",
+        "WordPress",
+        "Posts, pages, custom post types, comments, custom fields, categories and tags as XML",
+        "Theme, plugins and their settings",
+        "<a class=\"link\" href=\"https://wordpress.org/documentation/article/tools-export-screen/\" target=\"_blank\" rel=\"noopener\">Export screen</a>"
+      ],
+      [
+        "webflow",
+        "Webflow",
+        "Collections as CSV. HTML, CSS and scripts on a paid Workspace plan",
+        "In the code: CMS content, form processing, site search, extra languages",
+        "<a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Code export</a>, <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961290794771-Import-export-Collection-content\" target=\"_blank\" rel=\"noopener\">Collections</a>"
+      ],
+      [
+        "framer",
+        "Framer",
+        "No HTML export",
+        "The site itself, which runs on Framer's hosting",
+        "<a class=\"link\" href=\"https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/\" target=\"_blank\" rel=\"noopener\">HTML export</a>"
+      ],
+      [
+        "wix",
+        "Wix",
+        "CMS collections as CSV",
+        "Blog posts, pages and design",
+        "<a class=\"link\" href=\"https://support.wix.com/en/article/exporting-your-content-from-a-collection\" target=\"_blank\" rel=\"noopener\">Collections</a>, <a class=\"link\" href=\"https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms\" target=\"_blank\" rel=\"noopener\">Blog posts</a>"
+      ],
+      [
+        "squarespace",
+        "Squarespace",
+        "Layout pages and one blog as XML",
+        "Product and portfolio pages, drafts, custom CSS",
+        "<a class=\"link\" href=\"https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site\" target=\"_blank\" rel=\"noopener\">Exporting your site</a>"
+      ]
+    ]
+  },
+  "where": {
+    "eyebrow": "Where to move",
+    "title": "Pick the platform",
+    "titleGrey": "by who edits the site.",
+    "lede": "We build in all four, so our advice doesn't depend on the answer. Start with the people who will change the site every week.",
+    "items": [
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "best": "Marketing edits many CMS pages every week.",
+        "text": "Several editors, structured content and no repository. <a class=\"link\" href=\"https://webflow.com/pricing\" target=\"_blank\" rel=\"noopener\">The Premium plan</a> takes up to 20,000 CMS items."
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "best": "Designers publish the site themselves.",
+        "text": "Motion and new pages without a developer. Check the limits: <a class=\"link\" href=\"https://www.framer.com/pricing\" target=\"_blank\" rel=\"noopener\">the Basic plan</a> holds 30 pages, and redirects start with Pro."
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "best": "The site is mostly content, and you want it in code.",
+        "text": "<a class=\"link\" href=\"https://docs.astro.build/en/concepts/why-astro/\" target=\"_blank\" rel=\"noopener\">Made for content sites</a>, with no JavaScript sent by default. Suits teams that change pages with an AI agent."
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "best": "The site shares code with a React product.",
+        "text": "<a class=\"link\" href=\"https://nextjs.org/docs\" target=\"_blank\" rel=\"noopener\">A React framework</a> for full web apps. More to look after, and worth it when your engineers already work in it."
+      }
+    ]
+  },
+  "fit": {
+    "eyebrow": "Is it worth it?",
+    "title": "Move for a reason.",
+    "titleGrey": "Stay if there is none.",
+    "lede": "A move costs time and always carries some risk for search. These are the signs we look for on the first call.",
+    "cards": [
+      {
+        "name": "A move makes sense if",
+        "items": [
+          "A small change on the site waits days for a developer",
+          "Pages are slow, and plugins or scripts are the cause",
+          "You pay for features your team doesn't use",
+          "Website and product should share one design system"
+        ]
+      },
+      {
+        "name": "Stay where you are if",
+        "items": [
+          "Your team edits the site easily and it loads fast",
+          "The real problem is the message or the design",
+          "A launch or a funding round is only weeks away",
+          "Nobody has time to review the new pages"
+        ]
+      }
+    ]
+  },
+  "published": {
+    "eyebrow": "What a move takes",
+    "title": "Six published moves.",
+    "titleGrey": "Their own figures.",
+    "lede": "Teams and agencies wrote about these in 2026. We worked on none of them. The amount of change mattered more than the number of pages.",
+    "link": {
+      "href": "insights/migrate-website-with-claude-code.html",
+      "label": "Read the step-by-step guide"
+    },
+    "label": "Six published website migrations",
+    "heads": [
+      "Website",
+      "Size",
+      "Time",
+      "What they reported"
+    ],
+    "rows": [
+      [
+        "",
+        "<a class=\"link\" href=\"https://www.useomnia.com/blog/webflow-to-astro-migration\" target=\"_blank\" rel=\"noopener\">Omnia</a>, Webflow to Astro",
+        "800 pages, two languages",
+        "23 hours",
+        "Pages with errors fell from 843 to 26"
+      ],
+      [
+        "",
+        "<a class=\"link\" href=\"https://verygood.ventures/blog/migrating-vgv-from-webflow-to-astro/\" target=\"_blank\" rel=\"noopener\">Very Good Ventures</a>, Webflow to Astro",
+        "309 pages",
+        "Under two weeks",
+        "Rebuilt in about five days, then tested"
+      ],
+      [
+        "",
+        "<a class=\"link\" href=\"https://www.stackone.com/blog/rebuilding-marketing-site-claude-code-cloudflare/\" target=\"_blank\" rel=\"noopener\">StackOne</a>, Webflow to Astro",
+        "914 generated pages",
+        "Two weeks",
+        "Mobile Lighthouse score from 42 to 92. Missing redirects found after launch"
+      ],
+      [
+        "",
+        "<a class=\"link\" href=\"https://wjgilmore.com/articles/migrating-a-corporate-marketing-site-to-astrojs-and-cloudflare-pages-using-claude-code/\" target=\"_blank\" rel=\"noopener\">Adalo</a>, Webflow to Astro",
+        "Almost 1,000 posts",
+        "Not stated",
+        "Platform cost from about $8,000 a year to $5 a month"
+      ],
+      [
+        "",
+        "<a class=\"link\" href=\"https://coditive.com/blog/wordpress-to-astro-migration-case-study/\" target=\"_blank\" rel=\"noopener\">Coditive</a>, WordPress to Astro",
+        "76 pages",
+        "Three months, part-time",
+        "Mobile PageSpeed score from 50 to 98 or more"
+      ],
+      [
+        "",
+        "<a class=\"link\" href=\"https://eseospace.com/blog/rebuild-website-with-claude-code/\" target=\"_blank\" rel=\"noopener\">eSEOspace</a>, from WordPress",
+        "About 2,227 addresses",
+        "Not stated",
+        "No differences left across the 217 pages they compared"
+      ]
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One fixed price,",
+    "titleGrey": "agreed before we start.",
+    "lede": "The price depends on the page types, the content and the integrations, not on the platform you leave. You get it in writing within 48 hours of the first call.",
+    "listLabel": "What's included",
+    "plans": [
+      {
+        "id": "audit",
+        "name": "UX audit",
+        "price": "$1,500",
+        "per": "per audit",
+        "time": "five to seven days, flat price",
+        "text": "Not sure you should move? Find out what is wrong. The fee is credited if you continue.",
+        "cta": "Book a UX audit",
+        "items": [
+          "Findings ranked by what to fix first",
+          "Every issue shown on your own screens",
+          "One screen redesigned as proof",
+          "A plan for the next sprint"
+        ]
+      },
+      {
+        "id": "migration",
+        "name": "Website migration",
+        "from": "From",
+        "price": "$4,500",
+        "per": "per project",
+        "time": "four to six weeks",
+        "text": "The whole move, from the address list to the handover.",
+        "cta": "Plan a migration",
+        "featured": true,
+        "items": [
+          "A list of every address",
+          "Addresses kept or redirected",
+          "Content, images and CMS moved",
+          "A check page by page",
+          "Watched after launch"
+        ]
+      },
+      {
+        "id": "monthly",
+        "name": "Design + Development",
+        "price": "$5,500",
+        "per": "per month",
+        "time": "billed monthly",
+        "text": "A move plus the pages, tests and campaigns that follow it.",
+        "cta": "Talk about monthly work",
+        "items": [
+          "The migration, in steps",
+          "New pages and campaigns",
+          "Design and engineering in one team",
+          "Month to month, pause or stop anytime"
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say.",
+    "titleGrey": "In their own words.",
+    "lede": "Reviews from the teams behind our brand and website projects."
+  },
+  "explore": {
+    "eyebrow": "Keep reading",
+    "title": "Plan the move with us, or on your own.",
+    "lede": "Our guides cover the same steps we follow in a project.",
+    "link": {
+      "href": "intro.html",
+      "label": "Book a call"
+    },
+    "items": [
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "What the move involves, and when to stay on Webflow.",
+        "href": "migrations/webflow-to-astro.html"
+      },
+      {
+        "icon": "robot",
+        "name": "Migrate with Claude Code",
+        "text": "Eight steps with prompts and a script that compares pages.",
+        "href": "insights/migrate-website-with-claude-code.html"
+      },
+      {
+        "icon": "book-open",
+        "name": "Website migration, explained",
+        "text": "The definition, the kinds of moves and a checklist.",
+        "href": "glossary/website-migration.html"
+      },
+      {
+        "icon": "signpost",
+        "name": "301 redirects, explained",
+        "text": "What a permanent redirect does and how to write one.",
+        "href": "glossary/301-redirect.html"
+      },
+      {
+        "icon": "window",
+        "name": "Website design",
+        "text": "For a move that also needs a new design.",
+        "href": "services/website-design.html"
+      },
+      {
+        "icon": "magnifier",
+        "name": "SEO and AEO",
+        "text": "Search and AI answers, once the new site is live.",
+        "href": "services.html#seo-aeo"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you move",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "rankings",
+        "q": "Will we lose our Google rankings if we migrate?",
+        "a": "<p>Nobody can promise that rankings won't move. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect some ups and downs while it processes a move that changes addresses. The best protection is to keep each address as it is, and to redirect one to one where it has to change.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does a website migration cost?",
+        "a": "<p>A website migration with Synq starts at $4,500 as a fixed price. It covers the address list, redirects, content, build, page-by-page check and launch. More page types, languages, integrations or a new design raise it. You know the price within 48 hours of the first call.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does a website migration take?",
+        "a": "<p>Four to six weeks for most marketing sites with us. The build is rarely what takes longest: reviews, missing content and design changes are. Published moves range from 23 hours for 800 pages with the same design to three months for 76 pages with a new one.</p>"
+      },
+      {
+        "id": "downtime",
+        "q": "Will our website be offline during the move?",
+        "a": "<p>No downtime is planned. The new site is built on a preview address while the old one stays live. At launch the domain is pointed to the new site, and we keep the old one ready in case we need to go back.</p>"
+      },
+      {
+        "id": "redirects",
+        "q": "How long should we keep the redirects?",
+        "a": "<p><a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> as long as possible, generally at least one year. Our advice is to never remove them, because old links in articles, emails and AI answers don't get updated.</p>"
+      },
+      {
+        "id": "ai",
+        "q": "Do redirects also matter for ChatGPT and other AI assistants?",
+        "a": "<p>Yes. Assistants with web search open pages from links they have found, and an old link can stay in use for a long time. A redirect takes them to the right page, and an error gives them nothing to cite. We also move your structured data, sitemap and robots rules.</p>"
+      },
+      {
+        "id": "redesign",
+        "q": "Should we redesign and migrate at the same time?",
+        "a": "<p>If the design still works, move first and improve later. With fewer changes at once, it's easier to see what caused a change in traffic. If the brand or the message is the problem, do both, and keep the addresses and the content that bring visitors.</p>"
+      },
+      {
+        "id": "wordpress",
+        "q": "Which platform is best after WordPress?",
+        "a": "<p>Webflow if marketing edits many pages, Framer if designers run the site, Astro if you want light pages in your own code, and Next.js if the site shares code with a React product. The right one depends on who changes the site every week.</p>"
+      },
+      {
+        "id": "domain",
+        "q": "Can you change our domain in the same project?",
+        "a": "<p>Yes. A new domain changes every address, so each one gets a redirect and Google is told with the Change of Address tool in Search Console. For small and medium sites, <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google recommends</a> moving everything at once.</p>"
+      },
+      {
+        "id": "ownership",
+        "q": "Who owns the website after the move?",
+        "a": "<p>You do. The accounts, the domain, the content and the design are in your name, and so is the repository if the site is built in code.</p>"
+      }
+    ]
+  }
+}
