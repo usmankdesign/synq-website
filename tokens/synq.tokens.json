@@ -1,6 +1,24 @@
 {
  "$description": "Synq design tokens, exported from css/tokens.css by tools/dtcg.py. Do not edit by hand.",
  "font-family": {
+  "mono": {
+   "$value": [
+    "Geist Mono",
+    "ui-monospace",
+    "SF Mono",
+    "Menlo",
+    "Consolas",
+    "monospace"
+   ],
+   "$type": "fontFamily",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "\"Geist Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,monospace",
+     "name": "--font-family-mono"
+    }
+   }
+  },
   "sans": {
    "$value": [
     "Messina Sans",

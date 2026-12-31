@@ -193,7 +193,7 @@ comp('Article', 'Content', 760, """
 # Article
 The body of one long text beside its contents list: glossary terms and insight articles. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
 
-**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar on top of the text with one icon tile for each assistant, and "Share this article" above the contents (LinkedIn, X, email, copy link). Authors live in `src/data/authors.ts`.
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar on top of the text with one icon tile for each assistant, and "Share this article" above the contents (LinkedIn, X, email, copy link). The next step is then a light yellow box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
 
 **Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
 
@@ -214,7 +214,8 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `stats` two or three large numbers. `scale` good, needs work and poor.
 - `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
 - `prompt` a prompt or a text file with a Copy button; long lines wrap. `script` the same for code; long lines scroll sideways.
-- `file` a file as it is; two or more spaces start the next column.
+- `file` a file as it is, columns included.
+- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings yellow, language words semibold, punctuation gray.
 
 Tables become a rounded card with a darker header over Mist rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
 

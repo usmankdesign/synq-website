@@ -54,7 +54,7 @@ const ld = {
 </Fragment>
 
 <Article back={{ href: 'insights.html', label: 'Insights' }} name={t.name} lines={t.lines} lede={t.lede} intro={t.intro} author={usman} updated={t.updated} contents={contents} share={{ url: URL, title: t.headline }}
-  next={{ title: t.ask, text: 'Tell us where you are. You get a scope, a timeline and a fixed price within 48 hours.', link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
+  next={{ title: t.ask, text: t.offer, link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
 <Fragment set:html={text} />
 <Fragment slot="after">
 <section class="article-more" aria-labelledby="related">

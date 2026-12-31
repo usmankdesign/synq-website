@@ -2,6 +2,8 @@
    One Mist card with a title, the drawing and a note. Black, white, gray and light yellow only: yellow marks what the text is about.
    .prose--rich: the lists of an article, as hairline rows with a small mark or a number. */
 @layer components {
+/* The code font: Geist Mono (SIL Open Font License), 400 to 600, only the characters code needs (8 KB). It loads only where an article shows code. */
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400 600;src:url("../../src/assets/fonts/geist-mono-basic.woff2") format("woff2")}
 .figure{margin:0;padding:var(--space-16-24);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .figure :is(ul,ol,p){margin:0;padding:0;list-style:none}
 .figure li+li{margin-top:0}
@@ -45,13 +47,19 @@
 .figure-swap p{padding:var(--space-16)}
 .figure-swap p+p{background:var(--color-accent-faint);color:var(--color-text-primary)}
 .figure-swap span{display:block;margin-bottom:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
-.figure--file pre{margin:var(--space-16) 0 0;padding:var(--space-16);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);overflow-x:auto;tab-size:22;font-size:var(--text-caption-size);line-height:var(--line-height-1p5);color:var(--color-text-primary)}
-.figure--file pre:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
-.figure--file code{font-family:var(--font-family-sans)}
+.figure--file{padding:0;overflow:hidden;background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.figure--file .figure-title{display:flex;align-items:center;min-height:var(--size-56);box-sizing:border-box;margin:0;padding:var(--space-12) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-inverse-default);color:var(--color-text-inverse)}
+.figure--file .figure-title+*{margin-top:0}
+.figure--file pre{margin:0;padding:var(--space-24);overflow:auto;tab-size:2;font-size:var(--text-caption-size);line-height:var(--line-height-1p5);color:var(--color-text-inverse)}
+.figure--file pre:focus-visible{outline:var(--border-width-thick) solid var(--color-accent);outline-offset:calc(var(--border-width-thick)*-1)}
+.figure--file code{font-family:var(--font-family-mono);font-feature-settings:normal}
+.code-quiet{color:var(--color-text-inverse-secondary)}
+.code-string{color:var(--color-text-accent-on-dark)}
+.code-strong{font-weight:var(--font-weight-semibold)}
 .figure--copy{position:relative}
 .figure--copy .figure-title{padding-right:var(--space-96)}
-.figure--copy .figure-copy{position:absolute;top:var(--space-12);right:var(--space-12);margin:0}
-.figure--copy pre{max-height:var(--size-560);overflow:auto;tab-size:2}
+.figure--copy .figure-copy{position:absolute;top:var(--space-8);right:var(--space-12);margin:0}
+.figure--copy pre{max-height:var(--size-560)}
 .figure--wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .figure-table{border-radius:var(--radius-surface-sm);background:var(--color-surface-muted);overflow:hidden}
 .prose .figure-table :is(th,td){padding:var(--space-12) var(--space-16)}
@@ -68,8 +76,8 @@
 .prose--rich>ol{counter-reset:step}
 .prose--rich>ol>li{padding-left:var(--size-40);counter-increment:step}
 .prose--rich>ol>li::before{content:counter(step);position:absolute;left:0;top:var(--space-12);display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-badge);background:var(--color-accent-soft);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--line-height-1);color:var(--color-text-accent-strong)}
-.prose--rich code{padding:var(--space-2) var(--space-4);border-radius:var(--radius-4);background:var(--color-surface-muted);font-family:var(--font-family-sans);font-size:inherit;color:var(--color-text-primary)}
-.prose--rich :is(.figure,.figure-table) code{padding:0;background:none}
+.prose--rich code{padding:var(--space-2) var(--space-4);border-radius:var(--radius-4);background:var(--color-surface-muted);font-family:var(--font-family-mono);font-size:var(--text-body-size);color:var(--color-text-primary)}
+.prose--rich :is(.figure,.figure-table) code{padding:0;background:none;font-size:inherit;color:inherit}
 .prose .qa-list{margin-top:var(--space-24)}
 .prose .qa-question{margin-top:0}
 @media (max-width:620px){

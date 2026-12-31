@@ -10,7 +10,13 @@
 //   ```swap      Weak | Better   the same thing written twice
 //   ```prompt    # name, then a prompt, a file or a script exactly as it is, with a button that copies it (src/scripts/pages/article.ts)
 //   ```script    the same for code: long lines scroll sideways, where a prompt wraps
-//   ```file      # name, then the file as it is; two or more spaces inside a line start the next column
+//   ```file      # name, then the file as it is, columns included
+import { createCssVariablesTheme, createHighlighterCoreSync } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import bash from 'shiki/langs/bash.mjs';
+import js from 'shiki/langs/javascript.mjs';
+import json from 'shiki/langs/json.mjs';
+
 const check = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4 6.8 11 12 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const cross = '<span class="check-mark check-mark--raised" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m5 5 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const inline = (s: string) => s.trim()
@@ -39,11 +45,26 @@ const kinds: Record<string, Draw> = {
   swap: rows => `<ul class="figure-swap">${rows.map(r => { const [weak, better] = cells(r); return `<li><p><span>Weak</span>${weak}</p><p><span>Better</span>${better}</p></li>`; }).join('')}</ul>`,
 };
 
+// Code on black in color, drawn while the site is built: strings in yellow, words of the language in semibold, comments and punctuation in gray.
+const highlighter = createHighlighterCoreSync({ themes: [createCssVariablesTheme()], langs: [js, json, bash], engine: createJavaScriptRegexEngine() });
+const unescape = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const tokenClass = (t: string, color = '') => /comment|punctuation/.test(color) ? 'code-quiet' : /string|link/.test(color) ? 'code-string' : /keyword/.test(color) && /^\w/.test(t) ? 'code-strong' : '';
+function code(lines: string[], title: string): string {
+  const lang = lines[0] === '{' ? 'json' : /\.m?js\b/.test(title) ? 'javascript' : /^(node|npm) /.test(lines[0] ?? '') ? 'bash' : '';
+  if (!lang) return lines.map(l => /^#+ /.test(l) ? `<span class="code-strong">${l}</span>` : l).join('\n');
+  return highlighter.codeToTokensBase(unescape(lines.join('\n')), { lang, theme: 'css-variables' }).map(line => {
+    const parts: [string, string][] = [];
+    line.forEach(t => { const c = tokenClass(t.content.trim(), t.color), last = parts.at(-1); if (last && (last[0] === c || !t.content.trim())) last[1] += t.content; else parts.push([c, t.content]); });
+    return parts.map(([c, t]) => c ? `<span class="${c}">${escape(t)}</span>` : escape(t)).join('');
+  }).join('\n');
+}
+
 function figure(kind: string, body: string): string {
   const lines = body.replace(/\n$/, '').split('\n');
   const title = lines[0]?.startsWith('# ') ? inline(lines.shift()!.slice(2)) : '';
-  if (kind === 'file') return `<figure class="figure figure--file"><figcaption class="figure-title">${title}</figcaption><pre tabindex="0"><code>${lines.map(l => l.replace(/(\S) {2,}/g, '$1\t')).join('\n')}</code></pre></figure>`;
-  if (kind === 'prompt' || kind === 'script') return `<figure class="figure figure--file figure--copy${kind === 'prompt' ? ' figure--wrap' : ''}"><figcaption class="figure-title">${title}</figcaption><button type="button" class="button button--sm figure-copy" aria-label="Copy: ${title.replace(/<[^>]+>/g, '')}" hidden>Copy</button><pre tabindex="0"><code>${lines.join('\n')}</code></pre></figure>`;
+  if (kind === 'file') return `<figure class="figure figure--file"><figcaption class="figure-title">${title}</figcaption><pre tabindex="0"><code>${code(lines, title)}</code></pre></figure>`;
+  if (kind === 'prompt' || kind === 'script') return `<figure class="figure figure--file figure--copy${kind === 'prompt' ? ' figure--wrap' : ''}"><figcaption class="figure-title">${title}</figcaption><button type="button" class="button button--primary button--sm figure-copy" aria-label="Copy: ${title.replace(/<[^>]+>/g, '')}" hidden>Copy</button><pre tabindex="0"><code>${code(lines, title)}</code></pre></figure>`;
   const draw = kinds[kind];
   if (!draw) throw new Error(`Figure: there is no kind "${kind}"`);
   const options: Record<string, string> = {}, rows: string[] = [];

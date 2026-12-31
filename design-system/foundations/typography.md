@@ -4,6 +4,7 @@ One family, Messina Sans, at three weights: light (300), regular (400) and semib
 ## Family and weights
 | Token | Value |
 |---|---|
+| `--font-family-mono` | `"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace` |
 | `--font-family-sans` | `"Messina Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif` |
 | `--font-weight-light` | `300` |
 | `--font-weight-regular` | `400` |

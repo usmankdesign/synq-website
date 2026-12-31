@@ -25,6 +25,7 @@ sources:
   - { name: "Coditive: WordPress to Astro migration case study", url: "https://coditive.com/blog/wordpress-to-astro-migration-case-study/" }
   - { name: "eSEOspace: Rebuilding a website with Claude Code", url: "https://eseospace.com/blog/rebuild-website-with-claude-code/" }
 ask: "Planning a move?"
+offer: "Webflow, WordPress or code, we’ll show you what usually breaks and how to protect your rankings."
 published: "2026-12-31"
 updated: "2026-12-31"
 ---
@@ -211,10 +212,10 @@ The safest redirect is the one you don't need, so keep the old paths where you c
 
 ```file
 # _redirects on Cloudflare Pages or Netlify (example)
-/features/payroll  /payroll  301
-/blog/category/*  /blog  301
-/resources/:slug  /guides/:slug  301
-/about-us  /about  301
+/features/payroll      /payroll           301
+/blog/category/*       /blog              301
+/resources/:slug       /guides/:slug      301
+/about-us              /about             301
 ```
 
 On Cloudflare Pages, [write the 301](https://developers.cloudflare.com/pages/configuration/redirects/). Without a code the redirect is temporary (302). A file holds 2,000 fixed rules and 100 with a `*` or a placeholder.

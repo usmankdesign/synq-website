@@ -5,6 +5,7 @@
 // contents: the h2 headings of the text ({ slug, text }). intro: the direct answer, first paragraph of the text.
 import Avatar from './Avatar.astro';
 import Button from './Button.astro';
+import ClutchStars from './ClutchStars.astro';
 import Card from './Card.astro';
 import Icon from './Icon.astro';
 import PageTitle from './PageTitle.astro';
@@ -43,12 +44,16 @@ const places = [
 <div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time></li></ul></div>
 <p class="article-intro">{intro}</p>
 </header>
-<aside class="article-aside" aria-label="Contents and next step"><div class="article-aside-inner">
+<aside class="article-aside" aria-label="Contents and next step"><div class:list={['article-aside-inner', share && 'article-aside-inner--long']}>
 {share && <div class="article-share"><p class="article-contents-title" id="share-h">Share this article</p>
 <ul class="article-icons" aria-labelledby="share-h">{places.map(p => <li><a href={p.href} target={p.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" aria-label={`Share ${p.name === 'email' ? 'by' : 'on'} ${p.name}`}><Icon name={p.icon} /></a></li>)}<li><button type="button" id="copy-link" data-url={share.url} aria-label="Copy the link" hidden><Icon name="ui/link" /><Icon name="ui/check" /></button></li></ul></div>}
+{share && <div class="article-offer"><div class="article-offer-person"><Avatar initials={author.initials} photo={author.photo} /><p>{author.name}<span>{author.role}</span></p></div>
+<p class="article-offer-title">{next.title}</p><p class="article-offer-text">{next.text}</p>
+<p class="article-offer-rating"><ClutchStars /><span><b>5.0</b> on Clutch</span></p>
+<Button href="intro.html" variant="primary">Book a call</Button>{next.link && <Button href={next.link.href}>{next.link.label}</Button>}</div>}
 <nav aria-labelledby="contents-h"><h2 class="article-contents-title" id="contents-h">Table of contents</h2>
 <ul class="article-contents" id="contents">{contents.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
-<Card as="div" size="sm" class="article-next"><p class="article-next-title">{next.title}</p><p class="article-next-text">{next.text}</p><Button href="intro.html" variant="primary">Book a call</Button>{next.link && <p class="article-next-link"><TextLink href={next.link.href}>{next.link.label}</TextLink></p>}</Card>
+{!share && <Card as="div" size="sm" class="article-next"><p class="article-next-title">{next.title}</p><p class="article-next-text">{next.text}</p><Button href="intro.html" variant="primary">Book a call</Button>{next.link && <p class="article-next-link"><TextLink href={next.link.href}>{next.link.label}</TextLink></p>}</Card>}
 </div></aside>
 <div class="article-body">
 {share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name}><Icon name={a.icon} /></a></li>)}</ul></div>}
