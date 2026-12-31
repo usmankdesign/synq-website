@@ -774,7 +774,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--article-column-gap` | `var(--space-64-96)` |
 | `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
 | `--article-padding-top` | `var(--space-48-80)` |
-| `--article-width` | `calc((var(--measure-lg) + var(--measure-xl)*3)/4)` |
+| `--article-width` | `calc(var(--measure-xl)*1.03)` |
 
 ### Price
 

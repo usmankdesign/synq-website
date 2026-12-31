@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.49.5 · 2026-12-31
+- Glossary articles: the text column is 787px wide, about 77 characters (3% over `--measure-xl`, a width Usman chose by eye).
+
 ## 9.49.4 · 2026-12-31
 - Glossary articles: the text column is a little wider again, about 73 characters (741px).
 - GitHub checks: the test browser installs without the slow system package step.
