@@ -12,7 +12,8 @@ import Stack from '../../components/Stack.astro';
 import Cluster from '../../components/Cluster.astro';
 import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
-import TextLink from '../../components/TextLink.astro';
+import Icon from '../../components/Icon.astro';
+import IconTile from '../../components/IconTile.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import StatCards from '../../components/StatCards.astro';
@@ -70,19 +71,21 @@ const ld = {
 </Fragment>
 
 <PageHeader labelledby="person-h">
-<div class="person-hero"><div class="person-portrait"><img src="img/team-usman.webp" alt={data.hero.alt}></div>
+<div class="person-hero">
 <div class="person-intro"><Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="person-h" lines={data.hero.title} />
 <p class="page-header-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Book a call</Button><Button href="#work">See the work</Button></Cluster>
-<ul class="person-links" aria-label="Usman elsewhere">{data.hero.links.map(l => <li><TextLink href={l.href} target="_blank" rel="noopener me">{l.label}</TextLink></li>)}</ul></div></div>
+<ul class="person-links" aria-label="Usman elsewhere">{data.hero.links.map(l => <li><a class="icon-tile icon-tile--raised" href={l.href} target="_blank" rel="noopener me" aria-label={`Usman on ${l.label}`}><Icon name={l.icon} /></a></li>)}</ul></div>
+<div class="person-portrait"><img src="img/team-usman.webp" alt={data.hero.alt}>
+<ul class="person-notes">{data.hero.notes.map(n => <li><IconTile name={n.icon} solid /><p><b>{n.name}</b>{n.text}</p></li>)}</ul></div></div>
 </PageHeader>
 
 <Section as="div" space="flush-top"><TrustStrip label="Worked with teams at" /></Section>
 
 <Section space="continue" id="story" labelledby="story-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.story.eyebrow}</Eyebrow><h2 class="section-title" id="story-h">{data.story.title}</h2></Fragment>
+<AsideSplit columns="wide-aside">
+<Fragment slot="aside"><Eyebrow marker={false}>{data.story.eyebrow}</Eyebrow><h2 class="section-title" id="story-h">{data.story.title}<br /><span>{data.story.titleGrey}</span></h2></Fragment>
 <div class="person-story"><Stack gap="lg">{data.story.text.map(p => <p class="text-lead">{p}</p>)}</Stack></div>
 </AsideSplit>
 </Section>
