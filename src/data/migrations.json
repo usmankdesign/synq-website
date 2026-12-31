@@ -7,7 +7,13 @@
       "Switch platforms without",
       "starting over on Google."
     ],
-    "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in four to six weeks."
+    "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in four to six weeks.",
+    "marks": [
+      "framer",
+      "nextjs",
+      "sanity",
+      "astro"
+    ]
   },
   "planner": {
     "eyebrow": "Your route",
@@ -355,6 +361,100 @@
       "href": "intro.html",
       "label": "Ask us first"
     }
+  },
+  "choose": {
+    "eyebrow": "How we choose",
+    "title": "Six questions",
+    "titleGrey": "point to one platform.",
+    "lede": "Most sites land on a clear answer. A check marks the platforms we would look at first.",
+    "label": "How we choose your platform",
+    "head": "What matters most",
+    "options": [
+      {
+        "id": "framer",
+        "name": "Framer",
+        "marks": [
+          "framer"
+        ]
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "marks": [
+          "nextjs"
+        ]
+      },
+      {
+        "id": "sanity",
+        "name": "Next.js + Sanity",
+        "marks": [
+          "nextjs",
+          "sanity"
+        ]
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "marks": [
+          "astro"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "icon": "user",
+        "name": "Who edits it",
+        "text": "Marketing changes pages every week and should not need a developer.",
+        "fits": [
+          "framer"
+        ]
+      },
+      {
+        "icon": "gauge",
+        "name": "Speed",
+        "text": "Most visits land on articles and guides, so loading fast comes first.",
+        "fits": [
+          "astro"
+        ]
+      },
+      {
+        "icon": "plugs",
+        "name": "Integrations",
+        "text": "The site shares logins, live data or components with your product.",
+        "fits": [
+          "nextjs"
+        ]
+      },
+      {
+        "icon": "sitemap",
+        "name": "Scale",
+        "text": "Hundreds of structured pages, many editors, several sites or languages.",
+        "fits": [
+          "sanity"
+        ]
+      },
+      {
+        "icon": "chat",
+        "name": "AI search",
+        "text": "ChatGPT, Perplexity and Google's AI answers should read and cite you.",
+        "fits": [
+          "framer",
+          "nextjs",
+          "sanity",
+          "astro"
+        ]
+      },
+      {
+        "icon": "robot",
+        "name": "AI tools",
+        "text": "Claude or another agent builds and changes pages in code you own.",
+        "fits": [
+          "nextjs",
+          "sanity",
+          "astro"
+        ]
+      }
+    ]
   },
   "value": {
     "eyebrow": "What you get",
@@ -777,85 +877,41 @@
     "lede": "Whichever platforms you pick, the order stays the same. Design starts once every URL has a plan.",
     "items": [
       {
+        "icon": "list",
         "name": "Inventory every URL",
         "text": "We crawl the live site and sort every URL by template, before anyone opens a design file.",
         "note": "Search Console and analytics show which ones bring visitors and leads."
       },
       {
+        "icon": "path",
         "name": "Keep the URLs",
         "text": "Same path, same slug, same trailing slash. A URL only changes when its 301 redirect is ready.",
         "note": "Renaming pages just to tidy up is an easy way to lose rankings."
       },
       {
+        "icon": "transfer",
         "name": "Export everything",
         "text": "CMS collections, the HTML of every page, and every image and file the old platform hosts.",
         "note": "That copy is what we build from, and what we check the new site against."
       },
       {
+        "icon": "checks",
         "name": "Parity first, then improve",
         "text": "The first version matches the old one: same pages, same copy, same SEO. Improvements follow once you have signed it off.",
         "note": "One change at a time shows you what moved your traffic."
       },
       {
+        "icon": "magnifier",
         "name": "SEO parity on every page",
         "text": "Titles, descriptions, canonicals, share images and structured data, compared with the original page by page.",
         "note": "Pages that were kept out of search stay out of it, and out of the sitemap."
       },
       {
+        "icon": "rocket-launch",
         "name": "Launch and watch",
         "text": "Redirects go live with the site, Google gets the new sitemap, and we follow 404s, indexing and rankings.",
         "note": "<a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> a medium-sized site can take a few weeks to settle."
       }
-    ]
-  },
-  "take": {
-    "eyebrow": "Before you leave",
-    "title": "What each platform",
-    "titleGrey": "lets you take along.",
-    "lede": "An export is never the whole site. This is what each platform hands over, in its own words, checked in December 2026.",
-    "label": "What each platform lets you export",
-    "heads": [
-      "Platform",
-      "You can export",
-      "Stays behind",
-      "Source"
-    ],
-    "rows": [
-      [
-        "wordpress",
-        "WordPress",
-        "Posts, pages, custom post types, comments, custom fields, categories and tags as XML",
-        "Theme, plugins and their settings",
-        "<a class=\"link\" href=\"https://wordpress.org/documentation/article/tools-export-screen/\" target=\"_blank\" rel=\"noopener\">Export screen</a>"
-      ],
-      [
-        "webflow",
-        "Webflow",
-        "Collections as CSV. HTML, CSS and scripts on a paid Workspace plan",
-        "In the code: CMS content, form processing, site search, extra languages",
-        "<a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Code export</a>, <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961290794771-Import-export-Collection-content\" target=\"_blank\" rel=\"noopener\">Collections</a>"
-      ],
-      [
-        "framer",
-        "Framer",
-        "No HTML export",
-        "The site itself, which runs on Framer's hosting",
-        "<a class=\"link\" href=\"https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/\" target=\"_blank\" rel=\"noopener\">HTML export</a>"
-      ],
-      [
-        "wix",
-        "Wix",
-        "CMS collections as CSV",
-        "Blog posts, pages and design",
-        "<a class=\"link\" href=\"https://support.wix.com/en/article/exporting-your-content-from-a-collection\" target=\"_blank\" rel=\"noopener\">Collections</a>, <a class=\"link\" href=\"https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms\" target=\"_blank\" rel=\"noopener\">Blog posts</a>"
-      ],
-      [
-        "squarespace",
-        "Squarespace",
-        "Layout pages and one blog as XML",
-        "Product and portfolio pages, drafts, custom CSS",
-        "<a class=\"link\" href=\"https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site\" target=\"_blank\" rel=\"noopener\">Exporting your site</a>"
-      ]
     ]
   },
   "pricing": {

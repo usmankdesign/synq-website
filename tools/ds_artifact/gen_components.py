@@ -240,7 +240,7 @@ comp('RoutePlanner', 'Content', 860, """
 # Route planner
 Where a website is now and where it moves to, with the plan of that move under it. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
 **Behaviour** one bar with two native selects and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
 
@@ -266,7 +266,7 @@ Then, now and with us: three cards on a line that fills as time passes. Used for
 
 comp('StackCards', 'Content', 420, """
 # Stack cards
-The platforms we build on, as white cards in a row: the logo mark, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
+The platforms we build on, as white cards in a row: the logo in white on a black tile, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
 
 **Markup** `<StackCards items={[{ marks, name, suits, text, link }]} suits="Suits" price="From $4,500" />`. `marks` are the ids of `<PlatformLogo>`; a stack of two tools shows two.
 
@@ -277,27 +277,29 @@ The platforms we build on, as white cards in a row: the logo mark, the name, who
 
 comp('MethodCards', 'Content', 520, """
 # Method cards
-The steps of a method as numbered Mist cards: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
+The steps of a method as Mist cards with an icon and a number: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
 
-**Markup** `<MethodCards items={[{ name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
 
-**Accessibility** an ordered list, which announces the position; the visible number is hidden from screen readers.
+**Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
 
-comp('DataTable', 'Content', 460, """
-# Data table
-Facts side by side on a white section, such as what each platform lets you export.
+comp('ChoiceTable', 'Content', 640, """
+# Choice table
+A few questions down the side, the options across the top, and a check where an option is a first choice. Used for "How we choose" on `/migrations`.
 
-**Markup** `<DataTable label heads={['Platform', 'You can export']} rows={[['webflow', 'Webflow', 'Collections as CSV']]} />`. The first value of a row is a platform mark or empty, the second names the row. Cells may hold links (trusted HTML from `src/data`).
+**Markup** `<ChoiceTable label head="What matters most" options={[{ id, name, marks }]} rows={[{ icon, name, text, fits }]} />`. `marks` are platform ids for `<PlatformLogo>`, `fits` the ids of the options that get a check.
 
-**Look** a darker gray header over light gray rows with hairlines, like the decisions table (Usman, 2026-12-30). For Synq beside other options on black, use the compare table.
+**Look** the decisions table: a darker gray header over light gray rows with hairlines. White check marks on gray, a short line where an option is not the first choice. Synq beside other ways to work, on black, is the compare table.
 
-**Small screens** up to 760px every row is a block and each cell carries the name of its column.
+**Small screens** up to 760px every row is a block: the question, then only the options that fit, each with its name.
 
-**Accessibility** a real table with a name, column headers and row headers; the header stays in the page for screen readers on phones.
-""", grab(open(D + '/migrations.html').read(), r'<div class="data-table">.*?</table>\s*</div>'))
+**Accessibility** a real table with a name, column headers and row headers. Every cell says Yes or No; the header stays in the page for screen readers on phones.
+
+**Tokens** `--choice-table-question-width`.
+""", grab(open(D + '/migrations.html').read(), r'<div class="choice-table">.*?</table>\s*</div>'))
 
 comp('TermList', 'Content', 420, """
 # Term list
@@ -343,7 +345,7 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise, `inverse` for a black tile with a white logo. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
@@ -904,7 +906,7 @@ Plain-text label above a section heading with a small square marker.
 
 **Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
 
-**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text.
+**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text. `<Eyebrow marks={['framer', 'astro']}>` puts up to four platform logos before the text, white on small black squares.
 """, '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-24);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """

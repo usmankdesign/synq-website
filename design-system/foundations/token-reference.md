@@ -766,6 +766,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--shift-dot` | `var(--size-16)` |
 
+### Choice table
+
+| Token | Value |
+|---|---|
+| `--choice-table-question-width` | `44%` |
+
 ### Booking
 
 | Token | Value |
