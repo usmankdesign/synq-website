@@ -25,6 +25,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | The mobile pictures have no outcome note, stand in 24px corners, and the second message card leans by 2 degrees | Usman's references, 2026-12-31 | Mobile app design |
 | Navigation: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact, without the gray pill behind it and without the yellow dot | Usman, 2026-12-31 | All pages |
 | The eyebrow above a page title is a light gray pill | Usman, 2026-12-31 | All pages with an eyebrow in the hero |
+| Platform marks in their own colors | Usman, 2027-01-01 | "Your route" on `/migrations` |
 | The pictures in the homepage heading are links with a tag on hover | Usman, 2026-12-31, after awesomic.com | Homepage hero |
 | Two small lines beside every price: what it covers over how long it takes | Usman, 2026-12-31 | Pricing, Service pages |
 | Pricing switch 48px tall, 16 to 20px at the sides | Usman, 2026-12-31 | Pricing |

@@ -1,10 +1,11 @@
 ---
 // PlatformLogo: the mark of a website platform in the text color. id: a file in src/icons/platform. The name always stands beside it.
-// On an icon tile by default; inverse: white on a black tile; bare: the mark alone; wordmark: the platform's full logo (src/icons/platform/wordmark), with its name for screen readers.
+// On an icon tile by default; inverse: white on a black tile; color: in the platform's own colors (src/icons/platform/color), only in the route planner; bare: the mark alone; wordmark: the platform's full logo (src/icons/platform/wordmark), with its name for screen readers.
 // See design-system/components/route-planner.md.
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
-interface Props { id: string; size?: 'md' | 'sm'; raised?: boolean; inverse?: boolean; bare?: boolean; wordmark?: string; [data: `data-${string}`]: string }
-const { id, size = 'sm', raised = false, inverse = false, bare = false, wordmark, ...rest } = Astro.props;
+interface Props { id: string; size?: 'md' | 'sm'; raised?: boolean; inverse?: boolean; bare?: boolean; color?: boolean; wordmark?: string; [data: `data-${string}`]: string }
+const { id, size = 'sm', raised = false, inverse = false, bare = false, color = false, wordmark, ...rest } = Astro.props;
+const mark = `platform/${color ? 'color/' : ''}${id}`;
 ---
-{wordmark ? <><Icon name={`platform/wordmark/${id}`} /><span class="sr-only">{wordmark}</span></> : bare ? <Icon name={`platform/${id}`} /> : Object.keys(rest).length ? <span {...rest}><IconTile name={`platform/${id}`} size={size} raised={raised} inverse={inverse} /></span> : <IconTile name={`platform/${id}`} size={size} raised={raised} inverse={inverse} />}
+{wordmark ? <><Icon name={`platform/wordmark/${id}`} /><span class="sr-only">{wordmark}</span></> : bare ? <Icon name={mark} /> : Object.keys(rest).length ? <span {...rest}><IconTile name={mark} size={size} raised={raised} inverse={inverse} /></span> : <IconTile name={mark} size={size} raised={raised} inverse={inverse} />}
