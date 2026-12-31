@@ -832,7 +832,7 @@ comp('StatCards', 'Content', 330, """
 # Stat cards
 Up to three figures as raised cards on a black section: a pill with an icon, the number, and one short line about it. Used under the team on the homepage.
 
-**Markup** `<StatCards items={[{ label, icon, to, prefix?, suffix?, text }]} />` inside a black section. `icon` is a name in `src/icons/service`. `text` finishes the sentence the number starts and stays within two lines. Real figures only. On a white section use `<StatList>` or `<Card>`.
+**Markup** `<StatCards items={[{ label, icon, to, prefix?, suffix?, text }]} />` inside a black section. `icon` is a name in `src/icons/service`. `text` finishes the sentence the number starts and stays within two lines. Real figures only. `tone="light"` gives white cards for a Mist section. On a white section use `<StatList>` or `<Card>`.
 
 **Behaviour** numbers count up once when half of the cards is on screen (`src/scripts/lib/dom.ts`, any `[data-count-up]` with `[data-to]`, started by the page's script). With reduced motion or without scripts the final number is there from the start.
 

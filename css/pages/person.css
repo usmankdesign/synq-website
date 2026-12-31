@@ -1,16 +1,10 @@
-/* A person's page: one Mist panel with the name on the left and the portrait on the right (its gray backdrop melts into the panel by "darken"), two notes over the picture; then the articles with the glossary as the third card. Everything else is components. */
+/* A person's page: the name with the portrait on the right, the articles with the glossary as the third card. Everything else is components. */
 @layer pages {
-.person-hero{display:grid;grid-template-columns:var(--grid-split-6-5);overflow:hidden;border-radius:var(--card-radius);background:var(--color-surface-muted)}
-.person-intro{display:flex;flex-direction:column;align-items:flex-start;padding:var(--space-40-64)}
-.person-intro .eyebrow{background:var(--color-surface-raised)}
-.person-links{display:flex;gap:var(--space-8);margin:auto 0 0;padding:var(--space-48-80) 0 0;list-style:none}
+.person-hero{--page-header-lede-width:none;display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-48-80);align-items:center}
+.person-links{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:var(--space-24) 0 0;padding:0;list-style:none}
 .person-links a:hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-.person-portrait{position:relative;min-height:var(--size-640)}
-.person-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;mix-blend-mode:darken}
-.person-notes{position:absolute;inset:auto var(--space-24) var(--space-24) 0;display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8);margin:0;padding:0;list-style:none}
-.person-notes li{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);box-shadow:var(--elevation-overlay)}
-.person-notes p{margin:0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-secondary)}
-.person-notes b{display:block;font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
+.person-portrait{overflow:hidden;aspect-ratio:1;border-radius:var(--card-radius);background:var(--color-surface-muted)}
+.person-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .person-story p{margin:0;color:var(--color-text-secondary)}
 .person-story p:first-child{color:var(--color-text-primary)}
 .person-articles{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
@@ -20,7 +14,6 @@
 .person-glossary .button{margin-top:auto}
 .person-glossary .tag-list{margin-bottom:var(--space-32)}
 @media (max-width:1000px){.person-articles{grid-template-columns:var(--grid-cols-2)}.person-articles>li:last-child{grid-column:1/-1}}
-@media (max-width:1200px){.person-notes{grid-template-columns:var(--grid-cols-1)}}
-@media (max-width:760px){.person-hero{grid-template-columns:var(--grid-cols-1)}.person-intro{padding-bottom:0}.person-links{padding-top:var(--space-32)}.person-portrait{min-height:var(--size-480)}.person-notes{inset-inline:var(--space-16);bottom:var(--space-16)}}
+@media (max-width:760px){.person-hero{grid-template-columns:var(--grid-cols-1);gap:var(--space-32)}}
 @media (max-width:620px){.person-articles{grid-template-columns:var(--grid-cols-1)}}
 }

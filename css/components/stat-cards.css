@@ -1,12 +1,16 @@
 /* Stat cards: up to three figures as raised cards on a black section.
    <ul class="stat-cards"><li class="stat-card"><span class="tag tag--inverse"><svg>Label</span>
      <p class="stat-card-text"><b class="stat-card-value">150+</b> projects shipped since 2016.</p></li></ul>
-   The pill sits at the top and the figure at the bottom, so figures share a line when the texts differ in length. */
+   The pill sits at the top and the figure at the bottom, so figures share a line when the texts differ in length.
+   --light: white cards on a Mist section, with .tag--muted. */
 @layer components {
 .stat-cards{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
 .stat-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--stat-card-gap);padding:var(--card-padding);border-radius:var(--card-radius);background:var(--stat-card-bg);box-shadow:var(--ring-control-inverse)}
 .stat-card .tag svg{color:inherit}
 .stat-card-text{margin:0;max-width:var(--stat-card-text-width);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
 .stat-card-value{display:block;margin-bottom:var(--space-title-gap);font-size:var(--stat-card-value-size);font-weight:var(--text-heading-2-weight);line-height:var(--text-heading-2-line-height);letter-spacing:var(--text-heading-2-letter-spacing);font-variant-numeric:tabular-nums;color:var(--color-text-inverse)}
+.stat-cards--light .stat-card{background:var(--color-surface-raised);box-shadow:none}
+.stat-cards--light .stat-card-text{color:var(--color-text-secondary)}
+.stat-cards--light .stat-card-value{color:var(--color-text-primary)}
 @media (max-width:760px){.stat-cards{grid-template-columns:var(--grid-cols-1)}}
 }
