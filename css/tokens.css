@@ -447,6 +447,7 @@
   --effect-hatch:repeating-linear-gradient(-45deg,var(--color-ornament) 0 var(--size-2),transparent var(--size-2) var(--size-8));
   --effect-hatch-step:calc(var(--size-8)*1.4142);
   --effect-mask-edge-fade:linear-gradient(90deg,transparent,var(--color-mask-opaque) 8%,var(--color-mask-opaque) 92%,transparent);
+  --effect-mask-edge-fade-bottom:linear-gradient(var(--color-mask-opaque) 64%,transparent 98%);
   --effect-mask-edge-fade-sm:linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent);
   --effect-mask-edge-fade-y:linear-gradient(180deg,transparent,var(--color-mask-opaque) 12%,var(--color-mask-opaque) 88%,transparent);
   --effect-raised-dark:linear-gradient(180deg,var(--color-white-a4),var(--color-white-a1));

@@ -45,7 +45,7 @@ Every component has a spec (purpose, variants, markup, tokens, states, do and do
 
 ## Page compositions
 
-Some homepage sections are single, deliberate compositions: the hero with its inline image pills, the reel slideshow, the proof card, the case carousel, the comparison table, the design-to-code panel, the story accordion and the review carousel. They live in `css/pages/home.css` and use only tokens (including component tokens such as `--inline-media-*`, `--comparison-columns` and `--dots-columns`). One becomes a shared component when a second page needs it: add it to `css/components/`, give it tokens, a spec and a Claude design system card, then use it on both pages.
+Some homepage sections are single, deliberate compositions: the hero with its inline image pills (`<HeadingPicture>`: links that run through the cases in `src/data/hero-pictures.ts`, with a black tag on hover and focus; they hold still under a pointer and with reduced motion), the reel slideshow, the proof card, the case carousel, the comparison table, the design-to-code panel, the story accordion and the review carousel. They live in `css/pages/home.css` and use only tokens (including component tokens such as `--inline-media-*`, `--comparison-columns` and `--dots-columns`). One becomes a shared component when a second page needs it: add it to `css/components/`, give it tokens, a spec and a Claude design system card, then use it on both pages.
 
 Icons: `<Icon name="...">` renders one SVG from `src/icons/` exactly as drawn: `arrow-right`, `arrow-right-thin`, `check`, `check-small`, `close`, `minus`, `play`, `star`, `flag-pk`, `flag-us`, `social-linkedin`, `social-x`, `social-behance`, `social-instagram`.
 

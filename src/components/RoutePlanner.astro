@@ -1,38 +1,45 @@
 ---
-// RoutePlanner: choose the platform a website leaves and the one it moves to in one bar; the plan under it shows what comes along, what is built again and what to watch.
-// Beside the plan: help for who doesn't know where to go. Two selects and CSS :has(), no script: every plan is in the page for readers, search and AI.
-// A route with a page of its own links to it. See design-system/components/route-planner.md.
+// RoutePlanner: choose the platform a website is on; beside it every route from there, below it what moves along, and help for who doesn't know where to go.
+// Radio buttons and CSS :has(), no script: every route is in the page for readers, search and AI. A route with a page of its own opens it, the others open the booking page.
+// See design-system/components/route-planner.md.
 import type data from '../data/migrations.json';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
 import PlatformLogo from './PlatformLogo.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/route-planner.css';
 interface Props { planner: typeof data.planner }
 const { planner: p } = Astro.props;
-const first = p.routes[0]!;
-const sides = [{ key: 'from', label: p.from, items: p.sources, on: first.from }, { key: 'to', label: p.to, items: p.targets, on: first.to }] as const;
 const { help, other } = p;
+const x = help.example;
+const icons = ['transfer', 'wrench', 'eye']; // comes along, built again, watch for
+const target = (id: string) => p.targets.find(t => t.id === id)!;
+const href = (from: string, to: string) => p.routes.find(r => r.from === from && r.to === to)?.href ?? 'intro.html';
 ---
 <div class="route-planner">
-<div class="route-bar">
-{sides.map((s, i) => <>{i > 0 && <span class="route-arrow" aria-hidden="true"><Icon name="arrow-right" /></span>}<div class="route-field">{s.items.map(x => <PlatformLogo id={x.id} size="md" {...{ [`data-${s.key}`]: x.id }} />)}<label for={`route-${s.key}`}>{s.label}</label><select id={`route-${s.key}`} aria-describedby="route-note">{s.items.map(x => <option value={x.id} selected={x.id === s.on}>{x.name}</option>)}</select></div></>)}
-<p class="route-note" id="route-note">{p.note}</p>
-<Button href="#route-plan" variant="primary">{p.see}</Button>
+<div class="route-pick">
+<fieldset class="route-sources"><legend class="sr-only">{p.from}</legend>{p.sources.map((s, i) => <label class="route-source"><input type="radio" name="route-from" value={s.id} checked={i === 0}><PlatformLogo id={s.id} /><span>{s.name}</span><b>{s.routes.length}<span class="sr-only"> routes</span></b></label>)}</fieldset>
+<div class="route-panel">
+{p.sources.map(s => <div class="route-from" data-from={s.id} role="group" aria-label={`Routes from ${s.name}`}>
+<div class="route-head"><PlatformLogo id={s.id} size="md" inverse /><h3><span>{p.from}</span>{s.name}</h3></div>
+<ul>{s.routes.map(r => { const t = target(r.to); return <li><a class="route-card" href={href(s.id, r.to)}><PlatformLogo id={r.to} size="md" /><span class="route-card-text"><strong>{s.name} to {t.name}</strong><span>{r.text}</span></span><span class="tag tag--sm">{t.kind}</span><span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></li>; })}</ul>
+</div>)}
 </div>
-<div class="route-plan" id="route-plan" tabindex="-1" role="region" aria-label="Your migration plan" aria-live="polite">
-<h3 class="route-plan-head">{p.sources.map(x => <span data-from={x.id}><PlatformLogo id={x.id} size="md" />{x.name}</span>)}<i>to</i>{p.targets.map(x => <span data-to={x.id}><PlatformLogo id={x.id} size="md" />{x.name}</span>)}</h3>
-<p class="route-plan-same">{p.same} <TextLink href={p.sameLink.href}>{p.sameLink.label}</TextLink></p>
-<div class="route-plan-rows">
-{p.sources.map(x => <dl data-from={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
-{p.targets.map(x => <dl data-to={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
-</div>
-<div class="route-plan-links">{p.sources.map(x => <p data-from={x.id}>Source: <TextLink href={x.source[1]} target="_blank" rel="noopener">{x.source[0]}</TextLink></p>)}{p.routes.map(r => <p data-from={r.from}><span data-to={r.to}><TextLink href={r.href}>{r.label}</TextLink></span></p>)}</div>
-<div class="route-plan-foot"><p><strong>{p.price}</strong>{p.time}</p><Button href="intro.html" variant="primary">{p.cta}</Button></div>
 </div>
 <div class="route-help">
-<div class="route-help-example" role="img" aria-label={help.example.alt}><p class="route-help-bar"><strong>{help.example.title}</strong><span class="tag tag--sm">Example</span></p><p class="route-help-count"><strong>{help.example.count}</strong>{help.example.label}</p><p class="route-help-share">{help.example.rows.map(([n]) => <i style={`flex-grow:${n}`}></i>)}</p><ul>{help.example.rows.map(([n, name]) => <li><i></i>{name}<b>{n}</b></li>)}</ul></div>
-<div class="route-help-text"><p>{help.eyebrow}</p><h3>{help.title}</h3><p>{help.text}</p><p><TextLink href={help.link.href} inverse>{help.link.label}</TextLink></p></div>
+<div class="route-help-stage"><div class="route-plan" role="img" aria-label={x.alt}>
+<p class="route-plan-bar"><span>{x.title}</span><span class="tag tag--sm">Example</span></p>
+<div class="route-plan-site"><strong>{x.site}</strong><p><PlatformLogo id={x.from} />{p.sources.find(s => s.id === x.from)!.name}<Icon name="arrow-right" /><PlatformLogo id={x.to} />{target(x.to).name}</p><span>{x.text}</span></div>
+<p class="route-plan-count"><strong>{x.count}</strong>{x.label}</p>
+<p class="route-plan-share">{x.rows.map(([n]) => <i style={`flex-grow:${n}`}></i>)}</p>
+<ul>{x.rows.map(([n, name]) => <li><i></i>{name}<b>{n}</b></li>)}</ul>
+</div></div>
+<div class="route-help-text"><p class="route-help-label"><IconTile name={`service/${help.icon}`} size="sm" />{help.eyebrow}</p><h3>{help.title}</h3><p>{help.text}</p><p><TextLink href={help.link.href}>{help.link.label}</TextLink></p></div>
+</div>
+<div class="route-moves">
+{p.sources.map(s => <div class="route-from" data-from={s.id}><h3>{p.moves} {s.name}</h3><dl>{s.rows.map(([k, v], i) => <div><dt><IconTile name={`service/${icons[i]}`} size="sm" />{k}</dt><dd>{v}</dd></div>)}</dl><p>Source: <TextLink href={s.source[1]} target="_blank" rel="noopener">{s.source[0]}</TextLink></p></div>)}
+<div class="route-foot"><p><strong>{p.price}</strong>{p.time}</p><Button href="intro.html" variant="primary">{p.cta}</Button></div>
 </div>
 <p class="route-other">{other.text} <TextLink href={other.href}>{other.label}</TextLink></p>
 </div>

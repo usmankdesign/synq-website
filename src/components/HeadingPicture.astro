@@ -1,0 +1,9 @@
+---
+// HeadingPicture: a small picture inside the homepage heading that runs through a few cases. A link to the case it shows, with a black tag on hover and focus.
+// The tag's words are drawn by CSS from data attributes, so the heading itself stays "Design, build and growth, all in sync." Turned by src/scripts/lib/heading-pictures.ts.
+import type { HeadingPicture } from '../data/hero-pictures';
+interface Props { pictures: [HeadingPicture, ...HeadingPicture[]] }
+const { pictures } = Astro.props;
+const [first] = pictures;
+---
+<a class="hp" href={`projects/${first.case}.html`} aria-label={`${first.name} case study`}><span class="hp-frame">{pictures.map((p, i) => <img class:list={[i === 0 && 'is-on']} src={p.image} alt="" loading={i ? 'lazy' : undefined} data-case={p.case} data-name={p.name} data-line={p.line} style={p.position && `--hp-position:${p.position}`}>)}</span><span class="hp-tag" aria-hidden="true" data-name={first.name} data-line={first.line}></span></a>

@@ -238,15 +238,15 @@ One article on `/insights`: its cover, topic, title, summary, date and reading t
 
 comp('RoutePlanner', 'Content', 860, """
 # Route planner
-Where a website is now and where it moves to, with the plan of that move under it. Used on `/migrations`.
+Every route from the platform a website is on, with what moves along. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their routes, rows and sources in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
-**Behaviour** one bar with two native selects and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
+**Behaviour** a list of radio buttons and CSS `:has()`, no script. Every route is in the page, so readers, search and AI find them all; without `:has()` they all show. The panels lie on one another, so the section keeps its height. A route with a page of its own (`routes`) opens it, the others open the booking page.
 
-**Layout** the bar, then the plan with the black help card beside it, one below the other up to 900px, and a line for every other platform. The numbers in the help card carry an "Example" tag. A new platform needs its mark, its data and its line under "Only the chosen platforms" in the stylesheet.
+**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; on the right a card for every route with an arrow tile. Below: an example plan that fades out over "Not sure where to switch?", and what moves along. One column up to 900px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its two lines under "Only the chosen platform" in the stylesheet.
 
-**Accessibility** two labelled selects. The plan is a live region with a name, so a change is read out.
+**Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 """, grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
 
 comp('ShiftCards', 'Content', 560, """
@@ -906,7 +906,7 @@ Plain-text label above a section heading with a small square marker.
 
 **Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
 
-**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text. `<Eyebrow marks={['framer', 'astro']}>` puts up to four platform logos before the text, white on small black squares.
+**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text.
 """, '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-24);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """

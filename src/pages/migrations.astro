@@ -76,11 +76,12 @@ const ld = {
 </Fragment>
 
 <PageHeader variant="center" labelledby="mig-h">
-<Eyebrow marker={false} marks={data.hero.marks}>{data.hero.eyebrow}</Eyebrow>
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="mig-h" lines={data.hero.title} />
 <p class="page-header-lede migration-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Plan your migration</Button><Button href="#route">Find your route</Button></Cluster>
-<ul class="migration-platforms" aria-label="Platforms we move between">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
+<p class="migration-platforms-label text-caption text-secondary" id="platforms-h">{data.hero.platforms}</p>
+<ul class="migration-platforms" aria-labelledby="platforms-h">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
 </PageHeader>
 
 <Section id="why-teams-move" labelledby="why-h">

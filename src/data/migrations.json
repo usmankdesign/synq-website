@@ -8,29 +8,17 @@
       "starting over on Google."
     ],
     "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in four to six weeks.",
-    "marks": [
-      "framer",
-      "nextjs",
-      "sanity",
-      "astro"
-    ]
+    "platforms": "Platforms we migrate between"
   },
   "planner": {
     "eyebrow": "Your route",
-    "title": "Tell us where you are",
-    "titleGrey": "and where you want to be.",
-    "lede": "Pick both platforms. You see what comes along, what is built again and what to watch on the way.",
+    "title": "Pick where you are",
+    "titleGrey": "and see where you can go.",
+    "lede": "Choose the platform you are on today. You see every route we take from there, and what moves with you.",
     "from": "Moving from",
-    "to": "To",
-    "plan": "Your migration plan",
     "price": "From $4,500",
     "time": "Four to six weeks",
-    "cta": "Plan this move",
-    "same": "You are already there. Better pages or a clearer message may do more for you than a move.",
-    "sameLink": {
-      "href": "services/website-design.html",
-      "label": "See website design"
-    },
+    "cta": "Plan your migration",
     "routes": [
       {
         "from": "webflow",
@@ -60,6 +48,24 @@
         "source": [
           "WordPress on exports",
           "https://wordpress.org/documentation/article/tools-export-screen/"
+        ],
+        "routes": [
+          {
+            "to": "webflow",
+            "text": "Edit on the page, with no plugins to keep up to date."
+          },
+          {
+            "to": "framer",
+            "text": "A marketing site your designers can run themselves."
+          },
+          {
+            "to": "astro",
+            "text": "Light, quick pages, with your posts as files you own."
+          },
+          {
+            "to": "nextjs",
+            "text": "Your website and your product in one React codebase."
+          }
         ]
       },
       {
@@ -82,6 +88,20 @@
         "source": [
           "Webflow on code export",
           "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export"
+        ],
+        "routes": [
+          {
+            "to": "astro",
+            "text": "Your own code, ready for changes with an AI agent."
+          },
+          {
+            "to": "framer",
+            "text": "Stay visual, with design and motion on one canvas."
+          },
+          {
+            "to": "nextjs",
+            "text": "Bring the website into the codebase of your product."
+          }
         ]
       },
       {
@@ -104,6 +124,20 @@
         "source": [
           "Framer on HTML export",
           "https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/"
+        ],
+        "routes": [
+          {
+            "to": "webflow",
+            "text": "More structure for a site with a lot of content."
+          },
+          {
+            "to": "astro",
+            "text": "Your own code, which you can host where you like."
+          },
+          {
+            "to": "nextjs",
+            "text": "Join the website with your React product."
+          }
         ]
       },
       {
@@ -126,6 +160,24 @@
         "source": [
           "Wix on blog posts",
           "https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms"
+        ],
+        "routes": [
+          {
+            "to": "webflow",
+            "text": "Full control of the design, with a CMS that can grow."
+          },
+          {
+            "to": "framer",
+            "text": "A sharper design that is still easy to edit."
+          },
+          {
+            "to": "astro",
+            "text": "Quick pages in a repository that belongs to you."
+          },
+          {
+            "to": "nextjs",
+            "text": "Room for logins, data and a product of your own."
+          }
         ]
       },
       {
@@ -148,6 +200,24 @@
         "source": [
           "Squarespace on exports",
           "https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site"
+        ],
+        "routes": [
+          {
+            "to": "webflow",
+            "text": "Leave the template behind and keep a visual editor."
+          },
+          {
+            "to": "framer",
+            "text": "More freedom in layout and motion."
+          },
+          {
+            "to": "astro",
+            "text": "Quick pages in a repository that belongs to you."
+          },
+          {
+            "to": "nextjs",
+            "text": "A website that can grow into a product."
+          }
         ]
       }
     ],
@@ -155,57 +225,40 @@
       {
         "id": "webflow",
         "name": "Webflow",
-        "rows": [
-          [
-            "You get",
-            "A visual CMS where marketing edits pages and publishes without a developer."
-          ]
-        ]
+        "kind": "Visual CMS"
       },
       {
         "id": "framer",
         "name": "Framer",
-        "rows": [
-          [
-            "You get",
-            "A fast site with motion, which your designers change on a canvas and publish themselves."
-          ]
-        ]
+        "kind": "Visual editor"
       },
       {
         "id": "astro",
         "name": "Astro",
-        "rows": [
-          [
-            "You get",
-            "Quick, light pages in a repository you own, ready for changes with an AI agent."
-          ]
-        ]
+        "kind": "Code"
       },
       {
         "id": "nextjs",
         "name": "Next.js",
-        "rows": [
-          [
-            "You get",
-            "A site that shares its code and components with your React product."
-          ]
-        ]
+        "kind": "Code"
       }
     ],
-    "note": "What moves, what is rebuilt, the price and the time for this move.",
-    "see": "See my route",
     "help": {
+      "icon": "compass",
       "eyebrow": "Free 30-minute call",
       "title": "Not sure where to switch?",
-      "text": "Show us your site. We look at who edits it, what it has to do and what it costs to run, then tell you which platform fits. If staying put is the better choice, we say so.",
+      "text": "Send us a link to your site. We count its pages, look at who edits them and tell you which platform fits, even if that is the one you are on.",
       "link": {
         "href": "intro.html",
-        "label": "Ask us where to go"
+        "label": "Get your migration plan"
       },
       "example": {
         "title": "Migration plan",
-        "alt": "Example of a migration plan: 126 addresses found, of which 92 stay the same, 28 get a redirect and 6 are checked by hand.",
+        "alt": "Example of a migration plan from WordPress to Webflow: 126 addresses found, of which 92 stay the same, 28 get a redirect and 6 are checked by hand.",
+        "site": "your-startup.com",
+        "from": "wordpress",
+        "to": "webflow",
+        "text": "Every address of the old site, and what happens to it.",
         "count": "126",
         "label": "addresses found",
         "rows": [
@@ -228,7 +281,8 @@
       "text": "Moving from somewhere else, like HubSpot, Shopify, Drupal or a custom CMS? The method is the same.",
       "href": "contact.html",
       "label": "Tell us what you're on"
-    }
+    },
+    "moves": "What moves with you from"
   },
   "why": {
     "eyebrow": "Why teams move",

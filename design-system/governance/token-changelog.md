@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.56.0
+**Added, semantic:** `--effect-mask-edge-fade-bottom`: an example window that fades out at the bottom of its stage.
+
 ## 9.47.0
 **Added, component:** `--deck-slide-scrim` (black at 50%): the overlay between a photo and the white line of an example slide.
 

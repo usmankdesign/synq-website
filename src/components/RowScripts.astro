@@ -1,0 +1,10 @@
+---
+// The behaviour of TeamReel and ReviewStrip in one file. Both blocks render it; Astro adds it once a page, so the two together cost one request.
+---
+<script>
+import { $$ } from '../scripts/lib/dom';
+import { dragScroll } from '../scripts/lib/drag-scroll';
+import { reviewStrip } from '../scripts/lib/review-strip';
+$$('[data-drag-scroll]').forEach(dragScroll);
+$$('.review-strip').forEach(reviewStrip);
+</script>

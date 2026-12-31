@@ -4462,6 +4462,16 @@
     }
    }
   },
+  "mask-edge-fade-bottom": {
+   "$value": "linear-gradient(var(--color-mask-opaque) 64%,transparent 98%)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "linear-gradient(var(--color-mask-opaque) 64%,transparent 98%)",
+     "name": "--effect-mask-edge-fade-bottom"
+    }
+   }
+  },
   "mask-edge-fade-sm": {
    "$value": "linear-gradient(90deg,transparent,var(--color-mask-opaque) 4%,var(--color-mask-opaque) 96%,transparent)",
    "$extensions": {
