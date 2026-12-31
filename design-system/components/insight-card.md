@@ -1,9 +1,9 @@
 # Insight card
-One article on `/insights`: its cover, topic, date and reading time, title, summary and author.
+One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
 **Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a browser window with the finished page, and a black window with the steps in front of it, in black, white, gray and light yellow. `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
-**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px and adds three facts from the article (`facts` in its front matter) and a button. The cover is inset by `--card-media-inset`.
+**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px, centers the text on the picture and adds a button. The cover is inset by `--card-media-inset`.
 
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
 

@@ -9,12 +9,12 @@ import '../../../css/components/code-font.css';
 import '../../../css/components/insight-visual.css';
 interface Props { kind: string }
 const { kind } = Astro.props;
-interface Cover { alt: string; address: string; status: string; headline: string[]; text: string[]; button: string; ask: string; steps: [string, string][] }
+interface Cover { alt: string; address: string; status: string; name: string; menu: string[]; headline: string; text: string[]; buttons: [string, string]; ask: string; steps: [string, string][] }
 const covers: Record<string, Cover> = {
   migration: {
     alt: 'Example of a website migration with Claude Code: the finished page on a preview address, and the four steps that led to it, from the list of 250 addresses to a comparison with 0 problems.',
-    address: 'preview.yoursite.com', status: '250 of 250 pages match',
-    headline: ['Same website,', 'new code.'], text: ['Every page and', 'address came along.'], button: 'Get started',
+    address: 'preview.yoursite.com', status: 'Matches the old site', name: 'Yoursite', menu: ['Product', 'Pricing', 'Blog'],
+    headline: 'Plan, build and ship as one team.', text: ['One place for every', 'project and every file.'], buttons: ['Start free', 'Log in'],
     ask: 'Move yoursite.com to Astro', steps: [['List addresses', '250'], ['Import articles', '212'], ['Write redirects', '38'], ['Compare pages', '0 problems']] },
 };
 const x = covers[kind];
@@ -23,13 +23,19 @@ if (!x) throw new Error(`Insights: there is no cover "${kind}"`);
 <div class="visual visual--cover" role="img" aria-label={x.alt}>
 <div class="cover">
 <div class="cover-page">
-<p class="cover-bar"><span class="cover-dots"><i></i><i></i><i></i></span><span class="cover-address"><Icon name="ui/lock" />{x.address}</span></p>
-<div class="cover-body"><strong>{x.headline.map(l => <span>{l} </span>)}</strong><p class="visual-quiet">{x.text.map(l => <span>{l} </span>)}</p><b>{x.button}</b></div>
+<p class="cover-bar"><span class="cover-dots"><i></i><i></i><i></i></span><span class="cover-address"><Icon name="ui/lock" />{x.address}</span><span class="cover-status"><CheckMark />{x.status}</span></p>
+<p class="cover-menu"><strong><i></i>{x.name}</strong>{x.menu.map(m => <span>{m}</span>)}<b>{x.buttons[1]}</b></p>
+<div class="cover-hero">
+<div class="cover-body"><strong>{x.headline}</strong><p class="visual-quiet">{x.text.map(l => <span>{l} </span>)}</p><b>{x.buttons[0]}</b><p class="cover-features"><Icon name="ui/board" /><Icon name="ui/file" /><Icon name="ui/chat" /><Icon name="ui/reports" /></p></div>
+<div class="cover-product">
+<p><strong>Overview</strong><span>Week</span><span class="cover-on">Month</span></p>
+<svg viewBox="0 0 280 140" preserveAspectRatio="none"><path class="cover-grid" d="M0 28H280M0 64H280M0 100H280" vector-effect="non-scaling-stroke"/><path class="cover-area" d="M0 84C24 80 36 58 62 60S104 72 128 50S172 24 198 32S246 24 280 8V140H0Z"/><path class="cover-line" d="M0 84C24 80 36 58 62 60S104 72 128 50S172 24 198 32S246 24 280 8" vector-effect="non-scaling-stroke"/></svg>
+</div>
+</div>
 </div>
 <div class="cover-work">
 <p class="cover-ask"><Icon name="ai/claude" />{x.ask}</p>
 <ul>{x.steps.map(([name, result]) => <li><CheckMark />{name}<span>{result}</span></li>)}</ul>
 </div>
-<p class="visual-done"><CheckMark />{x.status}</p>
 </div>
 </div>
