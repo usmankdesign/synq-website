@@ -30,7 +30,7 @@
 .route-planner:not(:has(#to-webflow:checked)) [data-to=webflow],.route-planner:not(:has(#to-framer:checked)) [data-to=framer],.route-planner:not(:has(#to-astro:checked)) [data-to=astro],.route-planner:not(:has(#to-nextjs:checked)) [data-to=nextjs]{display:none}
 /* The same platform twice: a word of advice instead of a plan */
 .route-planner:not(:has(#from-webflow:checked):has(#to-webflow:checked)):not(:has(#from-framer:checked):has(#to-framer:checked)) .route-plan-same,
-.route-planner:is(:has(#from-webflow:checked):has(#to-webflow:checked),:has(#from-framer:checked):has(#to-framer:checked)) :is(.route-plan-rows,.route-plan-links){display:none}
+.route-planner:is(:has(#from-webflow:checked):has(#to-webflow:checked),:has(#from-framer:checked):has(#to-framer:checked)) :is(.route-plan-rows,.route-plan-links,.route-plan-foot){display:none}
 @media (max-width:900px){.route-planner{grid-template-columns:var(--grid-cols-1)}}
 @media (max-width:480px){.route-planner{--icon-tile-size:var(--icon-tile-size-sm);--icon-tile-icon-size:var(--icon-tile-icon-size-sm)}.route-options label>span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}.route-plan-rows div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}.route-options label>span{gap:var(--space-8)}}
 }
