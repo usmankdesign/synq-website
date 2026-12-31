@@ -59,9 +59,9 @@
 .figure--copy .figure-copy{position:absolute;top:var(--space-8);right:var(--space-12);margin:0}
 .figure--copy pre{max-height:var(--size-560)}
 .figure--wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.figure-table{border-radius:var(--radius-surface-sm);background:var(--color-surface-muted);overflow:hidden}
+.figure-table{border-radius:var(--radius-surface-sm);border:var(--border-width-thin) solid var(--color-border-default);background:var(--color-surface-raised);overflow:hidden}
 .prose .figure-table :is(th,td){padding:var(--space-12) var(--space-16)}
-.prose .figure-table th{background:var(--color-surface-muted-strong);border-bottom:0}
+.prose .figure-table th{background:none}
 .prose .figure-table tr:last-child td{border-bottom:0}
 .prose .figure-table :is(th,td){hyphens:manual}
 .figure-table td:first-child{color:var(--color-text-primary)}
