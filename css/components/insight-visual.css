@@ -1,5 +1,5 @@
 /* Insight visual: the cover of an article. A white window with the check of the move (total, one tick for five pages, a row for each kind of page) stands at the back, a black window with the steps in front of it.
-   The windows overlap on the grid, so nothing is placed by hand. On phones, and where the featured card is narrow, the black window covers the rows. */
+   The windows overlap on the grid, so nothing is placed by hand. .cover-map: the agencies' cities as pins on a dotted map. On phones, and where the featured card is narrow, the black window covers the rows. */
 @layer components {
 .visual--cover{padding:var(--space-24-40)}
 .cover{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:var(--size-240) auto;width:100%;max-width:var(--size-640);margin:0 auto}
@@ -37,11 +37,16 @@
 .cover-work li{display:flex;align-items:center;gap:var(--space-12)}
 .cover-work li span:last-child{margin-left:auto;white-space:nowrap;color:var(--color-text-inverse-secondary)}
 .cover-work li:last-child span:last-child{color:var(--color-text-accent-on-dark)}
+.cover-map{position:relative;width:100%;max-width:var(--size-560);margin:0 auto}
+.visual .cover-map svg{display:block;width:100%;height:auto;overflow:visible}
+.cover-map path{fill:none;stroke:var(--color-text-accent-strong);stroke-width:.4;stroke-linecap:round}
+.cover-map i{position:absolute;left:var(--pin-x);top:var(--pin-y);width:var(--size-24);height:var(--size-24);box-sizing:border-box;border:var(--space-4) solid var(--color-surface-raised);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--elevation-float);transform:translate(-50%,-50%)}
 @media (max-width:620px),(min-width:1001px) and (max-width:1200px){
   .visual--cover{padding:var(--space-24) var(--space-16)}
   .cover-page{grid-column:1/12}
   .cover-work{grid-column:2/13}
   .cover-page{margin-bottom:var(--space-24)}
+  .cover-map i{width:var(--size-16);height:var(--size-16);border-width:var(--border-width-thick)}
   .cover-ask,.cover-work li{gap:var(--space-8)}
   .visual .cover-ask{padding:var(--space-12)}
   .visual .cover-work ul{padding:var(--space-12) var(--space-12) var(--space-16)}

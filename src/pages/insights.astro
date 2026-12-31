@@ -1,10 +1,11 @@
 ---
-// Insights: the newest article wide, the others in a grid. The articles are files in src/data/insights/ (see src/data/insights.ts).
+// Insights: the newest article wide, the others in a grid (one other is wide too, so it doesn't stand alone in a row). The articles are files in src/data/insights/ (see src/data/insights.ts).
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
+import Stack from '../components/Stack.astro';
 import AutoGrid from '../components/AutoGrid.astro';
 import InsightCard from '../components/InsightCard.astro';
 import Cta from '../components/Cta.astro';
@@ -54,8 +55,10 @@ const ld = {
 </PageHeader>
 
 <Section space="flush-top">
+<Stack gap="xl">
 {first && <InsightCard article={first} featured />}
-{others.length > 0 && <AutoGrid>{others.map(a => <InsightCard article={a} />)}</AutoGrid>}
+{others.length > 1 ? <AutoGrid>{others.map(a => <InsightCard article={a} />)}</AutoGrid> : others.map(a => <InsightCard article={a} featured />)}
+</Stack>
 </Section>
 
 <Cta />

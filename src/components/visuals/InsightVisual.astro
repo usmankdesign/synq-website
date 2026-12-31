@@ -1,8 +1,10 @@
 ---
-// InsightVisual: the covers of the articles in /insights. kind: migration. An article names its kind in the front matter (`cover`).
+// InsightVisual: the covers of the articles in /insights. kinds: migration, agencies. An article names its kind in the front matter (`cover`).
 // A white window with the check of the move (pages that match, one tick for five pages, a row for each kind), and in front of it the black window where the work is done.
+// agencies: the United States in dots with a pin in each city of the article, and nothing else (Usman, 2026-12-31: simple and clean).
 // Black, white, gray and yellow only. The numbers belong together: the rows add up to the total, and the black window repeats them.
 // For a screen reader it is one picture: `alt`. See design-system/components/insight-card.md.
+import maps from '../../data/dot-maps.json';
 import CheckMark from '../CheckMark.astro';
 import Icon from '../Icon.astro';
 import '../../../css/components/visual.css';
@@ -18,11 +20,23 @@ const covers: Record<string, Cover> = {
     kinds: [['Articles', 212], ['Case studies', 16], ['Services', 9], ['Landing pages', 8], ['Company', 3], ['Legal', 2]],
     ask: 'Move yoursite.com to Astro', steps: [['List addresses', '250'], ['Import articles', '212'], ['Write redirects', '38'], ['Compare pages', '0 problems']] },
 };
-const x = covers[kind];
+// The dots are those of <LocationMap>. x and y: the city on that map in %, worked out with the projection of tools/dot_maps.mjs.
+const map = {
+  alt: 'Map of the United States in dots, with a pin in each of the five places where agencies from the article work: San Francisco, San Diego, Denver, Georgia and New York.',
+  dots: maps.us.rows.map((r, y) => [...r].map((c, x) => (c === '.' ? '' : `M${x} ${y}h0`)).join('')).join(''),
+  pins: [[2.5, 41.4], [9.3, 63.7], [34.8, 43.4], [80.4, 70.4], [90, 33.9]] as [number, number][],
+};
+const isMap = kind === 'agencies';
+const x = covers[isMap ? 'migration' : kind];
 if (!x) throw new Error(`Insights: there is no cover "${kind}"`);
 const ticks = x.kinds.flatMap(([, n], i) => Array.from({ length: Math.round(n / 5) }, () => i + 1));
 ---
-<div class="visual visual--cover" role="img" aria-label={x.alt}>
+{isMap ? <div class="visual visual--cover visual--map" role="img" aria-label={map.alt}>
+<div class="cover-map">
+<svg viewBox={`-.5 -.5 ${maps.us.rows[0]!.length} ${maps.us.rows.length}`}><path d={map.dots} /></svg>
+{map.pins.map(([x, y]) => <i style={`--pin-x:${x}%;--pin-y:${y}%`}></i>)}
+</div>
+</div> : <div class="visual visual--cover" role="img" aria-label={x.alt}>
 <div class="cover">
 <div class="cover-page">
 <p class="cover-bar"><span class="cover-logo"><Icon name="ui/globe" /></span><span>{x.place[0]}</span><i>/</i><strong>{x.place[1]}</strong><span class="cover-status">{x.status}</span></p>
@@ -37,4 +51,4 @@ const ticks = x.kinds.flatMap(([, n], i) => Array.from({ length: Math.round(n / 
 <ul>{x.steps.map(([name, result]) => <li><CheckMark />{name}<span>{result}</span></li>)}</ul>
 </div>
 </div>
-</div>
+</div>}
