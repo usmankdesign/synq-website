@@ -5,7 +5,7 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
  *   mobileNav   .mb toggles #mnav, closes on link click and Escape
  *   reveal      .rv, .cv and .code elements get .in once 15% is in view (8% above the fold edge)
  *   nav         #nav hover indicator; scroll spy when #nav has data-spy
- *   menus       .has-menu (Work, Services) opens its panel on hover or with .nav-menu-button
+ *   menus       .has-menu (Services, Work) opens its panel on hover or with .nav-menu-button
  *   ctaParallax #ctaimg drifts with scroll inside the CTA section
  *   accordion   .accordion items open and close from their .accordion-trigger
  *   services    .service-showcase: one open row (first by default), the stage follows it; #id links open their row

@@ -3,7 +3,7 @@ Sticky translucent header: logo, pill navigation with a sliding indicator, avail
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Work, Services, Testimonials, Pricing, Process, FAQ, Contact.
+**Navigation** always: Services, Work, Testimonials, Pricing, Process, FAQ, Contact.
 
 **Work menu** `<WorkMenu>`: the same panel under "Work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
