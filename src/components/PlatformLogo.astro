@@ -1,0 +1,10 @@
+---
+// PlatformLogo: the mark of a website platform in the text color. id: a file in src/icons/platform. The name always stands beside it.
+// On an icon tile by default; bare: the mark alone; wordmark: the platform's full logo (src/icons/platform/wordmark), with its name for screen readers.
+// See design-system/components/route-planner.md.
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+interface Props { id: string; size?: 'md' | 'sm'; raised?: boolean; bare?: boolean; wordmark?: string; [data: `data-${string}`]: string }
+const { id, size = 'sm', raised = false, bare = false, wordmark, ...rest } = Astro.props;
+---
+{wordmark ? <><Icon name={`platform/wordmark/${id}`} /><span class="sr-only">{wordmark}</span></> : bare ? <Icon name={`platform/${id}`} /> : Object.keys(rest).length ? <span {...rest}><IconTile name={`platform/${id}`} size={size} raised={raised} /></span> : <IconTile name={`platform/${id}`} size={size} raised={raised} />}

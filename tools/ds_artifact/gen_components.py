@@ -227,12 +227,77 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow. `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
-**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px, centers the text on the picture and adds a button. The cover is inset by `--card-media-inset`.
+**Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
+
+**Hover** the arrow tile turns black with a white arrow and the cover comes 4% closer; with reduced motion the cover stands still.
 
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
 """, '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><span class="tag tag--sm">Website and code</span><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p><div class="insight-card-meta">December 31, 2026<span class="reading-time">13 min read</span></div></div></article></div>')
+
+comp('RoutePlanner', 'Content', 860, """
+# Route planner
+Where a website is now and where it moves to, with the plan of that move under it. Used on `/migrations`.
+
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their rows, sources and routes in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+
+**Behaviour** one bar with two native selects and CSS `:has()`, no script. Every plan is in the page, so readers, search and AI find them all; without `:has()` they all show. The same platform on both sides gives advice instead of a plan. A route with a page of its own (`routes`) links to it.
+
+**Layout** the bar, then the plan with the black help card beside it, one below the other up to 900px, and a line for every other platform. The numbers in the help card carry an "Example" tag. A new platform needs its mark, its data and its line under "Only the chosen platforms" in the stylesheet.
+
+**Accessibility** two labelled selects. The plan is a live region with a name, so a change is read out.
+""", grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+
+comp('ShiftCards', 'Content', 560, """
+# Shift cards
+Then, now and with us: three cards on a line that fills as time passes. Used for "Why now" on `/migrations`.
+
+**Markup** `<ShiftCards cards={[{ when, title, text?, items?, points? }]} />`. `items` become check marks, `points` are pairs of a name and a text.
+
+**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined yellow, then full yellow.
+
+**Layout** three in a row, one below the other up to 1000px.
+
+**Accessibility** an ordered list; the dots and the line are decoration, the words Then, Now and With Synq carry the order.
+
+**Tokens** `--shift-dot`.
+""", grab(open(D + '/migrations.html').read(), r'<ol class="shift-cards">.*?</ol>'), bg='var(--color-black)')
+
+comp('StackCards', 'Content', 420, """
+# Stack cards
+The platforms we build on, as white cards in a row: the logo mark, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
+
+**Markup** `<StackCards items={[{ marks, name, suits, text, link }]} suits="Suits" price="From $4,500" />`. `marks` are the ids of `<PlatformLogo>`; a stack of two tools shows two.
+
+**Layout** four in a row, two up to 1200px, one up to 620px. The price and the link stand on one line along the bottom of all cards.
+
+**Accessibility** a list; the marks are hidden from screen readers because the heading names the platform. Every link names its platform.
+""", grab(open(D + '/migrations.html').read(), r'<ul class="stack-cards">.*?</ul>'))
+
+comp('MethodCards', 'Content', 520, """
+# Method cards
+The steps of a method as numbered Mist cards: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
+
+**Markup** `<MethodCards items={[{ name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+
+**Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
+
+**Accessibility** an ordered list, which announces the position; the visible number is hidden from screen readers.
+""", grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
+
+comp('DataTable', 'Content', 460, """
+# Data table
+Facts side by side on a white section, such as what each platform lets you export.
+
+**Markup** `<DataTable label heads={['Platform', 'You can export']} rows={[['webflow', 'Webflow', 'Collections as CSV']]} />`. The first value of a row is a platform mark or empty, the second names the row. Cells may hold links (trusted HTML from `src/data`).
+
+**Look** a darker gray header over light gray rows with hairlines, like the decisions table (Usman, 2026-12-30). For Synq beside other options on black, use the compare table.
+
+**Small screens** up to 760px every row is a block and each cell carries the name of its column.
+
+**Accessibility** a real table with a name, column headers and row headers; the header stays in the page for screen readers on phones.
+""", grab(open(D + '/migrations.html').read(), r'<div class="data-table">.*?</table>\s*</div>'))
 
 comp('TermList', 'Content', 420, """
 # Term list
@@ -313,9 +378,9 @@ A silent, looping clip over its still image, with a round pause button. Used for
 
 comp('Filter', 'Actions', 120, """
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page, the glossary and the insights page.
 
-**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
+**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. `joined` puts the choices of one setting (years, order) side by side in one box, without counts. `.filter-bar` holds topics at the left and `.filter-bar-settings` at the right; below 900px they stack. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
 **States** the chosen button is black with white text (`aria-pressed="true"`). The others are white on Mist.
 
@@ -611,6 +676,8 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
+**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
+
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
 **Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
@@ -677,7 +744,7 @@ comp('RowList', 'Content', 420, """
 # Row list
 Named points as hairline rows: the name on the left (heading 4), the text on the right, on the 12-column grid. `numbered` adds 01, 02... and renders an ordered list. Used for Working together on the About page.
 
-**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text.
+**Markup** `<RowList items={[{ name, text }]} numbered? html? />`. `html` allows inline links (`.link`) in the text. `stacked` puts the text under the name, for a narrow column beside a section head (`/migrations`).
 
 **Tokens** `--row-list-border`, `--row-list-padding-y`, `--row-list-name-*`, `--row-list-text-size`.
 """, grab(AB, r'<ol class="row-list row-list--numbered">.*?</ol>'))
@@ -799,7 +866,7 @@ Short points as hairline rows, usually inside a card. Used for "Where AI helps" 
 **Markup** `<LineList items={['Point', 'Point']} />`. On an inverse card the lines turn light by themselves.
 
 **Tokens** `--line-list-gap`, `--line-list-size`, `--line-list-border`, `--line-list-inverse-border`.
-""", '<div class="card card--lg" style="max-width:520px">' + grab(open(D + '/webflow-to-astro.html').read(), r'<ul class="line-list">.*?</ul>') + '</div>')
+""", '<div class="card card--lg" style="max-width:520px">' + grab(open(D + '/migrations/webflow-to-astro.html').read(), r'<ul class="line-list">.*?</ul>') + '</div>')
 
 comp('Card', 'Layout', 200, """
 # Card
@@ -877,7 +944,7 @@ Sticky translucent header: logo, navigation with a sliding indicator, availabili
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
+**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us, Testimonials opens the reviews page. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
 
 **Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 

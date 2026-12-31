@@ -1,0 +1,16 @@
+---
+// RedirectVisual: the redirect list of a move as a product window: how many addresses are kept, redirected and removed, and a few of them beside their new address.
+// The window and its parts come from ResultVisual and visual-window.css. The counts add up to the total in `alt`. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-window.css';
+import '../../../css/components/visual-redirects.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+---
+<ResultVisual example={x}>
+<ul class="redirect-counts">{x.counts.map(([n, name]: string[]) => <li><strong>{n}</strong><span class="visual-quiet">{name}</span></li>)}</ul>
+<p class="redirect-share" aria-hidden="true">{x.counts.map(([n]: string[]) => <i style={`flex-grow:${n}`}></i>)}</p>
+<ul class="redirect-rows">{x.rows.map(([from, to, state, on]: string[], i: number) => <li style={at(i)}><span>{from}</span><Icon name="arrow-right-thin" /><span class={to!.startsWith('/') ? undefined : 'visual-quiet'}>{to}</span><b class:list={['visual-pill', on]}>{state}</b></li>)}</ul>
+</ResultVisual>

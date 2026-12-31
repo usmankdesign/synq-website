@@ -1,0 +1,35 @@
+/* Shift cards: how it was, how it is now and how it is with us. Three cards under a line with a dot for each; the last one is wide and white.
+   On a black section. The first card is the quietest. One column up to 1000px, with the line on the left. */
+@layer components {
+.shift-cards{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap)}
+.shift-cards,.shift-cards ul{margin:0;padding:0;list-style:none}
+.shift-cards :is(h3,p,dl,dd){margin:0}
+.shift-cards>li{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.shift-cards>li:last-child{grid-column:span 2}
+.shift-when{position:relative;padding:var(--space-32) 0 var(--space-16);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
+.shift-when::before,.shift-when::after{content:"";position:absolute;left:0}
+/* The line reaches over the gap to the next card */
+.shift-when::before{top:calc(.5*var(--shift-dot) - .5*var(--border-width-thick));width:calc(100% + var(--space-card-gap));height:var(--border-width-thick);background:var(--color-border-inverse-default)}
+.shift-cards>li:last-child .shift-when::before{width:100%}
+.shift-when::after{top:0;box-sizing:border-box;width:var(--shift-dot);height:var(--shift-dot);border:var(--border-width-thick) solid var(--color-border-inverse-strong);border-radius:var(--radius-round);background:var(--color-surface-inverse)}
+.shift-cards>li:nth-child(n+2) .shift-when{color:var(--color-text-inverse)}
+.shift-cards>li:nth-child(n+2) .shift-when::before,.shift-cards>li:last-child .shift-when::after{background:var(--color-accent)}
+.shift-cards>li:nth-child(n+2) .shift-when::after{border-color:var(--color-accent)}
+.shift-card{display:flex;flex-direction:column;gap:var(--space-title-gap);padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary)}
+.shift-card h3{font-size:var(--text-heading-5-size);font-weight:var(--text-heading-5-weight);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-inverse)}
+.shift-cards .shift-items{display:grid;gap:var(--space-16);padding-top:var(--space-8)}
+.shift-items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12)}
+.shift-cards>li:last-child .shift-card{background:var(--color-surface-raised);box-shadow:none;color:var(--color-text-secondary)}
+.shift-cards>li:last-child :is(h3,dt){color:var(--color-text-primary)}
+.shift-card dl{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16) var(--space-24-32);margin-top:auto;padding-top:var(--space-8)}
+.shift-card dl div{padding-top:var(--space-16);border-top:var(--border-width-thin) solid var(--color-border-default)}
+.shift-card dt{margin-bottom:var(--space-title-gap);font-weight:var(--font-weight-semibold)}
+@media (max-width:1000px){
+.shift-cards{grid-template-columns:var(--grid-cols-1);gap:var(--space-24)}
+.shift-cards>li:last-child{grid-column:auto}
+.shift-when{padding-top:0;padding-left:calc(var(--shift-dot) + var(--space-12))}
+.shift-when::before{display:none}
+.shift-when::after{top:calc(.5lh - .5*var(--shift-dot))}
+}
+@media (max-width:480px){.shift-card dl{grid-template-columns:var(--grid-cols-1)}}
+}

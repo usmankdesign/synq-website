@@ -2,7 +2,7 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
-## 9.51.0
+## 9.53.0
 **Added, component:** `--consent-card-*` (8): the card that asks before Google Analytics starts.
 
 ## 9.47.0

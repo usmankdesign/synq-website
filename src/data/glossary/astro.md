@@ -7,7 +7,7 @@ lede: "Astro is built for websites people read: marketing sites, blogs and docs.
 definition: "Astro is an open source web framework for content-driven websites. It turns pages into plain HTML on the server or ahead of time and sends little or no JavaScript to the browser by default."
 category: website
 related: [static-site-generator, server-side-rendering, headless-cms, core-web-vitals, website-migration]
-service: { label: "Webflow to Astro migration", href: "/webflow-to-astro" }
+service: { label: "Webflow to Astro migration", href: "/migrations/webflow-to-astro" }
 sources:
   - { name: "Astro documentation: Why Astro?", url: "https://docs.astro.build/en/concepts/why-astro/" }
   - { name: "Astro documentation: Islands architecture", url: "https://docs.astro.build/en/concepts/islands/" }
@@ -103,7 +103,7 @@ The signs are good. Cloudflare hired the team behind Astro in January 2026, and 
 
 ## How does Synq handle Astro?
 
-Synq designs and builds marketing sites in Astro and hosts them on Cloudflare or Vercel in your account. Our own site runs on it. If your current site is in Webflow, the [Webflow to Astro page](/webflow-to-astro) covers what a move involves and when to stay. If your team needs visual editing, we will tell you to keep it.
+Synq designs and builds marketing sites in Astro and hosts them on Cloudflare or Vercel in your account. Our own site runs on it. If your current site is in Webflow, the [Webflow to Astro page](/migrations/webflow-to-astro) covers what a move involves and when to stay. If your team needs visual editing, we will tell you to keep it.
 
 ## Common questions about Astro
 

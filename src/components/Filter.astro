@@ -1,7 +1,7 @@
 ---
-// Filter: toggle buttons with counts above a list. The page's script reads data-f. See design-system/components/filter.md.
+// Filter: toggle buttons with counts above a list. The page's script reads data-f. joined: the choices of one setting in one box (years, order), without counts. See design-system/components/filter.md.
 import '../../css/components/filter.css';
-interface Props { label: string; options: { id: string; label: string; count: number }[]; class?: string }
-const { label, options, class: extra } = Astro.props;
+interface Props { label: string; options: { id: string; label: string; count?: number }[]; joined?: boolean; class?: string }
+const { label, options, joined = false, class: extra } = Astro.props;
 ---
-<div class={['filter', extra].filter(Boolean).join(' ')} role="group" aria-label={label}>{options.map(f => <button type="button" data-f={f.id} aria-pressed={String(f.id === 'all')}>{f.label}<span>{f.count}</span></button>)}</div>
+<div class={['filter', joined && 'filter--joined', extra].filter(Boolean).join(' ')} role="group" aria-label={label}>{options.map((f, i) => <button type="button" data-f={f.id} aria-pressed={String(i === 0)}>{f.label}{f.count !== undefined && <span>{f.count}</span>}</button>)}</div>

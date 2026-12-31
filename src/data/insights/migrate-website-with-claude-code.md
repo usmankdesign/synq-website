@@ -9,7 +9,7 @@ summary: "Eight steps with the prompts, a CLAUDE.md file and a tested script tha
 category: "Website and code"
 cover: migration
 related: [website-migration, 301-redirect, astro, static-site-generator, headless-cms, answer-engine-optimization]
-service: { label: "Webflow to Astro migration", href: "/webflow-to-astro" }
+service: { label: "Website migrations", href: "/migrations" }
 sources:
   - { name: "Google Search Central: Move a site with URL changes", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
   - { name: "Google Search Central: Change your hosting", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes" }
@@ -79,7 +79,7 @@ The tool itself is a small part of the bill. Claude Code is included in the [pai
 # Want to know the price before you start?
 Book a 30-minute call. We look at your pages, content and addresses, and you get a scope, a timeline and a fixed price within 48 hours.
 > Get a fixed price | /intro
-> See how we move a website | /webflow-to-astro
+> See how we move a website | /migrations
 ```
 
 ## What do you need before you start?
@@ -344,7 +344,7 @@ There is a fixed date, such as a launch or a fundraise
 
 And sometimes the answer is to stay. If your team publishes every day in Webflow or Framer and the site is fast enough, a move costs weeks and gains little.
 
-Synq moves marketing websites for AI and tech startups, with the address list, the redirects and the page comparison as part of the work. This website is built the same way: Astro pages in Git, rules in a CLAUDE.md file, and automated checks that must pass before a change goes live. The page on [moving from Webflow to Astro](/webflow-to-astro) shows the price, the timeline and when we advise against it.
+Synq moves marketing websites for AI and tech startups, with the address list, the redirects and the page comparison as part of the work. This website is built the same way: Astro pages in Git, rules in a CLAUDE.md file, and automated checks that must pass before a change goes live. The page on [moving from Webflow to Astro](/migrations/webflow-to-astro) shows the price, the timeline and when we advise against it.
 
 ```offer
 # Rather hand the move over?

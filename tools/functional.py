@@ -26,7 +26,9 @@ def run(site):
             pg.keyboard.press('Escape');R[name+':mnav.esc']=pg.evaluate("document.getElementById('mnav').hidden");c.close()
         c,pg=page('index')
         pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('stories').scrollIntoView()");pg.wait_for_timeout(600)
-        R['index:spy']=pg.evaluate("[...document.querySelectorAll('#nav a.on,#nav a.is-active')].map(a=>a.dataset.s).join()")
+        # the menu marks the section on screen exactly when it links to that section; an item that opens its own page stays unmarked (Testimonials since 9.50.1)
+        R['index:spy']=pg.evaluate("(a=>[...document.querySelectorAll('#nav a.on,#nav a.is-active')].map(x=>x.dataset.s).join()===(a.getAttribute('href').startsWith('#')?'stories':''))(document.querySelector('#nav a[data-s=stories]'))")
+        R['index:testimonials']=pg.evaluate("/^(#stories|(\\.?\\/)?reviews(\\.html)?)$/.test(document.querySelector('#nav a[data-s=stories]').getAttribute('href'))")
         pg.click(':is(.qa,.accordion)>button >> nth=0');R['index:faq.open']=pg.evaluate("(e=>e.classList.contains('open')||e.classList.contains('is-open'))(document.querySelector('.qa,.accordion'))")
         c.close()
         # a #svc-* deep link opens its service row (older builds also did this from footer links with data-svc)
@@ -60,6 +62,12 @@ def run(site):
             # every copy button takes exactly the text of its own block
             c,pg=page('insights/migrate-website-with-claude-code');pg.evaluate("navigator.clipboard.writeText=async t=>{window.taken=t}")
             R['insights:copy']=pg.evaluate("async()=>{for(const b of document.querySelectorAll('.figure-copy')){if(b.hidden)return false;b.click();await new Promise(r=>setTimeout(r));if(taken!==b.parentElement.querySelector('pre').textContent||b.textContent!=='Copied')return false}document.getElementById('copy-link').click();await new Promise(r=>setTimeout(r));return taken===document.querySelector('link[rel=canonical]').href}");c.close()
+            c,pg=page('insights')
+            # a topic shows as many cards as its button counts, and "Oldest" turns the order round; a build without the filters passes
+            R['insights:filter']=pg.evaluate("""()=>{const t=document.querySelectorAll('.insight-topics button')[1];if(!t)return true;
+              const shown=()=>[...document.querySelectorAll('.insight-grid>li:not([hidden]) h2')].map(h=>h.textContent),first=shown();
+              t.click();const one=shown().length===+t.querySelector('span').textContent;document.querySelector('.insight-topics button').click();
+              document.querySelectorAll('.insight-order button')[1].click();return one&&shown().join()===first.reverse().join()}""");c.close()
         c,pg=page('contact');pg.click('#next');R['contact:validate']=pg.evaluate("document.querySelectorAll('.fd.bad,.field.is-invalid').length")
         pg.fill('#f-name','A B');pg.fill('#f-email','a@b.co');pg.click('#next');pg.wait_for_timeout(300)
         R['contact:step2']=pg.evaluate("document.getElementById('fm').dataset.step")

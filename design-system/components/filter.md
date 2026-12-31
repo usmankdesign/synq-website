@@ -1,7 +1,7 @@
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page, the glossary and the insights page.
 
-**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
+**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. `joined` puts the choices of one setting (years, order) side by side in one box, without counts. `.filter-bar` holds topics at the left and `.filter-bar-settings` at the right; below 900px they stack. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
 **States** the chosen button is black with white text (`aria-pressed="true"`). The others are white on Mist.
 

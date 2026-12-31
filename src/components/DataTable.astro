@@ -1,0 +1,12 @@
+---
+// DataTable: facts side by side on a white section: a darker gray header over light gray rows, like the decisions table. See design-system/components/data-table.md.
+// rows: [platform mark or '', name, ...cells]; the name and the cells may hold links (trusted HTML from src/data). On phones each row becomes a block with its labels.
+import PlatformLogo from './PlatformLogo.astro';
+import '../../css/components/data-table.css';
+interface Props { label: string; heads: string[]; rows: string[][] }
+const { label, heads, rows } = Astro.props;
+---
+<div class="data-table"><table aria-label={label}>
+<thead><tr>{heads.map(h => <th scope="col">{h}</th>)}</tr></thead>
+<tbody>{rows.map(([logo, name, ...cells]) => <tr><th scope="row"><div>{logo && <PlatformLogo id={logo} raised />}<span set:html={name} /></div></th>{cells.map((c, i) => <td data-label={heads[i + 1]} set:html={c} />)}</tr>)}</tbody>
+</table></div>

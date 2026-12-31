@@ -1,12 +1,12 @@
 // The main navigation, shared by the header and the mobile menu. An item with a page opens that page from everywhere,
-// the homepage included; the others are homepage sections.
+// the homepage included; one without a page is a homepage section.
 export const nav: { id: string; label: string; page?: string }[] = [
   { id: 'services', label: 'Services', page: 'services.html' },
   { id: 'pricing', label: 'Pricing', page: 'pricing.html' },
   { id: 'work', label: 'Our work', page: 'projects.html' },
   { id: 'about', label: 'Company', page: 'about.html' },
   { id: 'how', label: 'Process', page: 'process.html' },
-  { id: 'stories', label: 'Testimonials' },
+  { id: 'stories', label: 'Testimonials', page: 'reviews.html' },
   { id: 'faq', label: 'FAQs', page: 'faq.html' },
   { id: 'contact', label: 'Contact', page: 'contact.html' },
 ];
@@ -16,7 +16,7 @@ export const navHref = (item: { id: string; page?: string }, home: boolean) => i
 import data from './services.json';
 export const serviceGroups = data.practices.map(p => ({ id: p.id, name: p.name, items: p.services.map(s => {
   const page = 'more' in s ? s.more?.href : undefined;
-  return { id: s.id, name: s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: `service/${s.icon}`, href: page?.startsWith('services/') ? page : `services.html#${s.id}` };
+  return { id: s.id, name: s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: `service/${s.icon}`, href: page && /^(services\/|migrations\.html)/.test(page) ? page : `services.html#${s.id}` };
 }) }));
 
 // The row of links under the services

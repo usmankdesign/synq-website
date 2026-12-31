@@ -6170,6 +6170,19 @@
    }
   }
  },
+ "shift": {
+  "dot": {
+   "$value": "{size.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-16)",
+     "name": "--shift-dot"
+    }
+   }
+  }
+ },
  "booking": {
   "inset": {
    "$value": "{size.40}",
@@ -6189,6 +6202,19 @@
      "layer": "component",
      "css": "calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))",
      "name": "--booking-width"
+    }
+   }
+  }
+ },
+ "insight": {
+  "card-lines": {
+   "$value": 2,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "2",
+     "name": "--insight-card-lines"
     }
    }
   }

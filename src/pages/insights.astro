@@ -1,17 +1,23 @@
 ---
-// Insights: the newest article wide, the others in a grid. The articles are files in src/data/insights/ (see src/data/insights.ts).
+// Insights: the newest article wide, then the filters (topic, year, order) and every article as a card (Usman, 2026-12-31). The articles are files in src/data/insights/ (see src/data/insights.ts).
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
-import AutoGrid from '../components/AutoGrid.astro';
+import Stack from '../components/Stack.astro';
+import Filter from '../components/Filter.astro';
 import InsightCard from '../components/InsightCard.astro';
 import Cta from '../components/Cta.astro';
 import { insights } from '../data/insights';
+import '../../css/pages/insights.css';
 
 const URL = 'https://synq.design/insights';
-const [first, ...others] = insights;
+const [first] = insights;
+const year = (a: { published: string }) => a.published.slice(0, 4);
+const id = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const topics = [...new Set(insights.map(a => a.category))].sort().map(label => ({ id: id(label), label, count: insights.filter(a => a.category === label).length }));
+const years = [...new Set(insights.map(year))].map(y => ({ id: y, label: y }));
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -54,9 +60,23 @@ const ld = {
 </PageHeader>
 
 <Section space="flush-top">
+<Stack gap="xl">
 {first && <InsightCard article={first} featured />}
-{others.length > 0 && <AutoGrid>{others.map(a => <InsightCard article={a} />)}</AutoGrid>}
+<div class="insight-list">
+<div class="filter-bar insight-filters">
+<Filter label="Filter articles by topic" options={[{ id: 'all', label: 'All' }, ...topics]} class="insight-topics" />
+<div class="filter-bar-settings">
+<Filter label="Filter articles by year" options={[{ id: 'all', label: 'All years' }, ...years]} joined class="insight-years" />
+<Filter label="Order of the articles" options={[{ id: 'newest', label: 'Newest' }, { id: 'oldest', label: 'Oldest' }]} joined class="insight-order" />
+</div>
+</div>
+<ul class="insight-grid">{insights.map(a => <li data-topic={id(a.category)} data-year={year(a)}><InsightCard article={a} /></li>)}</ul>
+<p class="insight-empty" id="insight-empty" hidden>No article on this topic in this year yet.</p>
+<p class="sr-only" id="insight-count" aria-live="polite"></p>
+</div>
+</Stack>
 </Section>
 
 <Cta />
+<script>import '../scripts/pages/insights.ts';</script>
 </Page>

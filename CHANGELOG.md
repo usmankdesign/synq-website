@@ -2,12 +2,31 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
-## 9.51.0 · 2026-12-31
+## 9.53.0 · 2026-12-31
 - Google Analytics on synq.design (`src/scripts/lib/analytics.ts`), without advertising features. In the EU, UK, Switzerland, Brazil, Canada, Turkey and South Korea it loads only after a yes; elsewhere it starts by itself. Global Privacy Control counts as a no. Previews, tests and the artifact are never counted. How it works: `docs/analytics.md`.
 - New component: consent card (`<ConsentCard>`), shown only where a yes is needed.
 - Events: `generate_lead` (finished project form), `book_call` (booked call), `start_inquiry` (step 1 done), `email_click`.
 - The script budget goes from 10 to 14 KB a page (home is at 13.2): 1.5 KB for consent and Analytics, and the longer security policy, counted with every file.
 - Privacy policy describes it, with a button to change the choice. The security policy allows Google's documented Analytics addresses.
+
+## 9.52.0 · 2026-12-31
+- New page `/migrations`, in the order Usman asked for: hero with the platforms' own logos, the route planner with "Not sure where to switch?", why teams move, why now, which stack, what you get (six pictures), how it works, how we migrate websites in six steps, what each platform exports with its sources, prices and ten questions.
+- The Webflow to Astro page moved to `/migrations/webflow-to-astro`; the old address redirects with a 301. "Website migrations" in the menu and the footer opens the new page.
+- New components `<RoutePlanner>`, `<ShiftCards>`, `<StackCards>`, `<MethodCards>`, `<DataTable>`, `<PlatformLogo>` (mark or full logo) and the pictures `MigrationVisual` and `RedirectVisual`; `<RowList stacked>` for a narrow column. New token `--shift-dot`.
+- Insights: the covers and share pictures are black; on hover the arrow tile of a card turns black and the cover comes a little closer.
+
+## 9.50.3 · 2026-12-31
+- `/insights`: the newest article stays wide on top; under it a row of filters (topic with counts, year, newest or oldest) and every article as a white card, three in a row (Usman, from two screenshots).
+- `<InsightCard>` has a list form with topic and date in one row, an arrow tile beside the title (asked for by Usman) and two lines of summary. New token `--insight-card-lines`.
+- `<Filter joined>`: the choices of one setting in one box, and `.filter-bar` for a row of filters.
+
+## 9.50.2 · 2026-12-31
+- Second article, `/insights/best-web-design-agencies-for-startups-usa`: ten agencies in order of their published starting price, Synq included and disclosed, each number linked to its source, with a score sheet and a brief to copy.
+- `/insights`: with two articles both cards are wide, with an even gap; from three on, the older ones stand in a grid.
+- New cover `agencies`: the United States in dots, with a pin in each city of the article.
+
+## 9.50.1 · 2026-12-31
+- "Testimonials" in the menu opens the reviews page (`/reviews`) instead of the homepage section.
 
 ## 9.50.0 · 2026-12-31
 Insights, with a first article.

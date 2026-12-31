@@ -1,0 +1,36 @@
+---
+// MigrationVisual: the pictures of the migrations page. kind: redirects | parity | transfer | speed | change | watch.
+// One kind for each result; the window around it, its spacing and its parts come from ResultVisual. See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import Tile from './Tile.astro';
+import RedirectVisual from './RedirectVisual.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-window.css';
+import '../../../css/components/visual-migration.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+---
+{x.kind === 'redirects' ? <RedirectVisual example={x} /> : <ResultVisual example={x}>
+{x.kind === 'parity' && <>
+<p class="move-page"><Icon name="ui/file" /><span>{x.page}</span><b class="visual-pill is-on">Ready</b></p>
+<div class="move-compare"><p><span></span>{x.heads.map((h: string) => <span>{h}</span>)}<span></span></p>{x.rows.map(([name, a, b]: string[], i: number) => <p style={at(1 + i)}><span>{name}</span><span class="visual-quiet">{a}</span><span>{b}</span><CheckMark /></p>)}</div>
+</>}
+{x.kind === 'transfer' && <ul class="move-transfer">{x.rows.map(([icon, name, n, all, tone]: string[], i: number) => <li class={`is-${tone}`} style={at(i * 2)}><Tile icon={icon!} tone={tone} /><div><p><strong>{name}</strong><span class="visual-quiet">{n} of {all}</span>{n === all && <CheckMark />}</p><p class="move-bar"><i style={`width:${Math.round(100 * Number(n) / Number(all))}%`}></i></p></div></li>)}</ul>}
+{x.kind === 'speed' && <>
+<p class="move-legend"><span>{x.labels[0]}</span><span>{x.labels[1]}</span></p>
+<ul class="move-speed">{x.rows.map(([name, a, b, share]: [string, string, string, number], i: number) => <li style={at(i * 2)}><p><strong>{name}</strong></p><p class="move-measure"><i></i><span class="visual-quiet">{a}</span></p><p class="move-measure"><i style={`width:${share}%`}></i><strong>{b}</strong></p></li>)}</ul>
+</>}
+{x.kind === 'change' && <>
+<p class="move-ask" style={at(0)}>{x.ask}</p>
+<div class="move-diff" style={at(3)}><p><Icon name="ui/file" /><span>{x.file[0]}</span><b class="visual-quiet">{x.file[1]}</b></p><p><b>-</b><s>{x.from}</s></p><p><b>+</b>{x.to}</p></div>
+<p class="move-checks" style={at(6)}>{x.checks.map((t: string) => <span><CheckMark />{t}</span>)}</p>
+<p class="visual-buttons" style={at(8)}><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></p>
+</>}
+{x.kind === 'watch' && <>
+<div class="move-count"><p><strong>{x.number[0]}</strong>{x.number[1]}</p><p class="visual-quiet">{x.label}</p></div>
+<div class="move-chart"><svg viewBox="0 0 440 104" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C40 34 70 44 110 38S150 34 160 40C176 50 182 74 204 74S250 58 280 48S350 32 380 26S420 20 440 16V104H0Z" /><path d="M0 40C40 34 70 44 110 38S150 34 160 40C176 50 182 74 204 74S250 58 280 48S350 32 380 26S420 20 440 16" /></svg><span>{x.mark}</span></div>
+<ul class="visual-rows move-rows">{x.rows.map(([icon, name, text, tone]: string[], i: number) => <li style={at(3 + i * 2)}><Tile icon={icon!} tone={tone} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
+</>}
+</ResultVisual>}

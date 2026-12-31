@@ -1,0 +1,7 @@
+---
+// MethodCards: the rules or steps of a method as numbered cards, three in a row: what we do, and why under a line. See design-system/components/method-cards.md.
+import '../../css/components/method-cards.css';
+interface Props { items: { name: string; text: string; note: string }[] }   // note may hold a link (trusted HTML from src/data)
+const { items } = Astro.props;
+---
+<ol class="method-cards">{items.map((m, i) => <li><div class="method-head"><span aria-hidden="true">{i + 1}</span><h3>{m.name}</h3></div><p>{m.text}</p><p class="method-note" set:html={m.note} /></li>)}</ol>

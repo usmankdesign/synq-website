@@ -1,4 +1,5 @@
 /* Row list: named points as hairline rows, the name on the left and the text on the right on the 12-column grid.
+   --stacked (with numbers): a larger name with its text under it, for a few points beside a section title.
    Optional numbers (01, 02...) for a sequence or a set the page counts through.
    <ol|ul class="row-list [row-list--numbered]">
      <li class="row-list-item"><span class="row-list-number">01</span><h3 class="row-list-name">Name</h3><p class="row-list-text">Text</p></li>
@@ -12,5 +13,7 @@
 .row-list-number{display:none}
 .row-list--numbered .row-list-number{display:block;grid-column:1/span 1;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;padding-top:var(--space-4)}
 .row-list--numbered .row-list-name{grid-column:2/span 5}
-@media (max-width:900px){.row-list-name,.row-list-text,.row-list--numbered .row-list-name{grid-column:1/-1}.row-list--numbered .row-list-number{grid-column:1/-1}}
+.row-list--stacked :is(.row-list-name,.row-list-text){grid-column:2/-1}
+.row-list--stacked .row-list-name{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+@media (max-width:900px){.row-list-name,.row-list-text,.row-list--numbered .row-list-name{grid-column:1/-1}.row-list--numbered .row-list-number,.row-list--stacked :is(.row-list-name,.row-list-text){grid-column:1/-1}}
 }

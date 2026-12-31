@@ -1,0 +1,1023 @@
+{
+  "updated": "2026-12-31",
+  "note": "Platform facts were read from the linked pages on 2026-12-31. Prices match src/data/pricing.json.",
+  "hero": {
+    "eyebrow": "Website migrations",
+    "title": [
+      "Switch platforms without",
+      "starting over on Google."
+    ],
+    "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in four to six weeks."
+  },
+  "planner": {
+    "eyebrow": "Your route",
+    "title": "Tell us where you are",
+    "titleGrey": "and where you want to be.",
+    "lede": "Pick both platforms. You see what comes along, what is built again and what to watch on the way.",
+    "from": "Moving from",
+    "to": "To",
+    "plan": "Your migration plan",
+    "price": "From $4,500",
+    "time": "Four to six weeks",
+    "cta": "Plan this move",
+    "same": "You are already there. Better pages or a clearer message may do more for you than a move.",
+    "sameLink": {
+      "href": "services/website-design.html",
+      "label": "See website design"
+    },
+    "routes": [
+      {
+        "from": "webflow",
+        "to": "astro",
+        "href": "migrations/webflow-to-astro.html",
+        "label": "Webflow to Astro in detail"
+      }
+    ],
+    "sources": [
+      {
+        "id": "wordpress",
+        "name": "WordPress",
+        "rows": [
+          [
+            "Comes along",
+            "Posts, pages, comments, categories and tags, in one XML file."
+          ],
+          [
+            "Built again",
+            "The theme, page builder layouts, plugins and forms."
+          ],
+          [
+            "Watch for",
+            "Titles, descriptions and redirects often sit in a plugin. We save them separately."
+          ]
+        ],
+        "source": [
+          "WordPress on exports",
+          "https://wordpress.org/documentation/article/tools-export-screen/"
+        ]
+      },
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "rows": [
+          [
+            "Comes along",
+            "Every CMS Collection, as a CSV file. The page code too, on a paid Workspace plan."
+          ],
+          [
+            "Built again",
+            "Forms, site search and interactions."
+          ],
+          [
+            "Watch for",
+            "The exported code has no CMS content in it. The two have to be joined again."
+          ]
+        ],
+        "source": [
+          "Webflow on code export",
+          "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export"
+        ]
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "rows": [
+          [
+            "Comes along",
+            "Text, images and page titles, collected from your live pages."
+          ],
+          [
+            "Built again",
+            "The pages and their animations. Framer has no HTML export."
+          ],
+          [
+            "Watch for",
+            "Plan the content first, because there is no file of the whole site to start from."
+          ]
+        ],
+        "source": [
+          "Framer on HTML export",
+          "https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/"
+        ]
+      },
+      {
+        "id": "wix",
+        "name": "Wix",
+        "rows": [
+          [
+            "Comes along",
+            "CMS collections, as CSV files."
+          ],
+          [
+            "Built again",
+            "The pages and the design. Wix has no export of blog posts to other platforms."
+          ],
+          [
+            "Watch for",
+            "Blog posts are moved one by one, with their dates, pictures and addresses."
+          ]
+        ],
+        "source": [
+          "Wix on blog posts",
+          "https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms"
+        ]
+      },
+      {
+        "id": "squarespace",
+        "name": "Squarespace",
+        "rows": [
+          [
+            "Comes along",
+            "Layout pages and one blog, in one XML file."
+          ],
+          [
+            "Built again",
+            "Product pages, portfolio pages and custom CSS stay behind."
+          ],
+          [
+            "Watch for",
+            "Drafts and any second blog are not in the file. We list them before we start."
+          ]
+        ],
+        "source": [
+          "Squarespace on exports",
+          "https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "rows": [
+          [
+            "You get",
+            "A visual CMS where marketing edits pages and publishes without a developer."
+          ]
+        ]
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "rows": [
+          [
+            "You get",
+            "A fast site with motion, which your designers change on a canvas and publish themselves."
+          ]
+        ]
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "rows": [
+          [
+            "You get",
+            "Quick, light pages in a repository you own, ready for changes with an AI agent."
+          ]
+        ]
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "rows": [
+          [
+            "You get",
+            "A site that shares its code and components with your React product."
+          ]
+        ]
+      }
+    ],
+    "note": "What moves, what is rebuilt, the price and the time for this move.",
+    "see": "See my route",
+    "help": {
+      "eyebrow": "Free 30-minute call",
+      "title": "Not sure where to switch?",
+      "text": "Show us your site. We look at who edits it, what it has to do and what it costs to run, then tell you which platform fits. If staying put is the better choice, we say so.",
+      "link": {
+        "href": "intro.html",
+        "label": "Ask us where to go"
+      },
+      "example": {
+        "title": "Migration plan",
+        "alt": "Example of a migration plan: 126 addresses found, of which 92 stay the same, 28 get a redirect and 6 are checked by hand.",
+        "count": "126",
+        "label": "addresses found",
+        "rows": [
+          [
+            "92",
+            "Stay the same"
+          ],
+          [
+            "28",
+            "Get a 301 redirect"
+          ],
+          [
+            "6",
+            "Checked by hand"
+          ]
+        ]
+      }
+    },
+    "other": {
+      "text": "Moving from somewhere else, like HubSpot, Shopify, Drupal or a custom CMS? The method is the same.",
+      "href": "contact.html",
+      "label": "Tell us what you're on"
+    }
+  },
+  "why": {
+    "eyebrow": "Why teams move",
+    "title": "Outgrown your",
+    "titleGrey": "old platform?",
+    "define": [
+      "What is a website migration?",
+      "It moves a live site to another platform. The pages, content, files and search details go along, and every old address stays the same or leads to its new one."
+    ],
+    "items": [
+      {
+        "name": "Every change waits for a developer",
+        "text": "A new page needs a ticket, so marketing launches the campaign a week late, or not at all."
+      },
+      {
+        "name": "Plugins, seats and bills pile up",
+        "text": "Updates break things, and every extra editor, language or site makes the platform more expensive."
+      },
+      {
+        "name": "AI assistants skip your pages",
+        "text": "Buyers ask ChatGPT and Google's AI first. A slow or unclear page is harder to read, and harder to cite."
+      }
+    ]
+  },
+  "now": {
+    "eyebrow": "Why now",
+    "title": "Your team got faster.",
+    "titleGrey": "Your website can too.",
+    "lede": "On Framer, Astro or Next.js, marketing puts its own changes live, and AI takes over the routine work.",
+    "cards": [
+      {
+        "when": "Then",
+        "title": "Every edit stood in a queue.",
+        "text": "WordPress with a stack of plugins, or an early site builder, got you online quickly. After that, even a new headline took a ticket, a developer and some patience."
+      },
+      {
+        "when": "Now",
+        "title": "The tools have caught up.",
+        "items": [
+          "Marketing edits and publishes pages in Framer, without a developer.",
+          "AI tools like Claude Code build and change Astro and Next.js pages in minutes.",
+          "A page that goes live this week teaches you something this week."
+        ]
+      },
+      {
+        "when": "With Synq",
+        "title": "Your site, on a platform that keeps up.",
+        "text": "We move it in four to six weeks, and stay for the updates if you want us to.",
+        "points": [
+          [
+            "It belongs to you",
+            "The site sits in your own workspace or your own code, with every account in your name."
+          ],
+          [
+            "Pages without a ticket",
+            "Your team edits on a canvas, or asks an AI agent and checks the preview before it goes live."
+          ],
+          [
+            "Built from parts",
+            "New pages come from sections your team already knows, so a campaign is never a rebuild."
+          ],
+          [
+            "Easier for AI to read",
+            "Clean, quick pages leave ChatGPT and Google less to guess. Nobody can promise a ranking."
+          ]
+        ]
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Which stack",
+    "title": "We pick the stack",
+    "titleGrey": "that fits your team.",
+    "lede": "Framer, Next.js and Astro build the site. Sanity holds the content when many people edit it. All four start at the same price.",
+    "suits": "Suits",
+    "price": "From $4,500, fixed after a free call",
+    "items": [
+      {
+        "marks": [
+          "framer"
+        ],
+        "name": "Framer",
+        "suits": "Marketing teams who change pages every week",
+        "text": "Your team updates the site itself every week, without a developer.",
+        "link": {
+          "href": "intro.html",
+          "label": "Framer migration"
+        }
+      },
+      {
+        "marks": [
+          "nextjs"
+        ],
+        "name": "Next.js",
+        "suits": "Sites tied to your product, logins or live data",
+        "text": "The website shares its logins, data or components with your product.",
+        "link": {
+          "href": "intro.html",
+          "label": "Next.js migration"
+        }
+      },
+      {
+        "marks": [
+          "nextjs",
+          "sanity"
+        ],
+        "name": "Next.js + Sanity",
+        "suits": "Lots of structured content and many editors",
+        "text": "Next.js builds the site and Sanity holds the content, for many editors, several sites or more than one language.",
+        "link": {
+          "href": "intro.html",
+          "label": "Next.js + Sanity migration"
+        }
+      },
+      {
+        "marks": [
+          "astro"
+        ],
+        "name": "Astro",
+        "suits": "Content heavy sites where speed comes first",
+        "text": "Articles, guides and landing pages that have to load fast and be found. Works with Sanity too.",
+        "link": {
+          "href": "migrations/webflow-to-astro.html",
+          "label": "Astro migration"
+        }
+      }
+    ],
+    "other": {
+      "text": "Prefer a visual CMS? We move sites to Webflow as well. If a store, bookings or memberships run on your site, staying put is often better.",
+      "href": "intro.html",
+      "label": "Ask us first"
+    }
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "A new platform,",
+    "titleGrey": "and nothing left behind.",
+    "lede": "Six results from every migration. Choose one to see what usually happens and what you get with us.",
+    "label": "What you get from a website migration",
+    "usual": "What usually happens",
+    "ours": "What you get with us",
+    "items": [
+      {
+        "id": "addresses",
+        "name": "No address lost",
+        "topic": "Redirects",
+        "usual": "The new site goes live with new addresses, and the old ones end on an error page. Links from Google, articles and emails stop working overnight.",
+        "ours": "You sign off a list of every address before we design a page. Each one is kept or leads straight to its new page, never to the homepage as a catch-all.",
+        "points": [
+          "One redirect, one step",
+          "Signed off by you",
+          "Kept for a year or more"
+        ],
+        "example": {
+          "kind": "redirects",
+          "app": "link",
+          "title": "Redirect list",
+          "tool": [
+            "Signed off",
+            "yellow"
+          ],
+          "alt": "Example of a redirect list: 248 addresses, of which 210 are kept, 36 are redirected and 2 are removed, with five of them shown beside their new address.",
+          "counts": [
+            [
+              "210",
+              "kept"
+            ],
+            [
+              "36",
+              "redirected"
+            ],
+            [
+              "2",
+              "removed"
+            ]
+          ],
+          "rows": [
+            [
+              "/pricing",
+              "/pricing",
+              "Kept",
+              ""
+            ],
+            [
+              "/about-us",
+              "/about",
+              "301",
+              "is-on"
+            ],
+            [
+              "/blog/first-post",
+              "/insights/first-post",
+              "301",
+              "is-on"
+            ],
+            [
+              "/customers",
+              "/customers",
+              "Kept",
+              ""
+            ],
+            [
+              "/old-offer",
+              "No longer needed",
+              "410",
+              ""
+            ]
+          ],
+          "done": "No address left open"
+        }
+      },
+      {
+        "id": "search",
+        "name": "SEO moves along",
+        "topic": "SEO parity",
+        "usual": "Titles, descriptions and structured data get lost with the old plugin or template. Nobody notices until the visits drop a few weeks later.",
+        "ours": "We compare old and new page by page: titles, descriptions, headings, canonicals and structured data. A page only goes live when they match.",
+        "points": [
+          "Checked on every page",
+          "Structured data included",
+          "Clean sitemap"
+        ],
+        "example": {
+          "kind": "parity",
+          "app": "search",
+          "title": "Old and new, compared",
+          "tool": [
+            "48 of 48 pages",
+            "blue"
+          ],
+          "alt": "Example of a comparison between the old and the new version of one page: title, description, main heading, canonical and structured data all match, and the page is ready.",
+          "page": "/guides/getting-started",
+          "heads": [
+            "Old site",
+            "New site"
+          ],
+          "rows": [
+            [
+              "Title",
+              "54 characters",
+              "54 characters"
+            ],
+            [
+              "Description",
+              "148 characters",
+              "148 characters"
+            ],
+            [
+              "Main heading",
+              "1",
+              "1"
+            ],
+            [
+              "Canonical",
+              "Itself",
+              "Itself"
+            ],
+            [
+              "Structured data",
+              "Article",
+              "Article"
+            ]
+          ],
+          "done": "Both versions match"
+        }
+      },
+      {
+        "id": "content",
+        "name": "Content, tidied up",
+        "topic": "Content",
+        "usual": "Posts are copied by hand under time pressure. Dates change, pictures go missing, and half of the old articles never make it to the new site.",
+        "ours": "Copy, CMS entries, pictures and files are exported with their titles, dates and authors, checked by count and placed in a structure your editors understand.",
+        "points": [
+          "Images and files too",
+          "Dates and authors kept",
+          "Outdated pages retired"
+        ],
+        "example": {
+          "kind": "transfer",
+          "app": "folder",
+          "title": "Content transfer",
+          "tool": [
+            "Running",
+            "orange"
+          ],
+          "alt": "Example of a content transfer: articles, pages and authors are complete, and 312 of 386 images have arrived.",
+          "rows": [
+            [
+              "file",
+              "Articles",
+              "142",
+              "142",
+              "blue"
+            ],
+            [
+              "layout",
+              "Pages",
+              "38",
+              "38",
+              "orange"
+            ],
+            [
+              "people",
+              "Authors",
+              "9",
+              "9",
+              "pink"
+            ],
+            [
+              "image",
+              "Images",
+              "312",
+              "386",
+              "yellow"
+            ]
+          ],
+          "done": "Counted on both sides"
+        }
+      },
+      {
+        "id": "speed",
+        "name": "Pages that load at once",
+        "topic": "Speed",
+        "usual": "The old theme, its plugins and tracking scripts are carried over with the content, so the new platform is as slow as the one you left.",
+        "ours": "We build only what a page needs, size every picture for the screen it is on and measure the result on a phone, before and after the move.",
+        "points": [
+          "Measured on phones",
+          "No unused scripts",
+          "Good Core Web Vitals"
+        ],
+        "example": {
+          "kind": "speed",
+          "app": "gauge",
+          "title": "Homepage on a phone",
+          "tool": [
+            "Measured",
+            "blue"
+          ],
+          "alt": "Example of a speed comparison before and after a move: load time from 4.8 to 1.3 seconds, page weight from 3.9 to 0.6 megabytes, requests from 118 to 24.",
+          "labels": [
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Largest content shown",
+              "4.8 s",
+              "1.3 s",
+              27
+            ],
+            [
+              "Page weight",
+              "3.9 MB",
+              "0.6 MB",
+              15
+            ],
+            [
+              "Requests",
+              "118",
+              "24",
+              20
+            ]
+          ],
+          "done": "Within Google's limits"
+        }
+      },
+      {
+        "id": "edit",
+        "name": "Your team runs it",
+        "topic": "Editing",
+        "usual": "The new site looks great on launch day. A month later every change is a ticket again, because nobody was shown how it works.",
+        "ours": "Your team changes copy and adds pages from day one, on a canvas or by asking an AI agent. Every change gets a preview before it goes live.",
+        "points": [
+          "Reusable sections",
+          "Preview before publishing",
+          "Walkthrough and notes"
+        ],
+        "example": {
+          "kind": "change",
+          "app": "sparkle",
+          "title": "Website changes",
+          "tool": [
+            "Preview ready",
+            "yellow"
+          ],
+          "alt": "Example of a website change: someone asks for a new line on the pricing page, sees the old and the new line, and publishes it.",
+          "ask": "Say on the pricing page that setup is included.",
+          "file": [
+            "pricing",
+            "1 line changed"
+          ],
+          "from": "Plans for every team.",
+          "to": "Plans for every team. Setup is included.",
+          "checks": [
+            "Links work",
+            "Fits on phones"
+          ],
+          "buttons": [
+            "Publish",
+            "Open preview"
+          ],
+          "done": "Live in minutes"
+        }
+      },
+      {
+        "id": "watch",
+        "name": "Watched after launch",
+        "topic": "Aftercare",
+        "usual": "The agency hands over the site and moves on. Broken links and pages missing from Google turn up weeks later, usually because a customer writes in.",
+        "ours": "After launch we follow Google's index, old addresses that lead nowhere and your visits. What we find, we fix, and you get a short note on it.",
+        "points": [
+          "Search Console followed",
+          "Dead links fixed",
+          "A note on what changed"
+        ],
+        "example": {
+          "kind": "watch",
+          "app": "reports",
+          "title": "After launch",
+          "tool": [
+            "Week 4",
+            "blue"
+          ],
+          "alt": "Example of the weeks after a launch: 121 of 126 new pages are in Google, visits dip at the launch and come back, and two of two dead links are fixed.",
+          "number": [
+            "121",
+            "of 126 pages in Google"
+          ],
+          "label": "Visits from search",
+          "mark": "Launch",
+          "rows": [
+            [
+              "link",
+              "Dead links found",
+              "2 fixed",
+              "orange"
+            ],
+            [
+              "globe",
+              "New sitemap",
+              "Read by Google",
+              "blue"
+            ]
+          ],
+          "done": "Back on course"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Four steps, and the old site",
+    "titleGrey": "stays live until the new one is ready.",
+    "lede": "You review real pages on a private address. Visitors see nothing until you say so. The pictures come from our website projects.",
+    "label": "Steps of a website migration",
+    "keep": "What you keep",
+    "steps": [
+      {
+        "id": "audit",
+        "when": "Week 1",
+        "name": "Audit",
+        "icon": "magnifier",
+        "text": "We list every address on your site and mark the pages that bring visitors and leads. You get our advice on the platform and a redirect map to sign off.",
+        "keep": [
+          "List of every address",
+          "Redirect map",
+          "Platform advice",
+          "Launch plan"
+        ],
+        "image": {
+          "src": "img/workwize-sitemap.webp",
+          "alt": "The page structure of the Workwize website as a diagram, from the homepage down",
+          "caption": "Page structure, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "export",
+        "when": "Week 2",
+        "name": "Export",
+        "icon": "folder",
+        "text": "Copy, CMS entries, pictures and files leave the old platform with their titles, dates and descriptions. Together we decide what is outdated and stays behind.",
+        "keep": [
+          "Full content export",
+          "Picture archive",
+          "Clean content list",
+          "Search baseline"
+        ],
+        "image": {
+          "src": "img/workwize-blog.webp",
+          "alt": "The Workwize blog on a laptop, with three articles",
+          "caption": "Blog, Workwize"
+        },
+        "link": {
+          "href": "projects/workwize.html",
+          "label": "See the Workwize case study"
+        }
+      },
+      {
+        "id": "build",
+        "when": "Week 2 to 5",
+        "name": "Build",
+        "icon": "code",
+        "text": "First the design system, then the page types, then every page. Forms, consent and tracking are connected, and you comment on a working preview.",
+        "keep": [
+          "Working preview",
+          "Reusable sections",
+          "Editor for your team",
+          "Forms and tracking"
+        ],
+        "image": {
+          "src": "img/ai-penguin-web-styles.webp",
+          "alt": "Colors, corners and type of the AI Penguin website as a design system",
+          "caption": "Design system, AI Penguin"
+        },
+        "link": {
+          "href": "projects/ai-penguin.html",
+          "label": "See the AI Penguin case study"
+        }
+      },
+      {
+        "id": "launch",
+        "when": "Week 6",
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "text": "We compare both sites page by page, switch the domain in a quiet hour and test each redirect. Then we show your team how to run the new site.",
+        "keep": [
+          "Live website",
+          "Tested redirects",
+          "New sitemap",
+          "Walkthrough"
+        ],
+        "image": {
+          "src": "img/nexigence-homepage.webp",
+          "alt": "Sections of the Nexigence AI homepage in black, white and violet",
+          "caption": "Homepage, Nexigence AI"
+        },
+        "link": {
+          "href": "projects/nexigence.html",
+          "label": "See the Nexigence AI case study"
+        }
+      }
+    ]
+  },
+  "method": {
+    "eyebrow": "How we migrate websites",
+    "title": "The same six rules",
+    "titleGrey": "on every move.",
+    "lede": "Whichever platforms you pick, the order stays the same. Design starts once every URL has a plan.",
+    "items": [
+      {
+        "name": "Inventory every URL",
+        "text": "We crawl the live site and sort every URL by template, before anyone opens a design file.",
+        "note": "Search Console and analytics show which ones bring visitors and leads."
+      },
+      {
+        "name": "Keep the URLs",
+        "text": "Same path, same slug, same trailing slash. A URL only changes when its 301 redirect is ready.",
+        "note": "Renaming pages just to tidy up is an easy way to lose rankings."
+      },
+      {
+        "name": "Export everything",
+        "text": "CMS collections, the HTML of every page, and every image and file the old platform hosts.",
+        "note": "That copy is what we build from, and what we check the new site against."
+      },
+      {
+        "name": "Parity first, then improve",
+        "text": "The first version matches the old one: same pages, same copy, same SEO. Improvements follow once you have signed it off.",
+        "note": "One change at a time shows you what moved your traffic."
+      },
+      {
+        "name": "SEO parity on every page",
+        "text": "Titles, descriptions, canonicals, share images and structured data, compared with the original page by page.",
+        "note": "Pages that were kept out of search stay out of it, and out of the sitemap."
+      },
+      {
+        "name": "Launch and watch",
+        "text": "Redirects go live with the site, Google gets the new sitemap, and we follow 404s, indexing and rankings.",
+        "note": "<a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> a medium-sized site can take a few weeks to settle."
+      }
+    ]
+  },
+  "take": {
+    "eyebrow": "Before you leave",
+    "title": "What each platform",
+    "titleGrey": "lets you take along.",
+    "lede": "An export is never the whole site. This is what each platform hands over, in its own words, checked in December 2026.",
+    "label": "What each platform lets you export",
+    "heads": [
+      "Platform",
+      "You can export",
+      "Stays behind",
+      "Source"
+    ],
+    "rows": [
+      [
+        "wordpress",
+        "WordPress",
+        "Posts, pages, custom post types, comments, custom fields, categories and tags as XML",
+        "Theme, plugins and their settings",
+        "<a class=\"link\" href=\"https://wordpress.org/documentation/article/tools-export-screen/\" target=\"_blank\" rel=\"noopener\">Export screen</a>"
+      ],
+      [
+        "webflow",
+        "Webflow",
+        "Collections as CSV. HTML, CSS and scripts on a paid Workspace plan",
+        "In the code: CMS content, form processing, site search, extra languages",
+        "<a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export\" target=\"_blank\" rel=\"noopener\">Code export</a>, <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961290794771-Import-export-Collection-content\" target=\"_blank\" rel=\"noopener\">Collections</a>"
+      ],
+      [
+        "framer",
+        "Framer",
+        "No HTML export",
+        "The site itself, which runs on Framer's hosting",
+        "<a class=\"link\" href=\"https://www.framer.com/help/articles/can-i-export-my-website-to-html-and-self-host-it/\" target=\"_blank\" rel=\"noopener\">HTML export</a>"
+      ],
+      [
+        "wix",
+        "Wix",
+        "CMS collections as CSV",
+        "Blog posts, pages and design",
+        "<a class=\"link\" href=\"https://support.wix.com/en/article/exporting-your-content-from-a-collection\" target=\"_blank\" rel=\"noopener\">Collections</a>, <a class=\"link\" href=\"https://support.wix.com/en/article/wix-blog-request-exporting-blog-posts-to-other-platforms\" target=\"_blank\" rel=\"noopener\">Blog posts</a>"
+      ],
+      [
+        "squarespace",
+        "Squarespace",
+        "Layout pages and one blog as XML",
+        "Product and portfolio pages, drafts, custom CSS",
+        "<a class=\"link\" href=\"https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site\" target=\"_blank\" rel=\"noopener\">Exporting your site</a>"
+      ]
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One fixed price,",
+    "titleGrey": "agreed before we start.",
+    "lede": "The price depends on the page types, the content and the integrations, not on the platform you leave. You get it in writing within 48 hours of the first call.",
+    "listLabel": "What's included",
+    "plans": [
+      {
+        "id": "audit",
+        "name": "UX audit",
+        "price": "$1,500",
+        "per": "per audit",
+        "time": "five to seven days, flat price",
+        "text": "Not sure you should move? Find out what is wrong first.",
+        "cta": "Book a UX audit",
+        "items": [
+          "Findings ranked by what to fix first",
+          "Every issue shown on your own screens",
+          "One screen redesigned as proof",
+          "A plan for the next sprint",
+          "Fee credited if you continue with us"
+        ]
+      },
+      {
+        "id": "migration",
+        "name": "Website migration",
+        "from": "From",
+        "price": "$4,500",
+        "per": "per project",
+        "time": "four to six weeks",
+        "text": "The whole move, from the address list to the handover.",
+        "cta": "Plan a migration",
+        "featured": true,
+        "items": [
+          "A list of every address",
+          "Addresses kept or redirected",
+          "Content, images and CMS moved",
+          "A check page by page",
+          "Watched after launch"
+        ]
+      },
+      {
+        "id": "monthly",
+        "name": "Design + Development",
+        "price": "$5,500",
+        "per": "per month",
+        "time": "billed monthly",
+        "text": "A move plus the pages, tests and campaigns that follow it.",
+        "cta": "Talk about monthly work",
+        "items": [
+          "The migration, in steps",
+          "New pages and campaigns",
+          "Fixes and updates after launch",
+          "Design and engineering in one team",
+          "Month to month, pause or stop anytime"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Keep reading",
+    "title": "Plan it with us, or on your own.",
+    "lede": "Our guides cover the same steps we follow in a project.",
+    "link": {
+      "href": "intro.html",
+      "label": "Book a call"
+    },
+    "items": [
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "What the move involves, and when to stay on Webflow.",
+        "href": "migrations/webflow-to-astro.html"
+      },
+      {
+        "icon": "robot",
+        "name": "Migrate with Claude Code",
+        "text": "Eight steps with prompts and a script that compares pages.",
+        "href": "insights/migrate-website-with-claude-code.html"
+      },
+      {
+        "icon": "book-open",
+        "name": "Website migration, explained",
+        "text": "The definition, the kinds of moves and a checklist.",
+        "href": "glossary/website-migration.html"
+      },
+      {
+        "icon": "signpost",
+        "name": "301 redirects, explained",
+        "text": "What a permanent redirect does and how to write one.",
+        "href": "glossary/301-redirect.html"
+      },
+      {
+        "icon": "window",
+        "name": "Website design",
+        "text": "For a move that also needs a new design.",
+        "href": "services/website-design.html"
+      },
+      {
+        "icon": "magnifier",
+        "name": "SEO and AEO",
+        "text": "Search and AI answers, once the new site is live.",
+        "href": "services.html#seo-aeo"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you move",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "rankings",
+        "q": "Will we lose our Google rankings if we migrate?",
+        "a": "<p>Nobody can promise that rankings won't move. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect some ups and downs while it processes a move that changes addresses. The best protection is to keep each address as it is, and to redirect one to one where it has to change.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does a website migration cost?",
+        "a": "<p>A website migration with Synq starts at $4,500 as a fixed price. It covers the address list, redirects, content, build, page-by-page check and launch. More page types, languages, integrations or a new design raise it. You know the price within 48 hours of the first call.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does a website migration take?",
+        "a": "<p>Four to six weeks for most marketing sites with us. The build is rarely what takes longest: reviews, missing content and design changes are. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> compares six published moves, from 23 hours for 800 pages with the same design to three months for 76 pages with a new one.</p>"
+      },
+      {
+        "id": "downtime",
+        "q": "Will our website be offline during the move?",
+        "a": "<p>No downtime is planned. The new site is built on a preview address while the old one stays live. At launch the domain is pointed to the new site, and we keep the old one ready in case we need to go back.</p>"
+      },
+      {
+        "id": "redirects",
+        "q": "How long should we keep the redirects?",
+        "a": "<p><a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> as long as possible, generally at least one year. Our advice is to never remove them, because old links in articles, emails and AI answers don't get updated.</p>"
+      },
+      {
+        "id": "ai",
+        "q": "Do redirects also matter for ChatGPT and other AI assistants?",
+        "a": "<p>Yes. Assistants with web search open pages from links they have found, and an old link can stay in use for a long time. A redirect takes them to the right page, and an error gives them nothing to cite. We also move your structured data, sitemap and robots rules.</p>"
+      },
+      {
+        "id": "redesign",
+        "q": "Should we redesign and migrate at the same time?",
+        "a": "<p>If the design still works, move first and improve later. With fewer changes at once, it's easier to see what caused a change in traffic. If the brand or the message is the problem, do both, and keep the addresses and the content that bring visitors.</p>"
+      },
+      {
+        "id": "wordpress",
+        "q": "Which platform is best after WordPress?",
+        "a": "<p>Framer if marketing changes pages every week, Astro if you want light, fast pages in your own code, and Next.js if the site shares code or logins with your product. Add Sanity when many people edit, or choose Webflow for a visual CMS. The right one depends on who changes the site every week.</p>"
+      },
+      {
+        "id": "domain",
+        "q": "Can you change our domain in the same project?",
+        "a": "<p>Yes. A new domain changes every address, so each one gets a redirect and Google is told with the Change of Address tool in Search Console. For small and medium sites, <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google recommends</a> moving everything at once.</p>"
+      },
+      {
+        "id": "ownership",
+        "q": "Who owns the website after the move?",
+        "a": "<p>You do. The accounts, the domain, the content and the design are in your name, and so is the repository if the site is built in code.</p>"
+      }
+    ]
+  }
+}
