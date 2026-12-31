@@ -6,7 +6,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 
 | Tier | What changes | Rules per stylesheet |
 |---|---|---|
-| 1360px | Header drops the second avatar | face-wall (1), header (1) |
+| 1360px | Header drops the second avatar | face-wall (1), header (1), route-planner (1) |
 | 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | agent-demo (4), home (3), insight-visual (10), migrations (3), route-planner (2), section-head (2), stack-cards (1), term-list (2), value-tabs (8) |
 | 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), method-cards (1), offer-card (6), pricing (1), project-card (1), quote-cards (1), stat-list (1), team-list (3) |
 | 1000px | Dense rows reflow | about (1), article (6), case-study (4), compare-table (3), contact (3), deck-slides (2), face-wall (8), footer (2), header (1), home (9), insight-card (6), insight-visual (10), insights (1), plan-cards (2), point-list (1), pricing (1), result-cards (1), review-columns (2), schedule (13), service-page (1), shift-cards (5), team-plan (2), term-list (2) |

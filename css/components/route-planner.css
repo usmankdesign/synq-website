@@ -2,7 +2,7 @@
    Every route is in the page; the platforms that are not chosen are hidden with :has(), without a script. In a browser without :has() all of them show.
    On a Mist section. Up to 1200px the help stands below, up to 900px all is one column. The arrow tile is the one of link cards. */
 @layer components {
-.route-planner{display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.route-planner{display:grid;grid-template-columns:var(--grid-split-8-3);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .route-planner :is(p,dl,dd,ul,h3){margin:0;padding:0;list-style:none;font-weight:var(--font-weight-regular)}
 .route-planner strong{display:block;font-weight:var(--font-weight-regular)}
 .route-pick{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-card-gap)}
@@ -42,7 +42,7 @@
 /* Help: an example plan that runs out of its stage, then the words */
 .route-help{display:flex;flex-direction:column;padding:var(--card-media-inset)}
 .route-help-stage{overflow:hidden;flex:1 0 var(--size-320);height:var(--size-320);padding:var(--space-24) var(--space-16-24) 0;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}
-.route-plan{display:grid;align-content:start;overflow:hidden;box-sizing:border-box;height:100%;gap:var(--space-16);padding:var(--space-16-20);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float);mask-image:var(--effect-mask-edge-fade-bottom)}
+.route-plan{display:grid;align-content:start;overflow:hidden;box-sizing:border-box;height:100%;gap:var(--space-16);padding:var(--space-16);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float);mask-image:var(--effect-mask-edge-fade-bottom)}
 .route-plan :is(.route-plan-bar,.route-plan-site p,li,.route-plan-count){display:flex;align-items:center;gap:var(--space-8)}
 .route-plan-bar{justify-content:space-between;color:var(--color-text-secondary)}
 .route-plan-site{display:grid;gap:var(--space-8);color:var(--color-text-secondary)}
@@ -64,6 +64,7 @@
 .route-other{grid-column:1/-1;justify-self:center;max-width:var(--measure-lg);margin-top:var(--space-24)!important;text-align:center;text-wrap:balance}
 /* Only the chosen platform */
 .route-planner:has([value=wordpress]:checked) .route-from:not([data-from=wordpress]),.route-planner:has([value=webflow]:checked) .route-from:not([data-from=webflow]),.route-planner:has([value=framer]:checked) .route-from:not([data-from=framer]),.route-planner:has([value=wix]:checked) .route-from:not([data-from=wix]),.route-planner:has([value=squarespace]:checked) .route-from:not([data-from=squarespace]){visibility:hidden}
+@media (max-width:1360px){.route-planner{grid-template-columns:var(--grid-split-2-1)}}
 @media (max-width:1200px){.route-planner{grid-template-columns:var(--grid-cols-1)}.route-help{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;gap:var(--space-16)}}
 @media (max-width:900px){.route-pick{grid-template-columns:var(--grid-cols-1)}.route-sources{display:flex;flex-wrap:wrap}}
 @media (max-width:620px){.route-from ul{grid-auto-rows:auto}.route-help{grid-template-columns:var(--grid-cols-1);gap:0}.route-card .tag{display:none}.route-card{align-items:flex-start;gap:var(--space-12)}}

@@ -5194,6 +5194,16 @@
     }
    }
   },
+  "split-8-3": {
+   "$value": "minmax(0,8fr) minmax(0,3fr)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "minmax(0,8fr) minmax(0,3fr)",
+     "name": "--grid-split-8-3"
+    }
+   }
+  },
   "split-3-2-1": {
    "$value": "minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)",
    "$extensions": {
