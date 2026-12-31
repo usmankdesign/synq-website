@@ -28,7 +28,7 @@
 .article-notes>p{display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-16) var(--space-16-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .article-notes>p svg{width:var(--size-16);height:var(--size-16)}
 .article-notes>p time{color:var(--color-text-primary)}
-.article-notes .accordion{border-top:var(--border-width-thin) solid var(--color-border-default)}
+.article-notes .accordion{outline:0;border-top:var(--border-width-thin) solid var(--color-border-default)}
 .article-notes dl{margin:0 0 var(--space-16-24);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .article-notes dl div+div{margin-top:var(--space-12)}
 .article-notes dd{margin:0;color:var(--color-text-secondary)}

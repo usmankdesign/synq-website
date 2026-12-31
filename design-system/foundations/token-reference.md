@@ -500,6 +500,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
+| `--color-border-card` | `var(--color-black-a2)` |
 | `--color-border-default` | `var(--color-gray-a6)` |
 | `--color-border-hover` | `var(--color-gray-a8)` |
 | `--color-border-inverse` | `var(--color-white)` |
@@ -1483,6 +1484,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | Token | Value |
 |---|---|
 | `--card-media-inset` | `var(--space-16)` |
+| `--card-outline` | `var(--border-width-thin) solid var(--color-border-card)` |
+| `--card-outline-offset` | `calc(-1*var(--border-width-thin))` |
 | `--card-padding` | `var(--space-24-32)` |
 | `--card-padding-lg` | `var(--space-24-32)` |
 | `--card-padding-sm` | `var(--space-16-24)` |

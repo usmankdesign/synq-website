@@ -2,7 +2,7 @@
 name: "Best web design agencies for startups"
 lines: ["The best web design agencies", "for startups in the USA"]
 title: "10 best web design agencies for US startups (2027) | Synq"
-description: "Ten web design agencies for US startups compared on published prices, timelines, what each is best for and where the team sits, with a score sheet to choose between them."
+description: "Ten web design agencies for US startups compared on price, timeline, what each is best for and where the team sits, with a score sheet to choose."
 lede: "Ten agencies compared on what they publish: price, timeline, what they do best and where the team really sits."
 intro: "The best web design agency for a US startup depends on your budget and stage. Under $10,000, look at Synq. From $10,000 to $25,000, look at Goodspeed, DesignMe or Bricx, or at DD.NYC for a New York team. From $45,000, look at Ramotion or Clay. Choose Focus Lab when the brand comes first, Finsweet for Webflow and Webstacks for a large B2B site."
 summary: "Ten agencies compared on published prices, timelines, what each is best for and where the team sits. With a score sheet and a brief you can copy."

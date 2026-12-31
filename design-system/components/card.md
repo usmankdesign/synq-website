@@ -5,7 +5,9 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (16px) on every side, with `--card-radius-inset` corners and no border. A title and the text under it share one width in every sibling card.
 
-**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
+**Outline** every card-like surface, small or large, has the same light outline (`--card-outline`): white on Mist and Mist on white. One rule in `card.css` lists them all; add a new surface there. Pictures never get one.
+
+**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-outline`, `--card-outline-offset`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
 
