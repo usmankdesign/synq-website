@@ -40,7 +40,7 @@
 .visual .visual-dock svg{width:var(--size-20);height:var(--size-20)}
 /* The reach of a thumb: rings around the button in the corner. --a is an action's place on the first ring. */
 .visual-body:has(>.visual-reach){padding:0}
-.visual-reach{--ring:var(--size-160-200);position:relative;height:var(--size-400);overflow:hidden;background:radial-gradient(circle at calc(100% - var(--space-64)) calc(100% - var(--space-64)),var(--color-accent-pink) calc(var(--ring) + var(--space-32)),var(--color-accent-pink-faint) 0 calc(2*var(--ring)),transparent 0)}
+.visual-reach{--ring:var(--size-160-200);position:relative;height:var(--size-400);overflow:hidden;background:radial-gradient(circle at calc(100% - var(--space-64)) calc(100% - var(--space-64)),var(--color-accent-pink) calc(var(--ring) + var(--space-32)),var(--color-surface-muted) 0 calc(2*var(--ring)),transparent 0)}
 .visual-reach>*{position:absolute}
 .visual-reach>.visual-name{top:var(--space-24);left:var(--space-24)}
 .visual .visual-far{display:grid;gap:var(--space-8);top:var(--space-24);right:var(--space-24)}
