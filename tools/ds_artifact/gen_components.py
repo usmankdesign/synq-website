@@ -227,7 +227,7 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 
@@ -488,7 +488,7 @@ comp('LinkCards', 'Content', 620, """
 # Link cards
 Related pages as white cards on a Mist section, two in a row: an icon and an arrow on top, then the name and one sentence. The whole card is the link. Four to six cards, near the end of a page.
 
-**Markup** `<LinkCards items={[{ icon, name, text, href }]} />`, usually in `<AsideSplit>` with the heading beside it. `icon` is a name from `src/icons/service/`.
+**Markup** `<LinkCards items={[{ icon, name, text, href }]} />`, usually in `<AsideSplit>` with the heading beside it. `icon` is a name from `src/icons/service/`. `columns={3}` sets six cards across the full width, two in a row up to 1000px.
 
 **Hover** the arrow tile turns black. No outline and no divider: the card is told apart by its fill.
 
@@ -810,7 +810,7 @@ comp('TeamList', 'Content', 560, """
 # Team list
 The team as a list, one person per row: portrait, name with the title under it, and two labels at the right end. Used on the About page beside its heading (`<AsideSplit>`).
 
-**Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row.
+**Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row. A person with an `href` has a page of their own: the name is the link and the whole row opens it.
 
 **Hover** the row turns Bright Yellow and its labels black at once, and fades slowly when the pointer leaves, so the rows before still glow. Only for a pointer that can hover.
 
@@ -949,7 +949,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`).
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`). `<TrustStrip label="Worked with teams at" />` changes the words before the logos.
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')

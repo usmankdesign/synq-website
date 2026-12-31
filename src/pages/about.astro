@@ -42,7 +42,7 @@ const ld = {
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
       { '@type': 'ListItem', position: 2, name: 'About', item: URL } ] },
     { '@type': 'Organization', '@id': 'https://synq.design/#org', name: 'Synq', url: 'https://synq.design/',
-      employee: team.members.map(m => ({ '@type': 'Person', name: m.name, jobTitle: m.role, image: 'https://synq.design/' + m.image })) },
+      employee: team.members.map(m => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.href && { '@id': 'https://synq.design/#founder', url: 'https://synq.design/' + m.href.replace('.html', '') }), image: 'https://synq.design/' + m.image })) },
   ],
 };
 ---

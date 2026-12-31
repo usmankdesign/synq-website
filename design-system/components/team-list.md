@@ -1,7 +1,7 @@
 # Team list
 The team as a list, one person per row: portrait, name with the title under it, and two labels at the right end. Used on the About page beside its heading (`<AsideSplit>`).
 
-**Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row.
+**Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row. A person with an `href` has a page of their own: the name is the link and the whole row opens it.
 
 **Hover** the row turns Bright Yellow and its labels black at once, and fades slowly when the pointer leaves, so the rows before still glow. Only for a pointer that can hover.
 

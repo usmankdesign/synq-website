@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.57.0 · 2027-01-01
+- New page `/team/usman-qureshi` (Usman): portrait and name, client logos, story, numbers, selected work, awards and features, what to ask about, articles, related pages. Content in `src/data/usman-qureshi.json`, `ProfilePage` structured data. `/team` opens the team section of About.
+- Every glossary term and insight article links to it from the byline and from "About the author"; on `/about` Usman's row in the team list opens it. The founder's address in the structured data is this page.
+- `<LinkCards columns={3}>`, `<TrustStrip label>`, `<InsightCard level>`, and `href` for a person in `team.json`.
+
 ## 9.56.6 · 2027-01-01
 - Services menu (Usman): "Conversion optimization" is "Conversion optimization (CRO)". A service in `services.json` can carry a `menu` name; the services page and the footer keep `name`.
 

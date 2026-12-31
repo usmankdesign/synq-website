@@ -1,5 +1,6 @@
 ---
 // InsightCard: one article of /insights: its cover, topic, title, summary, date and reading time. The whole card is the link.
+// level: the title's heading level, h3 under a section heading.
 // featured: one wide card on Mist with the cover at the left and a button. Otherwise a white card for the list: topic and date in one row, a line, the title with an arrow tile, two lines of summary. See design-system/components/insight-card.md.
 import Icon from './Icon.astro';
 import Tag from './Tag.astro';
@@ -9,14 +10,14 @@ import { dateLabel } from '../data/glossary';
 import '../../css/components/icon-tile.css';
 import '../../css/components/reading-time.css';
 import '../../css/components/insight-card.css';
-interface Props { article: InsightEntry; featured?: boolean }
-const { article: a, featured = false } = Astro.props;
+interface Props { article: InsightEntry; featured?: boolean; level?: 'h2' | 'h3' }
+const { article: a, featured = false, level: H = 'h2' } = Astro.props;
 ---
 <article class:list={['insight-card', featured ? 'insight-card--featured' : 'insight-card--list']}>
 <InsightVisual kind={a.cover} />
 <div class="insight-card-body">
 {featured ? <Tag size="sm">{a.category}</Tag> : <div class="insight-card-top"><Tag size="sm" tone="muted">{a.category}</Tag><div class="insight-card-meta"><time datetime={a.published}>{dateLabel(a.published)}</time><span class="reading-time"><Icon name="ui/clock" />{a.minutes} min read</span></div></div>}
-<h2><a href={a.href}>{a.headline}</a>{!featured && <span class="icon-tile icon-tile--sm" aria-hidden="true"><Icon name="arrow-right-thin" /></span>}</h2>
+<H><a href={a.href}>{a.headline}</a>{!featured && <span class="icon-tile icon-tile--sm" aria-hidden="true"><Icon name="arrow-right-thin" /></span>}</H>
 <p>{a.summary}</p>
 {featured && <div class="insight-card-meta"><time datetime={a.published}>{dateLabel(a.published)}</time><span class="reading-time"><Icon name="ui/clock" />{a.minutes} min read</span></div>}
 {featured && <span class="button button--primary" aria-hidden="true">Read the article</span>}

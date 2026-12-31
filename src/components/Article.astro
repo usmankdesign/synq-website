@@ -50,7 +50,7 @@ const places = [
 <ol class="article-crumb" aria-label="Breadcrumb"><li><TextLink href={back.href}>{back.label}</TextLink></li><li aria-current="page">{name}</li></ol>
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
-<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
+<div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href={author.href} rel="author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
 {share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name} style={a.color && `--icon-hover:${a.color}`}><Icon name={a.icon} />{a.drawing && <Icon name={a.drawing} />}</a></li>)}</ul></div>}
 {notes.length > 0 && <div class="article-notes"><p><Icon name="ui/calendar" />Last updated <time datetime={updated}>{dayLabel(updated)}</time></p><AccordionList items={notes} headingLevel={2} /></div>}
 <p class="article-intro">{intro}</p>
@@ -73,7 +73,7 @@ const places = [
 <h2 class="article-about-label" id="author">About the author</h2>
 <div class="article-about-row"><Avatar initials={author.initials} photo={author.photo} /><p class="article-about-name">{author.name}<span>{author.role}</span></p>
 <ul class="article-icons"><li><a href={`mailto:${author.email}`} aria-label={`Email ${author.name}`}><Icon name="ui/mail" /></a></li><li><a href={author.linkedin} target="_blank" rel="noopener" aria-label={`${author.name} on LinkedIn`}><Icon name="social-linkedin" /></a></li></ul></div>
-<div class="article-about-bio">{author.bio.map(p => <p>{p}</p>)}<p><TextLink href="about.html">More about Synq</TextLink></p></div>
+<div class="article-about-bio">{author.bio.map(p => <p>{p}</p>)}<p><TextLink href={author.href}>More about {author.name.split(' ')[0]}</TextLink></p></div>
 </Card>
 </div>
 </div>

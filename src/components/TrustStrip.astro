@@ -1,7 +1,10 @@
 ---
 // Client logo strip with the marquee. See design-system/components/trust-strip.md.
 // Each half of the track holds the list twice, so it is always wider than the page and the loop has no gap.
+// label: the words before the logos.
 // Only the first list is read by screen readers.
+interface Props { label?: string }
+const { label = 'Trusted by teams at' } = Astro.props;
 const clients: { name: string; logo: string; width: number; height: number }[] = [
   { name: 'Workwize', logo: 'workwize', width: 196, height: 30 },
   { name: 'Compound Real Estate Bonds', logo: 'compound', width: 393, height: 97 },
@@ -11,4 +14,4 @@ const clients: { name: string; logo: string; width: number; height: number }[] =
 ];
 const items = Array.from({ length: 4 }, (_, n) => clients.map(c => ({ ...c, copy: n > 0 }))).flat();
 ---
-<div class="trust"><p class="trust-label" style="margin:0"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>{items.map(c => <li aria-hidden={c.copy ? 'true' : undefined}><img class="trust-logo" src={`img/logos/${c.logo}.svg`} alt={c.copy ? '' : c.name} width={c.width} height={c.height} loading="lazy"></li>)}</ul></div></div>
+<div class="trust"><p class="trust-label" style="margin:0"><i aria-hidden="true"></i>{label}</p><div class="trust-marquee"><ul>{items.map(c => <li aria-hidden={c.copy ? 'true' : undefined}><img class="trust-logo" src={`img/logos/${c.logo}.svg`} alt={c.copy ? '' : c.name} width={c.width} height={c.height} loading="lazy"></li>)}</ul></div></div>
