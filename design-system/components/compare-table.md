@@ -3,7 +3,7 @@ A project with us beside the other ways to get the work done: hiring, a large ag
 
 **Markup** `<CompareTable heads={['In-house hire', 'Agency', 'Freelancer']} rows={[['Price', 'From $4,500, fixed in writing', 'A salary, every month', ...]]} label="Four ways to get a website" />`. The first cell of a row is its name, the second is ours.
 
-**Our column** a lighter black, the logo as its head and a check mark in every row.
+**Our column** a lighter black, the logo as its head and a check mark in every row. On a page about a platform, `own="Framer"` puts its name there instead.
 
 **Writing** fair and short: how the others usually work, never a named competitor.
 

@@ -3,11 +3,12 @@
 // A real table with row and column headers; on narrow screens it scrolls sideways under a fixed first column. See design-system/components/compare-table.md.
 import CheckMark from './CheckMark.astro';
 import '../../css/components/compare-table.css';
-interface Props { heads: string[]; rows: string[][]; label: string }
-const { heads, rows, label } = Astro.props;
+// own: the name of the first column when it is not us but, say, the platform the page is about.
+interface Props { heads: string[]; rows: string[][]; label: string; own?: string }
+const { heads, rows, label, own } = Astro.props;
 ---
 <div class="compare-table" role="region" aria-label={label} tabindex="0"><table>
-<thead><tr><td></td><th scope="col" class="is-own"><img src="img/synq-white.svg" alt="Synq" width="93" height="28"></th>{heads.map(h => <th scope="col">{h}</th>)}</tr></thead>
+<thead><tr><td></td><th scope="col" class="is-own">{own ?? <img src="img/synq-white.svg" alt="Synq" width="93" height="28">}</th>{heads.map(h => <th scope="col">{h}</th>)}</tr></thead>
 <tbody>{rows.map(([name, own, ...rest]) => <tr><th scope="row">{name}</th><td class="is-own"><span><CheckMark />{own}</span></td>{rest.map(c => <td>{c}</td>)}</tr>)}</tbody>
 </table></div>
 <p class="compare-table-hint" aria-hidden="true">Swipe to compare</p>

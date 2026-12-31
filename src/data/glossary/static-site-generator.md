@@ -8,7 +8,7 @@ lede: "Static sites do the work once, at build time, instead of on every visit. 
 definition: "A static site generator (SSG) is a tool that turns content and templates into finished HTML files ahead of time, so a server only has to hand them over when someone visits."
 category: website
 related: [astro, server-side-rendering, headless-cms, core-web-vitals]
-service: { label: "Astro development", href: "/services#astro-development" }
+service: { label: "Astro development", href: "/services/astro-development" }
 sources:
   - { name: "web.dev: Rendering on the web", url: "https://web.dev/articles/rendering-on-the-web" }
   - { name: "Astro documentation: Why Astro?", url: "https://docs.astro.build/en/concepts/why-astro/" }
@@ -93,7 +93,7 @@ Don't spend weeks on this. Content in plain files moves from one tool to another
 
 ## How does Synq handle static sites?
 
-Static is where Synq starts for marketing sites. We add server or browser code only for the parts that need it, such as a contact form or a calculator. The result is a site you can host almost anywhere, from files you own. More under [Astro development](/services#astro-development).
+Static is where Synq starts for marketing sites. We add server or browser code only for the parts that need it, such as a contact form or a calculator. The result is a site you can host almost anywhere, from files you own. More under [Astro development](/services/astro-development).
 
 ## Common questions about static site generators
 

@@ -1,0 +1,10 @@
+---
+// AI MVP cleanup. All copy is in src/data/ai-mvp-cleanup.json; the page itself is ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import Schedule from '../../components/Schedule.astro';
+import CodeVisual from '../../components/visuals/CodeVisual.astro';
+import data from '../../data/ai-mvp-cleanup.json';
+---
+<ServicePage data={data} visual={CodeVisual}>
+<Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
+</ServicePage>

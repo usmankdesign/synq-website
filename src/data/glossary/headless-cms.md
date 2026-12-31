@@ -7,7 +7,7 @@ lede: "A headless CMS separates your content from the pages that show it. That i
 definition: "A headless CMS is a content management system that stores and edits content without deciding how it looks. Websites and apps fetch the content through an API and display it their own way."
 category: website
 related: [astro, static-site-generator, server-side-rendering, website-migration]
-service: { label: "Astro development", href: "/services#astro-development" }
+service: { label: "Astro development", href: "/services/astro-development" }
 sources:
   - { name: "Sanity: Headless CMS explained", url: "https://www.sanity.io/headless-cms-explained" }
   - { name: "Adobe: What is a headless CMS?", url: "https://business.adobe.com/glossary/headless-cms.html" }
@@ -94,7 +94,7 @@ Nobody will own the connection
 
 ## How does Synq handle headless CMS projects?
 
-Synq starts with who will edit the site. If one or two people update text now and then, we keep content in files. If a team publishes every week, we connect a headless CMS and set up its fields around your sections, so an editor can't break the design. See [Astro development](/services#astro-development) for the kind of site this fits.
+Synq starts with who will edit the site. If one or two people update text now and then, we keep content in files. If a team publishes every week, we connect a headless CMS and set up its fields around your sections, so an editor can't break the design. See [Astro development](/services/astro-development) for the kind of site this fits.
 
 ## Common questions about headless CMS
 

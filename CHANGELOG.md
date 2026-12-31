@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.58.0 · 2027-01-01
+- Five new service pages (Usman): `/services/framer-development`, `/services/webflow-development`, `/services/astro-development`, `/services/custom-development` and `/services/ai-mvp-cleanup`, on `<ServicePage>`, each with its own plan, steps, six results, comparison, prices and questions. The menu, footer, services page, glossary and related services link to them; the announcement bar opens the cleanup page.
+- `SiteVisual` and `CodeVisual`: 23 kinds of product pictures for these pages. 22 new Phosphor icons in `src/icons/ui/`.
+- `<CompareTable own>` names the first column when it is a platform instead of us; the cards section of a service page can carry a text link (`cards.link`).
+
 ## 9.57.3 · 2027-01-01
 - Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.
 - Process is gone from the main menu (Usman); it stays in the Our work menu, the services menu and the footer. On `/process`, Our work is marked as the open item.

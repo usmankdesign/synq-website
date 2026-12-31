@@ -7,7 +7,7 @@ lede: "Every startup takes shortcuts to ship. Technical debt is the bill. Here i
 definition: "Technical debt is the extra work a team faces later because of shortcuts, old decisions or neglected quality in its code."
 category: website
 related: [vibe-coding, design-system, website-migration, design-tokens]
-service: { label: "AI MVP cleanup", href: "/services#ai-mvp-cleanup" }
+service: { label: "AI MVP cleanup", href: "/services/ai-mvp-cleanup" }
 sources:
   - { name: "Martin Fowler: Technical Debt", url: "https://martinfowler.com/bliki/TechnicalDebt.html" }
 updated: "2026-12-31"
@@ -96,7 +96,7 @@ It can, quickly. AI tools produce working code faster than a team can understand
 
 ## How does Synq handle technical debt?
 
-Synq starts with an honest list: what blocks you now, what will block you at the next stage and what can stay. Then we fix it in parts while the product keeps shipping. Prototypes built with AI tools are a common case, covered by [AI MVP cleanup](/services#ai-mvp-cleanup).
+Synq starts with an honest list: what blocks you now, what will block you at the next stage and what can stay. Then we fix it in parts while the product keeps shipping. Prototypes built with AI tools are a common case, covered by [AI MVP cleanup](/services/ai-mvp-cleanup).
 
 ## Common questions about technical debt
 
