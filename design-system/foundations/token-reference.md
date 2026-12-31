@@ -998,7 +998,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--article-column-gap` | `var(--space-64-96)` |
 | `--article-columns` | `var(--grid-split-2-1)` |
 | `--article-padding-top` | `var(--space-24-40)` |
-| `--article-width` | `var(--measure-xl)` |
+| `--article-width` | `var(--measure-lg)` |
 
 ### Avatar
 
