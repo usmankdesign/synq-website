@@ -1,7 +1,8 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import Button from '../components/Button.astro';
 ---
-<LegalPage path="privacy" effective="2026-12-26" title="Privacy policy | Synq"
+<LegalPage path="privacy" effective="2026-12-31" title="Privacy policy | Synq"
   description="How Synq handles personal information on synq.design: what we collect through the contact form and call booking, why, who processes it, and your rights."
   heading={['Privacy', 'policy.']}
   lede="What we collect when you use synq.design, why we collect it, and the choices you have.">
@@ -10,7 +11,7 @@ import LegalPage from '../components/LegalPage.astro';
 <h2>The short version</h2>
 <ul>
 <li>We collect only what you choose to send us through the contact form, a call booking or email, plus the technical data any website needs to stay online and secure.</li>
-<li>synq.design sets no cookies of its own and runs no analytics or advertising trackers.</li>
+<li>We use Google Analytics to see which pages people read. Where the law requires it, it starts only if you accept. You can <a href="#cookies">switch it off</a> at any time. We run no advertising trackers.</li>
 <li>We use your information to reply, scope your project and work with you. We do not sell or share it for advertising.</li>
 </ul>
 
@@ -23,6 +24,8 @@ import LegalPage from '../components/LegalPage.astro';
 <p>We receive whatever you include in your message.</p>
 <h3>When you browse the site</h3>
 <p>Our hosting and security provider, Cloudflare, processes technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. We do not use this data to identify you or build a profile of you.</p>
+<h3>When Google Analytics is on</h3>
+<p>Google Analytics records the pages you view, how far you scroll, the links you click, the site that sent you here, your browser, device type and approximate location, and whether you sent a form or booked a call. It uses a random number to tell visits apart. We never send it your name, email address or anything you write to us, and its advertising features are off. Google uses your IP address to estimate your location and does not store it in Google Analytics.</p>
 
 <h2>How we use it and why</h2>
 <table>
@@ -31,6 +34,7 @@ import LegalPage from '../components/LegalPage.astro';
 <tr><td>Reply to your inquiry and scope a project</td><td>Form, booking and email details</td><td>Steps you ask us to take before a contract, and our legitimate interest in responding</td></tr>
 <tr><td>Deliver and manage a project</td><td>Contact details and project correspondence</td><td>Performance of our contract with you or your company</td></tr>
 <tr><td>Keep the site available and secure</td><td>Technical data</td><td>Our legitimate interest in running a safe website</td></tr>
+<tr><td>Learn which pages help people and improve the site</td><td>Google Analytics data</td><td>Your consent</td></tr>
 <tr><td>Meet legal, tax and accounting duties</td><td>Records connected to an engagement</td><td>Legal obligation</td></tr>
 </tbody>
 </table>
@@ -41,6 +45,7 @@ import LegalPage from '../components/LegalPage.astro';
 <ul>
 <li><strong>Cloudflare</strong>: website hosting, delivery and security, and processing of contact form submissions.</li>
 <li><strong>Cal.com</strong>: call scheduling.</li>
+<li><strong>Google</strong>: website statistics, through Google Analytics.</li>
 <li><strong>Our email and customer relationship tools</strong>: receiving and organizing inquiries and project correspondence.</li>
 </ul>
 <p>We may also disclose information if the law requires it, or to protect our rights or the safety of others.</p>
@@ -50,13 +55,23 @@ import LegalPage from '../components/LegalPage.astro';
 
 <h2>How long we keep it</h2>
 <p>We keep inquiry and booking details for as long as we need them to respond and, if we work together, for the length of the engagement and the period afterwards that tax, accounting and legal duties require. Inquiries that do not lead to a project are deleted when they are no longer needed to follow up. You can ask us to delete your information sooner.</p>
+<p>Google Analytics deletes data about individual visits after 14 months. Totals, such as how many people viewed a page, stay.</p>
 
 <h2>Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct or delete your personal information, to object to or restrict how we use it, to receive a copy in a portable format, and to withdraw consent where we rely on it. To use any of these rights, email <a href="mailto:hello@synq.design">hello@synq.design</a>. We will reply within one month.</p>
 <p>If you are in the UK or the EU, you can also complain to your data protection authority. If you are a California resident, you have the right to know, correct and delete your personal information and not to be discriminated against for exercising these rights. We do not sell or share personal information as those terms are defined under California law.</p>
 
-<h2>Cookies</h2>
-<p>synq.design does not set cookies of its own and uses no analytics or advertising trackers. The Cal.com calendar on the intro page may set cookies needed to run the booking; Cal.com explains these in its own policies. If we add analytics in the future, we will update this policy first.</p>
+<h2 id="cookies">Cookies and your choice</h2>
+<p>Google Analytics sets two cookies, <code>_ga</code> and one that starts with <code>_ga_</code>. They hold a random number and the time of your visit, and last up to 13 months.</p>
+<ul>
+<li><strong>Where the law requires consent</strong>, such as the EU, the UK, Switzerland, Brazil and Canada, we ask first. Nothing loads from Google and no cookie is set unless you accept.</li>
+<li><strong>Elsewhere</strong>, Google Analytics starts when you open the site, and you can switch it off here.</li>
+<li><strong>If your browser sends a Global Privacy Control signal</strong>, we treat it as a no.</li>
+</ul>
+<p>We remember your choice in your browser for a year. If you switch Google Analytics off, we delete its cookies.</p>
+<p id="consent-status" role="status" hidden></p>
+<p id="consent-change" hidden><Button>Change your choice</Button></p>
+<p>The Cal.com calendar on the intro page may set cookies needed to run the booking; Cal.com explains these in its own policies.</p>
 
 <h2>Security</h2>
 <p>The site is served only over HTTPS, with strict security headers and a content security policy. The contact form checks every submission and blocks automated spam. No method of transmission or storage is completely secure, but we limit who can access your information to the people who need it.</p>
@@ -70,3 +85,4 @@ import LegalPage from '../components/LegalPage.astro';
 <h2>Contact</h2>
 <p>Synq, <a href="mailto:hello@synq.design">hello@synq.design</a>.</p>
 </LegalPage>
+<script>import '../scripts/pages/privacy.ts';</script>

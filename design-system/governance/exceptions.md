@@ -2,6 +2,13 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.51.0 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| Consent card in the bottom left corner | Google Analytics, asked for by Usman, 2026-12-31. Only for first visits from countries whose law wants a yes | All pages on synq.design |
+| New text about Google Analytics, a "Change your choice" button | The policy said there were no analytics | `/privacy` |
+
 ## 9.49.0 changes
 
 | Change | Reason | Where |

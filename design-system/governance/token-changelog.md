@@ -2,6 +2,9 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 9.51.0
+**Added, component:** `--consent-card-*` (8): the card that asks before Google Analytics starts.
+
 ## 9.47.0
 **Added, component:** `--deck-slide-scrim` (black at 50%): the overlay between a photo and the white line of an example slide.
 

@@ -205,3 +205,6 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
     up(); setInterval(up, 20000);
   }
 })();
+
+// Google Analytics (lib/analytics.ts), after the page has loaded; only on the live site, so previews and tests are never counted
+if (location.hostname === 'synq.design') addEventListener('load', () => void import('./lib/analytics').then(a => a.start()));

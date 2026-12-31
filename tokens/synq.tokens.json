@@ -7939,6 +7939,93 @@
    }
   }
  },
+ "consent": {
+  "card-bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--consent-card-bg"
+    }
+   }
+  },
+  "card-gap": {
+   "$value": "{space.8}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-8)",
+     "name": "--consent-card-gap"
+    }
+   }
+  },
+  "card-inset": {
+   "$value": "{space.16-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-16-24)",
+     "name": "--consent-card-inset"
+    }
+   }
+  },
+  "card-padding": {
+   "$value": "{space.16-24}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-16-24)",
+     "name": "--consent-card-padding"
+    }
+   }
+  },
+  "card-radius": {
+   "$value": "{radius.surface}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--radius-surface)",
+     "name": "--consent-card-radius"
+    }
+   }
+  },
+  "card-shadow": {
+   "$value": "{elevation.float}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--elevation-float)",
+     "name": "--consent-card-shadow"
+    }
+   }
+  },
+  "card-space": {
+   "$value": "{space.16}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-16)",
+     "name": "--consent-card-space"
+    }
+   }
+  },
+  "card-width": {
+   "$value": "{size.400}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-400)",
+     "name": "--consent-card-width"
+    }
+   }
+  }
+ },
  "contact": {
   "card-actions-gap-x": {
    "$value": "{space.16-20}",

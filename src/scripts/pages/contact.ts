@@ -100,7 +100,7 @@ const PARTIAL_AFTER = 10 * 60 * 1000;   // an open but untouched step 2 counts a
       const fields = [el<HTMLInputElement>('f-name'), el<HTMLInputElement>('f-email')];
       if (!fields.map(valid).every(Boolean)) { fields.find(f => f.getAttribute('aria-invalid') === 'true')?.focus(); return; }
       if (honeypot.value) return;
-      if (partial === 'none') { partial = 'waiting'; setTimeout(sendPartial, PARTIAL_AFTER); }
+      if (partial === 'none') { window.gtag?.('event', 'start_inquiry'); partial = 'waiting'; setTimeout(sendPartial, PARTIAL_AFTER); }
       step(2);
       setTimeout(() => firstChoice()?.focus({ preventScroll: true }), 350);
     });
@@ -137,6 +137,7 @@ const PARTIAL_AFTER = 10 * 60 * 1000;   // an open but untouched step 2 counts a
         if (note) note.innerHTML = 'Something went wrong sending this. Email <a class="link" href="mailto:hello@synq.design">hello@synq.design</a> and we\'ll pick it up from there.';
         return;
       }
+      window.gtag?.('event', 'generate_lead', { lead_source: 'project_form' });
       const first = el<HTMLInputElement>('f-name').value.trim().split(' ')[0];
       const heading = el('dnh');
       heading.textContent = 'Thanks' + (first ? ', ' + first : '') + '. We\'ve got it.';

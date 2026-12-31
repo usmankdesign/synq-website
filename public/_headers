@@ -1,6 +1,6 @@
 # Cloudflare Pages headers. tools/serve.py applies this file in every test run, so the policy is tested, not assumed.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://app.cal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cal.com; font-src 'self'; connect-src 'self' https://app.cal.com https://cal.com; frame-src https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self' https://claude.ai https://*.claudeusercontent.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://app.cal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cal.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://app.cal.com https://cal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; frame-src https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self' https://claude.ai https://*.claudeusercontent.com; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

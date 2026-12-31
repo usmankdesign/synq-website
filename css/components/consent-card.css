@@ -1,0 +1,17 @@
+/* Consent card: asks before Google Analytics starts. White card in the bottom left corner, across the page on phones; the page stays usable.
+   <section class="consent-card" id="consent" aria-labelledby tabindex="-1" hidden>
+     <p class="consent-card-title">Title</p><p class="consent-card-text">Text <a class="link">Privacy policy</a></p>
+     <div class="consent-card-actions"><button class="button button--sm">Decline</button><button class="button button--sm">Accept</button></div>
+   </section>
+   Both buttons look the same: saying no is as easy as saying yes. */
+@layer components {
+.consent-card{position:fixed;z-index:var(--z-overlay);left:var(--consent-card-inset);bottom:var(--consent-card-inset);box-sizing:border-box;width:min(var(--consent-card-width),100% - 2 * var(--consent-card-inset));padding:var(--consent-card-padding);border-radius:var(--consent-card-radius);background:var(--consent-card-bg);box-shadow:var(--ring-control),var(--consent-card-shadow);animation:consent-card-in var(--motion-base) var(--motion-ease)}
+.consent-card:focus{outline:none}
+.consent-card:focus-visible{outline:var(--border-width-thick) solid var(--color-border-strong);outline-offset:var(--focus-ring-offset-2)}
+.consent-card-title{margin:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.consent-card-text{margin:var(--space-title-gap) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);color:var(--color-text-secondary)}
+.consent-card-actions{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--consent-card-gap);margin-top:var(--consent-card-space)}
+.consent-card-actions .button{justify-content:center}
+@keyframes consent-card-in{from{opacity:0;transform:translateY(var(--space-16))}}
+@media (prefers-reduced-motion:reduce){.consent-card{animation:none}}
+}

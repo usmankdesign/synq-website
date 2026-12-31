@@ -51,6 +51,10 @@ Messina Sans is licensed (Luzi Type web licence) and may not sit in a public rep
 - Replies from the studio inbox go out as `hello@synq.design`, Gmail's default sender. A Gmail tab opened before that setting changed may use the old address until it is reloaded.
 - The Worker isn't deployed by the Pages build. After changing it, deploy it separately.
 
+## Analytics
+
+Google Analytics needs no setting in Cloudflare; see `docs/analytics.md`.
+
 ## Domain
 
 1. Add `synq.design` to Cloudflare (Free plan); Cloudflare lists the DNS records it found and gives two nameservers.
