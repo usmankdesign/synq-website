@@ -51,7 +51,7 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Usman Qureshi, founder and design engineer | Synq</title>
-<meta name="description" content="Usman Qureshi founded Synq and has designed for startups since 2016. Two LogoLounge Awards, selected work, areas of expertise and every article.">
+<meta name="description" content="Usman Qureshi founded Synq and has designed for startups since 2016. 3x design award winner. Story, recognition, areas of expertise and articles.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff">
@@ -105,7 +105,7 @@ const ld = {
 </Section>
 
 <Section id="articles" labelledby="articles-h">
-<SectionHead eyebrow={data.articles.eyebrow} title={data.articles.title} titleGrey={data.articles.titleGrey} lede={data.articles.lede} link={data.articles.link} id="articles-h" layout="split" />
+<SectionHead eyebrow={data.articles.eyebrow} title={data.articles.title} lede={data.articles.lede} link={data.articles.link} id="articles-h" layout="split" />
 <ul class="person-articles">{insights.slice(0, 2).map(a => <li><InsightCard article={a} level="h3" /></li>)}
 <li><Card as="div" tone="inverse" class="person-glossary"><h3 class="text-heading-5">{data.articles.glossary.title}</h3><p>{entries.length} {data.articles.glossary.text}</p>
 <ul class="tag-list" aria-label="Terms from the glossary">{terms.map(t => <li><a class="tag tag--inverse" href={t.href}>{t.term}</a></li>)}</ul>
