@@ -16,6 +16,13 @@ updated: "2026-12-31"
 
 Nielsen Norman Group calls it a [living collection](https://www.nngroup.com/articles/design-systems-101/) of assets and standards. "Living" is the important word. A folder of buttons from last year is an archive.
 
+```short
+# In short
+A design system is **rules, parts and documentation**, in design files and in code.
+It pays through repetition. Start with one page and five components.
+Build it together with real screens, and give it an owner.
+```
+
 ## What is included in a design system?
 
 | Layer | Contains | Answers |
@@ -27,17 +34,51 @@ Nielsen Norman Group calls it a [living collection](https://www.nngroup.com/arti
 
 The same parts exist twice, in the design tool and in code. When the two disagree, the code is what customers see.
 
+```flow
+# How a decision travels through the system
+Foundation | A gray for borders.
+Component | A field that uses that border.
+Pattern | A sign-up form made of fields.
+Screen | The page your customer sees.
+```
+
+Change the gray at the start and every form follows. That chain is the difference between a system and a collection of nice screens.
+
 ## Why does a design system matter for a startup?
 
 Speed, mainly. A new settings page becomes an afternoon of putting parts together, and the discussion moves from "which gray?" to "do people need this setting?". It also protects quality while the team grows, because the good decision is the easy one.
 
 There is a newer reason. AI tools copy what they find. Given clear components and rules, they produce screens that fit your product. Given six kinds of button, they invent a seventh.
 
+## Buy, adapt or build your own?
+
+Nielsen Norman Group describes [three ways](https://www.nngroup.com/articles/design-systems-101/) to get a design system, and says most teams take the middle one.
+
+| Way | Good when | The price |
+|---|---|---|
+| Adopt one as it is | Internal tools, early prototypes | You look like everyone who uses it |
+| Adapt one | Most startups | Updates need care |
+| Build your own | Large products with special needs | A team to look after it |
+
+Adapting means taking the hard parts, such as a date picker that works with a keyboard, from a tested library and giving them your look and your rules. Writing those parts yourself takes months and rarely makes a product better.
+
 ## When should you start one?
 
 Start small, early. Before you have customers, a page with your colors, type sizes, spacing and five components is enough. Grow it when a second designer or developer joins, or when you notice people building the same thing twice.
 
 You can wait if you are testing a throwaway prototype. A system pays off through repetition, and there is none yet.
+
+```pair
++ Signs you need one
+The same button exists in three versions
+Designers and developers argue about spacing
+New screens take as long as the first ones
+Rebranding would mean touching every file
+- Signs you can wait
+One product, one designer, one developer
+You may throw the product away next month
+Nobody has built the same thing twice
+```
 
 ## What makes design systems fail?
 
@@ -47,6 +88,8 @@ You can wait if you are testing a throwaway prototype. A system pays off through
 - Nobody owns it.
 
 Large public systems such as [IBM's Carbon](https://carbondesignsystem.com/) are good to learn from. They also have teams your startup doesn't, so copy the thinking and not the size.
+
+A simple measure of health is how many new screens need something the system doesn't have. If it is most of them, the system covers the wrong things. If it is none, look closer, because people may be working around it without telling anyone.
 
 ## How does Synq handle design systems?
 

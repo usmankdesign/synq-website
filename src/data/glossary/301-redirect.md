@@ -11,14 +11,32 @@ service: { label: "website migration service", href: "/services#website-migratio
 sources:
   - { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" }
   - { name: "Google Search Central: How to move a site", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
+  - { name: "IETF: RFC 9110, HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" }
 updated: "2026-12-31"
 ---
 
 The number is an HTTP status code, the short message a server sends with every page. 200 means "here it is", 404 means "not found" and 301 means "moved for good".
 
+```short
+# In short
+A 301 tells browsers and search engines that a page has **moved for good**.
+Use a 302 when the old address will come back.
+One old page, one matching new page, one hop. Keep it for at least a year.
+```
+
 ## Why do 301 redirects matter?
 
 Links to your site live in places you don't control: articles, old emails, bookmarks, AI answers. When an address changes without a redirect, each of those links breaks, and so does the reputation the old page had built. Google says that permanent redirects [don't cause a loss in PageRank](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+```flow
+# What happens when someone opens an old link
+Request | The browser asks for the old address.
+Answer | The server replies 301 and names the new address.
+Second request | The browser goes there by itself.
+Page | The visitor reads the new page and rarely notices.
+```
+
+All of this takes a fraction of a second. The visitor sees the page they wanted, and a search engine updates its records the next few times it passes.
 
 ## 301 or 302: which one should you use?
 
@@ -32,6 +50,8 @@ Ask one question: will the old address ever come back?
 
 308 and 307 are their stricter relatives. They mean the same and also keep the type of request, which matters for forms and APIs more than for pages.
 
+Redirects can also be made in the page itself. Google [prefers redirects made on the server](https://developers.google.com/search/docs/crawling-indexing/301-redirects), and names JavaScript as the last resort, because the page has to be loaded and run before anyone learns that it moved.
+
 ## How do you set up redirects well?
 
 - Send each old page to the page that replaces it, not to the homepage. A pile of redirects to the homepage helps nobody.
@@ -39,6 +59,33 @@ Ask one question: will the old address ever come back?
 - Keep them for at least a year. Longer is better, and they cost almost nothing.
 - Update your own links too, so visitors on your site never pass through a redirect.
 - Keep the list in one file with the rest of the code, so the next team can see what was moved and why.
+
+```file
+# _redirects, as used on Cloudflare Pages
+/about-us        /about                    301
+/blog/pricing    /pricing                  301
+/blog/*          /journal/:splat           301
+/summer-offer    /pricing                  302
+```
+
+Every line reads the same way: old address, new address, code. The third line moves a whole folder, so a hundred articles don't need a hundred lines. The last one is a campaign that will end, which is why it is a 302.
+
+## What are the most common redirect mistakes?
+
+```pair
++ Do this
+Old product page to the new product page
+Old address straight to the final one
+Test the list on a preview before launch
+Update links in your menu, emails and ads
+- Not this
+Every old page to the homepage
+A to B, B to C, C to D
+Find out from an angry customer
+Rely on redirects for your own links
+```
+
+The loop deserves its own warning. If A points to B and B points back to A, the browser gives up and shows an error. It usually happens when two people add rules in two places, for example in the host and in the CMS. Keep one list.
 
 ## How do you check that a redirect works?
 

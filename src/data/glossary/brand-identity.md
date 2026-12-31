@@ -16,6 +16,13 @@ updated: "2026-12-31"
 
 The word is often used for the logo alone. A logo is the signature. The identity is the handwriting, and people should recognize it even when the signature is covered.
 
+```short
+# In short
+The brand is what people think. The identity is **what you give them to recognize**.
+Position comes first. Without it, every design choice is a matter of taste.
+Grow it in steps: a simple mark early, a full identity when something works.
+```
+
 ## Brand, brand identity or logo: what is the difference?
 
 Nielsen Norman Group describes a brand as a [perception that comes from all of a person's experiences](https://www.nngroup.com/articles/brand-experience-ux/) with a company. You can influence it and you can't own it. The identity is the part you control.
@@ -38,6 +45,16 @@ Nielsen Norman Group describes a brand as a [perception that comes from all of a
 
 Position comes first on purpose. Without it, choosing a color is only a matter of taste.
 
+```flow
+# The order that saves the most work
+Position | Who it is for, and why you.
+Message | The sentence people should repeat.
+Look | Logo, color, type and pictures.
+Use | Website, product, deck, posts.
+```
+
+Teams that begin with the look go back later, because the first question about any logo is "does it fit us?", and nobody has written down who "us" is.
+
 ## When should a startup invest in brand identity?
 
 In steps that match your stage.
@@ -48,11 +65,33 @@ In steps that match your stage.
 
 A sign that it is time: every new page, slide and ad starts with a discussion about how it should look.
 
+## What does a startup need at each stage?
+
+| | Before launch | First customers | Growth |
+|---|---|---|---|
+| Logo | A clean word mark | Mark plus small icon | Full set for every use |
+| Color and type | Two colors, one font | A small palette with roles | Tokens in design and code |
+| Message | One sentence | Position and three proofs | Messages for each audience |
+| Guidelines | None | One page | A website with templates |
+| Motion | None | A logo animation | Rules for product and video |
+
+Read it as a ceiling as much as a floor. A motion system before the first customer is money that should have gone into the product.
+
 ## What makes a brand identity work?
 
 Being recognizable beats being beautiful. Put your homepage next to four competitors, cover the logos and ask someone which is which. In software, many can't be told apart, and that is an opportunity.
 
 It also has to survive ordinary use. If only a senior designer can make it look good, it isn't finished.
+
+```swap
+# A position nobody remembers, and one they can repeat
+The all-in-one platform for modern teams | Payroll for companies with contractors in ten countries
+We empower businesses with AI | Your support inbox, answered overnight
+Innovative solutions for finance | Close your books in two days, not ten
+^ Example lines, written to show the difference.
+```
+
+Three quick tests before you approve anything: does the mark still read at the size of a browser tab, does a page look like you with the logo covered, and can a colleague without design training make a decent slide with it?
 
 ## How does Synq handle brand identity?
 

@@ -17,9 +17,28 @@ updated: "2026-12-31"
 
 A citation is different from a mention. A mention names your company in the text. A citation links to a page. You can have either without the other, and you want both: the mention puts you on the shortlist, the citation gives people a way to check.
 
+```short
+# In short
+A **citation links to your page**. A mention only names you. Aim for both.
+Pages get cited when a crawler can read them and one passage answers one question.
+Track the same questions every month and look at the trend.
+```
+
 ## Why do AI citations matter?
 
 A citation is proof next to a claim. Someone who reads that your product fits their problem can open the source right there, and those visitors arrive already knowing what you do. Citations also show you which of your pages a machine finds clear enough to rely on, which is a useful test of your writing.
+
+```stats
+# Where Google's AI Overviews take their sources from
+37.9% | of cited pages rank in the top 10 for the same search
+31.2% | rank from 11 to 100
+31.0% | don't rank in the top 100 at all
+^ Ahrefs, 863,000 searches and about 4 million links, [published March 2026](https://ahrefs.com/blog/ai-overview-citations-top-10).
+```
+
+For a young company the last number is the good news. Almost a third of the sources would have been invisible in a normal search, and were chosen because they answered part of the question well.
+
+Text isn't the only kind of source. In the same study, YouTube made up 5.6% of all cited addresses, and 18.2% of those from outside the top 100. A clear product demo with a good description can be cited where your page isn't.
 
 ## What makes a page get cited?
 
@@ -30,11 +49,33 @@ No AI company publishes a formula, but the evidence points the same way.
 - **It carries evidence.** In controlled tests, adding sources, quotations and statistics [made a page more visible](https://arxiv.org/abs/2311.09735) in generated answers.
 - **It can be quoted alone.** A passage that names its subject survives being lifted out of the page.
 
+## What does a quotable passage look like?
+
+It names the subject, states the fact and carries its own evidence. Read the passage alone, without the page around it, and ask whether a stranger would understand it.
+
+```swap
+# The same claim, written to be skipped and written to be quoted
+We offer flexible plans for teams of every size. | Acme costs $12 per person a month, with a free plan for up to three people.
+It works with all your favorite tools. | Acme connects to Slack, HubSpot and Google Calendar.
+Our customers love the results. | Northwind cut invoice time from six days to two in 2026.
+^ Example company and numbers, made up to show the difference.
+```
+
 ## How do you track AI citations?
 
 Pick 20 to 30 questions a real buyer would ask, run them in the assistants your buyers use and write down who is named and which pages are linked. Repeat every month with the same questions. Answers vary from run to run, so look at the trend and never at a single result.
 
 Then look at your analytics for visits from chatgpt.com, perplexity.ai and similar sites. The numbers are usually small, and part of the traffic arrives without a referrer.
+
+| Write down each month | Why |
+|---|---|
+| The question, word for word | So the results can be compared |
+| Assistant and date | Each one uses different sources |
+| Who is named, in which order | Shows your real competitors |
+| Which pages are linked | Shows what kind of page wins |
+| What is said about you | Wrong facts can be corrected at the source |
+
+The last row is often the most useful. If an assistant gives an old price, it read the old price somewhere. Find that page and fix it, or ask the owner to.
 
 ## Which pages earn citations?
 

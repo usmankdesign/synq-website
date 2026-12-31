@@ -10,10 +10,18 @@ related: [conversion-rate-optimization, landing-page, ux-audit, social-proof]
 service: { label: "conversion optimization", href: "/services#conversion-optimization" }
 sources:
   - { name: "Nielsen Norman Group: A/B testing 101", url: "https://www.nngroup.com/articles/ab-testing/" }
+  - { name: "Nielsen Norman Group: Conversion rates", url: "https://www.nngroup.com/articles/conversion-rates/" }
 updated: "2026-12-31"
 ---
 
 Version A is what you have now. Version B has one change. Because both run at the same time, a holiday or a news story affects them equally, and the difference that remains comes from your change.
+
+```short
+# In short
+Two versions, shown **at the same time** to randomly chosen visitors, and one metric that decides.
+You need thousands of visitors per version. Without them, the result is noise.
+Test big questions such as the offer and the headline before small ones such as a color.
+```
 
 ## How do you run an A/B test?
 
@@ -26,6 +34,16 @@ Nielsen Norman Group describes [four steps](https://www.nngroup.com/articles/ab-
 
 Then leave it alone until the planned end. Stopping when the numbers look good is the most common way to fool yourself.
 
+```flow
+# From an idea to a decision
+Hypothesis | What you will change and why it should help.
+Sample | How many visitors you need, worked out in advance.
+Run | Both versions at once, for full weeks.
+Decide | Keep the winner, or keep the original.
+```
+
+Run for full weeks, because people behave differently on a Tuesday morning and a Sunday evening. A test that covers ten days counts one weekend and two Mondays, and that alone can tilt the result.
+
 ## How much traffic do you need?
 
 More than most startups expect. In Nielsen Norman Group's example, a page with a 3% rate that hopes to detect a 20% improvement needs [about 13,000 users](https://www.nngroup.com/articles/ab-testing/). The lower your rate and the smaller the change, the more you need.
@@ -36,9 +54,30 @@ More than most startups expect. In Nielsen Norman Group's example, a page with a
 | Hundreds | Tests of large changes only |
 | Dozens | Interviews, usability tests, before and after comparison |
 
+```chart
+# Visitors needed for each version, starting from a 3% conversion rate
+To detect 10% more | 53208 | 53,208
+To detect 20% more | 13911 | 13,911
+To detect 30% more | 6451 | 6,451
+*To detect 50% more | 2514 | 2,514
+^ Our calculation with the usual settings: 95% significance and 80% power, two-sided. "20% more" means from 3% to 3.6%.
+```
+
+The pattern matters more than the exact figures. Halving the effect you want to detect takes about four times the visitors. That is why a small site should test bold changes: a new offer can move the rate by half, and a new button color can't.
+
+Your starting rate counts too. With the same settings and a 20% improvement, a page at 1% needs about 42,700 visitors per version and a page at 5% about 8,200.
+
 ## What is statistical significance?
 
 It tells you how surprised you should be. The usual level of 95% means that a difference this large would be rare if both versions were in fact equal. It doesn't say that the improvement is large, or that it matters to the business. A result can be significant and useless.
+
+## What are the most common A/B testing mistakes?
+
+- **Stopping early.** Results swing in the first days. If you check every morning and stop at the first good one, you will find a winner in two identical pages.
+- **Changing several things.** The new version wins and nobody knows why.
+- **Counting the wrong thing.** More clicks on "Start trial" are worth little if fewer people finish the setup.
+- **Ignoring who took part.** A test during a big campaign tells you about campaign visitors.
+- **Forgetting the result.** Write down what you tested, what happened and what you believe now. In a year, someone will suggest the same test.
 
 ## What is worth testing?
 

@@ -5,12 +5,10 @@ import PageHeader from '../components/PageHeader.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Section from '../components/Section.astro';
-import SectionHead from '../components/SectionHead.astro';
 import Filter from '../components/Filter.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import TermList from '../components/TermList.astro';
-import PointList from '../components/PointList.astro';
 import Cta from '../components/Cta.astro';
 import { entries, categories, updated, dateLabel } from '../data/glossary';
 import '../../css/components/field.css';
@@ -20,12 +18,6 @@ const URL = 'https://synq.design/glossary';
 const n = entries.length;
 const items = entries.map(e => ({ ...e, label: categories.find(c => c.id === e.category)!.label }));
 const options = [{ id: 'all', label: 'All', count: n }, ...categories.map(c => ({ ...c, count: entries.filter(e => e.category === c.id).length }))];
-const rules = [
-  { name: 'The answer comes first', text: 'Every page opens with the definition in one or two sentences. Read on only if you need more.' },
-  { name: 'Numbers have a source', text: 'Each figure links to the study or document it comes from, with its year, so you can check it yourself.' },
-  { name: 'The limits are included', text: 'We say when something is not worth your money or time, also when it is a service we sell.' },
-  { name: 'Pages carry a date', text: 'Search and AI change every few months. The date shows when we last checked the facts on a page.' },
-];
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -78,10 +70,6 @@ const ld = {
 <div class="glossary-empty" id="term-empty" hidden><p>No term matches your search yet.</p><Button id="term-reset">Show all terms</Button></div>
 </Section>
 
-<Section labelledby="rules-h">
-<SectionHead eyebrow="How we write" title="Short answers" titleGrey="you can check." lede="Four rules every page in this glossary follows, so you can trust and quote it." id="rules-h" layout="split" />
-<PointList items={rules} />
-</Section>
 <Cta />
 <script>import '../scripts/pages/glossary.ts';</script>
 </Page>

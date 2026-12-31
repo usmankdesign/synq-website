@@ -12,10 +12,18 @@ service: { label: "Astro development", href: "/services#astro-development" }
 sources:
   - { name: "web.dev: Rendering on the web", url: "https://web.dev/articles/rendering-on-the-web" }
   - { name: "Astro documentation: Why Astro?", url: "https://docs.astro.build/en/concepts/why-astro/" }
+  - { name: "Web Almanac 2025: Page weight", url: "https://almanac.httparchive.org/en/2025/page-weight" }
 updated: "2026-12-31"
 ---
 
 Think of a printed menu instead of a waiter who writes it out for each guest. The build runs when you change something, and everyone gets the same ready page from a server close to them. Astro, Hugo, Eleventy and Jekyll are common generators, and Next.js can work this way too.
+
+```short
+# In short
+Pages are built **once, before anyone visits**, and then only handed out.
+That makes them fast, cheap to host and hard to attack.
+Content that changes every minute needs a server or a script for that part.
+```
 
 ## How does a static site generator work?
 
@@ -23,6 +31,15 @@ Think of a printed menu instead of a waiter who writes it out for each guest. Th
 2. The generator combines it with your templates and creates [one HTML file for each address](https://web.dev/articles/rendering-on-the-web).
 3. The files go to a content delivery network, which keeps copies around the world.
 4. A visitor gets the nearest copy. Nothing is calculated on the way.
+
+```file
+# From one content file to one page (example)
+blog/first-hire.md      What you write
+layouts/article.html    How every article looks
+dist/first-hire.html    What the build makes, and visitors get
+```
+
+Change the layout, and the next build updates every article. Change the article, and only the words are different. Nobody copies a header by hand.
 
 ## Why do startups use static sites?
 
@@ -32,11 +49,39 @@ Think of a printed menu instead of a waiter who writes it out for each guest. Th
 - **Readability.** Search engines and AI crawlers receive the full text in the first response.
 - **History.** Every change is recorded, and going back to yesterday's version takes a minute.
 
+```stats
+# Why weight matters: a typical home page on a phone
+2.6 MB | total size of the page
+632 KB | of it is JavaScript
+22 KB | of it is the HTML with the text
+^ Medians from the [Web Almanac 2025](https://almanac.httparchive.org/en/2025/page-weight).
+```
+
+A static page can be heavy too, if you fill it with video and scripts. The method removes the waiting for a server. What you put on the page is still your decision.
+
 ## What are the limits of a static site?
 
 A page shows what was true at the last build. That is fine for a pricing page and wrong for a stock level or an account screen. Very large sites also take longer to build, and editors have to wait a moment before a change is live.
 
 Most of these limits have a fix. A form can call a small function, a live number can load in the browser and single pages can be rendered on request.
+
+| You need | On a static site |
+|---|---|
+| A contact form | A small function that receives it |
+| Search | An index made at build time |
+| Comments or reviews | A service, loaded when people scroll there |
+| Today's price or stock | A small request from the browser |
+| Pages for signed-in users | Render these on a server |
+| Scheduled posts | A build that starts at a fixed time |
+
+## How do you choose a static site generator?
+
+- **Who will work on it?** Choose one your team can read. A popular tool also means that AI assistants know it well.
+- **How many pages?** Hundreds are easy for any of them. With tens of thousands, compare build times first.
+- **Do you need interactive parts?** Some are made for text only, others let you add components.
+- **Where does the content live?** Files in the project are the simplest start. A CMS can follow.
+
+Don't spend weeks on this. Content in plain files moves from one tool to another without much trouble.
 
 ## Static, server-rendered or client-rendered?
 

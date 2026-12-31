@@ -12,6 +12,9 @@ import TextLink from './TextLink.astro';
 import type { Author } from '../data/authors';
 import { monthLabel } from '../data/glossary';
 import '../../css/components/article.css';
+import '../../css/components/figure.css';
+import '../../css/components/check-mark.css';
+import '../../css/components/qa.css';
 interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string;
   contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } } }
 const { back, name, lines, lede, intro, author, updated, contents, next } = Astro.props;
@@ -31,7 +34,7 @@ const { back, name, lines, lede, intro, author, updated, contents, next } = Astr
 <Card as="div" size="sm" class="article-next"><p class="article-next-title">{next.title}</p><p class="article-next-text">{next.text}</p><Button href="intro.html" variant="primary">Book a call</Button>{next.link && <p class="article-next-link"><TextLink href={next.link.href}>{next.link.label}</TextLink></p>}</Card>
 </div></aside>
 <div class="article-body">
-<Prose><slot /></Prose>
+<Prose class="prose--rich"><slot /></Prose>
 <slot name="after" />
 <Card as="div" class="article-about">
 <h2 class="article-about-label" id="author">About the author</h2>

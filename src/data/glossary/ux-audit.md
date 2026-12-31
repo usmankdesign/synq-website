@@ -10,16 +10,46 @@ related: [conversion-rate-optimization, wireframe, ab-testing, landing-page]
 service: { label: "UX audit", href: "/services#ux-audit" }
 sources:
   - { name: "Nielsen Norman Group: UX expert reviews", url: "https://www.nngroup.com/articles/ux-expert-reviews/" }
+  - { name: "Nielsen Norman Group: Severity ratings for usability problems", url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/" }
 updated: "2026-12-31"
 ---
 
 Researchers call it an expert review. The reviewer walks through the product as a user would, compares what happens with known principles and your data, and writes down each problem with its likely effect.
+
+```short
+# In short
+An expert finds **where people get stuck and what to do about it**.
+Findings need an order. Five that cost you customers matter more than forty small ones.
+It is quicker than research and doesn't replace it.
+```
 
 ## What does a good UX audit include?
 
 Nielsen Norman Group lists five parts of a [useful review](https://www.nngroup.com/articles/ux-expert-reviews/): what works well, the problems, how severe each one is, a recommendation for each and examples of better solutions.
 
 The first is easy to skip and matters a lot. If nobody writes down what already works, the redesign removes it. The third makes the report usable: forty findings without an order are a list, while five that cost you signups are a plan.
+
+```flow
+# How a UX audit runs
+Goal | What should improve, and for whom?
+Walk through | The reviewer does the main tasks.
+Rank | Each problem gets a severity.
+Fix | The first solutions are drawn.
+```
+
+## How are problems ranked?
+
+Nielsen Norman Group uses a [scale from 0 to 4](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/). It looks at how often a problem occurs, how hard it is to get past and whether it keeps coming back.
+
+| Rating | Meaning | Example |
+|---|---|---|
+| 0 | Not a usability problem | A matter of taste |
+| 1 | Cosmetic, fix if there is time | Icons of slightly different size |
+| 2 | Minor, low priority | A label that needs a second look |
+| 3 | Major, fix soon | The price is hard to find |
+| 4 | Serious, fix before release | People can't finish the payment |
+
+The examples are ours. The useful part is the discussion: two reviewers who rate separately and then compare will notice what each of them missed.
 
 ## UX audit, user testing or analytics?
 
@@ -33,6 +63,14 @@ They answer different questions, and each has a blind spot.
 
 The usual order is analytics to find the place, an audit to find likely causes and testing for the questions that remain.
 
+```swap
+# A finding nobody can use, and one a team can act on
+The form is confusing. | Step 2 asks for a tax number without saying why. Move it after the trial starts.
+Improve the navigation. | "Solutions" hides pricing. Add Pricing to the menu.
+The page feels cluttered. | Four buttons compete at the top. Keep "Start trial" and turn the others into links.
+^ Example findings.
+```
+
 ## When should a startup get a UX audit?
 
 - People sign up and don't come back.
@@ -42,6 +80,18 @@ The usual order is analytics to find the place, an audit to find likely causes a
 - The product grew for two years without anyone looking at the whole.
 
 An outsider sees more. After a year with a product, you no longer notice the button that means nothing to a new visitor.
+
+## What can you check yourself first?
+
+Take an hour before you pay anyone. Use a phone, a private window and an address you have never signed up with.
+
+1. Read only the first screen. Can you say what the product does and for whom?
+2. Find the price. Count the taps.
+3. Sign up and write down every question you are asked.
+4. Stop halfway and come back the next day. Do you know where you were?
+5. Make a mistake on purpose. Does the message tell you how to fix it?
+
+You will find some of the problems. The rest are the ones you can no longer see, and that is what an outsider is for.
 
 ## What should you ask before you buy one?
 

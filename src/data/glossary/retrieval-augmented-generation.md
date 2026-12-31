@@ -17,6 +17,13 @@ updated: "2026-12-31"
 
 The name comes from a [2020 paper](https://arxiv.org/abs/2005.11401) by Patrick Lewis and colleagues, who found that a model with access to a searchable copy of Wikipedia gave more specific and factual answers than the same kind of model without it.
 
+```short
+# In short
+RAG lets a model **look things up before it answers**.
+Update a document and the next answer can use it. No new training is needed.
+Most failures come from missing or outdated documents, not from the model.
+```
+
 ## How does RAG work?
 
 1. **Prepare.** Documents are split into passages and stored so that they can be searched by meaning.
@@ -25,9 +32,33 @@ The name comes from a [2020 paper](https://arxiv.org/abs/2005.11401) by Patrick 
 
 The model isn't trained again. Change a document and the next answer can use the new version.
 
+```flow
+# "Can I cancel in the middle of the month?"
+Question | A customer asks the support assistant.
+Search | It finds two passages in your terms.
+Answer | It writes a reply from those passages.
+Source | It links to the paragraph it used.
+```
+
+The quality is decided in the second step. If the search returns the terms from last year, the answer will be fluent, polite and wrong.
+
 ## Why does RAG matter if you don't build AI?
 
 Because it is how your content gets used. Google calls the same idea [grounding](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): its AI features fetch pages from the search index, then write a response with links to them. A page that is easy to retrieve and clear in short passages is a better source, whether the reader is a support bot or an AI search engine.
+
+## How should documents be written for RAG?
+
+A system reads passages, not whole documents. A passage that depends on the one before it loses its meaning.
+
+```swap
+# A passage that needs its neighbors, and one that stands alone
+It costs $12, but this doesn't apply in the cases above. | The Team plan costs $12 per person a month. Schools and nonprofits pay $6.
+See the previous section for limits. | The Free plan is limited to three people and one project.
+As of now this isn't supported. | Acme doesn't support bank transfers from Brazil (checked in December 2026).
+^ Example product with made-up prices.
+```
+
+The same habits help people who arrive in the middle of a page from a search result.
 
 ## RAG or fine-tuning: which one do you need?
 
@@ -48,6 +79,20 @@ Most product teams start with RAG, because their problem is missing knowledge an
 - The system retrieves something the user wasn't allowed to see.
 
 Three of these four are content and permission problems. Cleaning up the documents usually helps more than changing the model.
+
+| What you see | Where to look |
+|---|---|
+| "I don't know" although the answer exists | Search: other words are used in the document |
+| A confident wrong answer | The passage was missing or outdated |
+| An answer that mixes two products | Passages don't name their subject |
+| Right answer, wrong source | The link between passage and document |
+| Private information in an answer | Access rights in the search, not the model |
+
+## How do you test a RAG system?
+
+Collect 50 real questions with the correct answer and the document it comes from. Check two things separately: was the right passage found, and was the answer faithful to it? When you mix the two, you end up changing the model to fix a search problem.
+
+Add questions that have no answer in your documents. A good system says so.
 
 ## What does a good RAG interface look like?
 

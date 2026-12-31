@@ -16,6 +16,13 @@ updated: "2026-12-31"
 
 They are also called a brand book or style guide. Their purpose is practical: someone who has never met your designer should be able to make a slide, a banner or a partner page that looks like you.
 
+```short
+# In short
+Guidelines answer the questions people have when **they make something for you**.
+One useful page beats eighty that nobody opens.
+Templates prevent more mistakes than rules do.
+```
+
 ## What should brand guidelines include?
 
 Start with the questions people really ask.
@@ -32,11 +39,41 @@ Start with the questions people really ask.
 
 The [GitHub Brand Toolkit](https://brand.github.com/) is a good public example. It covers the foundations and then shows the brand in use, from presentations to motion, next to files anyone can download.
 
+```pair
++ A rule people can use
+Logo: never smaller than 24 pixels high
+Black text on yellow, never white
+Headlines in sentence case, no full stop
+Say "customers", not "users"
+- A rule that helps nobody
+Give the logo room to breathe
+Use color with confidence
+Our type is modern yet timeless
+Our voice is human
+```
+
+The first list can be checked by someone who has never met your designer. If two people can read a rule and do opposite things, rewrite it.
+
 ## How long should brand guidelines be?
 
 As long as the questions, and no longer. A young startup can fit everything on one page. Pages about the philosophy behind the logo's curve impress clients of design agencies and help nobody make a slide.
 
 A useful test: give the document to someone outside marketing and ask for a social post in fifteen minutes. Whatever they had to ask you is missing.
+
+## What does a one-page version look like?
+
+```file
+# Brand on a page (example)
+Logo       logo.svg, on white, black or yellow
+Space      The height of the first letter on every side
+Colors     Ink #171717   Paper #FFFFFF   Yellow #FFEB69
+Type       Inter 600 for headlines, 400 for text
+Voice      Short sentences. Say what it does, then why.
+Files      brand.example.com
+Ask        Dana, design
+```
+
+That is enough for a partner to make a slide and for a new colleague to write a post. When someone asks a question the page doesn't answer, add one line.
 
 ## How do you get people to follow them?
 
@@ -45,6 +82,12 @@ A useful test: give the document to someone outside marketing and ask for a soci
 - Show right and wrong side by side.
 - Explain the reason in one line, so people can decide about cases you didn't foresee.
 - Name a person to ask.
+
+## Do brand guidelines work for AI tools?
+
+Yes, if they are written as text. People now make drafts with AI, and a tool can only follow what it can read. A PDF full of pictures gives it nothing. A page with color codes, font names, words to use and words to avoid can be handed to any assistant along with the task.
+
+Add two or three finished examples of your own writing. Models copy examples better than they follow adjectives, and so do people.
 
 ## Brand guidelines or design system?
 

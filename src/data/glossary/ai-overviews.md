@@ -17,17 +17,57 @@ updated: "2026-12-31"
 
 They are one of two generative features in Google Search. The other, AI Mode, is a full conversation where the whole page is an answer. Both read pages from Google's own index and link to them.
 
+```short
+# In short
+Google writes a summary from pages in **its own index** and links to them.
+Fewer people click below a summary, so pages must offer more than it can.
+There is no special code for it. Clear answers and original facts decide.
+```
+
 ## How do AI Overviews choose their sources?
 
 Google explains two steps. First, a "query fan-out": the system runs several related searches at once, not only the words you typed. Then it [grounds the answer](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) in pages its core ranking systems return for those searches.
 
 That is why the cited page is often not the one ranking first for the original query. Ahrefs looked at 4 million AI Overview links and found that [about 38% came from pages in the top 10](https://ahrefs.com/blog/ai-overview-citations-top-10) for the same search in early 2026, down from about 76% in its July 2025 study.
 
+```chart
+# Share of AI Overview sources that rank in Google's top 10 for the same search
+July 2025 | 76 | about 76%
+*Early 2026 | 37.9 | 37.9%
+max: 100
+^ Ahrefs, [two studies of AI Overview links](https://ahrefs.com/blog/ai-overview-citations-top-10). The method changed between them, so read it as a direction.
+```
+
+The practical lesson: ranking first is no longer the only way in. The questions around the main one matter as much. For "best payroll software for startups" these may be "payroll for contractors", "payroll cost per employee" and "how to switch payroll provider", and each can bring a different source.
+
 ## What do AI Overviews do to clicks?
 
 They reduce them for many searches. Pew Research Center followed 900 US adults in March 2025 and found an AI summary on 18% of their Google searches. People clicked a regular result in [8% of visits with a summary and 15% without](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), and clicked a link inside the summary in 1%.
 
 Simple questions lose the most. Pages that help someone choose, compare prices or see real work still earn the visit, because a summary can't replace them.
+
+```chart
+# How often people clicked in Pew's study, by type of results page
+No AI summary, a regular result | 15 | 15%
+AI summary, a regular result | 8 | 8%
+*AI summary, a link inside it | 1 | 1%
+^ [Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), 900 US adults, searches in March 2025.
+```
+
+People also stopped sooner: 26% ended their session after a page with a summary, against 16% without one.
+
+## Which searches show an AI Overview?
+
+Longer ones and questions. In Pew's study only 8% of searches with one or two words had a summary, against 53% of those with ten words or more. Searches that began with a question word had one in 60% of cases. The typical summary was 67 words long.
+
+| Kind of search | Summary likely? | What still earns the click |
+|---|---|---|
+| "What is" and "how to" | Yes | A tool, a template, an example |
+| Comparisons | Often | Real experience and a clear verdict |
+| Your company's name | Less often | Your own site, up to date |
+| Ready to buy | Less often | Price, proof and an easy next step |
+
+The table is our reading of the study, not a result from Pew.
 
 ## What makes a page eligible?
 

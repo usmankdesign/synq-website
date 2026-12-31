@@ -17,11 +17,35 @@ updated: "2026-12-31"
 
 The term comes from a 2023 paper by Pranjal Aggarwal and colleagues, later presented at the KDD 2024 conference. The authors called AI systems that search, read and then write an answer "generative engines", and tested which changes to a page made it more visible in those answers.
 
+```short
+# In short
+GEO improves how visible a source is in **text written by AI**.
+In the original study, quotations, statistics and sources helped most.
+Stuffing keywords made pages less visible.
+```
+
 ## What did the GEO research find?
 
 The study reported that GEO methods can raise a source's visibility in generative answers [by up to 40%](https://arxiv.org/abs/2311.09735). The methods that worked best were the ones a careful editor would ask for: citing sources, adding relevant quotations and adding statistics. The effect differed by subject, so what helps a legal page may not help a product page.
 
 Two cautions belong with that number. It comes from a controlled benchmark, not from live ChatGPT or Google results, and visibility in an answer isn't the same as traffic or sales.
+
+```chart
+# How visible a source was after each change (higher is better)
+*Add quotations | 27.2
+Add statistics | 25.2
+Improve fluency | 24.7
+Cite sources | 24.6
+Use technical terms | 22.7
+Make it easier to read | 22.0
+Sound more authoritative | 21.3
+Use unusual words | 20.5
+No change | 19.3
+Stuff in keywords | 17.7
+^ Share of the answer that came from the source, weighted by position. [Table 1 of the GEO paper](https://arxiv.org/html/2311.09735v3).
+```
+
+Look at what sits below "no change". Repeating keywords, the oldest habit in search marketing, made things worse. Sounding sure of yourself helped only a little. Evidence did the work.
 
 ## How do you apply GEO to a page?
 
@@ -30,6 +54,16 @@ Two cautions belong with that number. It comes from a controlled benchmark, not 
 - Quote people who know the subject, with their name and role.
 - Name the subject in each section, so a paragraph still makes sense when it is lifted out of the page.
 - Keep dates visible and update the page when the facts change.
+
+```swap
+# One sentence before and after
+Remote teams often struggle with onboarding. | In our 2026 survey of 214 remote teams, 61% said onboarding takes too long.
+Security is important to us. | "We store no card numbers," says Dana Lee, head of engineering at Acme.
+Switching is quick. | Moving your data takes one afternoon for a team of 20.
+^ Example sentences. People, companies and numbers are made up.
+```
+
+Use only real evidence. An invented number is worse than none: it can be checked, and an assistant that repeats it puts your name next to a mistake.
 
 ## GEO, AEO or SEO: which one do you need?
 
@@ -40,6 +74,18 @@ You need one program, not three. A page has to be crawled and indexed before any
 | SEO | Search marketing | Ranking pages in search results |
 | AEO | Marketing teams | Being the answer an assistant gives |
 | GEO | Academic research | Being a visible source in generated text |
+
+## Where should you start with GEO?
+
+```flow
+# Four afternoons that cover most of it
+Pick | The five pages that should bring customers.
+Mark | Every claim without a number, name or source.
+Fill | Add the evidence, or delete the claim.
+Repeat | Check the questions again next month.
+```
+
+Deleting is a real option. A shorter page where every sentence says something is easier to quote than a long one where the good passage is hard to find.
 
 ## How does Synq handle GEO?
 

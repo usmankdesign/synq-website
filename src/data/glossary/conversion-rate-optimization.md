@@ -17,9 +17,27 @@ updated: "2026-12-31"
 
 The conversion rate is the [percentage of users who take a desired action](https://www.nngroup.com/articles/conversion-rates/). If 2,000 of 100,000 visitors buy, it is 2%. The action can be a purchase, a trial, a demo request or a finished setup.
 
+```short
+# In short
+CRO raises the **share of visitors who act**, so every visit is worth more.
+Most of the work is finding out why people stop. Testing comes after.
+With little traffic, talk to customers and make larger changes.
+```
+
 ## Why does conversion rate optimization matter?
 
 It improves everything you spend on traffic. If a page goes from 2% to 3%, the same ad budget brings half as many customers again, and every future campaign starts from the better number. For a startup with a small budget that is often cheaper than buying more visits.
+
+```chart
+# Median conversion rate of SaaS landing pages, by where visitors come from
+*Email | 16.9 | 16.9%
+Paid search | 4.1 | 4.1%
+Paid social | 2.9 | 2.9%
+Display ads | 0.3 | 0.3%
+^ [Unbounce](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/). People who open your emails already know you, so compare like with like.
+```
+
+This is why one average for the whole site says little. If you start buying social ads, the total rate drops even when every page works as well as before. Look at each source by itself.
 
 ## How does the CRO process work?
 
@@ -31,6 +49,22 @@ It improves everything you spend on traffic. If a page goes from 2% to 3%, the s
 
 Most of the value is in step two. Teams that skip it end up testing opinions.
 
+## How do you find the biggest drop?
+
+Write the path as numbers. Here is an example for a product with a free trial.
+
+```chart
+# One month, from first visit to paying customer (example)
+Visited the site | 10000 | 10,000
+Saw the pricing page | 2400 | 2,400
+Started a trial | 300 | 300
+Finished the setup | 90 | 90
+*Paid | 45 | 45
+^ Made-up numbers to show the method.
+```
+
+The first drop looks the largest, but most of those visitors were never going to buy. The step from trial to setup is more interesting: 210 people wanted the product enough to sign up and then didn't get it running. Fixing that could double the customers without one more visit.
+
 ## What usually holds people back?
 
 | What you see | Likely cause |
@@ -39,6 +73,8 @@ Most of the value is in step two. Teams that skip it end up testing opinions.
 | They read and don't act | A doubt nobody answered: price, effort, risk |
 | They start the form and stop | It asks too much, too early |
 | They sign up and disappear | The first use doesn't show the value |
+
+Words are often the cheapest fix. In Unbounce's data, SaaS pages written at the level of a [fifth to seventh grader](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/) converted at 12.9% and pages at professional level at 2.1%. That is a link and not proof of a cause, but plain language costs nothing to try.
 
 ## What if you don't have enough traffic?
 

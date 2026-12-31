@@ -16,6 +16,13 @@ updated: "2026-12-31"
 
 It covers a wide field, from a launch video to the small nod of a password field that didn't accept your entry. What connects them is timing: when something appears, how fast it moves and where it comes to rest.
 
+```short
+# In short
+Motion should **explain, confirm or guide**. If it does none of these, leave it out.
+What people see fifty times a day has to be almost instant.
+Offer a calm version and a way to stop anything that keeps moving.
+```
+
 ## Where does motion design help a startup?
 
 | Place | Job | Typical length |
@@ -25,11 +32,34 @@ It covers a wide field, from a launch video to the small nod of a password field
 | Interface | Confirm, connect, orient | A fraction of a second |
 | Logo and brand | Make you recognizable in video | 1 to 3 seconds |
 
+```flow
+# One small animation, step by step
+Before | The item sits in the list.
+Trigger | The person taps "Archive".
+Change | The item slides away and the gap closes.
+After | A short note offers "Undo".
+```
+
+Without the movement, the item is simply gone and people wonder if they pressed the wrong button. With it, they know what happened and where to look if it was a mistake.
+
 ## What makes interface motion good?
 
 It answers a question the person has at that moment. Where did the item go? Did my click work? Is it still loading? If an animation answers none, it is decoration, and decoration should be rare on a screen people use every day.
 
 Speed matters more than style. Something you see once can take its time. Something you see fifty times a day has to be almost instant.
+
+```pair
++ Motion that helps
+A panel opens from the button that was pressed
+A field shakes once when the entry is wrong
+A progress bar for anything that takes seconds
+Numbers that count up when a chart appears
+- Motion that gets in the way
+Text that fades in while you try to read it
+A menu that takes half a second every time
+Everything on the page moves at once
+Scrolling that is slowed down for effect
+```
 
 ## What are the accessibility rules for motion?
 
@@ -42,9 +72,28 @@ Speed matters more than style. Something you see once can take its time. Somethi
 
 Heavily, if nobody watches it. A background video can weigh more than the rest of the page together. Load it after the main content, give it a still picture, keep it short and use code instead of video for simple shapes. A page that moves beautifully after six seconds has already lost people.
 
+| Format | Best for | Watch out for |
+|---|---|---|
+| CSS | Hover states, small changes | Complex sequences get hard to maintain |
+| Lottie or Rive | Icons, illustrations | The player is extra code on the page |
+| Video | Real footage, 3D | Size, and it needs a still picture |
+| GIF | Almost nothing today | Very large for its quality |
+
+Movement also counts in [Core Web Vitals](/glossary/core-web-vitals). An element that pushes others aside while it appears raises the layout shift score. Moving something without changing the space it takes doesn't.
+
 ## How do you brief a motion project?
 
 Write down one sentence the viewer should remember. Then say where it will be shown, for how long and with or without sound. Most people watch on a phone without sound, so the story has to work in pictures and captions. A clear script saves more money than any other step.
+
+```flow
+# How a short film gets made
+Script | The message, in words.
+Storyboard | Still pictures of each scene.
+Style | One scene, finished in detail.
+Animation | Movement, then sound.
+```
+
+Each step costs more to change than the one before. If you want a different message, say so at the script. At the animation stage it means starting again.
 
 ## How does Synq handle motion design?
 

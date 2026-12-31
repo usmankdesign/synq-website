@@ -1,5 +1,5 @@
 # Term list
-Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white pill while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
+Glossary terms by first letter. A row of letters to jump to stays in view and turns into a white bar with rounded corners while it sticks, then each letter with its terms as Mist cards: name, definition, topic. The whole card is the link. It stands on a white section.
 
 **Markup** `<TermList items={[{ term, abbr, definition, href, letter, category, label }]} />`. Terms that start with a number go under `#`.
 

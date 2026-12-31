@@ -12,10 +12,18 @@ sources:
   - { name: "Google: How Search ranks results", url: "https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results/" }
   - { name: "Google: Search quality rater guidelines overview (PDF)", url: "https://services.google.com/fh/files/misc/hsw-sqrg.pdf" }
   - { name: "Search Engine Journal: Understanding search intent", url: "https://www.searchenginejournal.com/seo-guide/understanding-search-intent/" }
+  - { name: "Web Almanac 2025: SEO", url: "https://almanac.httparchive.org/en/2025/seo" }
 updated: "2026-12-31"
 ---
 
 Google describes working out the [meaning and intent of a query](https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results/) as a first step in ranking results. A page that answers a different question than the one asked won't hold a position, however well it is written.
+
+```short
+# In short
+Intent is **why** someone searches. The keyword is only how they say it.
+Look at the first page of results. It shows which kind of page the search calls for.
+One intent, one page. Start with the searches closest to a purchase.
+```
 
 ## What are the types of search intent?
 
@@ -30,11 +38,30 @@ Marketers usually work with four.
 
 Many searches mix two. "CRM pricing" is commercial for a buyer and informational for someone writing a budget, so a good pricing page serves both.
 
+```flow
+# One buyer, four searches
+Learn | "how to pay contractors abroad"
+Compare | "best payroll software for contractors"
+Check | "acme pricing"
+Act | "acme demo"
+```
+
+The four can be weeks apart. If you only have a page for the last one, you meet people when they have already chosen their shortlist.
+
 ## Why does search intent matter for startups?
 
 Traffic with the wrong intent costs money and tells you nothing. A startup that ranks for "what is payroll" gets students. One that ranks for "payroll for US contractors abroad" gets buyers, even with a fiftieth of the volume.
 
 Intent also decides what you build first. Early on, commercial and transactional pages deserve the effort, because the people searching for them already know they have a problem.
+
+```swap
+# Many visitors, or the right ones
+what is payroll | payroll for US contractors abroad
+website design ideas | website design agency for B2B SaaS
+project management | asana alternative for law firms
+```
+
+The better searches have fewer searches, less competition and a reader who can become a customer.
 
 ## How do you find the intent behind a keyword?
 
@@ -42,6 +69,20 @@ Intent also decides what you build first. Early on, commercial and transactional
 - Read the questions Google suggests, because they show what people ask next.
 - Listen to sales calls. The words buyers use before they know your category are the best keywords you have.
 - Give each intent one page. Two pages chasing the same intent weaken each other.
+
+| You see on the first page | It means | Build |
+|---|---|---|
+| Guides and definitions | People want to learn | An article that answers first |
+| Lists and comparisons | People are choosing | An honest comparison |
+| Product pages and prices | People want to buy | A product or pricing page |
+| Videos | People want to see it done | A short demo with a text version |
+| A map | People want something nearby | A page with address and hours |
+
+## How do you write a page for one intent?
+
+Match four things to the search: the title, the first sentence, the format and the next step. Someone who wants to learn should get the answer in the first lines and a link to go deeper. Someone who wants to buy should see the price without scrolling through a history of the topic.
+
+Don't forget the short text under your title in the results. About [two thirds of pages](https://almanac.httparchive.org/en/2025/seo) have a meta description at all. Google may replace it, but a clear one tells people that this is the page they were looking for.
 
 ## How does search intent change with AI search?
 

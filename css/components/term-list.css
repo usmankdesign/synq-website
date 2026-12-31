@@ -1,9 +1,9 @@
-/* Term list: a glossary by letter. A row of letters to jump to (sticky; while it sticks it is a white pill, .is-stuck), then per letter its heading at the left and
+/* Term list: a glossary by letter. A row of letters to jump to (sticky; while it sticks it is a white bar with rounded corners, .is-stuck), then per letter its heading at the left and
    Mist cards in three columns (two below 1200px, one below 760px). It stands on a white section. */
 @layer components {
 .term-letters{position:sticky;top:calc(var(--header-height-scrolled) + var(--space-12));z-index:var(--z-sticky);transition:top var(--motion-slow) var(--motion-ease)}
 .site-header.is-hidden~main .term-letters{top:var(--space-16)}
-.term-letters ul{position:relative;display:flex;justify-content:space-between;box-sizing:border-box;max-width:100%;margin:0 auto;padding:var(--space-8) 0;border-radius:var(--radius-pill);list-style:none;transition:max-width var(--motion-slow) var(--motion-ease),padding var(--motion-slow) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+.term-letters ul{position:relative;display:flex;justify-content:space-between;box-sizing:border-box;max-width:100%;margin:0 auto;padding:var(--space-8) 0;border-radius:var(--radius-control);list-style:none;transition:max-width var(--motion-slow) var(--motion-ease),padding var(--motion-slow) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
 .term-letters:not(.is-stuck) ul{border-radius:0;box-shadow:var(--elevation-hairline)}
 .term-letters.is-stuck ul{max-width:var(--size-960);padding-inline:var(--space-12);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float)}
 .term-letters :is(a,span){display:grid;place-items:center;min-width:var(--size-32);height:var(--size-32);border-radius:var(--radius-8);font-size:var(--text-body-size);line-height:var(--line-height-1);color:var(--color-text-primary);text-decoration:none}

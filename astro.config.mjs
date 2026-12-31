@@ -208,6 +208,7 @@ const synq = () => ({
 });
 
 export default defineConfig({
+  markdown: { syntaxHighlight: false },      // fenced blocks are figures and files (src/data/figures.ts), in our own style
   output: 'static',
   site: SITE,
   compressHTML: false,          // whitespace between inline elements is part of the approved layout

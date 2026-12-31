@@ -12,10 +12,18 @@ sources:
   - { name: "llmstxt.org: The /llms.txt file", url: "https://llmstxt.org/" }
   - { name: "Ahrefs: We analyzed 137K sites (June 2026)", url: "https://ahrefs.com/blog/llmstxt-study/" }
   - { name: "Google Search Central: Optimizing your website for generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" }
+  - { name: "Web Almanac 2025: SEO", url: "https://almanac.httparchive.org/en/2025/seo" }
 updated: "2026-12-31"
 ---
 
 Jeremy Howard proposed it in September 2024. The reasoning was simple: web pages are full of menus, scripts and layout, and a language model has limited room. One clean file could tell it what the site is and where the good parts are.
+
+```short
+# In short
+A short **Markdown guide to your site** for AI tools. A proposal, not a standard.
+In a study of 137,210 domains, 97% of the files got no visits in a month.
+Useful for documentation. Not a way to rank in AI answers.
+```
 
 ## What goes in an llms.txt file?
 
@@ -23,11 +31,47 @@ The [proposal](https://llmstxt.org/) requires only one thing: a heading with the
 
 It is written in Markdown and lives at yoursite.com/llms.txt.
 
+```file
+# yoursite.com/llms.txt (example)
+# Acme
+
+> Payroll for startups with contractors abroad.
+> Plans from $12 per person a month.
+
+## Product
+- [Pricing](https://acme.example/pricing): plans and limits
+- [Countries](https://acme.example/countries): where it works
+
+## Developers
+- [API](https://acme.example/docs): reference and examples
+```
+
+Keep it as short as this. If the file repeats your whole website, it has the same problem it was meant to solve.
+
 ## Does anyone read llms.txt?
 
 Rarely. Ahrefs studied 137,210 domains and found that 28% had the file, but [97% of those files got no requests at all](https://ahrefs.com/blog/llmstxt-study/) in May 2026. Of the requests that did come, 19.5% were from AI bots.
 
 Google is clear as well: Search [ignores the file](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), and it neither helps nor hurts your visibility there.
+
+```chart
+# Who asked for llms.txt files in May 2026
+SEO audit tools | 21.7 | 21.7%
+Other | 14.9 | 14.9%
+General crawlers | 13.1 | 13.1%
+Technology scanners | 11.6 | 11.6%
+*AI agents | 10.5 | 10.5%
+AI visibility tools | 5.8 | 5.8%
+*AI training | 5.3 | 5.3%
+People | 4 | 4.0%
+*AI assistants | 2.5 | 2.5%
+*AI search | 1.1 | 1.1%
+^ [Ahrefs](https://ahrefs.com/blog/llmstxt-study/), about 22,000 requests. Smaller groups are left out. The highlighted bars are AI systems.
+```
+
+The largest group are tools that check whether the file exists. The two groups people hope for, AI assistants and AI search, made up less than 4% together.
+
+Few sites bother so far. The Web Almanac found a valid file on [about 2% of sites](https://almanac.httparchive.org/en/2025/seo) in 2025. Ahrefs found far more because it looked at a different group of domains.
 
 ## When is llms.txt worth adding?
 
@@ -36,6 +80,19 @@ Google is clear as well: Search [ignores the file](https://developers.google.com
 - It can be generated from your content, so it never goes out of date.
 
 If none of these apply, spend the hour on your pricing page instead.
+
+```pair
++ Worth an hour
+You have an API or a developer product
+The file is generated with every build
+Customers ask assistants how to use you
+- Skip it for now
+Your pricing page has no prices
+AI crawlers are blocked in robots.txt
+Somebody would have to update it by hand
+```
+
+The second list is also a to-do list. Fixing the first two does more for AI visibility than the file ever will.
 
 ## llms.txt, robots.txt or sitemap.xml?
 

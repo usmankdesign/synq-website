@@ -13,18 +13,61 @@ sources:
   - { name: "Astro documentation: Islands architecture", url: "https://docs.astro.build/en/concepts/islands/" }
   - { name: "Astro: The Astro Technology Company joins Cloudflare (January 2026)", url: "https://astro.build/blog/joining-cloudflare/" }
   - { name: "Astro 7.0 release notes (June 2026)", url: "https://astro.build/blog/astro-7/" }
+  - { name: "Web Almanac 2025: Page weight", url: "https://almanac.httparchive.org/en/2025/page-weight" }
 updated: "2026-12-31"
 ---
 
 Most frameworks were made for apps and later used for websites. Astro went the other way: it assumes a page is mainly content, and treats interactive parts as the exception.
 
+```short
+# In short
+Astro sends **finished HTML** and almost no JavaScript, so pages start fast.
+It fits marketing sites, blogs and docs. Apps with logins fit other tools better.
+Interactive parts still work. They load on their own, when they are needed.
+```
+
 ## Why does Astro matter for a startup website?
 
 A marketing site has one job, which is to load, explain and convert. Code that only exists to run a framework doesn't help with any of them. Astro [ships no client-side JavaScript](https://docs.astro.build/en/concepts/why-astro/) unless a component asks for it, so speed is where you start and not something you win back later. Search engines and AI crawlers also get finished HTML instead of an empty page and a script.
 
+```chart
+# What a typical mobile home page weighs, by type of file
+Pictures | 911 | 911 KB
+*JavaScript | 632 | 632 KB
+Fonts | 122 | 122 KB
+CSS | 77 | 77 KB
+HTML | 22 | 22 KB
+^ Medians from the [Web Almanac 2025](https://almanac.httparchive.org/en/2025/page-weight). The highlighted bar is the part Astro leaves out by default.
+```
+
+JavaScript costs more than its size suggests. A picture only has to be shown, while a script has to be read and run by the phone before anything responds.
+
 ## How do Astro islands work?
 
 An island is an interactive component [on an otherwise static page](https://docs.astro.build/en/concepts/islands/): a pricing calculator, a search box, a menu. You mark it with an instruction such as `client:visible`, and its JavaScript loads only when it scrolls into view. The rest of the page stays HTML. The component itself can be written in React, Vue, Svelte or plain Astro, so a team can reuse what it knows.
+
+| Instruction | The part becomes active | Good for |
+|---|---|---|
+| `client:load` | At once | A menu that must respond at once |
+| `client:idle` | When the browser has a quiet moment | A chat button |
+| `client:visible` | When it scrolls into view | A calculator further down |
+| none | Never, it stays HTML | Everything else |
+
+There is a version for the server too. A [server island](https://docs.astro.build/en/concepts/islands/), marked with `server:defer`, lets one personal part, such as a greeting or a cart, arrive a moment later while the rest of the page comes from a cache.
+
+```file
+# pricing.astro: a static page with one interactive part
+---
+import Header from '../components/Header.astro';
+import Calculator from '../components/Calculator.jsx';
+---
+<Header />
+<h1>Pricing</h1>
+<p>From $12 per person a month.</p>
+<Calculator client:visible />
+```
+
+The heading and the price are plain HTML and can be read by anyone, crawlers included. Only the calculator brings JavaScript, and only for people who scroll to it.
 
 ## When is Astro a good fit?
 
@@ -41,6 +84,18 @@ An island is an interactive component [on an otherwise static page](https://docs
 | Marketers edit layouts visually every day | Webflow or Framer |
 | The site is a product with logins and live data on most screens | Next.js or a similar app framework |
 | One page, needed tomorrow | A landing page builder |
+
+## How do you move an existing site to Astro?
+
+```flow
+# A move in four parts
+List | Every address, with its traffic and links.
+Build | Layouts and components, then the content.
+Redirect | Each old address to its new one.
+Watch | Search Console and forms for four weeks.
+```
+
+The design can stay the same or change on the way. The risk lies in the addresses and the content, so those come first. The steps are explained under [website migration](/glossary/website-migration).
 
 ## Is Astro a safe long-term choice?
 

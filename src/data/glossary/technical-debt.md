@@ -15,16 +15,40 @@ updated: "2026-12-31"
 
 Ward Cunningham coined the metaphor in 1992. Martin Fowler explains it with the terms of a loan: the principal is the work of cleaning up, and the [extra effort for every new feature](https://martinfowler.com/bliki/TechnicalDebt.html) until then is the interest.
 
+```short
+# In short
+Technical debt is **extra work tomorrow** in return for speed today.
+It is fine when you chose it, wrote it down and know when to pay.
+Clean the parts you touch often. Leave the quiet corners alone.
+```
+
 ## Is technical debt always bad?
 
 No. A shortcut that gets you to ten customers this month can be a good loan, because most of what you build before you find a market is thrown away. Debt turns bad when nobody knows it is there, or when you build the next three years on top of it.
 
-| Useful debt | Harmful debt |
-|---|---|
-| Taken on purpose, for a date or a test | Nobody remembers deciding it |
-| Written down | Found by surprise |
-| In a part you may delete | In the part everything depends on |
-| Has a point at which you will fix it | "Later" |
+```pair
++ Useful debt
+Taken on purpose, for a date or a test
+Written down
+In a part you may delete
+Has a point at which you will fix it
+- Harmful debt
+Nobody remembers deciding it
+Found by surprise
+In the part everything depends on
+Has no plan, only "later"
+```
+
+```chart
+# When does cleaning up pay off?
+One feature, without cleaning | 6 | 6 days
+One feature, cleaning first | 9 | 9 days
+Three features, without cleaning | 18 | 18 days
+*Three features, cleaning first | 17 | 17 days
+^ Based on [Martin Fowler's example](https://martinfowler.com/bliki/TechnicalDebt.html): a feature takes six days in messy code and four in clean code, and the cleaning takes five.
+```
+
+For a single feature, cleaning first is a loss. By the third it has paid for itself. So the question isn't whether the code is ugly. It is how often you will be back.
 
 ## What are the signs of too much debt?
 
@@ -36,6 +60,14 @@ No. A shortcut that gets you to ten customers this month can be a good loan, bec
 
 The last two show up in design as well. Seven shades of gray and four date pickers are debt, and people using the product can see it.
 
+| Kind of debt | How you notice it | Who feels it first |
+|---|---|---|
+| Code | Small changes take days | Developers |
+| Design | Every page looks a little different | Customers |
+| Tests | Nobody dares to release on a Friday | The whole team |
+| Dependencies | Security warnings pile up | Whoever is on call |
+| Knowledge | One person has to be asked | New colleagues |
+
 ## How do you pay back technical debt?
 
 Rarely with a rewrite. Fowler's advice is practical: clean up the parts you work in often, and leave the ugly corner nobody visits. Three habits do most of the work.
@@ -43,6 +75,20 @@ Rarely with a rewrite. Fowler's advice is practical: clean up the parts you work
 1. Keep a list, with what each item costs you every month.
 2. Reserve a fixed share of each cycle for it, so it doesn't compete with features every time.
 3. Fix it on the way. When you change a part, leave it cleaner than you found it.
+
+```flow
+# Decide what to do with each item
+List | Write it down with a rough monthly cost.
+Ask | Will we work here in the next three months?
+Yes | Fix it together with the next change.
+No | Leave it, and look again next quarter.
+```
+
+## How do you explain it to people who don't write code?
+
+Use time and money. "The billing code is messy" sounds like a complaint. "Each new plan takes eight days because of how billing was built. Two weeks of work would bring that down to two" is a decision someone can make.
+
+Show the trend as well. If comparable features took three days in spring and six in autumn, everyone in the room understands the problem without a technical word.
 
 ## Does AI-written code create technical debt?
 

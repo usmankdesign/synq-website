@@ -16,6 +16,13 @@ updated: "2026-12-31"
 
 In analytics, any page where a visit starts is called a landing page. In marketing the word means something narrower: a page built for a campaign, with a single next step.
 
+```short
+# In short
+**One audience, one promise, one action.** Everything else is a distraction.
+The headline should finish the sentence the ad started.
+Plain words usually work better than professional ones.
+```
+
 ## Landing page or homepage: what is the difference?
 
 | | Homepage | Landing page |
@@ -28,6 +35,13 @@ In analytics, any page where a visit starts is called a landing page. In marketi
 
 Sending paid traffic to a homepage asks visitors to find for themselves what the ad promised.
 
+```chart
+# Median conversion rate of landing pages
+All industries | 6.6 | 6.6%
+*SaaS | 3.8 | 3.8%
+^ [Unbounce](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/). The action can be anything from an email address to a purchase.
+```
+
 ## What should a landing page include?
 
 1. **A headline that repeats the promise** of the ad or email, in the same words.
@@ -38,11 +52,35 @@ Sending paid traffic to a homepage asks visitors to find for themselves what the
 
 Leave out what helps nobody decide. A shorter page isn't automatically better. A complex or expensive product needs more explanation.
 
+```flow
+# The order of a page that answers questions as they come up
+Promise | What do I get here?
+Product | What does it look like?
+Proof | Who else uses it?
+Doubts | What does it cost, and what if it fails?
+```
+
+After the last one comes the action again. By then the visitor has nothing left to ask, and the button is only a formality.
+
+## How should you write for a landing page?
+
+Simply. In Unbounce's SaaS data, pages at the reading level of a fifth to seventh grader converted at [12.9%, and pages at professional level at 2.1%](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/). Simple pages may also sell simpler products, so it isn't proof. It is still a strong hint.
+
+```swap
+# Headlines that make people work, and headlines that don't
+Next-generation workforce enablement | Send laptops to new hires in 40 countries
+Unlock the power of your data | See which customers are about to cancel
+Get started | Start free, no card needed
+^ Example lines, written to show the difference.
+```
+
 ## What is a good conversion rate for a landing page?
 
 Unbounce, which analyzed more than 57 million conversions, reports a median of [3.8% for SaaS](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/) and 6.6% across all industries. Use it to check whether you are far off, not as a target. A page that asks for an email address and a page that asks for a credit card can't be compared.
 
 Your own last month is the better benchmark.
+
+Phones deserve special care: [79% of visits](https://unbounce.com/conversion-benchmark-report/saas-conversion-rate/) to the SaaS pages in the same report came from one. Open your page on a mid-range phone, outside, with one hand. If the promise and the button aren't both visible, move them up.
 
 ## Why do landing pages fail?
 

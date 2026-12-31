@@ -5,10 +5,11 @@ import Article from '../../components/Article.astro';
 import TextLink from '../../components/TextLink.astro';
 import Cta from '../../components/Cta.astro';
 import { entries, bySlug } from '../../data/glossary';
+import { articleHtml } from '../../data/figures';
 import { usman } from '../../data/authors';
 export const getStaticPaths = () => entries.map(e => ({ params: { slug: e.slug } }));
 const t = bySlug(Astro.params.slug!);
-const { Content } = t;
+const text = articleHtml(await t.compiledContent());
 const full = t.abbr ? `${t.term} (${t.abbr})` : t.term;
 const question = t.lines.join(' ');
 const URL = `https://synq.design/glossary/${t.slug}`;
@@ -56,7 +57,7 @@ const ld = {
 
 <Article back={{ href: 'glossary.html', label: 'Glossary' }} name={full} lines={t.lines} lede={t.lede} intro={t.definition} author={usman} updated={t.updated} contents={contents}
   next={{ title: 'Working on this right now?', text: 'Tell us where you are. You get a scope, a timeline and a fixed price within 48 hours.', link: { href: t.service.href, label: `See our ${t.service.label.replace(/^our /, '')}` } }}>
-<Content />
+<Fragment set:html={text} />
 <Fragment slot="after">
 <section class="article-more" aria-labelledby="related">
 <h2 id="related">Which related terms should you read next?</h2>
