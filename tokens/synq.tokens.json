@@ -2234,13 +2234,24 @@
    }
   },
   "border-card": {
-   "$value": "{color.black.a2}",
+   "$value": "{color.gray.4}",
    "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "var(--color-black-a2)",
+     "css": "var(--color-gray-4)",
      "name": "--color-border-card"
+    }
+   }
+  },
+  "border-control": {
+   "$value": "{color.gray.a4}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-gray-a4)",
+     "name": "--color-border-control"
     }
    }
   },
@@ -5194,6 +5205,16 @@
     }
    }
   },
+  "split-8-3": {
+   "$value": "minmax(0,8fr) minmax(0,3fr)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "minmax(0,8fr) minmax(0,3fr)",
+     "name": "--grid-split-8-3"
+    }
+   }
+  },
   "split-3-2-1": {
    "$value": "minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)",
    "$extensions": {
@@ -5656,11 +5677,11 @@
    }
   },
   "control": {
-   "$value": "inset 0 0 0 1px var(--color-black-a2)",
+   "$value": "inset 0 0 0 1px var(--color-border-control)",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "inset 0 0 0 1px var(--color-black-a2)",
+     "css": "inset 0 0 0 1px var(--color-border-control)",
      "name": "--ring-control"
     }
    }

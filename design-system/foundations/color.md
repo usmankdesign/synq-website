@@ -102,7 +102,8 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 ## Borders
 | Token | Value | Use |
 |---|---|---|
-| `--color-border-card` | `rgba(0,0,0,.1)` |  |
+| `--color-border-card` | `#e9e9e9` |  |
+| `--color-border-control` | `rgba(0,0,0,.086)` |  |
 | `--color-border-default` | `rgba(0,0,0,.125)` | Dividers, card outlines |
 | `--color-border-hover` | `rgba(0,0,0,.27)` | Outline hover |
 | `--color-border-inverse` | `#fff` | Strong outline on black |

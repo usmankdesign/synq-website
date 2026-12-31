@@ -500,7 +500,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--color-border-card` | `var(--color-black-a2)` |
+| `--color-border-card` | `var(--color-gray-4)` |
+| `--color-border-control` | `var(--color-gray-a4)` |
 | `--color-border-default` | `var(--color-gray-a6)` |
 | `--color-border-hover` | `var(--color-gray-a8)` |
 | `--color-border-inverse` | `var(--color-white)` |
@@ -630,6 +631,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
 | `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
+| `--grid-split-8-3` | `minmax(0,8fr) minmax(0,3fr)` |
 | `--grid-split-3-2-1` | `minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 | `--layout-gutter` | `clamp(20px,12.0000px + 2.5000vw,48px)` |
@@ -699,7 +701,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--ring-accent` | `inset 0 0 0 1px var(--color-yellow-6)` |
 | `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
 | `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
-| `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
+| `--ring-control` | `inset 0 0 0 1px var(--color-border-control)` |
 | `--ring-control-active` | `inset 0 0 0 1px var(--color-black)` |
 | `--ring-control-inverse` | `inset 0 0 0 1px var(--color-white-a3)` |
 | `--ring-dot` | `0 0 0 1px var(--color-black)` |

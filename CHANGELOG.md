@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.56.5 · 2027-01-01
+- `/migrations` (Usman): in "Your route" the help card on the right is narrower (3 of 11 parts instead of 1 of 3) and the platforms and routes are wider; new `--grid-split-8-3`. Up to 1360px the row keeps its old split, so the example plan still fits.
+- Whole site (Usman): every outline a bit lighter. Cards have one solid gray line (`--color-border-card` gray-4, was 10% black, which was darker on gray cards than on white ones); pills, tiles and controls go from 10% to 8.6% black (`--color-border-control`).
+- `/migrations` (Usman): the "Which stack" cards are light gray with white logo tiles.
+
 ## 9.56.4 · 2027-01-01
 - `/migrations` (Usman): "Platforms we migrate between" is a strip with the light card outline: the label in its own cell, the seven logos on one line; up to 1200px the label stands on top.
 

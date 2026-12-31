@@ -43,6 +43,7 @@ Column layouts are tokens. `cols-N` is N equal columns. `split-A-B` is a split o
 | `--grid-split-6-5` | `minmax(0,6fr) minmax(0,5fr)` |
 | `--grid-split-7-4` | `minmax(0,7fr) minmax(0,4fr)` |
 | `--grid-split-7-5` | `minmax(0,7fr) minmax(0,5fr)` |
+| `--grid-split-8-3` | `minmax(0,8fr) minmax(0,3fr)` |
 | `--grid-split-3-2-1` | `minmax(0,3fr) minmax(0,2fr) minmax(0,1fr)` |
 | `--grid-split-6-5-1` | `minmax(0,6fr) minmax(0,5fr) minmax(0,1fr)` |
 
