@@ -240,11 +240,11 @@ comp('RoutePlanner', 'Content', 860, """
 # Route planner
 Every route from the platform a website is on, with what moves along. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their routes, rows and sources in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their routes, rows and sources in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark in its own colors (`src/icons/platform`) on a light gray icon tile with a light border and the name beside it; `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
 **Behaviour** a list of radio buttons and CSS `:has()`, no script. Every route is in the page, so readers, search and AI find them all; without `:has()` they all show. The panels lie on one another, so the section keeps its height. A route with a page of its own (`routes`) opens it, the others open the booking page.
 
-**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; on the right a card for every route with an arrow tile. Below: an example plan that fades out over "Not sure where to switch?", and what moves along. One column up to 900px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its two lines under "Only the chosen platform" in the stylesheet.
+**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; on the right a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. Below: an example plan that fades out over "Not sure where to switch?", and what moves along. One column up to 900px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its two lines under "Only the chosen platform" in the stylesheet.
 
 **Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 """, grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
@@ -266,7 +266,7 @@ Then, now and with us: three cards on a line that fills as time passes. Used for
 
 comp('StackCards', 'Content', 420, """
 # Stack cards
-The platforms we build on, as white cards in a row: the logo in white on a black tile, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
+The platforms we build on, as white cards in a row: the logo in its own colors on a light gray tile, the name, who it suits, the price and one link. Used for "Which stack" on `/migrations`.
 
 **Markup** `<StackCards items={[{ marks, name, suits, text, link }]} suits="Suits" price="From $4,500" />`. `marks` are the ids of `<PlatformLogo>`; a stack of two tools shows two.
 
@@ -345,7 +345,7 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise, `inverse` for a black tile with a white logo. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 

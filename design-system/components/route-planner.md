@@ -1,11 +1,11 @@
 # Route planner
 Every route from the platform a website is on, with what moves along. Used on `/migrations`.
 
-**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their routes, rows and sources in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark (`src/icons/platform`, in the text color) on an icon tile with the name beside it; `inverse` makes the tile black and the mark white, `bare` leaves the tile out and `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
+**Markup** `<RoutePlanner planner={data.planner} />`, with the platforms, their routes, rows and sources in `src/data/migrations.json`. `<PlatformLogo id="webflow" />` puts a platform's mark in its own colors (`src/icons/platform`) on a light gray icon tile with a light border and the name beside it; `wordmark` shows the platform's full logo (`src/icons/platform/wordmark`).
 
 **Behaviour** a list of radio buttons and CSS `:has()`, no script. Every route is in the page, so readers, search and AI find them all; without `:has()` they all show. The panels lie on one another, so the section keeps its height. A route with a page of its own (`routes`) opens it, the others open the booking page.
 
-**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; on the right a card for every route with an arrow tile. Below: an example plan that fades out over "Not sure where to switch?", and what moves along. One column up to 900px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its two lines under "Only the chosen platform" in the stylesheet.
+**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; on the right a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. Below: an example plan that fades out over "Not sure where to switch?", and what moves along. One column up to 900px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its two lines under "Only the chosen platform" in the stylesheet.
 
 **Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 

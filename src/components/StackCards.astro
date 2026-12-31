@@ -7,4 +7,4 @@ interface Stack { marks: string[]; name: string; suits: string; text: string; li
 interface Props { items: Stack[]; suits: string; price: string }
 const { items, suits, price } = Astro.props;
 ---
-<ul class="stack-cards">{items.map(s => <li><p class="stack-marks" aria-hidden="true">{s.marks.map(m => <PlatformLogo id={m} size="md" inverse />)}</p><h3>{s.name}</h3><p class="stack-suits"><span>{suits}</span><strong>{s.suits}</strong></p><p class="stack-text">{s.text}</p><div class="stack-foot"><p>{price}</p><p><TextLink href={s.link.href}>{s.link.label}</TextLink></p></div></li>)}</ul>
+<ul class="stack-cards">{items.map(s => <li><p class="stack-marks" aria-hidden="true">{s.marks.map(m => <PlatformLogo id={m} size="md" />)}</p><h3>{s.name}</h3><p class="stack-suits"><span>{suits}</span><strong>{s.suits}</strong></p><p class="stack-text">{s.text}</p><div class="stack-foot"><p>{price}</p><p><TextLink href={s.link.href}>{s.link.label}</TextLink></p></div></li>)}</ul>
