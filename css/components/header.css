@@ -6,12 +6,11 @@
 .site-header.is-scrolled .container{height:var(--header-height-scrolled)}
 .site-header-logo{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 .site-header-logo img{display:block;height:var(--size-32);width:auto}
-.site-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);list-style:none;border-radius:var(--nav-radius);background:var(--nav-bg);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.site-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);list-style:none;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .site-nav>li{position:relative;z-index:1}
 .site-nav>li>a{display:block;padding:var(--space-8) var(--space-12);white-space:nowrap;border-radius:var(--nav-item-radius);text-decoration:none;color:var(--color-text-secondary);transition:color var(--motion-fast)}
 .site-nav>li>a:hover,.site-nav>li>a.is-active{color:var(--color-text-primary)}
-.site-nav>li>a.is-active::after{content:"";position:absolute;left:50%;bottom:var(--space-2);width:var(--size-4);height:var(--size-4);margin-left:var(--space-n2);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--ring-dot)}
-.site-nav .site-nav-indicator{position:absolute;z-index:0;top:var(--space-4);bottom:var(--space-4);left:0;width:0;border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--elevation-raised);opacity:var(--opacity-0);transition:transform var(--motion-moderate) var(--motion-ease),width var(--motion-moderate) var(--motion-ease),opacity var(--motion-fast)}
+.site-nav .site-nav-indicator{position:absolute;z-index:0;top:var(--space-4);bottom:var(--space-4);left:0;width:0;border-radius:var(--radius-12);background:var(--color-surface-muted);opacity:var(--opacity-0);transition:transform var(--motion-moderate) var(--motion-ease),width var(--motion-moderate) var(--motion-ease),opacity var(--motion-fast)}
 .site-nav.is-hovered .site-nav-indicator{opacity:var(--opacity-1)}
 /* Work and services menus: a white panel under the navigation, as wide as three columns. The space above it belongs to it, so the pointer can cross. */
 .site-nav>.has-menu{position:static;display:flex;align-items:center}

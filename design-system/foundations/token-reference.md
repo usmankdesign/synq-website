@@ -798,7 +798,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--plan-featured-bg` | `var(--color-surface-raised)` |
 | `--plan-featured-color` | `var(--color-text-primary)` |
 | `--plan-price-gap` | `var(--space-32)` |
-| `--plan-price-size` | `var(--text-heading-3-size)` |
 | `--plan-text-width` | `var(--measure-title-lg)` |
 | `--plan-text-width-two` | `var(--measure-sm)` |
 
@@ -812,7 +811,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--offer-featured-bg` | `var(--color-surface-inverse)` |
 | `--offer-featured-color` | `var(--color-text-inverse)` |
 | `--offer-featured-price-color` | `var(--color-text-accent-on-dark)` |
-| `--offer-price-size` | `var(--text-heading-3-size)` |
 | `--offer-promise-bg` | `var(--color-surface-muted)` |
 | `--offer-ring` | `var(--ring-control)` |
 | `--offer-window-bg` | `var(--color-surface-muted)` |
@@ -828,7 +826,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--tab-switch-bg` | `var(--color-surface-raised)` |
 | `--tab-switch-color` | `var(--color-text-primary)` |
 | `--tab-switch-gap` | `var(--space-content-gap)` |
-| `--tab-switch-height` | `var(--size-40)` |
+| `--tab-switch-height` | `var(--size-48)` |
 | `--tab-switch-inset` | `var(--space-4)` |
 | `--tab-switch-thumb` | `var(--color-surface-inverse)` |
 
@@ -1516,15 +1514,21 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--header-height` | `var(--size-80)` |
 | `--header-height-scrolled` | `var(--size-64)` |
 
+### Price
+
+| Token | Value |
+|---|---|
+| `--price-color` | `var(--color-text-primary)` |
+| `--price-secondary` | `var(--color-text-secondary)` |
+| `--price-size` | `var(--text-heading-3-size)` |
+
 ### Nav
 
 | Token | Value |
 |---|---|
-| `--nav-bg` | `var(--color-gray-a3)` |
 | `--nav-item-radius` | `var(--radius-12)` |
 | `--nav-menu-veil` | `var(--color-black-a4)` |
 | `--nav-menu-width` | `calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))` |
-| `--nav-radius` | `var(--radius-16)` |
 
 ### Footer
 

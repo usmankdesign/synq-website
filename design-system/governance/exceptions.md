@@ -8,7 +8,10 @@ Places where the approved design does not follow the system's own rules perfectl
 |---|---|---|
 | Six new pictures under "What you get", without phones, 90% black, white, gray and yellow and 10% extended color, with content that fits every kind of client | Usman, 2026-12-31 | Mobile app design |
 | The mobile pictures have no outcome note, stand in 24px corners, and the second message card leans by 2 degrees | Usman's references, 2026-12-31 | Mobile app design |
-| Services stands before Work in the navigation | Usman, 2026-12-31 | All pages |
+| Navigation: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact, without the gray pill behind it and without the yellow dot | Usman, 2026-12-31 | All pages |
+| The eyebrow above a page title is a light gray pill | Usman, 2026-12-31 | All pages with an eyebrow in the hero |
+| Two small lines beside every price: what it covers over how long it takes | Usman, 2026-12-31 | Pricing, Service pages |
+| Pricing switch 48px tall, 16 to 20px at the sides | Usman, 2026-12-31 | Pricing |
 | A work menu under "Work" and a services menu under "Services" in the header with a veil over the page while it is open, and the list inside the phone menu. Case photos in the work menu are 40px thumbnails | Usman, 2026-12-31 | All pages |
 | No gaps between the numbered results, closed ones in a lighter gray | Usman, 2026-12-31 | Service pages |
 

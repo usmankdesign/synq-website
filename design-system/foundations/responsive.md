@@ -8,7 +8,7 @@ Media queries use only these values: `max-width` at a tier, or `min-width` at a 
 |---|---|---|
 | 1360px | Header drops the second avatar | face-wall (1), header (1) |
 | 1200px | Hero headline narrows to 8 columns (with min-width 1001px) | agent-demo (4), home (3), section-head (2), value-tabs (8) |
-| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), offer-card (7), pricing (1), project-card (1), quote-cards (1), stat-list (1), team-list (3) |
+| 1080px | Navigation collapses to the menu button; project grid goes to 2 columns; proof stats 2 by 2 | header (3), home (6), offer-card (6), pricing (1), project-card (1), quote-cards (1), stat-list (1), team-list (3) |
 | 1000px | Dense rows reflow | about (1), case-study (4), compare-table (3), contact (3), deck-slides (2), face-wall (8), footer (2), header (1), home (9), plan-cards (2), point-list (1), pricing (1), result-cards (1), review-columns (2), schedule (13), service-page (1), team-plan (2) |
 | 900px | Two-column grids stack; section heads stack | art (1), composition (3), faq (1), footer (3), home (30), intro (1), link-rows (4), process-step (7), row-list (2), service (4), services (1), stat-list (1), step-tabs (5), team-list (3), trust (4), value-tabs (3) |
 | 760px | Tablet portrait: cards go full width, carousels narrow | agent-demo (1), art (2), collage (2), compare-table (5), home (18), intro (6), location (7), offer-card (2), page-header (1), quote-cards (9), review-strip (1), section-head (1), stat-cards (1), sync-wave (3), webflow-to-astro (1) |

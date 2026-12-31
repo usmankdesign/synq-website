@@ -1,0 +1,7 @@
+/* Price: the amount, and two short lines centered beside it (per project, four to six weeks). The card sets --price-color and --price-secondary. */
+@layer components {
+.price{display:flex;align-items:baseline;gap:var(--space-8);margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--price-secondary)}
+.price b{font-weight:var(--font-weight-regular);font-size:var(--price-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing);white-space:nowrap;color:var(--price-color)}
+.price-terms{align-self:center;margin-left:var(--space-4);text-align:left;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.price-terms span{display:block}
+}

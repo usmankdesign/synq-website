@@ -4,7 +4,10 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.48.0 · 2026-12-31
 A work menu and a services menu in the header, and new pictures on the mobile app design page.
-- Header: Services comes first in the navigation, before Work.
+- Header: the navigation is now Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company is new and opens About us. The gray pill behind the links and the yellow dot under the open page are gone; the hover mark is light gray instead of white.
+- The eyebrow above every page title is a light gray pill with a light border.
+- Prices: beside the amount stand two small lines, "per project" over "four to six weeks", on every card of the pricing page and the service pages (`<Price>`).
+- Pricing switch: 48px tall instead of 40, with less space at the sides.
 - Header: "Services" opens a panel with the sixteen services in three groups (Design, Development, Growth), each with its icon and one short line, a yellow card for people who don't know where to start, and links to all services, pricing, process and reviews (`<ServicesMenu>`). It opens on hover, or with the small button beside the word; Escape closes it. While it is open the page behind the header dims softly (`--nav-menu-veil`). On phones "Services" opens the same list inside the menu.
 - Header: "Work" opens a panel of the same kind (`<WorkMenu>`): pages about our work, the case studies with a small picture and their result, and one featured case with its picture. The photos load only when the panel opens. On phones "Work" opens the same list. The result line of a case is `line` in `src/data/projects.json`.
 - Mobile app design: the six pictures of "What you get" are drawn again as finished interface cards, after references from Usman: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard. No phones, no tables. They show what every app has, never one product or one trade, with about 10% extended color beside 90% black, white, gray and yellow.

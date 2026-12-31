@@ -393,7 +393,7 @@ comp('PlanCards', 'Content', 700, """
 # Plan cards
 Our engagements side by side on a black section: name, price, one line, a button and what is included.
 
-**Markup** `<PlanCards plans={[{ id, name, from, price, per, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
+**Markup** `<PlanCards plans={[{ id, name, from, price, per, time, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
 
 **Featured** the plan that the page is about, as a white card with the primary button. One per section.
 
@@ -403,6 +403,17 @@ Our engagements side by side on a black section: name, price, one line, a button
 
 **Tokens** `--plan-*`. One column below 1000px.
 """, grab(WD, r'<ul class="plan-cards.*?</ul>\s*</li></ul>'), bg='var(--color-surface-inverse)')
+
+comp('Price', 'Content', 100, """
+# Price
+An amount with two short lines beside it: what it covers, then how long it takes or how it is billed. The one way a card shows a price.
+
+**Markup** `<Price from="From" price="$4,500" per="per project" time="four to six weeks" />`. `per` is "per project", "per audit" or "per month"; `time` starts with a small letter. "From" only when the price can go up.
+
+**Used by** Plan cards and Offer card. The card sets the colors with `--price-color` and `--price-secondary`.
+
+**Tokens** `--price-*`.
+""", grab(PP, r'<p class="price">.*?</p>'))
 
 comp('TabSwitch', 'Navigation', 90, """
 # Tab switch
@@ -769,6 +780,8 @@ Plain-text label above a section heading with a small square marker.
 **Markup** `<p class="eyebrow"><i aria-hidden="true"></i>How we help</p>`; `.eyebrow.eyebrow--inverse` on black sections.
 
 **Rules** sentence case, never capitals; 14px (`--text-caption-size`); 16px to the heading (`--space-eyebrow-gap`).
+
+**Above a page title** (`.eyebrow:has(+h1)`, by itself) it stands in a light gray pill: 32px tall, 12px corners, a light border. Only there; above section headings it stays plain text.
 """, '<p class="eyebrow"><i aria-hidden="true"></i>How we help</p><div style="margin-top:12px;padding:16px;border-radius:var(--radius-24);background:var(--color-surface-inverse)"><p class="eyebrow eyebrow--inverse" style="margin:0!important"><i aria-hidden="true"></i>Get started</p></div>')
 
 comp('TextStyles', 'Foundations', 560, """
@@ -791,17 +804,17 @@ Black announcement bar above the header: one badge, one message, one link.
 
 comp('Header', 'Navigation', 150, """
 # Header
-Sticky translucent header: logo, pill navigation with a sliding indicator, availability and the primary button.
+Sticky translucent header: logo, navigation with a sliding indicator, availability and the primary button.
 
-**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; the white indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
+**Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Services, Work, Testimonials, Pricing, Process, FAQ, Contact.
+**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us. The links stand on the header itself, without a pill behind them; the link of the open page is black, the others gray, without a dot.
 
-**Work menu** `<WorkMenu>`: the same panel under "Work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
+**Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
 **Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself), a yellow card in the shortest group, and a Mist row of links below. It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
 
-**Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-bg`, `--nav-radius`, `--nav-item-radius`.
+**Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',
  script="(()=>{const n=document.getElementById('nav');if(!n)return;const ind=n.querySelector('.ind');n.querySelectorAll('a').forEach(a=>a.addEventListener('mouseenter',()=>{const r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform='translateX('+(r.left-nr.left)+'px)';n.classList.add('has')}));n.addEventListener('mouseleave',()=>n.classList.remove('has'))})()")
 

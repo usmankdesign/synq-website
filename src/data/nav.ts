@@ -2,11 +2,12 @@
 // the homepage included; the others are homepage sections.
 export const nav: { id: string; label: string; page?: string }[] = [
   { id: 'services', label: 'Services', page: 'services.html' },
-  { id: 'work', label: 'Work', page: 'projects.html' },
-  { id: 'stories', label: 'Testimonials' },
   { id: 'pricing', label: 'Pricing', page: 'pricing.html' },
+  { id: 'work', label: 'Our work', page: 'projects.html' },
+  { id: 'about', label: 'Company', page: 'about.html' },
   { id: 'how', label: 'Process', page: 'process.html' },
-  { id: 'faq', label: 'FAQ', page: 'faq.html' },
+  { id: 'stories', label: 'Testimonials' },
+  { id: 'faq', label: 'FAQs', page: 'faq.html' },
   { id: 'contact', label: 'Contact', page: 'contact.html' },
 ];
 export const navHref = (item: { id: string; page?: string }, home: boolean) => item.page ?? (home ? `#${item.id}` : `index.html#${item.id}`);
