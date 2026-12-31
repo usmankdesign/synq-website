@@ -7768,12 +7768,23 @@
     }
    }
   },
-  "columns": {
-   "$value": "{grid.split-2-1}",
+  "aside-width": {
+   "$value": "{size.320}",
+   "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--grid-split-2-1)",
+     "css": "var(--size-320)",
+     "name": "--article-aside-width"
+    }
+   }
+  },
+  "columns": {
+   "$value": "minmax(0,var(--article-width)) var(--article-aside-width)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "minmax(0,var(--article-width)) var(--article-aside-width)",
      "name": "--article-columns"
     }
    }
