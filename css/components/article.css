@@ -58,8 +58,11 @@
 .article-about-name span{display:block;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .article-icons{display:flex;gap:var(--space-8);margin:0;padding:0;list-style:none}
 .article-about .article-icons{margin-left:auto}
-.article-icons :is(a,button){box-sizing:border-box;padding:0;border:0;cursor:pointer;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary);transition:background var(--motion-fast) var(--motion-ease)}
+.article-icons :is(a,button){box-sizing:border-box;padding:0;border:0;cursor:pointer;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary);transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease)}
 .article-icons :is(a,button):hover{background:var(--color-surface-muted-hover)}
+.article-summarize a:is(:hover,:focus-visible){background:var(--color-surface-raised);color:var(--icon-hover,var(--color-text-primary))}
+.article-icons a svg+svg,.article-icons a:is(:hover,:focus-visible) svg:not(:last-child){opacity:var(--opacity-0)}
+.article-icons a:is(:hover,:focus-visible) svg+svg{opacity:1}
 .article-icons svg{grid-area:1/1;width:var(--size-16);height:var(--size-16)}
 .article-about-bio{display:grid;gap:var(--space-16);margin-top:var(--space-16);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .article-about-bio p{margin:0}

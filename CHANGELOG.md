@@ -10,6 +10,8 @@ Insights, with a first article.
 - Call to action boxes inside the article (`cta` and `offer` in `figures.ts`): a gray one with the author's photo in the button and a link, and a light yellow one with the author, a button and the Clutch rating. Both buttons end in an arrow tile, as Usman asked.
 - Tables in articles and glossary terms are white with a gray outline and gray lines between the rows (they were gray with a darker header).
 - "Summarize with AI" stands 48px under the author (was 32px).
+- The icons beside "Summarize with AI" take the companies' own colors on hover.
+- "Common questions" in articles and glossary terms open and close like the questions on the homepage.
 - News & Insights card: the picture is narrower and the title larger.
 - Beside an insight article: the author, the Clutch rating and two buttons in a light yellow box under the share links. The contents list follows and stays in view.
 - Code in articles is black with a code font (Geist Mono, open source, 8 KB, loaded only by articles), and strings stand in yellow; the glossary's code blocks change with it. New token `--font-family-mono`. `shiki` colors the code while the site is built, so no script reaches the page.

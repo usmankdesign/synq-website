@@ -13,7 +13,7 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light yellow one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
 - Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings yellow, language words semibold, punctuation gray.
 
-Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes Q&A cards.
+Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes the accordion.
 
 **Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
 

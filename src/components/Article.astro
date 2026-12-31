@@ -18,17 +18,17 @@ import '../../css/components/reading-time.css';
 import '../../css/components/code-font.css';
 import '../../css/components/figure.css';
 import '../../css/components/check-mark.css';
-import '../../css/components/qa.css';
 interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string; minutes?: number;
   contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } }; share?: { url: string; title: string } }
 const { back, name, lines, lede, intro, author, updated, contents, next, share, minutes } = Astro.props;
 const url = encodeURIComponent(share?.url ?? '');
 const ask = encodeURIComponent(`Summarize this article and list the steps to take: ${share?.url}`);
-const assistants = [
-  { name: 'ChatGPT', icon: 'ai/openai', href: `https://chatgpt.com/?q=${ask}` },
-  { name: 'Claude', icon: 'ai/claude', href: `https://claude.ai/new?q=${ask}` },
-  { name: 'Perplexity', icon: 'ai/perplexity', href: `https://www.perplexity.ai/search?q=${ask}` },
-  { name: 'Google AI', icon: 'ai/gemini', href: `https://www.google.com/search?udm=50&q=${ask}` },
+// color: the company's own, shown on hover. Google's star has four, so it comes as a second drawing; Grok is black.
+const assistants: { name: string; icon: string; href: string; color?: string; drawing?: string }[] = [
+  { name: 'ChatGPT', icon: 'ai/openai', color: '#10A37F', href: `https://chatgpt.com/?q=${ask}` },
+  { name: 'Claude', icon: 'ai/claude', color: '#D97757', href: `https://claude.ai/new?q=${ask}` },
+  { name: 'Perplexity', icon: 'ai/perplexity', color: '#20808D', href: `https://www.perplexity.ai/search?q=${ask}` },
+  { name: 'Google AI', icon: 'ai/gemini', drawing: 'ai/gemini-color', href: `https://www.google.com/search?udm=50&q=${ask}` },
   { name: 'Grok', icon: 'ai/grok', href: `https://grok.com/?q=${ask}` },
 ];
 const places = [
@@ -44,7 +44,7 @@ const places = [
 <PageTitle id="article-h" lines={lines} class="text-heading-2" />
 <p class="article-lede">{lede}</p>
 <div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
-{share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name}><Icon name={a.icon} /></a></li>)}</ul></div>}
+{share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name} style={a.color && `--icon-hover:${a.color}`}><Icon name={a.icon} />{a.drawing && <Icon name={a.drawing} />}</a></li>)}</ul></div>}
 <p class="article-intro">{intro}</p>
 </header>
 <aside class="article-aside" aria-label="Contents and next step"><div class:list={['article-aside-inner', share && 'article-aside-inner--long']}>

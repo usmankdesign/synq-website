@@ -107,12 +107,12 @@ function table(html: string): string {
     .replace(/<tr role="row">([\s\S]*?)<\/tr>/g, (row: string) => { let i = 0; return row.replace(/<td(?=[ >])/g, () => `<td role="cell" data-label="${names[i++] ?? ''}"`); })}</div>`;
 }
 
-// "Common questions about X": every question with its answer in one card, like the questions on the rest of the site
+// "Common questions about X": the accordion of the rest of the site (behaviour in site.ts). The answers stay in the page while closed
 function questions(html: string): string {
   const at = html.search(/<h2[^>]*>Common questions/);
   if (at < 0) return html;
   const [head = '', ...qs] = html.slice(at).split(/(?=<h3)/);
-  return html.slice(0, at) + head + `<div class="qa-list">${qs.map(q => q.replace(/<h3([^>]*)>([\s\S]*?)<\/h3>([\s\S]*)/, '<div class="qa"><h3$1 class="qa-question">$2</h3><div class="qa-answer">$3</div></div>')).join('')}</div>`;
+  return html.slice(0, at) + head + `<div class="accordion-list">${qs.map(q => q.replace(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>([\s\S]*)/, '<div class="accordion toggle-host" id="$1"><h3 class="accordion-heading"><button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="$1-a" id="$1-q">$2<span class="toggle" aria-hidden="true"><i></i><i></i></span></button></h3><div class="accordion-panel" id="$1-a" role="region" aria-labelledby="$1-q"><div>$3</div></div></div>')).join('')}</div>`;
 }
 
 export const articleHtml = (html: string): string => questions(html
