@@ -9,6 +9,8 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
+**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
+
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
 **Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.

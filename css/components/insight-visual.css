@@ -1,36 +1,36 @@
-/* Insight visual: the cover of an article. A white window with the check of the move (total, one tick for five pages, a row for each kind of page) stands at the back, a black window with the steps in front of it.
+/* Insight visual: the cover of an article, in black (Usman, 2026-12-31). A dark window with the check of the move (total, one tick for five pages, a row for each kind of page) stands at the back, a black window with the steps in front of it, set apart by a light border.
    The windows overlap on the grid, so nothing is placed by hand. .cover-map: the agencies' cities as pins on a dotted map. On phones, and where the featured card is narrow, the black window covers the rows. */
 @layer components {
 .visual--cover{padding:var(--space-24-40)}
 .cover{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:var(--size-240) auto;width:100%;max-width:var(--size-640);margin:0 auto}
-.cover-page{grid-column:1/12;grid-row:1/3;display:flex;flex-direction:column;margin-bottom:var(--space-32);overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-float)}
-.visual .cover-bar{display:flex;align-items:center;gap:var(--space-8);height:var(--size-48);flex:none;padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--color-border-default);color:var(--color-text-secondary)}
-.cover-bar i{font-style:normal;color:var(--color-text-tertiary)}
-.visual .cover-bar strong{color:var(--color-text-primary)}
-.cover-logo{flex:none;display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.cover-page{grid-column:1/12;grid-row:1/3;display:flex;flex-direction:column;margin-bottom:var(--space-32);overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse)}
+.visual .cover-bar{display:flex;align-items:center;gap:var(--space-8);height:var(--size-48);flex:none;padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--color-border-inverse-default);color:var(--color-text-inverse-secondary)}
+.cover-bar i{font-style:normal;color:var(--color-text-inverse-tertiary)}
+.visual .cover-bar strong{color:var(--color-text-inverse)}
+.cover-logo{flex:none;display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-badge);background:var(--color-accent);color:var(--color-text-on-accent)}
 .visual .cover-logo svg{width:var(--size-12);height:var(--size-12)}
-.cover-status{margin-left:auto;padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-accent-faint);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.cover-status{margin-left:auto;padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-accent-on-dark)}
 .cover-report{padding:var(--space-16)}
 .cover-total{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
-.visual .cover-total p:first-child{display:flex;align-items:baseline;gap:var(--space-8);color:var(--color-text-secondary)}
-.visual .cover-total strong{font-size:var(--text-heading-4-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);color:var(--color-text-primary)}
-.visual .cover-tabs{display:flex;padding:var(--space-2);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary)}
+.visual .cover-total p:first-child{display:flex;align-items:baseline;gap:var(--space-8);color:var(--color-text-inverse-secondary)}
+.visual .cover-total strong{font-size:var(--text-heading-4-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);color:var(--color-text-inverse)}
+.visual .cover-tabs{display:flex;padding:var(--space-2);border-radius:var(--radius-badge);background:var(--color-surface-inverse-raised);color:var(--color-text-inverse-secondary)}
 .cover-tabs span{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge)}
-.cover-tabs .is-active{background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.cover-tabs .is-active{background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse)}
 .visual .cover-ticks{display:flex;justify-content:space-between;gap:var(--space-2);height:var(--size-40);margin-top:var(--space-12)}
 .cover-ticks i{flex:0 1 var(--size-4);border-radius:var(--space-2)}
-.cover-kind-1{background:var(--color-surface-inverse)}
-.cover-kind-2{background:var(--color-accent)}
-.cover-kind-3{background:var(--color-text-tertiary)}
+.cover-kind-1{background:var(--color-accent)}
+.cover-kind-2{background:var(--color-surface-raised)}
+.cover-kind-3{background:var(--color-text-inverse-tertiary)}
 .cover-kind-4{background:var(--color-accent-soft)}
-:is(.cover-kind-5,.cover-kind-6){background:var(--color-border-hover)}
+:is(.cover-kind-5,.cover-kind-6){background:var(--color-border-inverse-strong)}
 .visual .cover-kinds{margin-top:var(--space-12)}
 .cover-kinds li{display:grid;grid-template-columns:auto 4fr 2fr 3fr;align-items:center;gap:var(--space-8);height:var(--size-40)}
-.cover-kinds li+li{border-top:var(--border-width-thin) solid var(--color-border-default)}
+.cover-kinds li+li{border-top:var(--border-width-thin) solid var(--color-border-inverse-default)}
 .cover-kinds i{width:var(--size-8);height:var(--size-8);border-radius:var(--radius-4)}
-.cover-kinds span{color:var(--color-text-secondary)}
+.cover-kinds span:not(.check-mark){color:var(--color-text-inverse-secondary)}
 .cover-match{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-8)}
-.cover-work{position:relative;grid-column:5/13;grid-row:2;align-self:end;overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--color-surface-inverse);box-shadow:var(--elevation-float);color:var(--color-text-inverse);font-family:var(--font-family-mono)}
+.cover-work{position:relative;grid-column:5/13;grid-row:2;align-self:end;overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--color-surface-inverse);box-shadow:var(--ring-control-inverse),var(--elevation-float);color:var(--color-text-inverse);font-family:var(--font-family-mono)}
 .visual .cover-ask{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-bottom:var(--border-width-thin) solid var(--color-border-inverse-default)}
 .cover-ask svg{color:var(--color-text-accent-on-dark)}
 .visual .cover-work ul{display:grid;gap:var(--space-12);padding:var(--space-16) var(--space-16) var(--space-24)}
@@ -39,8 +39,8 @@
 .cover-work li:last-child span:last-child{color:var(--color-text-accent-on-dark)}
 .cover-map{position:relative;width:100%;max-width:var(--size-560);margin:0 auto}
 .visual .cover-map svg{display:block;width:100%;height:auto;overflow:visible}
-.cover-map path{fill:none;stroke:var(--color-text-accent-strong);stroke-width:.4;stroke-linecap:round}
-.cover-map i{position:absolute;left:var(--pin-x);top:var(--pin-y);width:var(--size-24);height:var(--size-24);box-sizing:border-box;border:var(--space-4) solid var(--color-surface-raised);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--elevation-float);transform:translate(-50%,-50%)}
+.cover-map path{fill:none;stroke:var(--color-text-inverse-tertiary);stroke-width:.4;stroke-linecap:round}
+.cover-map i{position:absolute;left:var(--pin-x);top:var(--pin-y);width:var(--size-24);height:var(--size-24);box-sizing:border-box;border:var(--space-4) solid var(--color-surface-inverse);border-radius:var(--radius-round);background:var(--color-accent);box-shadow:var(--elevation-float);transform:translate(-50%,-50%)}
 @media (max-width:620px),(min-width:1001px) and (max-width:1200px){
   .visual--cover{padding:var(--space-24) var(--space-16)}
   .cover-page{grid-column:1/12}

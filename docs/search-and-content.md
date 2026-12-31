@@ -16,7 +16,7 @@ Then add it to `src/data/search-map.json` with one primary topic. Two pages neve
 
 ## Page types
 
-URLs are lowercase and hyphenated. Service pages live in `src/pages/services/` and open at `/services/<service>` (Usman, 2026-12-29), case studies in `src/pages/projects/` at `/projects/<company>`; every other page is flat. The folder or prefix groups them in reports. A published URL doesn't change; if it must, add a 301 in `public/_redirects`.
+URLs are lowercase and hyphenated. Service pages live in `src/pages/services/` and open at `/services/<service>` (Usman, 2026-12-29), migrations in `src/pages/migrations/` at `/migrations/<from>-to-<to>` under the page `/migrations` (Usman, 2026-12-31), case studies in `src/pages/projects/` at `/projects/<company>`; every other page is flat. The folder or prefix groups them in reports. A published URL doesn't change; if it must, add a 301 in `public/_redirects`.
 
 | Type | URL | Opens with | Must contain | JSON-LD | Leads to |
 |---|---|---|---|---|---|

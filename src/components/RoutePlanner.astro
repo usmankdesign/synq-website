@@ -1,0 +1,38 @@
+---
+// RoutePlanner: choose the platform a website leaves and the one it moves to in one bar; the plan under it shows what comes along, what is built again and what to watch.
+// Beside the plan: help for who doesn't know where to go. Two selects and CSS :has(), no script: every plan is in the page for readers, search and AI.
+// A route with a page of its own links to it. See design-system/components/route-planner.md.
+import type data from '../data/migrations.json';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/route-planner.css';
+interface Props { planner: typeof data.planner }
+const { planner: p } = Astro.props;
+const first = p.routes[0]!;
+const sides = [{ key: 'from', label: p.from, items: p.sources, on: first.from }, { key: 'to', label: p.to, items: p.targets, on: first.to }] as const;
+const { help, other } = p;
+---
+<div class="route-planner">
+<div class="route-bar">
+{sides.map((s, i) => <>{i > 0 && <span class="route-arrow" aria-hidden="true"><Icon name="arrow-right" /></span>}<div class="route-field">{s.items.map(x => <PlatformLogo id={x.id} size="md" {...{ [`data-${s.key}`]: x.id }} />)}<label for={`route-${s.key}`}>{s.label}</label><select id={`route-${s.key}`} aria-describedby="route-note">{s.items.map(x => <option value={x.id} selected={x.id === s.on}>{x.name}</option>)}</select></div></>)}
+<p class="route-note" id="route-note">{p.note}</p>
+<Button href="#route-plan" variant="primary">{p.see}</Button>
+</div>
+<div class="route-plan" id="route-plan" tabindex="-1" role="region" aria-label="Your migration plan" aria-live="polite">
+<h3 class="route-plan-head">{p.sources.map(x => <span data-from={x.id}><PlatformLogo id={x.id} size="md" />{x.name}</span>)}<i>to</i>{p.targets.map(x => <span data-to={x.id}><PlatformLogo id={x.id} size="md" />{x.name}</span>)}</h3>
+<p class="route-plan-same">{p.same} <TextLink href={p.sameLink.href}>{p.sameLink.label}</TextLink></p>
+<div class="route-plan-rows">
+{p.sources.map(x => <dl data-from={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
+{p.targets.map(x => <dl data-to={x.id}>{x.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>)}
+</div>
+<div class="route-plan-links">{p.sources.map(x => <p data-from={x.id}>Source: <TextLink href={x.source[1]} target="_blank" rel="noopener">{x.source[0]}</TextLink></p>)}{p.routes.map(r => <p data-from={r.from}><span data-to={r.to}><TextLink href={r.href}>{r.label}</TextLink></span></p>)}</div>
+<div class="route-plan-foot"><p><strong>{p.price}</strong>{p.time}</p><Button href="intro.html" variant="primary">{p.cta}</Button></div>
+</div>
+<div class="route-help">
+<div class="route-help-example" role="img" aria-label={help.example.alt}><p class="route-help-bar"><strong>{help.example.title}</strong><span class="tag tag--sm">Example</span></p><p class="route-help-count"><strong>{help.example.count}</strong>{help.example.label}</p><p class="route-help-share">{help.example.rows.map(([n]) => <i style={`flex-grow:${n}`}></i>)}</p><ul>{help.example.rows.map(([n, name]) => <li><i></i>{name}<b>{n}</b></li>)}</ul></div>
+<div class="route-help-text"><p>{help.eyebrow}</p><h3>{help.title}</h3><p>{help.text}</p><p><TextLink href={help.link.href} inverse>{help.link.label}</TextLink></p></div>
+</div>
+<p class="route-other">{other.text} <TextLink href={other.href}>{other.label}</TextLink></p>
+</div>

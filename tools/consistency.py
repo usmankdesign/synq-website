@@ -49,6 +49,7 @@ ON_PURPOSE = [
     ('titles', '"Product launch video"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Seed deck"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Series A deck"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
+    ('titles', '"Website migration"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
     ('titles', '"Research and UX"', 'the same lane label in the schedule'),
     ('titles', '"UI design"', 'the same lane label in the schedule'),
     ('titles', '"Handoff and build"', 'the same lane label in the schedule'),

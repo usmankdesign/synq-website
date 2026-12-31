@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.52.0 · 2026-12-31
+- New page `/migrations`, in the order Usman asked for: hero with the platforms' own logos, the route planner with "Not sure where to switch?", why teams move, why now, which stack, what you get (six pictures), how it works, how we migrate websites in six steps, what each platform exports with its sources, prices and ten questions. (9.51.0 is kept for analytics.)
+- The Webflow to Astro page moved to `/migrations/webflow-to-astro`; the old address redirects with a 301. "Website migrations" in the menu and the footer opens the new page.
+- New components `<RoutePlanner>`, `<ShiftCards>`, `<StackCards>`, `<MethodCards>`, `<DataTable>`, `<PlatformLogo>` (mark or full logo) and the pictures `MigrationVisual` and `RedirectVisual`; `<RowList stacked>` for a narrow column. New token `--shift-dot`.
+- Insights: the covers and share pictures are black; on hover the arrow tile of a card turns black and the cover comes a little closer.
+
 ## 9.50.3 · 2026-12-31
 - `/insights`: the newest article stays wide on top; under it a row of filters (topic with counts, year, newest or oldest) and every article as a white card, three in a row (Usman, from two screenshots).
 - `<InsightCard>` has a list form with topic and date in one row, an arrow tile beside the title (asked for by Usman) and two lines of summary. New token `--insight-card-lines`.

@@ -760,6 +760,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 ## 3. Component
 
 
+### Shift
+
+| Token | Value |
+|---|---|
+| `--shift-dot` | `var(--size-16)` |
+
 ### Booking
 
 | Token | Value |

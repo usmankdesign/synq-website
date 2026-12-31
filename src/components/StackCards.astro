@@ -1,0 +1,10 @@
+---
+// StackCards: the platforms we move sites to, as white cards in a row: mark, name, who it suits, the price and one link. See design-system/components/stack-cards.md.
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/stack-cards.css';
+interface Stack { marks: string[]; name: string; suits: string; text: string; link: { href: string; label: string } }
+interface Props { items: Stack[]; suits: string; price: string }
+const { items, suits, price } = Astro.props;
+---
+<ul class="stack-cards">{items.map(s => <li><p class="stack-marks" aria-hidden="true">{s.marks.map(m => <PlatformLogo id={m} bare />)}</p><h3>{s.name}</h3><p class="stack-suits"><span>{suits}</span><strong>{s.suits}</strong></p><p class="stack-text">{s.text}</p><div class="stack-foot"><p>{price}</p><p><TextLink href={s.link.href}>{s.link.label}</TextLink></p></div></li>)}</ul>

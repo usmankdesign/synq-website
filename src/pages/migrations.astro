@@ -1,0 +1,149 @@
+---
+// Website migrations: the page every migration service belongs to (/migrations/<route>). All copy and sources are in src/data/migrations.json;
+// JSON-LD (Service with its price, BreadcrumbList) is generated from the same data. The route planner works without a script.
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Section from '../components/Section.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stack from '../components/Stack.astro';
+import Cluster from '../components/Cluster.astro';
+import AsideSplit from '../components/AsideSplit.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import PlatformLogo from '../components/PlatformLogo.astro';
+import RowList from '../components/RowList.astro';
+import RoutePlanner from '../components/RoutePlanner.astro';
+import DataTable from '../components/DataTable.astro';
+import MigrationVisual from '../components/visuals/MigrationVisual.astro';
+import ShiftCards from '../components/ShiftCards.astro';
+import StackCards from '../components/StackCards.astro';
+import MethodCards from '../components/MethodCards.astro';
+import StepTabs from '../components/StepTabs.astro';
+import ValueTabs from '../components/ValueTabs.astro';
+import PlanCards from '../components/PlanCards.astro';
+import LinkCards from '../components/LinkCards.astro';
+import AccordionList from '../components/AccordionList.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Cta from '../components/Cta.astro';
+import type { ComponentProps } from 'astro/types';
+import data from '../data/migrations.json';
+import '../../css/pages/migrations.css';
+
+const URL = 'https://synq.design/migrations';
+const ORG = { '@id': 'https://synq.design/#org' };
+// The order follows what a buyer asks: my route, why, why now, which platform, what I get, how it goes, what it costs (Usman, 2026-12-31).
+const values = data.value.items as unknown as ComponentProps<typeof ValueTabs>['items'];
+const platforms = [...new Map([...data.planner.sources, ...data.planner.targets].map(p => [p.id, p.name]))];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Website migration services | Synq', description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: ORG, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: 'Website migration', serviceType: 'Website migration', description: data.hero.lede,
+      url: URL, provider: ORG, areaServed: 'Worldwide', audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
+      offers: { '@type': 'Offer', name: 'Website migration', priceSpecification: { '@type': 'PriceSpecification', minPrice: 4500, priceCurrency: 'USD' } },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Migration routes', itemListElement: data.planner.routes.map(r => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `https://synq.design/${r.href.replace('.html', '')}#service`, name: 'Webflow to Astro migration', url: `https://synq.design/${r.href.replace('.html', '')}` } })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Migrations', item: URL } ] },
+  ],
+};
+---
+<Page current="services" currentAria={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website migration services for startups | Synq</title>
+<meta name="description" content="Move from WordPress, Webflow, Framer, Wix or Squarespace with every address kept or redirected. See your route, what comes along, price and timeline.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Switch platforms without starting over on Google | Synq">
+<meta property="og:description" content="Pick where your site is and where it should go, and see what comes along, what is built again and what to watch. From $4,500, in four to six weeks.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="center" labelledby="mig-h">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="mig-h" lines={data.hero.title} />
+<p class="page-header-lede migration-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Plan your migration</Button><Button href="#route">Find your route</Button></Cluster>
+<ul class="migration-platforms" aria-label="Platforms we move between">{platforms.map(([id, name]) => <li><PlatformLogo id={id!} wordmark={name} /></li>)}</ul>
+</PageHeader>
+
+<Section tone="muted" id="route" labelledby="route-h">
+<SectionHead eyebrow={data.planner.eyebrow} title={data.planner.title} titleGrey={data.planner.titleGrey} lede={data.planner.lede} id="route-h" layout="split" />
+<RoutePlanner planner={data.planner} />
+</Section>
+
+<Section id="why-teams-move" labelledby="why-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.why.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="why-h">{data.why.title}<span>{data.why.titleGrey}</span></h2><Stack gap="sm"><h3 class="text-heading-6">{data.why.define[0]}</h3><p class="text-body text-secondary">{data.why.define[1]}</p></Stack></Stack></Fragment>
+<RowList items={data.why.items} numbered stacked />
+</AsideSplit>
+</Section>
+
+<Section tone="inverse" id="why-now" labelledby="now-h">
+<SectionHead eyebrow={data.now.eyebrow} title={data.now.title} titleGrey={data.now.titleGrey} lede={data.now.lede} id="now-h" layout="center" inverse />
+<ShiftCards cards={data.now.cards} />
+</Section>
+
+<Section id="which-stack" labelledby="stack-h">
+<SectionHead eyebrow={data.stack.eyebrow} title={data.stack.title} titleGrey={data.stack.titleGrey} lede={data.stack.lede} id="stack-h" layout="center" />
+<StackCards items={data.stack.items} suits={data.stack.suits} price={data.stack.price} />
+<p class="migration-other text-body text-secondary">{data.stack.other.text} <TextLink href={data.stack.other.href}>{data.stack.other.label}</TextLink></p>
+</Section>
+
+<Section tone="muted" id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs visual={MigrationVisual} items={values} label={data.value.label} usualLabel={data.value.usual} oursLabel={data.value.ours} />
+</Section>
+
+<Section tone="muted" space="continue" id="how-it-works" labelledby="steps-h">
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
+</Section>
+
+<Section id="method" labelledby="method-h">
+<SectionHead eyebrow={data.method.eyebrow} title={data.method.title} titleGrey={data.method.titleGrey} lede={data.method.lede} id="method-h" layout="split" />
+<MethodCards items={data.method.items} />
+</Section>
+
+<Section space="continue" id="exports" labelledby="exports-h">
+<SectionHead eyebrow={data.take.eyebrow} title={data.take.title} titleGrey={data.take.titleGrey} lede={data.take.lede} id="exports-h" layout="split" />
+<DataTable label={data.take.label} heads={data.take.heads} rows={data.take.rows} />
+</Section>
+
+<Section tone="inverse" id="pricing" labelledby="pricing-h">
+<SectionHead eyebrow={data.pricing.eyebrow} title={data.pricing.title} titleGrey={data.pricing.titleGrey} lede={data.pricing.lede} id="pricing-h" layout="split" inverse />
+<PlanCards plans={data.pricing.plans} listLabel={data.pricing.listLabel} />
+</Section>
+
+<Section tone="muted" id="keep-reading" labelledby="explore-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
+<LinkCards items={data.explore.items} />
+</AsideSplit>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>
