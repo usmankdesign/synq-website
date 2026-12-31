@@ -6,9 +6,4 @@
 .eyebrow.eyebrow--full{grid-column:1/-1}
 /* Right above the page title it is a light gray pill */
 .eyebrow:has(+h1){width:fit-content;min-height:var(--tag-height);box-sizing:border-box;padding:var(--space-4) var(--space-12);border-radius:var(--tag-radius);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
-/* Platform logos before the text of the pill: white on small black squares */
-.eyebrow-marks{display:flex;gap:var(--space-4)}
-.eyebrow-marks>span{display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-8);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-.eyebrow-marks svg{display:block;width:var(--size-16);height:var(--size-16)}
-.eyebrow:has(>.eyebrow-marks){padding-inline-start:var(--space-4)}
 }

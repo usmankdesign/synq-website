@@ -2,15 +2,25 @@
 .hero{padding:var(--space-48-80) 0 0}
 .hero .top{align-items:end}
 .hero h1{grid-column:1/span 9;margin:0;font-size:var(--text-display-size);line-height:var(--text-display-line-height);letter-spacing:var(--text-display-letter-spacing)}
-.hero h1 span{display:block;overflow:hidden;padding-bottom:var(--hero-title-descender)}
-.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up var(--motion-entrance) var(--motion-ease) forwards}
-.hero h1 span:nth-child(2) i{animation-delay:var(--motion-instant)}
-.hero h1 .hp{display:inline-block;width:var(--inline-media-hero-width);height:var(--inline-media-hero-height);margin:0 var(--inline-media-hero-gap);vertical-align:var(--inline-media-hero-offset);border-radius:var(--radius-pill);overflow:hidden;background:var(--color-surface-muted)}
-.hero h1 .hp img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.25);animation:hpz var(--motion-entrance) var(--motion-ease) var(--motion-fast) forwards}
-.hero h1 span:nth-child(2) .hp img{object-position:50% 20%}
-@keyframes hpz{to{transform:scale(1)}}
+/* The lines rise from below: the clip hides only what is under the line, so the tag above a picture stays visible */
+.hero h1>span{display:block;padding-bottom:var(--hero-title-descender);clip-path:inset(calc(-1*var(--space-96)) 0 0)}
+.hero h1>span>i{display:block;font-style:normal;transform:translateY(105%);animation:up var(--motion-entrance) var(--motion-ease) forwards}
+.hero h1>span:nth-child(2) i{animation-delay:var(--motion-instant)}
+/* A picture in the heading: a link to the case it shows (HeadingPicture.astro). The tag above it is drawn from its data attributes. */
+.hero h1 .hp{position:relative;display:inline-block;width:var(--inline-media-hero-width);height:var(--inline-media-hero-height);margin:0 var(--inline-media-hero-gap);vertical-align:var(--inline-media-hero-offset);border-radius:var(--radius-pill)}
+.hero h1 .hp-frame{position:relative;display:block;height:100%;border-radius:inherit;overflow:hidden;background:var(--color-surface-muted)}
+.hero h1 .hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hp-position,50% 50%);transform:translateY(101%);transition:transform var(--motion-slow) var(--motion-ease)}
+.hero h1 .hp img.is-on{transform:none}
+.hero h1 .hp img.is-out{transform:translateY(-101%)}
+.hero h1 .hp img:not(.is-on,.is-out){transition:none}
+.hp-tag{position:absolute;bottom:calc(100% + var(--space-8));left:50%;z-index:1;display:flex;gap:var(--space-8);padding:var(--space-8) var(--space-12);border-radius:var(--radius-chip);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,var(--space-4));transition:opacity var(--motion-fast),transform var(--motion-fast) var(--motion-ease)}
+.hp-tag::before{content:attr(data-name)}
+.hp-tag::after{content:attr(data-line);color:var(--color-text-inverse-secondary)}
+.hp:is(:hover,:focus-visible) .hp-tag{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.hp-tag{display:none}}
+
 @media (max-width:480px){.hero h1{font-size:var(--text-heading-3-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing)}.hero h1 .hp{width:var(--inline-media-hero-width-compact)}}
-@media (prefers-reduced-motion:reduce){.hero h1 .hp img{animation:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .hp img,.hp-tag{transition:none}}
 @keyframes up{to{transform:none}}
 .hero .side{grid-column:10/span 3;padding-bottom:var(--hero-side-padding-bottom)}
 .hero .side p{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
@@ -323,6 +333,6 @@
 @media (max-width:1200px) and (min-width:1001px){.hero h1{grid-column:1/span 8;font-size:var(--text-heading-1-size);line-height:var(--text-heading-1-line-height);letter-spacing:var(--text-heading-1-letter-spacing)}.hero .side{grid-column:9/span 4}}
 @media (max-width:620px){.ct{grid-template-columns:var(--comparison-columns-compact);width:max-content;min-width:0}.ctw{scroll-snap-type:x proximity;scroll-padding-left:calc(var(--space-24-40) + var(--comparison-label-width-compact))}.ch>.cc{scroll-snap-align:start}.cr>.cc{flex-direction:column;align-items:flex-start;justify-content:flex-start}.cr>.cl{align-items:flex-start;padding-right:var(--space-12)}.ctw::after{content:"Swipe to compare";display:block;position:sticky;left:0;width:max-content;padding-top:var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-tertiary)}}
 @media (max-width:480px){.ctw{padding-right:max(var(--space-24-40),calc(100% + var(--space-24-40) - var(--comparison-label-width-compact) - var(--comparison-column-width-compact)))}}
-@media (prefers-reduced-motion:reduce){.hero h1 span i{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero h1>span>i{transform:none}}
 @media (max-width:760px){.more{flex-direction:column;align-items:flex-start}}
 }

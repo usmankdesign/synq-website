@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.56.0 · 2026-12-31
+- Homepage heading (Usman, after Awesomic): the two pictures link to the case they show, run through the cases every few seconds and name the case in a black tag on hover and focus. New `<HeadingPicture>`, `src/data/hero-pictures.ts`, `src/scripts/lib/heading-pictures.ts`. The heading's own words are unchanged.
+- `/migrations` (Usman): "Your route" is a list of platforms with every route from the chosen one beside it; "Not sure where to switch?" is a card with an example plan that fades out; no logos in the hero pill; "Platforms we migrate between" above the logos. `<Eyebrow marks>` removed. New token `--effect-mask-edge-fade-bottom`. (9.55.0 is kept for analytics.)
+
 ## 9.54.0 · 2026-12-31
 - `/migrations` (Usman): platform logos in the hero pill and white on black tiles on the stack cards; icons on the six method cards; "Why teams move" and "Why now" right after the hero; new section "How we choose"; "Before you leave" removed.
 - New component `<ChoiceTable>` with the token `--choice-table-question-width`, in place of `<DataTable>`, which no page used anymore. `<IconTile inverse>`, `<PlatformLogo inverse>`, `<Eyebrow marks>`. (9.53.0 is kept for analytics.)

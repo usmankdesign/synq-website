@@ -1,5 +1,6 @@
 /* Homepage behaviour. Shared behaviour lives in src/scripts/site.ts.
  *   reel     hero slideshow with progress bars, captions and play/pause (#reel)
+ *   heading  pictures in the page heading, each a link to its case (.hp)
  *   cursor   custom cursor over case-study media (#cur)
  *   swap     image swaps inside cards (.swap)
  *   stories  testimonial accordion (#acc)
@@ -10,6 +11,7 @@
  */
 import { $, $$, byId, reducedMotion, finePointer } from '../lib/dom';
 import { countUp } from '../lib/dom';
+import { headingPictures } from '../lib/heading-pictures';
 
 const RM = reducedMotion();
 const fine = finePointer();
@@ -65,6 +67,9 @@ const hoverable = matchMedia('(hover:hover)').matches;
     setPaused(paused); go(0); requestAnimationFrame(tick);
   }
 }
+
+// pictures in the heading
+{ const h = byId('h1'); if (h) headingPictures(h); }
 
 // custom cursor on case cards
 {

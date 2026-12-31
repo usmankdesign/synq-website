@@ -11,6 +11,8 @@ import ReviewStrip from '../components/ReviewStrip.astro';
 import reviews from '../data/reviews.json';
 import TeamReel from '../components/TeamReel.astro';
 import caseStudies from '../data/case-studies.json';
+import HeadingPicture from '../components/HeadingPicture.astro';
+import { headingPictures } from '../data/hero-pictures';
 import { heroCases } from '../data/hero-cases';
 import { homeServices as services } from '../data/home-services';
 import Page from '../layouts/Page.astro';
@@ -86,7 +88,7 @@ const aliandoResults = caseStudies.aliando.stats.slice(1).map(s => ({ value: s.v
 <section class="hero" aria-labelledby="h1"><div class="container">
 <a class="avail" href="#contact">Now booking projects for <span class="tag tag--sm tag--accent">Q1 2027</span></a>
 <div class="grid top">
-<h1 id="h1"><span><i>Design, build <em class="hp" aria-hidden="true"><img src="img/nexigence-laptop.webp" alt=""></em> and</i></span><span><i>growth, all <em class="hp" aria-hidden="true"><img src="img/workwize-team-at-work.webp" alt=""></em> in sync.</i></span></h1>
+<h1 id="h1"><span><i>Design, build <HeadingPicture pictures={headingPictures.build} /> and</i></span><span><i>growth, all <HeadingPicture pictures={headingPictures.all} /> in sync.</i></span></h1>
 <div class="side fadein"><p>The design, engineering and growth partner for AI and tech startups. One senior team, from first idea to launch and beyond.</p>
 <div class="btns"><a class="button button--primary" href="intro.html">Book a call</a><a class="button" href="#work">See the work</a></div></div>
 </div>
