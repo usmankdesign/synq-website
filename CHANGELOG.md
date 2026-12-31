@@ -12,11 +12,13 @@ Insights, with a first article.
 - "Summarize with AI" stands 48px under the author (was 32px).
 - The icons beside "Summarize with AI" take the companies' own colors on hover.
 - "Common questions" in articles and glossary terms open and close like the questions on the homepage.
+- More air in the text of articles and glossary terms: 24px between paragraphs (was 16), 32px around figures (was 24), 64px between sections (was 48), at desktop.
+- The cover's white window is a migration report (pages that match, one tick for five pages, a row for each kind), with the black window in front.
 - News & Insights card: the picture is narrower and the title larger.
 - Beside an insight article: the author, the Clutch rating and two buttons in a light yellow box under the share links. The contents list follows and stays in view.
 - Code in articles is black with a code font (Geist Mono, open source, 8 KB, loaded only by articles), and strings stand in yellow; the glossary's code blocks change with it. New token `--font-family-mono`. `shiki` colors the code while the site is built, so no script reaches the page.
 - New component `<InsightCard>`, cover `InsightVisual`, figure kinds `prompt` and `script` with a Copy button, and `tools/share_picture.cjs` for share pictures.
-- The cover shows a finished website with a photo behind the black window. "Summarize with AI" stands above the first paragraph.
+- "Summarize with AI" stands above the first paragraph.
 - Top bar: its content is centered on phones too.
 - Reading time with a clock (`reading-time.css`) after the date, under the summary on the card and in the article; the Clutch logo stands beside the rating.
 - The glossary term on website migrations links to the article.

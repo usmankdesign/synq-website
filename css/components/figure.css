@@ -65,8 +65,8 @@
 .prose .figure-table tr:last-child td{border-bottom:0}
 .prose .figure-table :is(th,td){hyphens:manual}
 .figure-table td:first-child{color:var(--color-text-primary)}
-.prose :is(.figure,.figure-table,.figure-cta){margin-top:var(--space-24)}
-.prose :is(.figure,.figure-table,.figure-cta)+*{margin-top:var(--space-24)}
+.prose :is(.figure,.figure-table,.figure-cta){margin-top:var(--space-24-32)}
+.prose :is(.figure,.figure-table,.figure-cta)+*{margin-top:var(--space-24-32)}
 .prose :is(.figure,.figure-table,.figure-cta)+h2{margin-top:var(--prose-heading-space)}
 .prose--rich>:is(ul,ol){padding:0;list-style:none;border-top:var(--border-width-thin) solid var(--color-border-default)}
 .prose--rich>:is(ul,ol)>li{position:relative;margin:0;padding:var(--space-12) 0 var(--space-12) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-default)}
