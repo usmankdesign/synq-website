@@ -766,6 +766,24 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--booking-inset` | `var(--size-40)` |
 | `--booking-width` | `calc(var(--size-640) + var(--size-80) + 2*var(--booking-inset) + 2*var(--space-12))` |
 
+### Article
+
+| Token | Value |
+|---|---|
+| `--article-aside-width` | `var(--size-320)` |
+| `--article-column-gap` | `var(--space-64-96)` |
+| `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
+| `--article-padding-top` | `var(--space-48-80)` |
+| `--article-width` | `calc((var(--measure-lg) + var(--measure-xl))/2)` |
+
+### Price
+
+| Token | Value |
+|---|---|
+| `--price-color` | `var(--color-text-primary)` |
+| `--price-secondary` | `var(--color-text-secondary)` |
+| `--price-size` | `var(--text-heading-3-size)` |
+
 ### Schedule
 
 | Token | Value |
@@ -990,16 +1008,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--prose-size` | `var(--text-body-size)` |
 | `--prose-space` | `var(--space-16)` |
 | `--prose-width` | `var(--measure-xl)` |
-
-### Article
-
-| Token | Value |
-|---|---|
-| `--article-column-gap` | `var(--space-64-96)` |
-| `--article-aside-width` | `var(--size-320)` |
-| `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
-| `--article-padding-top` | `var(--space-48-80)` |
-| `--article-width` | `var(--measure-xl)` |
 
 ### Avatar
 
@@ -1524,14 +1532,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--header-blur` | `saturate(1.8) blur(16px)` |
 | `--header-height` | `var(--size-80)` |
 | `--header-height-scrolled` | `var(--size-64)` |
-
-### Price
-
-| Token | Value |
-|---|---|
-| `--price-color` | `var(--color-text-primary)` |
-| `--price-secondary` | `var(--color-text-secondary)` |
-| `--price-size` | `var(--text-heading-3-size)` |
 
 ### Nav
 

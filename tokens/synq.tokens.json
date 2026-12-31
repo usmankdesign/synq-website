@@ -6175,6 +6175,93 @@
    }
   }
  },
+ "article": {
+  "aside-width": {
+   "$value": "{size.320}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-320)",
+     "name": "--article-aside-width"
+    }
+   }
+  },
+  "column-gap": {
+   "$value": "{space.64-96}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-64-96)",
+     "name": "--article-column-gap"
+    }
+   }
+  },
+  "columns": {
+   "$value": "minmax(0,var(--article-width)) var(--article-aside-width)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "minmax(0,var(--article-width)) var(--article-aside-width)",
+     "name": "--article-columns"
+    }
+   }
+  },
+  "padding-top": {
+   "$value": "{space.48-80}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-48-80)",
+     "name": "--article-padding-top"
+    }
+   }
+  },
+  "width": {
+   "$value": "calc((var(--measure-lg) + var(--measure-xl))/2)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc((var(--measure-lg) + var(--measure-xl))/2)",
+     "name": "--article-width"
+    }
+   }
+  }
+ },
+ "price": {
+  "color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--price-color"
+    }
+   }
+  },
+  "secondary": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--price-secondary"
+    }
+   }
+  },
+  "size": {
+   "$value": "{text.heading-3-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-3-size)",
+     "name": "--price-size"
+    }
+   }
+  }
+ },
  "schedule": {
   "bar-radius": {
    "$value": "{radius.badge}",
@@ -7742,61 +7829,6 @@
      "layer": "component",
      "css": "var(--measure-xl)",
      "name": "--prose-width"
-    }
-   }
-  }
- },
- "article": {
-  "column-gap": {
-   "$value": "{space.64-96}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--space-64-96)",
-     "name": "--article-column-gap"
-    }
-   }
-  },
-  "aside-width": {
-   "$value": "{size.320}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--size-320)",
-     "name": "--article-aside-width"
-    }
-   }
-  },
-  "columns": {
-   "$value": "minmax(0,var(--article-width)) var(--article-aside-width)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "minmax(0,var(--article-width)) var(--article-aside-width)",
-     "name": "--article-columns"
-    }
-   }
-  },
-  "padding-top": {
-   "$value": "{space.48-80}",
-   "$type": "dimension",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--space-48-80)",
-     "name": "--article-padding-top"
-    }
-   }
-  },
-  "width": {
-   "$value": "{measure.xl}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--measure-xl)",
-     "name": "--article-width"
     }
    }
   }
@@ -11038,38 +11070,6 @@
      "layer": "component",
      "css": "var(--size-64)",
      "name": "--header-height-scrolled"
-    }
-   }
-  }
- },
- "price": {
-  "color": {
-   "$value": "{color.text-primary}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-text-primary)",
-     "name": "--price-color"
-    }
-   }
-  },
-  "secondary": {
-   "$value": "{color.text-secondary}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-text-secondary)",
-     "name": "--price-secondary"
-    }
-   }
-  },
-  "size": {
-   "$value": "{text.heading-3-size}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--text-heading-3-size)",
-     "name": "--price-size"
     }
    }
   }
