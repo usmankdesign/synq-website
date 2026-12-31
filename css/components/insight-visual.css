@@ -53,4 +53,13 @@
   .cover{grid-template-rows:calc(var(--size-120) + var(--size-64)) auto}
   .visual :is(.cover-tabs,.cover-kinds,.cover-status){display:none}
 }
+/* in a small card: only the report, running off the bottom edge, at the same height as the other covers */
+.insight-card--list .visual--cover{align-items:start;padding:var(--space-24) var(--space-24) 0}
+.insight-card--list .cover{display:block}
+.insight-card--list .cover-page{margin:0}
+.insight-card--list .cover-kinds{display:block}
+.insight-card--list :is(.cover-work,.cover-tabs,.cover-status){display:none}
+.insight-card--list .visual--map{align-items:center}
+.insight-card--list .cover-map{margin-bottom:var(--space-24)}
+.insight-card--list .cover-map i{width:var(--size-16);height:var(--size-16);border-width:var(--border-width-thick)}
 }

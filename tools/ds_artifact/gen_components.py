@@ -229,7 +229,7 @@ One article on `/insights`: its cover, topic, title, summary, date and reading t
 
 **Markup** `<InsightCard article featured />`. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a white window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, in black, white, gray and light yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
-**Layout** the cover on top; `--featured`, for the newest article, puts it beside the text above 1000px, centers the text on the picture and adds a button. The cover is inset by `--card-media-inset`.
+**Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 
 **Rules** the whole card is one link. The title is the article's h1, in the same two lines.
 """, '<div style="padding:24px"><article class="insight-card"><div class="insight-card-body"><span class="tag tag--sm">Website and code</span><h2><a href="#">How to migrate a website with Claude Code</a></h2><p>Eight steps with the prompts and a tested script.</p><div class="insight-card-meta">December 31, 2026<span class="reading-time">13 min read</span></div></div></article></div>')
@@ -300,9 +300,9 @@ A silent, looping clip over its still image, with a round pause button. Used for
 
 comp('Filter', 'Actions', 120, """
 # Filter
-Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page and the glossary.
+Toggle buttons with a count, above a list the reader can narrow down. Used on the Work page, the reviews page, the glossary and the insights page.
 
-**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
+**Markup** `<Filter label="Filter reviews" options={[{ id: 'all', label: 'All', count: 6 }]} />`. The first option is always `all`. `joined` puts the choices of one setting (years, order) side by side in one box, without counts. `.filter-bar` holds topics at the left and `.filter-bar-settings` at the right; below 900px they stack. The page's script reads `data-f` and shows the items whose `data-c` holds that id.
 
 **States** the chosen button is black with white text (`aria-pressed="true"`). The others are white on Mist.
 

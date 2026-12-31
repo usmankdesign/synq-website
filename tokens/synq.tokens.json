@@ -6193,6 +6193,19 @@
    }
   }
  },
+ "insight": {
+  "card-lines": {
+   "$value": 2,
+   "$type": "number",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "2",
+     "name": "--insight-card-lines"
+    }
+   }
+  }
+ },
  "article": {
   "aside-width": {
    "$value": "{size.320}",

@@ -1,0 +1,8 @@
+/* Insights: the filters over a line, and the cards three in a row. */
+@layer pages {
+.insight-filters{padding-top:var(--space-32);border-top:var(--border-width-thin) solid var(--color-border-default)}
+.insight-grid{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:var(--space-32) 0 0;padding:0;list-style:none}
+.insight-empty{margin:var(--space-32) 0 0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+@media (max-width:1000px){.insight-grid{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:620px){.insight-grid{grid-template-columns:var(--grid-cols-1)}}
+}
