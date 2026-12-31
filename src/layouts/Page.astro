@@ -5,6 +5,7 @@
 import TopBar from '../components/TopBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import MobileNav from '../components/MobileNav.astro';
+import ConsentCard from '../components/ConsentCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 // Icons get their content's hash in the name, so a new icon shows at once: browsers keep an old favicon for as long as its address stays
 // the same. The same files stand in public/ under their plain names for search engines and apps that ask for /favicon.ico.
@@ -43,6 +44,7 @@ import '../../css/components/review-strip.css';   // also imported by ReviewStri
 import '../../css/components/check-mark.css';     // also imported by CheckMark; here so it is not a file of its own
 import '../../css/components/check-list.css';     // also imported by CheckList
 import '../../css/components/link-cards.css';     // also imported by LinkCards
+import '../../css/components/consent-card.css';   // also imported by ConsentCard
 import '../../css/components/footer.css';
 import '../../css/utilities.css';
 import fontLatin from '../assets/fonts/licensed/MessinaSans-Regular.woff2?url';
@@ -76,6 +78,7 @@ const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-h
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<ConsentCard />
 <TopBar home={home} />
 <Fragment set:html={sprite} />
 

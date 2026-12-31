@@ -1,0 +1,12 @@
+---
+// Consent card: asks before Google Analytics starts, where the law wants a yes. See design-system/components/consent-card.md.
+// In the page shell once, hidden; src/scripts/lib/analytics.ts shows it.
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/consent-card.css';
+---
+<section class="consent-card" id="consent" aria-labelledby="consent-title" tabindex="-1" data-nosnippet hidden>
+<p class="consent-card-title" id="consent-title">Can we count your visit?</p>
+<p class="consent-card-text">Google Analytics cookies show us which pages help people. We use them only if you accept, and never for ads. <TextLink href="privacy.html#cookies">Privacy policy</TextLink></p>
+<div class="consent-card-actions"><Button size="sm" data-consent="no">Decline</Button><Button size="sm" data-consent="yes">Accept</Button></div>
+</section>

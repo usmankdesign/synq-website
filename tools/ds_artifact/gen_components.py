@@ -310,6 +310,19 @@ Glossary terms by first letter. A row of letters to jump to stays in view and tu
 **Script** `src/scripts/pages/glossary.ts` hides the cards that don't match the search or the topic, then the letters without cards, and marks the letters `.is-stuck` while they stick. Without it every term shows and the row stays a plain line.
 """, '<div style="padding:24px"><nav class="term-letters"><ul><li><a href="#">A</a></li><li><a href="#">B</a></li><li><a href="#">C</a></li><li><span>D</span></li></ul></nav><div class="term-group"><h2 class="term-group-letter">A</h2><ul class="term-group-list"><li><div class="card card--sm term-card"><h3><a href="#">AI agent</a></h3><p>A system in which a language model decides its own steps and uses tools to complete a task.</p><span class="tag tag--sm">AI</span></div></li><li><div class="card card--sm term-card"><h3><a href="#">Astro</a></h3><p>An open source web framework for content-driven websites.</p><span class="tag tag--sm">Website and code</span></div></li></ul></div></div>')
 
+comp('ConsentCard', 'Navigation', 260, """
+# Consent card
+Asks before Google Analytics starts, in the countries whose law wants a yes. A white card in the bottom left corner; on phones it spans the page. The page behind it stays usable.
+
+**Markup** `<ConsentCard />`, once, in the page shell (`src/layouts/Page.astro`), `hidden` until `src/scripts/lib/analytics.ts` shows it. Any button can open it again with `ask(button)`, as "Change your choice" on the privacy page does.
+
+**Buttons** Decline and Accept have the same look and size, side by side: saying no is as easy as saying yes. Never make one of them primary.
+
+**Motion** it rises 16px into place; reduced motion shows it at once.
+
+**Tokens** `--consent-card-width`, `--consent-card-inset` (distance to the screen edge), `--consent-card-padding`, `--consent-card-radius`, `--consent-card-bg`, `--consent-card-shadow`, `--consent-card-gap`, `--consent-card-space`.
+""", '<div style="position:relative;height:220px;transform:translateZ(0)"><section class="consent-card" aria-label="Can we count your visit?"><p class="consent-card-title">Can we count your visit?</p><p class="consent-card-text">Google Analytics cookies show us which pages help people. We use them only if you accept, and never for ads. <a class="link" href="#">Privacy policy</a></p><div class="consent-card-actions"><button type="button" class="button button--sm">Decline</button><button type="button" class="button button--sm">Accept</button></div></section></div>')
+
 comp('ContactCard', 'Content', 330, """
 # Contact card
 The founder's photo with a LinkedIn badge, a short question, Book a call and the email address. It closes a set of answers: the homepage FAQ, the FAQ page and the services page.
@@ -1034,6 +1047,7 @@ A11Y = {
  'ProjectCard': 'One link per card (`.project-card-link`, with the case study name as its label); the arrow button repeats it with `tabindex="-1"` so keyboard users meet one stop per card. Filters are buttons with `aria-pressed`.',
  'Composition': 'Primitives never reorder content (no `order`, no reversed flex), so reading and focus order follow the markup at every width. `<Section>` takes `labelledby` for its heading; `<Cluster>` takes `label` when a group needs a name.',
  'QaList': 'Each question is a real heading (h3 under the topic h2), so screen readers can jump between questions; each item is an `article` labelled by its question, and has an `id` for deep links (`/faq#cost`). Answers are never hidden, so nothing depends on a click.',
+ 'ConsentCard': 'A `<section>` named by its title, second in the page after the skip link, so keyboard and screen-reader users meet it early. It never takes the focus by itself. Opened with a button it does, and gives it back. While it shows, the page keeps scroll padding of its height, so a focused element is never hidden under it (WCAG 2.4.11).',
  'ContactCard': 'The photo has the founder\'s name as `alt`. The LinkedIn badge is a real link with the name "Usman Qureshi on LinkedIn" and opens a new tab with `rel="noopener"`. The title is a real heading at the level the page passes (`headingLevel`), so it sits in the outline.',
  'Collage': 'One picture with one description (`role="img"`, `aria-label`); the images have an empty `alt`. A 40px button pauses or plays every moving drawing on the page (WCAG 2.2.2). Reduced motion starts paused.',
  'SyncWave': 'One picture with a text description; the canvas says nothing by itself and the text beside it carries the idea. The shared pause button stops it. Reduced motion starts at rest.',

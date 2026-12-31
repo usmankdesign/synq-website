@@ -1037,6 +1037,19 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--avatar-size` | `var(--size-56)` |
 | `--avatar-size-sm` | `var(--size-40)` |
 
+### Consent card
+
+| Token | Value |
+|---|---|
+| `--consent-card-bg` | `var(--color-surface-raised)` |
+| `--consent-card-gap` | `var(--space-8)` |
+| `--consent-card-inset` | `var(--space-16-24)` |
+| `--consent-card-padding` | `var(--space-16-24)` |
+| `--consent-card-radius` | `var(--radius-surface)` |
+| `--consent-card-shadow` | `var(--elevation-float)` |
+| `--consent-card-space` | `var(--space-16)` |
+| `--consent-card-width` | `var(--size-400)` |
+
 ### Contact card
 
 | Token | Value |

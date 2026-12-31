@@ -13,5 +13,6 @@ if (book && Cal) {
   let ready = false;
   intro('on', { action: 'linkReady', callback: () => { ready = true; book.classList.add('is-ready'); } });
   intro('on', { action: 'linkFailed', callback: () => { ready = true; book.classList.add('is-failed'); } });
+  intro('on', { action: 'bookingSuccessfulV2', callback: () => window.gtag?.('event', 'book_call') });
   setTimeout(() => { if (!ready) book.classList.add('is-failed'); }, 12000);
 }

@@ -2,8 +2,15 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.53.0 · 2026-12-31
+- Google Analytics on synq.design (`src/scripts/lib/analytics.ts`), without advertising features. In the EU, UK, Switzerland, Brazil, Canada, Turkey and South Korea it loads only after a yes; elsewhere it starts by itself. Global Privacy Control counts as a no. Previews, tests and the artifact are never counted. How it works: `docs/analytics.md`.
+- New component: consent card (`<ConsentCard>`), shown only where a yes is needed.
+- Events: `generate_lead` (finished project form), `book_call` (booked call), `start_inquiry` (step 1 done), `email_click`.
+- The script budget goes from 10 to 14 KB a page (home is at 13.2): 1.5 KB for consent and Analytics, and the longer security policy, counted with every file.
+- Privacy policy describes it, with a button to change the choice. The security policy allows Google's documented Analytics addresses.
+
 ## 9.52.0 · 2026-12-31
-- New page `/migrations`, in the order Usman asked for: hero with the platforms' own logos, the route planner with "Not sure where to switch?", why teams move, why now, which stack, what you get (six pictures), how it works, how we migrate websites in six steps, what each platform exports with its sources, prices and ten questions. (9.51.0 is kept for analytics.)
+- New page `/migrations`, in the order Usman asked for: hero with the platforms' own logos, the route planner with "Not sure where to switch?", why teams move, why now, which stack, what you get (six pictures), how it works, how we migrate websites in six steps, what each platform exports with its sources, prices and ten questions.
 - The Webflow to Astro page moved to `/migrations/webflow-to-astro`; the old address redirects with a 301. "Website migrations" in the menu and the footer opens the new page.
 - New components `<RoutePlanner>`, `<ShiftCards>`, `<StackCards>`, `<MethodCards>`, `<DataTable>`, `<PlatformLogo>` (mark or full logo) and the pictures `MigrationVisual` and `RedirectVisual`; `<RowList stacked>` for a narrow column. New token `--shift-dot`.
 - Insights: the covers and share pictures are black; on hover the arrow tile of a card turns black and the cover comes a little closer.
