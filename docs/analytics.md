@@ -1,6 +1,6 @@
 # Analytics
 
-Google Analytics 4: account "SYNQ LLC", property "SYNQ", web stream synq.design, measurement ID `G-7DV51H9LHD` (public by nature). Signed in with the studio's admin Google account.
+Google Analytics 4: account "SYNQ LLC", property "Synq website", web stream "synq.design", measurement ID `G-7DV51H9LHD` (public by nature). Signed in with the studio's admin Google account.
 
 ## When a visit is counted
 `src/scripts/site.ts` starts `src/scripts/lib/analytics.ts` after the page, only when the host is `synq.design`. Previews, the Claude artifact, local builds and tests are never counted.
