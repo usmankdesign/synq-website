@@ -1,11 +1,10 @@
 ---
 // MobileVisual: the pictures of the mobile app design page. kind: first | platforms | reach | offline | notify | store.
-// No phones: the parts of an app stand as cards on the gray stage, and small notes cross the edges of the main card.
-// The content fits every kind of client: actions and states every app has, never one product, one trade or one story (Usman, 2026-12-31).
-// One lead color marks what matters, about 10% of each picture; the rest is black, white, gray and yellow.
+// The same product window as on the product page (Usman, 2026-12-31): a header, one drawing, one table, at most about 340px high. No phones.
+// The content fits every kind of client: steps, parts and states every app has, never one product, one trade or one story (Usman, 2026-12-31).
+// About 90% black, white, gray and yellow, 10% extended color, on small tiles and pills only.
 // Shared parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
-import CheckMark from '../CheckMark.astro';
 import Tile from './Tile.astro';
 import ResultVisual, { type Example } from '../ResultVisual.astro';
 import '../../../css/components/visual-mobile.css';
@@ -14,64 +13,39 @@ const { example: x } = Astro.props;
 const at = (i: number) => `--i:${i}`;
 type IconName = Parameters<typeof Icon>[0]['name'];
 const icon = (name: string) => `ui/${name}` as IconName;
+// signal strength, minute by minute; the gap is in the middle
+const signal = [62, 70, 78, 74, 84, 90, 82, 88, 76, 64, 46, 28, 8, 8, 8, 8, 8, 8, 8, 8, 34, 58, 72, 80, 88, 84, 92, 86, 94, 88, 90, 96];
 ---
 <ResultVisual example={x}>
-{x.kind === 'first' && <ul slot="tools" class="visual-tabs">{x.views.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
-{x.kind === 'first' && <>
-<ol class="visual-path">{x.steps.map(([mark, name, time, tone]: string[], i: number) => <li style={at(i)}><Tile icon={mark} tone={tone} /><strong>{name}</strong><span class="visual-quiet">{time}</span></li>)}</ol>
-<div class="visual-card visual-row visual-result" style={at(5)}><Tile icon={x.result[0]} /><p class="visual-name"><strong>{x.result[1]}</strong><span class="visual-quiet">{x.result[2]}</span></p><b class="visual-button">{x.buttons[0]}</b><b class="visual-button is-light">{x.buttons[1]}</b></div>
-<div class="visual-records"><p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
-{x.rows.map(([mark, name, when, skip, tone]: string[], i: number) => <p style={at(7 + i)}><span class="visual-row"><Tile icon={mark} tone={tone} />{name}</span><span class="visual-quiet">{when}</span><span><b class={`visual-pill is-${tone}`}>{skip}</b></span></p>)}</div>
-</>}
-<Fragment slot="over">
-{x.kind === 'platforms' && <div class="visual-ground is-blue">
-<p class="visual-note is-lead"><Icon name="ui/component" />{x.system}</p>
-<div class="visual-pair">{x.names.map((n: string, android: number) => <div class:list={['visual-app', android && 'is-android']} style={at(1 + android * 3)}>
-<strong>{n}</strong>
-<p class="visual-row is-between">{x.switch}<i class="visual-toggle is-on"></i></p>
-<p class="visual-choice">{x.choice.map((t: string, i: number) => <b class:list={[i && 'is-on']}>{t}</b>)}</p>
-<div class="visual-stack"><span>{x.range}</span><i class="visual-range"></i></div>
-<b class="visual-button">{x.button}</b>
-<p class="visual-dock">{x.tabs.map((m: string, i: number) => <b class:list={[!i && 'is-on']}><Icon name={icon(m)} /></b>)}</p>
-</div>)}</div>
+{x.views && <ul slot="tools" class="visual-tabs">{x.views.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
+
+{x.kind === 'first' && <ol class="visual-path">{x.steps.map(([mark, name, time, tone]: string[], i: number) => <li style={at(i)}><Tile icon={mark} tone={tone} /><strong>{name}</strong><span class="visual-quiet">{time}</span></li>)}</ol>}
+
+{x.kind === 'platforms' && <div class="visual-parts">
+<p>{x.names.map((n: string) => <span>{n}</span>)}</p>
+{x.rows.map((n: string, r: number) => <p style={at(1 + r)}><span class="visual-quiet">{n}</span>{[0, 1].map(android => <span class:list={[android && 'is-android']}>
+{r === 0 && <b class="visual-button">{x.button}</b>}
+{r === 1 && <i class="visual-toggle is-on"></i>}
+{r === 2 && <span class="visual-choice">{x.choice.map((t: string, i: number) => <b class:list={[i && 'is-on']}>{t}</b>)}</span>}
+{r === 3 && <i class="visual-range"></i>}
+</span>)}</p>)}
 </div>}
 
-{x.kind === 'reach' && <div class="visual-ground is-pink">
-<div class="visual-app visual-reach">
-<p class="visual-far">{x.far.map(([m, t]: string[]) => <span class="visual-row"><Icon name={icon(m)} />{t}</span>)}</p>
-{x.zones.map((t: string) => <span class="visual-zone">{t}</span>)}
-{x.actions.map(([m, t]: string[], i: number) => <span class="visual-action" style={`--a:${i};${at(2 + i)}`}><b><Icon name={icon(m)} /></b>{t}</span>)}
-<b class="visual-plus"><Icon name="ui/plus" /></b>
-</div>
-<div class="visual-note" style={at(7)}><i class="visual-touch"></i><p class="visual-name"><strong>{x.size[0]}</strong><span class="visual-quiet">{x.size[1]}</span></p></div>
+{x.kind === 'reach' && <div class="visual-reach">
+<div>{x.near.map((m: string, i: number) => <b style={`--a:${i};${at(1 + i)}`}><Icon name={icon(m)} /></b>)}<b><Icon name="ui/plus" /></b></div>
+<ul>{x.rows.map(([m, name, zone, tone]: string[], i: number) => <li class="visual-row" style={at(3 + i)}><Icon name={icon(m)} /><span class="visual-grow">{name}</span><b class:list={['visual-pill', tone && `is-${tone}`]}>{zone}</b></li>)}</ul>
 </div>}
 
-{x.kind === 'offline' && <div class="visual-ground is-blue">
-<div class="visual-note is-dark"><Icon name="ui/offline" /><p class="visual-name"><strong>{x.banner[0]}</strong><span>{x.banner[1]}</span></p></div>
-<div class="visual-app">
-<strong class="visual-line">{x.list}</strong>
-<ul class="visual-options">{x.rows.map(([mark, name, state, done]: [string, string, string, number], i: number) => <li class="visual-row" style={at(2 + i)}><Tile icon={mark} tone={done ? 'blue' : undefined} /><div class="visual-grow"><p class="visual-row is-between"><strong>{name}</strong><span class="visual-quiet">{state}</span></p><p class="visual-sent"><i style={`width:${done}%`}></i></p></div></li>)}</ul>
-<b class="visual-button"><span class="visual-row"><Icon name="ui/plus" />{x.button}</span></b>
-</div>
-<div class="visual-note is-lead" style={at(7)}><Icon name="ui/online" /><p class="visual-name"><strong>{x.back[0]}</strong><span class="visual-quiet">{x.back[1]}</span></p></div>
-</div>}
+{x.kind === 'offline' && <div class="visual-signal">{signal.map(h => <i class:list={[h === 8 && 'is-out']} style={`height:${h}%`}></i>)}<b class="visual-pill">{x.gap}</b></div>}
 
-{x.kind === 'notify' && <div class="visual-ground is-pink">
-<div class="visual-app visual-pile is-lead" style={at(1)}>
-<p class="visual-row"><i class="visual-icon"><Icon name="ui/sparkle" /></i><span class="visual-grow">{x.message[0]}</span><span class="visual-quiet">{x.message[1]}</span></p>
-<p class="visual-name"><strong>{x.message[2]}</strong><span>{x.message[3]}</span></p>
-<p class="visual-buttons">{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
-</div>
-<div class="visual-app" style={at(4)}><strong>{x.question}</strong>
-<ul class="visual-options">{x.rows.map(([mark, name, when, on]: [string, string, string, number]) => <li class="visual-row"><Tile icon={mark} /><p class="visual-name"><strong>{name}</strong><span class="visual-quiet">{when}</span></p><i class:list={['visual-toggle', on && 'is-on']}></i></li>)}</ul></div>
-</div>}
+{x.kind === 'notify' && <ol class="visual-week">{x.days.map((d: string, i: number) => <li><span class="visual-quiet">{d}</span>{x.on[i] ? <i class={`is-${x.on[i][1]}`} style={at(1 + i)}><Icon name={icon(x.on[i][0])} /></i> : <i></i>}</li>)}</ol>}
 
-{x.kind === 'store' && <div class="visual-ground is-orange">
-<div class="visual-app visual-row"><i class="visual-icon"><Icon name="ui/sparkle" /></i><p class="visual-name"><strong>{x.app[0]}</strong><span class="visual-quiet">{x.app[1]}</span></p><b class="visual-button">{x.app[2]}</b></div>
-<div class="visual-shots">{x.lines.map((t: string, i: number) => <div class:list={[!i && 'is-lead']} style={at(2 + i * 2)}><strong class="visual-line">{t}</strong>
-{i === 0 && <div class="visual-stack"><p class="visual-days">{x.days.map((d: string, n: number) => <b class:list={[n === 2 && 'is-on']}>{d}</b>)}</p>{x.plan.map((p: string) => <p class="visual-plan">{p}</p>)}</div>}
-{i === 1 && <i class="visual-tap"><Icon name="ui/tap" /></i>}
-{i === 2 && <div class="visual-stack"><p class="visual-faces">{x.faces.map((f: string) => <img class="visual-face" src={f} alt="" loading="lazy">)}</p><p class="visual-card visual-name"><strong>{x.shared[0]}</strong><span class="visual-quiet">{x.shared[1]}</span></p></div>}
-</div>)}</div>
+{x.kind === 'store' && <ol class="visual-shots">{x.shots.map(([m, t]: string[], i: number) => <li style={at(1 + i)}><strong>{t}</strong><Icon name={icon(m)} /></li>)}</ol>}
+
+{x.cols && <div class="visual-records">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{x.kind === 'store'
+  ? x.rows.map((r: string[], i: number) => <p class:list={[i && 'is-on']} style={at(5 + i)}>{r.map(t => <span>{t}</span>)}</p>)
+  : x.rows.map(([mark, name, when, state, tone]: [string, string, string, string | number, string?], i: number) => <p style={at(5 + i)}><span class="visual-row"><Tile icon={mark} tone={tone} />{name}</span><span class="visual-quiet">{when}</span><span>{typeof state === 'number' ? <i class:list={['visual-toggle', state && 'is-on']}></i> : <b class={`visual-pill is-${tone}`}>{state}</b>}</span></p>)}
 </div>}
-</Fragment></ResultVisual>
+</ResultVisual>

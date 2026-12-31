@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "first", "app": "phone", "title": "First visit", "views": ["New", "Returning"], "alt": "A plan of the first visit to an app. Four steps on one line: open, example, result after 40 seconds, account later. Below them the result people came for, with a button to keep it, and a table of what the app asks: email, alerts and photos, each only when it is needed and each with a way to skip", "steps": [["phone", "Open", "0:00"], ["eye", "Example", "0:10"], ["done", "Result", "0:40", "yellow"], ["user", "Account", "Later"]], "result": ["sparkle", "First result is ready", "No account needed yet"], "buttons": ["Keep it", "Later"], "cols": ["We ask for", "When people", "If skipped"], "rows": [["mail", "Email", "Save a result", "Kept here", "blue"], ["bell", "Alerts", "Wait for news", "Stays quiet", "orange"], ["image", "Photos", "Add a photo", "Still works", "pink"]], "done": "A result before sign-up"}
+        "example": {"kind": "first", "app": "phone", "title": "First visit", "views": ["New", "Returning"], "alt": "A plan of the first visit to an app. Four steps on one line: open, example, result after 40 seconds, account later. Below them a table of what the app asks for: email, alerts and photos, each only when it is needed, and what happens when people skip it", "steps": [["phone", "Open", "0:00"], ["eye", "Example", "0:10"], ["done", "Result", "0:40", "yellow"], ["user", "Account", "Later"]], "cols": ["We ask for", "When people", "If skipped"], "rows": [["mail", "Email", "Save a result", "Kept here", "blue"], ["bell", "Alerts", "Wait for news", "Stays quiet", "orange"], ["image", "Photos", "Add a photo", "Still works", "pink"]], "done": "A result before sign-up"}
       },
       {
         "id": "native",
@@ -611,7 +611,7 @@
           "One shared design system",
           "Ready for large screens"
         ],
-        "example": {"kind": "platforms", "alt": "The same five parts of an app on iOS and on Android: a switch, a choice, a slider, a button and a menu. Color and words are the same, the shape follows each platform. A label between them says one design system", "system": "One design system", "names": ["iOS", "Android"], "switch": "Alerts", "choice": ["Day", "Week"], "range": "Text size", "button": "Continue", "tabs": ["home", "search", "user"], "done": "Feels native on both"}
+        "example": {"kind": "platforms", "app": "component", "title": "Components", "tool": ["In sync", "yellow"], "alt": "A table of the same parts on iOS and on Android: a button, a switch, a choice and a slider. Color and words are the same, the shape follows each platform", "names": ["Part", "iOS", "Android"], "rows": ["Button", "Switch", "Choice", "Slider"], "button": "Continue", "choice": ["Day", "Week"], "done": "Feels native on both"}
       },
       {
         "id": "reach",
@@ -623,7 +623,7 @@
           "Designed for one hand",
           "Large, clear touch areas"
         ],
-        "example": {"kind": "reach", "alt": "The lower corner of an app screen with a ring around the thumb. The plus button opens four actions, search, edit, save and share, and all of them stand inside the pink ring that a thumb reaches. Settings and help stand further away", "size": ["48 px", "the smallest touch area"], "actions": [["search", "Search"], ["edit", "Edit"], ["bookmark", "Save"], ["export", "Share"]], "zones": ["Easy", "A stretch"], "far": [["sliders", "Settings"], ["chat", "Help"]], "done": "One thumb is enough"}
+        "example": {"kind": "reach", "app": "tap", "title": "Thumb reach", "views": ["Right", "Left"], "alt": "A map of what a thumb reaches from the lower corner of a phone. Search, edit and share stand round the main button inside the pink ring and are easy to reach. Settings needs a stretch, and archive is kept apart on purpose", "near": ["search", "edit", "export"], "rows": [["search", "Search", "Easy", "pink"], ["edit", "Edit", "Easy", "pink"], ["export", "Share", "Easy", "pink"], ["sliders", "Settings", "Stretch"], ["archive", "Archive", "Kept apart"]], "done": "One thumb is enough"}
       },
       {
         "id": "offline",
@@ -636,7 +636,7 @@
           "Clear words, not error codes",
           "Fast even while loading"
         ],
-        "example": {"kind": "offline", "alt": "An app without a signal. A black message says that everything is saved on the phone. In the list a photo is sent, a voice note is on its way and a form waits. A second message says that the rest goes by itself when the signal is back", "banner": ["You are offline", "Keep going, everything is saved here."], "list": "Today", "rows": [["image", "Photo", "Sent", 100], ["voice", "Voice note", "Sending", 64], ["form", "Form", "Waiting", 0]], "button": "Add new", "back": ["Back online", "The rest goes by itself"], "done": "Nothing is lost"}
+        "example": {"kind": "offline", "app": "offline", "title": "Offline mode", "tool": ["Saved here", "yellow"], "alt": "The signal of a phone over 20 minutes, with a gap in the middle. Below it a table of what was made in that time: a note is sent, a photo is on its way and a form waits on the phone", "gap": "No signal", "cols": ["Item", "Made", "Status"], "rows": [["edit", "Note", "9:04", "Sent", "blue"], ["image", "Photo", "9:12", "Sending", "orange"], ["form", "Form", "9:15", "Waiting", "pink"]], "done": "Nothing is lost"}
       },
       {
         "id": "notify",
@@ -648,7 +648,7 @@
           "Written with care",
           "Choices people understand"
         ],
-        "example": {"kind": "notify", "alt": "One message on top of a small pile: your request was approved, with a button to open it and one for later. Below it a person chooses what the app may tell them: changes that need them, a weekly summary, tips and news", "message": ["Your app", "now", "Your request was approved", "See what happens next."], "buttons": ["Open", "Later"], "question": "What should we tell you?", "rows": [["bell", "Changes that need you", "Right away", 1], ["calendar", "Weekly summary", "Fridays at 9:00", 1], ["chat", "Tips and news", "Off", 0]], "done": "Only what matters"}
+        "example": {"kind": "notify", "app": "bell", "title": "Messages", "views": ["Week", "Month"], "alt": "A week with only two messages, one on Tuesday and one on Friday. Below it a person chooses what the app may tell them: requests that need them right away, a summary on Friday, and tips, which are switched off", "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "on": {"1": ["bell", "blue"], "4": ["calendar", "orange"]}, "cols": ["Tell me about", "When", "On"], "rows": [["bell", "Requests", "Right away", 1, "blue"], ["calendar", "My week", "Friday, 9:00", 1, "orange"], ["chat", "Tips and news", "Never", 0]], "done": "Two messages, both useful"}
       },
       {
         "id": "store",
@@ -661,7 +661,7 @@
           "One short line on each picture",
           "Sized for both stores"
         ],
-        "example": {"kind": "store", "alt": "An app's store page. The icon stands beside the name, a short line and a Get button. Below it three pictures with one short line each: plan your day, done in one tap, share it", "app": ["Your app", "What it does, in short", "Get"], "lines": ["Plan your day", "Done in one tap", "Share it"], "days": ["M", "T", "W", "T", "F"], "plan": ["First thing", "After lunch"], "faces": ["img/team-shah.webp", "img/team-arslan.webp", "img/team-zeeshan.webp"], "shared": ["Shared", "3 people"], "done": "Clear in three pictures"}
+        "example": {"kind": "store", "app": "phone", "title": "Store page", "views": ["Phone", "Tablet"], "alt": "The first three pictures of a store page, each with one short line: start in a minute, works offline, share with one tap. Below them a test of two versions: plain screenshots bring 2.8 percent installs, one line on each picture brings 4.6 percent", "shots": [["sparkle", "Start in a minute"], ["offline", "Works offline"], ["export", "Share with one tap"]], "cols": ["Version", "Pictures", "Installs"], "rows": [["A", "Plain", "2.8%"], ["B", "One line", "4.6%"]], "done": "Clear in three pictures"}
       }
     ]
   },
