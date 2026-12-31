@@ -999,7 +999,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--article-aside-width` | `var(--size-320)` |
 | `--article-columns` | `minmax(0,var(--article-width)) var(--article-aside-width)` |
 | `--article-padding-top` | `var(--space-48-80)` |
-| `--article-width` | `var(--measure-lg)` |
+| `--article-width` | `var(--measure-xl)` |
 
 ### Avatar
 
