@@ -24,7 +24,6 @@ sources:
   - { name: "Jason Gilmore: Migrating a corporate marketing site with Claude Code", url: "https://wjgilmore.com/articles/migrating-a-corporate-marketing-site-to-astrojs-and-cloudflare-pages-using-claude-code/" }
   - { name: "Coditive: WordPress to Astro migration case study", url: "https://coditive.com/blog/wordpress-to-astro-migration-case-study/" }
   - { name: "eSEOspace: Rebuilding a website with Claude Code", url: "https://eseospace.com/blog/rebuild-website-with-claude-code/" }
-facts: [["8", "steps to follow"], ["6", "real moves compared"], ["13", "sources"]]
 ask: "Planning a move?"
 offer: "Webflow, WordPress or code, we’ll show you what usually breaks and how to protect your rankings."
 published: "2026-12-31"

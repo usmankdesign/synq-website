@@ -1,11 +1,9 @@
 ---
-// InsightCard: one article of /insights: its cover, topic, date and reading time, title and summary. The whole card is the link.
-// featured: one wide card with the cover at the left. See design-system/components/insight-card.md.
-import Avatar from './Avatar.astro';
+// InsightCard: one article of /insights: its cover, topic, title, summary, date and reading time. The whole card is the link.
+// featured: one wide card with the cover at the left and a button. See design-system/components/insight-card.md.
 import Icon from './Icon.astro';
 import Tag from './Tag.astro';
 import InsightVisual from './visuals/InsightVisual.astro';
-import { usman } from '../data/authors';
 import type { InsightEntry } from '../data/insights';
 import { dateLabel } from '../data/glossary';
 import '../../css/components/reading-time.css';
@@ -16,10 +14,10 @@ const { article: a, featured = false } = Astro.props;
 <article class:list={['insight-card', featured && 'insight-card--featured']}>
 <InsightVisual kind={a.cover} />
 <div class="insight-card-body">
-<div class="insight-card-meta"><Tag size="sm">{a.category}</Tag><span><time datetime={a.published}>{dateLabel(a.published)}</time><span class="reading-time"><Icon name="ui/clock" />{a.minutes} min read</span></span></div>
+<Tag size="sm">{a.category}</Tag>
 <h2><a href={a.href}>{a.headline}</a></h2>
 <p>{a.summary}</p>
-{featured && <ul class="insight-card-facts">{a.facts.map(([n, label]) => <li><b>{n}</b>{label}</li>)}</ul>}
-<div class="insight-card-foot"><Avatar initials={usman.initials} photo={usman.photo} size="sm" /><p>{usman.name}<span>{usman.role}</span></p>{featured ? <span class="button button--primary" aria-hidden="true">Read the article</span> : <span class="insight-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span>}</div>
+<div class="insight-card-meta"><time datetime={a.published}>{dateLabel(a.published)}</time><span class="reading-time"><Icon name="ui/clock" />{a.minutes} min read</span></div>
+{featured && <span class="button button--primary" aria-hidden="true">Read the article</span>}
 </div>
 </article>

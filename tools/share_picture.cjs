@@ -14,7 +14,7 @@ const [site, slug] = process.argv.slice(2);
     title.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;padding:56px 40px 56px 56px;box-sizing:border-box';
     cover.style.setProperty('--visual-stage', getComputedStyle(card).getPropertyValue('--visual-stage'));
     cover.style.cssText += ';height:100%;border-radius:0;padding:32px';
-    cover.querySelector('.tag').remove();
+    cover.querySelector('.tag')?.remove();
     document.body.replaceChildren(title, cover);
     document.body.style.cssText = 'display:grid;grid-template-columns:540px 660px;width:1200px;height:630px;margin:0;background:#fff;overflow:hidden';
   }, slug);
