@@ -598,7 +598,7 @@
           "Permissions at the right moment",
           "Steps people can skip"
         ],
-        "example": {"kind": "intro", "phone": true, "alt": "The first minute of a savings app. After ten seconds a person has picked a goal, after thirty-five they see a plan for it, and after fifty they save it with an account. The phone shows the plan with its twelve months, and the sheet to save it on top", "moments": [["0:10", "Picks a goal", "One tap, no account"], ["0:35", "Sees a real plan", "Made from that tap"], ["0:50", "Saves it", "The account comes last"]], "ask": ["What are you saving for?", [["laptop", "A new laptop", "blue"], ["plane", "A trip to Japan", "orange"], ["calendar", "Time off", "pink"]], "Continue"], "plan": ["plane", "A trip to Japan", "$2,400", "$200 a month, 12 months"], "save": ["Keep this plan", "Continue with Apple", "Use my email", "Not now"], "done": "Value first, account second"}
+        "example": {"kind": "first", "alt": "The first minute of an app as a flow. People open the app, then answer three questions or try an example, and both ways lead to a first result after 40 seconds, before any sign-up", "or": "or", "nodes": [["phone", "yellow", "Start", "0:00", "Open the app", "No sign-up"], ["form", "orange", "Choice", "0:10", "Three questions", "Tap to answer"], ["eye", "pink", "Choice", "0:10", "Try an example", "Nothing to fill in"], ["done", "dark", "Result", "0:40", "Something to keep", "Account comes later"]]}
       },
       {
         "id": "native",
@@ -611,7 +611,7 @@
           "One shared design system",
           "Ready for large screens"
         ],
-        "example": {"kind": "platforms", "phone": true, "alt": "The same settings screen on iOS and on Android: the same content and look, with the title, lists, switches and navigation each platform uses", "back": "Account", "heading": "Settings", "search": "Search", "face": ["img/team-shah.webp", "Shah", "Your profile"], "rows": [["lock", "Face unlock", "On", 1, "blue"], ["bell", "Price alerts", "On", 1, "orange"], ["moon", "Dark mode", "Off", 0, "pink"]], "tabs": [["home", "Home"], ["reports", "Invest"], ["user", "Account"]], "names": ["iOS", "Android"], "done": "Feels native on both"}
+        "example": {"kind": "platforms", "alt": "A window with the parts of an app. On the left the shared parts and those made for iOS, Android and tablets, and the phone settings the app follows. On the right two parts, going back and choosing a date, each with its own way on iOS and on Android", "side": "Parts", "menu": [["component", "Shared", "24"], ["apple", "iOS", "6"], ["android", "Android", "6"], ["tablet", "Tablet", "4"]], "follows": "Follows the phone", "checks": ["Text size", "Dark mode", "Language"], "sync": "In sync", "parts": [["back", "Going back"], ["calendar", "Choosing a date"]], "nav": ["Back", "Details"], "wheel": ["11 March", "12 March", "13 March"], "days": ["11", "12", "13"]}
       },
       {
         "id": "reach",
@@ -623,7 +623,7 @@
           "Designed for one hand",
           "Large, clear touch areas"
         ],
-        "example": {"kind": "reach", "phone": true, "alt": "The home screen of a money app with the area a thumb reaches marked in yellow. The button to add money and the menu are inside it, the balance is outside", "label": "Balance", "value": "$4,820.50", "rows": [["cart", "Groceries", "Today", "$42.10", "blue"], ["savings", "Savings", "Yesterday", "+$300.00", "orange"], ["train", "Train", "Monday", "$18.00", "pink"]], "button": "Add money", "tabs": ["home", "reports", "user"], "legend": [["Easy to reach", "Main action, menu"], ["A stretch", "Lists and filters"], ["Out of reach", "Balance, titles"]], "done": "One thumb is enough"}
+        "example": {"kind": "reach", "alt": "A gauge for the reach of one thumb: 9 of 10 actions are easy to reach. Beside it two cards, one for the right hand, which is chosen, and one for the left hand", "name": "Thumb reach", "value": "9 of 10", "label": "actions in easy reach", "ends": ["Easy", "Stretch"], "main": ["Main button", "48 px"], "hands": [["tap", "Right hand", "Menu at the right"], ["tap", "Left hand", "Menu moves over"]]}
       },
       {
         "id": "offline",
@@ -636,7 +636,7 @@
           "Clear words, not error codes",
           "Fast even while loading"
         ],
-        "example": {"kind": "offline", "phone": true, "alt": "An expense app without a connection: two expenses are saved on the phone and wait. A message shows that both were sent once the signal was back", "banner": "No signal. Your work is saved.", "heading": "Expenses", "sum": ["This trip", "$186.40"], "rows": [["car", "Taxi", "Receipt added", "$24.00", 0, "blue"], ["food", "Lunch", "Receipt added", "$86.40", 0, "orange"], ["bed", "Hotel tax", "Yesterday", "$76.00", 1, "pink"]], "states": ["Waiting", "Sent"], "button": "Add expense", "toast": ["Back online", "2 expenses sent"], "done": "Nothing is lost"}
+        "example": {"kind": "offline", "alt": "An app without a connection. A yellow bar says that three changes are saved on the phone. Below it the list that waits to be sent: a note, a photo that is 64 percent sent, and a form", "hello": ["You are offline", "3 changes are saved on this phone", "Saved"], "name": "Waiting to send", "count": "3", "rows": [["edit", "Note", "2 KB", "Ready", 100], ["image", "Photo", "3 MB", "64% sent", 64], ["form", "Form", "8 KB", "Next", 0]]}
       },
       {
         "id": "notify",
@@ -648,7 +648,7 @@
           "Written with care",
           "Choices people understand"
         ],
-        "example": {"kind": "notify", "phone": true, "alt": "A phone's lock screen with one useful message about a transfer that arrived, and the settings where someone keeps two kinds of message on and turns one off", "day": "Thursday", "clock": "9:41", "message": ["Your app", "Your transfer has arrived", "$250 is ready to use.", "now"], "label": "Tell me about", "choices": [["Money in and out", 1, "wallet", "blue"], ["Price alerts", 1, "growth", "orange"], ["News and offers", 0, "chat", "pink"]], "done": "Only what matters"}
+        "example": {"kind": "notify", "alt": "Two messages of an app as cards. The first is a reply, sent right away because the person asked for it. The second is a summary of the week, sent on Friday morning. Each says when it comes, why, and how to change it", "cards": [{"icon": "chat", "name": "New reply", "tag": "Right away", "tone": "blue", "facts": [["When", "Once per reply"], ["Why", "You asked a question"], ["Quiet hours", "22 to 8"]], "faces": ["img/team-shah.webp", "img/team-arslan.webp", "img/team-sibghat.webp"], "text": "3 people replied", "button": "Open"}, {"icon": "calendar", "name": "Your week", "tag": "Weekly", "tone": "yellow", "facts": [["When", "Friday, 9:00"], ["Why", "One summary, not ten"], ["Length", "Two lines"]], "faces": ["img/team-zeeshan.webp", "img/team-usman.webp"], "text": "Chosen by you", "button": "Read the summary"}]}
       },
       {
         "id": "store",
@@ -661,7 +661,7 @@
           "One short line on each picture",
           "Sized for both stores"
         ],
-        "example": {"kind": "store", "phone": true, "alt": "An app store page on a phone with an icon, a name, a Get button and pictures with one short line each. Beside it, the icon is tested at three sizes", "app": ["Your app", "Invest from $10", "Get"], "facts": [["Finance", "Category"], ["48 MB", "Size"]], "shots": ["Start with $10", "See it grow", "Take it out"], "about": "Pick an amount, choose a plan and see where your money goes.", "query": "invest", "sizes": ["Icon, three sizes", [56, 40, 24]], "done": "Clear in three pictures"}
+        "example": {"kind": "store", "alt": "A small dashboard for a store page over four weeks: 8,200 views, 290 installs, a rate of 4.6 percent at the end. A chart rises after new pictures go live in week 3, from 2.8 to 4.6 percent", "name": "Store page", "date": "Last 4 weeks", "stats": [["eye", "", "8,200", "Views"], ["phone", "orange", "290", "Installs"], ["trend-up", "yellow", "4.6%", "Rate"]], "scale": ["5%", "4%", "3%", "2%"], "tip": ["New pictures live", "3.9%", "+1.1"], "weeks": ["Week 1", "Week 2", "Week 3", "Week 4"]}
       }
     ]
   },
@@ -784,7 +784,8 @@
         "id": "audit",
         "name": "UX audit",
         "price": "$1,500",
-        "per": "five to seven days",
+        "per": "per audit",
+        "time": "five to seven days",
         "text": "What to fix first, and one screen redesigned.",
         "cta": "Start the audit",
         "items": [
@@ -800,7 +801,8 @@
         "name": "Mobile app design",
         "from": "From",
         "price": "$6,500",
-        "per": "six to eight weeks",
+        "per": "per project",
+        "time": "six to eight weeks",
         "text": "A new app or a full redesign, designed for iOS and Android.",
         "cta": "Plan your app",
         "featured": true,
@@ -817,6 +819,7 @@
         "name": "Ongoing app design",
         "price": "$5,500",
         "per": "per month",
+        "time": "billed monthly",
         "text": "Your app designed and built, on the Design + Development plan.",
         "cta": "Talk about monthly work",
         "items": [

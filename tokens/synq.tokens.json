@@ -6417,16 +6417,6 @@
     }
    }
   },
-  "price-size": {
-   "$value": "{text.heading-3-size}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--text-heading-3-size)",
-     "name": "--plan-price-size"
-    }
-   }
-  },
   "text-width": {
    "$value": "{measure.title-lg}",
    "$extensions": {
@@ -6507,16 +6497,6 @@
      "layer": "component",
      "css": "var(--color-text-accent-on-dark)",
      "name": "--offer-featured-price-color"
-    }
-   }
-  },
-  "price-size": {
-   "$value": "{text.heading-3-size}",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--text-heading-3-size)",
-     "name": "--offer-price-size"
     }
    }
   },
@@ -6625,12 +6605,12 @@
    }
   },
   "switch-height": {
-   "$value": "{size.40}",
+   "$value": "{size.48}",
    "$type": "dimension",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--size-40)",
+     "css": "var(--size-48)",
      "name": "--tab-switch-height"
     }
    }
@@ -10996,18 +10976,39 @@
    }
   }
  },
- "nav": {
-  "bg": {
-   "$value": "{color.gray.a3}",
-   "$type": "color",
+ "price": {
+  "color": {
+   "$value": "{color.text-primary}",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--color-gray-a3)",
-     "name": "--nav-bg"
+     "css": "var(--color-text-primary)",
+     "name": "--price-color"
     }
    }
   },
+  "secondary": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--price-secondary"
+    }
+   }
+  },
+  "size": {
+   "$value": "{text.heading-3-size}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--text-heading-3-size)",
+     "name": "--price-size"
+    }
+   }
+  }
+ },
+ "nav": {
   "item-radius": {
    "$value": "{radius.12}",
    "$type": "dimension",
@@ -11019,14 +11020,24 @@
     }
    }
   },
-  "radius": {
-   "$value": "{radius.16}",
-   "$type": "dimension",
+  "menu-veil": {
+   "$value": "{color.black.a4}",
+   "$type": "color",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "var(--radius-16)",
-     "name": "--nav-radius"
+     "css": "var(--color-black-a4)",
+     "name": "--nav-menu-veil"
+    }
+   }
+  },
+  "menu-width": {
+   "$value": "calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(min(var(--layout-max-width),100vw) - 2*var(--layout-gutter))",
+     "name": "--nav-menu-width"
     }
    }
   }

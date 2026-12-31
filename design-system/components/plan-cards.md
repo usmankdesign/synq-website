@@ -1,7 +1,7 @@
 # Plan cards
 Our engagements side by side on a black section: name, price, one line, a button and what is included.
 
-**Markup** `<PlanCards plans={[{ id, name, from, price, per, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
+**Markup** `<PlanCards plans={[{ id, name, from, price, per, time, text, cta, items, featured }]} listLabel="What's included" />`. Three plans, or two (`.plan-cards--two`).
 
 **Featured** the plan that the page is about, as a white card with the primary button. One per section.
 

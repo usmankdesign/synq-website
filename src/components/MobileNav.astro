@@ -1,9 +1,13 @@
 ---
-// Mobile navigation sheet, opened by the header's menu button below the 1080 tier. See design-system/components/header.md.
+// Mobile navigation sheet, opened by the header's menu button below the 1080 tier. Work and Services open their lists in place. See design-system/components/header.md.
 interface Props { home?: boolean; bookHref?: string }
 const { home = false } = Astro.props;
 const { bookHref = 'intro.html' } = Astro.props;
 import Button from './Button.astro';
-import { nav, navHref } from '../data/nav';
+import { nav, navHref, serviceGroups, workCases, workFeatured, workPages } from '../data/nav';
 ---
-<nav class="mobile-nav" id="mnav" hidden aria-label="Mobile"><div class="mobile-nav-links">{nav.map((item, i) => <a class="mobile-nav-link" href={navHref(item, home)} style={`--i:${i}`}>{item.label}</a>)}</div><div class="mobile-nav-footer"><Button href={bookHref} variant="primary">Book a call</Button><a class="mobile-nav-email link" href="mailto:hello@synq.design">hello@synq.design</a><span class="availability"><i aria-hidden="true"></i>Now booking Q1 2027</span></div></nav>
+<nav class="mobile-nav" id="mnav" hidden aria-label="Mobile"><div class="mobile-nav-links">{nav.map((item, i) => item.id === 'services'
+? <details class="mobile-nav-group" style={`--i:${i}`}><summary class="mobile-nav-link">{item.label}</summary>{serviceGroups.map(g => <div><p>{g.name}</p><ul>{g.items.map(s => <li><a href={s.href}>{s.name}</a></li>)}</ul></div>)}<a href="services.html">All services</a></details>
+: item.id === 'work'
+? <details class="mobile-nav-group" style={`--i:${i}`}><summary class="mobile-nav-link">{item.label}</summary><div><p>Case studies</p><ul>{[workFeatured, ...workCases].map(c => <li><a href={c.href}>{c.name}</a></li>)}</ul></div><div><p>Our work</p><ul>{workPages.map(p => <li><a href={p.href}>{p.name}</a></li>)}</ul></div></details>
+: <a class="mobile-nav-link" href={navHref(item, home)} style={`--i:${i}`}>{item.label}</a>)}</div><div class="mobile-nav-footer"><Button href={bookHref} variant="primary">Book a call</Button><a class="mobile-nav-email link" href="mailto:hello@synq.design">hello@synq.design</a><span class="availability"><i aria-hidden="true"></i>Now booking Q1 2027</span></div></nav>

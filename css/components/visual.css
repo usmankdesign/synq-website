@@ -10,31 +10,19 @@
 .visual svg:where(:not(.check-mark svg)){flex:none;width:var(--size-16);height:var(--size-16)}
 .visual img{display:block;max-width:none}
 .visual-frame{position:relative;width:100%;max-width:var(--visual-width);margin:0 auto}
-.visual-window{overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float)}
-.visual-bar{display:flex;align-items:center;gap:var(--space-8);height:var(--size-48);padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
-.visual-bar strong{flex:1}
 /* The extended palette: a tone for a tile, a pill, a picture */
 .visual .is-blue{--visual-tone:var(--color-accent-blue);--visual-tone-soft:var(--color-accent-blue-soft)}
 .visual .is-orange{--visual-tone:var(--color-accent-orange);--visual-tone-soft:var(--color-accent-orange-soft)}
 .visual .is-pink{--visual-tone:var(--color-accent-pink);--visual-tone-soft:var(--color-accent-pink-soft)}
 .visual .is-yellow{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
-.visual-body{display:grid;grid-template-columns:var(--grid-cols-1);align-content:center;gap:var(--space-12);min-height:var(--size-240-280);box-sizing:border-box;padding:var(--space-16-24)}
 .visual .visual-done{position:absolute;right:var(--space-n8);bottom:calc(-1*var(--space-32));display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float);font-weight:var(--font-weight-semibold)}
 .visual .visual-quiet{color:var(--color-text-secondary)}
-.visual-line{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
-/* Parts a product has: a head with a tile, tabs, pills, buttons */
-.visual-head,.visual-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-12)}
-.visual :is(.visual-head,.visual-score,.visual-rows,.visual-source) :is(strong,p>span,span>strong){display:block}
+/* Parts every picture may use: a tile, a pill, a face, a row, a card. The parts of a product window: visual-window.css */
 .visual-tile{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-badge);background:var(--visual-tone);box-shadow:var(--ring-control)}
 .visual-tile img{width:var(--size-24);height:var(--size-24);object-fit:contain}
 .visual-pill{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--visual-tone-soft);box-shadow:var(--ring-control);white-space:nowrap}
 .visual-pill.is-on{background:var(--visual-mark)}
-.visual .visual-tabs{display:flex;justify-self:start;gap:var(--space-2);padding:var(--space-2);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary)}
-.visual-tabs li{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);white-space:nowrap}
-.visual-tabs .is-on{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
-.visual-tabs svg{height:var(--text-caption-line-height)}
 .visual-face{width:var(--size-24);height:var(--size-24);object-fit:cover;object-position:var(--team-list-face);border-radius:var(--radius-round);background:var(--color-surface-placeholder)}
-/* Parts of an app: a row, a name over a quiet line, a card, a photo, a side bar beside the screen */
 .visual-row{display:flex;align-items:center;gap:var(--space-8)}
 .visual-row>:is(p,.visual-grow){flex:1;min-width:0}
 .visual-row.is-between{justify-content:space-between}
@@ -42,31 +30,6 @@
 .visual-stack{display:grid;gap:var(--space-12)}
 .visual-card{box-sizing:border-box;padding:var(--space-12);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control)}
 .visual-card.is-float{box-shadow:var(--ring-control),var(--elevation-overlay)}
-.visual-body:has(>:is(.visual-shell,.visual-paper)){align-content:stretch;padding:0}
-.visual-shell{display:grid;grid-template-columns:var(--size-56) minmax(0,1fr)}
-.visual-pane{display:grid;align-content:center;gap:var(--space-16);padding:var(--space-16-24) var(--space-16-20)}
-/* A design canvas */
-.visual-paper{display:grid;align-content:center;box-sizing:border-box;padding:var(--space-16-20);background:radial-gradient(var(--color-border-default) var(--size-1),transparent var(--size-1)) 0 0/var(--size-16) var(--size-16) var(--color-surface-muted)}
-/* A table with a gray header row */
-.visual-records{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
-.visual .visual-records p{display:grid;grid-template-columns:var(--grid-cols-3);align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-12)}
-.visual .visual-records p:first-child{min-height:var(--size-32);background:var(--color-surface-muted);color:var(--color-text-secondary)}
-.visual-records p+p{border-top:var(--border-width-thin) solid var(--visual-edge)}
-/* Rows: a name, a status and a check */
-.visual-rows{display:grid}
-.visual-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--space-12);min-height:var(--size-40)}
-.visual-rows li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
-.visual-rows b:not(.visual-pill){color:var(--color-text-secondary)}
-.visual .visual-buttons{display:flex;gap:var(--space-8);margin-top:var(--space-8)}
-.visual-button.is-light{background:var(--visual-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
-.visual-button{display:grid;white-space:nowrap;place-items:center;height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-/* A frame of a film or a slide: a tinted ground, a white card in the middle (Still.astro). Its shape comes from where it stands. */
-.visual-still{position:relative;display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-8);background:var(--visual-tone-soft)}
-.visual-still>.visual-card{padding:var(--space-4)}
-.visual-still .visual-tile{width:var(--size-32);height:var(--size-32)}
-.visual-still .visual-card:has(.visual-name){gap:var(--space-12);padding:var(--space-12) var(--space-16) var(--space-12) var(--space-12)}
-.visual-still .visual-card:has(.visual-name) .visual-tile{width:var(--size-56);height:var(--size-56)}
-.visual .visual-still .visual-card:has(.visual-name) svg{width:var(--size-24);height:var(--size-24)}
 /* A switch, on or off */
 .visual-toggle{display:block;flex:none;width:var(--size-32);height:var(--size-20);box-sizing:border-box;padding:var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-placeholder)}
 .visual-toggle:before{content:"";display:block;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:var(--visual-bg)}
@@ -79,5 +42,5 @@
 }
 @keyframes visual-in{from{opacity:0;transform:translateY(var(--motion-distance-sm))}}
 @media (max-width:620px){.visual{padding-inline:var(--space-16)}}
-@media (max-width:480px){.visual-shell{grid-template-columns:var(--grid-cols-1)}.visual .visual-done{right:var(--space-8)}.visual .visual-rows .visual-pill{display:none}.visual-button{padding:0 var(--space-12)}}
+@media (max-width:480px){.visual .visual-done{right:var(--space-8)}}
 }

@@ -1,0 +1,8 @@
+---
+// Price: an amount with two short lines beside it: what it covers, then how long it takes or how it is billed. The one way a card shows a price.
+// The color comes from the card around it: --price-color for the amount, --price-secondary for the words. See design-system/components/price.md.
+import '../../css/components/price.css';
+interface Props { from?: string; price: string; per: string; time: string }
+const { from, price, per, time } = Astro.props;
+---
+<p class="price">{from && <span>{from}</span>}<b>{price}</b><span class="price-terms"><span>{per}</span> <span>{time}</span></span></p>
