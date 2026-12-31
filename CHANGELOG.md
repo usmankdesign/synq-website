@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.56.4 · 2027-01-01
+- `/migrations` (Usman): "Platforms we migrate between" is a strip with the light card outline: the label in its own cell, the seven logos on one line; up to 1200px the label stands on top.
+
 ## 9.56.3 · 2027-01-01
 - `/insights/best-web-design-agencies-for-startups-usa` (Usman): a box under "Summarize with AI" with the date, "How we picked" and a changelog, in place of the section "How did we choose them?"; the table has "Best for" in place of "Reviews on Clutch". `<Article picked changes>`, `<AccordionList>` items can start `open`.
 - `/migrations` (Usman): in the platform list only the chosen platform shows its logo in color.
