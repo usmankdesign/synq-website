@@ -2233,6 +2233,17 @@
     }
    }
   },
+  "border-card": {
+   "$value": "{color.black.a2}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-black-a2)",
+     "name": "--color-border-card"
+    }
+   }
+  },
   "border-default": {
    "$value": "{color.gray.a6}",
    "$type": "color",
@@ -10812,6 +10823,26 @@
      "layer": "component",
      "css": "var(--space-16)",
      "name": "--card-media-inset"
+    }
+   }
+  },
+  "outline": {
+   "$value": "var(--border-width-thin) solid var(--color-border-card)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--border-width-thin) solid var(--color-border-card)",
+     "name": "--card-outline"
+    }
+   }
+  },
+  "outline-offset": {
+   "$value": "calc(-1*var(--border-width-thin))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(-1*var(--border-width-thin))",
+     "name": "--card-outline-offset"
     }
    }
   },

@@ -2,7 +2,9 @@
 // Article: the page body of one long text (a glossary term, a guide). Way back, title, author and date, the text, sources in the slot,
 // the author's card, and beside it the contents list and one card with the next step. See design-system/components/article.md.
 // share: an article of /insights also gets "Summarize with AI" on top of the text and links to share it above the contents.
+// picked, changes: for a list or a ranking, a box under the summary with the date, how the entries were chosen and what changed since.
 // contents: the h2 headings of the text ({ slug, text }). intro: the direct answer, first paragraph of the text.
+import AccordionList from './AccordionList.astro';
 import Avatar from './Avatar.astro';
 import Button from './Button.astro';
 import ClutchStars from './ClutchStars.astro';
@@ -12,15 +14,20 @@ import PageTitle from './PageTitle.astro';
 import Prose from './Prose.astro';
 import TextLink from './TextLink.astro';
 import type { Author } from '../data/authors';
-import { monthLabel } from '../data/glossary';
+import { dayLabel, monthLabel } from '../data/glossary';
 import '../../css/components/article.css';
 import '../../css/components/reading-time.css';
 import '../../css/components/code-font.css';
 import '../../css/components/figure.css';
 import '../../css/components/check-mark.css';
 interface Props { back: { href: string; label: string }; name: string; lines: string[]; lede: string; intro: string; author: Author; updated: string; minutes?: number;
-  contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } }; share?: { url: string; title: string } }
-const { back, name, lines, lede, intro, author, updated, contents, next, share, minutes } = Astro.props;
+  contents: { slug: string; text: string }[]; next: { title: string; text: string; link?: { href: string; label: string } }; share?: { url: string; title: string };
+  picked?: { text: string; items: string[]; note: string }; changes?: { date: string; text: string }[] }
+const { back, name, lines, lede, intro, author, updated, contents, next, share, minutes, picked, changes } = Astro.props;
+const notes = [
+  ...(picked ? [{ id: 'how-we-picked', q: 'How we picked', open: true, a: `<p>${picked.text}</p><ul>${picked.items.map(i => `<li>${i}</li>`).join('')}</ul><p>${picked.note}</p>` }] : []),
+  ...(changes ? [{ id: 'changelog', q: 'Changelog', a: `<dl>${changes.map(c => `<div><dt><time datetime="${c.date}">${dayLabel(c.date)}</time></dt><dd>${c.text}</dd></div>`).join('')}</dl>` }] : []),
+];
 const url = encodeURIComponent(share?.url ?? '');
 const ask = encodeURIComponent(`Summarize this article and list the steps to take: ${share?.url}`);
 // color: the company's own, shown on hover. Google's star has four, so it comes as a second drawing; Grok is black.
@@ -45,6 +52,7 @@ const places = [
 <p class="article-lede">{lede}</p>
 <div class="article-author"><Avatar initials={author.initials} photo={author.photo} size="sm" /><ul><li><TextLink href="#author">{author.name}</TextLink></li><li>{author.role}</li><li>Last updated <time datetime={updated}>{monthLabel(updated)}</time>{minutes && <span class="reading-time"><Icon name="ui/clock" />{minutes} min read</span>}</li></ul></div>
 {share && <div class="article-summarize"><p id="summarize-h">Summarize with AI</p><ul class="article-icons" aria-labelledby="summarize-h">{assistants.map(a => <li><a href={a.href} target="_blank" rel="noopener" aria-label={`Summarize with ${a.name}`} title={a.name} style={a.color && `--icon-hover:${a.color}`}><Icon name={a.icon} />{a.drawing && <Icon name={a.drawing} />}</a></li>)}</ul></div>}
+{notes.length > 0 && <div class="article-notes"><p><Icon name="ui/calendar" />Last updated <time datetime={updated}>{dayLabel(updated)}</time></p><AccordionList items={notes} headingLevel={2} /></div>}
 <p class="article-intro">{intro}</p>
 </header>
 <aside class="article-aside" aria-label="Contents and next step"><div class:list={['article-aside-inner', share && 'article-aside-inner--long']}>

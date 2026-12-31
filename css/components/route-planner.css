@@ -17,6 +17,8 @@
 .route-source:has(:checked){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .route-source:has(:checked) b{background:var(--color-accent);color:var(--color-text-primary)}
 .route-source:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+/* Only the chosen platform shows its logo in color */
+.route-source:not(:has(:checked)) .icon-tile svg{fill:currentColor}
 /* The routes: one card each */
 .route-panel,.route-help{border-radius:var(--card-radius);background:var(--color-surface-raised)}
 .route-panel{display:grid;grid-template-columns:var(--grid-cols-1);padding:var(--card-media-inset)}
@@ -36,7 +38,7 @@
 .route-card .link-card-arrow{flex:none;display:grid;place-items:center;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--color-surface-raised);box-shadow:var(--ring-control);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
 .route-card .link-card-arrow svg{width:var(--size-16);height:var(--size-16)}
 /* Under a pointer the row lifts: white, with a light border and a soft shadow */
-@media (hover:hover){.route-card:hover{position:relative;z-index:1;background:var(--color-surface-raised);box-shadow:var(--ring-control),var(--elevation-overlay)}.route-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
+@media (hover:hover){.route-card:hover{position:relative;z-index:1;background:var(--color-surface-raised);box-shadow:var(--elevation-overlay)}.route-card:hover .link-card-arrow{background:var(--color-surface-inverse);color:var(--color-text-inverse)}}
 /* Help: an example plan that runs out of its stage, then the words */
 .route-help{display:flex;flex-direction:column;padding:var(--card-media-inset)}
 .route-help-stage{overflow:hidden;flex:1 0 var(--size-320);height:var(--size-320);padding:var(--space-24) var(--space-16-24) 0;border-radius:var(--card-radius-inset);background:var(--color-surface-muted)}

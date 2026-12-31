@@ -193,7 +193,7 @@ comp('Article', 'Content', 760, """
 # Article
 The body of one long text beside its contents list: glossary terms and insight articles. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
 
-**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar above the first paragraph with one icon tile for each assistant (in the company's own color on hover), and "Share this article" above the contents (LinkedIn, X, email, copy link). The next step is then a light yellow box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar above the first paragraph with one icon tile for each assistant (in the company's own color on hover), and "Share this article" above the contents (LinkedIn, X, email, copy link). `picked` and `changes`, for a list or a ranking, put a box with outlines under the summary bar: the date, "How we picked" (open) and "Changelog" (closed), as accordion items. The next step is then a light yellow box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
 
 **Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
 
@@ -244,7 +244,7 @@ Every route from the platform a website is on, with help for who does not know w
 
 **Behaviour** a list of radio buttons and CSS `:has()`, no script. Every route is in the page, so readers, search and AI find them all; without `:has()` they all show. The panels lie on one another, so the section keeps its height. A route with a page of its own (`routes`) opens it, the others open the booking page.
 
-**Layout** the platforms with the number of routes on the left, the chosen one on black with a yellow number; in the middle a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. On the right: an example plan that fades out over "Not sure where to switch?"; up to 1200px it stands below, with the words beside it. One column up to 620px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its selector under "Only the chosen platform" in the stylesheet.
+**Layout** the platforms with the number of routes on the left, the chosen one on black with its logo in color and a yellow number, the others with a black logo; in the middle a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. On the right: an example plan that fades out over "Not sure where to switch?"; up to 1200px it stands below, with the words beside it. One column up to 620px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its selector under "Only the chosen platform" in the stylesheet.
 
 **Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 """, grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
@@ -865,7 +865,9 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (16px) on every side, with `--card-radius-inset` corners and no border. A title and the text under it share one width in every sibling card.
 
-**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
+**Outline** every card-like surface, small or large, has the same light outline (`--card-outline`): white on Mist and Mist on white. One rule in `card.css` lists them all; add a new surface there. Pictures never get one.
+
+**Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-outline`, `--card-outline-offset`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
 **The consumer supplies** the content and its own inner layout.
 """, '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><article class="card"><h3 class="text-heading-5">One senior team</h3><p class="text-body text-secondary" style="margin-top:8px">Brand, product, web and code from the same people.</p></article>'

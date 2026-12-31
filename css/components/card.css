@@ -12,4 +12,7 @@
 .card :is(h2,h3,h4),.project-card h2{text-wrap:pretty}
 .card--raised{background:var(--color-surface-raised)}
 .card--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+/* Every card, small or large, has the same light outline: white on Mist and Mist on white (Usman, 2027-01-01). Never on a picture.
+   An outline lies above what the card clips and stays when a shadow is added on hover. No specificity, so a focus ring always wins. A new card-like surface is added here. */
+:where(.card,.link-card,.route-panel,.route-help,.route-help-stage,.route-source,.route-card,.value-tab[aria-selected="true"],.accordion,.agent-card,.agent-sample,.art,.bk,.em,.choice-table,.cmpc,.article-summarize,.mpn,.review-strip,.sync-wave,.visual,.figure--chart,.figure--flow,.figure--pair,.figure--short,.figure-pair>div,.figure-flow li,.fm,.pts li,.method-cards>li,.project-card,.schedule-tags li,.schedule-time,.step-panel-note,.offer-note,.quote-card,.deck-slide,.service-list,.stat-list--panel,.c>.ic,.insight-card,:is(.ctr,.wtr,.itr) .trust):where(:not(:focus-visible)){outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
 }

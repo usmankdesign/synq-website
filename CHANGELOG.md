@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.56.3 · 2027-01-01
+- `/insights/best-web-design-agencies-for-startups-usa` (Usman): a box under "Summarize with AI" with the date, "How we picked" and a changelog, in place of the section "How did we choose them?"; the table has "Best for" in place of "Reviews on Clutch". `<Article picked changes>`, `<AccordionList>` items can start `open`.
+- `/migrations` (Usman): in the platform list only the chosen platform shows its logo in color.
+- Every card, small or large, has the same light outline, white on Mist and Mist on white (Usman): one rule in `css/components/card.css` with the new tokens `--color-border-card`, `--card-outline` and `--card-outline-offset`. Pictures have none.
+
 ## 9.56.2 · 2027-01-01
 - `/migrations` (Usman): "What moves with you" is gone from "Your route", with its price line; "Not sure where to switch?" stands to the right of the routes, so the section is one row. The text beside the heading no longer mentions what moves along.
 - `/migrations` prices (Usman): the first card is a free migration plan, in place of the UX audit; the third is named "Ongoing partnership".
