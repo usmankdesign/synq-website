@@ -59,6 +59,7 @@
 .insight-card--list .cover-page{margin:0}
 .insight-card--list .cover-kinds{display:block}
 .insight-card--list :is(.cover-work,.cover-tabs,.cover-status){display:none}
-.insight-card--list .visual--map{align-items:center;padding-bottom:var(--space-24)}
+.insight-card--list .visual--map{align-items:center}
+.insight-card--list .cover-map{margin-bottom:var(--space-24)}
 .insight-card--list .cover-map i{width:var(--size-16);height:var(--size-16);border-width:var(--border-width-thick)}
 }
