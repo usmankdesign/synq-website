@@ -500,7 +500,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--color-border-card` | `var(--color-black-a2)` |
+| `--color-border-card` | `var(--color-gray-4)` |
+| `--color-border-control` | `var(--color-gray-a4)` |
 | `--color-border-default` | `var(--color-gray-a6)` |
 | `--color-border-hover` | `var(--color-gray-a8)` |
 | `--color-border-inverse` | `var(--color-white)` |
@@ -700,7 +701,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--ring-accent` | `inset 0 0 0 1px var(--color-yellow-6)` |
 | `--ring-bevel-dark` | `inset 0 1px 0 var(--color-white-a4)` |
 | `--ring-bevel-light` | `inset 0 1px 0 var(--color-white)` |
-| `--ring-control` | `inset 0 0 0 1px var(--color-black-a2)` |
+| `--ring-control` | `inset 0 0 0 1px var(--color-border-control)` |
 | `--ring-control-active` | `inset 0 0 0 1px var(--color-black)` |
 | `--ring-control-inverse` | `inset 0 0 0 1px var(--color-white-a3)` |
 | `--ring-dot` | `0 0 0 1px var(--color-black)` |

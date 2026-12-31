@@ -33,7 +33,7 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--ring-accent` | `inset 0 0 0 1px #fff3a5` |
 | `--ring-bevel-dark` | `inset 0 1px 0 rgba(255,255,255,.2)` |
 | `--ring-bevel-light` | `inset 0 1px 0 #fff` |
-| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.1)` |
+| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.086)` |
 | `--ring-control-active` | `inset 0 0 0 1px #000` |
 | `--ring-control-inverse` | `inset 0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-dot` | `0 0 0 1px #000` |
