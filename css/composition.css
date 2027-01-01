@@ -27,6 +27,7 @@
 .section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 
 /* as wide as the text of an article: heads stand in one column */
+.section--tool>.container{box-sizing:content-box;max-width:var(--container-tool)}
 .section--text>.container{box-sizing:content-box;max-width:var(--container-text)}
 
 .stack{--stack-gap:var(--stack-gap-md);display:flex;flex-direction:column;gap:var(--stack-gap)}

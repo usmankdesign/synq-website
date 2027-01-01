@@ -9,6 +9,8 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
 
+**As a link** an `<a class="tag">` has no underline and turns black while you point at it.
+
 **Accessibility** Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").
 
 ---

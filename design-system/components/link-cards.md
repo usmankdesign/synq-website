@@ -9,6 +9,8 @@ Related pages as white cards on a Mist section, two in a row: an icon and an arr
 
 **Link cards or link rows** cards when the reader chooses between services, rows for a short list of pages to read next.
 
+**With a tag** `columns={4}` and a `tag` on each item: a word in a pill says what kind of page it is ("Guide", "Route"), instead of the icon and the arrow.
+
 **Accessibility** A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The whole card is the target.
 
 ---

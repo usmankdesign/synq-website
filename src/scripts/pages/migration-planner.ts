@@ -21,10 +21,11 @@ if (form && board && card && part) {
     const parts = (await rules()).renderPlan(await plan());
     $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
-    $('[data-example]', board)!.hidden = !!scan;
-    mine.textContent = scan ? 'Your plan' : 'Example'; find.value = '';
+    $('[data-try]', board)!.hidden = !!scan;
+    if (scan) mine.textContent = `Migration scan, ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    find.value = '';
     $$('[data-to]', board).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === target())));
-    $$('[data-do="link"],[data-do="mail"]', board).forEach(b => { b.hidden = !scan || !!scan.list; });
+    $$('.planner-acts [data-do="link"],.planner-acts [data-do="mail"]', board).forEach(b => { b.hidden = !scan || !!scan.list; });
     if (scan && !scan.list) history.replaceState(null, '', `?site=${encodeURIComponent(scan.site)}&to=${target()}`);
   };
   /* the address list: one decision, and some text */
@@ -72,7 +73,7 @@ if (form && board && card && part) {
   $$<HTMLButtonElement>('[data-do]', board).forEach(b => {
     const label = b.textContent;
     b.addEventListener('click', async () => {
-      const said = await (await rules()).deliver(await plan(), b.dataset.do ?? '');
+      const said = await (await rules()).deliver(await plan(), b.dataset.do ?? '', b.closest('.planner-mail') ? byId<HTMLInputElement>('planner-mail')!.value : '');
       b.textContent = said; byId('planner-done')!.textContent = said;
       setTimeout(() => { b.textContent = label; }, 2000);
     });
@@ -88,9 +89,8 @@ if (form && board && card && part) {
   board.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-go]');
     if (!b) return;
-    const { go, fix, with: only } = b.dataset, tab = byId(`tab-plan-${go}`)!;
+    const { go, fix } = b.dataset, tab = byId(`tab-plan-${go}`)!;
     tab.click();
-    if (only) $(`[data-show="${only}"]`, board)!.click();
     if (!fix) { tab.focus({ preventScroll: true }); return; }
     const d = $<HTMLDetailsElement>(`[data-nth="${fix}"]`, board)!;
     d.open = true; $('summary', d)!.focus({ preventScroll: true });

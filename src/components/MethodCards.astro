@@ -1,8 +1,8 @@
 ---
-// MethodCards: the rules or steps of a method as numbered cards, three in a row: what we do, and why under a line. columns={4} numbered={false}: short points without an order; columns={2}: in a narrow section. raised: white, on Mist. See design-system/components/method-cards.md.
+// MethodCards: the rules or steps of a method as numbered cards, three in a row: what we do, and why under a line. columns={4} numbered={false}: short points without an order; columns={2}: in a narrow section. raised: white, on Mist. plain: no icon; the number stands in a yellow disc in front. See design-system/components/method-cards.md.
 import IconTile from './IconTile.astro';
 import '../../css/components/method-cards.css';
-interface Props { items: { icon: string; name: string; text: string; note?: string }[]; columns?: 2 | 3 | 4; numbered?: boolean; raised?: boolean }   // text and note are trusted HTML from src/data
-const { items, columns = 3, numbered = true, raised } = Astro.props, List = numbered ? 'ol' : 'ul';
+interface Props { items: { icon: string; name: string; text: string; note?: string }[]; columns?: 2 | 3 | 4; numbered?: boolean; raised?: boolean; plain?: boolean }   // text and note are trusted HTML from src/data
+const { items, columns = 3, numbered = true, raised, plain } = Astro.props, List = numbered ? 'ol' : 'ul';
 ---
-<List class:list={['method-cards', columns === 4 && 'method-cards--four', columns === 2 && 'method-cards--two', raised && 'method-cards--raised']}>{items.map((m, i) => <li><div class="method-head"><IconTile name={`service/${m.icon}`} raised /><h3>{m.name}</h3>{numbered && <span aria-hidden="true">{i + 1}</span>}</div><p set:html={m.text} />{m.note && <p class="method-note" set:html={m.note} />}</li>)}</List>
+<List class:list={['method-cards', columns === 4 && 'method-cards--four', columns === 2 && 'method-cards--two', raised && 'method-cards--raised', plain && 'method-cards--plain']}>{items.map((m, i) => <li><div class="method-head">{!plain && <IconTile name={`service/${m.icon}`} raised />}<h3>{m.name}</h3>{numbered && <span aria-hidden="true">{i + 1}</span>}</div><p set:html={m.text} />{m.note && <p class="method-note" set:html={m.note} />}</li>)}</List>

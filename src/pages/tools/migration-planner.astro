@@ -1,6 +1,6 @@
 ---
 // Migration planner: a free tool at /tools/migration-planner (Usman, 2027-01-01). Copy, sources and the example are in src/data/migration-planner.json; the scan is functions/api/plan.ts.
-// The example plan is in the page, closed until "See an example plan" or a scan; it has the full width, the text sections after it are as wide as an article (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
+// The example plan is in the page, closed until "See an example plan" or a scan; structure and kinds of content follow Goodspeed's planner, and everything up to the questions is 1080px wide like there (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -11,7 +11,9 @@ import Stack from '../../components/Stack.astro';
 import MigrationPlanner from '../../components/MigrationPlanner.astro';
 import HeroGlow from '../../components/HeroGlow.astro';
 import MethodCards from '../../components/MethodCards.astro';
-import LearnMore from '../../components/LearnMore.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import Cluster from '../../components/Cluster.astro';
+import AsideSplit from '../../components/AsideSplit.astro';
 import AccordionList from '../../components/AccordionList.astro';
 import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
@@ -70,28 +72,33 @@ const ld = {
 <HeroGlow />
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h" hidden>
+<Section tone="muted" id="plan" labelledby="plan-h" width="tool" space="flush-bottom" hidden>
 <h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section id="checks" labelledby="checks-h" width="text">
+<Section tone="muted" id="checks" labelledby="checks-h" width="tool">
 <SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
-<MethodCards items={data.scanned.items.map(named)} columns={2} numbered={false} />
+<MethodCards items={data.scanned.items.map(named)} columns={4} numbered={false} raised plain />
 </Section>
 
-<Section tone="muted" id="checklist" labelledby="checklist-h" width="text">
+<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="tool">
 <SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" />
-<MethodCards items={data.checklist.items} columns={2} raised />
+<MethodCards items={data.checklist.items} raised plain />
 </Section>
 
-<Section id="questions" labelledby="questions-h" width="text">
-<Stack gap="xl">
-<LearnMore links={data.learn.map(l => ({ ...l, label: withLogos(l.label) }))} />
-<div><SectionHead eyebrow={data.faq.eyebrow} title={data.faq.title} id="questions-h" />
-<AccordionList items={data.faq.items.map(q => ({ ...q, a: withLogos(q.a) }))} /></div>
-<ContactCard />
-</Stack>
+<Section tone="muted" space="continue" id="guides" labelledby="guides-h" width="tool">
+<SectionHead title={data.guides} id="guides-h" />
+<Stack gap="lg">
+<LinkCards items={data.learn} columns={4} />
+<Cluster><span class="text-secondary">{data.toLabel}</span>{data.to.map(l => <a class="tag" href={l.href} set:html={withLogos(l.label)} />)}</Cluster></Stack>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items.map(q => ({ ...q, a: withLogos(q.a) }))} />
+</AsideSplit>
 </Section>
 
 <Cta />

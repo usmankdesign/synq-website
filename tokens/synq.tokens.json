@@ -4700,6 +4700,16 @@
      "name": "--container-text"
     }
    }
+  },
+  "tool": {
+   "$value": "calc(var(--size-960)*1.125)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "calc(var(--size-960)*1.125)",
+     "name": "--container-tool"
+    }
+   }
   }
  },
  "grid": {

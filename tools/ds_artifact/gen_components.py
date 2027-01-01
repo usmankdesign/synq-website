@@ -57,6 +57,8 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
+
+**As a link** an `<a class="tag">` has no underline and turns black while you point at it.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
  '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag tag--sm">Small</span><span class="tag tag--lg tag--muted">Strategy</span><span class="tag tag--pill tag--muted">Positioning</span></div>'
  '<div class="tag-list" style="padding:12px;border-radius:var(--radius-24);background:var(--color-surface-muted)"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span></div>')
@@ -141,7 +143,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--text` (`width="text"`: the container is as wide as the text of an article), `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--text` (`width="text"`: the container is as wide as the text of an article), `--tool` (`width="tool"`: 1080px, for the result of a free tool), `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -261,13 +263,17 @@ A free tool: an address and a new platform go in, a plan for the move comes out.
 
 **Card** a ring with the score, one sentence, the issues by weight, three numbers and what to fix first. While a website is read, it shows the steps and the ring fills.
 
-**Plan** full width, in three parts. A line says that this is an example and leads back to the field; it goes after a scan. The dark summary has the route, the platforms to switch between, the score with one sentence and the issue to start with, four number cards, and "What happens to your URLs": one bar and a card for each decision, which add up to all URLs and open the matching rows. At its end what Synq asks for the move, and the redirect file. The white card has seven tabs in one row: "Issues found" (cards with a pill for the weight, "How to fix it" opens one at a time), "URL inventory" (by type and pattern), "Redirect map" (files, filter, search; what changes comes first; 100 rows are drawn, the file has all), "Pages to protect", "Tools", "Checklist" (can be ticked off, nothing is stored) and "How we checked", where a failed check leads to its fix. Only the list of URLs scrolls inside the card. On a phone the row of tabs scrolls sideways and the tables stack. Opening a tab never moves the page.
+**Plan** 1080px wide (`<Section width="tool">`), in two parts. The dark summary has the website, what it runs on, copy, email and PDF; the score with one sentence, four number cards, "Fix these first" with three cards that open their issue, and the brief to download. An example says that it is one, and "Scan my site" leads back to the field. The white card has four tabs: "All issues" (cards with a pill for the weight, "How to fix it" opens one at a time), "Pages to protect" (a number, the page, a bar for the links that lead to it), "Redirect plan" and "How we checked", where a failed check leads to its fix.
+
+**Redirect plan** white cards below each other, one subject each, in this order: the plan in one sentence with four numbers and the platforms to switch between; redirects that exist today; where old URLs could lead; key pages; titles and descriptions to take along; tools, each on a gray card with its logo on a white tile and a pill for what happens to it; what changes for the team beside the timeline; the plan by email; and "For your developer", open from the start, with the files, the URLs by group and a list that can be searched and filtered (100 rows are drawn, the file has all). A card without content is left out. A suggestion for an old URL needs more than half of the words in both. Facts about a platform's security carry their source and the month they were read.
+
+**On a phone** the row of tabs scrolls sideways, cards stand below each other and the tables stack. Opening a tab never moves the page.
 
 **Behaviour** the same code draws the example while the page is built and a visitor's plan in the browser (`src/scripts/lib/migration-plan.ts`). The button reads the website in five steps (`src/scripts/lib/migration-scan.ts`, `/api/plan`); a list pasted on its own stays in the browser, beside a website the URLs no sitemap lists are tested. The address bar then holds a link that makes the plan again. A step without an answer leaves its facts out, and "How we checked" says what the plan is based on.
 
 **Score** 100, less 8 for a high issue, 4 for a medium one, 1 for a low one, and up to 10 for URLs that change. From 80 "Ready to move", from 50 "Almost ready". The question "What does the score mean?" explains it. A pasted list has no score; its ring shows how many URLs can stay.
 
-**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. On rows and small cards the color is the left edge only, and the word stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
 
 **Logos** wherever a platform or a tool is named, its logo stands in front of the name: `withLogos()` in `src/scripts/lib/platform-names.ts` for trusted or escaped text, `<PlatformSymbols>` once in the page (the form has it). A new name needs its mark in `src/icons/platform` and in both files. Black marks take the color of the text.
 
@@ -322,6 +328,8 @@ The steps of a method as Mist cards with an icon and a number: what we do, and t
 **Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `columns={2}` for a narrow section; `raised` for white cards on Mist.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
+
+**Plain** `plain` leaves out the icon; in an ordered list the number stands in an accent disc in front of the name, and the text lines up with the name. For short cards in a narrow section, such as the checks and the checklist on `/tools/migration-planner`.
 
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
@@ -656,6 +664,8 @@ Related pages as white cards on a Mist section, two in a row: an icon and an arr
 **Tokens** `--link-card-bg`, `--link-card-gap`, `--link-card-padding`, `--link-card-radius`. One column below 620px.
 
 **Link cards or link rows** cards when the reader chooses between services, rows for a short list of pages to read next.
+
+**With a tag** `columns={4}` and a `tag` on each item: a word in a pill says what kind of page it is ("Guide", "Route"), instead of the icon and the arrow.
 """, grab(BI, r'<ul class="link-cards">.*?</ul>'), bg='var(--color-surface-muted)')
 
 comp('ResultCards', 'Content', 660, """
