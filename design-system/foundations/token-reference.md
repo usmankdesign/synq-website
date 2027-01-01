@@ -224,6 +224,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-pink-a11` | `rgba(132,0,77,.816)` |
 | `--color-pink-a12` | `rgba(37,1,0,.965)` |
 
+### Colour: platforms (the color of a logo, only in the pictures of that platform)
+
+| Token | Value |
+|---|---|
+| `--color-platform-astro` | `#F041FF` |
+| `--color-platform-framer` | `#0055FF` |
+| `--color-platform-supabase` | `#3ECF8E` |
+| `--color-platform-webflow` | `#146EF5` |
+
 ### Colour: black overlays (5 to 95%)
 
 | Token | Value |
@@ -763,6 +772,26 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 ## 3. Component
 
+
+### Scene
+
+| Token | Value |
+|---|---|
+| `--scene-bg` | `var(--color-surface-raised)` |
+| `--scene-fill` | `var(--color-surface-muted)` |
+| `--scene-ink` | `var(--color-text-primary)` |
+| `--scene-line` | `var(--color-border-card)` |
+| `--scene-pad` | `var(--space-24-40)` |
+| `--scene-soft` | `var(--color-text-secondary)` |
+| `--scene-tone` | `var(--color-accent)` |
+| `--scene-tone-soft` | `var(--color-accent-soft)` |
+
+### Tool
+
+| Token | Value |
+|---|---|
+| `--tool-color` | `var(--color-text-primary)` |
+| `--tool-ink` | `var(--color-text-inverse)` |
 
 ### Shift
 

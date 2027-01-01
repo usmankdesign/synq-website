@@ -1,0 +1,63 @@
+---
+// The six pictures of the Webflow page, each a screen of the Webflow Designer: the variables, a template filled from the CMS, a page shared with a team, a form and what it starts, the search settings of a collection and the cleanup.
+// The site in them is our own. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import '../../../css/components/scene.css';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-webflow.css';
+interface Props { example: any }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const rail = (on: string) => (['plus', 'layers', 'component', 'palette', 'database', 'image'] as const).map(n => ({ n, on: n === on }));
+const vars = [['Brand', [['brand', 'gold', 'gold-12'], ['accent', 'yellow', 'yellow-9'], ['accent soft', 'soft', 'yellow-4']]], ['Text', [['heading', 'black', 'black'], ['body', 'mid', 'gray-11']]], ['Surface', [['page', 'white', 'white'], ['panel', 'gray', 'gray-2']]]] as const;
+---
+<div class:list={['scene', `scene--${ground}`]} role="img" aria-label={alt}>
+{pic === 'system' && <><div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Variables</strong><span class="scene-end"><span class="scene-btn is-ghost is-extra">Import</span><span class="scene-btn is-tool">New variable</span></span></div>
+<div class="tool-main"><div class="tool-rail">{rail('palette').map(r => <i class:list={['tool-key', r.on && 'is-on']}><Icon name={`ui/${r.n}`} /></i>)}</div>
+<div class="tool-panel"><div class="scene-table"><table><tbody><tr class="scene-th"><td>Name</td><td>Base mode</td></tr>{vars.map(([g, rows]) => <><tr class="webflow-group"><td colspan="2">{g}</td></tr>{rows.map(([n, sw, v]) => <tr><td><span><Icon name="ui/palette" />{n}</span></td><td><span class="webflow-field"><i class={`scene-sw is-${sw}`}></i>{v}</span></td></tr>)}</>)}</tbody></table></div></div></div></div>
+<div class="scene-win is-dark is-right tool tool--webflow"><div class="tool-props"><p class="tool-prop">Class<span class="tool-field"><span class="webflow-class">button</span><span class="webflow-class">is-primary</span></span></p><p class="tool-prop">Background<span class="tool-field"><span class="webflow-field"><i class="scene-sw is-gold"></i>brand</span></span></p></div></div></>}
+
+{pic === 'content' && <><div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Insights template</strong><span class="scene-end"><i class="tool-key is-on is-extra"><Icon name="ui/laptop" /></i><i class="tool-key is-extra"><Icon name="ui/phone" /></i><span class="scene-btn is-tool">Publish</span></span></div>
+<div class="tool-main"><div class="tool-side"><p class="tool-head"><strong>Navigator</strong></p>{([['layout', 'Body', 0], ['image', 'Picture', 1, 1], ['type', 'Title', 1, 1], ['type', 'Summary', 1, 1], ['user', 'Writer', 1, 1], ['layers', 'Related', 1]] as const).map(([i, n, sub, f]) => <p class:list={['tool-item', sub && 'is-sub', n === 'Title' && 'is-on', f && 'is-field']}><Icon name={`ui/${i}`} />{n}</p>)}</div>
+<div class="tool-canvas"><div class="webflow-page">
+<div class="tool-select is-field webflow-plain"><img src="img/scene-story-2.webp" alt="" loading="lazy" width="400" height="250"></div>
+<div class="tool-select is-field"><p class="tool-name"><Icon name="ui/database" />Title</p><p class="webflow-title">What a website costs a startup</p></div>
+<div class="tool-select is-field webflow-plain"><p>Prices, hours and what changes them, with examples from real projects.</p></div>
+</div></div></div></div>
+<div class="scene-win is-dark is-right tool tool--webflow"><div class="scene-row"><i class="scene-icon"><Icon name="ui/database" /></i><p><strong>One template, 48 pages</strong><span>Every pink line is a field of the CMS</span></p></div></div></>}
+
+{pic === 'people' && <><div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Home</strong><span class="scene-quiet is-extra">Edit mode</span><span class="scene-end"><img class="scene-face" src="img/face-plan.webp" alt="" loading="lazy" width="96" height="96"><img class="scene-face" src="img/face-growth.webp" alt="" loading="lazy" width="96" height="96"><span class="scene-btn is-tool">Share</span></span></div>
+<div class="tool-main"><div class="tool-canvas"><div class="webflow-page webflow-edit">
+<div class="tool-select"><p class="tool-name"><Icon name="ui/type" />Heading</p><p class="webflow-title">Design, build and growth, all in sync.<i class="scene-caret"></i></p></div>
+<p>One senior team, from first idea to launch and beyond.</p>
+<span class="tool-pin"><img class="scene-face" src="img/face-growth.webp" alt="" loading="lazy" width="96" height="96"></span></div></div></div></div>
+<div class="scene-win is-dark is-wide tool tool--webflow webflow-share"><p class="tool-head"><strong>Share synq.design</strong><span class="scene-end"><span class="scene-btn is-ghost">Copy link</span></span></p>{[['design', 'Designer', 'Layout and styles', 'Can design'], ['growth', 'Marketer', 'New pages from ready parts', 'Can build'], ['plan', 'Writer', 'Words and pictures', 'Can edit'], ['build', 'Founder', 'Notes on the page', 'Can comment']].map(([f, n, s, r], i) => <div class="scene-row"><img class="scene-face" src={`img/face-${f}.webp`} alt="" loading="lazy" width="96" height="96"><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end"><span class:list={['tool-field', i === 1 && 'is-on']}>{r}</span></span></div>)}</div></>}
+
+{pic === 'leads' && <div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Contact form</strong><span class="scene-end"><span class="scene-pill is-gray webflow-state"><i class="tool-dot is-blue"></i>On</span></span></div>
+<div class="tool-main"><div class="tool-rail is-extra">{rail('layers').map(r => <i class:list={['tool-key', r.on && 'is-on']}><Icon name={`ui/${r.n}`} /></i>)}</div>
+<div class="tool-canvas"><div class="webflow-flow">
+<div class="webflow-node tool-select"><p class="tool-name"><Icon name="ui/form" />Form</p><div class="scene-row"><p><strong>“We launch in March.”</strong><span>Sent from synq.design/pricing</span></p></div></div>
+{([['platform/hubspot', 'Create a contact', 'HubSpot, owner: Sales', '1 s'], ['platform/slack', 'Post in #leads', 'Slack, with the page and source', '1 s'], ['ui/mail', 'Send a reply', 'Two dates for a call', '4 s']] as const).map(([i, n, s, t]) => <div class="webflow-node"><div class="scene-row"><i class="scene-icon"><Icon name={i} /></i><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end scene-quiet">{t}</span></div></div>)}
+</div></div></div></div>}
+
+{pic === 'found' && <div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Insights template</strong><span class="scene-quiet is-extra">Settings</span><span class="scene-end"><span class="scene-btn is-tool">Save</span></span></div>
+<div class="tool-main"><div class="tool-rail is-extra">{rail('database').map(r => <i class:list={['tool-key', r.on && 'is-on']}><Icon name={`ui/${r.n}`} /></i>)}</div>
+<div class="tool-panel"><div class="tool-props">
+<p class="tool-prop is-tall"><span>Title tag</span><span class="tool-field is-on"><span class="webflow-field"><Icon name="ui/database" />Name</span>| Synq<i class="scene-caret"></i></span></p>
+<p class="tool-prop is-tall"><span>Meta description</span><span class="tool-field"><span class="webflow-field"><Icon name="ui/database" />Summary</span></span></p>
+<p class="tool-prop is-tall"><span>Structured data</span><span class="tool-field"><span class="webflow-field">Name</span><span class="webflow-field">Author</span><span class="webflow-field">Date</span></span></p></div>
+<div class="tool-props"><p class="scene-quiet">Search result preview</p><div class="webflow-page webflow-serp"><p><img class="scene-face" src="img/tool-favicon.webp" alt="" loading="lazy" width="48" height="48">synq.design › insights</p><p class="webflow-title">What a website costs a startup | Synq</p><p>Prices, hours and what changes them, with examples from real projects.</p></div></div>
+</div></div></div>}
+
+{pic === 'speed' && <div class="scene-win is-dark is-fit tool tool--webflow is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/webflow" /></i><strong>Audit</strong><span class="scene-quiet">Example</span><span class="scene-end"><span class="scene-pill is-blue">81% lighter</span></span></div>
+<div class="tool-main"><div class="tool-rail is-extra">{rail('').map(r => <i class="tool-key"><Icon name={`ui/${r.n}`} /></i>)}</div>
+<div class="tool-panel"><div class="webflow-weight">{[['Homepage before', '4.8 MB', '100%', 'is-quiet'], ['Homepage now', '0.9 MB', '19%', '']].map(([n, v, w, c]) => <div class={c}><p><span>{n}</span><strong>{v}</strong></p><i><u style={`--w:${w}`}></u></i></div>)}</div>
+<div class="scene-rows">{[['code', 'Scripts nobody used', '3 removed', '−2.6 MB'], ['image', 'Pictures as AVIF', '64 converted', '−0.8 MB'], ['type', 'Font files', '5 removed', '−0.5 MB'], ['palette', 'Unused styles', '214 cleaned up', '−58 KB']].map(([i, n, s, v]) => <div class="scene-row"><i class="scene-icon"><Icon name={`ui/${i}` as 'ui/code'} /></i><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end"><strong>{v}</strong><CheckMark /></span></div>)}</div>
+</div></div></div>}
+</div>

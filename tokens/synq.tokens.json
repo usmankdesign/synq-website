@@ -1921,6 +1921,50 @@
     }
    }
   },
+  "platform-astro": {
+   "$value": "#F041FF",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#F041FF",
+     "name": "--color-platform-astro"
+    }
+   }
+  },
+  "platform-framer": {
+   "$value": "#0055FF",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#0055FF",
+     "name": "--color-platform-framer"
+    }
+   }
+  },
+  "platform-supabase": {
+   "$value": "#3ECF8E",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#3ECF8E",
+     "name": "--color-platform-supabase"
+    }
+   }
+  },
+  "platform-webflow": {
+   "$value": "#146EF5",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#146EF5",
+     "name": "--color-platform-webflow"
+    }
+   }
+  },
   "text-accent-on-dark": {
    "$value": "{color.yellow.9}",
    "$type": "color",
@@ -6208,6 +6252,111 @@
      "layer": "semantic",
      "css": "81",
      "name": "--z-topbar"
+    }
+   }
+  }
+ },
+ "scene": {
+  "bg": {
+   "$value": "{color.surface-raised}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-raised)",
+     "name": "--scene-bg"
+    }
+   }
+  },
+  "fill": {
+   "$value": "{color.surface-muted}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-surface-muted)",
+     "name": "--scene-fill"
+    }
+   }
+  },
+  "ink": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--scene-ink"
+    }
+   }
+  },
+  "line": {
+   "$value": "{color.border-card}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-border-card)",
+     "name": "--scene-line"
+    }
+   }
+  },
+  "pad": {
+   "$value": "{space.24-40}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--space-24-40)",
+     "name": "--scene-pad"
+    }
+   }
+  },
+  "soft": {
+   "$value": "{color.text-secondary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-secondary)",
+     "name": "--scene-soft"
+    }
+   }
+  },
+  "tone": {
+   "$value": "{color.accent}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent)",
+     "name": "--scene-tone"
+    }
+   }
+  },
+  "tone-soft": {
+   "$value": "{color.accent-soft}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent-soft)",
+     "name": "--scene-tone-soft"
+    }
+   }
+  }
+ },
+ "tool": {
+  "color": {
+   "$value": "{color.text-primary}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-primary)",
+     "name": "--tool-color"
+    }
+   }
+  },
+  "ink": {
+   "$value": "{color.text-inverse}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-text-inverse)",
+     "name": "--tool-ink"
     }
    }
   }

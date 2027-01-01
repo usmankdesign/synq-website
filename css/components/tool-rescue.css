@@ -1,0 +1,23 @@
+/* The tools of the cleanup page: labels, a set of parts on a canvas, a review between two lines of code, a test run. See design-system/components/tool.md. */
+@layer components {
+.tool--figma{--tool-color:var(--color-accent-pink)}
+.tool .rescue-filter{min-height:var(--size-56)}
+.rescue-canvas{display:grid;align-content:start;gap:var(--space-20);padding:var(--space-24) var(--space-16)}
+.rescue-set{padding:var(--space-20);border:var(--size-1) dashed var(--tool-color);border-radius:var(--radius-badge)}
+.scene .rescue-set>p{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-16);color:var(--tool-color)}
+.rescue-set>div{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-20)}
+.rescue-set>div>div{display:grid;justify-items:start;gap:var(--space-12)}
+.rescue-set span:first-child:not(.scene-btn,.scene-pill){color:var(--scene-soft)}
+.rescue-done{display:flex;align-items:center;gap:var(--space-8)}
+.rescue-count span{padding:0 var(--space-8);border-radius:var(--radius-badge);background:var(--color-accent-blue-soft)}
+.rescue-count span+span{background:var(--color-accent-pink-soft)}
+.tool .scene-code:has(+.rescue-review){padding-bottom:0}
+.scene-win:not(.is-dark) .scene-code .is-new{background:var(--color-accent-blue-soft)}
+.scene-win:not(.is-dark) .scene-code .is-old{background:var(--color-accent-pink-soft)}
+.rescue-review{margin:var(--space-12) var(--space-16) 0;padding:var(--space-16);border-radius:var(--radius-chip);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line),var(--shadow-2)}
+.tool .rescue-foot{min-height:var(--size-56)}
+.scene-pill.rescue-on{background:var(--tool-color)}
+.rescue-run{display:flex;align-items:flex-end;gap:var(--space-4);height:var(--size-120);padding:var(--space-16) var(--space-16) var(--space-4)}
+.rescue-run i{flex:1;border-radius:var(--radius-4);background:var(--color-accent-blue)}
+.rescue-prompt{display:flex;align-items:center;gap:var(--space-8);margin:0 var(--space-16);padding:var(--space-12) var(--space-16);border-radius:var(--radius-badge);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line)}
+}

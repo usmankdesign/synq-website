@@ -4,10 +4,10 @@ import ServicePage from '../../components/ServicePage.astro';
 import Schedule from '../../components/Schedule.astro';
 import FactTable from '../../components/FactTable.astro';
 import ResultCards from '../../components/ResultCards.astro';
-import Scene from '../../components/Scene.astro';
+import FramerVisual from '../../components/visuals/FramerVisual.astro';
 import data from '../../data/framer-development.json';
 ---
-<ServicePage data={data} visual={Scene}>
+<ServicePage data={data} visual={FramerVisual}>
 <FactTable slot="platforms" {...data.platforms} />
 <Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 <ResultCards slot="results" items={data.proof.items} />

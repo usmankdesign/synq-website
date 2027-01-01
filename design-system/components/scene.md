@@ -1,15 +1,13 @@
 # Scene
-The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most one smaller one with it.
+The small pictures in the cards of `<SelfCheck>`, written as data: one window on black or on white. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `fit` (the window fills the picture and runs out of it at the bottom, like a cropped screenshot), `tall` (line numbers for code), `at` (`right`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `foot`, `tiles`, `looks`, `plans`, `stats`, `range`, `stage`, `flow`, `cols`, `grid`, `bubble`, `board`, `canvas`. A block with `panel` stands on a light ground, `tag` labels it, `mark` gives it a yellow line. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (runs out of the picture at the bottom) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
 
-**Look** plain black or plain white. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
+**Look** plain black or white, a light outline and a soft shadow, no gradients. Color only marks a state.
 
-**Content** real wording of the tools. Made-up numbers carry "Example" in the title bar. Faces are our own team. Never tell the story of one client or product.
+**Content** made-up numbers carry "Example".
 
-**Motion** windows arrive in turn when a tab opens, or as a card scrolls in; with reduced motion the finished picture stands still.
-
-**Small screens** the side menu, second buttons and the small pictures in tables go; the texts wrap.
+**Motion** windows arrive in turn; with reduced motion the finished picture stands still.
 
 **Accessibility** one image with a text alternative that says what the picture shows.
 

@@ -1,0 +1,37 @@
+/* Framer: the editor, its canvas with one frame for each screen, the component with its states, the transition panel. See design-system/components/tool.md. */
+@layer components {
+.framer-frames{display:grid;grid-template-columns:var(--grid-split-2-1);gap:var(--space-16)}
+.framer-frames>div{display:grid;align-content:start;gap:var(--space-16)}
+.framer-frame>p{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-8)!important;padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:color-mix(in srgb,var(--tool-color) 35%,transparent);white-space:nowrap}
+.framer-frame>p svg{margin-left:auto}
+.framer-states{display:flex;flex-direction:column;justify-content:center;gap:var(--space-64);height:100%;padding:0 var(--space-8)}
+.framer-states>div{position:relative;display:grid;place-items:center;padding:var(--space-16) 0;border-radius:var(--radius-badge)}
+.framer-states .scene-btn{padding:var(--space-8) var(--space-16)}
+.framer-states>.tool-select{border-radius:0}
+.framer-states .is-hover{transform:scale(1.15)}
+.framer-state{position:absolute;left:0;bottom:100%;color:var(--tool-color)!important;padding-bottom:var(--space-4)!important}
+.framer-link{position:absolute;left:50%;top:calc(100% + var(--size-2));height:var(--space-64);border-left:var(--size-2) solid var(--tool-color)}
+.framer-link i{position:absolute;left:calc(-1*var(--size-12) - var(--size-1));top:var(--space-12);display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-round);background:var(--tool-color);color:var(--tool-ink)}
+.framer-curve{margin:0 var(--space-16);padding:var(--space-24) 0 var(--space-12);border-radius:var(--radius-badge);background:var(--scene-fill)}
+.framer-curve svg{display:block;width:100%;height:var(--size-96);overflow:visible;fill:none;stroke:var(--tool-color);stroke-width:2}
+.framer-curve path{vector-effect:non-scaling-stroke}
+.framer-curve .is-base{stroke:var(--color-border-hover);stroke-dasharray:4 4;stroke-width:1}
+.framer-slide{flex:1;height:var(--size-4);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--tool-color) var(--v),var(--color-border-hover) 0)}
+.framer-serp>p:first-child{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-8)}
+.framer-serp strong{display:block;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);font-weight:var(--font-weight-regular);color:var(--tool-color)}
+.framer-serp>span{color:var(--scene-soft)}
+.framer-line{padding:var(--space-16)}
+.framer-line svg{display:block;width:100%;height:var(--size-120);overflow:visible;fill:none;stroke:color-mix(in srgb,var(--tool-color) 65%,var(--color-surface-raised));stroke-width:2}
+.framer-line path{vector-effect:non-scaling-stroke}
+.framer-line .is-grid{stroke:var(--scene-line);stroke-width:1}
+.framer-line .is-base{stroke:var(--scene-soft);stroke-dasharray:4 4}
+.framer-rings{display:flex;justify-content:space-between;gap:var(--space-8);padding:var(--space-24) var(--space-16)}
+.framer-rings p{flex:1;text-align:center}
+.framer-rings i{display:grid;place-items:center;width:var(--size-64);height:var(--size-64);margin:0 auto var(--space-8);border-radius:var(--radius-round);background:radial-gradient(closest-side,var(--scene-bg) 86%,transparent 88%),conic-gradient(var(--tool-color) calc(var(--v)*1%),var(--scene-line) 0);font-size:var(--text-heading-6-size)}
+.tool-motion{width:56%;border:0;border-left:var(--border-width-thin) solid var(--scene-line);padding:var(--space-8) 0;background:var(--scene-bg)}
+.tool .tool-motion .tool-head{padding:0 var(--space-16)}
+.tool .tool-motion .scene-tabs{margin:0 var(--space-16) var(--space-16)}
+.framer-card{display:block;padding:var(--space-16)}
+.framer-foot{min-height:var(--size-56)}
+@media (max-width:480px){.framer-states .is-hover{transform:none}.framer-states{padding:0}.framer-states .scene-btn{padding-inline:var(--space-8)}}
+}

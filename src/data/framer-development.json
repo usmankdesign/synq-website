@@ -700,30 +700,9 @@
      "Tested on real phones"
     ],
     "example": {
+     "pic": "screens",
      "ground": "black",
-     "alt": "A Framer canvas with the website we designed for Workwize, selected at desktop size, its phone layout in front of it and the tools below",
-     "wins": [
-      {
-       "plain": true,
-       "fit": true,
-       "body": [
-        {
-         "t": "canvas",
-         "src": "scene-site-desktop",
-         "n": "Desktop",
-         "s": "1200 px",
-         "phone": "Phone",
-         "tools": [
-          "cursor",
-          "layout",
-          "type",
-          "image",
-          "chat"
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The Framer editor with our homepage in three frames beside each other: desktop at 1200, tablet at 810 and phone at 390 pixels, each with its own layout"
     }
    },
    {
@@ -738,54 +717,9 @@
      "Respects reduced motion"
     ],
     "example": {
+     "pic": "motion",
      "ground": "white",
-     "alt": "A button that grows a little when the mouse arrives. Below it the spring behind the movement, with its curve and three sliders",
-     "wins": [
-      {
-       "bar": {
-        "n": "Button, hover",
-        "m": "logo/framer",
-        "r": [
-         "ghost/Replay"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "stage",
-         "text": "Book a call"
-        },
-        {
-         "t": "line",
-         "path": "M0 139C22 139 42 0 82 6S134 50 170 40S240 36 400 38",
-         "tip": [
-          20,
-          4,
-          "0.24 s",
-          "112%"
-         ]
-        },
-        {
-         "t": "range",
-         "label": "Stiffness",
-         "value": "400",
-         "at": 66
-        },
-        {
-         "t": "range",
-         "label": "Damping",
-         "value": "30",
-         "at": 38
-        },
-        {
-         "t": "range",
-         "label": "Mass",
-         "value": "1",
-         "at": 16
-        }
-       ]
-      }
-     ]
+     "alt": "A button component in Framer with a default and a hover state. The panel beside it shows the spring between them: stiffness 400, damping 30, mass 1, and no motion for people who prefer less"
     }
    },
    {
@@ -800,131 +734,9 @@
      "A recorded walkthrough"
     ],
     "example": {
+     "pic": "edit",
      "ground": "black",
-     "alt": "The blog in the CMS of a Framer site. Six posts with their writer and state, and a small window that publishes two changes",
-     "wins": [
-      {
-       "bar": {
-        "n": "Blog",
-        "m": "logo/framer",
-        "s": "48 posts",
-        "r": [
-         "ghost/Filter",
-         "btn/New post"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Title",
-          "Writer",
-          "State"
-         ],
-         "rows": [
-          [
-           [
-            "img/scene-story-1",
-            "b/Plan an offsite"
-           ],
-           [
-            "face/growth",
-            "Marketing"
-           ],
-           "pill/blue/Live"
-          ],
-          [
-           [
-            "img/scene-story-2",
-            "b/Buy or lease?"
-           ],
-           [
-            "face/plan",
-            "Operations"
-           ],
-           "pill/blue/Live"
-          ],
-          [
-           [
-            "img/scene-story-3",
-            "b/Hire abroad"
-           ],
-           [
-            "face/growth",
-            "Marketing"
-           ],
-           "pill/yellow/Changed"
-          ],
-          [
-           [
-            "img/scene-story-4",
-            "b/Easy returns"
-           ],
-           [
-            "face/design",
-            "Design"
-           ],
-           "pill/yellow/Changed"
-          ],
-          [
-           [
-            "icon/image",
-            "b/First week at work"
-           ],
-           [
-            "face/plan",
-            "Operations"
-           ],
-           "pill/gray/Draft"
-          ],
-          [
-           [
-            "icon/image",
-            "b/Devices by country"
-           ],
-           [
-            "face/growth",
-            "Marketing"
-           ],
-           "pill/gray/Draft"
-          ],
-          [
-           [
-            "icon/image",
-            "b/Our new office"
-           ],
-           [
-            "face/design",
-            "Design"
-           ],
-           "pill/gray/Draft"
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Publish 2 changes",
-           "m": [
-            "face/growth"
-           ],
-           "s": "Both are checked on a phone",
-           "r": [
-            "btn/Publish"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The CMS of a Framer site with collections for articles, case studies and glossary. Two articles have changed, and a small window updates synq.design"
     }
    },
    {
@@ -938,45 +750,9 @@
      "Structured data and a sitemap"
     ],
     "example": {
+     "pic": "found",
      "ground": "white",
-     "alt": "A search for the price of onboarding software. An AI answer names a pricing page as its source, and the same page is the first result",
-     "wins": [
-      {
-       "fit": true,
-       "body": [
-        {
-         "t": "field",
-         "label": "",
-         "value": "onboarding software price",
-         "end": "icon/search"
-        },
-        {
-         "t": "msg",
-         "m": "icon/sparkle",
-         "n": "AI answer",
-         "s": "",
-         "text": "For a small team, the first plan is enough. It has no setup fee, and most teams start within a week.",
-         "r": [
-          "ghost/yourcompany.com",
-          "ghost/2 more"
-         ],
-         "panel": true
-        },
-        {
-         "t": "text",
-         "s": "yourcompany.com › pricing",
-         "n": "Pricing for small teams",
-         "p": "Three plans, no setup fee. See what each plan includes and how long it takes to start."
-        },
-        {
-         "t": "text",
-         "s": "yourcompany.com › guides",
-         "n": "What onboarding really costs",
-         "p": "The hours, the tools and the three costs most teams forget."
-        }
-       ]
-      }
-     ]
+     "alt": "The settings of a pricing page in Framer: title, description and the search result they make for synq.design. A note says that AI search can read every word"
     }
    },
    {
@@ -991,66 +767,9 @@
      "Results in plain words"
     ],
     "example": {
+     "pic": "test",
      "ground": "black",
-     "alt": "Example of a headline test. Version B brings 4.1% of visitors to a call, version A 2.6%. The line of B rises over four weeks",
-     "wins": [
-      {
-       "bar": {
-        "n": "Headline test",
-        "m": "icon/gauge",
-        "s": "Example",
-        "r": [
-         "pill/yellow/Running"
-        ]
-       },
-       "body": [
-        {
-         "t": "plans",
-         "items": [
-          {
-           "n": "A  Empower your workflow",
-           "v": "2.6%",
-           "s": "booked a call"
-          },
-          {
-           "n": "B  Close your books in a day",
-           "v": "4.1%",
-           "s": "booked a call",
-           "on": true
-          }
-         ]
-        },
-        {
-         "t": "line",
-         "path": "M0 122C50 118 70 104 110 100S170 84 210 74S300 44 400 22",
-         "base": "M0 124C60 120 100 112 150 110S260 96 400 84",
-         "tip": [
-          75,
-          31,
-          "+58%",
-          "Version B"
-         ],
-         "x": [
-          "Week 1",
-          "Week 2",
-          "Week 3",
-          "Week 4"
-         ]
-        },
-        {
-         "t": "foot",
-         "l": [
-          "face/growth",
-          "face/design",
-          "q/Ends on Friday"
-         ],
-         "r": [
-          "btn/Use version B"
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Example of a headline test in Framer. The line of version B rises over four weeks. It brings 4.1% of visitors to a call, version A 2.6%"
     }
    },
    {
@@ -1064,67 +783,9 @@
      "Only the scripts you use"
     ],
     "example": {
+     "pic": "speed",
      "ground": "white",
-     "alt": "Example of a speed report for a phone: a score of 98, and the three numbers Google looks at, all in the good range",
-     "wins": [
-      {
-       "bar": {
-        "n": "Speed on a phone",
-        "m": "icon/phone",
-        "s": "Example",
-        "r": [
-         "ghost/Run again"
-        ]
-       },
-       "body": [
-        {
-         "t": "ring",
-         "v": 98,
-         "n": "Good",
-         "s": "Slow mobile network, every page"
-        },
-        {
-         "t": "stats",
-         "items": [
-          [
-           "1.4 s",
-           "Main picture shown"
-          ],
-          [
-           "80 ms",
-           "Answer to a tap"
-          ],
-          [
-           "0.01",
-           "Layout that moves"
-          ]
-         ]
-        },
-        {
-         "t": "cols",
-         "vals": [
-          61,
-          64,
-          60,
-          72,
-          78,
-          84,
-          83,
-          90,
-          94,
-          96,
-          98,
-          98
-         ],
-         "limit": null,
-         "x": [
-          "First draft",
-          "Today"
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Example of a speed report for a phone: scores of 98 and 100, and the three numbers Google looks at for seven pages, all in the good range"
     }
    }
   ],

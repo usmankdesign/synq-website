@@ -121,7 +121,7 @@
         {
          "t": "field",
          "label": "Address",
-         "value": "yourapp.com/invoices/‹u|1043›"
+         "value": "synq.design/demo/invoices/‹u|1043›"
         },
         {
          "t": "rows",
@@ -939,102 +939,9 @@
      "You decide what comes first"
     ],
     "example": {
+     "pic": "triage",
      "ground": "white",
-     "alt": "Example of an audit list. Each part of an app has a risk and a decision, and a note explains why payments are rebuilt",
-     "wins": [
-      {
-       "bar": {
-        "n": "Audit",
-        "m": "icon/search",
-        "s": "Example",
-        "r": [
-         "pill/gray/26 parts"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Part",
-          "Risk",
-          "Decision"
-         ],
-         "rows": [
-          [
-           [
-            "icon/calendar",
-            "b/Calendar"
-           ],
-           "Low",
-           "pill/blue/Keep"
-          ],
-          [
-           [
-            "icon/mail",
-            "b/Emails"
-           ],
-           "Low",
-           "pill/blue/Keep"
-          ],
-          [
-           [
-            "icon/search",
-            "b/Search"
-           ],
-           "Medium",
-           "pill/yellow/Repair"
-          ],
-          [
-           [
-            "icon/key",
-            "b/Sign-in"
-           ],
-           "High",
-           "pill/yellow/Repair"
-          ],
-          [
-           [
-            "icon/card",
-            "b/Payments"
-           ],
-           "High",
-           "pill/pink/Rebuild"
-          ],
-          [
-           [
-            "icon/folder",
-            "b/Files"
-           ],
-           "High",
-           "pill/pink/Rebuild"
-          ],
-          [
-           [
-            "icon/sliders",
-            "b/Settings"
-           ],
-           "Low",
-           "pill/blue/Keep"
-          ]
-         ],
-         "on": 4
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
-         "t": "msg",
-         "m": "face/build",
-         "n": "Why rebuild payments?",
-         "s": "",
-         "text": "The browser decides who has paid. That check belongs on the server."
-        }
-       ]
-      }
-     ]
+     "alt": "Example of an audit on GitHub: 26 parts of an app, each with a label. 15 stay, 8 need a repair and 3 are built again"
     }
    },
    {
@@ -1049,82 +956,9 @@
      "Better forms and error texts"
     ],
     "example": {
+     "pic": "design",
      "ground": "black",
-     "alt": "Five save buttons that all look different, and the one that replaces them on every screen",
-     "wins": [
-      {
-       "bar": {
-        "n": "Found in the app",
-        "m": "icon/search",
-        "r": [
-         "pill/orange/5 styles"
-        ]
-       },
-       "dark": true,
-       "body": [
-        {
-         "t": "looks",
-         "items": [
-          [
-           "Save",
-           "1"
-          ],
-          [
-           "SAVE",
-           "2"
-          ],
-          [
-           "Save",
-           "3"
-          ],
-          [
-           "Save it",
-           "4"
-          ],
-          [
-           "save",
-           "5"
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "bar": {
-        "n": "Button",
-        "m": "icon/component",
-        "r": [
-         "pill/blue/1 style"
-        ]
-       },
-       "at": "wide",
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Default",
-          "Focus",
-          "Off"
-         ],
-         "rows": [
-          [
-           "btn/Save changes",
-           "focus/Save changes",
-           "pill/gray/Save changes"
-          ]
-         ]
-        },
-        {
-         "t": "foot",
-         "l": [
-          "ok",
-          "q/Replaced on 31 screens"
-         ],
-         "r": []
-        }
-       ]
-      }
-     ]
+     "alt": "Five different save buttons found in one app, and the one button with its four states that replaces them on all 31 screens"
     }
    },
    {
@@ -1139,74 +973,9 @@
      "Inputs cleaned before they are saved"
     ],
     "example": {
+     "pic": "server",
      "ground": "white",
-     "alt": "A change in code. Before, the browser said who is an admin. Now the server checks who asks and what this person can read",
-     "wins": [
-      {
-       "bar": {
-        "n": "api/invoices.ts",
-        "m": "icon/server",
-        "s": "+4 −3"
-       },
-       "fit": true,
-       "dark": true,
-       "tall": true,
-       "body": [
-        {
-         "t": "code",
-         "lines": [
-          "‹k|export async function› GET(req) {",
-          "  ‹k|const› { id, body } = ‹k|await› read(req)",
-          [
-           "-",
-           "  ‹k|if› (body.isAdmin) {"
-          ],
-          [
-           "-",
-           "    ‹k|return› invoices.find(id)"
-          ],
-          [
-           "-",
-           "  }"
-          ],
-          [
-           "+",
-           "  ‹k|const› user = ‹k|await› getUser(req)"
-          ],
-          [
-           "+",
-           "  ‹k|if› (!user?.canRead(id)) {"
-          ],
-          [
-           "+",
-           "    ‹k|return› forbidden()"
-          ],
-          [
-           "+",
-           "  }"
-          ],
-          "  ‹k|return› invoices.find(id)",
-          "}"
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
-         "t": "msg",
-         "m": "face/build",
-         "n": "Second engineer",
-         "s": "Review",
-         "text": "Right. Anyone can change what the browser says.",
-         "r": [
-          "pill/blue/Solved"
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "A change on GitHub. The line that trusted the browser is gone. Now the server checks who asks and what this person can read, and a second engineer has approved it"
     }
    },
    {
@@ -1220,64 +989,9 @@
      "Tested with a second account"
     ],
     "example": {
+     "pic": "data",
      "ground": "black",
-     "alt": "The access rule of a database table and its log. People open their own invoices, and a request for somebody else’s is refused",
-     "wins": [
-      {
-       "bar": {
-        "n": "invoices",
-        "m": "logo/supabase",
-        "s": "Access rule",
-        "r": [
-         "on"
-        ]
-       },
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Only the owner can read a row",
-           "m": "icon/shield",
-           "s": "Checked by the database itself"
-          }
-         ],
-         "panel": true
-        },
-        {
-         "t": "table",
-         "cols": [
-          "Request",
-          "Who",
-          "Answer"
-         ],
-         "rows": [
-          [
-           "m//invoices/1041",
-           "Owner",
-           "pill/blue/Allowed"
-          ],
-          [
-           "m//invoices/1042",
-           "Owner",
-           "pill/blue/Allowed"
-          ],
-          [
-           "m//invoices/1043",
-           "Stranger",
-           "pill/pink/Refused"
-          ],
-          [
-           "m//invoices/1044",
-           "Owner",
-           "pill/blue/Allowed"
-          ]
-         ],
-         "on": 2
-        }
-       ]
-      }
-     ]
+     "alt": "An access rule in Supabase: owners read their own invoices. Tried with a second account, every request of a stranger is refused"
     }
    },
    {
@@ -1292,57 +1006,9 @@
      "Works with your AI tool"
     ],
     "example": {
+     "pic": "tests",
      "ground": "white",
-     "alt": "Example of a test run. 96 small squares, one for each path a browser walks through, and all have passed",
-     "wins": [
-      {
-       "bar": {
-        "n": "Test run",
-        "m": "icon/terminal",
-        "s": "Example",
-        "r": [
-         "ghost/Run again"
-        ]
-       },
-       "body": [
-        {
-         "t": "big",
-         "v": "96 of 96",
-         "l": "paths passed in 48 seconds"
-        },
-        {
-         "t": "grid",
-         "n": 96
-        },
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "m": "ok",
-           "n": "Sign up with a new account",
-           "r": [
-            "q/3 s"
-           ]
-          },
-          {
-           "m": "ok",
-           "n": "Pay and get the paid plan",
-           "r": [
-            "q/6 s"
-           ]
-          },
-          {
-           "m": "ok",
-           "n": "Nobody sees another team’s files",
-           "r": [
-            "q/5 s"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Example of a test run: 96 paths passed in 48 seconds, among them sign-up, payment and that nobody sees the files of another team"
     }
    },
    {
@@ -1356,96 +1022,9 @@
      "Rules for your AI tool"
     ],
     "example": {
+     "pic": "handover",
      "ground": "black",
-     "alt": "The guide that stays with the code. The open page holds the rules that AI tools read before they change anything",
-     "wins": [
-      {
-       "bar": {
-        "n": "Guide",
-        "m": "icon/book",
-        "s": "In your repository",
-        "r": [
-         "ghost/Edit"
-        ]
-       },
-       "fit": true,
-       "nav": [
-        [
-         "home",
-         "Start"
-        ],
-        [
-         "sparkle",
-         "AI tools"
-        ],
-        [
-         "key",
-         "Access"
-        ],
-        [
-         "launch",
-         "Release"
-        ],
-        [
-         "warning",
-         "Problems"
-        ]
-       ],
-       "on": 1,
-       "body": [
-        {
-         "t": "text",
-         "n": "Before you change anything",
-         "p": "People and AI tools read this page first."
-        },
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Use parts from components/ui",
-           "m": "ok"
-          },
-          {
-           "n": "Read prices on the server",
-           "m": "ok"
-          },
-          {
-           "n": "Give every table a rule",
-           "m": "ok"
-          },
-          {
-           "n": "Run the tests at the end",
-           "m": "ok"
-          },
-          {
-           "n": "Write down what changed",
-           "m": "ok"
-          },
-          {
-           "n": "Ask before adding a tool",
-           "m": "ok"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Claude read AGENTS.md",
-           "m": "logo/claude",
-           "s": "Then it made the change"
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Claude Code in a terminal. It reads the rules in AGENTS.md, makes a small change and runs the tests before it answers"
     }
    }
   ],

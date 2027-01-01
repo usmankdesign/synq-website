@@ -1,0 +1,65 @@
+---
+// The pictures of the Astro page, each a screen an Astro project really has: the build in the terminal, the islands of a page, the finished HTML, the message about a missing field, a preview address, the folder in an editor.
+// Three more stand on the cards of "Why Astro". The site in them is our own. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Code from './Code.astro';
+import '../../../css/components/scene.css';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-code.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const { wide } = Astro.props;
+const bars: [string, string, string][] = [['/', '2 KB', '20%'], ['/pricing', '6 KB', '56%'], ['/projects', '4 KB', '38%'], ['/insights', '0 KB', '0%'], ['/contact', '5 KB', '46%']];
+---
+<div class:list={['scene', `scene--${ground}`, wide && 'scene--wide']} role="img" aria-label={alt}>
+{pic === 'weight' && <div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="ui/terminal" /></i><strong>Terminal</strong><span class="scene-quiet">Example</span></div>
+<Code lines={['‹d|$› astro build', '', '‹k|[build]› Collecting pages', '‹k|[build]› 62 pages built in ‹s|2.8 s›', '‹k|[budget]› Script on each page, limit ‹s|10 KB›']} />
+<div class="code-bars is-mono tool-line">{bars.map(([n, v, w], i) => <p class:list={[i < 1 && 'is-on']}><code>{n}</code><i class="is-limit" style="--l:88%"><u style={`--w:${w}`}><Icon name="platform/astro" /></u><strong>{v}</strong></i></p>)}</div>
+<Code lines={['‹s|✓› Every page is under the limit', '‹s|✓› Live on synq.design']} /></div>}
+
+{pic === 'islands' && <><div class="scene-win is-fit tool tool--astro is-cut">
+<div class="tool-top"><i class="tool-key is-extra"><Icon name="ui/back" /></i><span class="code-address"><Icon name="ui/lock" />synq.design/pricing</span></div>
+<div class="tool-panel"><div class="code-parts">
+<div class="code-part"><span class="scene-pill is-gray">HTML</span><p class="code-title">Clear prices for every project.</p></div>
+<div class="code-part is-live"><span class="scene-pill">client:visible</span><p class="code-row"><span>How many pages?</span><strong>12 pages</strong></p><i class="code-range" style="--v:48%"></i><p class="code-row"><span>Your website</span><strong>from $4,500</strong></p></div>
+<div class="code-part"><span class="scene-pill is-gray">HTML</span><p class="code-row"><strong>What is included?</strong><Icon name="ui/plus" /></p></div>
+<div class="code-part"><span class="scene-pill is-gray">HTML</span><p class="code-row"><strong>Who owns the code?</strong><Icon name="ui/plus" /></p></div>
+</div></div></div>
+<p class="code-toolbar"><i class="tool-key"><Icon name="ui/click" /></i><i class="tool-key is-on"><Icon name="platform/astro" /></i><i class="tool-key"><Icon name="ui/gauge" /></i><i class="tool-key"><Icon name="ui/sliders" /></i></p></>}
+
+{pic === 'read' && <><div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><span class="code-tab is-on"><Icon name="ui/code" />pricing/index.html</span><span class="code-tab is-extra">What a crawler gets</span></div>
+<Code numbers lines={['<‹k|main›>', '  <‹k|h1›>Clear prices for every project.</‹k|h1›>', '  <‹k|h2›>What does a landing page cost?</‹k|h2›>', '*|  <‹k|p›>A landing page is ‹s|$1,500› and takes', '*|     ‹s|five to seven days›.</‹k|p›>', '</‹k|main›>', '<‹k|script› type=‹s|"application/ld+json"›>', '  { ‹t|"@type"›: ‹s|"Service"›,', '    ‹t|"provider"›: ‹s|"Synq"› }', '</‹k|script›>']} /></div>
+<div class="scene-win is-right tool"><div class="code-gap"><p class="scene-quiet">What does a landing page from Synq cost?</p><p>$1,500, and it takes five to seven days.</p><p class="tool-item"><Icon name="ui/link" />synq.design/pricing</p></div></div></>}
+
+{pic === 'content' && <><div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><span class="code-tab"><Icon name="ui/file" />launch.md</span><span class="code-tab is-on is-mono"><Icon name="platform/astro" />content.config.ts</span></div>
+<Code numbers lines={['‹k|const› insights = ‹t|defineCollection›({', '  schema: z.object({', '!|    title: z.string().max(‹s|65›),', '    summary: z.string().max(‹s|160›),', '    writer: reference(‹s|"team"›),', '    date: z.date(),', '  }),', '})', '', '‹k|export const› collections = { insights }']} /></div>
+<div class="scene-win is-right tool tool--astro code-error"><p class="tool-head"><i class="tool-dot is-orange"></i><strong>An article needs a title</strong></p><Code lines={['insights → launch.md', '‹d|title:› Required']} /><p class="tool-head tool-line scene-quiet">Nothing was published</p></div></>}
+
+{pic === 'preview' && <><div class="scene-win is-fit tool tool--astro is-cut">
+<div class="tool-top"><i class="tool-key is-extra"><Icon name="ui/back" /></i><span class="code-address"><Icon name="ui/lock" />preview.synq.design</span><span class="scene-pill is-yellow">Preview</span></div>
+<div class="tool-panel code-page"><img class="tool-shot" src="img/tool-site-pricing.webp" alt="" loading="lazy" width="1200" height="1100"><span class="tool-pin code-pin"><Bit v="face/plan" /></span></div></div>
+<div class="scene-win is-right tool"><div class="scene-row"><Bit v="face/plan" /><p><strong>“Clear now. Put it live.”</strong><span>4 checks passed</span></p><span class="scene-end"><Bit v="btn/Publish" /></span></div></div></>}
+
+{pic === 'own' && <><div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><span class="code-tab is-on is-mono"><Icon name="platform/astro" />astro.config.mjs</span><span class="code-tab is-extra"><Icon name="ui/file" />README.md</span></div>
+<div class="tool-main"><div class="tool-side">{([['folder-open', 'src', 0], ['folder', 'components', 1], ['folder', 'content', 1], ['folder', 'pages', 1], ['folder', 'styles', 1], ['folder', 'public', 0], ['code', 'astro.config', 0, 1], ['book', 'README.md', 0], ['file', 'package.json', 0]] as const).map(([i, n, sub, on]) => <p class:list={['tool-item', sub && 'is-sub', on && 'is-on']}><Icon name={`ui/${i}`} />{n}</p>)}</div>
+<div class="tool-panel"><Code lines={['‹k|export default› {', '  site: ‹s|"https://synq.design"›,', '  output: ‹s|"static"›,', '  integrations: [', '    ‹t|react›(),', '    ‹t|sitemap›(),', '  ],', '}']} /></div></div></div>
+<div class="scene-win is-right tool"><div class="scene-row"><p><strong>Runs on any host</strong><span>In your own accounts</span></p><span class="scene-end">{(['github', 'cloudflare', 'vercel', 'netlify'] as const).map(n => <i class="scene-icon"><Icon name={`platform/${n}`} /></i>)}</span></div></div></>}
+
+{pic === 'why-light' && <div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="ui/gauge" /></i><strong>Script on the page</strong><span class="scene-quiet">Example</span></div>
+<div class="code-bars"><p class="is-on is-mono"><span>Astro</span><i><u style="--w:8%"><Icon name="platform/astro" /></u><strong>0 KB</strong></i></p><p><span>As an app</span><i><u style="--w:72%"><Icon name="platform/react" /></u><strong>310 KB</strong></i></p></div>
+<Code lines={['‹d|---›', '‹d|// Runs once, while the page is built›', '‹k|const› posts = ‹k|await› getCollection(‹s|"insights"›)', '‹d|---›']} /></div>}
+
+{pic === 'why-edit' && <div class="scene-win is-fit tool tool--astro is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/sanity" /></i><strong>Article</strong><span class="scene-end"><Bit v="btn/Publish" /></span></div>
+<div class="tool-props"><p class="tool-prop is-tall"><span>Title</span><span class="tool-field is-on">What a website costs a startup<i class="scene-caret"></i></span></p><p class="tool-prop is-tall"><span>Address</span><span class="tool-field"><code>/insights/website-cost</code></span></p><p class="tool-prop is-tall"><span>Writer</span><span class="tool-field"><Bit v="face/growth" />Marketing</span></p></div></div>}
+
+{pic === 'why-address' && <div class="scene-win is-dark is-fit tool tool--astro is-cut">
+<div class="tool-top"><span class="code-tab is-on"><Icon name="ui/link" />_redirects</span><span class="scene-end code-gap"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>48 checked</span></span></div>
+<Code numbers lines={['/about-us      ‹s|/about›      301', '/blog/*        ‹s|/insights›   301', '/work/website  ‹s|/projects›   301', '', '‹d|# 45 addresses stay as they are›']} /></div>}
+</div>

@@ -1,54 +1,32 @@
 ---
-// Scene: the pictures of the development pages. The screen of a tool people know from their work, on black or on white: one window, and at most two smaller ones in front of it.
-// A picture is data: a ground, a description and its windows. A window has a title bar, an optional side menu and blocks: rows, a table, labels and values, a form, a chart, code, a message.
+// Scene: the small pictures of <SelfCheck>, one window on black or on white, written as data. The pictures of "What you get" have their own components in visuals/ (see tool.md) and share the windows, rows and pills of scene.css.
+// A picture is data: a ground, a description and its windows. A window has a title bar and blocks: rows, labels and values, a field, a chart, buttons, a message.
 // For a screen reader it is one picture: `alt`. --i is a window's turn when its tab opens or its card scrolls in. See design-system/components/scene.md.
 import Icon from './Icon.astro';
 import Bit from './SceneBit.astro';
 import '../../css/components/scene.css';
 type Bits = string | string[];
 interface Block { t: string; [k: string]: any }
-export interface Win { bar?: { m?: string; n: string; s?: string; r?: string[] }; nav?: [string, string, string?][]; on?: number; dark?: boolean; at?: 'right' | 'left' | 'wide'; fit?: boolean; tall?: boolean; plain?: boolean; body: Block[] }
+export interface Win { bar?: { m?: string; n: string; s?: string; r?: string[] }; dark?: boolean; fit?: boolean; body: Block[] }
 export interface SceneData { ground: 'black' | 'white'; alt: string; wins: Win[] }
 interface Props { example: any; wide?: boolean }
 const x: SceneData = Astro.props.example;
 const { wide } = Astro.props;
 const arr = (b: Bits | undefined) => b === undefined ? [] : Array.isArray(b) ? b : [b];
 type IconName = Parameters<typeof Icon>[0]['name'];
-// Code is written as text. ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word, ‹u|Name› a field of the CMS.
+// Values are written as text. ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word, ‹u|Name› the marked part.
 const code = (line: string) => line.split(/(‹\w\|[^›]*›)/).filter(Boolean).map(p => { const m = p.match(/^‹(\w)\|([^›]*)›$/); return m ? [m[1]!, m[2]!] : ['', p]; });
 ---
 <div class:list={['scene', `scene--${x.ground}`, wide && 'scene--wide']} role="img" aria-label={x.alt}>
-{x.wins.map((w, n) => <div class:list={['scene-win', w.dark && 'is-dark', w.at && `is-${w.at}`, w.fit && 'is-fit', w.tall && 'is-tall', w.plain && 'is-plain']} style={`--i:${n * 3}`}>
+{x.wins.map((w, n) => <div class:list={['scene-win', w.dark && 'is-dark', w.fit && 'is-fit']} style={`--i:${n * 3}`}>
 {w.bar && <div class="scene-bar">{w.bar.m && <Bit v={w.bar.m} />}<strong>{w.bar.n}</strong>{w.bar.s && <span class="scene-quiet">{w.bar.s}</span>}{w.bar.r && <span class="scene-end">{w.bar.r.map(v => <Bit v={v} />)}</span>}</div>}
-<div class:list={['scene-main', w.nav && 'has-nav']}>
-{w.nav && <ul class="scene-nav">{w.nav.map(([icon, name, count], i) => <li class:list={[i === (w.on ?? 0) && 'is-on']}><Icon name={`ui/${icon}` as IconName} />{name}{count && <span>{count}</span>}</li>)}</ul>}
-<div class="scene-body">{w.body.map(b => <div class:list={[`scene-${b.t}`, b.panel && 'is-panel', b.mark && 'is-mark']}>{b.tag && <span class:list={['scene-pill scene-tag', b.mark ? 'is-yellow' : 'is-gray']}>{b.tag}</span>}
+<div class="scene-main">
+<div class="scene-body">{w.body.map(b => <div class={`scene-${b.t}`}>
 {b.t === 'rows' && b.rows.map((r: { m?: Bits; n: string; s?: string; r?: Bits; on?: boolean }) => <div class:list={['scene-row', r.on && 'is-on']}>{arr(r.m).map(v => <Bit v={v} />)}<p><strong>{r.n}</strong>{r.s && <span>{r.s}</span>}</p><span class="scene-end">{arr(r.r).map(v => <Bit v={v} />)}</span></div>)}
-{b.t === 'table' && <table><tbody><tr class="scene-th">{b.cols.map((c: string) => <td>{c}</td>)}</tr>{b.rows.map((r: Bits[], i: number) => <tr class:list={[i === b.on && 'is-on']}>{r.map(c => <td><span>{arr(c).map(v => <Bit v={v} />)}</span></td>)}</tr>)}</tbody></table>}
 {b.t === 'kv' && b.items.map(([k, v]: [string, Bits]) => <p><span>{k}</span><span>{arr(v).map(i => <Bit v={i} />)}</span></p>)}
-{b.t === 'tabs' && b.items.map((t: string, i: number) => <span class:list={[i === b.on && 'is-on']}>{t}</span>)}
-{b.t === 'field' && <>{b.label && <p>{b.label}{b.hint && <span>{b.hint}</span>}</p>}<div class:list={['scene-input', b.focus && 'is-focus', b.error && 'is-error', b.tall && 'is-tall']}>{code(b.value).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{b.focus && <i class="scene-caret"></i>}{b.end && <span class="scene-end"><Bit v={b.end} /></span>}</div>{b.error && <p class="scene-wrong"><Icon name="ui/warning" />{b.error}</p>}</>}
-{b.t === 'line' && <><div><svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path class="is-grid" d="M0 20H400M0 60H400M0 100H400M0 139H400" />{b.base && <path class="is-base" d={b.base} />}<path d={b.path} /></svg>{b.tip && <p class="scene-tip" style={`left:${b.tip[0]}%;top:${b.tip[1]}%`}><strong>{b.tip[2]}</strong><span>{b.tip[3]}</span></p>}</div>{b.x && <p class="scene-axis">{b.x.map((v: string) => <span>{v}</span>)}</p>}</>}
-{b.t === 'bars' && b.rows.map(([name, value, width, tone]: string[]) => <div><p><span>{name}</span><strong>{value}</strong></p><i><u class={`is-${tone ?? 'ink'}`} style={`width:${width}`}></u></i></div>)}
-{b.t === 'split' && <>{b.n && <p><span>{b.n}</span><strong>{b.v}</strong></p>}<div style={b.w && `width:${b.w}`}>{b.parts.map(([w, tone]: string[]) => <i class={`is-${tone}`} style={`flex:${w}`}></i>)}</div>{b.keys.length > 0 && <p>{b.keys.map(([tone, name, v]: string[]) => <span><i class={`scene-sw is-${tone}`}></i>{name}{v && <strong>{v}</strong>}</span>)}</p>}</>}
-{b.t === 'ticks' && <><p><span>{b.label}</span><strong>{b.value}</strong></p><i style={`--v:${b.at}%`}></i></>}
-{b.t === 'code' && <ol>{b.lines.map((l: Bits) => { const [sign, text] = Array.isArray(l) ? l : ['', l]; return <li class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old', sign === '!' && 'is-wrong']}>{code(text!).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{!text && ' '}</li>; })}</ol>}
-{b.t === 'big' && <><p><strong>{b.v}</strong>{arr(b.d).map(v => <Bit v={v} />)}</p><span>{b.l}</span></>}
-{b.t === 'ring' && <><p style={`--v:${b.v}`}><strong>{b.v}</strong></p><div><strong>{b.n}</strong><span>{b.s}</span></div></>}
+{b.t === 'field' && <><p>{b.label}</p><div class="scene-input">{code(b.value).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}</div></>}
+{b.t === 'line' && <><div><svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path class="is-grid" d="M0 20H400M0 60H400M0 100H400M0 139H400" /><path d={b.path} /></svg>{b.tip && <p class="scene-tip" style={`left:${b.tip[0]}%;top:${b.tip[1]}%`}><strong>{b.tip[2]}</strong><span>{b.tip[3]}</span></p>}</div>{b.x && <p class="scene-axis">{b.x.map((v: string) => <span>{v}</span>)}</p>}</>}
 {b.t === 'msg' && <><Bit v={b.m} /><div><p><strong>{b.n}</strong><span>{b.s}</span></p><p>{b.text}</p>{b.r && <span>{arr(b.r).map(v => <Bit v={v} />)}</span>}</div></>}
-{b.t === 'text' && <>{b.s && <span>{b.s}</span>}{b.old && <del>{b.old}</del>}<p>{b.n}</p>{b.p && <p>{b.p}</p>}</>}
-{b.t === 'foot' && <><span>{arr(b.l).map(v => <Bit v={v} />)}</span><span class="scene-end">{arr(b.r).map(v => <Bit v={v} />)}</span></>}
-{b.t === 'tiles' && b.items.map(([m, n, s]: string[]) => <div><Bit v={m!} /><p><strong>{n}</strong>{s && <span>{s}</span>}</p></div>)}
 {b.t === 'looks' && b.items.map(([n, look]: string[]) => <span data-look={look}>{n}</span>)}
-{b.t === 'plans' && b.items.map((c: { n: string; v: string; s: string; on?: boolean }) => <div class:list={[c.on && 'is-on']}><span>{c.n}</span><strong>{c.v}</strong><span>{c.s}</span></div>)}
-{b.t === 'stats' && b.items.map(([v, l]: string[]) => <p><strong>{v}</strong><span>{l}</span></p>)}
-{b.t === 'range' && <><p><span>{b.label}</span><strong>{b.value}</strong></p><i style={`--v:${b.at}%`}></i></>}
-{b.t === 'stage' && <><span>{b.text}</span><span>{b.text}</span><span class="scene-btn">{b.text}<Icon name="ui/cursor" /></span></>}
-{b.t === 'flow' && b.steps.map((f: { m: string; n: string; s: string; r: string }) => <div><Bit v={f.m} /><p><strong>{f.n}</strong><span>{f.s}</span></p><code>{f.r}</code></div>)}
-{b.t === 'cols' && <><div style={b.limit && `--limit:${b.limit}%`} class:list={[b.limit && 'has-limit']}>{b.vals.map((v: number, i: number) => <i class:list={[i === b.vals.length - 1 && 'is-on']} style={`height:${v}%`}></i>)}</div><p class="scene-axis">{b.x.map((v: string) => <span>{v}</span>)}</p></>}
-{b.t === 'grid' && Array.from({ length: b.n }, () => <i></i>)}
-{b.t === 'bubble' && <p>{b.text}</p>}
-{b.t === 'board' && b.cols.map((c: { n: string; c: string; cards: { n: string; s: string; r: string[] }[] }) => <div><p><strong>{c.n}</strong><span>{c.c}</span></p>{c.cards.map(k => <div><strong>{k.n}</strong><span>{k.s}</span><p>{k.r.map(v => <Bit v={v} />)}</p></div>)}</div>)}
-{b.t === 'canvas' && <><div class="scene-frame"><p><span>{b.n}</span><span>{b.s}</span></p><img src={`img/${b.src}.webp`} alt="" loading="lazy" width="1206" height="728"></div><div class="scene-frame"><p><span>{b.phone}</span></p><img src={`img/${b.src}.webp`} alt="" loading="lazy" width="1206" height="728"></div><p class="scene-tools">{b.tools.map((v: string, i: number) => <i class:list={['scene-icon', !i && 'is-on']}><Icon name={`ui/${v}` as IconName} /></i>)}<span class="scene-btn">Publish</span></p></>}
 </div>)}</div></div></div>)}
 </div>

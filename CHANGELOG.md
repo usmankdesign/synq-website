@@ -10,7 +10,8 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - The headings of "Our process" and "How it works" stand in one line (Usman): `<SectionHead line>`.
 - "New" in the services menu moves from Website migrations to AI MVP cleanup; "Custom development" is called "Next.js development".
 - A link such as `/migrations#from-framer` opens that platform in the route planner. `<AstroFlame>` holds the gradient of the Astro logo. New Lovable mark.
-- `<Scene>`: the pictures of these pages, screens of real tools on plain black and white in turn, most of them cropped at the bottom like a screenshot, with small portraits of our team (`img/face-*.webp`). 22 new Phosphor icons in `src/icons/ui/`.
+- The pictures of these pages show each platform in the look of its own tools (Usman): `<FramerVisual>`, `<WebflowVisual>`, `<AstroVisual>`, `<NextPageVisual>` and `<RescueVisual>`, on `tool.css` with one sheet each, `<Code>` for lines of code, on plain black and white in turn. The site in them is synq.design. New primitives `--color-platform-astro`, `-framer`, `-supabase` and `-webflow` (the color of each logo, only inside these pictures); the inner values of a picture are now tokens (`--scene-*`, `--tool-color`, `--tool-ink`). `<Scene>` stays for the small pictures of the self check. Portraits of our team (`img/face-*.webp`), shots of our own pages (`img/tool-*.webp`) and 22 new Phosphor icons in `src/icons/ui/`.
+- The layers of the audit board filter the cards (Usman): only the parts of the chosen layer stay, and the picked card always belongs to it.
 - The comparison table and the "How we choose" table have 20px above and below the text of every cell (Usman: more air).
 - The eyebrow above the title of a platform page carries the platform's logo in its own colors (Usman).
 - The cards section of a service page can carry a text link (`cards.link`).

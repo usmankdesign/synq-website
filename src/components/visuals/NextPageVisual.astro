@@ -1,0 +1,62 @@
+---
+// The pictures of the Next.js page, each a screen a Next.js project really has: a page in the editor, a preview with its comment toolbar, a part with its code, the log after an edit, the trace of a form and a finished deployment.
+// Three more stand on the cards of "Why Next.js". The site in them is our own. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Code from './Code.astro';
+import '../../../css/components/scene.css';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-code.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const { wide } = Astro.props;
+const log = [['10:42:07', 'POST', '/api/renew', '200', 'new price'], ['10:42:07', 'GET', '/pricing', '200', 'made again'], ['10:42:08', 'GET', '/services', '200', 'made again'], ['10:42:09', 'GET', '/projects', '200', 'cached'], ['10:42:11', 'GET', '/', '200', 'cached'], ['10:42:12', 'GET', '/insights', '200', 'cached'], ['10:42:15', 'GET', '/pricing', '200', 'cached'], ['10:42:16', 'GET', '/glossary', '200', 'cached']];
+---
+<div class:list={['scene', `scene--${ground}`, wide && 'scene--wide']} role="img" aria-label={alt}>
+{pic === 'found' && <><div class="scene-win is-dark is-fit tool is-cut">
+<div class="tool-top"><span class="code-tab is-on"><Icon name="platform/react" />page.tsx</span><span class="code-tab is-extra"><Icon name="ui/code" />layout.tsx</span></div>
+<div class="tool-main"><div class="tool-side is-narrow">{([['folder-open', 'app', 0], ['folder-open', 'pricing', 1], ['code', 'page.tsx', 2, 1], ['folder', 'projects', 1], ['folder', 'insights', 1], ['code', 'layout.tsx', 1], ['code', 'sitemap.ts', 1], ['folder', 'ui', 0]] as const).map(([i, n, sub, on]) => <p class:list={['tool-item', sub === 1 && 'is-sub', sub === 2 && 'is-deep', on && 'is-on']}><Icon name={`ui/${i}`} />{n}</p>)}</div>
+<div class="tool-panel"><Code lines={['‹k|export const› metadata = {', '  title: ‹s|"Pricing | Synq"›,', '  description: ‹s|"Every Synq›', '    ‹s|price on one page."›,', '}', '', '‹k|export default async›', '‹k|function› Page() {', '  ‹k|const› plans =', '    ‹k|await› getPlans()', '  ‹k|return› <‹t|Plans› {...plans} />', '}']} /></div></div></div>
+<div class="scene-win is-right tool"><div class="code-gap code-serp"><p><img class="scene-face" src="img/tool-favicon.webp" alt="" loading="lazy" width="48" height="48">synq.design › pricing</p><p class="code-title">Pricing | Synq</p><p class="scene-quiet">Every Synq price on one page.</p></div></div></>}
+
+{pic === 'clear' && <><div class="scene-win is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key is-extra"><Icon name="ui/back" /></i><span class="code-address"><Icon name="ui/lock" />synq-git-new-headline.vercel.app</span></div>
+<div class="tool-panel"><div class="code-hero"><p class="code-old">Design that turns attention into revenue.</p><div class="tool-select"><p class="code-title">Design, build and growth, all in sync.</p></div><p class="scene-quiet">One senior team, from first idea to launch and beyond.</p><div class="code-pair"><Bit v="btn/Book a call" /><Bit v="ghost/See the work" /></div>
+<div class="code-note">{[['plan', 'Founder', '10:12', 'This says what we do in one line.'], ['growth', 'Marketing', '10:15', 'Then let’s use it on the pricing page too.']].map(([f, n, s, t]) => <div class="scene-msg"><Bit v={`face/${f}`} /><div><p><strong>{n}</strong><span>{s}</span></p><p>{t}</p></div></div>)}</div></div></div></div>
+<p class="code-toolbar"><i class="tool-key is-on"><Icon name="ui/chat" /></i><i class="tool-key"><Icon name="ui/edit" /></i><Bit v="face/design" /><Bit v="face/plan" /><i class="tool-key"><Icon name="ui/eye" /></i><i class="tool-key"><Icon name="ui/export" /></i></p></>}
+
+{pic === 'look' && <div class="scene-win is-dark is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="ui/component" /></i><strong>Button</strong><span class="scene-quiet is-extra">ui/button.tsx</span><span class="scene-end"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>In sync with design</span></span></div>
+<div class="code-stage"><Bit v="btn/Book a call" /><Bit v="ghost/See the work" /><Bit v="accent/Upgrade" /></div>
+<div class="tool-line"><p class="scene-tabs code-tabs"><span>Preview</span><span class="is-on">Code</span></p><Code lines={['‹k|import› { ‹t|Button› } ‹k|from› ‹s|"@synq/ui"›', '', '<‹t|Button›>Book a call</‹t|Button›>', '<‹t|Button› look=‹s|"quiet"›>See the work</‹t|Button›>', '<‹t|Button› look=‹s|"accent"›>Upgrade</‹t|Button›>']} /></div>
+<div class="tool-line">{[['globe', 'Website', '18 pages'], ['layout', 'Product', '64 screens']].map(([i, n, v]) => <div class="scene-row"><i class="scene-icon"><Icon name={`ui/${i}` as 'ui/globe'} /></i><p><strong>{n}</strong></p><span class="scene-end scene-quiet">{v}</span></div>)}</div></div>}
+
+{pic === 'edit' && <><div class="scene-win is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/nextjs" /></i><strong>Logs</strong><span class="scene-quiet">synq.design</span><span class="scene-end"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>Live</span></span></div>
+<div class="scene-table code-log"><table><tbody>{log.map(([t, m, p, s, n], i) => <tr class:list={[i < 3 && 'is-on']}><td class="scene-quiet is-extra"><code>{t}</code></td><td><code>{m}</code></td><td><code>{p}</code></td><td class="is-extra"><code>{s}</code></td><td><span class="scene-quiet">{i < 3 && <i class="tool-dot is-yellow"></i>}{n}</span></td></tr>)}</tbody></table></div></div>
+<div class="scene-win is-dark is-right tool"><div class="tool-head code-cms is-mono"><Icon name="platform/sanity" /><strong>Landing page</strong><span class="scene-end"><Bit v="btn/Publish" /></span></div><div class="tool-props tool-line"><p class="tool-prop">Price<span class="tool-field is-on">$1,500<i class="scene-caret"></i></span></p></div></div></>}
+
+{pic === 'leads' && <div class="scene-win is-dark is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key is-mono"><Icon name="platform/nextjs" /></i><strong>POST /contact</strong><span class="scene-end"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>200</span><span class="scene-quiet is-extra">412 ms</span></span></div>
+<div class="code-facts"><p><span>Lead</span><strong>A team of 40</strong></p><p><span>Came from</span><strong>/pricing, Google</strong></p></div>
+<div class="tool-line code-trace">{[['form', 'sendRequest', '0%', '76%', '412 ms', ''], ['shield', 'Check input', '0%', '4%', '18 ms', 'is-yellow'], ['hubspot', 'New contact', '4%', '33%', '176 ms', 'is-orange'], ['slack', 'Post in #leads', '37%', '19%', '102 ms', 'is-pink'], ['mail', 'Reply by email', '56%', '20%', '114 ms', 'is-blue']].map(([i, n, a, w, t, tone]) => <p><span class="code-name"><Icon name={(i === 'hubspot' || i === 'slack' ? `platform/${i}` : `ui/${i}`) as 'ui/form'} />{n}</span><i><u class={tone} style={`--a:${a};--w:${w}`}>{i === 'form' && <em>{t}</em>}</u>{i !== 'form' && <b style={`--a:${a};--w:${w}`}>{t}</b>}</i></p>)}</div>
+<Code lines={['‹s|"use server"›', '‹k|export async function› sendRequest(form) {', '  ‹k|const› lead = check(form)', '  ‹k|await› addContact(lead)', '}']} /></div>}
+
+{pic === 'quality' && <div class="scene-win is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/vercel" /></i><strong>Deployment</strong><span class="scene-quiet">Example</span><span class="scene-end"><Bit v="ghost/Visit" /></span></div>
+<div class="code-facts"><p><span>Status</span><span class="code-state"><i class="tool-dot is-blue"></i>Ready, live now</span></p><p><span>Address</span><strong>synq.design</strong></p><p><span>Change</span><code>main 4f2c81a</code></p><p><span>Built in</span><strong>48 s</strong></p></div>
+<div class="scene-rows tool-line">{[['Tests, 214 of 214', '1 m 12 s'], ['Accessibility, WCAG 2.2 AA', '27 s'], ['Page weight under the limit', '9 s'], ['Read by a second engineer', '2 notes solved']].map(([n, t]) => <div class="scene-row"><Bit v="ok" /><p><strong>{n}</strong></p><span class="scene-end scene-quiet">{t}</span></div>)}</div>
+<div class="tool-line code-score"><p class="code-ring" style="--v:98">98</p><div><strong>Speed on a phone</strong><span>Great. Was 71 before this release.</span></div></div></div>}
+
+{pic === 'why-base' && <div class="scene-win is-dark is-fit tool is-cut">
+<div class="tool-top"><span class="code-tab is-on is-mono"><Icon name="platform/github" />synq</span></div>
+<div>{([['folder-open', 'apps', '', 0], ['globe', 'website', 'synq.design', 1], ['layout', 'product', 'app.synq.design', 1], ['folder-open', 'packages', '', 0], ['component', 'ui', 'used by both', 1], ['key', 'sign-in', 'used by both', 1]] as const).map(([i, n, t, sub]) => <p class:list={['tool-item', sub && 'is-sub', i === 'component' && 'is-on']}><Icon name={`ui/${i}`} />{n}<span class="scene-end code-aside">{t}</span></p>)}</div></div>}
+
+{pic === 'why-fresh' && <div class="scene-win is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="platform/nextjs" /></i><strong>After one edit</strong></div>
+<div class="scene-table code-log"><table><tbody>{log.slice(1, 6).filter((_, i) => i !== 1).map(([, m, p, s, n], i) => <tr class:list={[!i && 'is-on']}><td><code>{m}</code></td><td><code>{p}</code></td><td class="is-extra"><code>{s}</code></td><td><span class="scene-quiet">{!i && <i class="tool-dot is-yellow"></i>}{n}</span></td></tr>)}</tbody></table></div></div>}
+
+{pic === 'why-code' && <div class="scene-win is-dark is-fit tool is-cut">
+<div class="tool-top"><i class="tool-key"><Icon name="ui/terminal" /></i><strong>Terminal</strong></div>
+<Code lines={['‹d|$› git push', '', '‹s|✓› Compiled in ‹s|3.1 s›', '‹s|✓› Tests passed, 214 of 214', '‹s|✓› Preview approved', '‹k|→› Live on synq.design']} /></div>}
+</div>

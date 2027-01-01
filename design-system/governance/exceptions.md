@@ -10,6 +10,8 @@ Places where the approved design does not follow the system's own rules perfectl
 | "Learn more" links before the questions | Usman, 2027-01-01 | All service pages |
 | A light outline around a white scene, although pictures have none | The picture is a white area in a white panel; the outline is its edge. Light blue, orange and pink mark states inside the scenes | Development pages |
 | Platform logos in their own colors in the comparison table, the chooser, the scenes and the route cards | Same rule as `/migrations` | Development pages |
+| The colors of Framer, Webflow, Astro and Supabase (`--color-platform-*`) inside the pictures | Usman, 2027-01-01: each platform in its own visual style. Only what is selected, in that platform's picture, never outside | Development pages |
+| Pictures that show synq.design | Usman, 2027-01-01: example addresses are ours | Development pages |
 | Title to text in the cards behind the first one of the self check is a pixel under 24 | They are drawn a little smaller, as the edges of a stack; the same card in front measures 24 | AI MVP cleanup |
 | The parts inside two scenes are not compared with each other | Pictures with different content; the cards and panels around them still are (`tools/consistency.py`) | Development pages |
 | Headings of "Our process" and "How it works" in one line, the others in two | Usman, 2027-01-01 | Service pages, `/migrations` |

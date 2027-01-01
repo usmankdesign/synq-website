@@ -3,7 +3,7 @@ What a code audit hands over, on one screen: twelve parts of an example product 
 
 **Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
 
-**Behaviour** radio buttons and CSS `:has()`, no script. A layer lights up its parts, the others step back; nothing moves.
+**Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
 **Look** dark cards on black, the picked card and its details white. No other color.
 

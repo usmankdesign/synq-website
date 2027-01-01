@@ -1,7 +1,7 @@
 # Scene cards
 White cards with a picture, a name and a sentence. Used for "Why Astro" and "Why Next.js".
 
-**Markup** `<SceneCards items={[{ name, text, picture }]} />`; `picture` is the data of a `<Scene>`.
+**Markup** `<SceneCards items={[{ name, text, picture }]} visual={AstroVisual} />`; `visual` is the page's own pictures (see Tool), `picture` is `{ pic, ground, alt }`.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. On a Mist section. The picture is inset by `--card-media-inset`.
 

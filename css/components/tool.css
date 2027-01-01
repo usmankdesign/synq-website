@@ -1,0 +1,52 @@
+/* Tool: the window of a real tool in the pictures of a platform page, on top of the base in scene.css. The layout is the one the platform has itself (its bars, panels, canvas and fields); text, space and corners are ours.
+   --tool-color is the color of the platform's own logo: what is selected, and the one button that publishes. Nothing else takes it. */
+@layer components {
+.tool{--tool-color:var(--scene-ink);--tool-ink:var(--scene-bg)}
+.tool--framer{--tool-color:var(--color-platform-framer);--tool-ink:var(--color-text-inverse)}
+.tool--webflow{--tool-color:var(--color-platform-webflow);--tool-ink:var(--color-text-inverse)}
+.tool--astro{--tool-color:var(--color-platform-astro);--tool-ink:var(--color-text-primary)}
+.tool--supabase{--tool-color:var(--color-platform-supabase);--tool-ink:var(--color-text-primary)}
+/* What stands on the canvas stays under the small window in front */
+.tool{isolation:isolate}
+/* A window wider than its picture: it runs out at the right too */
+.tool.is-cut{align-self:stretch;max-width:none;width:auto;margin-left:0;margin-right:calc(-1*var(--scene-pad));border-top-right-radius:0}
+.tool-top{display:flex;align-items:center;gap:var(--space-4);flex:none;min-height:var(--size-48);box-sizing:border-box;padding:0 var(--space-8);border-bottom:var(--border-width-thin) solid var(--scene-line);white-space:nowrap}
+.tool-top>strong{padding:0 var(--space-8)}
+.tool-key{display:grid;place-items:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge)}
+.tool-key.is-on{background:var(--scene-fill)}
+.tool .scene-btn.is-tool{background:var(--tool-color);color:var(--tool-ink)}
+.tool-main{display:flex;flex:1;min-height:0}
+.tool-side{flex:none;box-sizing:border-box;width:36%;padding:var(--space-8);border-right:var(--border-width-thin) solid var(--scene-line)}
+.tool-rail{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-8);border-right:var(--border-width-thin) solid var(--scene-line);color:var(--scene-soft)}
+.tool-rail .is-on{color:var(--scene-ink)}
+.tool-panel{flex:1;min-width:0;overflow:hidden}
+.tool-canvas{position:relative;flex:1;min-width:0;padding:var(--space-16);background:var(--scene-fill)}
+.is-dark .tool-canvas{background:var(--color-surface-inverse)}
+.tool .tool-head{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);white-space:nowrap}
+.tool .tool-side .tool-head{padding:0 var(--space-8)}
+.tool .tool-item{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8);border-radius:var(--radius-badge);color:var(--scene-soft);white-space:nowrap;overflow:hidden}
+.tool .tool-item.is-on{background:var(--scene-fill);color:var(--scene-ink)}
+.tool .tool-item.is-sub{padding-left:var(--space-24)}
+/* Label on the left, field on the right */
+.tool-props{display:grid;gap:var(--space-8);padding:var(--space-16)}
+.tool-props+.tool-props,.tool-line{border-top:var(--border-width-thin) solid var(--scene-line)}
+.tool-prop{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-12);color:var(--scene-soft);white-space:nowrap}
+.tool-prop.is-tall{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}
+.tool-field{display:flex;align-items:center;gap:var(--space-4);min-height:var(--size-32);box-sizing:border-box;padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--scene-fill);color:var(--scene-ink);min-width:0;overflow:hidden}
+.tool-field.is-on{box-shadow:inset 0 0 0 var(--size-2) var(--tool-color)}
+.tool-field.is-long{white-space:normal}
+.tool .scene-tabs .is-on{flex:1}
+/* A selected part: the line, four handles and the name of the part */
+.tool-select{position:relative;outline:var(--size-2) solid var(--tool-color)}
+.tool-select:after{content:"";position:absolute;inset:calc(-1*var(--size-4) - var(--size-1));--dot:linear-gradient(var(--tool-color),var(--tool-color));background:var(--dot) 0 0,var(--dot) 100% 0,var(--dot) 0 100%,var(--dot) 100% 100%;background-size:var(--size-8) var(--size-8);background-repeat:no-repeat}
+.tool-name{position:absolute;left:calc(-1*var(--size-2));bottom:100%;z-index:1;display:flex;align-items:center;gap:var(--space-4);padding:0 var(--space-8);background:var(--tool-color);color:var(--tool-ink);white-space:nowrap}
+.tool-dot{flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--scene-tone)}
+.tool-dot.is-quiet{background:var(--scene-soft)}
+.tool-dot.is-tool{background:var(--tool-color)}
+.scene-pill:has(.tool-dot){display:flex;align-items:center;gap:var(--space-8)}
+/* A comment on the page: the face of the writer in a drop */
+.tool-pin{position:absolute;padding:var(--space-4);border-radius:var(--radius-pill) var(--radius-pill) var(--radius-pill) 0;background:var(--color-surface-raised);box-shadow:var(--shadow-2),var(--ring-control)}
+.tool-shot{display:block;width:100%;height:auto}
+.tool .scene-table,.tool .scene-code,.tool .scene-rows{margin:0}
+@media (max-width:480px){.tool-side{display:none}.tool-side.is-kept{display:block}.tool .is-extra{display:none}}
+}

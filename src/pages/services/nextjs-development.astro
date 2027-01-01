@@ -7,11 +7,11 @@ import StackChooser from '../../components/StackChooser.astro';
 import SceneCards from '../../components/SceneCards.astro';
 import RouteCards from '../../components/RouteCards.astro';
 import type { ComponentProps } from 'astro/types';
-import Scene from '../../components/Scene.astro';
+import NextPageVisual from '../../components/visuals/NextPageVisual.astro';
 import data from '../../data/nextjs-development.json';
 ---
-<ServicePage data={data} visual={Scene}>
-<SceneCards slot="why" items={data.why.items as ComponentProps<typeof SceneCards>['items']} />
+<ServicePage data={data} visual={NextPageVisual}>
+<SceneCards slot="why" items={data.why.items} visual={NextPageVisual} />
 <FactTable slot="platforms" {...data.platforms} />
 <Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 <StackChooser slot="picks" {...data.picks} />

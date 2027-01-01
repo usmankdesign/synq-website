@@ -70,141 +70,27 @@
     "name": "Light from the start",
     "text": "Astro sends finished pages. Script is added only to the part that needs it, such as a calculator or a menu.",
     "picture": {
+     "pic": "why-light",
      "ground": "black",
-     "alt": "Example of the script on a page: 0 KB for Astro until a part needs it",
-     "wins": [
-      {
-       "bar": {
-        "n": "Script on the page",
-        "m": "logo/astro",
-        "r": [
-         "pill/gray/Example"
-        ]
-       },
-       "dark": true,
-       "body": [
-        {
-         "t": "big",
-         "v": "0 KB",
-         "l": "until a part of the page needs it"
-        },
-        {
-         "t": "bars",
-         "rows": [
-          [
-           "Your page in Astro",
-           "0 KB",
-           "1%",
-           "yellow"
-          ],
-          [
-           "The same page as an app",
-           "310 KB",
-           "92%",
-           "pink"
-          ]
-         ]
-        }
-       ],
-       "fit": true
-      }
-     ]
+     "alt": "Example of the script on a page: 0 KB in Astro, 310 KB for the same page built as an app"
     }
    },
    {
     "name": "Edited by marketing",
     "text": "Your team writes in a CMS with clear fields. Nobody has to open the code to publish a story or fix a word.",
     "picture": {
+     "pic": "why-edit",
      "ground": "white",
-     "alt": "A story in a CMS with its picture and writer, ready to publish",
-     "wins": [
-      {
-       "bar": {
-        "n": "Customer story",
-        "m": "logo/sanity",
-        "r": [
-         "btn/Publish"
-        ]
-       },
-       "body": [
-        {
-         "t": "field",
-         "label": "Title",
-         "value": "Hire abroad, without the paperwork",
-         "focus": true
-        },
-        {
-         "t": "kv",
-         "items": [
-          [
-           "Writer",
-           [
-            "face/growth",
-            "Marketing"
-           ]
-          ],
-          [
-           "Picture",
-           [
-            "img/scene-story-3",
-            "ok"
-           ]
-          ]
-         ]
-        }
-       ],
-       "fit": true
-      }
-     ]
+     "alt": "An article in a CMS with its title, address and writer, ready to publish"
     }
    },
    {
     "name": "Every address can stay",
     "text": "Your pages keep the addresses they have today. Where one has to change, the old address leads to the new one.",
     "picture": {
+     "pic": "why-address",
      "ground": "black",
-     "alt": "A list of redirects: two old addresses lead to their new pages, and the other 46 stay as they are",
-     "wins": [
-      {
-       "bar": {
-        "n": "Addresses",
-        "m": "icon/link",
-        "r": [
-         "pill/blue/48 checked"
-        ]
-       },
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Old",
-          "New",
-          ""
-         ],
-         "rows": [
-          [
-           "m//about-us",
-           "m//about",
-           "ok"
-          ],
-          [
-           "m//blog/news",
-           "m//news",
-           "ok"
-          ]
-         ]
-        },
-        {
-         "t": "foot",
-         "l": [
-          "q/46 addresses stay the same"
-         ],
-         "r": []
-        }
-       ],
-       "fit": false
-      }
-     ]
+     "alt": "A list of redirects: three old addresses lead to their new pages, and 45 stay as they are"
     }
    }
   ]
@@ -836,58 +722,9 @@
      "Measured on a phone"
     ],
     "example": {
+     "pic": "weight",
      "ground": "black",
-     "alt": "Example of the script on a homepage over twelve changes. Every bar stays under the limit of 10 KB, and a page above it is not published",
-     "wins": [
-      {
-       "bar": {
-        "n": "Script on the page",
-        "m": "logo/astro",
-        "s": "Example",
-        "r": [
-         "pill/blue/Passed"
-        ]
-       },
-       "dark": true,
-       "body": [
-        {
-         "t": "big",
-         "v": "6 KB",
-         "l": "of 10 KB allowed"
-        },
-        {
-         "t": "cols",
-         "vals": [
-          42,
-          44,
-          44,
-          52,
-          58,
-          58,
-          71,
-          64,
-          64,
-          60,
-          60,
-          60
-         ],
-         "limit": 84,
-         "x": [
-          "12 changes ago",
-          "Today"
-         ]
-        },
-        {
-         "t": "foot",
-         "l": [
-          "icon/branch",
-          "q/Above the line, nothing is published"
-         ],
-         "r": []
-        }
-       ]
-      }
-     ]
+     "alt": "Example of an Astro build in the terminal: 62 pages in 2.8 seconds. Five pages send between 0 and 6 KB of script, all under the limit of 10 KB"
     }
    },
    {
@@ -901,78 +738,9 @@
      "Loads only when it is seen"
     ],
     "example": {
+     "pic": "islands",
      "ground": "white",
-     "alt": "A pricing page. Headline, plans and questions are finished HTML without any script. Only the price calculator is a live part",
-     "wins": [
-      {
-       "bar": {
-        "n": "yourcompany.com/pricing",
-        "m": "icon/globe"
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "text",
-         "n": "One price for the whole team",
-         "s": "Headline",
-         "tag": "0 KB"
-        },
-        {
-         "t": "plans",
-         "items": [
-          {
-           "n": "Start",
-           "v": "$19",
-           "s": "a month"
-          },
-          {
-           "n": "Team",
-           "v": "$49",
-           "s": "a month",
-           "on": true
-          },
-          {
-           "n": "Company",
-           "v": "$99",
-           "s": "a month"
-          }
-         ]
-        },
-        {
-         "t": "range",
-         "label": "How many people?",
-         "value": "24 people",
-         "at": 48,
-         "panel": true,
-         "tag": "Live part, 11 KB",
-         "mark": true
-        },
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Is there a setup fee?",
-           "r": [
-            "icon/plus"
-           ]
-          },
-          {
-           "n": "Can we change plans?",
-           "r": [
-            "icon/plus"
-           ]
-          },
-          {
-           "n": "Who owns the data?",
-           "r": [
-            "icon/plus"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "A pricing page with the Astro toolbar. Headline and questions are finished HTML. Only the price calculator has a live part, loaded when it is seen"
     }
    },
    {
@@ -987,63 +755,9 @@
      "Structured data in every template"
     ],
     "example": {
+     "pic": "read",
      "ground": "black",
-     "alt": "A question to an AI assistant. The answer quotes a pricing page word by word and links to it",
-     "wins": [
-      {
-       "bar": {
-        "n": "New chat",
-        "m": "icon/sparkle",
-        "r": [
-         "ghost/Share"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "bubble",
-         "text": "Does the Team plan include support?"
-        },
-        {
-         "t": "msg",
-         "m": "icon/sparkle",
-         "n": "Assistant",
-         "s": "",
-         "text": "Yes. Every plan includes support by email and chat, with an answer within one working day."
-        },
-        {
-         "t": "text",
-         "s": "yourcompany.com › pricing",
-         "n": "Support in every plan",
-         "p": "Email and chat, answered within one working day.",
-         "tag": "Source",
-         "panel": true
-        },
-        {
-         "t": "bubble",
-         "text": "And what if we leave?"
-        },
-        {
-         "t": "msg",
-         "m": "icon/sparkle",
-         "n": "Assistant",
-         "s": "",
-         "text": "You can export everything in one file, at any time."
-        }
-       ]
-      },
-      {
-       "at": "wide",
-       "body": [
-        {
-         "t": "field",
-         "label": "",
-         "value": "Ask a question",
-         "end": "btn/Ask"
-        }
-       ]
-      }
-     ]
+     "alt": "The finished HTML of a pricing page, with the sentence that answers the question. An AI assistant gives the same answer and links to synq.design"
     }
    },
    {
@@ -1057,80 +771,9 @@
      "Clear messages when something is missing"
     ],
     "example": {
+     "pic": "content",
      "ground": "white",
-     "alt": "A customer story in a CMS. The title is missing, the field says so, and the website keeps its last good version",
-     "wins": [
-      {
-       "bar": {
-        "n": "Customer story",
-        "m": "logo/sanity",
-        "s": "Draft",
-        "r": [
-         "ghost/Preview",
-         "btn/Publish"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "field",
-         "label": "Title",
-         "value": "",
-         "error": "A story needs a title"
-        },
-        {
-         "t": "field",
-         "label": "Summary",
-         "value": "How one team ships laptops to new people in a week.",
-         "hint": "51 of 160"
-        },
-        {
-         "t": "kv",
-         "items": [
-          [
-           "Writer",
-           [
-            "face/growth",
-            "Marketing"
-           ]
-          ],
-          [
-           "Picture",
-           [
-            "img/scene-story-3"
-           ]
-          ]
-         ]
-        },
-        {
-         "t": "field",
-         "label": "Industry",
-         "value": "Logistics"
-        },
-        {
-         "t": "field",
-         "label": "Quote",
-         "value": "Choose a quote"
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Nothing was published",
-           "m": "logo/astro",
-           "s": "Visitors see the last good version"
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The rules for an article in an Astro project: a title, a summary, a writer and a date. One article has no title, so nothing was published"
     }
    },
    {
@@ -1145,91 +788,9 @@
      "Back to the old version in a minute"
     ],
     "example": {
+     "pic": "preview",
      "ground": "black",
-     "alt": "A new pricing page at its own preview address. A colleague leaves a note on the page, and another approves it",
-     "wins": [
-      {
-       "bar": {
-        "n": "preview.yourcompany.com",
-        "m": "icon/lock",
-        "r": [
-         "pill/yellow/Preview"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "text",
-         "n": "One price for the whole team",
-         "p": "Start free, and add people when you need them."
-        },
-        {
-         "t": "plans",
-         "items": [
-          {
-           "n": "Start",
-           "v": "$19",
-           "s": "a month"
-          },
-          {
-           "n": "Team",
-           "v": "$49",
-           "s": "a month",
-           "on": true
-          }
-         ]
-        },
-        {
-         "t": "msg",
-         "m": "face/plan",
-         "n": "Founder",
-         "s": "2 min ago",
-         "text": "Can we say “the whole team” here too?",
-         "r": [
-          "pill/blue/Done"
-         ],
-         "panel": true
-        },
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Is there a setup fee?",
-           "r": [
-            "icon/plus"
-           ]
-          },
-          {
-           "n": "Can we change plans?",
-           "r": [
-            "icon/plus"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Marketing approved",
-           "m": [
-            "face/growth"
-           ],
-           "s": "4 checks passed",
-           "r": [
-            "btn/Publish"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "A new pricing page at its own preview address, with a comment on the page. A colleague approves it and can publish it"
     }
    },
    {
@@ -1244,85 +805,9 @@
      "A guide for the next developer"
     ],
     "example": {
+     "pic": "own",
      "ground": "white",
-     "alt": "A website as a folder in your own GitHub account, with the last change beside every file. It is hosted on Cloudflare and could move to Vercel or Netlify",
-     "wins": [
-      {
-       "bar": {
-        "n": "your-company/website",
-        "m": "logo/github",
-        "s": "Private",
-        "r": [
-         "ghost/main"
-        ]
-       },
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "content",
-           "m": "icon/folder",
-           "s": "New customer story",
-           "r": [
-            "q/today"
-           ]
-          },
-          {
-           "n": "pages",
-           "m": "icon/folder",
-           "s": "Pricing: yearly plans",
-           "r": [
-            "q/2 days ago"
-           ]
-          },
-          {
-           "n": "components",
-           "m": "icon/folder",
-           "s": "Softer shadow on cards",
-           "r": [
-            "q/last week"
-           ]
-          },
-          {
-           "n": "README",
-           "m": "icon/book",
-           "s": "How it all works",
-           "r": [
-            "q/last week"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "at": "wide",
-       "plain": true,
-       "body": [
-        {
-         "t": "tiles",
-         "items": [
-          [
-           "logo/cloudflare",
-           "Cloudflare",
-           "In use"
-          ],
-          [
-           "logo/vercel",
-           "Vercel",
-           "Possible"
-          ],
-          [
-           "logo/netlify",
-           "Netlify",
-           "Possible"
-          ]
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The folder of an Astro website in an editor, with its settings file. It runs on any host: GitHub, Cloudflare, Vercel or Netlify"
     }
    }
   ],

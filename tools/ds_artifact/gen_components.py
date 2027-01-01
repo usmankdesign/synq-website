@@ -314,28 +314,41 @@ The words "Learn more" and text links that go deeper: glossary terms, articles, 
 **Accessibility** a navigation landmark with its own name.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
 
-comp('Scene', 'Content', 400, """
-# Scene
-The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most one smaller one with it.
+comp('Tool', 'Content', 560, """
+# Tool
+The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Every platform is shown in the look of its own tools, drawn by us in our type, corners and spacing: the canvas and panels of Framer, the dark designer of Webflow, editor and terminal for Astro, logs, traces and deployments for Next.js, and GitHub, Supabase, a canvas and a terminal for the cleanup.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `fit` (the window fills the picture and runs out of it at the bottom, like a cropped screenshot), `tall` (line numbers for code), `at` (`right`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `foot`, `tiles`, `looks`, `plans`, `stats`, `range`, `stage`, `flow`, `cols`, `grid`, `bubble`, `board`, `canvas`. A block with `panel` stands on a light ground, `tag` labels it, `mark` gives it a yellow line. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
+**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`. Inside: `<div class="scene scene--black"><div class="scene-win is-dark is-fit tool tool--webflow is-cut">`. `.tool` gives the title bar (`tool-top`, `tool-key`), side panel (`tool-side`, `tool-item`), rail, canvas, fields (`tool-field`), the selection with its handles (`tool-select`, `tool-name`) and dots. `<Code lines numbers from>` writes code.
 
-**Look** plain black or plain white. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
+**Styles** `scene.css` (ground, windows, rows, table, pills, buttons), `tool.css` (the shared parts of a tool), one sheet for each platform (`tool-framer.css`, `tool-webflow.css`, `tool-code.css`, `tool-rescue.css`) and `tool-lines.css` for code. A page loads only its own.
 
-**Content** real wording of the tools. Made-up numbers carry "Example" in the title bar. Faces are our own team. Never tell the story of one client or product.
+**Look** plain black or white ground, in turn. The window runs out of the picture at the bottom and the right, like a cropped screenshot. The platform's own color (`--color-platform-*`) marks one thing: what is selected. No gradients.
 
-**Motion** windows arrive in turn when a tab opens, or as a card scrolls in; with reduced motion the finished picture stands still.
+**Content** the site in the pictures is our own: synq.design, our pages, prices and headlines. Made-up numbers carry "Example". Faces are our own team.
 
-**Small screens** the side menu, second buttons and the small pictures in tables go; the texts wrap.
+**Small screens** side panels and `is-extra` parts go at 480px, the window fills the picture.
 
 **Accessibility** one image with a text alternative that says what the picture shows.
-""", grab(open(D + '/services/astro-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
+""", grab(open(D + '/services/webflow-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
+comp('Scene', 'Content', 400, """
+# Scene
+The small pictures in the cards of `<SelfCheck>`, written as data: one window on black or on white. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
 
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (runs out of the picture at the bottom) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
+
+**Look** plain black or white, a light outline and a soft shadow, no gradients. Color only marks a state.
+
+**Content** made-up numbers carry "Example".
+
+**Motion** windows arrive in turn; with reduced motion the finished picture stands still.
+
+**Accessibility** one image with a text alternative that says what the picture shows.
+""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="self|\s*</fieldset>)'))
 comp('SceneCards', 'Content', 560, """
 # Scene cards
 White cards with a picture, a name and a sentence. Used for "Why Astro" and "Why Next.js".
 
-**Markup** `<SceneCards items={[{ name, text, picture }]} />`; `picture` is the data of a `<Scene>`.
+**Markup** `<SceneCards items={[{ name, text, picture }]} visual={AstroVisual} />`; `visual` is the page's own pictures (see Tool), `picture` is `{ pic, ground, alt }`.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. On a Mist section. The picture is inset by `--card-media-inset`.
 
@@ -387,7 +400,7 @@ What a code audit hands over, on one screen: twelve parts of an example product 
 
 **Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
 
-**Behaviour** radio buttons and CSS `:has()`, no script. A layer lights up its parts, the others step back; nothing moves.
+**Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
 **Look** dark cards on black, the picked card and its details white. No other color.
 

@@ -70,155 +70,27 @@
     "name": "One base for site and app",
     "text": "The website, the sign-up and the product use the same parts, so a visitor never feels a seam between them.",
     "picture": {
+     "pic": "why-base",
      "ground": "black",
-     "alt": "A website and a product use the same parts: buttons, forms and sign-in",
-     "wins": [
-      {
-       "bar": {
-        "n": "Shared parts",
-        "m": "logo/nextjs",
-        "r": [
-         "pill/gray/One base"
-        ]
-       },
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Part",
-          "Website",
-          "Product"
-         ],
-         "rows": [
-          [
-           "b/Buttons",
-           "ok",
-           "ok"
-          ],
-          [
-           "b/Forms",
-           "ok",
-           "ok"
-          ],
-          [
-           "b/Sign-in",
-           "ok",
-           "ok"
-          ]
-         ]
-        }
-       ],
-       "fit": true
-      }
-     ]
+     "alt": "One repository with the website and the product. Both use the same parts and the same sign-in"
     }
    },
    {
     "name": "Fresh without a rebuild",
     "text": "When a price changes in the CMS, only that page is made again. The rest stays as it is, quick and finished.",
     "picture": {
+     "pic": "why-fresh",
      "ground": "white",
-     "alt": "After one edit the pricing page is renewed. The other pages stay as they are",
-     "wins": [
-      {
-       "bar": {
-        "n": "After one edit",
-        "m": "logo/nextjs",
-        "r": [
-         "pill/gray/48 pages"
-        ]
-       },
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "/pricing",
-           "m": "icon/retry",
-           "s": "Made again in 1.2 s",
-           "r": [
-            "pill/yellow/Renewed"
-           ],
-           "on": true
-          },
-          {
-           "n": "/features",
-           "m": "icon/file",
-           "s": "Still in the cache",
-           "r": [
-            "q/Same"
-           ]
-          },
-          {
-           "n": "/customers",
-           "m": "icon/file",
-           "s": "Still in the cache",
-           "r": [
-            "q/Same"
-           ]
-          }
-         ]
-        }
-       ],
-       "fit": true
-      }
-     ]
+     "alt": "A log after one edit: the pricing page is made again, the other pages come from the cache"
     }
    },
    {
     "name": "Your code, easy to hire for",
     "text": "It lives in your repository. React is known by more developers than any other tool of its kind, so the next hire can start quickly.",
     "picture": {
+     "pic": "why-code",
      "ground": "black",
-     "alt": "A change is sent to your own repository, checked and published",
-     "wins": [
-      {
-       "bar": {
-        "n": "your-company/web",
-        "m": "logo/github",
-        "r": [
-         "pill/blue/Live"
-        ]
-       },
-       "dark": true,
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Build",
-           "m": "ok",
-           "r": [
-            "q/48 s"
-           ]
-          },
-          {
-           "n": "Tests",
-           "m": "ok",
-           "r": [
-            "q/1 m 12 s"
-           ]
-          },
-          {
-           "n": "Preview approved",
-           "m": "ok",
-           "r": [
-            "face/growth"
-           ]
-          },
-          {
-           "n": "On your domain",
-           "m": "ok",
-           "r": [
-            "q/now"
-           ]
-          }
-         ]
-        }
-       ],
-       "fit": true
-      }
-     ]
+     "alt": "A change is pushed in the terminal, compiled, tested, approved and live on synq.design"
     }
    }
   ]
@@ -900,52 +772,9 @@
      "Titles, data and sitemap set up"
     ],
     "example": {
+     "pic": "found",
      "ground": "black",
-     "alt": "The code of a pricing page with its title and description, and the search result they make",
-     "wins": [
-      {
-       "bar": {
-        "n": "pricing/page.tsx",
-        "m": "logo/nextjs",
-        "r": [
-         "q/TypeScript"
-        ]
-       },
-       "fit": true,
-       "dark": true,
-       "tall": true,
-       "body": [
-        {
-         "t": "code",
-         "lines": [
-          "‹k|import› { getPlans } ‹k|from› ‹s|\"@/lib/plans\"›",
-          "",
-          "‹k|export const› metadata = {",
-          "  title: ‹s|\"Pricing for small teams\"›,",
-          "  description: ‹s|\"Three plans, no setup fee.\"›,",
-          "  alternates: { canonical: ‹s|\"/pricing\"› },",
-          "}",
-          "",
-          "‹k|export default async function› Page() {",
-          "  ‹k|const› plans = ‹k|await› getPlans()",
-          "  ‹k|return› <‹k|Plans› items={plans} />",
-          "}"
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
-         "t": "text",
-         "n": "Pricing for small teams",
-         "p": "Three plans, no setup fee. See what each one includes.",
-         "s": "yourcompany.com › pricing"
-        }
-       ]
-      }
-     ]
+     "alt": "A Next.js project in an editor. The file of the pricing page holds its title and description, and the search result for synq.design shows the same words"
     }
    },
    {
@@ -960,56 +789,9 @@
      "Tests once you have the visits"
     ],
     "example": {
+     "pic": "clear",
      "ground": "white",
-     "alt": "The first screen of a homepage in a shared draft. An old headline is crossed out, the new one stands below it, and two people comment",
-     "wins": [
-      {
-       "bar": {
-        "n": "Homepage, first screen",
-        "m": "icon/edit",
-        "r": [
-         "face/design",
-         "face/plan",
-         "face/growth"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "text",
-         "s": "Headline",
-         "old": "Empowering smarter work",
-         "n": "Close your books in one day"
-        },
-        {
-         "t": "field",
-         "label": "Line below",
-         "value": "Connect your bank, and the month is ready to check.",
-         "focus": true
-        },
-        {
-         "t": "msg",
-         "m": "face/plan",
-         "n": "Founder",
-         "s": "10:12",
-         "text": "A customer said exactly this on a call.",
-         "panel": true
-        },
-        {
-         "t": "msg",
-         "m": "face/growth",
-         "n": "Marketing",
-         "s": "10:15",
-         "text": "Then let’s use it on the pricing page too.",
-         "r": [
-          "ghost/Reply",
-          "btn/Accept"
-         ],
-         "panel": true
-        }
-       ]
-      }
-     ]
+     "alt": "A preview of our homepage with an old headline crossed out and the new one selected below it. Two people comment, and a small toolbar lies over the page"
     }
    },
    {
@@ -1023,100 +805,9 @@
      "Names designers and developers share"
     ],
     "example": {
+     "pic": "look",
      "ground": "black",
-     "alt": "The button of a design system: three looks in three states. It is used on the website and in the product",
-     "wins": [
-      {
-       "bar": {
-        "n": "Button",
-        "m": "icon/component",
-        "r": [
-         "pill/blue/In use"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "table",
-         "cols": [
-          "Look",
-          "Default",
-          "Focus",
-          "Off"
-         ],
-         "rows": [
-          [
-           "Main",
-           "btn/Save",
-           "focus/Save",
-           "pill/gray/Save"
-          ],
-          [
-           "Quiet",
-           "ghost/Cancel",
-           "ring/Cancel",
-           "pill/gray/Cancel"
-          ],
-          [
-           "Accent",
-           "accent/Upgrade",
-           "mark/Upgrade",
-           "pill/gray/Upgrade"
-          ]
-         ]
-        },
-        {
-         "t": "kv",
-         "items": [
-          [
-           "Height",
-           [
-            "m/40 px"
-           ]
-          ],
-          [
-           "Corner",
-           [
-            "m/8 px"
-           ]
-          ],
-          [
-           "Text",
-           [
-            "m/16 px, regular"
-           ]
-          ],
-          [
-           "Contrast",
-           [
-            "m/21 : 1",
-            "ok"
-           ]
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
-        {
-         "t": "stats",
-         "items": [
-          [
-           "18",
-           "pages on the website"
-          ],
-          [
-           "64",
-           "screens in the product"
-          ]
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The button of a shared library with its three looks and the code for each. It is used on 18 pages of the website and 64 screens of the product"
     }
    },
    {
@@ -1131,78 +822,9 @@
      "Every change can be undone"
     ],
     "example": {
+     "pic": "edit",
      "ground": "white",
-     "alt": "Marketing changes the price of a plan in the CMS. Only the two pages that show it are made again, in about one second",
-     "wins": [
-      {
-       "bar": {
-        "n": "Team plan",
-        "m": "logo/sanity",
-        "r": [
-         "face/growth",
-         "btn/Publish"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "field",
-         "label": "Price a month",
-         "value": "$49",
-         "focus": true
-        },
-        {
-         "t": "field",
-         "label": "Text on the button",
-         "value": "Start with your team"
-        },
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Up to 20 people",
-           "m": "box"
-          },
-          {
-           "n": "Roles and permissions",
-           "m": "box"
-          },
-          {
-           "n": "Answer within one working day",
-           "m": "box"
-          },
-          {
-           "n": "Single sign-on",
-           "m": "nobox"
-          },
-          {
-           "n": "Own contract",
-           "m": "nobox"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "2 pages renewed",
-           "m": "logo/nextjs",
-           "s": "The other 46 stay as they are",
-           "r": [
-            "q/1.2 s"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Somebody changes the price of a landing page in the CMS. The live log of synq.design shows two pages made again within a second, all others come from the cache"
     }
    },
    {
@@ -1216,80 +838,9 @@
      "The source saved with each lead"
     ],
     "example": {
+     "pic": "leads",
      "ground": "black",
-     "alt": "Requests from a website in a sales board. Three are new, two have a call booked, and each one shows where it came from",
-     "wins": [
-      {
-       "bar": {
-        "n": "Requests",
-        "m": "icon/board",
-        "s": "This week",
-        "r": [
-         "btn/Add"
-        ]
-       },
-       "fit": true,
-       "body": [
-        {
-         "t": "board",
-         "cols": [
-          {
-           "n": "New",
-           "c": "3",
-           "cards": [
-            {
-             "n": "Team of 40",
-             "s": "Google, pricing page",
-             "r": [
-              "pill/yellow/Hot",
-              "face/growth"
-             ]
-            },
-            {
-             "n": "Team of 12",
-             "s": "An AI answer",
-             "r": [
-              "pill/gray/New",
-              "face/plan"
-             ]
-            },
-            {
-             "n": "Team of 90",
-             "s": "LinkedIn",
-             "r": [
-              "pill/gray/New",
-              "face/growth"
-             ]
-            }
-           ]
-          },
-          {
-           "n": "Call booked",
-           "c": "2",
-           "cards": [
-            {
-             "n": "Team of 25",
-             "s": "Google, a guide",
-             "r": [
-              "pill/blue/Tue 15:00",
-              "face/plan"
-             ]
-            },
-            {
-             "n": "Team of 60",
-             "s": "A customer story",
-             "r": [
-              "pill/blue/Wed 10:30",
-              "face/growth"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "The trace of a contact form. In 412 milliseconds the input is checked, a contact is created in HubSpot, the team knows on Slack and the visitor has a reply"
     }
    },
    {
@@ -1304,71 +855,9 @@
      "A size limit for every page"
     ],
     "example": {
+     "pic": "quality",
      "ground": "white",
-     "alt": "Checks that run with every change. Build, tests, speed and accessibility have passed, a second engineer has read the code",
-     "wins": [
-      {
-       "bar": {
-        "n": "Add yearly billing",
-        "m": "logo/github",
-        "s": "#342",
-        "r": [
-         "pill/blue/Ready"
-        ]
-       },
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Build",
-           "m": "ok",
-           "r": [
-            "q/48 s"
-           ]
-          },
-          {
-           "n": "Tests, 214 of 214",
-           "m": "ok",
-           "r": [
-            "q/1 m 12 s"
-           ]
-          },
-          {
-           "n": "Speed on a phone",
-           "m": "ok",
-           "r": [
-            "q/39 s"
-           ]
-          },
-          {
-           "n": "Accessibility",
-           "m": "ok",
-           "r": [
-            "q/27 s"
-           ]
-          }
-         ]
-        },
-        {
-         "t": "msg",
-         "m": "face/build",
-         "n": "Second engineer",
-         "s": "Approved",
-         "text": "Clear names, and the old price still works."
-        },
-        {
-         "t": "foot",
-         "l": [
-          "q/All checks passed"
-         ],
-         "r": [
-          "btn/Merge"
-         ]
-        }
-       ]
-      }
-     ]
+     "alt": "Example of a deployment that is ready and live. Tests, accessibility and page weight have passed, a second engineer has read it, and the speed on a phone is 98"
     }
    }
   ],
