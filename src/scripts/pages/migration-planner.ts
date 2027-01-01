@@ -9,7 +9,7 @@ if (form && board && card) {
   const rules = () => import('../lib/migration-plan');
   const example = async () => (await import('../../data/migration-planner.json')).example as unknown as Scan;
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
-  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!;
+  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!, lede = $('#plan .section-head p:not(.eyebrow)');
   const target = () => $<HTMLInputElement>('[name="to"]:checked', form)!.value as Target;
   let scan: Scan | null = null, busy = false;
 
@@ -21,6 +21,7 @@ if (form && board && card) {
     const parts = (await rules()).renderPlan(await plan());
     $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
+    if (scan && lede) lede.textContent = 'This is your plan. Pick another platform above to see what changes, and take the files with you.';
     $('[data-do="link"]', board)!.hidden = !scan || !!scan.list;
     if (scan && !scan.list) history.replaceState(null, '', `?site=${encodeURIComponent(scan.site)}&to=${target()}`);
   };
