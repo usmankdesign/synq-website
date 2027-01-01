@@ -14,13 +14,13 @@
 .self-card.is-black,.self-result{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .self-card.is-white{background:var(--color-surface-raised);box-shadow:var(--card-outline)}
 .self-card.is-black{box-shadow:var(--ring-media-inverse)}
-.self-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-16);padding:var(--space-16-24)}
+.self-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-heading-gap);padding:var(--space-16-24)}
 .self-text h3{max-width:var(--size-400);text-wrap:balance}
 .self-text>.text-lead,.self-result [data-result] p{max-width:var(--size-480);text-wrap:pretty}
 .self-count,.self-cause>span,.self-text .text-lead{color:var(--color-text-secondary)}
 :is(.is-black,.self-result)>.self-text :is(.self-count,.self-cause>span,.text-lead){color:var(--color-text-inverse-secondary)}
-.self-cause{display:grid;gap:var(--space-4);margin-top:auto!important;padding-top:var(--space-16)!important}
-.self-answers{display:flex;gap:var(--space-8);margin-top:var(--space-16)}
+.self-cause{display:grid;gap:var(--space-4);margin-top:auto!important;padding-top:0}
+.self-answers{display:flex;gap:var(--space-8)}
 .self-answers label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
 .is-black .self-answers .button:not(.button--inverse),.self-result [type=reset]{background:none;border-color:var(--color-border-inverse-default);box-shadow:none;color:var(--color-text-inverse)}
 .self-card .scene{min-height:var(--size-400)}
@@ -33,7 +33,7 @@
 .self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card{opacity:0}
 /* The result */
 .self-result{align-items:stretch}
-.self-result [data-result]{display:none;gap:var(--space-16)}
+.self-result [data-result]{display:none;gap:var(--space-heading-gap)}
 .self-result ul{display:grid;align-content:center;gap:var(--space-8);padding:var(--space-16)}
 .self-result li{display:flex;gap:var(--space-16);align-items:flex-start;padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-raised);color:var(--color-text-primary)}
 .self-result li .tag{justify-content:center;width:var(--size-80);box-sizing:border-box}
