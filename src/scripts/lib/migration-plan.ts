@@ -278,7 +278,7 @@ const cardOf = (p: Plan): string => {
     + (p.score === null ? figure(num(p.rows.length), p.rows.length === 1 ? 'URL' : 'URLs', verdict(p), `${keep}% can stay as they are`) + gauge(keep)
       : figure(String(p.score), 'of 100', verdict(p), todo.length ? `${plural(todo.length, 'thing')} to fix${high ? `, ${high} of them first` : ''}` : 'Nothing to fix first') + gauge(p.score))
     + `<dl class="planner-facts">${facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`
-    + `<ol class="planner-list" aria-label="Fix these first">${todo.slice(0, 3).map((f, i) => `<li class="is-${f.level}"><a href="#plan" data-go="fixes" data-fix="${i}"><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></a></li>`).join('')}</ol>`;
+    + `<ol class="planner-list" aria-label="Fix these first">${todo.slice(0, 3).map((f, i) => `<li class="is-${f.level}"><button type="button" data-go="fixes" data-fix="${i}"><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></button></li>`).join('')}</ol>`;
 };
 /** The card while a website is read. done: how many of the steps are finished. */
 export const STEPS = ['Opening your website', 'Reading your sitemaps', 'Reading your key pages', 'Testing links and redirects', 'Putting your plan together'];
@@ -315,7 +315,7 @@ const overview = (p: Plan): string => {
   const levels = (['high', 'medium', 'low'] as const).map(l => [l, p.findings.filter(f => f.level === l)] as const).filter(([, f]) => f.length), lost = levels.reduce((n, [l, f]) => n + f.length * COST[l], 0);
   const score = p.score === null ? `<h4>Readiness</h4><p>Enter your website instead of a list to get a score.</p>`
     : `<h4>Readiness</h4><p class="planner-big"><strong>${p.score}</strong><span>of 100</span></p>${gauge(p.score)}<ul>${levels.map(([l, f]) => row(`data-go="fixes" data-fix="${p.findings.indexOf(f[0]!)}"`, `is-${l}`, `${plural(f.length, `${LEVEL[l].toLowerCase()} finding`)}`, `−${f.length * COST[l]}`)).join('')}${left > lost ? row(`data-go="rows" data-with="${p.count.redirect ? 'redirect' : 'check'}"`, 'is-redirect', 'URLs that change', `−${left - lost}`) : ''}</ul>`;
-  const fit = p.groups.length > 7 ? 6 : 7, rest = p.groups.slice(fit), shown = [...p.groups.slice(0, fit), ...(rest.length ? [{ name: 'Other', pattern: `${rest.length} small groups`, rows: rest.flatMap(g => g.rows) }] : [])];
+  const fit = p.groups.length > 5 ? 4 : 5, rest = p.groups.slice(fit), shown = [...p.groups.slice(0, fit), ...(rest.length ? [{ name: 'Other', pattern: `${rest.length} small groups`, rows: rest.flatMap(g => g.rows) }] : [])];
   const sections = shown.map(g => {
     const c = { keep: 0, redirect: 0, check: 0 }; for (const x of g.rows) c[x.action]++;
     const words = parts.filter(([a]) => c[a]).map(([a]) => a === 'keep' ? `${num(c.keep)} stay` : a === 'redirect' ? `${num(c.redirect)} redirect` : `${num(c.check)} by hand`);

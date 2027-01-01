@@ -88,7 +88,8 @@ if (form && board && card) {
     byId(`tab-plan-${go}`)!.click();
     if (fix) $$<HTMLDetailsElement>('.planner-fixes details', board).forEach((d, i) => { d.open = i === +fix; });
     if (only) $(`[data-show="${only}"]`, board)?.click();
-    if (board.contains(b)) byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
+    byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
+    if (!board.contains(b)) board.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
   board.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[type="checkbox"]')) $('[data-part="ntodo"]', board)!.textContent = `${$$('#plan-todo :checked').length} of ${$$('#plan-todo [type="checkbox"]').length}`; });
   board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('details[open] > summary')) e.preventDefault(); });

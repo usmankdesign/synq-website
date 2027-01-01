@@ -57,9 +57,9 @@
 .planner-facts>div+div{padding-left:var(--space-20);border-left:var(--border-width-thin) solid var(--color-border-inverse-default)}
 .planner-facts dd{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
 .planner-list{border-top:var(--border-width-thin) solid var(--color-border-inverse-default)}
-.planner-list a{display:flex;flex:1;align-items:center;gap:var(--space-12);min-width:0;color:inherit;text-decoration:none}
-.planner-list a:hover strong{color:var(--color-link-inverse-hover)}
-.planner-list a:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
+.planner-list button{display:flex;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:start;cursor:pointer;flex:1;align-items:center;gap:var(--space-12);min-width:0;color:inherit;text-decoration:none}
+.planner-list button:hover strong{color:var(--color-link-inverse-hover)}
+.planner-list button:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
 .planner-list li{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:var(--border-width-thin) solid var(--color-border-inverse-default)}
 .planner-list strong{flex:1;min-width:0}
 /* the weight of a finding, in the card and in the board */
@@ -142,7 +142,7 @@
 .planner .planner-more{padding:var(--space-16) 0;color:var(--color-text-secondary)}
 /* the overview: what the score is made of, what happens to the URLs, the site by section */
 .planner-tiles{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16);margin-bottom:var(--space-16)}
-.planner-tile{display:grid;gap:var(--space-12);align-content:start;padding:var(--space-20);border-radius:var(--radius-control);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+.planner-tile{display:grid;gap:var(--space-8);align-content:start;padding:var(--space-20);border-radius:var(--radius-control);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
 .planner-tile h4,.planner .planner-tile .planner-big span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
 .planner-tile .planner-big strong{font-size:var(--text-heading-3-size);font-weight:var(--font-weight-regular);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing)}
 .planner-tile .planner-gauge{background:linear-gradient(90deg,var(--color-surface-inverse) var(--gauge),var(--color-border-hover) 0)}
@@ -156,7 +156,7 @@
 .planner-tile i:is(.is-high,.is-medium,.is-low){width:var(--size-4);height:var(--size-20);background:var(--planner-edge)}
 .planner-tile i:not(.is-high,.is-medium,.is-low){margin:0 calc(-1*var(--space-2))}
 .planner-tile .planner-share i{margin:0}
-#plan-overview table :is(th,td){padding-block:var(--space-8);vertical-align:middle}
+#plan-overview table :is(th,td){vertical-align:middle}
 #plan-overview th small{margin-left:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 #plan-overview :is(th,td):nth-child(2){width:12%}
 #plan-overview :is(th,td):nth-child(3){width:24%}
