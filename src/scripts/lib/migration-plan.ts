@@ -394,8 +394,8 @@ const overview = (p: Plan): string => {
     return `<li><p><strong>${esc(g.name)}</strong><small>${esc(g.pattern)}</small></p>${bar(c)}<span>${words}</span></li>`;
   }).join('');
   return `<p class="planner-sum">${esc(summary(p))}</p>${chips(p.score === null ? urlChips(p) : [['checks', '', iGauge, 'Readiness score', `${p.score}<small>of 100</small>`], urlChips(p)[0]!, issueChip(p), keyChip(p)])}`
-    + `<div class="planner-pair"><section><h4>Fix first</h4><ul class="planner-first">${issues.slice(0, 6).map((f, i) => `<li><button type="button" data-go="fixes" data-fix="${i}"><strong>${esc(f.title)}</strong>${pill(f.level, LEVEL[f.level])}</button></li>`).join('') || '<li>Nothing stands in the way.</li>'}</ul></section>`
-    + `<section><h4>URL inventory</h4>${bar(p.count)}<div class="planner-legend">${parts.map(a => `<button type="button" data-go="rows" data-with="${a}"><i class="is-${a}" aria-hidden="true"></i>${LABEL[a]} <strong>${num(p.count[a])}</strong></button>`).join('')}</div><ul class="planner-types">${groups}</ul></section></div>`;
+    + `<div class="planner-pair"><div><h4>Fix first</h4><ul class="planner-first">${issues.slice(0, 6).map((f, i) => `<li><button type="button" data-go="fixes" data-fix="${i}"><strong>${esc(f.title)}</strong>${pill(f.level, LEVEL[f.level])}</button></li>`).join('') || '<li>Nothing stands in the way.</li>'}</ul></div>`
+    + `<div><h4>URL inventory</h4>${bar(p.count)}<div class="planner-legend">${parts.map(a => `<button type="button" data-go="rows" data-with="${a}"><i class="is-${a}" aria-hidden="true"></i>${LABEL[a]} <strong>${num(p.count[a])}</strong></button>`).join('')}</div><ul class="planner-types">${groups}</ul></div></div>`;
 };
 
 export const renderPlan = (p: Plan): Record<'card' | 'route' | 'overview' | 'count' | 'size' | 'fixes' | 'rows' | 'keys' | 'tools' | 'checks' | 'todo' | 'how' | 'nfixes' | 'nrows' | 'nkeys' | 'ntools' | 'ntodo', string> => {
