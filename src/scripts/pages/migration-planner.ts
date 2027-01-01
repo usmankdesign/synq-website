@@ -40,7 +40,7 @@ if (form && board && card) {
     if (busy) return;
     const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
     if (!address && !pasted) { say(problem('address'), true); site.focus(); return; }
-    busy = true; send.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true');
+    busy = true; send.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true'); board.setAttribute('aria-busy', 'true');
     say('');
     let wrong = '', next: Scan | null = null;
     try {
@@ -52,7 +52,7 @@ if (form && board && card) {
         if (!('error' in answer)) next = answer; else if (!next) wrong = answer.error;      // a pasted list still makes a plan
       }
     } catch { wrong = 'other'; }
-    busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy');
+    busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy'); board.removeAttribute('aria-busy');
     scan = next ?? scan;
     await draw();
     if (wrong) { say(problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
@@ -80,12 +80,23 @@ if (form && board && card) {
     if (b?.dataset.show) { press(b); void filter(); }
     if (b?.dataset.to) { $<HTMLInputElement>(`[name="to"][value="${b.dataset.to}"]`, form)!.checked = true; void draw(); }
   });
+  /* a number or a finding leads to its place in the workspace */
+  document.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (!b) return;
+    const { go, fix, with: only } = b.dataset;
+    byId(`tab-plan-${go}`)!.click();
+    if (fix) $$<HTMLDetailsElement>('.planner-fixes details', board).forEach((d, i) => { d.open = i === +fix; });
+    if (only) $(`[data-show="${only}"]`, board)?.click();
+    if (board.contains(b)) byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
+  });
+  board.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[type="checkbox"]')) $('[data-part="ntodo"]', board)!.textContent = `${$$('#plan-todo :checked').length} of ${$$('#plan-todo [type="checkbox"]').length}`; });
   board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('details[open] > summary')) e.preventDefault(); });
 
   const one = byId<HTMLInputElement>('check-path'), samples = $$('[data-sample]');
   const check = async () => {
-    const [{ renderCheck }, { rules: { items } }] = await Promise.all([rules(), import('../../data/migration-planner.json')]);
-    byId('check-result')!.innerHTML = renderCheck(one!.value, Object.fromEntries(items.map(r => [r.id, r.redirects])));
+    const all = (await rules()).checkOne(one!.value);
+    $$('#check-result [data-on]').forEach(r => { const { to, what } = all[r.dataset.on!]!; r.children[1]!.innerHTML = to; r.children[2]!.innerHTML = what; });
   };
   one?.addEventListener('input', () => { samples.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.sample === one.value))); void check(); });
   one?.form!.addEventListener('submit', e => e.preventDefault());

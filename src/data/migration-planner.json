@@ -7,7 +7,7 @@
       "Plan your website",
       "migration for free."
     ],
-    "lede": "Enter your address. You see how ready your site is to move, what to fix first, and the redirects your new platform needs."
+    "lede": "Enter your website. You see how ready it is to move, what to fix first, and the redirects your new platform needs."
   },
   "form": {
     "site": "Your website",
@@ -20,18 +20,18 @@
     ],
     "more": "More options",
     "from": "It runs on",
-    "list": "Old addresses, or a website that isn’t public: one on each line"
+    "list": "Old URLs, or a website that isn’t public: one on each line"
   },
   "plan": {
     "title": "Your migration plan",
-    "search": "Find an address",
+    "search": "Find an URL",
     "brief": "Tick things off as you go. Claude or ChatGPT can take the same list as a brief.",
     "call": "Go through it with us"
   },
   "checks": [
-    "Every public address",
+    "Every public URL",
     "What stays and what moves",
-    "Old addresses and dead links",
+    "Old URLs and dead links",
     "Google and AI assistants",
     "Forms and tools",
     "Size, price and time"
@@ -71,17 +71,17 @@
       {
         "id": "how-to-plan",
         "q": "How do you plan a website migration?",
-        "a": "<p>List every address on the site, mark the ones that bring visitors, and decide for each if it stays or gets a redirect. Then export the content, rebuild the page types, compare old and new pages, and launch with the redirects in place. The planner does the list, the decisions and the redirect file.</p>"
+        "a": "<p>List every URL on the site, mark the ones that bring visitors, and decide for each if it stays or gets a redirect. Then export the content, rebuild the page types, compare old and new pages, and launch with the redirects in place. The planner does the list, the decisions and the redirect file.</p>"
       },
       {
         "id": "what-is-read",
         "q": "What does the planner read?",
-        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 32 key pages in full. It also tests links on those pages, tests the addresses you paste beside your own, and looks into your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your addresses instead.</p>"
+        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 32 key pages in full. It also tests links on those pages, tests the URLs you paste beside your own, and looks into your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your URLs instead.</p>"
       },
       {
         "id": "score",
         "q": "What does the score mean?",
-        "a": "<p>It says how ready the site is to move, from 5 to 100. It starts at 100. Each finding takes points off: 8 for a high one, 4 for a medium one and 1 for a low one. Addresses that have to change take off up to 10 more. It measures the work before the move, not the quality of your website.</p>"
+        "a": "<p>It says how ready the site is to move, from 5 to 100. It starts at 100. Each finding takes points off: 8 for a high one, 4 for a medium one and 1 for a low one. URLs that have to change take off up to 10 more. It measures the work before the move, not the quality of your website.</p>"
       },
       {
         "id": "limits",
@@ -91,17 +91,17 @@
       {
         "id": "privacy",
         "q": "Do you store my website or my plan?",
-        "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its addresses to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the address and the platform you picked, and it makes the plan again when somebody opens it.</p>"
+        "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it.</p>"
       },
       {
         "id": "urls-change",
         "q": "Will my URLs change when I switch platforms?",
-        "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the address, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
+        "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
       },
       {
         "id": "not-sitemap",
         "q": "Is the redirect file ready to use?",
-        "a": "<p>It has the right form, but read it first. The planner knows the address of a page, not what is on it. If you drop a page, lead its address to the closest match rather than the homepage. Then test every line after the import. <a class=\"link\" href=\"glossary/301-redirect.html\">How a 301 redirect works</a></p>"
+        "a": "<p>It has the right form, but read it first. The planner knows the URL of a page, not what is on it. If you drop a page, lead its URL to the closest match rather than the homepage. Then test every line after the import. <a class=\"link\" href=\"glossary/301-redirect.html\">How a 301 redirect works</a></p>"
       },
       {
         "id": "with-ai",
@@ -133,6 +133,20 @@
       "label": "301 redirect"
     }
   ],
+  "check": {
+    "title": "Check one URL",
+    "titleGrey": "on all four platforms.",
+    "lede": "Type an old URL. See if it can stay, where it goes if not, and how each platform takes the redirect.",
+    "label": "Old URL",
+    "samples": [
+      "/2024/05/our-launch",
+      "/about-us.html",
+      "/Our_Team",
+      "/category/news",
+      "/files/price-list.pdf"
+    ],
+    "note": "The rules come from the help pages of each platform, read on January 1, 2027."
+  },
   "example": {
     "site": "acme.example",
     "platform": "wordpress",
@@ -795,19 +809,5 @@
       "Google Analytics",
       "LinkedIn Insight"
     ]
-  },
-  "check": {
-    "title": "Check one address",
-    "titleGrey": "on all four platforms.",
-    "lede": "Type an old address and see if it can stay, where it goes if not, and how each platform takes the redirect.",
-    "label": "Old address",
-    "samples": [
-      "/2024/05/our-launch",
-      "/about-us.html",
-      "/Our_Team",
-      "/category/news",
-      "/files/price-list.pdf"
-    ],
-    "note": "The rules come from the help pages of each platform, read on January 1, 2027."
   }
 }

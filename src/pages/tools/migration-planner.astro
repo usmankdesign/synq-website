@@ -57,7 +57,7 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader variant="inverse" labelledby="mp-h">
+<PageHeader variant="inverse" class="planner-header" labelledby="mp-h">
 <MigrationPlanner part="form">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="mp-h" lines={data.hero.title} />
@@ -65,7 +65,7 @@ const ld = {
 </MigrationPlanner>
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h">
+<Section tone="muted" space="flush-top" id="plan" labelledby="plan-h">
 <h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
