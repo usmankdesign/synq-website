@@ -4,8 +4,10 @@
    "Fix first" is a list with the chosen finding beside it. A short bar before a title carries the weight: rose for high, butter for medium, gray for low.
    The window keeps its height, a long part scrolls inside it; up to 760px the parts stand below each other, each with its own height, and table rows become blocks. */
 @layer components {
-.planner-hero{display:grid;grid-template-columns:var(--grid-split-5-7);align-items:start;gap:var(--space-40-64)}
+.planner-hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--space-40-64)}
 .planner-hero>*{min-width:0}
+/* the title sets the width of the first column, everything below it takes the same */
+@media (min-width:1001px){.planner-intro .page-header-title{white-space:nowrap}.planner-intro>:is(p:not(.eyebrow),form){width:0;min-width:100%}}
 .planner-form{display:grid;gap:var(--space-24);margin-top:var(--space-32);text-align:start}
 .planner-form .field{margin:0}
 .planner-form :is(.field label,legend){color:var(--color-text-inverse-secondary)}
@@ -106,7 +108,7 @@
 .planner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12) var(--space-16);padding-bottom:var(--space-16)}
 .planner-bar>:last-child:not(:first-child){margin-left:auto}
 .planner-bar p{color:var(--color-text-secondary)}
-.planner-find{position:relative;flex:0 1 var(--size-320)}
+.planner-find{position:relative;flex:0 1 var(--size-240)}
 .planner-find svg{position:absolute;top:var(--space-12);left:var(--space-12);width:var(--size-16);height:var(--size-16);color:var(--color-text-tertiary);pointer-events:none}
 .planner-find input{box-sizing:border-box;width:100%;height:var(--size-40);padding:0 var(--space-12) 0 calc(2*var(--space-20));border:0;border-radius:var(--radius-chip);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);appearance:none}
 .planner-find input::placeholder{color:var(--color-text-tertiary)}
