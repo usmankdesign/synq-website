@@ -217,3 +217,25 @@ export const renderPlan = (p: Plan): Record<'route' | 'count' | 'size' | 'addres
     todo: `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}</h4><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('')}</ol>`,
   };
 };
+
+const PROBLEMS: Record<string, string> = {
+  address: 'Enter a public address, like yourcompany.com.', unreachable: 'We couldn’t open this site. Check the address, or paste your list below.',
+  blocked: 'This site turns automatic visitors away. Paste your addresses below instead.', busy: 'That was a lot of plans. Try again in a minute.',
+  list: 'We found no addresses in your list. Put one on each line, like /pricing.', other: 'The scan didn’t work. Try again, or paste your addresses below.',
+};
+export const problem = (id: string) => PROBLEMS[id] ?? PROBLEMS.other!;
+
+const save = (name: string, type: string, text: string) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+/** What a button under the plan does; answers what the button says afterwards. */
+export async function deliver(plan: Plan, job: string): Promise<string> {
+  if (job === 'redirects') {
+    if (!plan.redirects.length) return 'No redirects needed';
+    const f = redirectFile(plan); save(f.name, f.type, f.text); return 'Downloaded';
+  }
+  if (job === 'addresses') { save('addresses.csv', 'text/csv', addressFile(plan)); return 'Downloaded'; }
+  try { await navigator.clipboard.writeText(job === 'text' ? planText(plan) : location.href); return 'Copied'; } catch { return 'Copying was blocked'; }
+}

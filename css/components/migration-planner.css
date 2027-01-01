@@ -9,7 +9,10 @@
 .planner-targets legend{grid-column:1/-1}
 .field .planner-target{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);border-radius:var(--radius-control);background:var(--color-surface-raised);box-shadow:var(--ring-control);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);cursor:pointer;transition:box-shadow var(--motion-fast)}
 .planner-target:has(:checked){box-shadow:var(--ring-selected-inset)}
-.planner-target:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+/* the radio itself covers the tile, so the whole tile is the control and carries the focus ring */
+.planner-target{position:relative}
+.planner-target input{position:absolute;inset:0;margin:0;appearance:none;border-radius:inherit;cursor:pointer}
+.planner-target input:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 @media (hover:hover){.planner-target:hover:not(:has(:checked)){box-shadow:inset 0 0 0 var(--size-1) var(--color-border-hover)}}
 .planner-send{display:flex;align-items:center;gap:var(--space-16-24)}
 .planner-send p{margin:0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary);text-wrap:balance}
@@ -17,6 +20,7 @@
 .planner-form[aria-busy] .button{opacity:var(--opacity-disabled)}
 .planner-paste summary{width:fit-content;list-style:none;cursor:pointer;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
 .planner-paste summary::-webkit-details-marker{display:none}
+.planner-paste:not([open]) .field{display:none}
 .planner-paste summary:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 .planner-paste .field{margin-top:var(--space-16)}
 /* The board */

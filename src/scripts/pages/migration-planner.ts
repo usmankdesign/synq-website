@@ -30,27 +30,23 @@ if (form && board) {
     error.textContent = wrong ? text : '';
     status.textContent = wrong ? calm : text;
   };
-  const WRONG: Record<string, string> = {
-    address: 'Enter a public address, like yourcompany.com.', unreachable: 'We couldn’t open this site. Check the address, or paste your list below.',
-    blocked: 'This site turns automatic visitors away. Paste your addresses below instead.', busy: 'That was a lot of plans. Try again in a minute.', other: 'The scan didn’t work. Try again, or paste your addresses below.',
-  };
   const run = async () => {
     if (busy) return;
     const pasted = list.value.trim();
-    if (!site.value.trim() && !pasted) { say(WRONG.address!, true); site.focus(); return; }
+    if (!site.value.trim() && !pasted) { say((await rules()).problem('address'), true); site.focus(); return; }
     busy = true; send.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true');
     say('Reading robots.txt, your sitemap and a few pages…');
     let wrong = '';
     try {
-      if (pasted) { scan = (await rules()).fromList(pasted); if (!scan) wrong = 'We found no addresses in your list. Put one on each line, like /pricing.'; }
+      if (pasted) { scan = (await rules()).fromList(pasted); if (!scan) wrong = 'list'; }
       else {
         const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site.value }) });
         const answer = await r.json() as Scan & { error?: string };
-        if (answer.pages) scan = answer; else wrong = WRONG[answer.error ?? ''] ?? WRONG.other!;
+        if (answer.pages) scan = answer; else wrong = answer.error || 'other';
       }
-    } catch { wrong = WRONG.other!; }
+    } catch { wrong = 'other'; }
     busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy');
-    if (wrong) { say(wrong, true); if (wrong !== WRONG.address) $('details', form)!.setAttribute('open', ''); site.focus(); return; }
+    if (wrong) { say((await rules()).problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
     await draw();
     say('Your plan is ready.');
     byId('planner-name')!.focus({ preventScroll: true });
@@ -61,21 +57,10 @@ if (form && board) {
   form.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[name="to"],select')) void draw(); });
   site.addEventListener('input', () => { if (error.textContent) say(calm ?? ''); });
 
-  const save = (name: string, type: string, text: string) => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
   $$<HTMLButtonElement>('[data-do]', board).forEach(b => {
     const label = b.textContent;
     b.addEventListener('click', async () => {
-      const r = await rules(), p = await plan(), job = b.dataset.do;
-      let said = 'Copied';
-      try {
-        if (job === 'redirects') { const f = r.redirectFile(p); said = p.redirects.length ? 'Downloaded' : 'No redirects needed'; if (p.redirects.length) save(f.name, f.type, f.text); }
-        else if (job === 'addresses') { save('addresses.csv', 'text/csv', r.addressFile(p)); said = 'Downloaded'; }
-        else await navigator.clipboard.writeText(job === 'text' ? r.planText(p) : location.href);
-      } catch { said = 'Copying was blocked'; }
+      const said = await (await rules()).deliver(await plan(), b.dataset.do ?? '');
       b.textContent = said; byId('planner-done')!.textContent = said;
       setTimeout(() => { b.textContent = label; }, 2000);
     });

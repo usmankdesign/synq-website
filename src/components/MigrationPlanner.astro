@@ -22,7 +22,7 @@ const tabs = [{ id: 'addresses', label: 'Addresses' }, { id: 'redirects', label:
 <div class="field"><label for="planner-site">{f.site}</label><input id="planner-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" aria-describedby="planner-site-error"><span class="field-error" id="planner-site-error"></span></div>
 <div class="field"><label for="planner-from">{f.from}</label><select id="planner-from" name="from"><option value="">Find out for me</option>{Object.entries(NAMES).map(([id, name]) => <option value={id}>{name}</option>)}<option value="other">Something else</option></select></div>
 </div>
-<fieldset class="field planner-targets"><legend>{f.to}</legend>{data.rules.items.map(p => <label class="planner-target"><input class="sr-only" type="radio" name="to" value={p.id} checked={p.id === 'framer'}><PlatformLogo id={p.id} /><span>{p.name}</span></label>)}</fieldset>
+<fieldset class="field planner-targets"><legend>{f.to}</legend>{data.rules.items.map(p => <label class="planner-target"><input type="radio" name="to" value={p.id} checked={p.id === 'framer'}><PlatformLogo id={p.id} /><span>{p.name}</span></label>)}</fieldset>
 <details class="planner-paste"><summary><span class="link">{f.paste}</span></summary><div class="field"><label for="planner-list">{f.list}</label><textarea id="planner-list" name="list" rows="5" spellcheck="false" placeholder={'/pricing\n/blog/our-first-article'}></textarea></div></details>
 <div class="planner-send"><Button type="submit" variant="primary">{f.button}</Button><p role="status" id="planner-status">{f.free} {f.hint}</p></div>
 </form>
