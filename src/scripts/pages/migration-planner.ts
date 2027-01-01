@@ -21,6 +21,7 @@ if (form && board && card) {
     const parts = (await rules()).renderPlan(await plan());
     $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
+    if (scan) $('.section-head p', board.parentElement!)!.textContent = board.dataset.yours!;
     mine.textContent = scan ? 'Your plan' : 'Example'; find.value = '';
     $$('[data-to]', board).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === target())));
     $$('[data-do="link"],[data-do="mail"]', board).forEach(b => { b.hidden = !scan || !!scan.list; });
