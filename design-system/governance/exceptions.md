@@ -10,7 +10,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | "Learn more" links before the questions | Usman, 2027-01-01 | All service pages |
 | Blue and pink as the flat ground of a scene, in about a third of the pictures; light blue, orange and pink inside the audit report | Pictures like those of "What you get" | Development pages |
 | Platform logos in their own colors in the platform cards, the chooser, the scenes and the route cards | Same rule as `/migrations` | Development pages |
-| The parts inside two scenes, and the title lines "The verdict" and "The plan" of the sample report, are not compared with each other | Pictures with different content; the cards and panels around them still are (`tools/consistency.py`) | Development pages |
+| The parts inside two scenes, the five sheets of the sample report, and the title lines "The verdict" and "The plan" of the sample report, are not compared with each other | Pictures with different content; the cards and panels around them still are (`tools/consistency.py`) | Development pages |
 | The lane labels and plan name of these pages (Architecture, Front end, Back end, Content, Launch, Next.js website) are measured like the earlier ones | Same components, same reasons (`tools/consistency.py`) | Development pages |
 
 ## 9.49.0 changes

@@ -80,6 +80,7 @@ ON_PURPOSE = [
     ('titles', '"Interface"', 'the same lane label in the schedule'),
     ('titles', '"Engineering"', 'the same lane label in the schedule'),
     ('siblings', 'div.scene', 'inside a picture of a development page: one shows code, the next a message or a list; the cards and panels around the pictures are still compared'),
+    ('siblings', 'div.audit-report > div.audit-sheet', 'five sheets of one sample report, drawn as a picture: a verdict, findings, a table, a schedule and a price'),
     ('titles', '"The verdict', 'the title line of a sheet in the sample report; below it stands the verdict as a figure, not a text'),
     ('titles', '"The plan', 'the title line of a sheet in the sample report; below it stand the weeks of a schedule, not a text'),
     ('siblings', 'ul.visual-frames', 'one page drawn at three screen sizes: the difference is the picture'),
