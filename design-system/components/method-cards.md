@@ -5,7 +5,7 @@ The steps of a method as Mist cards with an icon and a number: what we do, and t
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
 
-**Plain** `plain` leaves out the icon; in an ordered list the number stands in an accent disc in front of the name, and the text lines up with the name. For short cards in a narrow section, such as the checks and the checklist on `/tools/migration-planner`.
+**Plain** `plain` leaves out the icon; in an ordered list the number stands in an accent disc in front of the name, and the text lines up with the name. For short cards in a narrow section.
 
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 

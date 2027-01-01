@@ -59,7 +59,7 @@ export const startWork = (board: HTMLElement, { plan, draw, filter, press, fill,
   const ticked = async () => {
     await keep();
     const parts = renderPlan(await plan());
-    $$('[data-part="sum"],[data-part="live"],[data-part="nfixes"],[data-part="nmove"],[data-part="card"]').forEach(e => fill(e, parts[e.dataset.part as 'sum']));
+    $$('[data-part="sum"],[data-part="first"],[data-part="live"],[data-part="nfixes"],[data-part="nmove"],[data-part="card"]').forEach(e => fill(e, parts[e.dataset.part as 'sum']));
   };
   /* new places for URLs: the whole plan follows, the list keeps its search and filter */
   const decide = async (to: Record<string, string>) => {

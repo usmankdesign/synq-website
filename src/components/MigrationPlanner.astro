@@ -38,7 +38,8 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'rows', label: 'Redir
 <div class="planner-sum">
 <div class="planner-top"><div><p class="planner-sub" data-tag>{data.plan.example}</p><h3 class="planner-route" id="planner-name" data-part="route" set:html={plan.route} /></div>
 <div class="planner-acts"><button type="button" data-try>{f.button}</button><button type="button" data-do="link" hidden>Copy link</button><button type="button" data-do="mail" hidden>Email it</button><button type="button" data-do="print">Save as PDF</button></div></div>
-<div class="planner-main" data-part="sum" set:html={plan.sum} />
+<div class="planner-main"><div data-part="sum" set:html={plan.sum} /><div class="planner-site" data-part="map" set:html={plan.map} /></div>
+<div class="planner-first" data-part="first" set:html={plan.first} />
 <div class="planner-offer"><h4>{data.plan.brief.title}</h4><p>{data.plan.brief.text}</p><Button variant="inverse" data-do="text">{data.plan.brief.button}</Button><a class="link link--inverse" href="intro.html" data-part="size" set:html={plan.size} /></div>
 </div>
 <div class="planner-nav"><div class="planner-tabs" role="tablist" aria-label="Parts of the plan">{tabs.map((t, i) => <button type="button" role="tab" id={`tab-plan-${t.id}`} aria-controls={`plan-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}>{t.label}<span data-part={`n${t.id}`} set:html={plan[`n${t.id}`]} /></button>)}</div><p class="planner-live" data-part="live" set:html={plan.live} /></div>
@@ -62,6 +63,6 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'rows', label: 'Redir
 <form class="planner-mail" id="planner-launch" novalidate data-first={data.plan.launch.first} data-none={data.plan.launch.none} data-empty={data.plan.launch.empty}><label class="sr-only" for="planner-new">{data.plan.launch.label}</label><input id="planner-new" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="new.yourcompany.com" aria-describedby="planner-launch-say"><Button type="submit" variant="primary">{data.plan.launch.button}</Button></form>
 <p class="planner-how" id="planner-launch-say" role="status"></p><div data-part="landed" set:html={plan.landed} /></div>
 <div class="planner-pair"><div class="planner-box"><h3>{data.plan.mail.title}</h3><p class="planner-lede">{data.plan.mail.text}</p><div class="planner-mail"><label class="sr-only" for="planner-mail">{data.plan.mail.label}</label><input id="planner-mail" type="email" autocomplete="email" placeholder="you@company.com"><Button variant="primary" data-do="mail">{data.plan.mail.button}</Button></div></div>
-<div class="planner-box"><h3>{data.plan.us.title}</h3><p class="planner-lede">{data.plan.us.text}</p><div class="planner-bar"><Button variant="primary" href="intro.html">{data.plan.us.button}</Button></div></div></div></div>
+<div class="planner-box planner-us"><h3>{data.plan.us.title}</h3><p class="planner-lede">{data.plan.us.text}</p><div class="planner-bar"><Button variant="inverse" href="intro.html">{data.plan.us.button}</Button></div></div></div></div>
 <p class="sr-only" role="status" id="planner-done"></p>
 </div>}

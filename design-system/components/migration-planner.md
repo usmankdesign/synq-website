@@ -3,6 +3,8 @@ A free tool: an address and a new platform go in, a plan for the move comes out.
 
 **Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` in `<Section tone="muted" id="plan" hidden>`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the whole header is dark, scrolled and with a menu open too. Copy and example: `src/data/migration-planner.json`.
 
+**Gauge and map** The score is a gauge (`.planner-ring`, `--ring` 0 to 100): lit lines run from rose to mint, the rest stay dim. The map (`.planner-map`) draws one square for each URL: mint stays, sky moves, lavender needs a decision. Above 200 URLs (96 in the hero card) a square stands for several and the legend says how many. Both are decoration for screen readers: the number, the verdict and the legend carry the same facts as text. The gauge sweeps and the squares pop in once; reduced motion turns both off.
+
 **Order** the field with one example card. The plan below is closed until a website is scanned or "See an example plan" is pressed; then the page goes to it. Platform, old platform and a list of old URLs are under "Options".
 
 **Card** a ring with the score, one sentence, the issues by weight, three numbers and what to fix first. While a website is read, it shows the steps and the ring fills.
