@@ -288,13 +288,15 @@ The steps of a method as Mist cards with an icon and a number: what we do, and t
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
 
-comp('FactTable', 'Content', 760, """
+comp('FactTable', 'Content', 500, """
 # Fact table
-Website platforms side by side: what each one is right for, then eight facts. Used for "Framer, Webflow or code?" on the Framer, Webflow, Astro and Next.js pages.
+Website platforms side by side, seven short facts. Used for "Framer, Webflow or code?" on the Framer, Webflow, Astro and Next.js pages.
 
-**Markup** `<FactTable slot="platforms" {...data.platforms} />`: `label`, `own` (the text of the tag), `corner`, `heads` (platform, name, line, link) and `rows` (name, and for each platform a bold answer with one short detail).
+**Markup** `<FactTable slot="platforms" {...data.platforms} />`: `label`, `own` (the text of the tag), `heads` (platform, name, and for the others `href` and `label`) and `rows` (name, and one text for each platform).
 
-**Look** Mist table, the platform of the page first, white and with a tag. Every answer is two or three words in semibold, so the table can be read by the bold words alone. A link to each platform's page closes the column.
+**Content** one line in every cell, at most about 30 characters. A fact that needs two lines belongs in the questions below.
+
+**Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
 
 **Small screens** up to 760px one platform at a time, chosen with a switch above the table (radio buttons and CSS, no script). Nothing scrolls sideways.
 

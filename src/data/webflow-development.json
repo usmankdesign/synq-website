@@ -67,171 +67,79 @@
   },
   "label": "Webflow, Framer and Astro, compared",
   "own": "This page",
-  "corner": "Pick it when",
   "heads": [
    {
     "id": "webflow",
-    "name": "Webflow",
-    "text": "You have a lot of linked content.",
-    "link": {
-     "href": "#pricing",
-     "label": "See prices"
-    }
+    "name": "Webflow"
    },
    {
     "id": "framer",
     "name": "Framer",
-    "text": "Design leads and time is short.",
-    "link": {
-     "href": "services/framer-development.html",
-     "label": "Framer development"
-    }
+    "href": "services/framer-development.html",
+    "label": "Framer development"
    },
    {
     "id": "astro",
     "name": "Astro",
-    "text": "Speed and search come first.",
-    "link": {
-     "href": "services/astro-development.html",
-     "label": "Astro development"
-    }
+    "href": "services/astro-development.html",
+    "label": "Astro development"
    }
   ],
   "rows": [
    {
+    "name": "Best for",
+    "cells": [
+     "Sites with a lot of content",
+     "Design-led sites, live soon",
+     "Speed and search"
+    ]
+   },
+   {
     "name": "Who edits pages",
     "cells": [
-     [
-      "Marketing and writers",
-      "Writers can’t break the design"
-     ],
-     [
-      "Marketing",
-      "Right on the page, no code"
-     ],
-     [
-      "Writers in a CMS",
-      "Developers change the layouts"
-     ]
+     "Marketing and writers",
+     "Marketing, right on the page",
+     "Writers, in a CMS"
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     [
-      "Three to four weeks",
-      "The content setup takes some of it"
-     ],
-     [
-      "About three weeks",
-      "A landing page in five to seven days"
-     ],
-     [
-      "Three to four weeks",
-      "A landing page in five to seven days"
-     ]
+     "3 to 4 weeks",
+     "About 3 weeks",
+     "3 to 4 weeks"
     ]
    },
    {
     "name": "Content",
     "cells": [
-     [
-      "Linked collections",
-      "Stories, people and products that connect"
-     ],
-     [
-      "Simple collections",
-      "Up to 2,500 items on the Pro plan"
-     ],
-     [
-      "Any CMS you like",
-      "In the shape your content needs"
-     ]
+     "Built in, linked collections",
+     "Built in, up to 2,500 items",
+     "Any CMS you like"
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     [
-      "Strong",
-      "Takes longer to set up than Framer"
-     ],
-     [
-      "Its strongest side",
-      "Springs, scroll and hover without code"
-     ],
-     [
-      "Anything",
-      "Written by a developer, loaded where needed"
-     ]
-    ]
-   },
-   {
-    "name": "Speed",
-    "cells": [
-     [
-      "Fast",
-      "After old scripts and styles are removed"
-     ],
-     [
-      "Fast",
-      "When pictures and effects stay light"
-     ],
-     [
-      "The fastest here",
-      "Almost no script on a page"
-     ]
+     "Strong, takes longer to set up",
+     "Its strongest side, no code",
+     "Anything, written in code"
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     [
-      "Included",
-      "Part of the Webflow plan"
-     ],
-     [
-      "Included",
-      "Part of the Framer plan"
-     ],
-     [
-      "Your own account",
-      "Runs on almost any host"
-     ]
+     "Included in the plan",
+     "Included in the plan",
+     "Your own account, any host"
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     [
-      "Basic",
-      "Through other tools"
-     ],
-     [
-      "Not made for it",
-      "Use a product behind the website"
-     ],
-     [
-      "A few live parts",
-      "Not a whole product"
-     ]
-    ]
-   },
-   {
-    "name": "Skip it if",
-    "cells": [
-     [
-      "Speed of editing matters most",
-      "Framer is quicker for small teams"
-     ],
-     [
-      "You publish hundreds of pages",
-      "Content gets hard to manage"
-     ],
-     [
-      "Marketing draws its own layouts",
-      "A visual builder suits you better"
-     ]
+     "Basic, through other tools",
+     "Forms only",
+     "A few live parts"
     ]
    }
   ]

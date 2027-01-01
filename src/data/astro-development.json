@@ -217,171 +217,79 @@
   },
   "label": "Astro, Framer and Webflow, compared",
   "own": "This page",
-  "corner": "Pick it when",
   "heads": [
    {
     "id": "astro",
-    "name": "Astro",
-    "text": "Speed and search come first.",
-    "link": {
-     "href": "#pricing",
-     "label": "See prices"
-    }
+    "name": "Astro"
    },
    {
     "id": "framer",
     "name": "Framer",
-    "text": "Design leads and time is short.",
-    "link": {
-     "href": "services/framer-development.html",
-     "label": "Framer development"
-    }
+    "href": "services/framer-development.html",
+    "label": "Framer development"
    },
    {
     "id": "webflow",
     "name": "Webflow",
-    "text": "You have a lot of linked content.",
-    "link": {
-     "href": "services/webflow-development.html",
-     "label": "Webflow development"
-    }
+    "href": "services/webflow-development.html",
+    "label": "Webflow development"
    }
   ],
   "rows": [
    {
+    "name": "Best for",
+    "cells": [
+     "Speed and search",
+     "Design-led sites, live soon",
+     "Sites with a lot of content"
+    ]
+   },
+   {
     "name": "Who edits pages",
     "cells": [
-     [
-      "Writers in a CMS",
-      "Developers change the layouts"
-     ],
-     [
-      "Marketing",
-      "Right on the page, no code"
-     ],
-     [
-      "Marketing and writers",
-      "Writers can’t break the design"
-     ]
+     "Writers, in a CMS",
+     "Marketing, right on the page",
+     "Marketing and writers"
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     [
-      "Three to four weeks",
-      "A landing page in five to seven days"
-     ],
-     [
-      "About three weeks",
-      "A landing page in five to seven days"
-     ],
-     [
-      "Three to four weeks",
-      "The content setup takes some of it"
-     ]
+     "3 to 4 weeks",
+     "About 3 weeks",
+     "3 to 4 weeks"
     ]
    },
    {
     "name": "Content",
     "cells": [
-     [
-      "Any CMS you like",
-      "In the shape your content needs"
-     ],
-     [
-      "Simple collections",
-      "Up to 2,500 items on the Pro plan"
-     ],
-     [
-      "Linked collections",
-      "Stories, people and products that connect"
-     ]
+     "Any CMS you like",
+     "Built in, up to 2,500 items",
+     "Built in, linked collections"
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     [
-      "Anything",
-      "Written by a developer, loaded where needed"
-     ],
-     [
-      "Its strongest side",
-      "Springs, scroll and hover without code"
-     ],
-     [
-      "Strong",
-      "Takes longer to set up than Framer"
-     ]
-    ]
-   },
-   {
-    "name": "Speed",
-    "cells": [
-     [
-      "The fastest here",
-      "Almost no script on a page"
-     ],
-     [
-      "Fast",
-      "When pictures and effects stay light"
-     ],
-     [
-      "Fast",
-      "After old scripts and styles are removed"
-     ]
+     "Anything, written in code",
+     "Its strongest side, no code",
+     "Strong, takes longer to set up"
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     [
-      "Your own account",
-      "Runs on almost any host"
-     ],
-     [
-      "Included",
-      "Part of the Framer plan"
-     ],
-     [
-      "Included",
-      "Part of the Webflow plan"
-     ]
+     "Your own account, any host",
+     "Included in the plan",
+     "Included in the plan"
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     [
-      "A few live parts",
-      "Not a whole product"
-     ],
-     [
-      "Not made for it",
-      "Use a product behind the website"
-     ],
-     [
-      "Basic",
-      "Through other tools"
-     ]
-    ]
-   },
-   {
-    "name": "Skip it if",
-    "cells": [
-     [
-      "Marketing draws its own layouts",
-      "A visual builder suits you better"
-     ],
-     [
-      "You publish hundreds of pages",
-      "Content gets hard to manage"
-     ],
-     [
-      "Speed of editing matters most",
-      "Framer is quicker for small teams"
-     ]
+     "A few live parts",
+     "Forms only",
+     "Basic, through other tools"
     ]
    }
   ]
