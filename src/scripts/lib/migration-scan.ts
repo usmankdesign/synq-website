@@ -1,6 +1,6 @@
 /* Migration scan: the calls to functions/api/plan.ts, one after another, so the page can show each step. Only the first has to succeed: a later
  * step without an answer leaves its facts out, and the plan says so. Loaded with lib/migration-plan.ts when the form is used. */
-import { keyPaths, strayLinks, type Host, type Read, type Scan, type Test } from './migration-plan';
+import { buildPlan, keyPaths, strayLinks, type Host, type Read, type Scan, type Test } from './migration-plan';
 
 const ask = async <T>(body: object): Promise<T | null> => {
   try {
@@ -30,7 +30,10 @@ export const scanSite = async (address: string, pasted: string[], step: (done: n
   step(3, found);
   const test = async (paths: string[]) => (await Promise.all(inGroups(paths, 20).map(group => ask<Test[]>({ site, test: group })))).flatMap(x => x ?? []);
   const stray = strayLinks(scan), listed = new Set([...scan.pages.map(([p]) => p), ...stray]), gone = pasted.filter(p => !listed.has(p));
-  const [tests, old] = await Promise.all([test(stray.slice(0, 40)), test(spread(gone, 60))]);
+  // the links show which pages matter most: the ones not read yet are read now
+  const missed = buildPlan(scan, 'astro').keys.filter(k => !scan.reads!.some(r => r.path === k.path)).map(k => k.path).slice(0, 8);
+  const [tests, old, more] = await Promise.all([test(stray.slice(0, 40)), test(spread(gone, 60)), missed.length ? ask<Read[]>({ site, read: missed }) : null]);
+  scan.reads.push(...more ?? []);
   scan.tests = tests;
   if (pasted.length) scan.old = { known: gone.length, tests: old };
   step(4, found);

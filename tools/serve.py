@@ -72,7 +72,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             data = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/data/migration-planner.json')
             if os.path.exists(data):
                 fact = {**json.load(open(data))['example'], 'site': 'scanned.test'}; asked = json.loads(sent or b'{}')
-                body = json.dumps(fact['reads'] if 'read' in asked else fact['tests'] if 'test' in asked else fact['tags'] if 'tags' in asked else {k: v for k, v in fact.items() if k not in ('reads', 'tests', 'old', 'tags')}).encode()
+                body = json.dumps(fact['reads'] if 'read' in asked else fact['tests'] if 'test' in asked else fact['hosts'] if 'hosts' in asked else fact['tags'] if 'tags' in asked else {k: v for k, v in fact.items() if k not in ('reads', 'tests', 'old', 'hosts', 'tags')}).encode()
         self.send_response(200 if self.path.startswith(('/api/contact', '/api/plan')) else 404)
         self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers()
         self.wfile.write(body)
