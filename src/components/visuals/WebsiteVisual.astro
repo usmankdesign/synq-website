@@ -21,7 +21,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 </>}
 {x.kind === 'answer' && <>
 <p class="visual-ask" style={at(0)}>{x.ask}</p>
-<div class="visual-reply" style={at(3)}><Tile icon="sparkle" tone="blue" /><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
+<div class="visual-reply" style={at(3)}><Tile icon="sparkle" tone="sky" /><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
 <p class="visual-source" style={at(8)}><Tile icon="book" /><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
 <p class="visual-prompt"><span>{x.prompt}</span><i><Icon name="arrow-right" /></i></p>
 </>}
@@ -43,5 +43,5 @@ const icon = (name: string) => `ui/${name}` as IconName;
 <div class="visual-score"><p><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><strong>{x.score[0]}</strong></p><p><strong>{x.score[1]}</strong><span class="visual-quiet">{x.score[2]}</span></p></div>
 <ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text, tone]: string[], n: number) => <li style={at(n * 2)}><Tile icon={i} tone={tone} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
 </>}
-{x.phone && <img slot="over" class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
+{x.phone && <img class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
 </ResultVisual>

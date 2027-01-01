@@ -1,0 +1,15 @@
+---
+// FactTable: platforms beside each other, at most two lines in every cell. own: the platform of the page comes first, in light gray with a tag; the names of the others open their pages.
+// Up to 760px one platform is shown at a time; the switch above the table (radio buttons and CSS :has(), no script) picks it. See design-system/components/fact-table.md.
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/fact-table.css';
+interface Props { label: string; own: string; heads: { id: string; name: string; href?: string; label?: string }[]; rows: { name: string; cells: string[] }[] }
+const { label, own, heads, rows } = Astro.props;
+---
+<div class="fact-table">
+<fieldset class="fact-switch"><legend class="sr-only">Choose a platform</legend>{heads.map((h, i) => <label><input class="sr-only" type="radio" name="fact-platform" value={i + 1} checked={!i}>{h.name}</label>)}</fieldset>
+<table aria-label={label}>
+<thead><tr><td></td>{heads.map(h => <th scope="col"><div class="fact-head"><PlatformLogo id={h.id} />{h.href ? <TextLink href={h.href} aria-label={h.label}>{h.name}</TextLink> : <><span>{h.name}</span><span class="tag tag--sm tag--accent">{own}</span></>}</div></th>)}</tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row">{r.name}</th>{r.cells.map(c => <td>{c}</td>)}</tr>)}</tbody>
+</table></div>

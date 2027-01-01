@@ -15,12 +15,12 @@ const at = (i: number) => `--i:${i}`;
 <ResultVisual example={x}>
 {x.kind === 'outline' && <div class="visual-shell visual-deck">
 <ol class="visual-sorter">{x.slides.map(([name, pic, tone]: string[], i: number) => <li class:list={[!i && 'is-on']} style={at(i)}><span>{i + 1}</span><div class:list={['visual-mini', i === 4 && 'is-ask', tone && `is-${tone}`]}>{pic ? <Icon name={`ui/${pic}`} /> : i === 3 ? [30, 45, 62, 85].map(h => <i style={`height:${h}%`}></i>) : name}</div></li>)}</ol>
-<div class="visual-pane"><div class="visual-slide is-orange" style={at(3)}><p class="visual-line">{x.line}</p><div><p class="visual-days">{Array.from({ length: 9 }, (_, i) => <i style={at(4 + i)}></i>)}</p><p class="visual-row is-between">{x.days.map((t: string) => <span>{t}</span>)}</p></div></div>
+<div class="visual-pane"><div class="visual-slide is-peach" style={at(3)}><p class="visual-line">{x.line}</p><div><p class="visual-days">{Array.from({ length: 9 }, (_, i) => <i style={at(4 + i)}></i>)}</p><p class="visual-row is-between">{x.days.map((t: string) => <span>{t}</span>)}</p></div></div>
 <div class="visual-row visual-note" style={at(6)}><Tile icon="chat" /><p class="visual-name"><strong>{x.note[0]}</strong><span class="visual-quiet">{x.note[1]}</span></p></div></div>
 </div>}
 {x.kind === 'slide' && <div class="visual-versions">
 <div><p class="visual-quiet">{x.labels[0]}</p><div class="visual-slide is-old"><strong>{x.old[0]}</strong><ul>{x.old.slice(1).map((t: string) => <li>{t}</li>)}</ul><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20V0A20 20 0 0 1 37.300 30Z" /><path d="M20 20L37.300 30A20 20 0 0 1 2.700 30Z" /><path d="M20 20L2.700 30A20 20 0 0 1 20 0Z" /></svg></div></div>
-<div style={at(4)}><b class="visual-pill is-on">{x.labels[1]}</b><div class="visual-slide is-blue"><div class="visual-card is-float visual-row"><Tile icon={x.still[0]} tone="yellow" /><p class="visual-name"><strong>{x.still[1]}</strong><span class="visual-quiet">{x.still[2]}</span></p><CheckMark /></div><p class="visual-line">{x.line}</p><span class="visual-page-number">{x.page}</span></div></div>
+<div style={at(4)}><b class="visual-pill is-on">{x.labels[1]}</b><div class="visual-slide is-sky"><div class="visual-card is-float visual-row"><Tile icon={x.still[0]} tone="yellow" /><p class="visual-name"><strong>{x.still[1]}</strong><span class="visual-quiet">{x.still[2]}</span></p><CheckMark /></div><p class="visual-line">{x.line}</p><span class="visual-page-number">{x.page}</span></div></div>
 </div>}
 {x.kind === 'growth' && <>
 <p class="visual-line">{x.headline}</p><p class="visual-quiet">{x.label}</p>
@@ -31,7 +31,7 @@ const at = (i: number) => `--i:${i}`;
 <p class="visual-row is-between visual-foot visual-quiet"><span>{x.source}</span><span>{x.page}</span></p>
 </>}
 {x.kind === 'mail' && <>
-<div class="visual-row"><Tile icon="user" tone="orange" /><p class="visual-name"><strong>{x.sender[0]}</strong><span class="visual-quiet">{x.sender[1]}</span></p><span class="visual-quiet">{x.sender[2]}</span></div>
+<div class="visual-row"><Tile icon="user" tone="peach" /><p class="visual-name"><strong>{x.sender[0]}</strong><span class="visual-quiet">{x.sender[1]}</span></p><span class="visual-quiet">{x.sender[2]}</span></div>
 <p class="visual-name"><strong>{x.subject}</strong><span class="visual-quiet">{x.text}</span></p>
 <div class="visual-file" style={at(4)}><div class="visual-covers"><div class={`visual-slide is-${x.slide[2]}`}><Tile icon={x.slide[1]} /><p class="visual-line">{x.slide[0]}</p></div><div>{x.next.map(([i, tone]: string[]) => <Still icon={i} tone={tone} />)}</div></div><p class="visual-row"><Icon name="ui/slides" /><strong class="visual-grow">{x.file[0]}</strong><span class="visual-quiet">{x.file[1]}</span></p></div>
 <p class="visual-buttons">{x.buttons.map((t: string) => <b class="visual-button is-light">{t}</b>)}</p>

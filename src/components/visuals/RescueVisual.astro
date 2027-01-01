@@ -1,0 +1,30 @@
+---
+// The pictures of the AI MVP cleanup page: one plain idea each. What is selected is yellow on black and dark gold on white. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+---
+{pic === 'triage' && <Picture {...common} icon="ui/search" title="Your app, part by part" end={['pill/gray/Example']} note={['ok', 'Most of it can stay', 'You see the price before any work starts']}>
+<div class="tool-three">{[['Keep', '15', 'mint'], ['Repair', '8', 'yellow'], ['Rebuild', '3', 'rose']].map(([n, v, t], i) => <div class={`tool-card tool-tone is-${t}`} style={`--i:${i}`}><p>{n}</p><p class="tool-number">{v}</p></div>)}</div>
+<div class="tool-box">{[['Calendar', 'Works as it should', 'mint', 'Keep'], ['Search', 'Slow with many customers', 'yellow', 'Repair'], ['Payments', 'Can be tricked', 'rose', 'Rebuild']].map(([n, s, t, l]) => <div class="scene-row"><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}
+
+{pic === 'design' && <Picture {...common} dark icon="ui/component" title="The save button" note={['ok', 'One look on all 31 screens', 'People trust what looks planned']}>
+<div class="tool-card"><p class="scene-quiet">What we found</p><div class="scene-looks">{[['Save', '1'], ['SAVE', '2'], ['Save', '3'], ['Save it', '4'], ['save', '5']].map(([n, l]) => <span data-look={l}>{n}</span>)}</div></div>
+<div class="tool-page tool-on"><p class="scene-quiet">What people see now</p><p class="tool-between"><span>Your name</span>Alex</p><p class="tool-between"><span>Language</span>English</p><p class="tool-row"><Bit v="btn/Save changes" /><Bit v="ghost/Cancel" /></p></div></Picture>}
+
+{pic === 'server' && <Picture {...common} icon="ui/shield" title="Someone wants to delete a file" note={['icon/lock', 'Stopped', 'Your app asks before it says yes']}>
+<div class="tool-steps">{[['user', 'Who is asking?', 'A guest from another team', ''], ['key', 'May they do this?', 'Only the owner may delete files', ''], ['close', 'The file stays', 'You can see who tried, and when', 'rose']].map(([i, a, b, t], k) => <div class:list={['tool-box', k === 2 && 'tool-on']} style={`--i:${k}`}><div class="scene-row"><i class:list={['scene-icon', t && `tool-tint is-${t}`]}><Icon name={i === 'close' ? 'close' : `ui/${i}`} /></i><p><strong>{a}</strong><span>{b}</span></p>{k < 2 && <span class="scene-end"><Bit v={k ? 'pill/rose/No' : 'pill/gray/Checked'} /></span>}</div></div>)}</div></Picture>}
+
+{pic === 'data' && <Picture {...common} dark icon="ui/receipt" title="The same page, two customers" end={['pill/gray/Example']} note={['icon/shield', 'Everybody sees only their own', 'Tested with a second account']}>
+<div class="tool-two">{[['design', 'Customer A'], ['growth', 'Customer B']].map(([f, n], i) => <div class="tool-stack" style={`--i:${i}`}><p class="tool-row"><Bit v={`face/${f}`} /><strong>{n}</strong></p><div class="tool-box">{[['Bill 41', '$1,200'], ['Bill 42', '$480'], ['Bill 43', '$2,480']].map(([a, b], k) => { const own = i ? k === 2 : k < 2; return <div class:list={['scene-row', !own && 'tool-locked']}><p><strong>{own ? a : 'Hidden'}</strong></p><span class="scene-end">{own ? b : <Icon name="ui/lock" />}</span></div>; })}</div></div>)}</div></Picture>}
+
+{pic === 'tests' && <Picture {...common} icon="ui/play" title="After every change" end={['pill/mint/All work']} note={['ok', 'Keep building with AI', 'You hear about a problem before your customers']}>
+<div class="tool-row tool-score"><p class="tool-number">96 of 96</p><p class="scene-quiet">things people do in your app, tried in 48 seconds</p></div>
+<div class="tool-box">{['Sign up with a new account', 'Pay and get the paid plan', 'Open only your own files', 'Ask the AI and keep the answer'].map(n => <div class="scene-row"><p><strong>{n}</strong></p><span class="scene-end scene-quiet"><span class="is-extra">Works</span><Bit v="ok" /></span></div>)}</div></Picture>}
+
+{pic === 'handover' && <Picture {...common} dark icon="ui/book" title="Start here" sub="the guide to your app" note={['face/build', '“I understood it before lunch.”', 'What the first morning should feel like']}>
+<div class="tool-box">{[['How to open the app', 'Ten minutes, step by step'], ['Where everything lives', 'With a map of the app'], ['How to add a screen', 'With parts that are ready'], ['How to work with your AI tool', 'The rules it has to follow']].map(([a, b], i) => <div class:list={['scene-row', !i && 'is-on']}><i class="scene-icon">{i + 1}</i><p><strong>{a}</strong><span>{b}</span></p></div>)}</div></Picture>}

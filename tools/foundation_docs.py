@@ -68,15 +68,18 @@ USE = {
  '--color-mask-opaque': 'The opaque stop of a CSS mask', '--color-accent': 'Bright Yellow: status dots, highlights, the one accent per view',
  '--color-accent-soft': 'Soft yellow fill behind Dark Gold text', '--color-accent-strong': 'Dark Gold: hover of black buttons and links', '--color-focus-ring': 'Keyboard focus ring',
 }
-brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-2'), ('Bright Yellow', '--color-yellow-9'), ('Dark Gold', '--color-yellow-12'), ('Error red', '--color-red-11'),
-         ('Bright Orange', '--color-orange-9'), ('Dark Purple', '--color-orange-12'), ('Bright Blue', '--color-blue-9'), ('Dark Charcoal', '--color-blue-12'), ('Bright Pink', '--color-pink-9'), ('Dark Maroon', '--color-pink-12')]
+brand = [('Black', '--color-black'), ('White', '--color-white'), ('Mist', '--color-gray-3'), ('Bright Yellow', '--color-yellow-9'), ('Dark Gold', '--color-yellow-12'), ('Error red', '--color-red-11'),
+         ('Yellow light', '--color-yellow-4'), ('Yellow hover', '--color-yellow-10'), ('Gold black', '--color-gold-black')]
+SOFT = [('Butter', '--color-yellow-6')] + [(n.capitalize(), f'--color-{n}') for n in ('peach', 'rose', 'lavender', 'sky', 'mint')]
+SOFT_USE = {'Butter': 'AI', 'Peach': 'Design', 'Rose': 'Removed, missing or wrong', 'Lavender': 'Strategy', 'Sky': 'Build', 'Mint': 'Growth; added, passed or live'}
+DEEP = ['gold', 'violet', 'cobalt', 'ember', 'forest', 'midnight']
 STEP = [  # step -> job (same for every scale) and where Synq uses it
- (1, 'Page background', 'White page, white card on Mist'), (2, 'Subtle background', 'Mist panels and cards; hover tint on white'),
- (3, 'UI element background', 'Nav pill, disabled field fill, hairlines inside cards'), (4, 'Hovered element', 'Mist hover, image placeholder'),
- (5, 'Selected or pressed element', 'Reserved for pressed and selected states'), (6, 'Subtle borders', 'Dividers, card outlines, rules, inactive dots'),
+ (1, 'Page background', 'White page, white card on Mist'), (2, 'Subtle background', 'The faintest panel'),
+ (3, 'UI element background', 'Mist panels and cards; hover tint on white, disabled field fill'), (4, 'Hovered element', 'Hairlines inside cards'),
+ (5, 'Selected or pressed element', 'Mist hover, image placeholder, card outlines'), (6, 'Subtle borders', 'Dividers, rules, inactive dots'),
  (7, 'UI borders', 'Carousel and chip dots, strong ornaments'), (8, 'Strong borders', 'Hover outlines, separators, disabled text, the grey headline line'),
  (9, 'Solid colour', 'Bright Yellow (the accent) on the yellow scale'), (10, 'Hovered solid; meta text on gray', 'Tertiary text (gray), yellow hover'),
- (11, 'Low-contrast text', 'Secondary text (gray), dark yellow text'), (12, 'High-contrast text', 'Body text: black (gray), Dark Gold (yellow)')]
+ (11, 'Low-contrast text', 'Secondary text (gray), dark yellow text'), (12, 'High-contrast text', 'Body text: near-black (gray), Dark Gold (yellow)')]
 def steps(sc): return [f'--color-{sc}-{i}' for i in range(1, 13)]
 STEP_JOB = {}
 roles = [(t, rx) for t, rx in [('Text', r'--color-text-'), ('Links', r'--color-link'), ('Surfaces', r'--color-(bg|surface)-'), ('Borders', r'--color-border-'),
@@ -87,13 +90,17 @@ c = ['# Colour\n',
      '\n## Scales\n',
      'Colour follows the structure Radix Colors and Vercel\'s Geist use: complete scales of **12 steps**, the same steps for every hue, and **each step designed for a job**. '
      'Steps 1 and 2 are backgrounds, 3 to 5 component backgrounds, 6 to 8 borders, 9 and 10 solid colour, 11 and 12 text. Choosing a colour means choosing a job, not a percentage.\n\n'
-     '- `gray-1` to `gray-12`: the neutral scale, from the white page (1) and Mist (2) to black text (12).\n'
+     '- `gray-1` to `gray-12`: the neutral scale, from the white page (1) and Mist (3) to near-black text (12).\n'
      '- `gray-a1` to `gray-a12`: the same steps as transparent black. They render exactly the solid step on white and stay right on Mist and over photos. Borders, text and hovers use these.\n'
      '- `yellow-1` to `yellow-12`: Bright Yellow is step 9, Dark Gold step 12; steps 1 to 8 are its tints. `yellow-a1` to `yellow-a12` are the alpha twins.\n'
      '- `red-1` to `red-12`, `red-a1` to `red-a12`: feedback. The error red is step 11; the other steps follow the Radix red scale.\n'
-     '- `orange-1` to `orange-12`, `blue-1` to `blue-12`, `pink-1` to `pink-12` and their alpha twins: the extended palette. Step 9 is the bright color, step 12 its dark partner for text and icons on it.\n'
      '- `black-a1` to `black-a12`, `white-a1` to `white-a12`: overlays at fixed opacities (5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95%), for scrims, shadows and everything on black, exactly as in Radix.\n\n'
      '**Contrast is built in.** Steps 11 and 12 pass 4.5:1 on steps 1 to 3 of the same scale; `tools/lint_tokens.py` checks every scale is complete, every step is a clear step from the last, every alpha twin matches its solid step, and the brand anchors stay exact.\n\n',
+     '\n## Extended palette\n',
+     'Chosen by Usman on 2027-01-01. It replaces the orange, blue and pink pairs.\n\n**Soft colors** carry near-black text. Each has a light tint, halfway to white. They also run together as one gradient, `--effect-soft-flow`. A color keeps its meaning everywhere.\n\n',
+     table(['Name', 'Token', 'Value', 'Light tint', 'Stands for'], [(n, code(t), code(T[t]), code(T.get(t + '-light', T['--color-yellow-4'])), SOFT_USE[n]) for n, t in SOFT]),
+     '\n**Deep gradients** carry white text; every stop passes 4.5:1. They run from "from" to "to" at 160 degrees, with "turn" as a glow at the top right.\n\n',
+     table(['Name', 'Token', 'From', 'To', 'Turn'], [(d.capitalize(), code(f'--effect-deep-{d}'), *[code(T[f'--color-deep-{d}-{s}']) for s in ('from', 'to', 'turn')]) for d in DEEP]),
      '\n## What each step is for\n',
      table(['Step', 'Job', 'At Synq', 'gray', 'gray-a', 'yellow'], [(str(n), job, use, code(res(T[f'--color-gray-{n}'])), code(T[f'--color-gray-a{n}']), code(T[f'--color-yellow-{n}'])) for n, job, use in STEP]),
      '\n## Text contrast\n',
@@ -104,7 +111,7 @@ for title, rx in roles:
 c += ['\n## Rules\n',
       '- **One grey per panel.** Never put Mist on Mist: a card on a Mist panel is white (`--color-surface-raised`).\n',
       '- **Yellow is a signal**, not a fill: dots, a highlighted tag, a funding stage. One accent per view; never a yellow button or section.\n',
-      '- **The extended palette is only for the lanes of a schedule with their cards, the service pills of `<TeamPlan>` and the pictures of `<ResultVisual>`**, in light tints, never for icons elsewhere. In a picture they take about 30%, beside 70% black, white, gray and yellow. Each bright color carries text and icons in its own dark partner only, always with a label, never as the only signal. Buttons, links and section backgrounds stay black, white and Mist.\n',
+      '- **The extended palette is only for the lanes of a schedule with their cards, the service pills of `<TeamPlan>`, the left edge of the cards of `<SelfCheck>` and `<AuditReport>`, and the pictures (`foundations/pictures.md`)**, in light tints, never for icons elsewhere. In a picture they take about 30%, beside 70% black, white, gray and yellow. Text and icons on a soft color are near-black, always with a label, never as the only signal. Deep gradients are in the system but on no page yet: Usman decides where they go. Buttons, links and section backgrounds stay black, white and Mist.\n',
       '- **Hover matches.** A text link hovers to the same colour as the black button hover (`--color-link-hover` = `--color-accent-strong`); on black, links hover yellow.\n',
       '- **Roles, not tints.** Pages and components use roles (`--color-text-tertiary`), never a scale step (`--color-gray-a10`); `tools/lint_tokens.py` fails on a step outside `tokens.css`. A new need maps to a step by its job; scales never grow past 12.\n',
       '- **Contrast.** Body (`gray-12`), secondary (`gray-a11`) and tertiary text (`gray-a10`) meet WCAG AA on white and Mist. Tertiary on black is `white-a7` (5.3:1). Disabled (`gray-a8`) is for disabled controls and the grey second line of headlines, an accepted exception.\n',

@@ -1,0 +1,26 @@
+---
+// WhyCards: three reasons for a platform, each with a small live picture. The pictures are data: bars, rows, fields or a terminal. See design-system/components/why-cards.md.
+// The parts come from the product pictures (visual.css, visual-window.css); while a card scrolls in, its parts arrive one after the other.
+import Icon from './Icon.astro';
+import '../../css/components/visual.css';
+import '../../css/components/why-cards.css';
+type Tone = 'sky' | 'yellow' | 'peach' | 'rose' | '';
+interface Picture { alt: string; title: string; tag: [string, Tone]; kind: 'bars' | 'rows' | 'fields' | 'terminal' | 'shared'; rows: string[][]; foot?: [string, string, string] }
+interface Props { items: { name: string; text: string; picture: Picture }[] }
+const { items } = Astro.props;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (n: string) => `ui/${n}` as IconName;
+const at = (i: number) => `--i:${i}`;
+---
+<ul class="why-cards">{items.map(({ name, text, picture: p }) => <li class="card card--flush why-card">
+<div class="visual why-picture" role="img" aria-label={p.alt}><div class="why-window">
+<p class="visual-row is-between"><strong>{p.title}</strong><b class={`visual-pill is-${p.tag[1]}`}>{p.tag[0]}</b></p>
+{p.kind === 'bars' && <ul>{p.rows.map(([n, value, width, tone], i) => <li style={at(i)}><p class="visual-row is-between"><span>{n}</span><span class="visual-quiet">{value}</span></p><p class="why-bar"><i class={`is-${tone}`} style={`width:${width}`}></i></p></li>)}</ul>}
+{p.kind === 'rows' && <ul class="why-rows">{p.rows.map(([ic, n, value, tone], i) => <li style={at(i)}><Icon name={icon(ic!)} /><span>{n}</span><b class={`visual-pill is-${tone}`}>{value}</b></li>)}</ul>}
+{p.kind === 'fields' && <ul>{p.rows.map(([n, value], i) => <li style={at(i)}><span class="visual-quiet">{n}</span><p class="why-field">{value}</p></li>)}</ul>}
+{p.kind === 'terminal' && <ul class="why-terminal">{p.rows.map(([mark, n, value], i) => <li style={at(i * 2)}><span>{mark}</span><span>{n}</span><span>{value}</span></li>)}</ul>}
+{p.kind === 'shared' && <ul class="why-shared">{p.rows.map(([ic, n], i) => <li style={at(i)}><i></i><b class="visual-pill visual-row"><Icon name={icon(ic!)} />{n}</b><i></i></li>)}</ul>}
+{p.foot && <p class="visual-row is-between why-foot" style={at(5)}><span class="visual-row"><Icon name={icon(p.foot[0])} />{p.foot[1]}</span><b class="visual-button">{p.foot[2]}</b></p>}
+</div></div>
+<div class="why-text"><h3 class="text-heading-5">{name}</h3><p class="text-body text-secondary">{text}</p></div>
+</li>)}</ul>

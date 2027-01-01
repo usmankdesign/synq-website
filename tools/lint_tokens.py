@@ -24,7 +24,7 @@ import re, glob, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 
 TIERS = [1360, 1200, 1080, 1000, 900, 760, 620, 480, 360]
-PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|orange|blue|pink)(-[a-z0-9-]*)?\)')
+PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|peach|rose|lavender|sky|mint|deep|gold)(-[a-z0-9-]*)?\)')
 LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch)\b|#[0-9a-fA-F]{3,8}\b|rgba?\(|cubic-bezier\(')
 
 tok = open('css/tokens.css').read()
@@ -96,7 +96,7 @@ def _rgb(name, bg=(255, 255, 255), seen=0):
     return tuple(c * a + k * (1 - a) for c, k in zip((r, g, b), bg))
 def _ratio(a, b):
     ya, yb = _Y(a), _Y(b); return (max(ya, yb) + .05) / (min(ya, yb) + .05)
-SCALES = ['gray', 'yellow', 'red', 'orange', 'blue', 'pink']
+SCALES = ['gray', 'yellow', 'red']
 for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
     steps = [f'--color-{sc}{"" if sc.endswith("-a") else "-"}{i}' for i in range(1, 13)]
     missing = [s for s in steps if s not in TOK]
@@ -119,12 +119,20 @@ for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
             a = s.replace(f'--color-{sc}-', f'--color-{sc}-a')
             d = max(abs(x - y) for x, y in zip(_rgb(s), _rgb(a)))
             if d > 2.5: problems.append(('css/tokens.css', 'scale', f'{a} renders {d:.0f}/255 away from {s} on white'))
-ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xF4, 0xF4, 0xF4), '--color-gray-12': (0, 0, 0),
+ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xFA, 0xFA, 0xFA), '--color-gray-3': (0xF4, 0xF4, 0xF4), '--color-gray-12': (0x14, 0x14, 0x14),
           '--color-yellow-9': (0xFF, 0xEB, 0x69), '--color-yellow-12': (0x3A, 0x34, 0x1C), '--color-red-11': (0xC4, 0x32, 0x1E),
-          '--color-orange-9': (0xFF, 0xC0, 0x91), '--color-orange-12': (0x27, 0x09, 0x2F), '--color-blue-9': (0xA0, 0xE1, 0xE1), '--color-blue-12': (0x21, 0x23, 0x1E),
-          '--color-pink-9': (0xFF, 0xD8, 0xEF), '--color-pink-12': (0x2D, 0x0A, 0x09)}
+          '--color-yellow-4': (0xFF, 0xF7, 0xC7), '--color-yellow-6': (0xFF, 0xF1, 0xA3), '--color-yellow-10': (0xF5, 0xDA, 0x3D), '--color-gold-black': (0x14, 0x12, 0x0A)}
+ANCHOR.update({f'--color-gray-{s}': (v, v, v) for s, v in ((5, 0xE6), (7, 0xD2), (9, 0xA1), (10, 0x71), (11, 0x3F))})
+# the extended palette (Usman, 2027-01-01): five soft colors (butter is yellow-6) and six deep gradients of three stops
+SOFT = {'peach': 'FFD9BF', 'rose': 'FFC9DC', 'lavender': 'DCD0FF', 'sky': 'B5DCFF', 'mint': 'C0F0DA'}
+DEEP = {'gold': '8A6508 2A1E04 A3520A', 'violet': '6A45DB 211152 9A35A8', 'cobalt': '2A5BE0 0E1D5C 5A45CF', 'ember': 'C4441C 5A1A0A B0285A', 'forest': '167A52 06301F 3F7414', 'midnight': '123A66 050E1C 3A2A70'}
+_hex = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+ANCHOR.update({f'--color-{n}': _hex(h) for n, h in SOFT.items()})
+ANCHOR.update({f'--color-deep-{n}-{s}': _hex(h) for n, hs in DEEP.items() for s, h in zip(('from', 'to', 'turn'), hs.split())})
+EXTENDED = set(ANCHOR) | {f'--color-{n}-light' for n in SOFT}
 for n, want in ANCHOR.items():
-    if n in TOK and tuple(round(x) for x in _rgb(n)) != want:
+    if n not in TOK: problems.append(('css/tokens.css', 'anchor', f'{n} is missing'))
+    elif tuple(round(x) for x in _rgb(n)) != want:
         problems.append(('css/tokens.css', 'anchor', f'{n} must stay the brand colour {"#%02X%02X%02X" % want}'))
 # steps 11 and 12 are text: 4.5:1 on step 3 of the same scale, and on white
 for sc in SCALES:
@@ -134,8 +142,22 @@ for sc in SCALES:
             if r < 4.5: problems.append(('css/tokens.css', 'contrast', f'{sc}-{st} on {sc}-{bg} is {r:.2f}:1, under 4.5:1'))
 # only the scales above may hold colour primitives
 for n in TOK:
-    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|orange|blue|pink|black|white)-a?\d+$', n):
-        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red, orange, blue, pink and overlay scales'))
+    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
+        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
+    if re.match(r'--color-(deep|gold|orange|blue|pink|peach|rose|lavender|sky|mint)(-|$)', n) and n not in EXTENDED:
+        problems.append(('css/tokens.css', 'scale', f'{n}: not a color of the extended palette'))
+# extended palette: each light tint is halfway to white; black text passes on the soft colors, white text on every stop of a gradient
+for n in SOFT:
+    a, b = f'--color-{n}', f'--color-{n}-light'
+    if a not in TOK or b not in TOK: problems.append(('css/tokens.css', 'scale', f'{n}: needs the color and its light tint')); continue
+    if max(abs((x + 255) / 2 - y) for x, y in zip(_rgb(a), _rgb(b))) > 1: problems.append(('css/tokens.css', 'scale', f'{b} must be halfway between {a} and white'))
+    for bg in (a, b):
+        for st in (11, 12):
+            if _ratio(_rgb(f'--color-gray-{st}'), _rgb(bg)) < 4.5: problems.append(('css/tokens.css', 'contrast', f'gray-{st} on {bg} is under 4.5:1'))
+for n in DEEP:
+    for s in ('from', 'to', 'turn'):
+        r = _ratio((255, 255, 255), _hex(DEEP[n].split()[('from', 'to', 'turn').index(s)]))
+        if r < 4.5: problems.append(('css/tokens.css', 'contrast', f'white on deep-{n}-{s} is {r:.2f}:1, under 4.5:1'))
 
 # type scale: 2px steps for text, a 4px grid for headings, one role per step
 for n, v in TOK.items():

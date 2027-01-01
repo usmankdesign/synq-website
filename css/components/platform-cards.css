@@ -1,0 +1,22 @@
+/* Platform cards: three cards in a row, Mist on a white section; the platform of the page is black. On each: the logo and name, one large sentence that says when to choose it, three facts, and when not to.
+   The parts stand in line across the cards (subgrid). One column up to 1000px. */
+@layer components {
+.platform-cards{display:grid;grid-template-columns:var(--grid-cols-3);grid-template-rows:repeat(5,auto);gap:0 var(--space-card-gap);margin:0;padding:0;list-style:none}
+.platform-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;justify-items:start;padding:var(--card-padding);background:var(--color-surface-muted)}
+.platform-card :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.platform-card-name{display:flex;align-items:center;gap:var(--space-12)}
+.platform-card-name h3{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);font-weight:var(--font-weight-regular)}
+.platform-card .icon-tile{background:var(--color-surface-raised)}
+.platform-card-when{padding-top:var(--space-32)!important;font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);text-wrap:balance}
+.platform-card>ul{display:grid;align-content:start;gap:var(--space-12);padding-top:var(--space-32)}
+.platform-card>ul li{display:flex;gap:var(--space-8)}
+.platform-card-not{align-self:end;display:flex;gap:var(--space-8);width:100%;box-sizing:border-box;margin-top:var(--space-32)!important;padding-top:var(--space-20)!important;border-top:var(--border-width-thin) solid var(--color-border-default);color:var(--color-text-secondary)}
+.platform-card-not strong{font-weight:var(--font-weight-regular);color:var(--color-text-primary)}
+.platform-card-not svg{flex:none;width:var(--size-16);height:var(--size-16);margin-top:var(--space-4)}
+.platform-card>.link{margin-top:var(--space-20)}
+.platform-card--own{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.platform-card--own .link:not(:hover){color:inherit}
+.platform-card--own .platform-card-not{border-color:var(--color-border-inverse-default);color:var(--color-text-inverse-secondary)}
+.platform-card--own .platform-card-not strong{color:var(--color-text-inverse)}
+@media (max-width:1000px){.platform-cards{grid-template-columns:var(--grid-cols-1);grid-template-rows:none;gap:var(--space-card-gap)}.platform-card{grid-row:auto;grid-template-rows:none}.platform-card>ul,.platform-card-when{padding-top:var(--space-24)!important}.platform-card-not{margin-top:var(--space-24)!important}}
+}

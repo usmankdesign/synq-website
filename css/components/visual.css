@@ -1,21 +1,26 @@
-/* Result visual: the picture on the right of ValueTabs. A white window floats in the middle of a Mist stage and a note on its corner says the outcome.
-   The frame, the 24px inside, the 12px between parts, the 40px rows and the caption text are the same in all of them; each shows one idea in its own way.
+/* Result visual: what every picture of a result shares inside the frame of scene.css: the type, the tones, a tile, a pill, a face, a row, a card, a switch.
+   In a black window the colors of the parts turn with it: the block below maps them to the --scene-* values of the window; what stands on a soft color stays near black.
    While its tab is open the parts arrive one after the other: --i is a part's turn. With reduced motion the finished picture stands still. */
 @layer components {
-.visual{position:relative;display:grid;grid-template-columns:var(--grid-cols-1);align-items:center;height:100%;box-sizing:border-box;padding:var(--space-64) var(--space-24-32);overflow:hidden;border-radius:var(--radius-surface-sm);background:var(--visual-stage);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);text-align:start}
-.visual>.tag{position:absolute;top:var(--space-16);left:var(--space-16)}
-.visual :is(p,ul,ol){margin:0;padding:0;list-style:none}
+.visual{--visual-ink:var(--color-text-primary);--visual-ink-quiet:var(--color-text-secondary);--visual-black:var(--color-surface-inverse);--visual-paper:var(--color-surface-raised);--visual-ring:var(--ring-control)}
+.visual .is-dark>:is(.visual-body,.scene-bar){--visual-bg:var(--scene-bg);--visual-edge:var(--scene-line);--visual-tone:var(--scene-fill);--visual-tone-soft:var(--scene-fill);--visual-mark:color-mix(in srgb,var(--color-accent) 24%,var(--scene-bg));--color-text-primary:var(--scene-ink);--color-text-secondary:var(--scene-soft);--color-text-tertiary:var(--scene-soft);--color-surface-muted:var(--scene-fill);--color-surface-muted-strong:var(--scene-line);--color-surface-placeholder:var(--scene-line);--color-border-default:var(--scene-line);--color-border-hover:var(--scene-soft);--color-surface-inverse:var(--scene-ink);--color-text-inverse:var(--scene-bg);--ring-control:var(--ring-control-inverse);--ring-control-active:inset 0 0 0 var(--size-2) var(--scene-ink)}
+.visual .is-dark :is(.visual-pill,.visual-tile,.visual-still,.visual-slide,.visual-mini):is(.is-sky,.is-peach,.is-rose,.is-mint,.is-yellow){--color-text-secondary:var(--visual-ink-quiet);color:var(--visual-ink)}
+/* A light piece in a black window: a film still, a slide, a message */
+.visual .is-dark :is(.visual-still,.visual-slide:is(.is-sky,.is-peach,.is-rose),.app-hello){--visual-bg:var(--visual-paper);--color-text-primary:var(--visual-ink);--color-text-secondary:var(--visual-ink-quiet);--color-surface-inverse:var(--visual-black);--color-text-inverse:var(--visual-paper);--visual-mark:var(--color-accent-soft);--ring-control:var(--visual-ring);color:var(--visual-ink)}
+.visual .is-dark :is(.visual-tile:has(img),.visual-scale b){background:var(--visual-paper)}
+.visual .is-dark .visual-legend img{border-radius:var(--radius-4)}
+.app-days .is-on{background:var(--color-accent-sky);color:var(--visual-ink)}
+.visual .is-dark .visual-versions .is-on{background:var(--color-accent-soft);color:var(--visual-ink)}
+.visual .is-dark .is-yellow{--visual-tone-soft:var(--color-accent-soft)}
+.visual .is-dark :is(svg,.app-chart){--color-accent-peach-soft:color-mix(in srgb,var(--color-accent-peach) 32%,var(--scene-bg));--color-accent-sky-soft:color-mix(in srgb,var(--color-accent-sky) 32%,var(--scene-bg))}
 .visual :is(b,u){font-weight:var(--font-weight-regular);text-decoration:none}
-.visual strong{font-weight:var(--font-weight-semibold)}
-.visual svg:where(:not(.check-mark svg)){flex:none;width:var(--size-16);height:var(--size-16)}
 .visual img{display:block;max-width:none}
-.visual-frame{position:relative;width:100%;max-width:var(--visual-width);margin:0 auto}
 /* The extended palette: a tone for a tile, a pill, a picture */
-.visual .is-blue{--visual-tone:var(--color-accent-blue);--visual-tone-soft:var(--color-accent-blue-soft)}
-.visual .is-orange{--visual-tone:var(--color-accent-orange);--visual-tone-soft:var(--color-accent-orange-soft)}
-.visual .is-pink{--visual-tone:var(--color-accent-pink);--visual-tone-soft:var(--color-accent-pink-soft)}
+.visual .is-sky{--visual-tone:var(--color-accent-sky);--visual-tone-soft:var(--color-accent-sky-soft)}
+.visual .is-peach{--visual-tone:var(--color-accent-peach);--visual-tone-soft:var(--color-accent-peach-soft)}
+.visual .is-rose{--visual-tone:var(--color-accent-rose);--visual-tone-soft:var(--color-accent-rose-soft)}
+.visual .is-mint{--visual-tone:var(--color-accent-mint);--visual-tone-soft:var(--color-accent-mint-soft)}
 .visual .is-yellow{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
-.visual .visual-done{position:absolute;right:var(--space-n8);bottom:calc(-1*var(--space-32));display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float);font-weight:var(--font-weight-semibold)}
 .visual .visual-quiet{color:var(--color-text-secondary)}
 /* Parts every picture may use: a tile, a pill, a face, a row, a card. The parts of a product window: visual-window.css */
 .visual-tile{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-badge);background:var(--visual-tone);box-shadow:var(--ring-control)}
@@ -41,6 +46,4 @@
 .is-waiting .visual *{animation-play-state:paused!important}
 }
 @keyframes visual-in{from{opacity:0;transform:translateY(var(--motion-distance-sm))}}
-@media (max-width:620px){.visual{padding-inline:var(--space-16)}}
-@media (max-width:480px){.visual .visual-done{right:var(--space-8)}}
 }

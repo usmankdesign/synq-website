@@ -1,0 +1,1262 @@
+{
+ "updated": "2027-01-01",
+ "note": "Built 2027-01-01 on the shared service page. Subjects follow other studios' service pages (Usman, 2026-12-31: study Goodspeed, DesignMe and other agencies, then do better); the words and pictures are our own. Was custom development until 2027-01-01 (Usman: make it Next.js). The prices of the first version and of monthly development are a proposal from Claude and not yet confirmed by Usman. No client product is named as built by Synq. ISR: nextjs.org/docs/app/guides/incremental-static-regeneration.",
+ "seo": {
+  "name": "Next.js development",
+  "serviceType": "Next.js website and web app development",
+  "title": "Next.js development agency for startups | Synq",
+  "description": "Next.js websites and web apps designed and built by one team. Sites from $4,500 in three to four weeks, first product versions from $12,000, in code you own.",
+  "ogTitle": "Next.js development agency for startups | Synq",
+  "ogDescription": "Website and product in one codebase, with a CMS for marketing. See the plan, when Next.js fits, when it does not and what it costs.",
+  "offers": [
+   {
+    "name": "Next.js website",
+    "minPrice": 4500
+   },
+   {
+    "name": "First version of a product",
+    "minPrice": 12000
+   },
+   {
+    "name": "Development",
+    "monthly": 4000
+   }
+  ],
+  "slug": "nextjs-development"
+ },
+ "hero": {
+  "eyebrow": "Next.js development",
+  "title": [
+   "Next.js sites and apps,",
+   "built by one senior team."
+  ],
+  "lede": "Your website and your product in one codebase that you own. Sites go live in three to four weeks, from $4,500."
+ },
+ "work": {
+  "eyebrow": "Recent work",
+  "title": "Products we know",
+  "titleGrey": "from the inside.",
+  "lede": "Three complex products whose brand and website we designed, from logistics to AI.",
+  "projects": [
+   {
+    "name": "Workwize",
+    "image": "img/workwize-ui-scenes.webp"
+   },
+   {
+    "name": "AI Penguin",
+    "image": "img/ai-penguin-homepage.webp"
+   },
+   {
+    "name": "Nexigence AI",
+    "image": "img/nexigence-homepage.webp"
+   }
+  ],
+  "link": {
+   "href": "projects.html",
+   "label": "See all projects"
+  }
+ },
+ "why": {
+  "eyebrow": "Why Next.js",
+  "title": "Three reasons teams",
+  "titleGrey": "choose Next.js.",
+  "lede": "Next.js is a popular way to build with React. It can hold a public website, a product with logins and the connections between them.",
+  "link": {
+   "href": "https://nextjs.org/docs",
+   "label": "Read the Next.js docs"
+  },
+  "items": [
+   {
+    "name": "One base for site and app",
+    "text": "The website, the sign-up and the product use the same parts, so a visitor never feels a seam between them.",
+    "picture": {
+     "pic": "why-base",
+     "ground": "black",
+     "alt": "Website, sign-up and product, joined by the same buttons, colors and sign-in"
+    }
+   },
+   {
+    "name": "Fresh without a rebuild",
+    "text": "When a price changes in the CMS, only that page is made again. The rest stays as it is, quick and finished.",
+    "picture": {
+     "pic": "why-fresh",
+     "ground": "white",
+     "alt": "After one edit the pricing page is updated just now, and the other pages stay ready"
+    }
+   },
+   {
+    "name": "Your code, easy to hire for",
+    "text": "It lives in your repository. React is known by more developers than any other tool of its kind, so the next hire can start quickly.",
+    "picture": {
+     "pic": "why-code",
+     "ground": "black",
+     "alt": "A website in your account: you own everything, and the next developer can start today"
+    }
+   }
+  ]
+ },
+ "platforms": {
+  "eyebrow": "Framer, Webflow or code?",
+  "title": "When Next.js is right,",
+  "titleGrey": "and when it is not.",
+  "lede": "Next.js earns its place when the website has to do more than show pages. For a simple site, one of the others is cheaper to keep.",
+  "link": {
+   "href": "intro.html",
+   "label": "Still unsure? Ask us"
+  },
+  "label": "Next.js, Framer and Webflow, compared",
+  "own": "This page",
+  "heads": [
+   {
+    "id": "nextjs",
+    "name": "Next.js"
+   },
+   {
+    "id": "framer",
+    "name": "Framer",
+    "href": "services/framer-development.html",
+    "label": "Framer development"
+   },
+   {
+    "id": "webflow",
+    "name": "Webflow",
+    "href": "services/webflow-development.html",
+    "label": "Webflow development"
+   }
+  ],
+  "rows": [
+   {
+    "name": "Best for",
+    "cells": [
+     "A website and a product that share their parts, one sign-in and one team.",
+     "Design-led sites and landing pages that have to be live soon, with a lot of movement.",
+     "Sites with a lot of content that links to each other, such as stories and guides."
+    ]
+   },
+   {
+    "name": "Who edits pages",
+    "cells": [
+     "Writers, in a CMS with clear fields. New layouts need a developer.",
+     "Marketing, right on the page. Nobody waits for a developer to change a word.",
+     "Marketing and writers, each with their own rights and a check before it goes live."
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     "Three to four weeks for a website, six to ten for the first version of a product.",
+     "About three weeks for a full site, and five to seven days for a landing page.",
+     "Three to four weeks for a full site, with your old content moved over."
+    ]
+   },
+   {
+    "name": "Content",
+    "cells": [
+     "Any CMS you like, together with live data from your own product.",
+     "Built in. Good for a blog or a job list, up to 2,500 items on the larger plans.",
+     "Built in, with collections that link to each other and fill their pages."
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     "Anything you can imagine, written in code and shared with the product.",
+     "Its strongest side: springs, scroll effects and loops without any code.",
+     "Strong, with a timeline for every step. It takes longer to set up."
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     "Your own account, on any host that runs Node. It costs more than plain pages.",
+     "Included in the plan. The site stays in Framer and can’t move elsewhere.",
+     "Included in the plan. The code can be exported, the content system can’t."
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     "Accounts, roles, payments and live data, all in the same code.",
+     "Forms only. Accounts and payments need another tool next to it.",
+     "Basic. Accounts and payments mostly run through other tools."
+    ]
+   }
+  ]
+ },
+ "schedule": {
+  "eyebrow": "Our process",
+  "title": "How a Next.js",
+  "titleGrey": "project works.",
+  "lede": "A website in three to four weeks, or a first product version in six to ten. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "hint": "Choose any step to see what happens there.",
+  "keep": "What you keep",
+  "note": "A typical plan. The dates for your project are in your written scope.",
+  "plans": [
+   {
+    "id": "site",
+    "name": "Website",
+    "time": "3 to 4 weeks",
+    "summary": "Strategy, design and build",
+    "unit": "Week",
+    "count": 4,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Decisions, notes and sign-offs",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.05,
+        "end": 0.6,
+        "row": 1,
+        "text": "One call to agree on the goals, the buyers and who signs off.",
+        "keep": [
+         "Written scope",
+         "Dates",
+         "Shared channel"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Access",
+        "icon": "folder",
+        "start": 0.2,
+        "end": 1.07,
+        "row": 2,
+        "text": "You open the accounts for code, hosting and the CMS, in your own name.",
+        "keep": [
+         "Accounts you own"
+        ]
+       },
+       {
+        "name": "Plan OK",
+        "icon": "checks",
+        "start": 0.73,
+        "end": 1.33,
+        "row": 1,
+        "text": "You approve the pages, the words and the tools.",
+        "keep": [
+         "Approved plan"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Weekly preview",
+        "icon": "eye",
+        "start": 1.6,
+        "end": 3.0,
+        "row": 2,
+        "text": "Each week you open the real site on a private address and leave notes on it.",
+        "keep": [
+         "One list of changes"
+        ]
+       },
+       {
+        "name": "Design OK",
+        "icon": "swatches",
+        "start": 1.93,
+        "end": 2.6,
+        "row": 1,
+        "text": "You approve the finished design, so the build has a clear target.",
+        "keep": [
+         "Approved design"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Training",
+        "icon": "graduation",
+        "start": 2.83,
+        "end": 3.4,
+        "row": 1,
+        "text": "Your team changes its first page with us on the call.",
+        "keep": [
+         "Recorded walkthrough",
+         "Written notes"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "start": 3.43,
+        "end": 3.97,
+        "row": 1,
+        "text": "The site goes live on your domain, and everything is yours.",
+        "keep": [
+         "Live website",
+         "Your repository",
+         "Handover"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Architecture",
+      "text": "Pages, data, tools",
+      "icon": "compass",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Direction",
+        "icon": "magnifier",
+        "start": 0.05,
+        "end": 0.8,
+        "row": 1,
+        "text": "What the site must do, what it has to connect to and what we leave out.",
+        "keep": [
+         "Page plan",
+         "List of systems"
+        ]
+       },
+       {
+        "name": "Architecture",
+        "icon": "blocks",
+        "start": 0.6,
+        "end": 1.53,
+        "row": 2,
+        "text": "Which pages are finished in advance, which are made on demand, and where the content lives.",
+        "keep": [
+         "Written decisions",
+         "Content model"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Front end",
+      "text": "Design, parts, pages",
+      "icon": "palette",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "Design",
+        "icon": "layout-page",
+        "start": 0.87,
+        "end": 2.2,
+        "row": 1,
+        "text": "Every page in full for desktop, tablet and phone.",
+        "keep": [
+         "Final pages",
+         "Phone layouts"
+        ],
+        "image": {
+         "src": "img/workwize-pages.webp",
+         "caption": "Final design, Workwize"
+        }
+       },
+       {
+        "name": "Shared parts",
+        "icon": "components",
+        "start": 1.4,
+        "end": 2.4,
+        "row": 2,
+        "text": "Buttons, cards and forms that the website and your product can share.",
+        "keep": [
+         "Component library"
+        ]
+       },
+       {
+        "name": "Pages",
+        "icon": "code",
+        "start": 2.27,
+        "end": 3.27,
+        "row": 1,
+        "text": "Pages are built from those parts, in your own repository.",
+        "keep": [
+         "Your repository",
+         "Private previews"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Back end",
+      "text": "Content, connections, launch",
+      "icon": "database",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "CMS",
+        "icon": "database",
+        "start": 1.47,
+        "end": 2.4,
+        "row": 1,
+        "text": "Your content moves into a CMS with clear fields and a preview.",
+        "keep": [
+         "Connected CMS"
+        ]
+       },
+       {
+        "name": "Connections",
+        "icon": "plugs",
+        "start": 2.13,
+        "end": 3.07,
+        "row": 2,
+        "text": "Forms, CRM, analytics and sign-in to your product.",
+        "keep": [
+         "Connected forms",
+         "Tracking"
+        ]
+       },
+       {
+        "name": "Test and launch",
+        "icon": "test",
+        "start": 3.0,
+        "end": 3.93,
+        "row": 1,
+        "text": "Speed, access, search and every redirect are tested before the switch.",
+        "keep": [
+         "Test report",
+         "Redirect list"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "version",
+    "name": "First version",
+    "time": "6 to 10 weeks",
+    "summary": "From the idea to live users",
+    "unit": "Week",
+    "count": 8,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Goals, answers and sign-offs",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 0.9,
+        "row": 1,
+        "text": "One call on the problem, the people who have it and what the first version must prove.",
+        "keep": [
+         "Written scope",
+         "Dates",
+         "Shared channel"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Accounts and keys",
+        "icon": "folder",
+        "start": 0.4,
+        "end": 1.9,
+        "row": 2,
+        "text": "You open the accounts for code, hosting and payments, in your own name.",
+        "keep": [
+         "Accounts you own"
+        ]
+       },
+       {
+        "name": "Scope OK",
+        "icon": "checks",
+        "start": 1.2,
+        "end": 2.2,
+        "row": 1,
+        "text": "You approve the short list of features and what waits for later.",
+        "keep": [
+         "Approved scope"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Weekly demo",
+        "icon": "video",
+        "start": 3.1,
+        "end": 4.1,
+        "row": 1,
+        "text": "Each week you use the real product, not a slide, and tell us what to change.",
+        "keep": [
+         "One list of changes"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "First users",
+        "icon": "user",
+        "start": 5.6,
+        "end": 6.9,
+        "row": 1,
+        "text": "A few of your customers try it before everyone else.",
+        "keep": [
+         "Notes from real use"
+        ]
+       },
+       {
+        "name": "Launch",
+        "icon": "rocket-launch",
+        "start": 7,
+        "end": 7.95,
+        "row": 1,
+        "text": "Your product is live, and the code, data and accounts are yours.",
+        "keep": [
+         "Live product",
+         "Your repository",
+         "Walkthrough"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Plan",
+      "text": "Scope, data, architecture",
+      "icon": "compass",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Scope",
+        "icon": "checklist",
+        "start": 0.1,
+        "end": 1.4,
+        "row": 1,
+        "text": "What the first version does, and what it leaves out.",
+        "keep": [
+         "Feature list",
+         "Price and dates"
+        ]
+       },
+       {
+        "name": "Data model",
+        "icon": "database",
+        "start": 0.9,
+        "end": 2.1,
+        "row": 2,
+        "text": "What the product stores, how it connects and who may see it.",
+        "keep": [
+         "Data model",
+         "List of roles"
+        ]
+       },
+       {
+        "name": "Architecture",
+        "icon": "blocks",
+        "start": 1.5,
+        "end": 2.6,
+        "row": 1,
+        "text": "The tools we build with, and a short note on why.",
+        "keep": [
+         "Written decisions"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Design",
+      "text": "Flows, screens, components",
+      "icon": "palette",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "User flows",
+        "icon": "path",
+        "start": 1.1,
+        "end": 2.4,
+        "row": 1,
+        "text": "The way from sign-up to the first useful result.",
+        "keep": [
+         "Flow map"
+        ]
+       },
+       {
+        "name": "Screens",
+        "icon": "layout-dashboard",
+        "start": 2.1,
+        "end": 4.4,
+        "row": 2,
+        "text": "The main screens in full, with empty, loading and error states.",
+        "keep": [
+         "Final screens"
+        ],
+        "image": {
+         "src": "img/workwize-ui-scenes.webp",
+         "caption": "Product scenes, Workwize"
+        }
+       },
+       {
+        "name": "Components",
+        "icon": "components",
+        "start": 2.6,
+        "end": 4.9,
+        "row": 1,
+        "text": "Shared parts for design and code, with the same names.",
+        "keep": [
+         "Component library"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Development",
+      "text": "Product, tests, launch",
+      "icon": "code",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Base",
+        "icon": "repository",
+        "start": 1.6,
+        "end": 2.9,
+        "row": 1,
+        "text": "Repository, sign-in, database and a private address for previews.",
+        "keep": [
+         "Your repository",
+         "Private preview"
+        ]
+       },
+       {
+        "name": "Features",
+        "icon": "code",
+        "start": 3,
+        "end": 6.2,
+        "row": 1,
+        "text": "One feature after another, each one finished before the next begins.",
+        "keep": [
+         "Working product"
+        ]
+       },
+       {
+        "name": "Tests",
+        "icon": "test",
+        "start": 3.6,
+        "end": 6.6,
+        "row": 2,
+        "text": "The paths that earn money are tested on every change.",
+        "keep": [
+         "Automatic checks"
+        ]
+       },
+       {
+        "name": "Launch prep",
+        "icon": "shield",
+        "start": 6.3,
+        "end": 7.6,
+        "row": 1,
+        "text": "Security review, backups, monitoring and a plan for a bad day.",
+        "keep": [
+         "Backups",
+         "Monitoring"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "steps": {
+  "title": "Four stages, and you",
+  "titleGrey": "approve each one.",
+  "lede": "You see the real work every week. Nothing moves to the next stage before you have said yes.",
+  "label": "Stages of a Next.js project",
+  "steps": [
+   {
+    "id": "plan",
+    "when": "Week 1",
+    "name": "Plan",
+    "icon": "compass",
+    "text": "We agree on the goal, the pages and the systems to connect, then write down how it will be built and why. You approve the plan and the fixed price.",
+    "keep": [
+     "Page plan",
+     "Content model",
+     "Written decisions",
+     "Fixed price"
+    ],
+    "image": {
+     "src": "img/workwize-sitemap.webp",
+     "alt": "The sitemap of the Workwize website, pages grouped by topic",
+     "caption": "Sitemap, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "design",
+    "when": "Week 2",
+    "name": "Design",
+    "icon": "palette",
+    "text": "We design the first screen, then every page and state, for desktop, tablet and phone. Colors, type and parts get the names the code will use.",
+    "keep": [
+     "Final pages",
+     "Phone layouts",
+     "Every state",
+     "Design tokens"
+    ],
+    "image": {
+     "src": "img/workwize-type-scale.webp",
+     "alt": "The type sizes of the Workwize website, from headings to small text",
+     "caption": "Type scale, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "build",
+    "when": "Week 2 to 3",
+    "name": "Build and test",
+    "icon": "code",
+    "text": "We build in your repository and connect the CMS, the forms and your product. Each change has its own private address, and the checks run on all of them.",
+    "keep": [
+     "Your repository",
+     "Connected CMS",
+     "Private previews",
+     "Automatic checks"
+    ],
+    "image": {
+     "src": "img/workwize-tablet.webp",
+     "alt": "A Workwize screen on a tablet",
+     "caption": "Product on a tablet, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "launch",
+    "when": "Week 4",
+    "name": "Launch and handover",
+    "icon": "rocket-launch",
+    "text": "We test every redirect, switch the domain and watch the site in its first days. Your team gets a walkthrough, and your developers a written guide.",
+    "keep": [
+     "Live website",
+     "Tested redirects",
+     "Walkthrough",
+     "Guide for developers"
+    ],
+    "image": {
+     "src": "img/ai-penguin-mobile.webp",
+     "alt": "The AI Penguin website on a phone",
+     "caption": "Website on a phone, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   }
+  ],
+  "keep": "What you keep",
+  "eyebrow": "How it works"
+ },
+ "value": {
+  "title": "A site that works",
+  "titleGrey": "as hard as your team.",
+  "lede": "Six results from every Next.js project. Choose one to see what usually happens and what you get with us.",
+  "label": "What you get from a Next.js project",
+  "items": [
+   {
+    "id": "found",
+    "name": "Found by people and by AI",
+    "topic": "Search and answers",
+    "usual": "The site shows an empty page until a large script has run. Google waits, AI tools give up, and your best page is missing from the answer.",
+    "ours": "Each page is finished on the server, with a clear title, one answer at the top and data that machines understand. People and AI tools read the same words.",
+    "points": [
+     "Words in the page from the start",
+     "Titles, data and sitemap set up"
+    ],
+    "example": {
+     "pic": "found",
+     "ground": "black",
+     "alt": "Example of an AI assistant that is asked how long a startup website takes. It answers three to four weeks and names synq.design as its source"
+    }
+   },
+   {
+    "id": "clear",
+    "name": "Understood in one look",
+    "topic": "Message",
+    "usual": "The first screen says that you empower teams to work smarter. Visitors scroll, guess what it means, and leave to look at somebody else.",
+    "ours": "We settle the message before the design. The first screen says what you do, for whom and what changes, and we test two versions when you have the visits.",
+    "points": [
+     "Message agreed before the design",
+     "Words written for your buyers",
+     "Tests once you have the visits"
+    ],
+    "example": {
+     "pic": "clear",
+     "ground": "white",
+     "alt": "The first screen of a website. A vague headline is crossed out, and a clear one takes its place. A founder and a marketer agree"
+    }
+   },
+   {
+    "id": "look",
+    "name": "One look, website and product",
+    "topic": "Design system",
+    "usual": "The website is modern, the product is three years older, and the sign-up page looks like neither. Customers ask if they are still in the right place.",
+    "ours": "Website and product share one set of parts, with the same names in design and code. Change a color once, and it changes on both sides.",
+    "points": [
+     "One library for both",
+     "Names designers and developers share"
+    ],
+    "example": {
+     "pic": "look",
+     "ground": "black",
+     "alt": "A website and a product side by side, with the same buttons and type. They come from one set of parts"
+    }
+   },
+   {
+    "id": "edit",
+    "name": "Words change without a ticket",
+    "topic": "CMS",
+    "usual": "Marketing asks for a new price on Monday. A developer has time on Thursday, and the campaign that needed it has been running since Tuesday.",
+    "ours": "Your team edits words, pictures and stories in a CMS. The page renews itself within moments, and nobody has to build or release the site again.",
+    "points": [
+     "Your team publishes alone",
+     "Preview before it is live",
+     "Every change can be undone"
+    ],
+    "example": {
+     "pic": "edit",
+     "ground": "white",
+     "alt": "Somebody types a new price for a landing page, and visitors see it on the page just after"
+    }
+   },
+   {
+    "id": "leads",
+    "name": "Visits turn into leads",
+    "topic": "Forms and CRM",
+    "usual": "A demo request lands in a shared inbox. It is found two days later, and by then the person has booked a call with someone else.",
+    "ours": "Each form reaches your CRM, tells the right person and answers the visitor at once. You see which page and which campaign brought the lead.",
+    "points": [
+     "Connected to your CRM",
+     "The source saved with each lead"
+    ],
+    "example": {
+     "pic": "leads",
+     "ground": "black",
+     "alt": "Example of a message in the chat of a sales team: a new request for a demo from a team of 40 that came from Google. A colleague answers it"
+    }
+   },
+   {
+    "id": "quality",
+    "name": "Fast, and usable by everyone",
+    "topic": "Speed and access",
+    "usual": "The site is quick on the launch day. Six months and nine scripts later it is slow, and a customer asks for an accessibility statement.",
+    "ours": "Speed, keyboard use and contrast are checked on each change. If a page gets too heavy or a button loses its name, the change does not go live.",
+    "points": [
+     "Checks run on every change",
+     "WCAG 2.2 AA as the target",
+     "A size limit for every page"
+    ],
+    "example": {
+     "pic": "quality",
+     "ground": "white",
+     "alt": "Four checks before a change goes live, all passed: it opens fast, works without a mouse, is easy to read, and requests arrive"
+    }
+   }
+  ],
+  "eyebrow": "What you get",
+  "usual": "What usually happens",
+  "ours": "What you get with us"
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to get",
+  "titleGrey": "a Next.js site.",
+  "lede": "Each of these can be right. It depends on your deadline, your budget and who looks after the site later.",
+  "label": "Synq, an in-house hire, an agency and a freelancer, compared",
+  "heads": [
+   "In-house hire",
+   "Large agency",
+   "Freelancer"
+  ],
+  "rows": [
+   [
+    "Who builds it",
+    "One senior team for design and code",
+    "One person, after weeks of hiring",
+    "Several people, and a manager between you",
+    "One person, for one part of the job"
+   ],
+   [
+    "Price",
+    "Fixed, from $4,500 for a site",
+    "A salary, also in quiet months",
+    "A quote, often with extras later",
+    "By the hour or by the page"
+   ],
+   [
+    "Launch date",
+    "In the written scope, three to four weeks",
+    "Depends on what else is urgent",
+    "Often a few months",
+    "Depends on their other clients"
+   ],
+   [
+    "Editing after launch",
+    "A CMS, training and a written guide",
+    "They do it for you",
+    "A support contract",
+    "You find out alone"
+   ],
+   [
+    "Speed and redirects",
+    "Tested and handed over in a report",
+    "If they know how",
+    "Ask for it in the contract",
+    "Easy to forget"
+   ],
+   [
+    "If someone leaves",
+    "The team carries on",
+    "You start again",
+    "You meet a new person",
+    "You start again"
+   ],
+   [
+    "Look elsewhere if",
+    "You want someone in the office each day",
+    "The work ends after the launch",
+    "You need one quick, clear result",
+    "Nobody can review the code"
+   ]
+  ]
+ },
+ "picks": {
+  "eyebrow": "How we choose",
+  "title": "What you build decides",
+  "titleGrey": "what we build it with.",
+  "lede": "We work with all of these tools, so we have no reason to push one. Find your project and see our pick.",
+  "link": {
+   "href": "intro.html",
+   "label": "Not on the list? Ask us"
+  },
+  "label": "What we suggest for which kind of project",
+  "heads": [
+   "What you’re building",
+   "Our pick",
+   "Why",
+   "Time to launch"
+  ],
+  "rows": [
+   {
+    "icon": "key",
+    "name": "A product with accounts",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Each screen depends on who is logged in, so the server makes it for them.",
+    "time": "6 to 10 weeks"
+   },
+   {
+    "icon": "layers",
+    "name": "A website and a product in one",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Both share their parts, one sign-in and one repository.",
+    "time": "6 to 10 weeks"
+   },
+   {
+    "icon": "retry",
+    "name": "Prices or stock that change all day",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Only the page that changed is made again. The others stay as they are.",
+    "time": "3 to 4 weeks"
+   },
+   {
+    "icon": "globe",
+    "name": "A company website or blog",
+    "pick": "astro",
+    "pickName": "Astro",
+    "why": "Finished pages with almost no script. Fast for people, clear for search and AI.",
+    "time": "3 to 4 weeks",
+    "href": "services/astro-development.html"
+   },
+   {
+    "icon": "launch",
+    "name": "Campaign pages, new every month",
+    "pick": "framer",
+    "pickName": "Framer",
+    "why": "Marketing designs and publishes on a canvas, without waiting for code.",
+    "time": "5 to 7 days each",
+    "href": "services/framer-development.html"
+   },
+   {
+    "icon": "book",
+    "name": "Hundreds of stories and guides",
+    "pick": "webflow",
+    "pickName": "Webflow",
+    "why": "Writers fill in fields. One template changes all the pages made from it.",
+    "time": "3 to 4 weeks",
+    "href": "services/webflow-development.html"
+   },
+   {
+    "icon": "devices",
+    "name": "Content for a site, an app and docs",
+    "pick": "sanity",
+    "pickName": "Sanity",
+    "why": "A text is written once and shown in all three places.",
+    "time": "Part of the build"
+   }
+  ]
+ },
+ "routes": {
+  "eyebrow": "Moving to Next.js",
+  "title": "Coming from",
+  "titleGrey": "another platform?",
+  "lede": "Every route starts with a list of what you have: addresses, content and the parts worth keeping.",
+  "to": "nextjs",
+  "items": [
+   {
+    "from": "wordpress",
+    "name": "WordPress to Next.js",
+    "text": "The website moves into the codebase of your product. Writers can keep WordPress as their editor.",
+    "href": "migrations.html#from-wordpress",
+    "label": "Explore route"
+   },
+   {
+    "from": "webflow",
+    "name": "Webflow to Next.js",
+    "text": "Same design, without seats and item limits, and with a door to your product.",
+    "href": "migrations.html#from-webflow",
+    "label": "Explore route"
+   },
+   {
+    "from": "framer",
+    "name": "Framer to Next.js",
+    "text": "For the day your site needs logins, live data or a product behind it.",
+    "href": "migrations.html#from-framer",
+    "label": "Explore route"
+   },
+   {
+    "from": "lovable",
+    "name": "Lovable to a real product",
+    "text": "We check the code that an AI tool wrote, keep the good parts and repair the rest.",
+    "href": "services/ai-mvp-cleanup.html",
+    "label": "See the cleanup"
+   }
+  ],
+  "other": {
+   "text": "Somewhere else today?",
+   "links": [
+    {
+     "href": "migrations.html",
+     "label": "See all migrations"
+    },
+    {
+     "href": "glossary/website-migration.html",
+     "label": "What is a website migration?"
+    }
+   ]
+  }
+ },
+ "reviews": {
+  "eyebrow": "Testimonials",
+  "title": "What clients say.",
+  "titleGrey": "In their own words.",
+  "lede": "Reviews from the teams behind our brand and website projects."
+ },
+ "pricing": {
+  "eyebrow": "Pricing",
+  "title": "A website,",
+  "titleGrey": "or a whole product.",
+  "lede": "A fixed price when the scope is clear. A monthly team when the product keeps growing.",
+  "listLabel": "What's included",
+  "plans": [
+   {
+    "id": "site",
+    "name": "Next.js website",
+    "from": "From",
+    "price": "$4,500",
+    "per": "per project",
+    "time": "three to four weeks",
+    "text": "A full marketing site in Next.js, designed, built and handed over.",
+    "cta": "Plan your Next.js site",
+    "featured": true,
+    "items": [
+     "Page plan, wireframes and copy",
+     "Components in your own repository",
+     "A CMS your team can edit",
+     "Forms connected to your CRM",
+     "Redirects, SEO and AI search setup"
+    ]
+   },
+   {
+    "id": "version",
+    "name": "First version",
+    "from": "From",
+    "price": "$12,000",
+    "per": "per project",
+    "time": "six to ten weeks",
+    "text": "A product that real customers can use and that they can pay for.",
+    "cta": "Plan your first version",
+    "items": [
+     "Scope, data model and roles",
+     "Design of every main screen",
+     "Accounts, billing and connections",
+     "Tests, backups and monitoring",
+     "Walkthrough and written guide"
+    ]
+   },
+   {
+    "id": "team",
+    "name": "Development",
+    "price": "$4,000",
+    "per": "per month",
+    "time": "billed monthly",
+    "text": "Engineers who build and look after your product, every month.",
+    "cta": "Talk about monthly work",
+    "items": [
+     "New features every week",
+     "Fixes, updates and reviews",
+     "Speed and security care",
+     "A shared channel and weekly demo",
+     "Month to month, pause or stop anytime"
+    ]
+   }
+  ]
+ },
+ "explore": {
+  "eyebrow": "Related services",
+  "title": "Need more than Next.js?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
+  "items": [
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "Flows, screens and components for complex products.",
+    "href": "services/product-design.html"
+   },
+   {
+    "icon": "gauge",
+    "name": "Astro development",
+    "text": "A very fast public website next to your product.",
+    "href": "services/astro-development.html"
+   },
+   {
+    "icon": "wrench",
+    "name": "AI MVP cleanup",
+    "text": "Built it with an AI tool? We make it safe for customers.",
+    "href": "services/ai-mvp-cleanup.html"
+   },
+   {
+    "icon": "phone",
+    "name": "Mobile app design",
+    "text": "Apps for iOS and Android that feel at home on both.",
+    "href": "services/mobile-app-design.html"
+   },
+   {
+    "icon": "pen",
+    "name": "Brand identity",
+    "text": "A clear visual system to settle before the build.",
+    "href": "services/brand-identity.html"
+   },
+   {
+    "icon": "film",
+    "name": "Motion design",
+    "text": "Launch videos and product animations.",
+    "href": "services/motion-design.html"
+   }
+  ]
+ },
+ "learn": [
+  {
+   "href": "glossary/server-side-rendering.html",
+   "label": "Server-side rendering"
+  },
+  {
+   "href": "glossary/headless-cms.html",
+   "label": "Headless CMS"
+  },
+  {
+   "href": "glossary/design-system.html",
+   "label": "Design system"
+  },
+  {
+   "href": "glossary/core-web-vitals.html",
+   "label": "Core Web Vitals"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "How to migrate a website with Claude Code"
+  },
+  {
+   "href": "migrations.html",
+   "label": "Website migrations"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "projects.html",
+   "label": "Our work"
+  }
+ ],
+ "faq": {
+  "eyebrow": "Before you start",
+  "title": "Questions about Next.js.",
+  "items": [
+   {
+    "id": "what",
+    "q": "What is Next.js?",
+    "a": "<p>Next.js is a free, open source framework for websites and web apps, built on React and made by Vercel. It can finish pages in advance, make them on demand or mix both in one project. Our glossary explains <a href='/glossary/server-side-rendering'>server-side rendering</a>.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does a Next.js website cost?",
+    "a": "<p>A marketing site with us starts at $4,500, and a first version of a product at $12,000. What moves the price is the number of templates, outside systems, roles, payments and content to move. You get a fixed price in writing before we start.</p>"
+   },
+   {
+    "id": "time",
+    "q": "How long does it take?",
+    "a": "<p>Three to four weeks for a website and six to ten weeks for the first version of a product. The best way to go faster is to leave things out, and we help you choose what can wait.</p>"
+   },
+   {
+    "id": "astro",
+    "q": "Next.js or Astro?",
+    "a": "<p>Choose Next.js when people log in, when data changes by the minute or when the site shares code with your product. Choose <a href='/services/astro-development'>Astro</a> when the site is mostly content. Many startups use Astro for the website and Next.js for the product.</p>"
+   },
+   {
+    "id": "edit",
+    "q": "Can our marketing team edit the site?",
+    "a": "<p>Yes. We connect a <a href='/glossary/headless-cms'>headless CMS</a> with a preview, so your team changes words, pictures and stories alone. A completely new layout needs a developer.</p>"
+   },
+   {
+    "id": "seo",
+    "q": "Is Next.js good for SEO and AI search?",
+    "a": "<p>Yes, when pages are finished on the server, which is how we build them. All words are in the page from the start, and titles, data and the sitemap come from the content. What ranks is still the content itself.</p>"
+   },
+   {
+    "id": "host",
+    "q": "Do we have to host it on Vercel?",
+    "a": "<p>No. Vercel is the easiest place for it, but Next.js also runs on Cloudflare, AWS or your own server. We compare the cost with you and set it up in your account.</p>"
+   },
+   {
+    "id": "own",
+    "q": "Do we own the code?",
+    "a": "<p>Yes, from the first day. The code, the data, the hosting and the domain sit in accounts with your name on them. You can stop with us at any point and keep everything.</p>"
+   },
+   {
+    "id": "team",
+    "q": "Can you work with our own developers?",
+    "a": "<p>Yes. We work in your repository, follow your rules and review code both ways. Many teams bring us in for the design and the front end, while they look after the rest.</p>"
+   },
+   {
+    "id": "ai",
+    "q": "Do you use AI to write code?",
+    "a": "<p>Yes, as a tool. It drafts, tests and searches faster than we do. An engineer decides on the structure, reads every change and answers for it. Your code stays in accounts you approve.</p>"
+   }
+  ]
+ }
+}

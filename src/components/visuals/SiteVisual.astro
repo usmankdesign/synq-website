@@ -1,0 +1,77 @@
+---
+// SiteVisual: the pictures of the Framer and Webflow pages. kind: frames | motion | cms | search | ab | score | vars | template | people | crm.
+// Ten screens of one website tool, for any kind of company. One kind for each result of a page; the window around it and its shared parts come from ResultVisual.
+// See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import Tile from './Tile.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-window.css';
+import '../../../css/components/visual-site.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `ui/${name}` as IconName;
+---
+<ResultVisual example={x}>
+{x.tabs && <ul slot="tools" class="visual-tabs">{x.tabs.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
+
+{x.kind === 'frames' && <div class="visual-paper"><ul class="visual-frames">{x.frames.map(([name, size]: string[], i: number) => <li style={at(i * 3)}>
+<p class="visual-row is-between"><strong>{name}</strong><span class="visual-quiet">{size}</span></p>
+<div class="visual-mini"><p><strong class="visual-mini-title">{x.page[0]}</strong><span class="visual-quiet">{x.page[1]}</span><b class="visual-button">{x.page[2]}</b></p><i class={`is-${['sky', 'sky', 'sky'][i]}`}><Tile icon={x.page[3]} /></i></div>
+</li>)}</ul></div>}
+
+{x.kind === 'motion' && <>
+<div class="visual-stagebox">{[0, 1, 2, 3].map(i => <div class="visual-card visual-row" style={`--n:${i}`}><Tile icon={x.card[0]} tone="sky" /><p class="visual-name"><strong>{x.card[1]}</strong><span class="visual-quiet">{x.card[2]}</span></p></div>)}</div>
+<div class="visual-tracks"><ol>{x.ruler.map((t: string) => <li>{t}</li>)}</ol>
+{x.tracks.map(([name, value, tone, from, to]: [string, string, string, number, number], i: number) => <p style={at(i * 2)}><span>{name}</span><span class="visual-track"><b class={`is-${tone}`} style={`left:${from}%;right:${100 - to}%`}>{value}</b></span></p>)}
+<i class="visual-playhead"></i></div>
+</>}
+
+{x.kind === 'cms' && <div class="visual-shell">
+<ul class="visual-menu">{x.menu.map(([name, text, count]: string[], i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(name)} /><span>{text}</span><b>{count}</b></li>)}</ul>
+<div class="visual-pane"><p class="visual-row is-between"><strong>{x.lead}</strong><b class="visual-button">{x.button}</b></p>
+<div class="visual-records">{x.rows.map(([name, by, state, tone]: string[], i: number) => <p class:list={[i === 1 && 'is-on']} style={at(i * 2)}><span>{name}</span><span class="visual-quiet">{by}</span><span><b class={`visual-pill is-${tone}`}>{state}</b></span></p>)}</div>
+</div></div>}
+
+{x.kind === 'search' && <>
+<div class="visual-card visual-stack visual-hit"><p class="visual-row"><Tile icon={x.hit[0]} tone="sky" /><span class="visual-name"><strong>{x.hit[1]}</strong><span class="visual-quiet">{x.hit[2]}</span></span></p><p><strong class="visual-hit-title">{x.hit[3]}</strong></p><p class="visual-quiet">{x.hit[4]}</p></div>
+<ul class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(i * 2)}><span>{name}</span><b class={`visual-pill is-${tone}`}>{value}</b><CheckMark /></li>)}</ul>
+</>}
+
+{x.kind === 'ab' && <>
+<ul class="visual-pair">{x.variants.map(([name, title, button, rate, width]: string[], i: number) => <li class="visual-card visual-stack" style={at(i * 3)}><p class="visual-row is-between"><strong>{name}</strong>{i === 1 && <b class="visual-pill is-on">{x.win}</b>}</p>
+<div class="visual-mini"><p><strong class="visual-mini-title">{title}</strong><b class:list={['visual-button', !i && 'is-light']}>{button}</b></p></div>
+<p class="visual-rate"><strong>{rate}</strong><span class="visual-quiet">{x.unit}</span></p><p class="visual-meter"><i class={i ? 'is-yellow' : ''} style={`width:${width}`}></i></p></li>)}</ul>
+<p class="visual-row is-between visual-quiet"><span>{x.foot[0]}</span><span>{x.foot[1]}</span></p>
+</>}
+
+{x.kind === 'score' && <div class="visual-speed">
+<div class="visual-gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" /><circle cx="50" cy="50" r="45" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><p><strong>{x.score[0]}</strong><span class="visual-quiet">{x.score[1]}</span></p></div>
+<ul>{x.rows.map(([name, value, limit, width]: string[], i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><span>{name}</span><strong>{value}</strong></p><p class="visual-zones"><i style={`left:${width}`}></i></p><p class="visual-quiet">{limit}</p></li>)}</ul>
+</div>}
+
+{x.kind === 'vars' && <div class="visual-shell">
+<ul class="visual-menu">{x.menu.map(([name, text, count]: string[], i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(name)} /><span>{text}</span><b>{count}</b></li>)}</ul>
+<div class="visual-pane"><ul class="visual-swatches">{x.colors.map(([name, tone]: string[], i: number) => <li style={at(i)}><i class={`is-${tone}`}></i><span>{name}</span></li>)}</ul>
+<div class="visual-card visual-class"><p class="visual-row"><Icon name="ui/component" /><strong class="visual-grow">{x.element[0]}</strong><span class="visual-quiet">{x.element[1]}</span></p><p class="visual-row">{x.classes.map((c: string, i: number) => <b class:list={['visual-pill', i === 0 && 'is-on']}>{c}</b>)}</p>
+<ul class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(4 + i)}><span class="visual-quiet">{name}</span><b class={`visual-pill is-${tone}`}>{value}</b></li>)}</ul></div>
+</div></div>}
+
+{x.kind === 'template' && <div class="visual-paper"><div class="visual-merge">
+<div class="visual-card visual-stack"><p class="visual-row"><Tile icon="layout" tone="peach" /><span class="visual-name"><strong>{x.template[0]}</strong><span class="visual-quiet">{x.template[1]}</span></span></p>{x.fields.map((f: string, i: number) => <p class="visual-slot" style={at(i)}><Icon name={icon(f[0]!)} /><span>{f[1]}</span></p>)}</div>
+<ul>{x.pages.map(([name, path, image]: string[], i: number) => <li class="visual-card visual-row" style={at(4 + i * 2)}><img src={image} alt="" loading="lazy"><span class="visual-name"><strong>{name}</strong><span class="visual-quiet">{path}</span></span></li>)}</ul>
+</div></div>}
+
+{x.kind === 'people' && <div class="visual-records visual-rights">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{x.rows.map(([name, face, a, b, c]: string[], i: number) => <p style={at(i * 2)}><span class="visual-row"><img class="visual-face" src={face} alt="" loading="lazy">{name}</span>{[a, b, c].map(v => <span><i class:list={['visual-toggle', v && 'is-on']}></i></span>)}</p>)}
+</div>}
+{x.kind === 'people' && <div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="yellow" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-button">{x.note[3]}</b></div>}
+
+{x.kind === 'crm' && <div class="visual-paper"><div class="visual-merge visual-lead">
+<div class="visual-card visual-stack"><p><strong>{x.form[0]}</strong></p>{x.fields.map(([name, value]: string[]) => <p class="visual-input"><span class="visual-quiet">{name}</span><span>{value}</span></p>)}<b class="visual-button">{x.form[1]}</b></div>
+<ul>{x.nodes.map(([name, title, text, tone]: string[], i: number) => <li class="visual-card visual-row" style={at(3 + i * 2)}><Tile icon={name} tone={tone} /><span class="visual-name"><strong>{title}</strong><span class="visual-quiet">{text}</span></span></li>)}</ul>
+</div></div>}
+</ResultVisual>

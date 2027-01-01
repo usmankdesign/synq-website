@@ -1,0 +1,16 @@
+---
+// RouteCards: moves from another platform to the one of the page: both marks with a dashed line between them, on which small squares travel, then the name, one sentence and a link.
+// See design-system/components/route-cards.md. The whole planner with every route is RoutePlanner, on /migrations.
+import PlatformLogo from './PlatformLogo.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/route-cards.css';
+interface Props { to: string; items: { from: string; name: string; text: string; href: string; label: string }[]; other: { text: string; links: { href: string; label: string }[] } }
+const { to, items, other } = Astro.props;
+---
+<ul class="route-cards">{items.map(r => <li class="card card--sm card--raised">
+<p class="route-line" aria-hidden="true"><PlatformLogo id={r.from} size="md" /><span><i></i><i></i></span><PlatformLogo id={to} size="md" /></p>
+<h3 class="text-heading-6">{r.name}</h3><p class="text-body text-secondary">{r.text}</p>
+<Button href={r.href} size="sm" aria-label={`${r.label}: ${r.name}`}>{r.label}</Button>
+</li>)}</ul>
+<p class="route-cards-other">{other.text}{other.links.map(l => <TextLink href={l.href}>{l.label}</TextLink>)}</p>

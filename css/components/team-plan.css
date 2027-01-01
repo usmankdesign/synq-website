@@ -9,12 +9,12 @@
 .team-plan-logo img{display:block;width:auto;height:var(--size-20)}
 .team-plan-rows{display:grid;gap:var(--space-8);margin-top:var(--space-20)}
 .team-plan-rows>div{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-8)}
-/* The color of a service is its area: design pink, build blue, growth orange, AI yellow. */
+/* The color of a service is its area: design peach, build sky, growth mint, AI butter. */
 .team-plan-area{display:contents}
-.team-plan-area--design{--tag-bg:var(--color-accent-pink-soft);--tag-icon-color:var(--color-accent-pink-strong)}
-.team-plan-area--build{--tag-bg:var(--color-accent-blue-soft);--tag-icon-color:var(--color-accent-blue-strong)}
-.team-plan-area--growth{--tag-bg:var(--color-accent-orange-soft);--tag-icon-color:var(--color-accent-orange-strong)}
-.team-plan-area--ai{--tag-bg:var(--color-accent-soft);--tag-icon-color:var(--color-text-accent-strong)}
+.team-plan-area--design{--tag-bg:var(--color-accent-peach);--tag-icon-color:var(--color-text-primary)}
+.team-plan-area--build{--tag-bg:var(--color-accent-sky);--tag-icon-color:var(--color-text-primary)}
+.team-plan-area--growth{--tag-bg:var(--color-accent-mint);--tag-icon-color:var(--color-text-primary)}
+.team-plan-area--ai{--tag-bg:var(--color-accent-butter);--tag-icon-color:var(--color-text-primary)}
 .team-plan-face{width:var(--size-56);height:var(--tag-height);border-radius:var(--tag-radius);background:var(--color-surface-placeholder);box-shadow:var(--ring-control);overflow:hidden}
 .team-plan-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:darken}
 .team-plan-text{padding-right:var(--space-24)}

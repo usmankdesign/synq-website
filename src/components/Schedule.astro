@@ -6,7 +6,7 @@
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import '../../css/components/schedule.css';
-type Hue = 'pink' | 'orange' | 'blue';
+type Hue = 'lavender' | 'peach' | 'sky';
 const tone = (hue: string) => hue === 'neutral' ? undefined : hue as Hue;
 interface Step { name: string; icon: string; start: number; end: number; row: number; text: string; keep: string[]; milestone?: boolean; ink?: boolean; optional?: boolean; image?: { src: string; caption: string } }
 interface Lane { name: string; text: string; icon: string; hue: string; steps: Step[] }

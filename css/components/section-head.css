@@ -4,6 +4,7 @@
    Layouts: .section-head--split (heading left, lede right on the 12-column grid),
    .section-head--between (heading left, lede or button right), .section-head--center.
    .section-head--gap-lg: more space below, before content without a panel or cards of its own.
+   .section-head--line: title and grey part in one line, as far as the width allows.
    .section-head--inverse: on a black section (grey line and lede in the inverse text roles). */
 @layer components {
 .section-head{margin-bottom:var(--section-head-gap)}
@@ -18,6 +19,8 @@
 .section-head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-heading-gap);margin-inline:auto;max-width:var(--container-lg)}
 .section-head--center>p,.section-head--center>.section-head-text{max-width:var(--measure-lg)}
 .section-head--center>.eyebrow{margin-bottom:calc(var(--space-eyebrow-gap) - var(--space-heading-gap));justify-content:center}
+.section-head--line{max-width:none}
+.section-head--line .section-title span{display:inline}
 .section-head--inverse .section-title span{color:var(--color-text-inverse-tertiary)}
 .section-head--inverse>p,.section-head--inverse>.section-head-text>p{color:var(--color-text-inverse-secondary)}
 @media (max-width:1200px){.section-head--split>:is(.section-title,p,.section-head-text){grid-column:1/-1}.section-head--split>:is(p,.section-head-text){margin-top:var(--space-heading-gap)}}

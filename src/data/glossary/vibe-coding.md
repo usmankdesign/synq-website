@@ -7,7 +7,7 @@ lede: "Vibe coding turned a weekend into a working prototype. Here is what it is
 definition: "Vibe coding is a way of building software in which you describe what you want in plain language and an AI writes the code, often without reading that code closely."
 category: ai
 related: [technical-debt, ai-agent, design-system, model-context-protocol]
-service: { label: "AI MVP cleanup", href: "/services#ai-mvp-cleanup" }
+service: { label: "AI MVP cleanup", href: "/services/ai-mvp-cleanup" }
 sources:
   - { name: "Euronews: Vibe coding named Word of the Year by Collins (November 2025)", url: "https://www.euronews.com/culture/2025/11/06/vibe-coding-named-word-of-the-year-by-collins-dictionary" }
   - { name: "Veracode: GenAI Code Security Report (July 2025)", url: "https://www.veracode.com/blog/genai-code-security-report/" }
@@ -100,7 +100,7 @@ A quick first test for the second list: sign in as one user, copy the address of
 
 ## How does Synq handle vibe-coded products?
 
-Synq takes over prototypes built with AI tools and turns them into something a team can keep building on: a clear structure, one design system and code in your own repository. That is our [AI MVP cleanup](/services#ai-mvp-cleanup). If the idea isn't proven yet, we will tell you to keep testing first.
+Synq takes over prototypes built with AI tools and turns them into something a team can keep building on: a clear structure, one design system and code in your own repository. That is our [AI MVP cleanup](/services/ai-mvp-cleanup). If the idea isn't proven yet, we will tell you to keep testing first.
 
 ## Common questions about vibe coding
 

@@ -1,0 +1,96 @@
+---
+// CodeVisual: the pictures of the Astro, Next.js development and AI MVP cleanup pages.
+// kind: weight | islands | read | code | pull | tree | access | api | billing | tests | monitor | triage | tidy.
+// Screens of the tools a site or a product is built with, for any kind of company. One kind for each result of a page; the window around it and its shared parts come from ResultVisual.
+// Code stands in the visitor's own code font (SF Mono, Consolas...): the web font for code would take the page over its font budget.
+// See design-system/components/result-visual.md.
+import Icon from '../Icon.astro';
+import CheckMark from '../CheckMark.astro';
+import Tile from './Tile.astro';
+import ResultVisual, { type Example } from '../ResultVisual.astro';
+import '../../../css/components/visual-window.css';
+import '../../../css/components/visual-code.css';
+interface Props { example: Example }
+const { example: x } = Astro.props;
+const at = (i: number) => `--i:${i}`;
+type IconName = Parameters<typeof Icon>[0]['name'];
+const icon = (name: string) => `ui/${name}` as IconName;
+const points: number[] = x.points ?? [];
+const line = points.map((n, i) => `${i / (points.length - 1) * 100},${100 - n}`).join(' ');
+---
+<ResultVisual example={x}>
+{x.tabs && <ul slot="tools" class="visual-tabs">{x.tabs.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
+
+{x.kind === 'weight' && <>
+<ul class="visual-totals">{x.totals.map(([name, value, width]: string[], i: number) => <li style={at(i * 3)}><p class="visual-row is-between"><span class="visual-quiet">{name}</span><strong>{value}</strong></p><p class="visual-meter"><i class={i ? 'is-yellow' : ''} style={`width:${width}`}></i></p></li>)}</ul>
+<div class="visual-records">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{x.rows.map(([name, a, b, i1, tone]: string[], i: number) => <p class:list={[i === 0 && 'is-on']} style={at(5 + i)}><span class="visual-row"><Tile icon={i1!} tone={tone} />{name}</span><span class="visual-quiet">{a}</span><span>{b}</span></p>)}
+</div></>}
+
+{x.kind === 'islands' && <ul class="visual-zonesmap">{x.zones.map(([name, title, text]: string[], i: number) => <li class:list={[name === x.live && 'is-live']} style={at(i * 2)}>
+<p class="visual-name"><strong>{title}</strong><span class="visual-quiet">{text}</span></p>
+{name === x.live ? <><b class="visual-pill">{name}</b><p class="visual-slider"><i></i></p><p class="visual-row is-between"><span>{x.slider[0]}</span><strong>{x.slider[1]}</strong></p></> : <b class="visual-pill">{name}</b>}
+</li>)}</ul>}
+
+{x.kind === 'read' && <>
+<div class="visual-code">{x.lines.map(([tag, text]: string[], i: number) => <p style={at(i)}><span class="visual-quiet">&lt;{tag}&gt;</span><span>{text}</span></p>)}</div>
+<div class="visual-card visual-stack visual-quote" style={at(7)}><p class="visual-row"><Tile icon="sparkle" /><strong>{x.ask}</strong></p><p>{x.answer}</p><p class="visual-row"><b class="visual-pill visual-row"><Icon name="ui/link" />{x.source}</b></p></div>
+</>}
+
+{x.kind === 'code' && <>
+<div class="visual-code">{x.lines.map(([sign, text]: string[], i: number) => <p class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old']} style={at(i)}><span class="visual-quiet">{i + (x.from ?? 1)}</span><span class="visual-quiet">{sign}</span><span>{text}</span></p>)}</div>
+<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone={x.note[3] ?? 'yellow'} /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p></div>
+</>}
+
+{x.kind === 'pull' && <>
+<div class="visual-row"><img class="visual-face" src={x.face} alt="" loading="lazy"><p class="visual-name"><strong>{x.lead[0]}</strong><span class="visual-quiet">{x.lead[1]}</span></p></div>
+<div class="visual-card visual-row visual-previewcard" style={at(2)}><img src={x.picture} alt="" loading="lazy"><p class="visual-name"><strong>{x.preview[0]}</strong><span class="visual-quiet">{x.preview[1]}</span></p><b class="visual-button is-light">{x.preview[2]}</b></div>
+<ul class="visual-rows">{x.rows.map(([name, value]: string[], i: number) => <li style={at(4 + i * 2)}><span>{name}</span><b>{value}</b><CheckMark /></li>)}</ul>
+<p class="visual-buttons" style={at(10)}>{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
+</>}
+
+{x.kind === 'tree' && <div class="visual-shell">
+<ul class="visual-menu">{x.files.map(([name, text, depth]: [string, string, number], i: number) => <li class:list={[i === x.on && 'is-on']} data-depth={depth}><Icon name={icon(name)} />{text}</li>)}</ul>
+<div class="visual-pane"><p><strong class="visual-doc-title">{x.doc[0]}</strong></p><p class="visual-quiet">{x.doc[1]}</p>
+<ol class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(i * 2)}><span>{name}</span><b class={`visual-pill is-${tone}`}>{value}</b></li>)}</ol></div>
+</div>}
+
+{x.kind === 'access' && <>
+<div class="visual-records visual-rights">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+{x.rows.map(([name, i1, ...marks]: string[], i: number) => <p style={at(i * 2)}><span class="visual-row"><Tile icon={i1!} />{name}</span>{marks.map(m => <span>{m ? <CheckMark /> : <i class="visual-none"></i>}</span>)}</p>)}
+</div>
+<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="rose" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-pill">{x.note[3]}</b></div>
+</>}
+
+{x.kind === 'api' && <>
+<ul class="visual-rows visual-calls">{x.rows.map(([method, path, status, time, tone]: string[], i: number) => <li class:list={[i === 0 && 'is-on']} style={at(i * 2)}><b class={`visual-pill is-${tone}`}>{method}</b><code>{path}</code><span class="visual-quiet">{time}</span><b class="visual-pill">{status}</b></li>)}</ul>
+<div class="visual-code">{x.lines.map(([key, value]: string[], i: number) => <p style={at(6 + i)}><span class="visual-quiet">{key}</span><span>{value}</span></p>)}</div>
+</>}
+
+{x.kind === 'billing' && <ol class="visual-events">{x.events.map(([name, title, text, amount, tone]: string[], i: number) => <li style={at(i * 2)}><Tile icon={name!} tone={tone} /><p class="visual-name"><strong>{title}</strong><span class="visual-quiet">{text}</span></p><b class:list={[amount?.startsWith('$') ? 'visual-amount' : 'visual-pill', i === x.events.length - 1 && 'is-on']}>{amount}</b></li>)}</ol>}
+
+{x.kind === 'tests' && <>
+<div class="visual-row is-between"><p class="visual-count"><strong>{x.count[0]}</strong><span class="visual-quiet">{x.count[1]}</span></p><span class="visual-quiet">{x.count[2]}</span></div>
+<p class="visual-ticks">{Array.from({ length: x.bars }, (_, i) => <i style={at(i / 6)}></i>)}</p>
+<ul class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(3 + i * 2)}><span>{name}</span><b class={`visual-pill is-${tone}`}>{value}</b><CheckMark /></li>)}</ul>
+</>}
+
+{x.kind === 'monitor' && <>
+<div class="visual-row is-between"><p class="visual-count"><strong>{x.count[0]}</strong><span class="visual-quiet">{x.count[1]}</span></p><b class="visual-pill is-on">{x.count[2]}</b></div>
+<div class="visual-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={`0,100 ${line} 100,100`} /><polyline points={line} /></svg><p style={`left:${x.mark[1]}`}><b class="visual-pill">{x.mark[0]}</b></p></div>
+<ol class="visual-axis visual-quiet">{x.axis.map((t: string) => <li>{t}</li>)}</ol>
+<ul class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(6 + i * 2)}><span>{name}</span><b class={`visual-pill is-${tone}`}>{value}</b></li>)}</ul>
+</>}
+
+{x.kind === 'triage' && <ul class="visual-lanes">{x.lanes.map(([name, tone, ...cards]: any[], i: number) => <li class={`is-${tone}`}><p class="visual-row is-between"><strong>{name}</strong><span class="visual-quiet">{cards.length}</span></p>{cards.map(([title, part, risk]: string[], j: number) => <div class="visual-card" style={at(i + j * 3)}><strong>{title}</strong><span class="visual-quiet">{part}</span><b class={`visual-pill is-${tone}`}>{risk}</b></div>)}</li>)}</ul>}
+
+{x.kind === 'tidy' && <div class="visual-records visual-tidy">
+<p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
+<p style={at(0)}><span>{x.rows[0]}</span><span class="visual-many">{[0, 1, 3].map(i => <b class="visual-button" data-look={i}>{x.word}</b>)}</span><span><b class="visual-button">{x.word}</b></span></p>
+<p style={at(2)}><span>{x.rows[1]}</span><span class="visual-many">{x.dates.map((t: string) => <b class="visual-pill">{t}</b>)}</span><span><b class="visual-pill is-on">{x.dates[0]}</b></span></p>
+<p style={at(4)}><span>{x.rows[2]}</span><span class="visual-many">{[1, 2, 3, 4, 5].map(i => <i class="visual-chipcolor" data-look={i}></i>)}</span><span><i class="visual-chipcolor"></i></span></p>
+<p style={at(6)}><span>{x.rows[3]}</span><span class="visual-many">{[1, 2, 3].map(i => <i class="visual-corner" data-look={i}></i>)}</span><span><i class="visual-corner"></i></span></p>
+</div>}
+</ResultVisual>

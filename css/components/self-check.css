@@ -1,0 +1,55 @@
+/* Self check: a stack of cards on a Mist section, white with its own soft color at the left edge and a white window on light gray, and two more cards showing under the first. An answer moves the card away and fills a step of the bar; "yes" counts.
+   Shown is the first card without an answer, and after the last one the result. Up to 900px the picture stands under the text. */
+@layer components {
+.self-check{--self-radius:var(--radius-surface);counter-reset:yes;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:var(--space-20) var(--space-4);align-items:center;padding-bottom:var(--space-32)}
+.self-check :is(p,h3,ul){margin:0;padding:0;list-style:none}
+.self-step{grid-row:1;height:var(--size-4);border-radius:var(--radius-pill);background:var(--color-surface-muted-strong);transition:background var(--motion-base)}
+.self-step:has(+.self-card [value=no]:checked){background:var(--color-border-hover)}
+.self-step:has(+.self-card [value=yes]:checked){background:var(--color-surface-inverse)}
+.self-score{grid-row:1;display:flex;align-items:center;gap:var(--space-8);padding-left:var(--space-16)!important;white-space:nowrap}
+.self-score b{min-width:var(--size-24);padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-weight:var(--font-weight-regular);text-align:center;font-variant-numeric:tabular-nums}
+.self-score b:before{content:counter(yes) " of 6"}
+.self-card:has([value=yes]:checked){counter-increment:yes}
+.self-card{grid-area:2/1/3/-1;z-index:calc(6 - var(--n,6));display:grid;grid-template-columns:var(--grid-cols-2);align-self:stretch;box-sizing:border-box;min-width:0;margin:0;padding:var(--card-media-inset);border:0;border-radius:var(--self-radius);transition:transform var(--motion-slow) var(--motion-ease),opacity var(--motion-moderate) var(--motion-ease),visibility var(--motion-none)}
+.self-check .is-butter{--self-tone:var(--color-accent-butter)}
+.self-check .is-rose{--self-tone:var(--color-accent-rose)}
+.self-check .is-sky{--self-tone:var(--color-accent-sky)}
+.self-check .is-lavender{--self-tone:var(--color-accent-lavender)}
+.self-check .is-mint{--self-tone:var(--color-accent-mint)}
+.self-check .is-peach{--self-tone:var(--color-accent-peach)}
+.self-card{background:linear-gradient(90deg,var(--self-tone) var(--size-6),transparent 0) var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset);overflow:hidden}
+.self-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-heading-gap);padding:var(--space-16-24)}
+.self-text h3{max-width:var(--size-400);text-wrap:balance}
+.self-text>.text-lead,.self-result [data-result] p{max-width:var(--size-480);text-wrap:pretty}
+.self-count,.self-cause>span,.self-text .text-lead{color:var(--color-text-secondary)}
+.self-cause{display:grid;gap:var(--space-4);margin-top:auto!important;padding-top:0}
+.self-answers{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.self-answers label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-focus-ring);outline-offset:var(--focus-ring-offset-2)}
+.self-card .scene{min-height:var(--size-400);background:var(--color-surface-muted)}
+.self-card .scene-win.is-fit{flex:none;margin-bottom:0;border-radius:var(--radius-chip)}
+/* Answered: gone. Behind the first open card: two edges, then nothing */
+.self-card:has(:checked){visibility:hidden;opacity:0;transform:translateX(calc(-1*var(--size-64))) rotate(-2deg);transition-delay:var(--motion-none),var(--motion-none),var(--motion-moderate)}
+.self-card:has([value=yes]:checked){transform:translateX(var(--size-64)) rotate(2deg)}
+.self-card:not(:has(:checked),.self-result)~.self-card{transform:translateY(var(--space-16)) scale(.97)}
+.self-card:not(:has(:checked),.self-result)~.self-card>*{visibility:hidden}
+.self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card{transform:translateY(var(--space-32)) scale(.94)}
+.self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card{opacity:0}
+/* The result: mint without a sign, butter with one or two, rose from three */
+.self-result{--self-tone:var(--color-accent-mint);align-items:stretch}
+.self-card:has([value=yes]:checked)~.self-result{--self-tone:var(--color-accent-butter)}
+.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-result{--self-tone:var(--color-accent-rose)}
+.self-result [data-result]{display:none;gap:var(--space-heading-gap)}
+.self-result ul{display:grid;align-content:center;gap:var(--space-8);padding:var(--space-16)}
+.self-result li{display:flex;gap:var(--space-16);align-items:flex-start;padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:linear-gradient(90deg,var(--self-tone) var(--size-4),transparent 0) var(--color-surface-muted)}
+.self-help{flex:none;width:var(--size-80);color:var(--color-text-secondary);font-size:var(--text-caption-size);line-height:var(--text-body-line-height)}
+.self-result li p>*{display:block}
+.self-result strong{font-weight:var(--font-weight-semibold)}
+.self-result li p>span{color:var(--color-text-secondary)}
+.self-check:not(:has([name=sign-1][value=yes]:checked)) [data-sign="1"],.self-check:not(:has([name=sign-2][value=yes]:checked)) [data-sign="2"],.self-check:not(:has([name=sign-3][value=yes]:checked)) [data-sign="3"],.self-check:not(:has([name=sign-4][value=yes]:checked)) [data-sign="4"],.self-check:not(:has([name=sign-5][value=yes]:checked)) [data-sign="5"],.self-check:not(:has([name=sign-6][value=yes]:checked)) [data-sign="6"]{display:none}
+.self-check:not(:has([value=yes]:checked)) [data-result=none],.self-card:has([value=yes]:checked)~.self-result [data-result=few]{display:grid}
+.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-result [data-result=few]{display:none}
+.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-result [data-result=many]{display:grid}
+@media (max-width:900px){.self-card{grid-template-columns:var(--grid-cols-1);grid-template-rows:1fr auto}.self-text{padding:var(--space-16) var(--space-8) var(--space-20)}.self-answers{width:100%}.self-answers .button{flex:1;justify-content:center}.self-card .scene{height:var(--size-320);min-height:0}.self-result{grid-template-rows:auto 1fr}.self-result ul{padding:0;align-content:start}}
+@media (max-width:620px){.self-score>span{display:none}}
+@media (prefers-reduced-motion:reduce){.self-card,.self-step{transition:none}}
+}

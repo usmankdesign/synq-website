@@ -1,0 +1,44 @@
+/* Audit report: a white board that fits on one screen. On top the name of the example and the layers, then four columns on light gray with three small white cards each; the color of the decision (keep mint, repair butter, redesign lavender, rebuild rose) is the left edge of each card.
+   The picked card has a black line, and the panel below the same edge: what we found, what we do, how long it takes. The bar at the end shows where the days go. Up to 1080px two columns; up to 620px one, and the details open right under their card. */
+@layer components {
+.audit-report{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-24);padding:var(--space-24-32);border-radius:var(--radius-surface);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.audit-report .is-mint{--audit-tone:var(--color-accent-mint)}
+.audit-report .is-butter{--audit-tone:var(--color-accent-butter)}
+.audit-report .is-lavender{--audit-tone:var(--color-accent-lavender)}
+.audit-report .is-rose{--audit-tone:var(--color-accent-rose)}
+.audit-report :is(p,h3,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
+.audit-report :is(.audit-top p,.audit-head span,.audit-meta,dt){color:var(--color-text-secondary)}
+.audit-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-16)}
+.audit-top p{margin-top:var(--space-title-gap)}
+.audit-layers{display:flex;flex:none;flex-wrap:wrap;gap:var(--space-4)}
+.audit-layers label{padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);white-space:nowrap}
+.audit-report label{cursor:pointer;transition:background var(--motion-base),box-shadow var(--motion-base),color var(--motion-base)}
+.audit-report .audit-layers label:has(:checked){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+@media (hover:hover){.audit-layers label:hover:not(:has(:checked)){background:var(--color-surface-muted-hover)}.audit-card:hover{box-shadow:inset 0 0 0 var(--size-1) var(--color-border-strong)}}
+.audit-report label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-focus-ring);outline-offset:var(--focus-ring-offset-2)}
+.audit-board{position:relative;display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-16);padding-bottom:calc(var(--audit-detail-height) + var(--space-16))!important}
+.audit-column{display:grid;grid-template-columns:var(--grid-cols-1);align-content:start;gap:var(--space-8);padding:var(--space-12);border-radius:var(--radius-control);background:var(--color-surface-muted)}
+.audit-head{padding:var(--space-4) var(--space-4) var(--space-8)!important}
+.audit-head>*{display:block}
+.audit-head strong{font-weight:var(--font-weight-semibold)}
+.audit-card{display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:linear-gradient(90deg,var(--audit-tone) var(--size-4),transparent 0) var(--color-surface-raised);box-shadow:var(--ring-control)}
+.audit-card:has(:checked){box-shadow:var(--ring-selected-inset)}
+.audit-meta{display:flex;justify-content:space-between;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.audit-detail{display:none;position:absolute;inset:auto 0 0;align-content:center;grid-template-columns:var(--grid-cols-4);gap:var(--space-16);box-sizing:border-box;height:var(--audit-detail-height);border-radius:var(--radius-control);background:linear-gradient(90deg,var(--audit-tone) var(--size-4),transparent 0) var(--color-surface-muted)}
+.audit-report .audit-detail dt{margin-bottom:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.audit-detail>div{padding:0 var(--space-16)}
+.audit-card:has(:checked)+.audit-detail{display:grid}
+.audit-total{display:grid;grid-template-columns:var(--grid-cols-4);align-items:center;gap:var(--space-16)}
+.audit-days{grid-column:span 3;display:flex;gap:var(--space-4)}
+.audit-days span{flex-basis:0;padding-top:var(--space-8);background:linear-gradient(var(--audit-tone) var(--size-4),transparent 0);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);white-space:nowrap}
+/* One layer: the other parts are gone, a column without any says so. A pick from another layer hands over to the first part of this one */
+.audit-none{display:none;padding:var(--space-12) var(--space-16)!important;border-radius:var(--radius-control);box-shadow:var(--ring-control);color:var(--color-text-secondary)}
+.audit-report:has([value=screens]:checked) :is(.audit-card:not([data-layer=screens]),.audit-card:not([data-layer=screens])+.audit-detail),.audit-report:has([value=code]:checked) :is(.audit-card:not([data-layer=code]),.audit-card:not([data-layer=code])+.audit-detail),.audit-report:has([value=server]:checked) :is(.audit-card:not([data-layer=server]),.audit-card:not([data-layer=server])+.audit-detail),.audit-report:has([value=data]:checked) :is(.audit-card:not([data-layer=data]),.audit-card:not([data-layer=data])+.audit-detail){display:none}
+.audit-report:has([value=screens]:checked) .audit-column:not(:has([data-layer=screens])) .audit-none,.audit-report:has([value=code]:checked) .audit-column:not(:has([data-layer=code])) .audit-none,.audit-report:has([value=server]:checked) .audit-column:not(:has([data-layer=server])) .audit-none,.audit-report:has([value=data]:checked) .audit-column:not(:has([data-layer=data])) .audit-none{display:block}
+.audit-report:has([value=screens]:checked):not(:has([data-layer=screens] :checked)) [data-layer=screens][data-first],.audit-report:has([value=code]:checked):not(:has([data-layer=code] :checked)) [data-layer=code][data-first],.audit-report:has([value=server]:checked):not(:has([data-layer=server] :checked)) [data-layer=server][data-first],.audit-report:has([value=data]:checked):not(:has([data-layer=data] :checked)) [data-layer=data][data-first]{box-shadow:var(--ring-selected-inset)}
+.audit-report:has([value=screens]:checked):not(:has([data-layer=screens] :checked)) [data-layer=screens][data-first]+.audit-detail,.audit-report:has([value=code]:checked):not(:has([data-layer=code] :checked)) [data-layer=code][data-first]+.audit-detail,.audit-report:has([value=server]:checked):not(:has([data-layer=server] :checked)) [data-layer=server][data-first]+.audit-detail,.audit-report:has([value=data]:checked):not(:has([data-layer=data] :checked)) [data-layer=data][data-first]+.audit-detail{display:grid}
+@media (max-width:1360px){.audit-report{--audit-detail-height:var(--size-120)}}
+@media (max-width:1080px){.audit-board{grid-template-columns:var(--grid-cols-2)}.audit-total{grid-template-columns:var(--grid-cols-1)}.audit-days{grid-column:auto}}
+@media (max-width:900px){.audit-top{display:grid;grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:620px){.audit-report{padding:var(--space-20) var(--space-12)}.audit-board{grid-template-columns:var(--grid-cols-1);padding-bottom:0!important}.audit-detail{position:static;height:auto;padding:var(--space-12) 0!important;grid-template-columns:var(--grid-cols-1)}.audit-detail>:first-child{display:none}.audit-days{flex-wrap:wrap}.audit-days span{flex:none}}
+}

@@ -1,0 +1,26 @@
+---
+// SelfCheck: six signs as a stack of cards, answered one by one. A bar counts, and the last card says what the answers mean and what each sign usually needs.
+// Radio buttons in a form and CSS, no script: nothing is stored or sent, and "Start again" is the form's own reset. See design-system/components/self-check.md.
+import Button from './Button.astro';
+import Scene, { type SceneData } from './Scene.astro';
+import '../../css/components/self-check.css';
+interface Props { signs: { name: string; text: string; cause: string; help: string; fix: string; picture: SceneData }[]; results: { id: 'none' | 'few' | 'many'; name: string; text: string }[]; cta: { href: string; label: string } }
+const { signs, results, cta } = Astro.props;
+// Each card has its own soft color at the left edge. Where the color stands for a decision (keep mint, repair butter, redesign lavender, rebuild rose), card and answer agree.
+const tones = ['butter', 'rose', 'sky', 'lavender', 'mint', 'peach'];
+const decision: Record<string, string> = { Keep: 'mint', Repair: 'butter', Redesign: 'lavender', Rebuild: 'rose' };
+---
+<form class="self-check" aria-label="Six signs, yes or no">
+{signs.map((s, i) => <><i class="self-step" aria-hidden="true"></i><fieldset class={`self-card is-${tones[i % 6]}`} style={`--n:${i}`}>
+<legend class="sr-only">{`Sign ${i + 1} of ${signs.length}: ${s.name}`}</legend>
+<div class="self-text"><p class="self-count">{i + 1} of {signs.length}</p><h3 class="text-heading-4">{s.name}</h3><p class="text-lead">{s.text}</p><p class="self-cause"><span>Usual cause</span>{s.cause}</p>
+<div class="self-answers">{[['no', 'Not us'], ['yes', 'Yes, that’s us']].map(([v, l]) => <label class:list={['button', v === 'yes' && 'button--primary']}><input class="sr-only" type="radio" name={`sign-${i + 1}`} value={v}>{l}</label>)}</div></div>
+<Scene example={s.picture} />
+</fieldset></>)}
+<div class="self-card self-result" role="status">
+<div class="self-text">{results.map(r => <div data-result={r.id}><h3 class="text-heading-4">{r.name}</h3><p class="text-lead">{r.text}</p></div>)}
+<div class="self-answers"><Button href={cta.href} variant="primary">{cta.label}</Button><button class="button" type="reset">Start again</button></div></div>
+<ul>{signs.map((s, i) => <li data-sign={i + 1} class={`is-${decision[s.help]}`}><span class="self-help">{s.help}</span><p><strong>{s.name}</strong><span>{s.fix}</span></p></li>)}</ul>
+</div>
+<p class="self-score"><span>Your score</span><b></b></p>
+</form>

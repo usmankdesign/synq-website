@@ -1,0 +1,18 @@
+---
+// PlatformCards: three platforms, one card each: when to choose it, what it gives you and when not to take it. The platform of the page is the black card. See design-system/components/platform-cards.md.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/platform-cards.css';
+interface Platform { id: string; name: string; when: string; points: string[]; not: string; link?: { href: string; label: string } }
+interface Props { items: Platform[]; own: string }
+const { items, own } = Astro.props;
+---
+<ul class="platform-cards">{items.map(p => <li class:list={['card', 'platform-card', p.id === own && 'platform-card--own']}>
+<div class="platform-card-name"><PlatformLogo id={p.id} /><h3>{p.name}</h3></div>
+<p class="platform-card-when">{p.when}</p>
+<ul>{p.points.map(t => <li><CheckMark tone={p.id === own ? undefined : 'raised'} />{t}</li>)}</ul>
+<p class="platform-card-not"><Icon name="ui/warning" /><span><strong>Not the one if</strong> {p.not}</span></p>
+{p.link && <TextLink href={p.link.href} inverse={p.id === own}>{p.link.label}</TextLink>}
+</li>)}</ul>

@@ -58,7 +58,7 @@ Compare three offers with the same brief and the same score sheet. Both are belo
 
 | Agency | Based in | Best for | Website from | Published time |
 |---|---|---|---|---|
-| [Synq](/services/website-design) | Islamabad, office in New York | A first or second website on a startup budget | [$4,500](/pricing) | 4 to 6 weeks |
+| [Synq](/services/website-design) | Islamabad, office in New York | A first or second website on a startup budget | [$4,500](/pricing) | 3 to 4 weeks |
 | [Goodspeed](https://goodspeed.studio/pricing) | London, office in New York | A new site in weeks, built in Framer or Next.js | $10,000 | 3 to 6 weeks |
 | [DesignMe](https://www.designme.agency/pricing) | Gdańsk, Poland | Brand, website and launch video in one package | $10,000 | 1 to 3 months |
 | Bricx | New Delhi and Dubai | AI and SaaS products that take some explaining | [$10,000](https://clutch.co/profile/bricx) | Not found |
@@ -85,7 +85,7 @@ Clay | 50000 | $50,000
 
 ### Synq: a first or second website on a startup budget
 
-That's us, so read this one with care. Synq is a design, engineering and growth partner for AI and tech startups. A website designed and built starts at [$4,500 and takes four to six weeks](/pricing), and a landing page costs $1,500 and takes two. The scope and price are fixed in writing before we start. You can see the work in the case studies of [Workwize](/projects/workwize), [AI Penguin](/projects/ai-penguin) and [Aliando](/projects/aliando).
+That's us, so read this one with care. Synq is a design, engineering and growth partner for AI and tech startups. A website designed and built starts at [$4,500 and takes three to four weeks](/pricing), and a landing page costs $1,500 and takes five to seven days. The scope and price are fixed in writing before we start. You can see the work in the case studies of [Workwize](/projects/workwize), [AI Penguin](/projects/ai-penguin) and [Aliando](/projects/aliando).
 
 **Think twice if** you want a large team or people in your office every week. We are a small senior team, our headquarters are in Islamabad, and other agencies here have many more public reviews.
 
@@ -259,7 +259,7 @@ Our advice is $5,000 to $25,000. At the prices on this page, that buys a clear m
 
 ### How long does it take to design and build a startup website?
 
-Three to twelve weeks at most agencies on this list that publish a time. Goodspeed says three to six weeks, Synq four to six, DesignMe one to three months. Ramotion plans up to six months for a full redesign. Missing copy is a common reason for a delay, so start with the text.
+Three to twelve weeks at most agencies on this list that publish a time. Goodspeed says three to six weeks, Synq three to four, DesignMe one to three months. Ramotion plans up to six months for a full redesign. Missing copy is a common reason for a delay, so start with the text.
 
 ### Should a startup choose Webflow, Framer or code?
 

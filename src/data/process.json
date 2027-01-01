@@ -76,7 +76,7 @@
       },
       {
         "id": "system",
-        "when": "Week 2",
+        "when": "Weeks 1 to 2",
         "name": "Make the design a system",
         "text": "The chosen design becomes colors, type, spacing and components with clear rules. Every later page is built from them, and the first version is deployed within 10 working days.",
         "ai": "Writes component variants and their docs, and flags whatever breaks the rules.",
@@ -90,7 +90,7 @@
       },
       {
         "id": "build",
-        "when": "Weeks 2 to 5",
+        "when": "Weeks 2 to 3",
         "name": "Build in small, checked changes",
         "text": "Pages or screens are built in small steps, on the platform that suits your team. Each step is small enough to review properly, and every Friday you see what moved.",
         "ai": "Writes code from the approved system and takes care of the repetitive parts.",
@@ -108,7 +108,7 @@
       },
       {
         "id": "launch",
-        "when": "Weeks 4 to 6",
+        "when": "Weeks 3 to 4",
         "name": "Check, polish and launch",
         "text": "Automated checks cover every page: screen sizes, speed, accessibility, links and search. Then we go through the site by hand, and it goes live.",
         "ai": "Runs the checks on every page and lists what fails.",
@@ -139,7 +139,7 @@
         }
       }
     ],
-    "noteText": "Timings are typical for a full website, which takes four to six weeks. Your written scope has your own dates."
+    "noteText": "Timings are typical for a full website, which takes three to four weeks. Your written scope has your own dates."
   },
   "system": {
     "eyebrow": "How we work inside",
@@ -276,7 +276,7 @@
         "icon": "wrench",
         "name": "AI MVP cleanup",
         "text": "Built it fast with AI? We add the structure, states and polish it skipped.",
-        "href": "services.html#ai-mvp-cleanup"
+        "href": "services/ai-mvp-cleanup.html"
       },
       {
         "icon": "transfer",

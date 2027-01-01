@@ -7,7 +7,7 @@ A solid icon in a small rounded tile, before the text it stands for: 40px for a 
 
 **Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
-**Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
+**Tones** `tone="lavender"`, `"peach"` and `"sky"` are only for the lanes of a schedule.
 
 **Accessibility** Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.
 

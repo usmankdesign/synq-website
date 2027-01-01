@@ -1,0 +1,39 @@
+---
+// The six pictures of the Webflow page: one plain idea each, with Webflow's blue on what is selected. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-site.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt, dark: true, tool: 'webflow', icon: 'platform/webflow' } as const;
+const roles = [['design', 'Designer', 'Can change the design'], ['growth', 'Marketing', 'Can add new pages'], ['plan', 'Writer', 'Can change words'], ['code', 'Founder', 'Can leave a comment']] as const;
+---
+{pic === 'system' && <Picture {...common} title="Brand color" note={['icon/palette', 'Change it once', 'All 48 pages follow']}>
+<div class="tool-row tool-colors">{['is-tool', 'is-butter', 'is-mint', 'is-peach', 'is-lavender'].map((c, i) => <i class:list={[c, !i && 'is-on']}></i>)}<span class="scene-end">Blue</span></div>
+<div class="tool-three">{[['Home', 'What you do, in one line'], ['Pricing', 'Clear prices for teams'], ['Stories', 'How clients work with us']].map(([n, t], i) => <div class="tool-stack" style={`--i:${i + 1}`}><p class="scene-quiet">{n}</p><div class="tool-page is-flush tool-mini"><i class="tool-paint"></i><div><strong>{t}</strong><span class="scene-btn is-tool">Book a call</span></div></div></div>)}</div></Picture>}
+
+{pic === 'content' && <Picture {...common} title="Customer story" note={['icon/layers', 'One template, 48 pages', 'Change the layout once, not 48 times']}>
+<div class="tool-two">
+<div class="tool-stack"><p class="scene-quiet">The template</p><div class="tool-card tool-on">{[['image', 'Picture'], ['title', 'Title'], ['type', 'Short text'], ['user', 'Client']].map(([i, n]) => <p class="tool-slot"><Icon name={`ui/${i}`} />{n}</p>)}</div></div>
+<div class="tool-stack"><p class="scene-quiet">The pages it makes</p><div class="tool-deck">{[['workwize-team', 'Workwize', 'A new look for a growing team'], ['ai-penguin-homepage', 'AI Penguin', 'A brand with a character'], ['aliando-cover', 'Aliando', 'Two companies, one website']].map(([src, n, t], i) => <div class="tool-page is-flush" style={`--i:${i + 1}`}><img class="tool-thumb" src={`img/${src}.webp`} alt="" loading="lazy" width="240" height="150"><div><strong>{n}</strong><span class="scene-quiet">{t}</span></div></div>)}</div></div>
+</div></Picture>}
+
+{pic === 'people' && <Picture {...common} title="Who can do what" end={['btn/Invite']} note={['icon/shield', 'Nobody breaks the site by accident', 'You see each change before it is live']}>
+<div class="tool-box">{roles.map(([f, n, t], i) => <div class:list={['scene-row', i === 1 && 'is-on']}><Bit v={`face/${f}`} /><p><strong>{n}</strong><span>{t}</span></p><span class="scene-end"><Bit v="ok" /></span></div>)}</div></Picture>}
+
+{pic === 'leads' && <Picture {...common} icon="ui/mail" title="A new request" end={['pill/gray/Example']} note={['icon/lightning', 'Done in four seconds', 'Nobody copies names by hand']}>
+<div class="tool-steps">
+<div class="tool-card tool-on"><p class="tool-title">“We launch in March. Can you help?”</p><p class="scene-quiet">Sent from your pricing page</p></div>
+{[['hubspot', 'Saved in your customer list', 'HubSpot'], ['slack', 'Your sales team is told', 'Slack']].map(([l, a, b], i) => <div class="tool-box" style={`--i:${i + 1}`}><div class="scene-row"><Bit v={`logo/${l}`} /><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end"><Bit v="ok" /></span></div></div>)}
+<div class="tool-box" style="--i:3"><div class="scene-row"><i class="scene-icon"><Icon name="ui/mail" /></i><p><strong>The visitor gets a reply</strong><span>With two dates for a call</span></p><span class="scene-end"><Bit v="ok" /></span></div></div>
+</div></Picture>}
+
+{pic === 'found' && <Picture {...common} title="Ready for Google" sub="Page 300 of 300" note={['icon/search', 'Even the last page is complete', 'Filled in by itself from your content']}>
+<div class="tool-page tool-serp"><p class="tool-row"><img class="scene-face" src="img/tool-favicon.webp" alt="" width="48" height="48" loading="lazy">synq.design</p><strong>What a website costs a startup</strong><p class="scene-quiet">Prices, time and what changes them, with examples from real projects.</p></div>
+<div class="tool-box">{['Title', 'Short description', 'Picture for sharing'].map(n => <div class="scene-row"><p><strong>{n}</strong></p><span class="scene-end scene-quiet">Filled in<Bit v="ok" /></span></div>)}</div></Picture>}
+
+{pic === 'speed' && <Picture {...common} title="Your homepage" end={['pill/gray/Example']} note={['ok', 'Five times lighter', 'It looks the same and opens sooner']}>
+<div class="tool-card">{[['Before', '4.8 MB', '100%', ''], ['Now', '0.9 MB', '19%', 'is-tool']].map(([n, v, x, c]) => <div class="tool-stack tool-tight"><p class="tool-between"><span>{n}</span><strong class="tool-title">{v}</strong></p><i class={`tool-bar is-tall ${c}`}><i style={`--w:${x}`}></i></i></div>)}</div>
+<div class="tool-box">{[['image', 'Photos in the right size'], ['broom', 'Old add-ons removed'], ['type', 'Two fonts, not seven']].map(([i, n]) => <div class="scene-row"><i class="scene-icon"><Icon name={`ui/${i}`} /></i><p><strong>{n}</strong></p><span class="scene-end"><Bit v="ok" /></span></div>)}</div></Picture>}

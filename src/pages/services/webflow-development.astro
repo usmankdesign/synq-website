@@ -1,0 +1,12 @@
+---
+// Webflow development. All copy is in src/data/webflow-development.json; the page itself is ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import Schedule from '../../components/Schedule.astro';
+import FactTable from '../../components/FactTable.astro';
+import WebflowVisual from '../../components/visuals/WebflowVisual.astro';
+import data from '../../data/webflow-development.json';
+---
+<ServicePage data={data} visual={WebflowVisual}>
+<FactTable slot="platforms" {...data.platforms} />
+<Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
+</ServicePage>

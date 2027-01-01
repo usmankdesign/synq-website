@@ -1,0 +1,23 @@
+/* Stack chooser: a white table with a light outline on a white section. What somebody builds and the tool we would take are in dark text, the reason and the time in gray caption size.
+   Up to 900px each row is a block: the project, the tool, the reason and the time below one another. */
+@layer components {
+.stack-chooser{width:100%;overflow:hidden;border-collapse:separate;border-spacing:0;border-radius:var(--radius-surface-sm);outline:var(--card-outline);outline-offset:var(--card-outline-offset);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.stack-chooser :is(th,td){padding:var(--space-20) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle}
+.stack-chooser :is(thead th,td:nth-child(n+3)){font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.stack-chooser thead th{background:var(--color-surface-muted)}
+.stack-chooser tbody :is(th,td){border-top:var(--border-width-thin) solid var(--color-border-card)}
+.stack-chooser :is(th,td)>span{display:flex;align-items:center;gap:var(--space-12)}
+.stack-chooser tbody th{font-weight:var(--font-weight-semibold)}
+.stack-chooser tbody th svg{flex:none;width:var(--size-20);height:var(--size-20)}
+.stack-chooser td:last-child{white-space:nowrap}
+@media (hover:hover){.stack-chooser tbody tr:hover{background:var(--color-surface-hover-subtle)}}
+@media (max-width:900px){
+.stack-chooser :is(tbody,tr,th,td){display:block}
+.stack-chooser thead{display:none}
+.stack-chooser tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8) var(--space-16);align-items:center;padding:var(--space-20) var(--space-16)}
+.stack-chooser tbody tr+tr{border-top:var(--border-width-thin) solid var(--color-border-card)}
+.stack-chooser.stack-chooser tbody :is(th,td){padding:0;border:0}
+.stack-chooser td:nth-child(3){grid-column:1/-1;grid-row:2}
+.stack-chooser td:last-child{grid-column:1/-1}
+}
+}

@@ -1,0 +1,8 @@
+---
+// SceneCards: cards with a picture, a name and a sentence. Three reasons for a platform, six signs that an app needs work. See design-system/components/scene-cards.md.
+import '../../css/components/scene-cards.css';
+// visual: the page's own pictures, from src/components/visuals/.
+interface Props { items: { name: string; text: string; picture: any }[]; visual: (props: { example: any; wide?: boolean }) => any }
+const { items, visual: Visual } = Astro.props;
+---
+<ul class="scene-cards">{items.map(c => <li class="card card--flush scene-card"><Visual example={c.picture} wide /><div class="scene-card-text"><h3 class="text-heading-5">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></div></li>)}</ul>

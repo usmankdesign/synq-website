@@ -160,7 +160,7 @@
             "name": "Research and UX",
             "text": "Audit, flows, wireframes",
             "icon": "path",
-            "hue": "pink",
+            "hue": "lavender",
             "steps": [
               {
                 "name": "Product audit",
@@ -218,7 +218,7 @@
             "name": "UI design",
             "text": "Look, screens, components",
             "icon": "palette",
-            "hue": "orange",
+            "hue": "peach",
             "steps": [
               {
                 "name": "Visual direction",
@@ -265,7 +265,7 @@
             "name": "Handoff and build",
             "text": "Specs, review, optional build",
             "icon": "code",
-            "hue": "blue",
+            "hue": "sky",
             "steps": [
               {
                 "name": "Specs",
@@ -362,7 +362,7 @@
             "name": "Review",
             "text": "Every main task, step by step",
             "icon": "magnifier",
-            "hue": "pink",
+            "hue": "lavender",
             "steps": [
               {
                 "name": "Walkthrough",
@@ -392,7 +392,7 @@
             "name": "Findings",
             "text": "Ranked by impact",
             "icon": "ranking",
-            "hue": "orange",
+            "hue": "peach",
             "steps": [
               {
                 "name": "Marked-up screens",
@@ -433,7 +433,7 @@
             "name": "Handoff and build",
             "text": "Report, optional fixes",
             "icon": "code",
-            "hue": "blue",
+            "hue": "sky",
             "steps": [
               {
                 "name": "Report",
@@ -583,7 +583,7 @@
           "Example data, not a blank page",
           "Setup people can finish later"
         ],
-        "example": {"kind": "onboard", "app": "cube", "title": "Fleet", "search": "Search", "alt": "The home screen of a product for company devices. A side menu, a setup list with three of four steps done, and the last step open with one button: place the first order", "face": "img/team-shah.webp", "menu": [["home", "Home"], ["devices", "Devices"], ["orders", "Orders"], ["people", "People"], ["reports", "Reports"]], "lead": "Get set up", "count": "3 of 4 done", "tasks": [["Create your workspace", "globe", "blue"], ["Invite your team", "people", "orange"], ["Choose who approves", "form", "pink"]], "now": ["Place your first order", "Pick a laptop. We filled in the rest."], "buttons": ["Choose a laptop", "Later"], "done": "First order in 4 minutes"}
+        "example": {"kind": "onboard", "dark": true, "say": "People reach the first result on day one", "app": "cube", "title": "Fleet", "search": "Search", "alt": "The home screen of a product for company devices. A side menu, a setup list with three of four steps done, and the last step open with one button: place the first order", "face": "img/team-shah.webp", "menu": [["home", "Home"], ["devices", "Devices"], ["orders", "Orders"], ["people", "People"], ["reports", "Reports"]], "lead": "Get set up", "count": "3 of 4 done", "tasks": [["Create your workspace", "globe", "sky"], ["Invite your team", "people", "peach"], ["Choose who approves", "form", "rose"]], "now": ["Place your first order", "Pick a laptop. We filled in the rest."], "buttons": ["Choose a laptop", "Later"], "done": "First order in 4 minutes"}
       },
       {
         "id": "flow",
@@ -595,7 +595,7 @@
           "Mapped from start to result",
           "Checked with your engineers"
         ],
-        "example": {"kind": "flow", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": ["100%"], "nodes": [["cart", "Cart", "1 item, $1,200", "blue"], ["card", "Payment", "Card or invoice", "orange"], ["done", "Order placed", "Receipt sent", "yellow"], ["retry", "Try another card", "Cart is saved", "pink"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
+        "example": {"kind": "flow", "say": "Nobody gets stuck on the way", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": ["100%"], "nodes": [["cart", "Cart", "1 item, $1,200", "sky"], ["card", "Payment", "Card or invoice", "peach"], ["done", "Order placed", "Receipt sent", "yellow"], ["retry", "Try another card", "Cart is saved", "rose"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
       },
       {
         "id": "data",
@@ -608,7 +608,7 @@
           "Clear on a laptop and a phone",
           "Tables that stay readable"
         ],
-        "example": {"kind": "dash", "app": "devices", "title": "Devices", "alt": "A dashboard that opens with one answer: 12 devices need attention, 4 more than last month. A line chart shows the last six months, and a short table lists the first devices to fix", "label": "Devices that need attention", "value": "12", "delta": "4 more than in November", "ranges": ["6 months", "Year"], "points": [5, 6, 5, 8, 8, 12], "months": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "scale": ["12", "6", "0"], "cols": ["Device", "Team", "Issue"], "rows": [["Laptop 14", "Design", "Battery", "pink"], ["Laptop 16", "Sales", "Screen", "orange"], ["Phone 8", "Support", "Update", "blue"]], "done": "The answer comes first"}
+        "example": {"kind": "dash", "dark": true, "say": "People see what to do next", "app": "devices", "title": "Devices", "alt": "A dashboard that opens with one answer: 12 devices need attention, 4 more than last month. A line chart shows the last six months, and a short table lists the first devices to fix", "label": "Devices that need attention", "value": "12", "delta": "4 more than in November", "ranges": ["6 months", "Year"], "points": [5, 6, 5, 8, 8, 12], "months": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "scale": ["12", "6", "0"], "cols": ["Device", "Team", "Issue"], "rows": [["Laptop 14", "Design", "Battery", "rose"], ["Laptop 16", "Sales", "Screen", "peach"], ["Phone 8", "Support", "Update", "sky"]], "done": "The answer comes first"}
       },
       {
         "id": "ai",
@@ -621,7 +621,7 @@
           "Approve, edit or undo",
           "Clear when it is not sure"
         ],
-        "example": {"kind": "agent", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "tool": ["To review", "yellow"], "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
+        "example": {"kind": "agent", "say": "Nothing changes without a yes", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "tool": ["To review", "yellow"], "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
       },
       {
         "id": "states",
@@ -633,7 +633,7 @@
           "Empty, loading, error, success",
           "Long names and missing pictures"
         ],
-        "example": {"kind": "states", "alt": "The same orders card in four states: empty with a first action, loading, an error with a way to try again, and filled with two orders", "name": "Orders", "names": ["Empty", "Loading", "Error", "Success"], "empty": ["No orders yet", "New order"], "error": ["Orders did not load", "Try again"], "rows": [["Laptop 14", "New"], ["Keyboard", "Sent"], ["Phone 8", "Arrived"]], "done": "No surprises in the build"}
+        "example": {"kind": "states", "dark": true, "say": "Every screen is planned, the empty one too", "app": "layout", "title": "Orders, in every state", "alt": "The same orders card in four states: empty with a first action, loading, an error with a way to try again, and filled with two orders", "name": "Orders", "names": ["Empty", "Loading", "Error", "Success"], "empty": ["No orders yet", "New order"], "error": ["Orders did not load", "Try again"], "rows": [["Laptop 14", "New"], ["Keyboard", "Sent"], ["Phone 8", "Arrived"]], "done": "No surprises in the build"}
       },
       {
         "id": "system",
@@ -646,7 +646,7 @@
           "Same names in Figma and code",
           "Ready for AI tools"
         ],
-        "example": {"kind": "system", "app": "component", "title": "Button", "alt": "The button in a component library: three variants in four states, and a table with the same token names in design and in code", "tool": ["Stable", "blue"], "states": ["Default", "Hover", "Focus", "Disabled"], "variants": ["Primary", "Secondary", "Quiet"], "text": "Save", "cols": ["Token", "Figma", "Code"], "rows": [["Fill", "action/primary", "action-primary", "palette", "blue"], ["Corner", "radius/small", "radius-small", "board", "orange"], ["Height", "size/medium", "size-medium", "sliders", "pink"]], "done": "Same in Figma and code"}
+        "example": {"kind": "system", "say": "One change reaches every screen", "app": "component", "title": "Button", "alt": "The button in a component library: three variants in four states, and a table with the same color, corners and height in the design and in the product", "tool": ["Stable", "mint"], "states": ["Default", "Hover", "Focus", "Disabled"], "variants": ["Primary", "Secondary", "Quiet"], "text": "Save", "cols": ["Part", "In design", "In the product"], "rows": [["Color", "Black", "Black", "palette", "sky"], ["Corners", "Small", "Small", "board", "peach"], ["Height", "Medium", "Medium", "sliders", "rose"]], "done": "Designed once, used everywhere"}
       }
     ]
   },
@@ -828,9 +828,9 @@
     "items": [
       {
         "icon": "code",
-        "name": "Custom development",
+        "name": "Next.js development",
         "text": "The approved screens as real components, in your own repository.",
-        "href": "services.html#custom-development"
+        "href": "services/nextjs-development.html"
       },
       {
         "icon": "phone",
@@ -848,7 +848,7 @@
         "icon": "magic-wand",
         "name": "AI MVP cleanup",
         "text": "A prototype built with AI tools, turned into a product you can grow.",
-        "href": "services.html#ai-mvp-cleanup"
+        "href": "services/ai-mvp-cleanup.html"
       },
       {
         "icon": "film",
@@ -864,6 +864,16 @@
       }
     ]
   },
+  "learn": [
+    {"href": "glossary/design-system.html", "label": "Design system"},
+    {"href": "glossary/ux-audit.html", "label": "UX audit"},
+    {"href": "glossary/wireframe.html", "label": "Wireframe"},
+    {"href": "glossary/ai-agent.html", "label": "AI agent"},
+    {"href": "insights/migrate-website-with-claude-code.html", "label": "How to migrate a website with Claude Code"},
+    {"href": "pricing.html", "label": "All prices"},
+    {"href": "services/ai-mvp-cleanup.html", "label": "AI MVP cleanup"},
+    {"href": "projects.html", "label": "Our work"}
+  ],
   "faq": {
     "eyebrow": "Before you start",
     "title": "Questions about product design.",

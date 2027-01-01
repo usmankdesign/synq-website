@@ -1,0 +1,10 @@
+---
+// Code: lines of code in the picture of a tool. Written as text: ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word, ‹t|Name› a part.
+// A line can start with a sign: '+' is new, '-' is old, '!' is wrong, '*' is the line we look at.
+import '../../../css/components/tool-lines.css';
+interface Props { lines: string[]; numbers?: boolean; from?: number }
+const { lines, numbers, from = 1 } = Astro.props;
+const TONE: Record<string, string> = { '+': 'is-new', '-': 'is-old', '!': 'is-wrong', '*': 'is-on' };
+const rows = lines.map(l => { const m = l.match(/^([-+!*])\|(.*)$/s); const text = m ? m[2]! : l; return { tone: m && TONE[m[1]!], parts: text.split(/(‹\w\|[^›]*›)/).filter(Boolean).map(p => { const k = p.match(/^‹(\w)\|([^›]*)›$/); return k ? [k[1]!, k[2]!] : ['', p]; }) }; });
+---
+<ol class:list={['scene-code', numbers && 'has-numbers']} style={from > 1 ? `counter-set:line ${from - 1}` : undefined}>{rows.map(r => <li class:list={[r.tone]}>{r.parts.length ? r.parts.map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v) : ' '}</li>)}</ol>

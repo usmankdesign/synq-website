@@ -1,0 +1,1294 @@
+{
+ "updated": "2027-01-01",
+ "note": "Built 2027-01-01 on the shared service page. Subjects follow other studios' service pages (Usman, 2026-12-31: study Goodspeed, DesignMe and other agencies, then do better); the words and pictures are our own. The prices on this page are a proposal from Claude and not yet confirmed by Usman. The Veracode figures were read in its Spring 2026 update on 2026-12-31. No client is named as a cleanup project.",
+ "seo": {
+  "name": "AI MVP cleanup",
+  "serviceType": "Audit and repair of AI-built software",
+  "title": "AI MVP cleanup for vibe-coded apps | Synq",
+  "description": "Built with Lovable, Bolt, v0 or Cursor? We audit the code, close security gaps and fix the interface. Audit $1,500, cleanup from $4,500 in about four weeks.",
+  "ogTitle": "AI MVP cleanup for vibe-coded apps | Synq",
+  "ogDescription": "Keep what works, repair what is weak, rebuild only what is unsafe. See what we check, the plan and the price.",
+  "offers": [
+   {
+    "name": "Code audit",
+    "minPrice": 1500
+   },
+   {
+    "name": "AI MVP cleanup",
+    "minPrice": 4500
+   },
+   {
+    "name": "Development",
+    "monthly": 4000
+   }
+  ],
+  "slug": "ai-mvp-cleanup"
+ },
+ "hero": {
+  "eyebrow": "AI MVP cleanup",
+  "title": [
+   "Your AI-built app, made",
+   "safe for real customers."
+  ],
+  "lede": "We keep what works and repair the rest: security, data and interface. About four weeks, from $4,500."
+ },
+ "signs": {
+  "eyebrow": "Sound familiar?",
+  "title": "Built fast with AI,",
+  "titleGrey": "now hard to trust.",
+  "lede": "Six signs we look for first. Answer each one with yes or no. Nothing is stored, and only you see the score.",
+  "cta": {
+   "href": "intro.html",
+   "label": "Book a code audit"
+  },
+  "results": [
+   {
+    "id": "none",
+    "name": "You are in good shape.",
+    "text": "Keep building. Before the first big customer, let a second person read the code once."
+   },
+   {
+    "id": "few",
+    "name": "A few repairs, no rebuild.",
+    "text": "One or two signs are normal for a young product. An audit shows where they come from and what each repair costs."
+   },
+   {
+    "id": "many",
+    "name": "Sort it before you build on.",
+    "text": "Three or more signs usually share one cause. Find it first, and most of your product can stay."
+   }
+  ],
+  "items": [
+   {
+    "name": "One fix breaks something else",
+    "text": "You ask for one small change, and a part that worked yesterday stops working.",
+    "cause": "The same logic was written in several places.",
+    "help": "Repair",
+    "fix": "One place for each rule, and tests that warn you.",
+    "picture": {
+     "ground": "soft",
+     "alt": "A chat with an AI tool: the login is fixed, and now the checkout is broken",
+     "wins": [
+      {
+       "bar": {
+        "n": "AI tool",
+        "m": "icon/sparkle",
+        "s": "Your app"
+       },
+       "body": [
+        {
+         "t": "msg",
+         "m": "face/plan",
+         "n": "You",
+         "s": "10:02",
+         "text": "Fix the login, please."
+        },
+        {
+         "t": "msg",
+         "m": "icon/sparkle",
+         "n": "AI tool",
+         "s": "10:03",
+         "text": "Done! The login works now."
+        },
+        {
+         "t": "msg",
+         "m": "face/plan",
+         "n": "You",
+         "s": "10:09",
+         "text": "Now the checkout is broken.",
+         "r": [
+          "pill/peach/3rd time today"
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "You can open other people’s data",
+    "text": "Change one number in the address, and the invoice of another customer appears.",
+    "cause": "Nobody has tested who can see what.",
+    "help": "Rebuild",
+    "fix": "Access rules in the database, tested by hand.",
+    "picture": {
+     "ground": "soft",
+     "alt": "An address with the invoice number 1043, and the invoice of another customer below it",
+     "wins": [
+      {
+       "body": [
+        {
+         "t": "field",
+         "label": "Address",
+         "value": "synq.design/demo/invoices/‹u|1043›"
+        },
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Invoice 1043",
+           "m": "icon/receipt",
+           "s": "Belongs to another customer",
+           "r": [
+            "b/$2,480"
+           ]
+          },
+          {
+           "n": "No check stopped this",
+           "m": "icon/warning",
+           "s": "Anyone with an account can do it",
+           "r": [
+            "pill/rose/Open"
+           ],
+           "on": true
+          }
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "It slows down with real users",
+    "text": "Quick with five test accounts. With fifty customers, people reload the page.",
+    "cause": "Every screen loads the whole table.",
+    "help": "Repair",
+    "fix": "Load what is on the screen, and index the rest.",
+    "picture": {
+     "ground": "soft",
+     "alt": "Example: a list opens in 0.4 seconds with one person and in 9.2 seconds with fifty",
+     "wins": [
+      {
+       "bar": {
+        "n": "Opening the customer list",
+        "m": "icon/gauge",
+        "r": [
+         "pill/gray/Example"
+        ]
+       },
+       "body": [
+        {
+         "t": "line",
+         "path": "M0 132C120 130 180 122 230 104S330 50 400 8",
+         "tip": [
+          77,
+          46,
+          "9.2 s",
+          "50 people"
+         ],
+         "x": [
+          "1 person",
+          "10",
+          "25",
+          "50",
+          "75"
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "No two screens look alike",
+    "text": "Each prompt made its own buttons, colors and spacing. It does not feel like one product.",
+    "cause": "There is no shared set of parts.",
+    "help": "Redesign",
+    "fix": "One set of parts, used on every screen.",
+    "picture": {
+     "ground": "soft",
+     "alt": "Five save buttons in five different styles",
+     "wins": [
+      {
+       "bar": {
+        "n": "Save buttons",
+        "m": "icon/component",
+        "r": [
+         "pill/peach/5 styles"
+        ]
+       },
+       "body": [
+        {
+         "t": "looks",
+         "items": [
+          [
+           "Save",
+           "1"
+          ],
+          [
+           "SAVE",
+           "2"
+          ],
+          [
+           "Save",
+           "3"
+          ],
+          [
+           "Save it",
+           "4"
+          ],
+          [
+           "save",
+           "5"
+          ]
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "Developers want to start again",
+    "text": "You ask for a quote and hear that everything has to go. Often only a few parts are weak.",
+    "cause": "Nobody has sorted the good code from the bad.",
+    "help": "Keep",
+    "fix": "An audit first. Most parts usually stay.",
+    "picture": {
+     "ground": "soft",
+     "alt": "A typical answer from a developer: start from zero, four months at least",
+     "wins": [
+      {
+       "bar": {
+        "n": "Your quote",
+        "m": "icon/mail"
+       },
+       "body": [
+        {
+         "t": "msg",
+         "m": "icon/user",
+         "n": "A developer",
+         "s": "Yesterday",
+         "text": "I would throw it away and start from zero."
+        },
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Time",
+           [
+            "b/4 months, at least"
+           ]
+          ],
+          [
+           "What stays",
+           [
+            "pill/peach/Nothing"
+           ]
+          ]
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "A big customer sends a security form",
+    "text": "The deal is almost done. Then a list of questions arrives that you can’t answer.",
+    "cause": "Access, backups and releases were never written down.",
+    "help": "Repair",
+    "fix": "The gaps closed, and the answers in writing.",
+    "picture": {
+     "ground": "soft",
+     "alt": "A security form with 42 questions, none of them answered",
+     "wins": [
+      {
+       "bar": {
+        "n": "Security form",
+        "m": "icon/shield",
+        "r": [
+         "pill/peach/0 of 42"
+        ]
+       },
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Who can see our data?",
+           "m": "nobox",
+           "r": [
+            "q/No answer"
+           ]
+          },
+          {
+           "n": "Are backups tested?",
+           "m": "nobox",
+           "r": [
+            "q/No answer"
+           ]
+          },
+          {
+           "n": "Who can go live?",
+           "m": "nobox",
+           "r": [
+            "q/No answer"
+           ]
+          }
+         ]
+        }
+       ],
+       "fit": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "report": {
+  "eyebrow": "What the audit hands you",
+  "title": "Every part sorted",
+  "titleGrey": "before we touch it.",
+  "lede": "Five to seven days, $1,500, credited if we do the cleanup. Here is the board you get, filled in for an example product.",
+  "link": {
+   "href": "#pricing",
+   "label": "See the audit"
+  },
+  "board": {
+   "title": "Example: a client portal with 30 paying teams",
+   "hint": "Pick a part to see what we found.",
+   "layers": [
+    {
+     "id": "screens",
+     "name": "Screens"
+    },
+    {
+     "id": "code",
+     "name": "Code"
+    },
+    {
+     "id": "server",
+     "name": "Server"
+    },
+    {
+     "id": "data",
+     "name": "Data"
+    }
+   ],
+   "start": "Files open without a login",
+   "columns": [
+    {
+     "name": "Keep",
+     "text": "Works and is safe",
+     "cards": [
+      {
+       "layer": "data",
+       "name": "Well planned tables",
+       "text": "Teams, people and files connect the way they should.",
+       "fix": "Nothing. Changing them would cost money and give you nothing."
+      },
+      {
+       "layer": "screens",
+       "name": "The daily overview",
+       "text": "All 30 teams use it, and nobody asks how it works.",
+       "fix": "Only the new buttons and colors."
+      },
+      {
+       "layer": "server",
+       "name": "Emails on time",
+       "text": "A proper service sends them, with a log you can read.",
+       "fix": "An alert for the day it stops."
+      }
+     ]
+    },
+    {
+     "name": "Repair",
+     "text": "Right idea, weak code",
+     "cards": [
+      {
+       "layer": "code",
+       "name": "Two sign-in checks",
+       "text": "One copy was fixed, the other one was forgotten.",
+       "fix": "One check that every page uses, with a test.",
+       "time": "1 day"
+      },
+      {
+       "layer": "data",
+       "name": "Slow search",
+       "text": "Quick with 50 files, nine seconds with 20,000.",
+       "fix": "Load one page of results and add an index.",
+       "time": "2 days"
+      },
+      {
+       "layer": "server",
+       "name": "Silent errors",
+       "text": "Something fails, and nobody on the team hears of it.",
+       "fix": "A log, and a message to the team when it happens.",
+       "time": "1 day"
+      }
+     ]
+    },
+    {
+     "name": "Redesign",
+     "text": "People get lost",
+     "cards": [
+      {
+       "layer": "screens",
+       "name": "Empty first page",
+       "text": "Nothing says what to do first, so many never come back.",
+       "fix": "A first step, an example file and one clear button.",
+       "time": "2 days"
+      },
+      {
+       "layer": "screens",
+       "name": "Five kinds of buttons",
+       "text": "Every prompt made its own, so nothing feels connected.",
+       "fix": "One set of parts, used on all 24 screens.",
+       "time": "3 days"
+      },
+      {
+       "layer": "screens",
+       "name": "Settings on four pages",
+       "text": "People ask support how to add a colleague.",
+       "fix": "One page, in the order people need it.",
+       "time": "2 days"
+      }
+     ]
+    },
+    {
+     "name": "Rebuild",
+     "text": "Unsafe or in the way",
+     "cards": [
+      {
+       "layer": "data",
+       "name": "Files open without a login",
+       "text": "Anyone who has the link can read them.",
+       "fix": "Private storage, and links that expire.",
+       "time": "2 days"
+      },
+      {
+       "layer": "server",
+       "name": "A paid plan can be faked",
+       "text": "The browser tells the server who has paid.",
+       "fix": "The payment service tells it, and the server checks.",
+       "time": "3 days"
+      },
+      {
+       "layer": "code",
+       "name": "Keys in the browser",
+       "text": "Everyone can read them in two clicks.",
+       "fix": "New keys, kept on the server only.",
+       "time": "1 day"
+      }
+     ]
+    }
+   ],
+   "total": "9 of 12 parts need work, 17 days in total."
+  }
+ },
+ "schedule": {
+  "eyebrow": "Our process",
+  "title": "How an MVP",
+  "titleGrey": "cleanup works.",
+  "lede": "A full cleanup in about four weeks, or only the audit in one. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "hint": "Choose any step to see what happens there.",
+  "keep": "What you keep",
+  "note": "A typical plan. The dates for your project are in your written scope.",
+  "plans": [
+   {
+    "id": "cleanup",
+    "name": "Cleanup",
+    "time": "About 4 weeks",
+    "summary": "From the audit to a safe product",
+    "unit": "Week",
+    "count": 4,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Access, answers and sign-offs",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.05,
+        "end": 0.55,
+        "row": 1,
+        "text": "One call on what the product does, who uses it and what worries you. We sign an NDA first.",
+        "keep": [
+         "Written scope",
+         "NDA"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Code access",
+        "icon": "folder",
+        "start": 0.25,
+        "end": 0.95,
+        "row": 2,
+        "text": "Read access to the code, the database and the AI tool you used.",
+        "keep": [
+         "List of open questions"
+        ]
+       },
+       {
+        "name": "Plan OK",
+        "icon": "checks",
+        "start": 1,
+        "end": 1.5,
+        "row": 1,
+        "text": "You see what we keep, repair and rebuild, and approve the fixed price.",
+        "keep": [
+         "Approved plan"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Weekly demo",
+        "icon": "video",
+        "start": 2,
+        "end": 2.6,
+        "row": 1,
+        "text": "You use the repaired product on a private address and tell us what you see.",
+        "keep": [
+         "One list of changes"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Release",
+        "icon": "rocket-launch",
+        "start": 3.45,
+        "end": 3.96,
+        "row": 1,
+        "text": "The new version goes live, and your customers keep their accounts.",
+        "keep": [
+         "Safe product",
+         "Walkthrough"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Audit",
+      "text": "Code, data, interface",
+      "icon": "magnifier",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Read the code",
+        "icon": "code",
+        "start": 0.1,
+        "end": 0.8,
+        "row": 1,
+        "text": "We go through security, data, speed and structure, part by part.",
+        "keep": [
+         "Audit report"
+        ]
+       },
+       {
+        "name": "Ranked plan",
+        "icon": "ranking",
+        "start": 0.6,
+        "end": 1.15,
+        "row": 2,
+        "text": "Each finding with its risk, its effort and what we would do.",
+        "keep": [
+         "Keep, repair, rebuild list"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Interface",
+      "text": "One clear product",
+      "icon": "palette",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "Main path",
+        "icon": "path",
+        "start": 1.1,
+        "end": 2,
+        "row": 1,
+        "text": "We redesign the steps from sign-up to the first useful result.",
+        "keep": [
+         "Final screens"
+        ]
+       },
+       {
+        "name": "Shared parts",
+        "icon": "components",
+        "start": 1.6,
+        "end": 2.8,
+        "row": 2,
+        "text": "One version of each button, field and message, used everywhere.",
+        "keep": [
+         "Component library"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Engineering",
+      "text": "Security, data, tests",
+      "icon": "shield",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Urgent fixes",
+        "icon": "shield",
+        "start": 0.7,
+        "end": 1.6,
+        "row": 1,
+        "text": "Open data and visible keys are closed first, before anything else.",
+        "keep": [
+         "Closed gaps",
+         "New keys"
+        ]
+       },
+       {
+        "name": "Repair and rebuild",
+        "icon": "wrench",
+        "start": 1.65,
+        "end": 3.1,
+        "row": 1,
+        "text": "We work through the plan in your repository, one part after another.",
+        "keep": [
+         "Clean repository"
+        ]
+       },
+       {
+        "name": "Tests",
+        "icon": "test",
+        "start": 2,
+        "end": 3.3,
+        "row": 2,
+        "text": "The main paths are checked on every change, also when an AI tool wrote it.",
+        "keep": [
+         "Automatic checks"
+        ]
+       },
+       {
+        "name": "Backups and alerts",
+        "icon": "cloud",
+        "start": 3.12,
+        "end": 3.75,
+        "row": 1,
+        "text": "Tested backups, and a message to you when something breaks.",
+        "keep": [
+         "Backups",
+         "Monitoring"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "audit",
+    "name": "Code audit",
+    "time": "5 to 7 days",
+    "summary": "What is safe and what is not",
+    "unit": "Day",
+    "count": 7,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Access and one call",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 0.95,
+        "row": 1,
+        "text": "One short call on the product and what worries you. We sign an NDA first.",
+        "keep": [
+         "Written scope",
+         "NDA"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Code access",
+        "icon": "folder",
+        "start": 0.5,
+        "end": 1.9,
+        "row": 2,
+        "text": "Read access is enough. We change nothing.",
+        "keep": [
+         "List of open questions"
+        ]
+       },
+       {
+        "name": "Results call",
+        "icon": "rocket-launch",
+        "start": 6,
+        "end": 6.95,
+        "row": 1,
+        "text": "We go through the findings together and agree on what comes first.",
+        "keep": [
+         "Audit report",
+         "Fixed price for the cleanup"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Security and data",
+      "text": "What others could reach",
+      "icon": "shield",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Access test",
+        "icon": "shield",
+        "start": 0.9,
+        "end": 3,
+        "row": 1,
+        "text": "We try to reach the data of another customer, with a second account.",
+        "keep": [
+         "List of open doors"
+        ]
+       },
+       {
+        "name": "Keys and packages",
+        "icon": "repository",
+        "start": 2.4,
+        "end": 4,
+        "row": 2,
+        "text": "Visible keys, old packages and settings that are too open.",
+        "keep": [
+         "Keys to replace"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Interface",
+      "text": "Where people get stuck",
+      "icon": "cursor",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "Walkthrough",
+        "icon": "cursor",
+        "start": 1.4,
+        "end": 3.6,
+        "row": 1,
+        "text": "We use the product as a new customer, on a computer and a phone.",
+        "keep": [
+         "Marked-up screens"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Code",
+      "text": "Structure and speed",
+      "icon": "code",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Read the code",
+        "icon": "code",
+        "start": 1.6,
+        "end": 4.6,
+        "row": 1,
+        "text": "What is repeated, what is missing and what will be slow.",
+        "keep": [
+         "Notes for each part"
+        ]
+       },
+       {
+        "name": "Report",
+        "icon": "article",
+        "start": 4.4,
+        "end": 6,
+        "row": 1,
+        "text": "Keep, repair or rebuild, with risk, effort and price.",
+        "keep": [
+         "Ranked plan"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "steps": {
+  "title": "Four steps from",
+  "titleGrey": "demo to product.",
+  "lede": "We start with an audit, so the price of the cleanup is based on your code and not on a guess.",
+  "label": "Steps of an MVP cleanup",
+  "steps": [
+   {
+    "id": "audit",
+    "when": "Week 1",
+    "name": "Audit",
+    "icon": "magnifier",
+    "text": "We read the code, try to reach data we should not see and use the product as a new customer. You get a report in plain words, with the urgent gaps first.",
+    "keep": [
+     "Audit report",
+     "Open doors",
+     "Ranked plan",
+     "Fixed price"
+    ],
+    "image": {
+     "src": "img/workwize-guidelines.webp",
+     "alt": "Pages of the Workwize guidelines, sorted by topic",
+     "caption": "Guidelines, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "secure",
+    "when": "Week 1 to 2",
+    "name": "Secure",
+    "icon": "shield",
+    "text": "We close what is open before we improve anything: access rules, visible keys and unsafe inputs. If customers are already in, this happens in the first days.",
+    "keep": [
+     "Access rules",
+     "New keys",
+     "Safe inputs",
+     "Tested backups"
+    ],
+    "image": {
+     "src": "img/workwize-laptop.webp",
+     "alt": "A Workwize screen on a laptop",
+     "caption": "Product on a laptop, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "repair",
+    "when": "Week 2 to 3",
+    "name": "Repair",
+    "icon": "wrench",
+    "text": "We work through the plan, part by part. The interface gets one set of parts, the code gets a clear structure and the main paths get tests.",
+    "keep": [
+     "Clean repository",
+     "Component library",
+     "Automatic checks",
+     "Weekly demo"
+    ],
+    "image": {
+     "src": "img/workwize-ui.webp",
+     "alt": "Interface parts of Workwize: cards, lists and buttons",
+     "caption": "Interface parts, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "release",
+    "when": "Week 4",
+    "name": "Release",
+    "icon": "rocket-launch",
+    "text": "The new version replaces the old one, and your customers keep their accounts and data. Then we show you how to keep building without breaking it.",
+    "keep": [
+     "Live product",
+     "Monitoring",
+     "Written guide",
+     "Rules for AI tools"
+    ],
+    "image": {
+     "src": "img/ai-penguin-mobile.webp",
+     "alt": "The AI Penguin website on a phone",
+     "caption": "AI Penguin on a phone"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   }
+  ],
+  "keep": "What you keep",
+  "eyebrow": "How it works"
+ },
+ "value": {
+  "title": "A demo becomes a product",
+  "titleGrey": "people can trust.",
+  "lede": "Six results from every cleanup. Choose one to see what usually happens and what you get with us.",
+  "label": "What you get from an MVP cleanup",
+  "items": [
+   {
+    "id": "triage",
+    "name": "Keep what works",
+    "topic": "Triage",
+    "usual": "One developer says to throw it all away. Another says it is fine. Nobody has read the code, and you pay for both opinions.",
+    "ours": "We read all of it and sort each part into three groups: keep, repair or rebuild. You see the reason, the risk and the price before any work begins.",
+    "points": [
+     "Every part has a reason",
+     "You decide what comes first"
+    ],
+    "example": {
+     "pic": "triage",
+     "ground": "white",
+     "alt": "Example of an app, sorted part by part: 15 stay, 8 need a repair and 3 are built again. The calendar works, search is slow, and payments can be tricked"
+    }
+   },
+   {
+    "id": "design",
+    "name": "It looks like one product",
+    "topic": "Interface",
+    "usual": "Each prompt made its own button. There are five colors for one thing, three date formats and a menu that moves from page to page. People do not trust it.",
+    "ours": "We collect what is there, choose one version of each part and put it everywhere. The product looks planned, and the next screen is easier to add.",
+    "points": [
+     "One version of each part",
+     "A small library to build from",
+     "Better forms and error texts"
+    ],
+    "example": {
+     "pic": "design",
+     "ground": "black",
+     "alt": "Five different save buttons found in one app, and a form with the one button that people see now"
+    }
+   },
+   {
+    "id": "server",
+    "name": "Rules the browser can not skip",
+    "topic": "Security",
+    "usual": "The app hides the delete button, but the server still says yes to anybody who asks. Keys sit in the page, where every visitor can read them.",
+    "ours": "Each request is checked on the server: who is asking, and may they do it? Keys move out of the code, and old ones are replaced.",
+    "points": [
+     "Checks on every request",
+     "Keys out of the code and replaced",
+     "Inputs cleaned before they are saved"
+    ],
+    "example": {
+     "pic": "server",
+     "ground": "white",
+     "alt": "Somebody from another team wants to delete a file. The app asks who it is and whether they may do it, and the file stays"
+    }
+   },
+   {
+    "id": "data",
+    "name": "Customers see only their own data",
+    "topic": "Data access",
+    "usual": "Change one number in the address and you see the invoice of somebody else. It is a common gap in AI-built apps, and the worst one to explain.",
+    "ours": "We write the rule for each table: who may read it, who may change it. Then we try to break in with a second account, and keep that test for good.",
+    "points": [
+     "A rule for each table",
+     "Tested with a second account"
+    ],
+    "example": {
+     "pic": "data",
+     "ground": "black",
+     "alt": "Example of the same page for two customers. Each sees only their own invoices, the others are hidden"
+    }
+   },
+   {
+    "id": "tests",
+    "name": "Prompt again without fear",
+    "topic": "Tests",
+    "usual": "Every new prompt fixes one thing and breaks two. You click through the whole app by hand, and still miss the one that matters.",
+    "ours": "We cover sign-up, payment and your main task with tests that run on each change. You can keep building with AI, and the tests catch what it breaks.",
+    "points": [
+     "The main paths covered",
+     "Runs on every change",
+     "Works with your AI tool"
+    ],
+    "example": {
+     "pic": "tests",
+     "ground": "white",
+     "alt": "96 of 96 things people do in an app work after a change, among them sign-up, payment and opening only your own files"
+    }
+   },
+   {
+    "id": "handover",
+    "name": "A product someone can take over",
+    "topic": "Handover",
+    "usual": "Only the chat history knows how it works. The first engineer you hire needs a month to understand it, or asks to start again.",
+    "ours": "Folders with clear names, a guide in plain words and instructions for your AI tool. A new developer can run the product on the first morning.",
+    "points": [
+     "A guide in plain words",
+     "Rules for your AI tool"
+    ],
+    "example": {
+     "pic": "handover",
+     "ground": "black",
+     "alt": "A guide in plain words with four chapters: open the app, where everything lives, add a screen, and work with your AI tool"
+    }
+   }
+  ],
+  "eyebrow": "What you get",
+  "usual": "What usually happens",
+  "ours": "What you get with us"
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to fix",
+  "titleGrey": "an AI-built app.",
+  "lede": "You do not always need us. This is how the options compare once real customers are waiting.",
+  "label": "Synq, prompting, a freelancer and a full rebuild, compared",
+  "heads": [
+   "Keep prompting",
+   "A freelancer",
+   "Rebuild from zero"
+  ],
+  "rows": [
+   [
+    "Best for",
+    "An app people want, with weak spots",
+    "An idea nobody uses yet",
+    "One bug you can point at",
+    "Code that can not be saved"
+   ],
+   [
+    "Starts with",
+    "An audit of everything",
+    "The next prompt",
+    "Your description",
+    "A new plan"
+   ],
+   [
+    "Security",
+    "Checked and tested",
+    "Hope",
+    "Depends on the person",
+    "New, still needs a check"
+   ],
+   [
+    "Interface",
+    "Redesigned where it matters",
+    "Changes with each prompt",
+    "Usually stays as it is",
+    "Designed again"
+   ],
+   [
+    "Time",
+    "About four weeks",
+    "Never really ends",
+    "Days to months",
+    "Two to six months"
+   ],
+   [
+    "Price",
+    "Fixed, from $4,500",
+    "Credits and your evenings",
+    "By the hour",
+    "The most expensive way"
+   ],
+   [
+    "What you keep",
+    "The good parts, tests and a guide",
+    "More code",
+    "The fix",
+    "Little of the old app"
+   ]
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Testimonials",
+  "title": "What clients say.",
+  "titleGrey": "In their own words.",
+  "lede": "Reviews from the teams behind our brand and website projects."
+ },
+ "pricing": {
+  "eyebrow": "Pricing",
+  "title": "Start small,",
+  "titleGrey": "then decide.",
+  "lede": "The audit has a fixed price and you can use it with any team. If we do the cleanup, its price is taken off.",
+  "listLabel": "What's included",
+  "plans": [
+   {
+    "id": "audit",
+    "name": "Code audit",
+    "price": "$1,500",
+    "per": "per project",
+    "time": "five to seven days",
+    "text": "A clear answer on what is safe and what is not.",
+    "cta": "Book an audit",
+    "items": [
+     "Security and data access test",
+     "Keep, repair or rebuild list",
+     "Walkthrough as a new customer",
+     "Fixed price for the cleanup",
+     "Credited if we do the cleanup"
+    ]
+   },
+   {
+    "id": "cleanup",
+    "name": "MVP cleanup",
+    "from": "From",
+    "price": "$4,500",
+    "per": "per project",
+    "time": "about four weeks",
+    "text": "Your app, repaired and ready for paying customers.",
+    "cta": "Plan your cleanup",
+    "featured": true,
+    "items": [
+     "Security gaps closed first",
+     "One interface for every screen",
+     "Clean code in your repository",
+     "Tests, backups and monitoring",
+     "A guide for people and AI tools"
+    ]
+   },
+   {
+    "id": "team",
+    "name": "Development",
+    "price": "$4,000",
+    "per": "per month",
+    "time": "billed monthly",
+    "text": "Engineers who build and look after your product, every month.",
+    "cta": "Talk about monthly work",
+    "items": [
+     "New features every week",
+     "Review of code written with AI",
+     "Fixes, updates and security care",
+     "A shared channel and weekly demo",
+     "Month to month, pause or stop anytime"
+    ]
+   }
+  ]
+ },
+ "explore": {
+  "eyebrow": "Related services",
+  "title": "Need more than a cleanup?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
+  "items": [
+   {
+    "icon": "code",
+    "name": "Next.js development",
+    "text": "New features and products, with code you own.",
+    "href": "services/nextjs-development.html"
+   },
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "Flows, screens and components for complex products.",
+    "href": "services/product-design.html"
+   },
+   {
+    "icon": "pen",
+    "name": "Brand identity",
+    "text": "A name people remember and a look they trust.",
+    "href": "services/brand-identity.html"
+   },
+   {
+    "icon": "layout-page",
+    "name": "Website design",
+    "text": "A site that explains the product you just repaired.",
+    "href": "services/website-design.html"
+   },
+   {
+    "icon": "phone",
+    "name": "Mobile app design",
+    "text": "Apps for iOS and Android that feel at home on both.",
+    "href": "services/mobile-app-design.html"
+   },
+   {
+    "icon": "slides",
+    "name": "Pitch deck design",
+    "text": "A clear story for the round that comes next.",
+    "href": "services/pitch-deck-design.html"
+   }
+  ]
+ },
+ "learn": [
+  {
+   "href": "glossary/vibe-coding.html",
+   "label": "Vibe coding"
+  },
+  {
+   "href": "glossary/technical-debt.html",
+   "label": "Technical debt"
+  },
+  {
+   "href": "glossary/design-system.html",
+   "label": "Design system"
+  },
+  {
+   "href": "glossary/ux-audit.html",
+   "label": "UX audit"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "How to migrate a website with Claude Code"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "services/product-design.html",
+   "label": "Product design"
+  },
+  {
+   "href": "projects.html",
+   "label": "Our work"
+  }
+ ],
+ "faq": {
+  "eyebrow": "Before you start",
+  "title": "Questions about cleanups.",
+  "items": [
+   {
+    "id": "what",
+    "q": "What is an AI MVP cleanup?",
+    "a": "<p>It turns an app that was built with an AI tool into a product customers can rely on. We check the code, close security gaps, repair the structure, make the interface consistent and add tests. The good parts stay.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does it cost?",
+    "a": "<p>The audit is $1,500 and the cleanup starts at $4,500. What moves the price is the number of screens, the kinds of users, payments and how much data is already inside. After the audit you get a fixed price, and the audit is credited.</p>"
+   },
+   {
+    "id": "rewrite",
+    "q": "Will you rewrite everything?",
+    "a": "<p>Usually not. Screens and simple logic can often stay. Payments, sign-in and data access are the parts we rebuild most. If a full rebuild really is cheaper, the audit will say so, with the reason.</p>"
+   },
+   {
+    "id": "tools",
+    "q": "Which tools do you know?",
+    "a": "<p>Lovable, Bolt, v0, Replit, Cursor and Claude Code are the usual ones, often with Supabase or Firebase behind them. The code is mostly React and TypeScript, which we work with every day.</p>"
+   },
+   {
+    "id": "safe",
+    "q": "Is AI-written code unsafe?",
+    "a": "<p>Not always, but it needs a check. In its <a href='https://www.veracode.com/?p=28620'>Spring 2026 tests</a>, Veracode found that only about 55% of the coding tasks solved by AI models were secure. The code works, so the gap stays hidden until somebody looks for it.</p>"
+   },
+   {
+    "id": "users",
+    "q": "We already have customers. Can you still do it?",
+    "a": "<p>Yes. We work on a copy, move the data with a tested plan and release in small steps. Urgent gaps are closed in the first days, before the rest begins.</p>"
+   },
+   {
+    "id": "keep",
+    "q": "Can we keep building with AI afterwards?",
+    "a": "<p>Yes, and it will work better. A clear structure, a rules file for your AI tool and tests on each change mean that a bad prompt is stopped before your customers see it.</p>"
+   },
+   {
+    "id": "nda",
+    "q": "Is our code safe with you?",
+    "a": "<p>We sign an NDA first and start with read access. The code stays in your own account, and we do not put it into any tool you have not approved.</p>"
+   },
+   {
+    "id": "after",
+    "q": "What happens after the cleanup?",
+    "a": "<p>You get a walkthrough and a written guide, so you or your first engineer can carry on. If you want a team for new features, <a href='/services/nextjs-development'>Next.js development</a> continues month by month.</p>"
+   }
+  ]
+ }
+}

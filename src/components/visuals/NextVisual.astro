@@ -1,0 +1,9 @@
+---
+// NextVisual: the pictures of the Next.js page, three from the website tools (SiteVisual) and three from the code tools (CodeVisual).
+import type { Example } from '../ResultVisual.astro';
+import SiteVisual from './SiteVisual.astro';
+import CodeVisual from './CodeVisual.astro';
+interface Props { example: Example }
+const { example } = Astro.props;
+---
+{['ab', 'cms', 'crm'].includes(example.kind) ? <SiteVisual example={example} /> : <CodeVisual example={example} />}

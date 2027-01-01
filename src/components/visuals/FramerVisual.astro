@@ -1,0 +1,44 @@
+---
+// The six pictures of the Framer page: one plain idea each, with Framer's blue on what is selected. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-site.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const posts = [['What a website costs', 'team', 'mint', 'Live'], ['Our work with Workwize', 'workwize-team', 'mint', 'Live'], ['Webflow or Framer?', 'team-usman-desk', 'yellow', 'Changed today'], ['A launch in seven days', 'workwize-team-at-work', 'quiet', 'Draft']] as const;
+---
+{pic === 'screens' && <Picture ground={ground} alt={alt} dark tool="framer" icon="platform/framer" title="Your homepage" note={['icon/devices', 'Right on every screen', 'Each size is a layout of its own']}>
+<Fragment slot="tools"><span class="scene-btn is-tool">Publish</span></Fragment>
+<div class="tool-two is-wide-left">
+<div class="tool-frame"><p class="tool-row"><Icon name="ui/laptop" />Laptop</p><div class="tool-on"><img class="tool-shot" src="img/tool-site-desktop.webp" alt="" loading="lazy" width="900" height="750"></div></div>
+<div class="tool-frame"><p class="tool-row"><Icon name="ui/phone" />Phone</p><div><img class="tool-shot" src="img/tool-site-phone.webp" alt="" loading="lazy" width="390" height="844"></div></div>
+</div></Picture>}
+
+{pic === 'motion' && <Picture ground={ground} alt={alt} tool="framer" icon="platform/framer" title="Button" sub="when someone points at it" note={['icon/cursor', 'It shows what you can click', 'Short, smooth and quiet']}>
+<div class="tool-two">
+<div class="tool-card is-quiet tool-demo"><p class="scene-quiet">Before</p><span class="scene-btn">Book a call</span></div>
+<div class="tool-card is-quiet tool-demo tool-on"><p class="scene-quiet">Pointed at</p><span class="scene-btn is-big">Book a call<Icon name="pointer" /></span></div>
+</div>
+<div class="tool-box">
+<div class="scene-row"><p><strong>Feeling</strong></p><span class="scene-end scene-tabs"><span class="is-extra">Calm</span><span class="is-on">Soft</span><span>Bouncy</span></span></div>
+<div class="scene-row"><p><strong>Length</strong></p><span class="scene-end">0.3 seconds</span></div>
+<div class="scene-row"><p><strong>Off for people who prefer less</strong></p><span class="scene-end"><Bit v="on" /></span></div>
+</div></Picture>}
+
+{pic === 'edit' && <Picture ground={ground} alt={alt} dark tool="framer" icon="platform/framer" title="Articles" note={['face/growth', 'Updated by marketing', 'No developer needed', ['btn/Publish']]}>
+<Fragment slot="tools"><span class="scene-btn is-tool">New article</span></Fragment>
+<div class="tool-box">{posts.map(([t, src, tone, s], i) => <div class:list={['scene-row', i === 2 && 'is-on']}><img class="scene-thumb" src={`img/${src}.webp`} alt="" loading="lazy" width="240" height="150"><p><strong>{t}</strong></p><span class="scene-end"><i class={`tool-dot is-${tone}`}></i>{s}</span></div>)}</div></Picture>}
+
+{pic === 'found' && <Picture ground={ground} alt={alt} tool="framer" icon="ui/search" title="what does a startup website cost" end={['pill/gray/Example']} note={['icon/globe', 'One page, both answers', 'Google and AI read the same words']}>
+<div class="tool-card is-quiet"><p class="tool-between"><strong>AI answer</strong><span class="tool-row">{['openai', 'claude', 'perplexity'].map(n => <Icon name={`ai/${n}`} />)}</span></p><p>At Synq, a website costs from $4,500 and takes three to four weeks. <span class="tool-name is-tool">synq.design</span></p></div>
+<div class="tool-card tool-serp"><p class="tool-row"><img class="scene-face" src="img/tool-favicon.webp" alt="" width="48" height="48" loading="lazy">synq.design</p><strong>Pricing for startup websites</strong><p class="scene-quiet">Every price on one page. Landing pages from $1,500 and websites from $4,500.</p></div></Picture>}
+
+{pic === 'test' && <Picture ground={ground} alt={alt} dark tool="framer" icon="platform/framer" title="Which headline works better?" end={['pill/gray/Example']} note={['ok', 'Version B wins', '58% more calls from the same visits']}>
+<div class="tool-two">{([['Version A', 'Empower your workflow', '2.6%', 63], ['Version B', 'Close your books in a day', '4.1%', 100]] as const).map(([n, t, v, w], i) => <div class:list={['tool-card', !!i && 'tool-on']} style={`--i:${i * 2}`}>
+<p class="scene-quiet">{n}</p><p class="tool-title tool-clamp">{t}</p><p class="tool-number">{v}</p><p class="scene-quiet">book a call</p><i class:list={['tool-bar', !!i && 'is-tool']}><i style={`--w:${w}%`}></i></i></div>)}</div></Picture>}
+
+{pic === 'speed' && <Picture ground={ground} alt={alt} tool="framer" icon="ui/phone" title="Speed on a phone" end={['pill/gray/Example']} note={['ok', 'Ready before people leave', 'Checked on a phone before launch']}>
+<div class="tool-row tool-score"><p class="tool-ring tool-title" style="--v:98">98</p><p><strong class="tool-title">Very fast</strong><span class="scene-quiet">98 of 100 points in Google’s test</span></p></div>
+<div class="tool-box">{[['The page shows', 'in 1.1 seconds'], ['A button answers', 'right away'], ['Nothing jumps', 'while it loads']].map(([a, b]) => <div class="scene-row"><p><strong>{a}</strong></p><span class="scene-end scene-quiet">{b}<Bit v="ok" /></span></div>)}</div></Picture>}

@@ -8,7 +8,7 @@ lede: "Where a page is built decides how fast it appears and who can read it. He
 definition: "Server-side rendering (SSR) means a server builds the HTML of a page when it is requested and sends it ready to read, instead of leaving that work to JavaScript in the browser."
 category: website
 related: [static-site-generator, astro, core-web-vitals, headless-cms]
-service: { label: "custom development", href: "/services#custom-development" }
+service: { label: "Next.js development", href: "/services/nextjs-development" }
 sources:
   - { name: "web.dev: Rendering on the web", url: "https://web.dev/articles/rendering-on-the-web" }
   - { name: "Vercel: How Google handles JavaScript throughout the indexing process", url: "https://vercel.com/blog/how-google-handles-javascript-throughout-the-indexing-process" }
@@ -95,7 +95,7 @@ Prices are missing
 
 ## How does Synq handle rendering?
 
-Synq chooses per page. Marketing pages are static, pages that change by the minute or by the visitor are rendered on the server, and browser rendering stays inside the product. In both Astro and Next.js these can live in one project. See [custom development](/services#custom-development).
+Synq chooses per page. Marketing pages are static, pages that change by the minute or by the visitor are rendered on the server, and browser rendering stays inside the product. In both Astro and Next.js these can live in one project. See [Next.js development](/services/nextjs-development).
 
 ## Common questions about server-side rendering
 

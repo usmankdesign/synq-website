@@ -1,0 +1,19 @@
+---
+// Picture: the one frame of every picture on the site. A black or white ground, one window with the same space on all four sides, a title bar, one idea, and a note that says the result in plain words.
+// ground: black | white. dark: a black window. tool: whose color marks the selected thing (framer, webflow, astro, supabase); none is black.
+// icon: an icon of src/icons (ui/..., platform/..., ai/...). end: small things at the right of the bar, as text (<SceneBit>).
+// note: [mark, title, sentence, things at the right]; it takes the opposite color of the window. Without a title the content stands on the ground. wide: a small picture in a card.
+// For a screen reader it is one picture: `alt`. See design-system/foundations/pictures.md.
+import Icon from './Icon.astro';
+import Bit from './SceneBit.astro';
+import '../../css/components/scene.css';
+interface Props { ground: 'black' | 'white'; dark?: boolean; tool?: string; icon?: string; title?: string; sub?: string; end?: string[]; note?: [string, string, string?, string[]?]; alt: string; wide?: boolean; class?: string }
+const { ground, dark, tool, icon, title, sub, end, note, alt, wide, class: c } = Astro.props;
+---
+<div class:list={['scene', `scene--${ground}`, wide && 'scene--wide', tool && `tool--${tool}`, c]} role="img" aria-label={alt}>
+<div class:list={['scene-win', dark && 'is-dark']} style="--i:0">
+{title && <div class="scene-bar">{icon && <Icon name={icon} />}<p class="scene-title"><strong>{title}</strong>{sub && <span class="scene-quiet">{sub}</span>}</p><span class="scene-end"><slot name="tools" />{end?.map(v => <Bit v={v} />)}</span></div>}
+<div class="scene-main"><slot /></div>
+{note && <div class:list={['scene-note', !dark && 'is-dark']} style="--i:3"><Bit v={note[0]} /><p><strong>{note[1]}</strong>{note[2] && <span>{note[2]}</span>}</p>{note[3] && <span class="scene-end">{note[3].map(v => <Bit v={v} />)}</span>}</div>}
+</div>
+</div>

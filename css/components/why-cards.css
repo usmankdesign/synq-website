@@ -1,0 +1,33 @@
+/* Why cards: three white cards on a Mist section, a small picture on top of a name and a reason. The stage and the parts of the pictures come from visual.css.
+   As a card scrolls in, the parts of its picture arrive in turn (--i), where the browser can tie an animation to scrolling; elsewhere the picture stands finished.
+   Two in a row up to 1080px, one up to 760px. */
+@layer components {
+.why-cards{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.why-card{display:grid;grid-template-rows:auto 1fr;padding:var(--card-media-inset);background:var(--color-surface-raised)}
+.why-card .why-picture{height:var(--size-320);padding:var(--space-24)}
+.why-window{display:grid;align-content:space-between;box-sizing:border-box;height:100%;padding:var(--space-16);border-radius:var(--radius-surface-sm);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float)}
+.why-window ul{display:grid;gap:var(--space-12)}
+.why-bar{height:var(--size-12);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.why-bar i{display:block;height:100%;border-radius:inherit;background:var(--visual-tone,var(--color-border-strong));transform-origin:left}
+.why-window .why-rows{gap:0}
+.why-rows li{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-48)}
+.why-rows li+li{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.why-rows span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.why-window .why-field{padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control)}
+.why-foot .visual-button{display:grid;place-items:center;height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.why-window .why-terminal{padding:var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-inverse);font-family:var(--font-family-mono);color:var(--color-text-inverse-secondary)}
+.why-terminal li{display:grid;grid-template-columns:var(--size-12) minmax(0,1fr) auto;gap:var(--space-8)}
+.why-terminal span:nth-child(2){color:var(--color-text-inverse)}
+.why-terminal span:first-child{color:var(--color-accent)}
+.why-window .why-shared{gap:var(--space-20)}
+.why-shared li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.why-shared i{height:var(--border-width-thin);background:var(--color-border-strong)}
+.why-text{display:grid;align-content:start;gap:var(--space-title-gap);padding:var(--space-24) var(--space-8) var(--space-8)}
+.why-text :is(h3,p){margin:0}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.why-window [style*="--i"]{animation:why-in linear both;animation-timeline:view();animation-range:entry calc(40% + var(--i)*8%) entry calc(80% + var(--i)*8%)}
+}}
+@keyframes why-in{from{opacity:0;transform:translateY(var(--motion-distance-md))}}
+@media (max-width:1080px){.why-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:760px){.why-cards{grid-template-columns:var(--grid-cols-1)}}
+}

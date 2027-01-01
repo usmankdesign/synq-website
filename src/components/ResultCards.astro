@@ -3,6 +3,7 @@
 // See design-system/components/result-cards.md. rating: the black card with the Clutch logo and stars. Figures with `to` count up once.
 // logo: the client's full logo (img/logos/<client>.svg), shown in our black, all at one width.
 import Icon from './Icon.astro';
+import TabScripts from './TabScripts.astro';
 import ClutchStars from './ClutchStars.astro';
 import '../../css/components/link-cards.css';
 import '../../css/components/result-cards.css';
@@ -15,4 +16,4 @@ const { items } = Astro.props;
 <span class="result-card-value">{r.to ? <span data-to={r.to} data-pre={r.pre} data-suf={r.suf}>{r.value}</span> : r.value}{r.rating && <ClutchStars />}</span>
 <span class="link-card-text">{r.text}<span class="sr-only"> {r.label}</span></span>
 </a></li>)}</ul>
-<script>import { countUp } from '../scripts/lib/dom'; document.querySelectorAll<HTMLElement>('.result-card').forEach(c => countUp(c));</script>
+<TabScripts />

@@ -1,0 +1,75 @@
+/* The tools of a developer, for Astro, Next.js and the cleanup: an editor with its files, a terminal, a browser with its toolbar, a deployment. See design-system/components/tool.md. */
+@layer components {
+/* Tabs of open files */
+.code-tab{display:flex;align-items:center;gap:var(--space-8);align-self:stretch;padding:0 var(--space-16);color:var(--scene-soft)}
+.code-tab.is-on{background:var(--scene-bg);box-shadow:inset 0 var(--size-2) 0 var(--tool-color);color:var(--scene-ink)}
+.tool-top:has(.code-tab){padding:0;gap:0;background:var(--scene-fill)}
+/* The address of a page */
+.code-address{display:flex;flex:1;align-items:center;gap:var(--space-8);min-width:0;min-height:var(--size-32);margin:0 var(--space-4);padding:0 var(--space-12);border-radius:var(--radius-pill);background:var(--scene-fill)}
+.code-address svg{width:var(--size-12);height:var(--size-12)}
+/* Bars with a logo at the start, as on the site of Astro */
+.code-bars{--l:0%;display:grid;gap:var(--space-8);padding:var(--space-16)}
+.code-bars p{display:grid;grid-template-columns:var(--grid-split-3-8);align-items:center;gap:var(--space-12)}
+.code-bars i{position:relative;display:flex;align-items:center;min-height:var(--size-32);padding:var(--space-4);border-radius:var(--radius-badge);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line)}
+.code-bars u{display:flex;align-items:center;box-sizing:border-box;min-width:var(--size-24);width:var(--w);height:var(--size-24);padding-left:var(--space-4);border-radius:var(--radius-4);background:var(--scene-fill)}
+.code-bars strong{margin-left:var(--space-8)}
+.code-bars .is-on u{background:var(--tool-color)}
+.code-bars .is-limit:after{content:"";position:absolute;left:var(--l,0%);top:0;bottom:0;border-left:var(--size-1) dashed var(--scene-soft)}
+/* The small toolbar both Astro and Vercel lay over a page */
+.code-toolbar{position:absolute!important;left:50%;bottom:calc(var(--scene-pad)/2);display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4)!important;border-radius:var(--radius-pill);background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--ring-media-inverse),var(--shadow-3);transform:translateX(-50%)}
+.code-toolbar .tool-key{border-radius:var(--radius-pill)}
+.code-toolbar .is-on{background:var(--color-surface-raised);color:var(--color-text-primary)}
+.code-toolbar .scene-face{margin:0 var(--space-4)}
+/* A page with its parts: dashed is finished HTML, the full line is a live part */
+.code-parts{display:grid;gap:var(--space-20);padding:var(--space-24) var(--space-20)}
+.code-part{position:relative;padding:var(--space-16);border:var(--size-1) dashed var(--color-border-hover)}
+.code-part.is-live{border:0;outline:var(--size-2) solid var(--tool-color)}
+.code-part>.scene-pill{position:absolute;top:calc(-1*var(--space-12));right:var(--space-12);font-family:var(--font-family-mono)}
+.code-part.is-live>.scene-pill{background:var(--tool-color)}
+.code-title{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+.code-old{color:var(--scene-soft);text-decoration:line-through}
+.code-range{display:block;height:var(--size-4);margin:var(--space-16) 0 var(--space-4);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--scene-ink) var(--v),var(--scene-line) 0)}
+.code-row{display:flex;justify-content:space-between;gap:var(--space-12)}
+/* A trace: each step begins where the one before it ends */
+.code-trace{--a:0%;display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16)}
+.code-trace p{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-12);min-height:var(--size-32);white-space:nowrap}
+.code-trace i{position:relative;display:block;height:var(--size-24);background:repeating-linear-gradient(90deg,var(--scene-line) 0 var(--size-1),transparent 0 25%)}
+.code-trace u{position:absolute;left:var(--a,0%);width:var(--w);height:100%;min-width:var(--size-4);border-radius:var(--radius-4);background:var(--scene-tone)}
+.code-trace p:first-child u{background:var(--scene-ink)}
+.code-trace b{position:absolute;top:0;left:calc(var(--a,0%) + var(--w));padding-left:var(--space-8);font-weight:var(--font-weight-regular);color:var(--scene-soft)}
+.code-stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-16);min-height:var(--size-160-200);padding:var(--space-16)}
+.code-stage .scene-btn{padding:var(--space-8) var(--space-16)}
+.code-ring{display:grid;place-items:center;flex:none;width:var(--size-80);height:var(--size-80);border-radius:var(--radius-round);background:radial-gradient(closest-side,var(--scene-bg) 86%,transparent 88%),conic-gradient(var(--color-accent-mint) calc(var(--v)*1%),var(--scene-line) 0);font-size:var(--text-heading-5-size)}
+.code-facts{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16);padding:var(--space-16)}
+.code-facts p>*{display:block}
+.code-facts span+*{margin-top:var(--space-4)}
+.code-gap{padding:var(--space-16)!important}
+}
+@layer components {
+.code-page{position:relative}
+.code-pin{left:42%;top:34%}
+.code-error .scene-code{padding:0 0 var(--space-12)}
+.code-error .tool-line{min-height:var(--size-40)}
+}
+@layer components {
+.tool-side.is-narrow{width:32%}
+.tool .tool-item.is-deep{padding-left:var(--space-32)}
+.code-serp p:first-child{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-8)}
+.code-hero{display:grid;gap:var(--space-12);padding:var(--space-24) var(--space-20)}
+.code-pair{display:flex;gap:var(--space-8);margin-top:var(--space-4)}
+.code-note{display:grid;gap:var(--space-16);margin-top:var(--space-12);padding:var(--space-16);border-radius:var(--radius-chip);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line),var(--shadow-2)}
+.tool .code-tabs{display:inline-flex;margin:var(--space-16) var(--space-16) 0}
+.code-log code{white-space:nowrap}
+.is-mono [fill^="#"]{fill:currentColor}
+.is-dark .code-tabs .is-on{background:var(--color-border-inverse-default)}
+@media (max-width:620px){.scene .code-log td:not(.is-extra){display:table-cell}}
+.code-cms svg{width:var(--size-20)}
+.tool .code-cms{min-height:var(--size-48)}
+.code-name{display:flex;align-items:center;gap:var(--space-8);color:var(--scene-ink)!important}
+.code-trace em{padding-left:var(--space-8);font-style:normal;color:var(--scene-bg)}
+.code-state{display:flex!important;align-items:center;gap:var(--space-8);color:var(--scene-ink)!important}
+.code-score{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16)}
+.code-score div>*{display:block}
+.code-score span{color:var(--scene-soft)}
+.code-aside{padding-right:var(--space-8)}
+}

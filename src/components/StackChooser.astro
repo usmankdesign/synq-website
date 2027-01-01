@@ -1,0 +1,15 @@
+---
+// StackChooser: what somebody wants to build, the tool we would take, why, and how long it takes. One line a row; the name of a tool opens its page. See design-system/components/stack-chooser.md.
+import Icon from './Icon.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import TextLink from './TextLink.astro';
+import '../../css/components/stack-chooser.css';
+interface Props { label: string; heads: string[]; rows: { icon: string; name: string; pick: string; pickName: string; href?: string; why: string; time: string }[] }
+const { label, heads, rows } = Astro.props;
+type IconName = Parameters<typeof Icon>[0]['name'];
+---
+<table class="stack-chooser" aria-label={label}>
+<thead><tr>{heads.map(h => <th scope="col">{h}</th>)}</tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row"><span><Icon name={`ui/${r.icon}` as IconName} />{r.name}</span></th>
+<td><span><PlatformLogo id={r.pick} />{r.href ? <TextLink href={r.href} aria-label={`${r.pickName} development`}>{r.pickName}</TextLink> : r.pickName}</span></td><td>{r.why}</td><td>{r.time}</td></tr>)}</tbody>
+</table>

@@ -1,0 +1,51 @@
+---
+// The pictures of the Next.js page: one plain idea each. Next.js is black, so what is selected is yellow on black and dark gold on white. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-site.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+const Same = ['Website', 'Product'] as const;
+---
+{pic === 'found' && <Picture {...common} dark icon="ui/sparkle" title="AI assistant" end={['pill/gray/Example']} note={['icon/globe', 'Read by people and by AI', 'Every word is there from the start', ['icon/search']]}>
+<div class="tool-stack"><p class="tool-ask">How long does a startup website take?</p>
+<div class="tool-card"><p class="tool-title">Three to four weeks.</p><p class="scene-quiet">The first week is for the message and the plan, then come design and build.</p></div>
+<div class="tool-box tool-on"><div class="scene-row"><img class="scene-face" src="img/tool-favicon.webp" alt="" width="48" height="48" loading="lazy"><p><strong>Website design</strong><span>synq.design</span></p><span class="scene-end"><span class="tool-name is-tool">Source</span></span></div></div>
+<p class="tool-row scene-quiet">Asked in{['openai', 'claude', 'perplexity', 'gemini'].map(n => <Icon name={`ai/${n}`} />)}</p></div></Picture>}
+
+{pic === 'clear' && <Picture {...common} icon="ui/globe" title="First screen" end={['pill/gray/Preview']} note={['icon/eye', 'Understood in one look', 'One sentence says what you do']}>
+<div class="tool-stack"><p><del>We empower teams to work smarter.</del></p>
+<p class="tool-select tool-title tool-big">Design, build and growth, all in sync.</p>
+<p class="scene-quiet">One senior team, from first idea to launch and beyond.</p>
+<p class="tool-row"><Bit v="btn/Book a call" /><Bit v="ghost/See the work" /></p></div>
+<div class="tool-card is-quiet">{[['plan', 'Founder', 'This says what we do in one line.'], ['growth', 'Marketing', 'Then let’s use it everywhere.']].map(([f, n, t]) => <div class="tool-row"><Bit v={`face/${f}`} /><p class="tool-lines"><strong>{n}</strong><span>{t}</span></p></div>)}</div></Picture>}
+
+{pic === 'look' && <Picture {...common} dark icon="ui/component" title="One set of parts" end={['pill/gray/In sync']} note={['icon/palette', 'Change it once', 'Website and product follow together']}>
+<div class="tool-two">{Same.map((n, i) => <div class="tool-stack"><p class="tool-row scene-quiet"><Icon name={`ui/${i ? 'layout' : 'globe'}`} />{n}</p><div class="tool-page is-flush tool-same">{i ? <div><p class="tool-between"><strong>Team plan</strong><span class="tool-name">Active</span></p>{[['People', '12'], ['Next bill', '1 March']].map(([a, b]) => <p class="tool-between"><span class="scene-quiet">{a}</span>{b}</p>)}</div> : <div><strong class="tool-title">Plans for every team</strong><span class="scene-quiet">Start small, change any time.</span></div>}<div><span class="scene-btn is-tool">{i ? 'Add people' : 'Start now'}</span><span class="scene-btn is-ghost">{i ? 'Change plan' : 'See prices'}</span></div></div></div>)}</div></Picture>}
+
+{pic === 'edit' && <Picture {...common} icon="ui/edit" title="Landing page" sub="Price" end={['btn/Save']} note={['icon/lightning', 'Live in a moment', 'No ticket, no developer']}>
+<p class="tool-field is-on">What your team types<span class="tool-title">$1,500<i class="scene-caret"></i></span></p>
+<div class="tool-stack tool-tight"><p class="tool-between scene-quiet"><span>What visitors see</span><span class="tool-row"><i class="tool-dot is-mint"></i>Updated just now</span></p>
+<div class="tool-card is-quiet"><p class="tool-title">Landing page</p><p class="tool-number"><span class="tool-mark">$1,500</span></p><p class="scene-quiet">Design, words and build in five to seven days.</p><p><Bit v="btn/Book a call" /></p></div></div></Picture>}
+
+{pic === 'leads' && <Picture {...common} dark icon="platform/slack" title="Sales" sub="your team chat" end={['pill/gray/Example']} note={['ok', 'The visitor has a reply, too', 'Sent in the same moment']}>
+<div class="tool-row"><img class="scene-face is-big" src="img/tool-favicon.webp" alt="" width="48" height="48" loading="lazy"><p class="tool-lines"><strong>Your website</strong><span>Just now</span></p></div>
+<div class="tool-card tool-on"><p class="tool-title">New request for a demo</p>
+{[['Company', 'A team of 40'], ['Wants', 'A new website by March'], ['Came from', 'Google search']].map(([a, b]) => <p class="tool-between"><span class="scene-quiet">{a}</span>{b}</p>)}</div>
+<div class="tool-row"><Bit v="face/build" /><p>I’m on it. Calling at two.</p></div></Picture>}
+
+{pic === 'quality' && <Picture {...common} icon="ui/launch" title="Before it goes live" end={['pill/mint/All passed']} note={['ok', 'Every change gets these checks', 'If one fails, it does not go live']}>
+<div class="tool-box">{[['gauge', 'Opens fast', '1.1 seconds on a phone'], ['keyboard', 'Works without a mouse', 'Every button and field'], ['eye', 'Easy to read', 'Good contrast, clear sizes'], ['mail', 'Requests arrive', 'Tested with a real one']].map(([i, n, t]) => <div class="scene-row"><i class="scene-icon"><Icon name={`ui/${i}`} /></i><p><strong>{n}</strong><span>{t}</span></p><span class="scene-end"><Bit v="ok" /></span></div>)}</div></Picture>}
+
+{pic === 'why-base' && <Picture {...common} wide dark title="One set of parts">
+<div class="tool-three">{[['globe', 'Website'], ['key', 'Sign-up'], ['layout', 'Product']].map(([i, n]) => <div class="tool-card tool-center"><Icon name={`ui/${i}`} /><strong>{n}</strong></div>)}</div>
+<p class="tool-row tool-join"><Icon name="ui/component" />Same buttons, colors and sign-in</p></Picture>}
+
+{pic === 'why-fresh' && <Picture {...common} wide title="After one edit">
+<div class="tool-box">{[['Pricing', 'Updated just now'], ['Home', 'Ready'], ['Our work', 'Ready']].map(([a, b], i) => <div class:list={['scene-row', !i && 'is-on']}><p><strong>{a}</strong></p><span class="scene-end scene-quiet">{!i && <i class="tool-dot is-yellow"></i>}{b}</span></div>)}</div></Picture>}
+
+{pic === 'why-code' && <Picture {...common} wide dark title="Your website" end={['pill/gray/In your account']}>
+<div class="tool-box">{[['code', 'You', 'Own everything'], ['plan', 'Next developer', 'Can start today']].map(([f, a, b]) => <div class="scene-row"><Bit v={`face/${f}`} /><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end"><Bit v="ok" /></span></div>)}</div></Picture>}

@@ -2,8 +2,36 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.0.0 · 2027-01-01
+- New extended palette (Usman), in place of the orange, blue and pink pairs: soft colors butter, peach, rose, lavender, sky and mint with one light tint each, and six deep gradients gold, violet, cobalt, ember, forest and midnight.
+- One color, one meaning: strategy lavender, design peach, build sky, growth mint, AI butter; in the pictures added, passed and live are mint, removed and wrong are rose. Changed in the schedules, the service pills on pricing and the pictures of "What you get" on all 11 service pages.
+- Text and icons on a soft color are near-black instead of a dark partner color.
+- The neutrals follow the palette: main text `#141414`, secondary `#3F3F3F`, tertiary `#717171`, lines and hovers `#E6E6E6`. Mist stays `#F4F4F4`, black surfaces and buttons stay black. The yellow hover is `#F5DA3D`, the light yellows `#FFF7C7` and `#FFF1A3`.
+- One visual system for every picture (Usman; `design-system/foundations/pictures.md`): one frame (`<Picture>`, also inside `<ResultVisual>`), plain black or white ground in turn, the same space on all sides, one idea in plain words and one note with the result. Redrawn in it: the pictures of the five development pages, which now read without technical knowledge, the 36 pictures of the six design pages, `/migrations` and the covers of the articles.
+- "Sound familiar?" and "What the audit hands you" (Usman): white cards on light gray, with the extended colors only as an edge on the left. New on the board: a bar that shows where the days go.
+- The deep gradients are in the system and on no page yet.
+
+## 9.58.0 · 2027-01-01
+- Five new service pages (Usman): `/services/framer-development`, `/services/webflow-development`, `/services/astro-development`, `/services/nextjs-development` and `/services/ai-mvp-cleanup`, on `<ServicePage>`, each with its own plan, steps, six results, comparison, prices and questions. The menu, footer, services page, glossary and related services link to them; the announcement bar opens the cleanup page.
+- On Framer, Webflow, Astro and Next.js: "Framer, Webflow or code?" as one compact table with two short lines in every cell, a switch on phones (`<FactTable>`). On Astro and Next.js: why this platform (`<SceneCards>`), "How we choose" as a table of projects, our pick, the reason and the time (`<StackChooser>`) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as a stack of cards to answer (`<SelfCheck>`) and the audit as a board that fits on one screen (`<AuditReport>`), both without a script and without recent work.
+- "Learn more" (`<LearnMore>`) with one row of links, right before the questions on all 11 service pages.
+- Times (Usman): a landing page takes five to seven days, a website three to four weeks, on every page that names them: homepage, services, pricing, process, FAQ, contact, migrations, the insights article, website design and the four platform pages with their schedules and steps.
+- The headings of "Our process" and "How it works" stand in one line (Usman): `<SectionHead line>`.
+- "New" in the services menu moves from Website migrations to AI MVP cleanup; "Custom development" is called "Next.js development".
+- A link such as `/migrations#from-framer` opens that platform in the route planner. `<AstroFlame>` holds the gradient of the Astro logo. New Lovable mark.
+- The pictures of these pages show each platform in the look of its own tools (Usman): `<FramerVisual>`, `<WebflowVisual>`, `<AstroVisual>`, `<NextPageVisual>` and `<RescueVisual>`, on `tool.css` with one sheet each, `<Code>` for lines of code, on plain black and white in turn. The site in them is synq.design. New primitives `--color-platform-astro`, `-framer`, `-supabase` and `-webflow` (the color of each logo, only inside these pictures); the inner values of a picture are now tokens (`--scene-*`, `--tool-color`, `--tool-ink`). `<Scene>` stays for the small pictures of the self check. Portraits of our team (`img/face-*.webp`), shots of our own pages (`img/tool-*.webp`) and 22 new Phosphor icons in `src/icons/ui/`.
+- The layers of the audit board filter the cards (Usman): only the parts of the chosen layer stay, and the picked card always belongs to it.
+- The comparison table and the "How we choose" table have 20px above and below the text of every cell (Usman: more air).
+- The eyebrow above the title of a platform page carries the platform's logo in its own colors (Usman).
+- The cards section of a service page can carry a text link (`cards.link`).
+- Whole site: a click on a tab or an option close to the header no longer moves the page (`label>.sr-only` in `utilities.css`).
+
 ## 9.57.4 · 2027-01-01
-- Client logo strip (Usman): the 89transfers logo is gone, from the strip and from the files.
+- The 89transfers logo is gone from the logo strip on every page (Usman).
+
+## 9.57.3 · 2027-01-01
+- Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.
+- Process is gone from the main menu (Usman); it stays in the Our work menu, the services menu and the footer. On `/process`, Our work is marked as the open item.
 
 ## 9.57.2 · 2027-01-01
 - `/team/usman-qureshi` (Usman): "3x design award winner" in the hero in place of the LogoLounge name, 20K+ followers across platforms, 3 design awards in the numbers, and "Articles by Usman." in one line. X joins the profile icons.

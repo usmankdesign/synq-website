@@ -1,0 +1,49 @@
+---
+// The pictures of the Astro page: one plain idea each, with Astro's pink on what is selected. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+import '../../../css/components/tool-site.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt, tool: 'astro' } as const;
+---
+{pic === 'weight' && <Picture {...common} dark icon="ui/phone" title="One second after the tap" end={['pill/gray/Example']} note={['ok', 'Ready at once', 'No heavy download before the first word']}>
+<div class="tool-two">
+<div class="tool-frame"><p class="tool-between"><span>Another website</span></p><div class="tool-wait"><p><Icon name="ui/wait" />Still loading</p></div></div>
+<div class="tool-frame"><p class="tool-between"><span>Your website</span><Bit v="ok" /></p><div class="tool-on"><img class="tool-shot" src="img/tool-site-phone.webp" alt="" loading="lazy" width="390" height="844"></div></div>
+</div></Picture>}
+
+{pic === 'islands' && <Picture {...common} icon="ui/globe" title="Your pricing page" note={['icon/lightning', 'Only one part needs to think', 'Everything else is there right away']}>
+<div class="tool-card"><p class="tool-between"><strong class="tool-title">Clear prices for every project</strong><span class="tool-name is-extra">Ready at once</span></p></div>
+<div class="tool-card tool-on"><p class="tool-between"><strong>Price calculator</strong><span class="tool-name is-tool">Starts when you see it</span></p>
+<p class="tool-between"><span class="scene-quiet">How many pages?</span>12 pages</p><i class="tool-bar is-tool"><i style="--w:45%"></i></i><p class="tool-between"><span class="scene-quiet">Your website</span><strong class="tool-title">from $4,500</strong></p></div>
+<div class="tool-box">{['What is included?', 'Who owns the website?'].map(q => <div class="scene-row"><p><strong>{q}</strong></p><span class="scene-end"><span class="tool-name is-extra">Ready at once</span><Icon name="ui/plus" /></span></div>)}</div></Picture>}
+
+{pic === 'read' && <Picture {...common} dark icon="ui/sparkle" title="AI assistant" end={['pill/gray/Example']} note={['icon/book', 'The answer comes from your page', 'People and AI read the same words']}>
+<div class="tool-stack"><p class="tool-ask">What does a landing page from Synq cost?</p>
+<p>It costs $1,500 and takes five to seven days. <span class="tool-name is-tool">synq.design</span></p></div>
+<div class="tool-page"><p class="tool-row scene-quiet"><img class="scene-face" src="img/tool-favicon.webp" alt="" width="48" height="48" loading="lazy">synq.design, pricing</p><p class="tool-title">Landing page</p><p><span class="tool-mark">A landing page is $1,500 and takes five to seven days.</span> Design, words and build are included.</p></div></Picture>}
+
+{pic === 'content' && <Picture {...common} icon="ui/file" title="New story" end={['pill/rose/Picture missing']} note={['icon/warning', 'Not live yet', 'Add a picture, then publish']}>
+<div class="tool-stack">
+<p class="tool-field">Title<span>A launch in seven days<span class="scene-end"><Bit v="ok" /></span></span></p>
+<p class="tool-field">Short text<span>From first call to a page that sells<span class="scene-end"><Bit v="ok" /></span></span></p>
+<p class="tool-field is-wrong">Picture<span class="tool-drop"><Icon name="ui/image" />This one is needed</span></p>
+<p class="tool-row"><Bit v="face/growth" /><span class="scene-quiet">Saved as a draft</span><span class="scene-end"><span class="scene-btn is-off">Publish</span></span></p></div></Picture>}
+
+{pic === 'preview' && <Picture {...common} icon="ui/lock" title="Private preview" end={['pill/yellow/Not live yet']} note={['face/plan', '“Clear now. Put it live.”', 'If you change your mind, go back in a minute', ['btn/Publish']]}>
+<div class="tool-view"><img class="tool-shot" src="img/tool-site-pricing.webp" alt="" loading="lazy"><span class="tool-pin"><Bit v="face/design" /></span></div></Picture>}
+
+{pic === 'own' && <Picture {...common} dark icon="ui/folder-open" title="Your website" end={['pill/gray/In your account']} note={['icon/key', 'It all belongs to you', 'It runs at almost any host', ['logo/cloudflare', 'logo/vercel', 'logo/netlify']]}>
+<div class="tool-two">{[['folder', 'Pages', '62 pages'], ['type', 'Words and stories', 'Yours to edit'], ['palette', 'Design', 'Colors, type, parts'], ['book', 'The guide', 'For your next developer']].map(([i, n, t], k) => <div class:list={['tool-card', k === 3 && 'tool-on']} style={`--i:${k}`}><i class="scene-icon is-big"><Icon name={`ui/${i}`} /></i><p class="tool-lines"><strong>{n}</strong><span>{t}</span></p></div>)}</div></Picture>}
+
+{pic === 'why-light' && <Picture {...common} wide dark title="Extra weight on each page" end={['pill/gray/Example']}>
+{[['Built as an app', '310 KB', '100%', ''], ['Built in Astro', '0 KB', '2%', 'is-tool']].map(([n, v, x, c]) => <div class="tool-stack tool-tight"><p class="tool-between"><span>{n}</span><strong class="tool-title">{v}</strong></p><i class={`tool-bar is-tall ${c}`}><i style={`--w:${x}`}></i></i></div>)}</Picture>}
+
+{pic === 'why-edit' && <Picture {...common} wide title="New story" end={['btn/Publish']}>
+<p class="tool-field is-on">Title<span>A launch in seven days<i class="scene-caret"></i></span></p><p class="tool-row"><Bit v="face/growth" /><span class="scene-quiet">Written by marketing</span></p></Picture>}
+
+{pic === 'why-address' && <Picture {...common} wide dark title="Your addresses" end={['pill/gray/Example']}>
+<div class="tool-box">{[['/pricing', 'Stays'], ['/blog', 'Stays'], ['/our-prices', 'Leads to /pricing']].map(([a, b], i) => <div class:list={['scene-row', i === 2 && 'is-on']}><p><strong>{a}</strong></p><span class="scene-end scene-quiet">{b}<Bit v="ok" /></span></div>)}</div></Picture>}

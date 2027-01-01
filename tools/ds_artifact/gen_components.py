@@ -126,6 +126,8 @@ The block that opens a section: optional eyebrow, a heading and an optional lede
 
 **Link** `link={{ href, label }}` puts the section's own text link ("See all projects") under the lede, 16px below it (`.section-head-text`), in every layout. A text link never stands at the end of a section.
 
+**One line** `line` (`.section-head--line`) keeps the heading and its gray part in one line and lets it run as wide as the container; a narrow screen wraps it. For "Our process" and "How it works" (Usman, 2027-01-01).
+
 **Space below** `--space-content-gap` (48px). `gap="lg"` (`.section-head--gap-lg`) gives `--space-content-gap-lg` (96px) when the content starts without a panel or cards, such as the steps and the layers on the Process page.
 
 **Tokens** `--section-head-gap` (space below, 32 to 48px), `--section-head-lede-width`, `--text-heading-2-*`.
@@ -227,7 +229,7 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`) on the same frame as every picture (`foundations/pictures.md`): the check of a move in a dark window, or a map with a pin for each city, both on black (Usman, 2026-12-31). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 
@@ -285,6 +287,127 @@ The steps of a method as Mist cards with an icon and a number: what we do, and t
 
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
+
+comp('FactTable', 'Content', 500, """
+# Fact table
+Website platforms side by side, seven short facts. Used for "Framer, Webflow or code?" on the Framer, Webflow, Astro and Next.js pages.
+
+**Markup** `<FactTable slot="platforms" {...data.platforms} />`: `label`, `own` (the text of the tag), `heads` (platform, name, and for the others `href` and `label`) and `rows` (name, and one text for each platform).
+
+**Content** two short lines in every cell, 60 to 85 characters, in caption size. Keep the cells of a row about equally long, so the rows stay even.
+
+**Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
+
+**Small screens** up to 760px one platform at a time, chosen with a switch above the table (radio buttons and CSS, no script). Nothing scrolls sideways.
+
+**Accessibility** a real table with a name, column headers and row headers; the logos are hidden from screen readers.
+""", grab(open(D + '/services/astro-development.html').read(), r'<div class="fact-table.*?</table>\s*</div>'))
+
+comp('LearnMore', 'Content', 120, """
+# Learn more
+The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
+
+**Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Seven or eight links: four terms, one article and two or three pages.
+
+**Layout** the label on the left, the links in a row that wraps on the right; up to 760px the links stand below.
+
+**Accessibility** a navigation landmark with its own name.
+""", grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
+
+comp('Tool', 'Content', 560, """
+# Tool
+The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Each one shows a piece of the platform that a client without a technical background understands: a page and the button that publishes it, a color and the pages that follow it, a visitor and how long the page takes. The rules for every picture are in `foundations/pictures.md`.
+
+**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`, each on `<Picture ground dark tool icon title sub end note alt>`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`.
+
+**Styles** `scene.css` (the frame, rows, pills, buttons) and `tool.css` (small pages, photos, swatches, columns, before and after, one large number). What only the platform pages use is in `tool-site.css`.
+
+**Look** plain black or white ground, in turn, the same space on all four sides. The platform's own color (`--color-platform-*`) marks one thing: what is selected. A soft color is a 4px edge on the left of a row.
+
+**Content** plain words, no code and no panels of settings. The site in the pictures is our own: synq.design. Made-up numbers carry "Example". Faces are our own team.
+
+**Small screens** parts marked `is-extra` and a third column go at 480px.
+
+**Accessibility** one image with a text alternative that says what the picture shows.
+""", grab(open(D + '/services/webflow-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
+comp('Scene', 'Content', 400, """
+# Scene
+The small pictures in the cards of `<SelfCheck>`, written as data: one white window on the light gray of its card. The large pictures use the same windows, rows and pills through `<Picture>`, see Tool and `foundations/pictures.md`.
+
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (as tall as its content inside a self check, out of the picture at the bottom elsewhere) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
+
+**Look** `ground: "soft"` is the light gray inside a card; black and white are plain. A light outline and a soft shadow, no gradients. Color only marks a state.
+
+**Content** made-up numbers carry "Example".
+
+**Motion** windows arrive in turn; with reduced motion the finished picture stands still.
+
+**Accessibility** one image with a text alternative that says what the picture shows.
+""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="scene scene--soft.*?(?=\s*</div>\s*<div class="self|\s*</fieldset>)'))
+comp('SceneCards', 'Content', 560, """
+# Scene cards
+White cards with a picture, a name and a sentence. Used for "Why Astro" and "Why Next.js".
+
+**Markup** `<SceneCards items={[{ name, text, picture }]} visual={AstroVisual} />`; `visual` is the page's own pictures (see Tool), `picture` is `{ pic, ground, alt }`.
+
+**Layout** three in a row, two up to 1080px, one up to 760px. On a Mist section. The picture is inset by `--card-media-inset`.
+
+**Accessibility** each picture is one image with a text alternative.
+""", grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="scene-cards">.*?</ul>(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+
+comp('RouteCards', 'Content', 360, """
+# Route cards
+Moves from other platforms to the one of the page: both marks, a dashed line on which small squares travel, a name, a sentence and a button. Used for "Coming from another platform?" on the Astro and Next.js pages.
+
+**Markup** `<RouteCards to="astro" items={[{ from, name, text, href, label }]} other={{ text, links }} />`. A route without a page of its own opens its platform in the planner: `migrations.html#from-framer`.
+
+**Layout** four in a row, two up to 1200px, one up to 620px. The line below names what is not on a card.
+
+**Accessibility** the line of marks is hidden from screen readers; the button's name holds the route. With reduced motion the squares stand still.
+""", grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="route-cards">.*?</ul>\s*<p class="route-cards-other">.*?</p>'), bg='var(--color-surface-muted)')
+
+comp('StackChooser', 'Content', 460, """
+# Stack chooser
+What somebody wants to build, the tool we would take, why, and how long it takes. Used for "How we choose" on the Astro and Next.js pages.
+
+**Markup** `<StackChooser label heads rows />`. A row has an `icon`, a `name`, `pick` (a platform id), `pickName`, `href` to the page of that tool, `why` and `time`. The rows of the page's own tool come first and have no link.
+
+**Content** one line in every cell on a desktop; the reason in caption size, at most about 80 characters.
+
+**Small screens** up to 900px every row is a block: the project and the tool, then the reason and the time.
+
+**Accessibility** a real table with a name, column headers and row headers; icons and logos are hidden from screen readers.
+""", grab(open(D + '/services/astro-development.html').read(), r'<table class="stack-chooser".*?</table>'))
+
+comp('SelfCheck', 'Content', 640, """
+# Self check
+A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". The last card gives the result: what the number of signs means, what each one needs, and the next step. Used for "Sound familiar?" on AI MVP cleanup.
+
+**Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` with `ground: "soft"`. Three results: none, one or two, three or more.
+
+**Look** white cards with a light outline on a Mist section. Each sign has one soft color, butter, rose, sky, lavender, mint, peach, only as an edge on the left; the picture stands on light gray. The rows of the result are light gray with the color of their decision on the left. A line of six steps fills as you answer, darker for a yes, with the score beside it.
+
+**Behaviour** a form with radio buttons, CSS `:has()` and a CSS counter, no script. "Start again" is a reset button. Nothing is stored or sent.
+
+**Layout** text left, picture right; the picture stands below up to 1000px.
+
+**Accessibility** every card is a named group of two radio buttons, and the whole check works with the keyboard.
+""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<form class="self-check.*?</form>'), bg='var(--color-surface-muted)')
+
+comp('AuditReport', 'Content', 620, """
+# Audit report
+What a code audit hands over, on one screen: twelve parts of an example product in four columns, Keep, Repair, Redesign and Rebuild. The part that is picked shows below what we found, what we do and how long it takes. Used for "What the audit hands you".
+
+**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
+
+**Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
+
+**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
+
+**Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
+
+**Accessibility** two named groups of radio buttons; the details follow their part in the page. "Example" stands in the title.
+""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
 
 comp('ChoiceTable', 'Content', 640, """
 # Choice table
@@ -351,7 +474,7 @@ A solid icon in a small rounded tile, before the text it stands for: 40px for a 
 
 **Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
-**Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
+**Tones** `tone="lavender"`, `"peach"` and `"sky"` are only for the lanes of a schedule.
 """, '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
 
 comp('MotionClip', 'Content', 480, """
@@ -378,11 +501,11 @@ Toggle buttons with a count, above a list the reader can narrow down. Used on th
 
 comp('QuoteCards', 'Content', 620, """
 # Quote cards
-A wall of client reviews with a filter: the client's full logo in our black, the review, and the person at the bottom.
+A wall of client reviews with a filter: the client's full logo (our black, its own colors on hover), the review, and the person at the bottom.
 
 **Markup** `<QuoteCards cards={[{ id, opening, href, figures, kinds }]} filters={[['brand', 'Brand']]} />` on a Mist section. `id` is a review in `src/data/reviews.json`, `opening` is how many of its sentences show first, `figures` are numbers from the client's case study, `kinds` are the filters it answers to. Never reword a review.
 
-**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, the logo white, and shows the figures. On touch screens the figures are always there.
+**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, shows the logo in its own colors with white letters (`img/logos/<client>-color-on-dark.svg`, needed for every client on the wall), and shows the figures. On touch screens the figures are always there.
 
 **Size** three columns, two below 1080px, one below 760px. The person is written as on the review card.
 
@@ -503,7 +626,7 @@ What clients got, one large figure per card, three in a row on a white section. 
 
 **Markup** `<ResultCards items={[{ company, logo: { src, width, height }, value, to, pre, suf, text, href, label }]} />`. `rating: true` makes the one black card with the Clutch logo and stars.
 
-**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
+**Logos** the client's full logo (`img/logos/<client>.svg`) in our black, in its own colors while the card is hovered, every logo at one width (`--result-card-logo-width`). Never an icon with the name set in our type here.
 
 **Behaviour** figures with `to` count up once when they come into view (`src/scripts/lib/dom.ts`); not with reduced motion.
 
@@ -578,7 +701,7 @@ How a monthly plan works: the client's teams, Synq under them with the people an
 
 **Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
 
-**Color** a pill has the light tint of its area: `design` pink, `build` blue, `growth` orange, `ai` yellow.
+**Color** a pill has the color of its area: `design` peach, `build` sky, `growth` mint, `ai` butter.
 
 **Tokens** `--team-plan-*`.
 """, grab(PP, r'<div class="team-plan">.*?(?=<div class="pricing-row)'), bg='var(--color-surface-muted)')
@@ -655,32 +778,32 @@ What you get, as six numbered results in one white frame. Each says what usually
 
 comp('ResultVisual', 'Content', 560, """
 # Result visual
-The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
+The picture on the right of the value tabs, written as data: one window on a plain black or white ground with the same space on all sides and a note at the bottom that says the outcome. It uses the frame of `<Picture>`; the rules for every picture are in `foundations/pictures.md`.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`) and `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). A new service page gets its own file with six new ideas; never reuse a picture.
+**Markup** `<ResultVisual example={{ kind: 'headline', ground, dark, title, alt, done, say, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`), `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). The development pages draw theirs on `<Picture>`, see Tool. A new service page gets its own file with six new ideas, or shares one with a neighbour in the same field, always with its own content.
 
 **A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
 
 **The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
 
-**Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
+**Pictures of an app** the mobile page shows finished interface cards (`.app`), without a phone, in the same window as the others. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
 **The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
 
-**Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
+**Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 
-**Same in every one** much room around the window, a 48px header, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
+**Same in every one** the ground, the space on all sides, the bar with icon, name and "Example", and the note with the result. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
 
 **Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
 
 **Motion** the parts arrive one after the other when the tab opens (`--i`, `--visual-stagger`). With reduced motion the finished picture stands still.
 
 **Tokens** `--visual-*`.
-""", grab(WD, r'<div class="visual visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
+""", grab(WD, r'<div class="scene[^"]*visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
 
 comp('CompareTable', 'Content', 620, """
 # Compare table
@@ -718,7 +841,7 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
-**Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+**Color** each lane has one light tint of the extended palette: strategy lavender, design peach, build sky. The client's own lane is neutral gray.
 
 **Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 
@@ -935,7 +1058,7 @@ Sticky translucent header: logo, navigation with a sliding indicator, availabili
 
 **Behaviour** (`src/scripts/site.ts`) gains `.is-scrolled` after 8px of scroll (76 to 64px, more opaque) and `.is-hidden` while scrolling down past 400px; a light gray indicator slides to the hovered item; `data-spy` on `#nav` highlights the section in view (homepage sections only; items are in `src/data/nav.ts`, and one with a `page` opens that page from everywhere). Under 1080px the nav collapses into the menu button and the full-screen `.mobile-nav` sheet, where Services opens its list in place (`<details>`).
 
-**Navigation** always: Services, Pricing, Our work, Company, Process, Testimonials, FAQs, Contact. Company opens About us, Testimonials opens the reviews page. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
+**Navigation** always: Services, Pricing, Our work, Company, Testimonials, FAQs, Contact. Our process is in the work menu. Company opens About us, Testimonials opens the reviews page. The links stand on the header itself, without a pill behind the whole menu; the link of the open page is black on a light gray ground, the others gray, without a dot. In the panels the open page has the same ground, or white in the Mist row.
 
 **Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
@@ -949,7 +1072,7 @@ comp('TrustStrip', 'Content', 140, """
 # TrustStrip
 Row of client logos in a continuous marquee, labelled "Trusted by teams at".
 
-**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo turns black on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`). `<TrustStrip label="Worked with teams at" />` changes the words before the logos.
+**Markup** `<div class="trust"><p class="trust-label"><i aria-hidden="true"></i>Trusted by teams at</p><div class="trust-marquee"><ul>(logos, then the same logos again with aria-hidden for the loop)</ul></div></div>`. Logos are the clients' own SVGs, all in one quiet grey so none stands out; a logo shows its own colors on hover (`img.trust-logo`); a client without a mark is set as text (`.trust-wordmark`). `<TrustStrip label="Worked with teams at" />` changes the words before the logos.
 
 **Motion** the list scrolls continuously; under reduced motion it stops and wraps.
 """, '<div class="card">' + grab(W, r'<div class="trust">.*?</ul></div></div>') + '</div>')
@@ -1086,7 +1209,7 @@ for name, (readme, prev) in list(COMPS.items()):
         k = prev.rfind('</div>\n')
         prev = prev[:k] + extra_body + prev[k:]
     COMPS[name] = (readme, prev)
-missing = [n for n in COMPS if n not in A11Y]
+missing = [n for n, (readme, _) in COMPS.items() if '**Accessibility**' not in readme]
 assert not missing, missing
 
 for name, (readme, prev) in COMPS.items():

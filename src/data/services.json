@@ -66,7 +66,7 @@
           },
           "cta": "Plan your product work",
           "syncs": [
-            "custom-development",
+            "nextjs-development",
             "ux-audit"
           ],
           "image": "img/workwize-product-story.webp"
@@ -96,7 +96,7 @@
           "cta": "Plan your app",
           "syncs": [
             "product-design",
-            "custom-development"
+            "nextjs-development"
           ],
           "image": "img/ai-penguin-mobile.webp"
         },
@@ -217,8 +217,12 @@
             { "name": "Analytics and conversion tracking", "icon": "chart-line" },
             { "name": "Handover your team can run", "icon": "graduation" }
           ],
+          "more": {
+            "label": "How a Framer project works",
+            "href": "services/framer-development.html"
+          },
           "cta": "Plan your Framer site",
-          "meta": "Full sites from $4,500, in four to six weeks",
+          "meta": "Full sites from $4,500, in three to four weeks",
           "syncs": [
             "website-design",
             "conversion-optimization"
@@ -243,8 +247,12 @@
             { "name": "Editor training for your team", "icon": "graduation" },
             { "name": "Handover docs your team can run", "icon": "book-open" }
           ],
+          "more": {
+            "label": "How a Webflow project works",
+            "href": "services/webflow-development.html"
+          },
           "cta": "Plan your Webflow site",
-          "meta": "Full sites from $4,500, in four to six weeks",
+          "meta": "Full sites from $4,500, in three to four weeks",
           "syncs": [
             "website-design",
             "seo-aeo"
@@ -270,8 +278,12 @@
             { "name": "Editable in Claude with AI", "icon": "sparkle" },
             { "name": "Handover docs your team can run", "icon": "book-open" }
           ],
+          "more": {
+            "label": "How an Astro project works",
+            "href": "services/astro-development.html"
+          },
           "cta": "Plan your Astro site",
-          "meta": "Full sites from $4,500, in four to six weeks",
+          "meta": "Full sites from $4,500, in three to four weeks",
           "syncs": [
             "website-design",
             "ai-workflows"
@@ -279,11 +291,11 @@
           "image": "img/workwize-laptop.webp"
         },
         {
-          "id": "custom-development",
-          "name": "Custom development",
-          "line": "React and Next.js in your repo",
+          "id": "nextjs-development",
+          "name": "Next.js development",
+          "line": "Site and product in one code",
           "icon": "code",
-          "summary": "From Figma to production inside your repository, with components your team keeps building on.",
+          "summary": "Websites and web apps in Next.js, in a repository you own, with parts your website and your product can share.",
           "tags": [
             "React",
             "Next.js",
@@ -298,7 +310,12 @@
             { "name": "CMS and API integrations", "icon": "plugs" },
             { "name": "Weekly releases to a preview URL", "icon": "rocket-launch" }
           ],
-          "cta": "Plan your build",
+          "more": {
+            "label": "How a Next.js project works",
+            "href": "services/nextjs-development.html"
+          },
+          "cta": "Plan your Next.js build",
+          "meta": "Websites from $4,500, in three to four weeks",
           "syncs": [
             "product-design",
             "ai-mvp-cleanup"
@@ -308,6 +325,7 @@
         {
           "id": "ai-mvp-cleanup",
           "name": "AI MVP cleanup",
+          "badge": "New",
           "line": "From prototype to real product",
           "icon": "magic-wand",
           "summary": "Turn a prototype built with AI coding tools into a product that scales and that your team can keep building on.",
@@ -323,17 +341,21 @@
             { "name": "Code in your own repository", "icon": "repository" },
             { "name": "Docs your team can run", "icon": "book-open" }
           ],
+          "more": {
+            "label": "How an MVP cleanup works",
+            "href": "services/ai-mvp-cleanup.html"
+          },
           "cta": "Plan your cleanup",
+          "meta": "From $4,500, in about four weeks",
           "syncs": [
             "product-design",
-            "custom-development"
+            "nextjs-development"
           ],
           "image": "img/ai-penguin-spec.webp"
         },
         {
           "id": "website-migrations",
           "name": "Website migrations",
-          "badge": "New",
           "line": "Move without losing traffic",
           "icon": "transfer",
           "summary": "Move to a new platform without losing the search traffic you have earned: every URL mapped, redirected and checked.",

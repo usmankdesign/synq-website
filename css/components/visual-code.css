@@ -1,0 +1,101 @@
+/* Pictures of the Astro, custom development and AI MVP cleanup pages: screens of the tools a site or product is built with.
+   The window, pills, buttons and tables: visual.css and visual-window.css. Yellow marks the one thing each picture is about, one or two tints stand beside it. */
+@layer components {
+.visual .visual-shell{grid-template-columns:var(--size-160-200) minmax(0,1fr)}
+.visual-pane{gap:var(--space-12)}
+.visual-records .is-on{background:var(--visual-mark)}
+.visual-records .visual-tile,.visual-note .visual-tile{width:var(--size-32);height:var(--size-32)}
+.visual-note{background:var(--color-surface-muted)}
+.visual-doc-title{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+/* Two totals as bars, and what they are made of */
+.visual .visual-totals{display:grid;gap:var(--space-12)}
+.visual-totals li{display:grid;gap:var(--space-8)}
+.visual-totals strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.visual-meter{height:var(--size-12);overflow:hidden;border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.visual-meter i{display:block;height:100%;border-radius:inherit;background:var(--color-border-strong)}
+.visual-meter .is-yellow{background:var(--color-accent)}
+.visual.visual--weight .visual-records p{grid-template-columns:var(--grid-split-3-2-1);min-height:var(--size-40)}
+.visual--weight .visual-records span:last-child{text-align:right}
+/* A page in parts: only one of them runs code */
+.visual .visual-zonesmap{display:grid;gap:var(--space-8)}
+.visual-zonesmap li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-8) var(--space-12);padding:var(--space-12);border:var(--border-width-thin) dashed var(--color-border-strong);border-radius:var(--radius-chip)}
+.visual-zonesmap .is-live{border:0;background:var(--visual-mark);box-shadow:0 0 0 var(--border-width-thick) var(--color-accent)}
+.visual-zonesmap .is-live .visual-pill{background:var(--visual-bg)}
+.visual-zonesmap li>:nth-child(n+3){grid-column:1/-1}
+.visual-slider{height:var(--size-6);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-surface-inverse) 60%,var(--visual-bg) 60%)}
+.visual-slider i{display:block;width:var(--size-20);height:var(--size-20);translate:0 calc(-1*var(--space-8));margin-left:58%;border-radius:var(--radius-round);background:var(--visual-bg);box-shadow:var(--ring-control-active)}
+/* Lines of code */
+.visual-code{display:grid;padding:var(--space-8) 0;overflow:hidden;border-radius:var(--radius-chip);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:var(--font-family-mono)}
+.visual .visual-code p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12);align-items:center;min-height:var(--size-24);padding:0 var(--space-12)}
+.visual-code p>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.visual.visual--code .visual-code p{grid-template-columns:var(--size-20) var(--size-8) minmax(0,1fr)}
+.visual--code .visual-code .is-old{background:var(--color-accent-rose-soft)}
+.visual--code .visual-code .is-new{background:var(--visual-mark)}
+.visual .visual--read .visual-code p,.visual--api .visual-code p{min-height:var(--size-24)}
+.visual .visual-quote{gap:var(--space-8);padding:var(--space-16)}
+.visual-quote .visual-tile{width:var(--size-32);height:var(--size-32);background:var(--color-surface-inverse);color:var(--color-accent)}
+.visual-quote .visual-pill{background:var(--visual-mark)}
+/* A change that waits for a yes */
+.visual--pull .visual-face{width:var(--size-40);height:var(--size-40)}
+.visual-previewcard{padding:var(--space-8);background:var(--color-surface-muted)}
+.visual-previewcard img{width:var(--size-80);height:var(--size-56);object-fit:cover;object-position:top;border-radius:var(--radius-badge)}
+/* Files on the left, the note for the next person on the right */
+.visual .visual-menu{display:grid;align-content:start;gap:var(--space-2);padding:var(--space-12) var(--space-8);border-right:var(--border-width-thin) solid var(--visual-edge);color:var(--color-text-secondary)}
+.visual-menu li{display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-8);border-radius:var(--radius-badge);white-space:nowrap}
+.visual-menu li[data-depth="1"]{padding-left:var(--space-24)}
+.visual-menu li[data-depth="2"]{padding-left:var(--space-32)}
+.visual-menu .is-on{background:var(--visual-mark);color:var(--color-text-primary)}
+.visual--tree .visual-rows li{grid-template-columns:minmax(0,1fr) auto}
+/* Who may do what */
+.visual .visual-rights p{grid-template-columns:minmax(0,1fr) repeat(3,var(--size-64));min-height:var(--size-48)}
+.visual-rights p>span:nth-child(n+2){display:grid;justify-items:center}
+.visual-none{width:var(--size-12);height:var(--size-2);border-radius:var(--radius-pill);background:var(--color-border-strong)}
+/* Calls to an API and what comes back */
+.visual .visual-calls{overflow:hidden;border-radius:var(--radius-chip);box-shadow:var(--ring-control)}
+.visual .visual-calls li{grid-template-columns:var(--size-64) minmax(0,1fr) auto auto;padding:0 var(--space-12)}
+.visual-calls .is-on{background:var(--visual-mark)}
+.visual-calls .visual-pill{justify-self:start}
+.visual-calls code{overflow:hidden;font-family:var(--font-family-mono);text-overflow:ellipsis;white-space:pre}
+/* A subscription from trial to paid */
+.visual .visual-events{display:grid;gap:var(--space-16)}
+.visual-events li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-12)}
+.visual-events li+li:before{content:"";position:absolute;bottom:100%;left:var(--space-20);height:var(--space-16);border-left:var(--border-width-thin) solid var(--color-border-strong)}
+.visual-events .visual-amount{font-weight:var(--font-weight-semibold)}
+/* One number on top, and the run or the week behind it */
+.visual-count{display:flex;align-items:baseline;gap:var(--space-8)}
+.visual-count strong{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.visual .visual-ticks{display:flex;gap:var(--space-2)}
+.visual-ticks i{flex:1;height:var(--size-24);border-radius:var(--space-2);background:var(--color-accent)}
+.visual-plot{position:relative;height:var(--size-96);border-bottom:var(--border-width-thin) solid var(--visual-edge)}
+.visual .visual-plot svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--border-width-thick);stroke-linejoin:round}
+.visual-plot polyline{vector-effect:non-scaling-stroke}
+.visual-plot polygon{fill:var(--color-accent-sky-soft);stroke:none}
+.visual-plot p{position:absolute;inset-block:0;border-left:var(--border-width-thin) dashed var(--color-surface-inverse)}
+.visual-plot .visual-pill{position:absolute;top:0;left:var(--space-8);background:var(--visual-bg)}
+.visual .visual-axis{display:flex;justify-content:space-between}
+.visual--monitor .visual-rows{border-top:var(--border-width-thin) solid var(--visual-edge)}
+.visual--monitor .visual-rows li{grid-template-columns:minmax(0,1fr) auto}
+/* Every part gets one call */
+.visual .visual-lanes{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.visual-lanes li{display:grid;align-content:start;gap:var(--space-8);padding:var(--space-12) var(--space-8) var(--space-8);border-radius:var(--radius-chip);background:var(--color-surface-muted)}
+.visual-lanes li>p{padding-inline:var(--space-4)}
+.visual-lanes .visual-card{display:grid;justify-items:start;gap:var(--space-4)}
+.visual-lanes .visual-pill{margin-top:var(--space-4)}
+/* Many looks become one */
+.visual .visual-tidy p{grid-template-columns:var(--size-64) minmax(0,1fr) var(--size-80);min-height:var(--size-56)}
+.visual .visual-tidy p:first-child{min-height:var(--size-32)}
+.visual-many{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);padding-block:var(--space-8)}
+.visual-tidy .visual-button{display:inline-grid;padding:0 var(--space-12)}
+.visual-tidy [data-look="1"].visual-button{border-radius:var(--radius-pill);background:var(--color-accent-sky);color:var(--color-text-primary)}
+.visual-tidy [data-look="3"].visual-button{background:var(--visual-bg);box-shadow:var(--ring-control-active);color:var(--color-text-primary)}
+.visual-chipcolor{display:inline-block;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-round);background:var(--color-surface-inverse)}
+.visual-chipcolor[data-look="1"]{background:var(--color-accent-sky)}
+.visual-chipcolor[data-look="2"]{background:var(--color-accent-sky-soft)}
+.visual-chipcolor[data-look="3"]{background:var(--color-accent-peach)}
+.visual-chipcolor[data-look="5"]{background:var(--color-accent-rose)}
+.visual-corner{display:inline-block;width:var(--size-32);height:var(--size-32);border:solid var(--color-surface-inverse);border-width:var(--border-width-thick) 0 0 var(--border-width-thick);border-radius:var(--radius-badge) 0 0}
+.visual-corner[data-look="1"]{border-radius:0}
+.visual-corner[data-look="3"]{border-radius:var(--radius-surface-sm) 0 0}
+@media (max-width:480px){.visual .visual-shell,.visual .visual-lanes{grid-template-columns:var(--grid-cols-1)}.visual .visual-menu,.visual-lanes li:nth-child(2),.visual-lanes .visual-card:nth-child(n+3),.visual-records .visual-tile,.visual-note .visual-tile,.visual-calls .visual-quiet,.visual--tests .visual-rows .check-mark,.visual-many [data-look="3"],.visual-previewcard .visual-button{display:none}.visual .visual-rights p{grid-template-columns:minmax(0,1fr) repeat(3,var(--size-48))}.visual .visual-calls li{grid-template-columns:var(--size-56) minmax(0,1fr) auto}}
+@media (max-width:480px){.visual:is(.visual--tree,.visual--tests,.visual--monitor,.visual--api) .visual-rows .visual-pill{display:inline-flex}.visual.visual--api .visual-calls li{grid-template-columns:var(--size-56) minmax(0,1fr) auto}}
+}

@@ -7,7 +7,7 @@
       "Switch platforms without",
       "starting over on Google."
     ],
-    "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in four to six weeks.",
+    "lede": "We move your website to Framer, Next.js, Astro or Webflow, and keep or redirect every address it has. From $4,500, live in three to four weeks.",
     "platforms": "Platforms we migrate between"
   },
   "planner": {
@@ -235,7 +235,7 @@
       {
         "when": "With Synq",
         "title": "Your site, on a platform that keeps up.",
-        "text": "We move it in four to six weeks, and stay for the updates if you want us to.",
+        "text": "We move it in three to four weeks, and stay for the updates if you want us to.",
         "points": [
           [
             "It belongs to you",
@@ -437,8 +437,9 @@
         ],
         "example": {
           "kind": "redirects",
+          "say": "Old links and bookmarks still work",
           "app": "link",
-          "title": "Redirect list",
+          "title": "Old and new addresses",
           "tool": [
             "Signed off",
             "yellow"
@@ -468,13 +469,13 @@
             [
               "/about-us",
               "/about",
-              "301",
+              "Moved",
               "is-on"
             ],
             [
               "/blog/first-post",
               "/insights/first-post",
-              "301",
+              "Moved",
               "is-on"
             ],
             [
@@ -486,7 +487,7 @@
             [
               "/old-offer",
               "No longer needed",
-              "410",
+              "Gone",
               ""
             ]
           ],
@@ -506,13 +507,15 @@
         ],
         "example": {
           "kind": "parity",
+          "dark": true,
+          "say": "Google finds the page it knew",
           "app": "search",
           "title": "Old and new, compared",
           "tool": [
             "48 of 48 pages",
-            "blue"
+            "sky"
           ],
-          "alt": "Example of a comparison between the old and the new version of one page: title, description, main heading, canonical and structured data all match, and the page is ready.",
+          "alt": "Example of a comparison between the old and the new version of one page: title, description, main heading, address and page type all match, and the page is ready.",
           "page": "/guides/getting-started",
           "heads": [
             "Old site",
@@ -535,12 +538,12 @@
               "1"
             ],
             [
-              "Canonical",
-              "Itself",
-              "Itself"
+              "Address",
+              "Its own",
+              "Its own"
             ],
             [
-              "Structured data",
+              "Page type",
               "Article",
               "Article"
             ]
@@ -561,11 +564,12 @@
         ],
         "example": {
           "kind": "transfer",
+          "say": "Nothing is lost on the way",
           "app": "folder",
           "title": "Content transfer",
           "tool": [
             "Running",
-            "orange"
+            "peach"
           ],
           "alt": "Example of a content transfer: articles, pages and authors are complete, and 312 of 386 images have arrived.",
           "rows": [
@@ -574,21 +578,21 @@
               "Articles",
               "142",
               "142",
-              "blue"
+              "sky"
             ],
             [
               "layout",
               "Pages",
               "38",
               "38",
-              "orange"
+              "peach"
             ],
             [
               "people",
               "Authors",
               "9",
               "9",
-              "pink"
+              "rose"
             ],
             [
               "image",
@@ -614,11 +618,13 @@
         ],
         "example": {
           "kind": "speed",
+          "dark": true,
+          "say": "The page opens before people leave",
           "app": "gauge",
           "title": "Homepage on a phone",
           "tool": [
             "Measured",
-            "blue"
+            "sky"
           ],
           "alt": "Example of a speed comparison before and after a move: load time from 4.8 to 1.3 seconds, page weight from 3.9 to 0.6 megabytes, requests from 118 to 24.",
           "labels": [
@@ -661,6 +667,7 @@
         ],
         "example": {
           "kind": "change",
+          "say": "You ask in your own words",
           "app": "sparkle",
           "title": "Website changes",
           "tool": [
@@ -699,11 +706,13 @@
         ],
         "example": {
           "kind": "watch",
+          "dark": true,
+          "say": "We look every week after the launch",
           "app": "reports",
           "title": "After launch",
           "tool": [
             "Week 4",
-            "blue"
+            "sky"
           ],
           "alt": "Example of the weeks after a launch: 121 of 126 new pages are in Google, visits dip at the launch and come back, and two of two dead links are fixed.",
           "number": [
@@ -717,13 +726,13 @@
               "link",
               "Dead links found",
               "2 fixed",
-              "orange"
+              "peach"
             ],
             [
               "globe",
               "New sitemap",
               "Read by Google",
-              "blue"
+              "sky"
             ]
           ],
           "done": "Back on course"
@@ -733,8 +742,8 @@
   },
   "steps": {
     "eyebrow": "How it works",
-    "title": "Four steps, and the old site",
-    "titleGrey": "stays live until the new one is ready.",
+    "title": "Four steps, and your",
+    "titleGrey": "old site stays live.",
     "lede": "You review real pages on a private address. Visitors see nothing until you say so. The pictures come from our website projects.",
     "label": "Steps of a website migration",
     "keep": "What you keep",
@@ -902,7 +911,7 @@
         "from": "From",
         "price": "$4,500",
         "per": "per project",
-        "time": "four to six weeks",
+        "time": "three to four weeks",
         "text": "The whole move, from the address list to the handover.",
         "cta": "Plan a migration",
         "featured": true,
@@ -996,7 +1005,7 @@
       {
         "id": "time",
         "q": "How long does a website migration take?",
-        "a": "<p>Four to six weeks for most marketing sites with us. The build is rarely what takes longest: reviews, missing content and design changes are. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> compares six published moves, from 23 hours for 800 pages with the same design to three months for 76 pages with a new one.</p>"
+        "a": "<p>Three to four weeks for most marketing sites with us. The build is rarely what takes longest: reviews, missing content and design changes are. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> compares six published moves, from 23 hours for 800 pages with the same design to three months for 76 pages with a new one.</p>"
       },
       {
         "id": "downtime",

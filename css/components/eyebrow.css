@@ -6,4 +6,6 @@
 .eyebrow.eyebrow--full{grid-column:1/-1}
 /* Right above the page title it is a light gray pill */
 .eyebrow:has(+h1){width:fit-content;min-height:var(--tag-height);box-sizing:border-box;padding:var(--space-4) var(--space-12);border-radius:var(--tag-radius);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+/* A platform page shows the logo of its platform before the name */
+.eyebrow svg{flex:none;width:var(--size-16);height:var(--size-16)}
 }

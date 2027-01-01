@@ -14,6 +14,7 @@
 .quote-card{box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:var(--quote-card-min-height);padding:var(--quote-card-padding);border-radius:var(--card-radius);background:var(--quote-card-bg);color:var(--color-text-primary);transition:background var(--motion-base) var(--motion-ease),color var(--motion-base)}
 .quote-card-top{display:flex;align-items:center;justify-content:space-between;min-height:var(--size-40);margin-bottom:var(--quote-card-gap)}
 .quote-card-logo{display:block;width:var(--quote-card-logo-width);min-width:0;height:auto;max-height:var(--quote-card-logo-height-max);object-fit:contain;object-position:left;filter:brightness(0)}
+.quote-card-logo--hover{display:none;filter:none}
 .quote-card-arrow{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-12);background:var(--quote-card-arrow-bg);box-shadow:var(--ring-control);color:var(--color-text-primary)}
 .quote-card-arrow svg{display:block;width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base) var(--motion-ease)}
 .quote-card-quote{margin:0;font-size:var(--quote-card-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
@@ -28,7 +29,8 @@
 .quote-card-figures{opacity:var(--opacity-0);transition:opacity var(--motion-base) var(--motion-ease)}
 .quote-card:is(:hover,:focus-within){background:var(--quote-card-bg-active);color:var(--color-text-inverse)}
 .quote-card:is(:hover,:focus-within) .quote-card-arrow{background:var(--color-surface-raised)}
-.quote-card:is(:hover,:focus-within) .quote-card-logo{filter:brightness(0) invert(1)}
+.quote-card:is(:hover,:focus-within) .quote-card-logo{display:none}
+.quote-card:is(:hover,:focus-within) .quote-card-logo--hover{display:block}
 .quote-card:is(:hover,:focus-within) .review-card-role{color:var(--color-text-inverse-secondary)}
 .quote-card:is(:hover,:focus-within) .quote-card-figures{opacity:var(--opacity-1)}
 .quote-card-arrow:hover svg{transform:translateX(var(--motion-distance-nudge))}

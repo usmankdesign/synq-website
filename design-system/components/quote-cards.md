@@ -1,9 +1,9 @@
 # Quote cards
-A wall of client reviews with a filter: the client's full logo in our black, the review, and the person at the bottom.
+A wall of client reviews with a filter: the client's full logo (our black, its own colors on hover), the review, and the person at the bottom.
 
 **Markup** `<QuoteCards cards={[{ id, opening, href, figures, kinds }]} filters={[['brand', 'Brand']]} />` on a Mist section. `id` is a review in `src/data/reviews.json`, `opening` is how many of its sentences show first, `figures` are numbers from the client's case study, `kinds` are the filters it answers to. Never reword a review.
 
-**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, the logo white, and shows the figures. On touch screens the figures are always there.
+**Behaviour** (`src/scripts/lib/quote-wall.ts`) "Read full review" opens the rest in place. Hover or focus turns the card black, shows the logo in its own colors with white letters (`img/logos/<client>-color-on-dark.svg`, needed for every client on the wall), and shows the figures. On touch screens the figures are always there.
 
 **Size** three columns, two below 1080px, one below 760px. The person is written as on the review card.
 
