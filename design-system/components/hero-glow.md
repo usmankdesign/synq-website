@@ -1,11 +1,11 @@
 # Hero glow
-A soft light in deep gold that rises from the bottom of a black page header and drifts slowly. Used on `/tools/migration-planner`.
+One quiet light behind the card of a black page header. Used on `/tools/migration-planner`.
 
 **Markup** `<HeroGlow />`, last in `<PageHeader variant="inverse">`: the light is placed when the header has its full height, so it never jumps while the page loads.
 
-**Color** `--hero-glow-light`, `-warm` and `-deep`: our gold, or flame on a page with `accent-flame.css`.
+**Color** `--hero-glow-light`: the accent, yellow, or flame on a page with `accent-flame.css`, at a quarter of its strength.
 
-**Look** black on top, so the site header joins it, dark gold at the bottom, and two wide beams that move at their own pace. Only `transform` moves and the softness comes from the gradients, so it costs no script and no blur filter. The light stays dark enough for the light gray text in front of it (4.5:1 at its brightest).
+**Look** the header stays black. The light stands behind the card on the right and shows at its edges only, so it lifts the card and never stands behind the title or the field (Usman, 2027-01-02: "don't overpower"). It moves a few percent and back. Only `transform` moves and the softness comes from the gradient, so it costs no script and no blur filter.
 
 **Accessibility** the light is hidden from screen readers. A small round checkbox, "Pause the moving background", stops it without a script. With reduced motion it stands still.
 

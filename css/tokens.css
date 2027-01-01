@@ -1238,15 +1238,10 @@
   --footer-text:var(--color-text-inverse);
 
   /* Hero glow */
-  --hero-glow-beam:radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--hero-glow-light) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--hero-glow-warm) 68%,transparent),transparent);
-  --hero-glow-beam-2:radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--hero-glow-warm) 56%,transparent),transparent);
-  --hero-glow-deep:var(--color-deep-gold-to);
+  --hero-glow-beam:radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent);
   --hero-glow-duration:calc(2*var(--motion-loop-drift));
-  --hero-glow-duration-2:calc(3*var(--motion-loop-drift));
-  --hero-glow-ground:linear-gradient(180deg,transparent 30%,var(--hero-glow-deep) 100%);
   --hero-glow-inset:-20%;
   --hero-glow-light:var(--color-accent);
-  --hero-glow-warm:var(--color-deep-gold-from);
 
   /* Hero */
   --hero-proof-overlap:clamp(64px,45.7141px + 5.7143vw,128px);

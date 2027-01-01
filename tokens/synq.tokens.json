@@ -11069,33 +11069,12 @@
  },
  "hero": {
   "glow-beam": {
-   "$value": "radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--hero-glow-light) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--hero-glow-warm) 68%,transparent),transparent)",
+   "$value": "radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent)",
    "$extensions": {
     "design.synq": {
      "layer": "component",
-     "css": "radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--hero-glow-light) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--hero-glow-warm) 68%,transparent),transparent)",
+     "css": "radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent)",
      "name": "--hero-glow-beam"
-    }
-   }
-  },
-  "glow-beam-2": {
-   "$value": "radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--hero-glow-warm) 56%,transparent),transparent)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--hero-glow-warm) 56%,transparent),transparent)",
-     "name": "--hero-glow-beam-2"
-    }
-   }
-  },
-  "glow-deep": {
-   "$value": "{color.deep-gold-to}",
-   "$type": "color",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-deep-gold-to)",
-     "name": "--hero-glow-deep"
     }
    }
   },
@@ -11106,26 +11085,6 @@
      "layer": "component",
      "css": "calc(2*var(--motion-loop-drift))",
      "name": "--hero-glow-duration"
-    }
-   }
-  },
-  "glow-duration-2": {
-   "$value": "calc(3*var(--motion-loop-drift))",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "calc(3*var(--motion-loop-drift))",
-     "name": "--hero-glow-duration-2"
-    }
-   }
-  },
-  "glow-ground": {
-   "$value": "linear-gradient(180deg,transparent 30%,var(--hero-glow-deep) 100%)",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "linear-gradient(180deg,transparent 30%,var(--hero-glow-deep) 100%)",
-     "name": "--hero-glow-ground"
     }
    }
   },
@@ -11146,17 +11105,6 @@
      "layer": "component",
      "css": "var(--color-accent)",
      "name": "--hero-glow-light"
-    }
-   }
-  },
-  "glow-warm": {
-   "$value": "{color.deep-gold-from}",
-   "$type": "color",
-   "$extensions": {
-    "design.synq": {
-     "layer": "component",
-     "css": "var(--color-deep-gold-from)",
-     "name": "--hero-glow-warm"
     }
    }
   },

@@ -1,6 +1,7 @@
 /* Migration planner: the form with the example card beside it (.planner-hero, on the black page header) and the plan (.planner), which is closed until a website is scanned or the example is asked for.
    The card and the dark summary on top of the plan have one order: a ring with the score, one sentence, the issues by weight, numbers, what to fix first. Under the summary stands one white card with five tabs.
    One accent: the full color is high or a redirect, the light one is medium or by hand, gray is the rest; the word stands in every pill. Panels are as tall as what is in them; only the list of URLs scrolls. */
+@property --ring{syntax:"<number>";inherits:true;initial-value:0}
 @layer components {
 .planner-hero{display:grid;grid-template-columns:var(--grid-cols-2);align-items:start;gap:var(--space-64-96)}
 .planner-hero>*{min-width:0}
@@ -20,10 +21,8 @@
 .planner-targets legend{grid-column:1/-1;margin-bottom:var(--space-8);padding:0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 /* the radio itself covers the tile, so the whole tile is the control and carries the focus ring */
 .planner-target{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-8);border-radius:var(--radius-control);background:color-mix(in srgb,var(--color-surface-inverse-panel) 88%,transparent);box-shadow:var(--ring-control-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-inverse-secondary);transition:background var(--motion-fast),color var(--motion-fast)}
-.planner-target svg{flex:none;width:var(--size-20);height:var(--size-20)}
 .planner-target input{position:absolute;inset:0;margin:0;border-radius:inherit;appearance:none;cursor:pointer}
 .planner-target input:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
-.planner-target:not(:has(:checked)) svg{filter:brightness(0) invert(1)}
 .planner-target:hover{color:var(--color-text-inverse)}
 .planner-target:has(:checked){background:var(--color-surface-raised);color:var(--color-text-primary)}
 .planner-links{display:flex;flex-wrap:wrap;gap:var(--space-12) var(--space-24);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
@@ -50,6 +49,7 @@
 .planner-verdict>div{display:grid;gap:var(--space-8);min-width:0}
 .planner-card .planner-verdict>div{padding-top:var(--space-20)}
 .planner-card .planner-sub:first-child{padding-right:var(--space-80)}
+.planner-ring,.planner-live i{transition:--ring var(--motion-slow)}
 .planner-ring{position:relative;flex:none;display:grid;place-content:center;width:var(--size-120);height:var(--size-120);text-align:center}
 .planner-ring:before{content:"";position:absolute;inset:0;border-radius:var(--radius-round);background:conic-gradient(var(--color-accent) calc(var(--ring)*1%),var(--color-border-inverse-default) 0);mask:radial-gradient(farthest-side,transparent calc(100% - var(--space-8)),var(--color-surface-inverse) calc(100% - var(--space-8) + var(--size-1)))}
 .planner-ring strong{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
@@ -68,8 +68,6 @@
 .planner .is-keep{--planner-tone:var(--color-accent-mint)}
 .planner .is-redirect{--planner-tone:var(--color-accent-sky)}
 .planner .is-check{--planner-tone:var(--color-accent-lavender)}
-.planner-brand{white-space:nowrap}
-.planner-brand svg{display:inline-block;width:var(--size-16);height:var(--size-16);margin-right:var(--space-4);vertical-align:text-bottom}
 .planner-pill[class*="is-"]:not(.is-low){background:var(--planner-tone)}
 :is(.planner-card,.planner-sum) .planner-pill.is-low{background:var(--color-surface-raised)}
 .planner-chips{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8)}
@@ -117,9 +115,15 @@
 .planner-offer .link{color:var(--color-text-inverse)}
 .planner-offer h4{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .planner-offer h4+p{max-width:var(--measure-md);margin-top:calc(-1*var(--space-8));color:var(--color-text-inverse-secondary)}
-/* the plan: five tabs as pills, each with white cards of its own */
-.planner-tabs{display:flex;gap:var(--space-8);margin:var(--space-16) calc(-1*var(--space-4)) 0;padding:var(--space-4);overflow-x:auto;scrollbar-width:none}
-.planner-tabs button{flex:none;display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-48);padding:0 var(--space-20);border:0;border-radius:var(--radius-control);background:var(--color-surface-raised);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
+/* the plan: five tabs as pills, each with white cards of its own. They stay in view with the score while the cards scroll */
+.planner-nav{position:sticky;z-index:2;top:var(--header-height-scrolled);transition:top var(--motion-slow) var(--motion-ease);display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin:var(--space-4) calc(-1*var(--space-4)) 0;padding:var(--space-8) 0;background:var(--color-surface-muted)}
+.site-header.is-hidden~* .planner-nav{top:0}
+.planner .planner-live{flex:none;display:grid;grid-template-columns:auto auto;gap:var(--space-4) var(--space-16);padding-right:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.planner-live strong{color:var(--color-text-primary)}
+.planner-live span+span{text-align:end}
+.planner-live i{grid-column:1/-1;height:var(--size-4);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent) calc(var(--ring)*1%),var(--color-border-default) 0)}
+.planner-tabs{display:flex;min-width:0;gap:var(--space-8);padding:var(--space-4);overflow-x:auto;scrollbar-width:none}
+.planner-tabs button{flex:none;display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-48);padding:0 var(--space-16);border:0;border-radius:var(--radius-control);background:var(--color-surface-raised);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
 .planner-tabs button:hover{background:var(--color-border-default)}
 .planner-tabs button[aria-selected="true"]{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .planner-tabs span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:inherit}
@@ -137,6 +141,22 @@
 /* what to fix: the weight, what it is, and what to do about it without a click */
 .planner-issues>li{display:flex;flex-direction:column;align-items:flex-start}
 .planner-issues>li:last-child:nth-child(odd){grid-column:1/-1}
+.planner-state{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);width:100%}
+/* something to tick off: the box, the word, and mint once it is done */
+.planner-tick{display:flex;align-items:flex-start;gap:var(--space-12);cursor:pointer}
+.planner-state .planner-tick{align-items:center;gap:var(--space-8);min-height:var(--size-32);margin:calc(-1*var(--space-4)) 0;padding:0 var(--space-12) 0 var(--space-8);border-radius:var(--radius-chip);background:var(--color-surface-raised);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);transition:background var(--motion-fast)}
+.planner-state .planner-tick:hover{background:var(--color-surface-muted)}
+.planner-state .planner-tick:has(:checked){background:var(--color-accent-mint)}
+.planner-tick input{flex:none;width:var(--size-16);height:var(--size-16);margin:0;border-radius:var(--radius-round);background:var(--color-surface-raised);box-shadow:var(--ring-control-active);appearance:none;cursor:pointer}
+.planner-steplist .planner-tick input{margin-top:var(--space-4)}
+.planner-tick input:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+.planner-issues>li>:not(.planner-state){transition:opacity var(--motion-base)}
+.planner-tick input:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent-mint)}
+.planner-state .planner-tick input:checked{background-color:var(--color-surface-raised);box-shadow:none}
+.planner-tick :checked~span .planner-todo,.planner-tick :not(:checked)~span .planner-did{display:none}
+.planner .planner-steplist{display:grid;gap:var(--space-12);margin-top:var(--space-16)}
+.planner-steplist .planner-tick{color:var(--color-text-secondary)}
+.planner-steplist :checked~span{text-decoration:line-through;text-decoration-color:var(--color-border-strong)}
 .planner-issues h3{margin-top:var(--space-16);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .planner-issues h3+p{margin:var(--space-title-gap) 0 var(--space-20);color:var(--color-text-secondary)}
 .planner .planner-do{box-sizing:border-box;width:100%;margin-top:auto;padding:var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-muted)}
@@ -163,11 +183,30 @@
 .planner-split dd{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);font-variant-numeric:tabular-nums}
 .planner-split dt{display:flex;align-items:center;gap:var(--space-8);color:var(--color-text-secondary)}
 .planner-split dt:before{content:"";flex:none;width:var(--size-12);height:var(--size-12);border-radius:var(--radius-4);background:var(--planner-tone)}
-.planner-to{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin-top:var(--space-24);padding-top:var(--space-24);border-top:var(--border-width-thin) solid var(--color-border-card)}
-.planner-to>span{margin-right:var(--space-8);color:var(--color-text-secondary)}
-:is(.planner-to,.planner-show) button{display:flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
-:is(.planner-to,.planner-show) button:hover{background:var(--color-border-default)}
-:is(.planner-to,.planner-show) button[aria-pressed="true"]{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.planner .planner-box .planner-compare{margin-top:var(--space-24);padding-top:var(--space-24);border-top:var(--border-width-thin) solid var(--color-border-card);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.planner .planner-box h4+.planner-to{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-8);margin-top:var(--space-12)}
+/* decisions: the URL and the reason beside a field for its new place */
+.planner-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12)}
+.planner-head h3:focus,.planner-box h3:focus{outline:none}
+.planner-queue{display:grid;gap:var(--space-8)}
+.planner .planner-box .planner-queue{margin-top:var(--space-24)}
+.planner-queue>li{display:grid;grid-template-columns:var(--grid-cols-2);align-items:center;gap:var(--space-16);padding:var(--space-12) var(--space-12) var(--space-12) var(--space-16);border-left:var(--size-4) solid var(--planner-tone);border-radius:var(--radius-chip);background:var(--color-surface-muted)}
+.planner-queue small{display:block;margin-top:var(--space-2);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.planner-decide{display:flex;gap:var(--space-8);min-width:0}
+.planner .planner-decide input{flex:1;height:var(--size-40);padding:0 var(--space-12);background:var(--color-surface-raised)}
+.planner input[aria-invalid="true"]{outline:var(--focus-ring-width) solid var(--color-text-danger);outline-offset:0}
+.planner-landed{display:grid;gap:var(--space-16);margin-top:var(--space-24)}
+.planner-lede+.planner-mail{margin-top:var(--space-24)}
+.planner-landed>p:first-child{display:flex;align-items:center;gap:var(--space-12)}
+.planner-landed .planner-bars{height:var(--size-12)}
+.planner [data-part="landed"]:empty,.planner .planner-how:empty{display:none}
+:is(.planner-decide,.planner-show) button{display:flex;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-primary);cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
+:is(.planner-decide,.planner-show) button:hover{background:var(--color-border-default)}
+:is(.planner-to,.planner-show) button[aria-pressed="true"],.planner-decide button[type]:is([type="submit"]){background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.planner-decide button{flex:none}
+.planner-to button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-4) var(--space-8);padding:var(--space-16);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);text-align:start;cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
+.planner-to button:not([aria-pressed="true"]):hover{background:var(--color-border-default)}
+.planner-to span{grid-column:1/-1;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .planner-to svg{flex:none;width:var(--size-16);height:var(--size-16)}
 .planner-to [aria-pressed="true"] svg:not([fill]){filter:brightness(0) invert(1)}
 .planner-tools>li{display:flex;gap:var(--space-16)}
@@ -192,10 +231,10 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 :is(.planner-ticks,.planner-checks) li:before{content:"";position:absolute;left:0;width:var(--size-16);height:var(--size-16);top:var(--space-4);border-radius:var(--radius-round);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent-mint)}
 .planner-pair{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16)}
 .planner-mail{display:flex;gap:var(--space-8)}
-:is(.planner-mail,.planner-find) input{box-sizing:border-box;width:100%;min-width:0;height:var(--size-48);padding:0 var(--space-20);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);appearance:none}
+:is(.planner-mail,.planner-find,.planner-decide) input{box-sizing:border-box;width:100%;min-width:0;height:var(--size-48);padding:0 var(--space-20);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-family:inherit;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary);appearance:none}
 .planner .planner-find input{height:var(--size-40);padding:0 var(--space-12) 0 calc(2*var(--space-20))}
-:is(.planner-mail,.planner-find) input::placeholder{color:var(--color-text-tertiary)}
-:is(.planner-mail,.planner-find) input:focus{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:0}
+:is(.planner-mail,.planner-find,.planner-decide) input::placeholder{color:var(--color-text-tertiary)}
+:is(.planner-mail,.planner-find,.planner-decide) input:focus{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:0}
 .planner-mail .button{flex:none}
 .planner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
 .planner-find{position:relative;flex:1 1 var(--size-240)}
@@ -209,7 +248,9 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 .planner thead th{position:sticky;z-index:1;top:0;border:0;background:var(--color-surface-muted);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 [data-part="types"] :is(th,td):not(:first-child){width:12%;text-align:end;font-variant-numeric:tabular-nums}
 [data-part="rows"] table{table-layout:fixed}
-[data-part="rows"] th:nth-child(2){width:20%}
+[data-part="rows"] th:nth-child(2){width:16%}
+[data-part="rows"] th:nth-child(4){width:12%}
+[data-part="rows"] td:last-child{text-align:end}
 .planner-same,.planner-more{color:var(--color-text-secondary)}
 .planner :is(th,td) small{display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 [data-part="rows"] .planner-more{padding:var(--space-16)}
@@ -220,19 +261,28 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 .planner-checks button.link.link{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .planner .planner-how{margin-top:var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 @media (max-width:1200px){.planner-targets{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:1080px){
+.planner-nav{display:block;padding-bottom:var(--space-12)}
+.planner .planner-live{margin:var(--space-8) var(--space-4) 0;padding:0}
+}
 @media (max-width:1000px){
 .planner-hero,.planner-main{grid-template-columns:var(--grid-cols-1)}
 .planner-targets,.planner-main .planner-chips{grid-template-columns:var(--grid-cols-4)}
 }
 @media (max-width:760px){
 .planner-sum,.planner-box{padding:var(--space-20)}
-.planner-offer,.planner-main,.planner-first ul,.planner-issues,.planner-keys,.planner-tools,.planner-steps,.planner-team,.planner-pair,.planner-checks{grid-template-columns:var(--grid-cols-1)}
+.planner-queue>li,.planner-offer,.planner-main,.planner-first ul,.planner-issues,.planner-keys,.planner-tools,.planner-steps,.planner-team,.planner-pair,.planner-checks{grid-template-columns:var(--grid-cols-1)}
 .planner-main .planner-chips{grid-template-columns:var(--grid-cols-2)}
 .planner-main,.planner-sum{gap:var(--space-24)}
 .planner-sum .planner-verdict{align-items:flex-start}
 :is(.planner-issues,.planner-keys,.planner-tools)>li{padding:var(--space-20)}
 .planner .planner-split{gap:var(--space-8)}
 .planner-split dt{align-items:flex-start;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.planner .planner-box h4+.planner-to{grid-template-columns:var(--grid-cols-2)}
+.planner-decide{flex-wrap:wrap}
+.planner .planner-decide input{flex:1 1 100%}
+.planner-decide button[type]{flex:1}
+[data-part="rows"] td:last-child{text-align:start}
 .planner-mail{flex-direction:column}
 .planner-mail .button{justify-content:center}
 .planner-table:not([data-part="types"]) thead{display:none}

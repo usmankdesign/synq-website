@@ -18,11 +18,9 @@ import AccordionList from '../../components/AccordionList.astro';
 import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/migration-planner.json';
-import { withLogos } from '../../scripts/lib/platform-names';
 import '../../../css/components/header-inverse.css';
 import '../../../css/components/accent-flame.css';
 
-const named = <T extends { text: string }>(m: T): T => ({ ...m, text: withLogos(m.text) });
 const URL = 'https://synq.design/tools/migration-planner';
 const ORG = { '@id': 'https://synq.design/#org' };
 const ld = {
@@ -79,7 +77,7 @@ const ld = {
 
 <Section tone="muted" id="checks" labelledby="checks-h" width="tool">
 <SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
-<MethodCards items={data.scanned.items.map(named)} columns={4} numbered={false} raised plain />
+<MethodCards items={data.scanned.items} columns={4} numbered={false} raised plain />
 </Section>
 
 <Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="tool">
@@ -91,13 +89,13 @@ const ld = {
 <SectionHead title={data.guides} id="guides-h" />
 <Stack gap="lg">
 <LinkCards items={data.learn} columns={4} />
-<Cluster><span class="text-secondary">{data.toLabel}</span>{data.to.map(l => <a class="tag" href={l.href} set:html={withLogos(l.label)} />)}</Cluster></Stack>
+<Cluster><span class="text-secondary">{data.toLabel}</span>{data.to.map(l => <a class="tag" href={l.href}>{l.label}</a>)}</Cluster></Stack>
 </Section>
 
 <Section id="questions" labelledby="questions-h">
 <AsideSplit>
 <Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
-<AccordionList items={data.faq.items.map(q => ({ ...q, a: withLogos(q.a) }))} />
+<AccordionList items={data.faq.items} />
 </AsideSplit>
 </Section>
 
