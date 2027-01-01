@@ -320,7 +320,7 @@ The pictures of the development pages: "What you get" and the cards of "Why Astr
 
 **Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`, each on `<Picture ground dark tool icon title sub end note alt>`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`.
 
-**Styles** `scene.css` (the frame, rows, pills, buttons) and `tool.css` (small pages, photos, swatches, columns, before and after, one large number).
+**Styles** `scene.css` (the frame, rows, pills, buttons) and `tool.css` (small pages, photos, swatches, columns, before and after, one large number). What only the platform pages use is in `tool-site.css`.
 
 **Look** plain black or white ground, in turn, the same space on all four sides. The platform's own color (`--color-platform-*`) marks one thing: what is selected. A soft color is a 4px edge on the left of a row.
 

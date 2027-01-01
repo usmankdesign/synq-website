@@ -15,7 +15,6 @@ const [tone, ...more] = rest.split('/');
 {(kind === 'focus' || kind === 'ring' || kind === 'mark') && <span class:list={['scene-btn is-focus', kind === 'ring' && 'is-ghost', kind === 'mark' && 'is-accent']}>{rest}</span>}
 {kind === 'ghost' && <span class="scene-btn is-ghost">{rest}</span>}
 {(kind === 'logo' || kind === 'icon') && <i class:list={['scene-icon', kind === 'logo' && 'is-logo']}><Icon name={`${kind === 'logo' ? 'platform' : 'ui'}/${rest}` as IconName} /></i>}
-{kind === 'sw' && <i class:list={['scene-sw', `is-${rest}`]}></i>}
 {kind === 'q' && <span class="scene-quiet">{rest}</span>}
 {kind === 'b' && <strong>{rest}</strong>}
 {kind === 'm' && <code>{rest}</code>}

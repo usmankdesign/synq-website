@@ -27,7 +27,7 @@
 :is(.scene-win,.scene-note).is-dark{--scene-bg:color-mix(in srgb,var(--color-surface-inverse) 89%,var(--color-surface-raised));--scene-ink:var(--color-text-inverse);--scene-soft:var(--color-text-inverse-secondary);--scene-line:var(--color-border-inverse-default);--scene-fill:var(--color-surface-inverse-raised);}
 .scene-note p{min-width:0}
 .scene-note p>*{display:block}
-.scene-quiet,.scene:not(.visual) p>span:not([class]),.scene-th{color:var(--scene-soft)}
+.scene-quiet,.scene:not(.visual) p>span:not([class]){color:var(--scene-soft)}
 .scene-end{display:flex;flex:none;align-items:center;gap:var(--space-8);margin-left:auto}
 .scene-bar{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-56);box-sizing:border-box;padding:var(--space-8) var(--space-16);border-bottom:var(--border-width-thin) solid var(--scene-line);white-space:nowrap}
 .scene-title{display:flex;align-items:baseline;gap:var(--space-8);min-width:0}
@@ -47,17 +47,13 @@
 .scene-icon{display:grid;place-items:center;flex:none;box-sizing:border-box;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-badge)}
 .scene-row>:is(.scene-face,.is-logo){width:var(--size-32);height:var(--size-32)}
 .scene-row>.scene-icon:not(.is-logo){width:var(--size-32);height:var(--size-32);background:var(--scene-fill)}
-.scene-row>.scene-sw{width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge)}
-.scene-sw{display:inline-block;flex:none;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-4);background:var(--scene-tone);box-shadow:var(--ring-control)}
 .scene-switch{flex:none;box-sizing:border-box;width:var(--size-32);height:var(--size-20);padding:var(--space-2);border-radius:var(--radius-pill);background:var(--color-border-hover)}
 .scene-switch:before{content:"";display:block;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:var(--color-surface-raised)}
 .scene-switch.is-on{padding-left:calc(var(--size-12) + var(--size-2));background:var(--scene-ink)}
 .scene-box{display:grid;place-items:center;flex:none;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-4);box-shadow:var(--ring-control)}
 .scene-box.is-on{background:var(--scene-ink);color:var(--scene-bg)}
 .scene-box svg{width:var(--size-12);height:var(--size-12)}
-.scene code,.scene-code{font-family:var(--font-family-mono);letter-spacing:0}
 .scene-btn.is-focus{outline:var(--size-2) solid var(--scene-ink);outline-offset:var(--size-2)}
-.scene-btn.is-accent{background:var(--color-accent);color:var(--color-text-primary)}
 /* Blocks: each reaches the edges of its window where a real one would */
 .scene-rows{margin:calc(-1*var(--scene-in))}
 .scene-row{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16)}
@@ -65,14 +61,11 @@
 .scene-row p{min-width:0}
 .scene-row p>:is(strong,span){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scene-row.is-on,.scene tr.is-on{background:var(--scene-fill)}
-.scene-table{margin:calc(-1*var(--scene-in));overflow:hidden}
 .scene table{width:100%;border-collapse:collapse}
 .scene td{height:var(--size-48);padding:0 var(--space-12);white-space:nowrap}
 .scene td:first-child{padding-left:var(--space-16)}
 .scene td:last-child{padding-right:var(--space-16)}
 .scene td>span{display:flex;align-items:center;gap:var(--space-8)}
-.scene .scene-th{background:var(--scene-fill)}
-.scene .scene-th td{height:var(--size-32)}
 .scene tr+tr{border-top:var(--border-width-thin) solid var(--scene-line)}
 .scene-kv{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16)}
 .scene-kv p>span{display:flex;align-items:center;gap:var(--space-8);white-space:nowrap}
@@ -85,7 +78,6 @@
 .scene-input.is-focus{box-shadow:var(--ring-selected-inset)}
 .is-dark .scene-input.is-focus{box-shadow:inset 0 0 0 var(--size-2) var(--scene-ink)}
 .scene-input .is-u{padding:0 var(--space-8);border-radius:var(--radius-4);background:var(--color-accent-soft);color:var(--color-text-primary)}
-.scene-input .is-d{color:var(--scene-soft)}
 .scene-caret{width:var(--size-1);height:var(--size-20);background:var(--scene-ink)}
 .scene-line>div{position:relative;margin-top:var(--space-20)}
 .scene-line svg{width:100%;height:var(--size-120);overflow:visible;fill:none;stroke:var(--scene-ink);stroke-width:2}

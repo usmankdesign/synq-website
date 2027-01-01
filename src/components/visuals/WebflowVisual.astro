@@ -4,6 +4,7 @@ import Icon from '../Icon.astro';
 import Bit from '../SceneBit.astro';
 import Picture from '../Picture.astro';
 import '../../../css/components/tool.css';
+import '../../../css/components/tool-site.css';
 interface Props { example: any; wide?: boolean }
 const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
 const common = { ground, alt, dark: true, tool: 'webflow', icon: 'platform/webflow' } as const;
