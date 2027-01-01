@@ -315,7 +315,7 @@ export const renderPlan = (p: Plan): Record<'card' | 'route' | 'count' | 'size' 
     card: cardOf(p),
     route: `<strong>${esc(p.site)}</strong><span>${p.from ? NAMES[p.from] + ' to ' : 'Moving to '}${NAMES[p.to]}</span>`,
     count: filters.map(([id, label, n], i) => `<button type="button" data-show="${id}" aria-pressed="${!i}">${i ? `<i class="is-${id}" aria-hidden="true"></i>` : ''}${label} <strong>${num(n)}</strong></button>`).join(''),
-    size: `<dt>${p.size} move</dt><dd>${p.why}</dd><dt>${p.price}</dt><dd>${p.time}, done by Synq</dd>`,
+    size: `<dt>${p.size} move</dt><dd>${p.why}</dd><dt>${p.price}</dt><dd>Done by Synq${p.size === 'Large' ? ', the time is agreed on a call' : ` in ${p.time.toLowerCase()}`}</dd>`,
     fixes: `<div class="planner-fixes">${fixes.map(note).join('')}</div>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li>${esc(f.title)}</li>`).join('')}</ul>` : ''}`,
     rows: renderRows(p),
     keys: p.keys.length ? table(['Page', 'Why it matters', 'Title to keep', 'On the new site'], p.keys.map(k => [pathOf(k.path), esc(k.why), esc(k.title) || 'None yet', esc(k.now)]), 'Pages to protect') : '<p class="planner-more">Enter your address instead of a list, and we read your key pages.</p>',
