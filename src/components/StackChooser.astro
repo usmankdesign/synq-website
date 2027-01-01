@@ -1,0 +1,22 @@
+---
+// StackChooser: three questions with two answers each, and the tool we would take. Radio buttons and CSS :has(), no script; every answer is in the page for readers, search and AI.
+// The five picks are fixed: app, both, builder, live and pages (see stack-chooser.css for when each one shows). See design-system/components/stack-chooser.md.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import Button from './Button.astro';
+import '../../css/components/stack-chooser.css';
+interface Props {
+  questions: { id: string; name: string; answers: { id: string; icon: string; text: string; on?: boolean }[] }[];
+  label: string; picks: { id: string; marks: string[]; name: string; text: string; points: string[] }[]; cta: { href: string; label: string };
+}
+const { questions, label, picks, cta } = Astro.props;
+type IconName = Parameters<typeof Icon>[0]['name'];
+---
+<div class="stack-chooser">
+<div class="chooser-questions">{questions.map((q, i) => <fieldset><legend><span aria-hidden="true">{i + 1}</span>{q.name}</legend>
+<div>{q.answers.map(a => <label><input type="radio" name={`chooser-${q.id}`} value={a.id} checked={a.on}><Icon name={`ui/${a.icon}` as IconName} /><span>{a.text}</span></label>)}</div></fieldset>)}</div>
+<div class="chooser-answer" role="status"><p>{label}</p>
+<div class="chooser-picks">{picks.map(p => <div data-pick={p.id}><p class="chooser-marks" aria-hidden="true">{p.marks.map(m => <i><Icon name={`platform/${m}` as IconName} /></i>)}</p>
+<h3>{p.name}</h3><p>{p.text}</p><ul>{p.points.map(t => <li><CheckMark />{t}</li>)}</ul></div>)}</div>
+<Button href={cta.href} variant="inverse">{cta.label}</Button></div>
+</div>

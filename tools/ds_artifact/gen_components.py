@@ -286,22 +286,24 @@ The steps of a method as Mist cards with an icon and a number: what we do, and t
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
 
-comp('FactTable', 'Content', 640, """
-# Fact table
-Short facts in words, side by side: platforms across the top ("Framer, Webflow or code?"), or a project, our pick and the reason ("How we choose"). On the development pages.
+comp('PlatformCards', 'Content', 520, """
+# Platform cards
+Three website platforms side by side, one card each. Used for "Framer, Webflow or code?" on the Framer, Webflow, Astro and Next.js pages.
 
-**Markup** `<FactTable label corner heads={[{ name, marks }]} rows={[{ name, on, cells: [{ text, marks }] }]} own="This page" note={{ text, href, label }} />`. `marks` are platform ids for `<PlatformLogo>`. A page with the Astro mark holds `<AstroFlame />` once (ServicePage does it).
+**Markup** `<PlatformCards items={[{ id, name, when, points, not, link }]} own="astro" />`. `id` is a mark of `src/icons/platform`. A page with the Astro mark holds `<AstroFlame />` once (ServicePage does it).
 
-**Look** the choice table's darker gray header over light gray rows. `own` puts the first option in white with a tag; `on` marks the rows that the page is about. Checks without words are the choice table; Synq beside other ways to work, on black, is the compare table.
+**Order of reading** the name, one large sentence that says when to choose it, three facts, when not to, and a link to that platform's page. The same five parts stand in line across the cards, so they can be compared without a table.
 
-**Small screens** up to 760px every row is a block: its question, then each fact beside the name of its column. Nothing scrolls sideways.
+**Look** Mist cards on white; the platform of the page comes first and is black.
 
-**Accessibility** a real table with a name, column headers and row headers. The logos are hidden from screen readers, the names stand beside them.
-""", grab(open(D + '/services/nextjs-development.html').read(), r'<div class="fact-table fact-table--own">.*?</table>\s*</div>'))
+**Layout** three in a row, one column up to 1000px.
+
+**Accessibility** a list; the logos are hidden from screen readers, the names stand beside them.
+""", grab(open(D + '/services/astro-development.html').read(), r'<ul class="platform-cards">.*?</ul>(?=\s*</div>\s*</section>)'))
 
 comp('LearnMore', 'Content', 120, """
 # Learn more
-A hairline, the words "Learn more" and text links that go deeper: glossary terms, articles, migrations. On every service page, at the end of the related services and right before the questions.
+The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
 
 **Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Five or six links, the first one phrased as the question people search for.
 
@@ -310,18 +312,31 @@ A hairline, the words "Learn more" and text links that go deeper: glossary terms
 **Accessibility** a navigation landmark with its own name.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
 
-comp('WhyCards', 'Content', 560, """
-# Why cards
-Three reasons for a platform, each with a small picture of a tool. Used for "Why Astro" and "Why Next.js".
+comp('Scene', 'Content', 400, """
+# Scene
+The pictures of the development pages: "What you get" and the scene cards. One clear thing in each, made of real material: code, a message, a list from a tool, a real website, the logos of the tools.
 
-**Markup** `<WhyCards items={[{ name, text, picture: { kind, title, tag, alt, rows, foot } }]} />`. `kind`: `bars`, `rows`, `fields`, `terminal` or `shared`. Stage, pills and buttons come from the result visuals, with the extended palette only on pills and bars.
+**Markup** `<Scene example={{ ground, alt, parts: [...] }} wide />`. `ground`: yellow (default), `ink` (Dark Gold), `blue` or `pink`. `wide` is the shorter form for a card. A part has a type `t`: `code` (title is the file, lines with `‹k|keyword›`, `‹s|"text"›` and `‹d|quiet›`, signs `+`, `-`, `!`), `list`, `chat`, `logos`, `bars`, `rings`, `curve`, `stat`, `url`, `buttons`, `text`, `devices`. `title`, `mark` and `meta` give a part its title line.
 
-**Motion** the parts arrive in turn while the card scrolls in, in browsers with scroll-driven animations; elsewhere, and with reduced motion, the finished picture stands still.
+**Look** one flat color, no gradients, no window dots, no gray bars in place of text. White sheets, black code. Code that stands alone runs out of the picture at the right and the bottom. Four of six pictures on yellow or Dark Gold, two on the extended palette.
 
-**Layout** three in a row, two up to 1080px, one up to 760px. On a Mist section.
+**Content** real syntax and real wording of the tools. Made-up numbers carry "Example" in the title line. Never tell the story of one client or product.
 
-**Accessibility** each picture is one image with a text alternative that starts with "Example".
-""", grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="why-cards">.*?</ul>(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+**Motion** parts arrive in turn when a tab opens, or as a card scrolls in; with reduced motion the finished picture stands still.
+
+**Accessibility** one image with a text alternative that says what the picture shows.
+""", grab(open(D + '/services/astro-development.html').read(), r'<div class="scene scene--yellow" .*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
+
+comp('SceneCards', 'Content', 560, """
+# Scene cards
+White cards with a picture, a name and a sentence. Used for "Why Astro", "Why Next.js" and "Sound familiar?" on AI MVP cleanup.
+
+**Markup** `<SceneCards items={[{ name, text, picture }]} />`; `picture` is the data of a `<Scene>`.
+
+**Layout** three in a row, two up to 1080px, one up to 760px. On a Mist section. The picture is inset by `--card-media-inset`.
+
+**Accessibility** each picture is one image with a text alternative.
+""", grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="scene-cards">.*?</ul>(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
 
 comp('RouteCards', 'Content', 360, """
 # Route cards
@@ -334,30 +349,32 @@ Moves from other platforms to the one of the page: both marks, a dashed line on 
 **Accessibility** the line of marks is hidden from screen readers; the button's name holds the route. With reduced motion the squares stand still.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="route-cards">.*?</ul>\s*<p class="route-cards-other">.*?</p>'), bg='var(--color-surface-muted)')
 
-comp('SelfCheck', 'Content', 620, """
-# Self check
-Signs to tick and, beside them, what the answer means: the likely cause, the first step, the time and the price. Used for "Sound familiar?" on AI MVP cleanup.
+comp('StackChooser', 'Content', 560, """
+# Stack chooser
+Three questions with two answers each and, beside them, the tool we would take. Used for "How we choose" on the Astro and Next.js pages.
 
-**Markup** `<SelfCheck legend signs={[{ name, text, urgent }]} unit results={[{ id, name, text, facts, cta }]} source />`. `id`: `none`, `few` (one or two), `many` (three or more), `urgent` (a sign marked `urgent` is ticked, whatever the number).
+**Markup** `<StackChooser questions label picks cta />`. The values are fixed: people `public` or `login`, layouts `code` or `canvas`, pages `calm` or `live`. The picks: `app` (login, code), `both` (login, canvas), `builder` (public, canvas), `live` (public, code, live) and `pages` (public, code, calm). `on` marks the answers a page starts with.
 
-**Behaviour** every result is in the page; a small script shows the one that fits. Nothing is stored or sent.
+**Behaviour** radio buttons and CSS `:has()`, no script. All picks are in the page for readers, search and AI, and lie on one another, so the card keeps its height.
 
-**Layout** the signs in two columns on the left, the answer on black on the right; one column up to 1000px.
+**Look** the questions on Mist, the answer on Dark Gold.
 
-**Accessibility** a named group of checkboxes, each card is the label. The answer is a polite live region.
-""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="self-check".*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
+**Layout** two columns, one up to 1000px; the two answers stand below one another up to 480px.
 
-comp('AuditReport', 'Content', 640, """
+**Accessibility** three named groups of radio buttons, arrow keys change the answer; the pick is a polite live region.
+""", grab(open(D + '/services/astro-development.html').read(), r'<div class="stack-chooser">.*?(?=\s*</div>\s*</section>)'))
+
+comp('AuditReport', 'Content', 720, """
 # Audit report
-An example of the report a code audit ends with. On top the verdict as one bar: parts to keep, repair and rebuild. Below, findings to choose from, each in words for founders or for developers. Used for "What the audit hands you".
+What a code audit hands over, as one large picture: five sheets of an example report. Used for "What the audit hands you".
 
-**Markup** `<AuditReport title example legend readers calls labels findings />`, from `report.sheet` in the page's data. Up to five findings; a sixth needs its selector in the stylesheet.
+**Markup** `<AuditReport example verdict findings access plan price words />`, from `report.sheet` in the page's data. The verdict has one bar for every part that was read, so its counts add up to that number. `call` is `keep`, `repair` or `rebuild`.
 
-**Behaviour** radio buttons and CSS `:has()`, no script. All findings are in the page for readers, search and AI, and lie on one another, so the report keeps its height.
+**Look** white sheets on Dark Gold. Light blue for keep, yellow for repair, black for rebuild, orange for data that is open; always with the word.
 
-**Look** white for keep, yellow for repair, black for rebuild, always with the word.
+**Layout** two rows on twelve columns; two sheets beside each other up to 1080px, one up to 760px.
 
-**Accessibility** two named groups of radio buttons; arrow keys change the finding. The tag says "Example", because the app in it is made up.
+**Accessibility** real headings, lists and a table with row and column headers; the bars are hidden from screen readers, their counts are read. One sheet says "Example", because the app is made up.
 """, grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
 
 comp('ChoiceTable', 'Content', 640, """
@@ -731,7 +748,7 @@ comp('ResultVisual', 'Content', 560, """
 # Result visual
 The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`), `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`), `SiteVisual` (Framer and Webflow pages: `frames`, `motion`, `cms`, `search`, `ab`, `score`, `vars`, `template`, `people`, `crm`) and `CodeVisual` (Astro and AI MVP cleanup pages; the Next.js page mixes both with `NextVisual`: `weight`, `islands`, `read`, `code`, `pull`, `tree`, `access`, `api`, `billing`, `tests`, `monitor`, `triage`, `tidy`). A new service page gets its own file with six new ideas, or shares one with a neighbour in the same field, always with its own content.
+**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`), `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). The development pages use `<Scene>` instead. A new service page gets its own file with six new ideas, or shares one with a neighbour in the same field, always with its own content.
 
 **A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
 

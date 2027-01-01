@@ -1,13 +1,11 @@
 ---
-// The behaviour of StepTabs, ValueTabs, ResultCards and SelfCheck in one file. Each block renders it; Astro adds it once a page, so together they cost one request.
+// The behaviour of StepTabs, ValueTabs and ResultCards in one file. Each block renders it; Astro adds it once a page, so together they cost one request.
 ---
 <script>
 import { autoTabs } from '../scripts/lib/auto-tabs';
-import { selfCheck } from '../scripts/lib/self-check';
 import { stepTabs } from '../scripts/lib/step-tabs';
 import { $$, countUp } from '../scripts/lib/dom';
 $$('.value-tabs').forEach(autoTabs);
 $$('.step-tabs').forEach(stepTabs);
 $$('.result-card').forEach(c => countUp(c));
-$$('.self-check').forEach(selfCheck);
 </script>

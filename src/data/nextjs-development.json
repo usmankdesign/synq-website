@@ -70,30 +70,33 @@
     "name": "One base for site and app",
     "text": "The website, the sign-up and the product use the same parts, so a visitor never feels a seam between them.",
     "picture": {
-     "kind": "shared",
-     "title": "Website",
-     "tag": [
-      "Product",
-      ""
-     ],
-     "alt": "Example: four parts shared by a website and a product: buttons, forms, colors and sign-in",
-     "rows": [
-      [
-       "click",
-       "Buttons"
-      ],
-      [
-       "form",
-       "Forms"
-      ],
-      [
-       "palette",
-       "Colors"
-      ],
-      [
-       "lock",
-       "Sign-in"
-      ]
+     "alt": "A website and a product use the same four parts: buttons, forms, colors and sign-in",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Shared parts",
+       "rows": [
+        [
+         "ui/click",
+         "Buttons"
+        ],
+        [
+         "ui/form",
+         "Forms"
+        ],
+        [
+         "ui/key",
+         "Sign-in"
+        ],
+        [
+         "ui/palette",
+         "Colors"
+        ]
+       ],
+       "mark": "nextjs",
+       "meta": "One base"
+      }
      ]
     }
    },
@@ -101,38 +104,35 @@
     "name": "Fresh without a rebuild",
     "text": "When a price changes in the CMS, only that page is made again. The rest stays as it is, quick and finished.",
     "picture": {
-     "kind": "rows",
-     "title": "After one edit",
-     "tag": [
-      "2 s ago",
-      "blue"
-     ],
-     "alt": "Example: after one edit in the CMS the pricing page is renewed, and three other pages are unchanged",
-     "rows": [
-      [
-       "retry",
-       "/pricing",
-       "Renewed",
-       "yellow"
-      ],
-      [
-       "done",
-       "/features",
-       "Unchanged",
-       ""
-      ],
-      [
-       "done",
-       "/customers",
-       "Unchanged",
-       ""
-      ],
-      [
-       "done",
-       "/security",
-       "Unchanged",
-       ""
-      ]
+     "alt": "After one edit the pricing page is renewed. The other pages stay as they are",
+     "parts": [
+      {
+       "t": "list",
+       "title": "After one edit",
+       "rows": [
+        [
+         "ui/retry",
+         "/pricing",
+         "",
+         "Renewed",
+         "yellow"
+        ],
+        [
+         "ui/file",
+         "/features",
+         "",
+         "Unchanged"
+        ],
+        [
+         "ui/file",
+         "/customers",
+         "",
+         "Unchanged"
+        ]
+       ],
+       "mark": "nextjs",
+       "meta": "1 page"
+      }
      ]
     }
    },
@@ -140,39 +140,21 @@
     "name": "Your code, easy to hire for",
     "text": "It lives in your repository. React is known by more developers than any other tool of its kind, so the next hire can start quickly.",
     "picture": {
-     "kind": "terminal",
-     "title": "your-company/web",
-     "tag": [
-      "Live",
-      "yellow"
-     ],
-     "alt": "Example: a change is sent to the repository, checks pass, a preview is ready, it is approved and goes live",
-     "rows": [
-      [
-       "$",
-       "git push",
-       "14:02"
-      ],
-      [
-       "+",
-       "184 checks",
-       "14:03"
-      ],
-      [
-       "+",
-       "Preview ready",
-       "14:04"
-      ],
-      [
-       "+",
-       "Approved",
-       "14:20"
-      ],
-      [
-       "+",
-       "Live",
-       "14:21"
-      ]
+     "alt": "A change is sent to your own repository and goes live",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "your-company/web",
+       "mark": "github",
+       "lines": [
+        "$ git push",
+        "‹s|✓› Build",
+        "‹s|✓› Tests",
+        "‹s|✓› Preview approved",
+        "‹k|→ Live on yourcompany.com›"
+       ]
+      }
      ]
     }
    }
@@ -183,148 +165,58 @@
   "title": "When Next.js is right,",
   "titleGrey": "and when it is not.",
   "lede": "Next.js earns its place when the website has to do more than show pages. For a simple site, one of the others is cheaper to keep.",
-  "label": "Next.js, Framer and Webflow, compared",
-  "corner": "What matters",
-  "own": "This page",
-  "heads": [
-   {
-    "name": "Next.js",
-    "marks": [
-     "nextjs"
-    ]
-   },
-   {
-    "name": "Framer",
-    "marks": [
-     "framer"
-    ]
-   },
-   {
-    "name": "Webflow",
-    "marks": [
-     "webflow"
-    ]
-   }
-  ],
-  "rows": [
-   {
-    "name": "Best for",
-    "cells": [
-     {
-      "text": "A website and a product together"
-     },
-     {
-      "text": "Design-led marketing sites"
-     },
-     {
-      "text": "Marketing sites with a lot of content"
-     }
-    ]
-   },
-   {
-    "name": "Who edits pages",
-    "cells": [
-     {
-      "text": "Words in a CMS, layouts in code"
-     },
-     {
-      "text": "Marketing, right on the page"
-     },
-     {
-      "text": "Writers in a simple editor, builders in the Designer"
-     }
-    ]
-   },
-   {
-    "name": "Time to launch",
-    "cells": [
-     {
-      "text": "Four to six weeks for a site"
-     },
-     {
-      "text": "The quickest of the three"
-     },
-     {
-      "text": "A little longer, for the content setup"
-     }
-    ]
-   },
-   {
-    "name": "CMS",
-    "cells": [
-     {
-      "text": "The CMS you choose, in the shape you need"
-     },
-     {
-      "text": "Simple collections, up to 2,500 items on Pro"
-     },
-     {
-      "text": "Linked collections, made to grow"
-     }
-    ]
-   },
-   {
-    "name": "Motion",
-    "cells": [
-     {
-      "text": "Anything, written by a developer"
-     },
-     {
-      "text": "Its strongest side, no code needed"
-     },
-     {
-      "text": "Strong, takes longer to set up"
-     }
-    ]
-   },
-   {
-    "name": "Hosting",
-    "cells": [
-     {
-      "text": "Your own account"
-     },
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Included in the plan"
-     }
-    ]
-   },
-   {
-    "name": "Logins and data",
-    "cells": [
-     {
-      "text": "Yes, this is what it is made for"
-     },
-     {
-      "text": "Not made for it"
-     },
-     {
-      "text": "Basic, through other tools"
-     }
-    ]
-   },
-   {
-    "name": "Look elsewhere if",
-    "cells": [
-     {
-      "text": "You only need a few simple pages"
-     },
-     {
-      "text": "You publish hundreds of pages"
-     },
-     {
-      "text": "Speed of editing matters most"
-     }
-    ]
-   }
-  ],
-  "note": {
-   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+  "link": {
    "href": "intro.html",
-   "label": "Ask us"
-  }
+   "label": "Still unsure? Ask us"
+  },
+  "own": "nextjs",
+  "items": [
+   {
+    "id": "nextjs",
+    "name": "Next.js",
+    "when": "Your website and your product belong together.",
+    "points": [
+     "Logins, accounts and live data",
+     "One set of parts for site and app",
+     "The code is yours"
+    ],
+    "not": "you only need a few simple pages.",
+    "link": {
+     "href": "#pricing",
+     "label": "See prices"
+    }
+   },
+   {
+    "id": "framer",
+    "name": "Framer",
+    "when": "Design leads, and you want to launch soon.",
+    "points": [
+     "Marketing edits right on the page",
+     "The best of the three for motion",
+     "Hosting is part of the plan"
+    ],
+    "not": "you plan to publish hundreds of pages.",
+    "link": {
+     "href": "services/framer-development.html",
+     "label": "Framer development"
+    }
+   },
+   {
+    "id": "webflow",
+    "name": "Webflow",
+    "when": "You have a lot of content that belongs together.",
+    "points": [
+     "Collections that link to each other",
+     "Writers can’t break the design",
+     "Hosting is part of the plan"
+    ],
+    "not": "people need to log in to a product.",
+    "link": {
+     "href": "services/webflow-development.html",
+     "label": "Webflow development"
+    }
+   }
+  ]
  },
  "schedule": {
   "eyebrow": "Our process",
@@ -915,40 +807,30 @@
      "Titles, data and sitemap set up"
     ],
     "example": {
-     "kind": "read",
-     "app": "sparkle",
-     "title": "What an AI tool reads",
-     "tool": [
-      "Complete",
-      "blue"
-     ],
-     "alt": "The first lines of a page as an AI tool reads them: a heading, a short answer, a second heading and a table. Below it, an answer that quotes the page and names it as the source",
-     "lines": [
-      [
-       "h1",
-       "Time tracking for field teams"
-      ],
-      [
-       "p",
-       "Set up in one afternoon."
-      ],
-      [
-       "h2",
-       "Does it work offline?"
-      ],
-      [
-       "p",
-       "Yes, for up to 14 days."
-      ],
-      [
-       "ul",
-       "Phones and tablets"
-      ]
-     ],
-     "ask": "Which time tracker works offline?",
-     "answer": "This one does, for up to 14 days on phones and tablets.",
-     "source": "yourcompany.com/offline",
-     "done": "Named as the source"
+     "alt": "The title and description of a page in Next.js code, and the search result they make",
+     "parts": [
+      {
+       "t": "code",
+       "title": "app/pricing/page.tsx",
+       "mark": "nextjs",
+       "lines": [
+        "‹k|export const› metadata = {",
+        "  title: ‹s|\"Pricing for small teams\"›,",
+        "  description: ‹s|\"Three plans…\"›,",
+        "}"
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/search",
+         "Pricing for small teams",
+         "yourcompany.com › pricing"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -963,37 +845,45 @@
      "Tests once you have the visits"
     ],
     "example": {
-     "kind": "ab",
-     "app": "sliders",
-     "title": "First screen, two versions",
-     "tool": [
-      "Day 14",
-      "blue"
-     ],
-     "alt": "Two versions of a first screen side by side. Version A says the future of work, 1.8 percent of visitors click. Version B says what the product does, 3.1 percent click, and it is marked as the winner",
-     "variants": [
-      [
-       "A",
-       "The future of work",
-       "Discover",
-       "1.8%",
-       "36%"
-      ],
-      [
-       "B",
-       "Plan every shift in minutes",
-       "Try it",
-       "3.1%",
-       "62%"
-      ]
-     ],
-     "win": "Winner",
-     "unit": "clicked",
-     "foot": [
-      "3,800 visitors each",
-      "14 days"
-     ],
-     "done": "Clear words win"
+     "alt": "Example: a first line that says nothing, crossed out, and one that says what you get",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "First line",
+       "mark": "ui/edit",
+       "lines": [
+        [
+         "-",
+         "- Empowering smarter work"
+        ],
+        [
+         "+",
+         "+ Close your books in a day"
+        ]
+       ],
+       "meta": "Rewritten"
+      },
+      {
+       "t": "bars",
+       "title": "Visitors who understood it",
+       "rows": [
+        [
+         "Before",
+         "3 of 10",
+         "30%",
+         "gray"
+        ],
+        [
+         "After",
+         "9 of 10",
+         "90%",
+         "yellow"
+        ]
+       ],
+       "meta": "Example"
+      }
+     ]
     }
    },
    {
@@ -1007,48 +897,37 @@
      "Names designers and developers share"
     ],
     "example": {
-     "kind": "code",
-     "app": "component",
-     "title": "Button.tsx",
-     "tabs": [
-      "Code",
-      "Preview"
-     ],
-     "alt": "A change in the code of a button. Two lines with a fixed color and corner are removed and two lines with shared values are added. A note says that the website and the product were updated at once",
-     "from": 8,
-     "lines": [
-      [
-       "",
-       "export const button = {"
-      ],
-      [
-       "-",
-       "  color: '#1A73E9',"
-      ],
-      [
-       "-",
-       "  radius: 7,"
-      ],
-      [
-       "+",
-       "  color: brand.solid,"
-      ],
-      [
-       "+",
-       "  radius: corner.control,"
-      ],
-      [
-       "",
-       "}"
-      ]
-     ],
-     "note": [
-      "layers",
-      "Website and product updated",
-      "From one change in the library",
-      "blue"
-     ],
-     "done": "Design and code agree"
+     "alt": "One button component in code, used by the website and by the product",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "code",
+       "title": "ui/button.tsx",
+       "mark": "react",
+       "lines": [
+        "‹k|export function› Button(props) {",
+        "  ‹k|return› <‹k|button›",
+        "    className=‹s|\"button\"›",
+        "    {...props} />",
+        "}"
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/globe",
+         "Website",
+         "import { Button } from \"ui\""
+        ],
+        [
+         "ui/layout",
+         "Product",
+         "import { Button } from \"ui\""
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -1063,65 +942,34 @@
      "Every change can be undone"
     ],
     "example": {
-     "kind": "cms",
-     "app": "database",
-     "title": "Content",
-     "tool": [
-      "Saved",
-      "blue"
-     ],
-     "alt": "The content screen of a CMS. A side menu lists pages, stories, prices and help. The open list shows four pages, one of them scheduled and marked",
-     "menu": [
-      [
-       "layout",
-       "Pages",
-       "18"
-      ],
-      [
-       "book",
-       "Stories",
-       "11"
-      ],
-      [
-       "card",
-       "Prices",
-       "3"
-      ],
-      [
-       "chat",
-       "Help",
-       "64"
-      ]
-     ],
-     "lead": "Pages",
-     "button": "New page",
-     "rows": [
-      [
-       "Pricing",
-       "",
-       "Live",
-       "blue"
-      ],
-      [
-       "Spring launch",
-       "",
-       "Monday, 8:00",
-       "yellow"
-      ],
-      [
-       "Security",
-       "",
-       "In review",
-       "orange"
-      ],
-      [
-       "Integrations",
-       "",
-       "Live",
-       "blue"
-      ]
-     ],
-     "done": "No ticket, no waiting"
+     "alt": "A price changes in the CMS and the code renews only that page",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Pricing",
+       "rows": [
+        [
+         "ui/edit",
+         "Team plan",
+         "Changed by marketing",
+         "$49"
+        ]
+       ],
+       "mark": "sanity",
+       "meta": "Just now"
+      },
+      {
+       "t": "code",
+       "title": "api/renew/route.ts",
+       "mark": "nextjs",
+       "lines": [
+        "‹k|export async function› POST() {",
+        "  ‹k|revalidatePath›(‹s|\"/pricing\"›)",
+        "  ‹k|return› Response.json({ renewed: ‹k|true› })",
+        "}"
+       ]
+      }
+     ]
     }
    },
    {
@@ -1135,49 +983,28 @@
      "The source saved with each lead"
     ],
     "example": {
-     "kind": "crm",
-     "app": "mail",
-     "title": "Trial sign-up",
-     "tool": [
-      "Connected",
-      "blue"
-     ],
-     "alt": "A short form with a work email and a company name is connected to three steps: an account in the product, a contact in the CRM and a welcome email",
-     "form": [
-      "Start a trial",
-      "Create account"
-     ],
-     "fields": [
-      [
-       "Work email",
-       "name@company.com"
-      ],
-      [
-       "Company",
-       "Your company"
-      ]
-     ],
-     "nodes": [
-      [
-       "user",
-       "Account ready",
-       "In your product",
-       "blue"
-      ],
-      [
-       "database",
-       "New contact",
-       "In your CRM",
-       "yellow"
-      ],
-      [
-       "mail",
-       "Welcome email",
-       "With the first step",
-       "orange"
-      ]
-     ],
-     "done": "From visit to account"
+     "alt": "A message in Slack about a new demo request, and the answer of a colleague who takes it",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "slack",
+         "Website",
+         "New demo request. A team of 40, they found you through Google.",
+         "App"
+        ],
+        [
+         "S",
+         "Sales",
+         "Mine. Calling them in ten minutes."
+        ]
+       ],
+       "title": "new-leads",
+       "mark": "slack"
+      }
+     ]
     }
    },
    {
@@ -1192,43 +1019,42 @@
      "A size limit for every page"
     ],
     "example": {
-     "kind": "tests",
-     "app": "check",
-     "title": "Checks",
-     "tool": [
-      "Passed",
-      "blue"
-     ],
-     "alt": "A test run with 184 checks, all passed in 1 minute 20 seconds, and four areas it covers: speed on a phone, keyboard, contrast and links",
-     "count": [
-      "184",
-      "checks passed",
-      "1 min 20 s"
-     ],
-     "bars": 42,
-     "rows": [
-      [
-       "Speed on a phone",
-       "36 checks",
-       "blue"
-      ],
-      [
-       "Keyboard and focus",
-       "48 checks",
-       "orange"
-      ],
-      [
-       "Contrast and names",
-       "62 checks",
-       "yellow"
-      ],
-      [
-       "Links and forms",
-       "38 checks",
-       "pink"
-      ]
-     ],
-     "done": "Safe to release"
+     "alt": "Checks on GitHub that run with every change: build, tests, speed and accessibility have all passed",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "list",
+       "title": "All checks have passed",
+       "rows": [
+        [
+         "check",
+         "Build",
+         "",
+         "48s"
+        ],
+        [
+         "check",
+         "Tests",
+         "",
+         "1m 12s"
+        ],
+        [
+         "check",
+         "Speed on a phone",
+         "",
+         "39s"
+        ],
+        [
+         "check",
+         "Accessibility",
+         "",
+         "27s"
+        ]
+       ],
+       "mark": "github",
+       "meta": "4 checks"
+      }
+     ]
     }
    }
   ],
@@ -1301,120 +1127,128 @@
  },
  "picks": {
   "eyebrow": "How we choose",
-  "title": "Which tool",
-  "titleGrey": "for which job.",
-  "lede": "We build with all of these. The job decides, and sometimes the answer is two of them together.",
-  "label": "What we suggest for which kind of project",
-  "corner": "What you're building",
-  "heads": [
+  "title": "Three questions,",
+  "titleGrey": "one honest answer.",
+  "lede": "We build with all of these tools, so we have no reason to push one. Answer for your project and see what we would take.",
+  "label": "We would take",
+  "cta": {
+   "href": "intro.html",
+   "label": "Talk it through"
+  },
+  "questions": [
    {
-    "name": "Our pick"
+    "id": "people",
+    "name": "Do people log in?",
+    "answers": [
+     {
+      "id": "public",
+      "icon": "globe",
+      "text": "No, it is a public website"
+     },
+     {
+      "id": "login",
+      "icon": "key",
+      "text": "Yes, to a product or portal",
+      "on": true
+     }
+    ]
    },
    {
-    "name": "Why"
+    "id": "layout",
+    "name": "Who changes the layouts?",
+    "answers": [
+     {
+      "id": "code",
+      "icon": "code",
+      "text": "Developers",
+      "on": true
+     },
+     {
+      "id": "canvas",
+      "icon": "palette",
+      "text": "Marketing, without code"
+     }
+    ]
+   },
+   {
+    "id": "content",
+    "name": "How often do the pages change?",
+    "answers": [
+     {
+      "id": "calm",
+      "icon": "calendar",
+      "text": "Now and then",
+      "on": true
+     },
+     {
+      "id": "live",
+      "icon": "retry",
+      "text": "All day, like prices or stock"
+     }
+    ]
    }
   ],
-  "rows": [
+  "picks": [
    {
-    "name": "Website, blog or docs",
-    "cells": [
-     {
-      "text": "Astro",
-      "marks": [
-       "astro"
-      ]
-     },
-     {
-      "text": "Finished pages with almost no script. Quick for people, easy to read for search and AI."
-     }
+    "id": "pages",
+    "marks": [
+     "astro"
+    ],
+    "name": "Astro",
+    "text": "Finished pages with almost no script. Quick for people and easy to read for search and AI.",
+    "points": [
+     "Words in the CMS you like",
+     "Live parts only where you need them"
     ]
    },
    {
-    "name": "Dashboard, portal or app",
-    "on": true,
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "Every screen depends on who is logged in, so pages are made on the server for each person."
-     }
+    "id": "app",
+    "marks": [
+     "nextjs"
+    ],
+    "name": "Next.js",
+    "text": "Each screen depends on who is logged in, so pages are made on the server for that person.",
+    "points": [
+     "Website and product share one base",
+     "One sign-in, one repository"
     ]
    },
    {
-    "name": "Website and product in one",
-    "on": true,
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "One set of components, one sign-in and one repository for both."
-     }
+    "id": "live",
+    "marks": [
+     "nextjs"
+    ],
+    "name": "Next.js",
+    "text": "When a price or a stock number changes, only that page is made again. The rest stays as it is.",
+    "points": [
+     "Fresh pages without a new build",
+     "Still finished HTML for search"
     ]
    },
    {
-    "name": "Prices or stock that change all day",
-    "on": true,
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "One page can be renewed by itself, without building the whole site again."
-     }
+    "id": "builder",
+    "marks": [
+     "framer",
+     "webflow"
+    ],
+    "name": "Framer or Webflow",
+    "text": "A canvas beats code when layouts change every week. Framer for design, Webflow for a lot of content.",
+    "points": [
+     "New pages without a developer",
+     "Hosting is part of the plan"
     ]
    },
    {
-    "name": "Words for a site, an app and docs",
-    "cells": [
-     {
-      "text": "Sanity, with either one",
-      "marks": [
-       "sanity"
-      ]
-     },
-     {
-      "text": "Text is written once and shown in all three places."
-     }
-    ]
-   },
-   {
-    "name": "A team that loves WordPress",
-    "cells": [
-     {
-      "text": "WordPress as the CMS",
-      "marks": [
-       "wordpress"
-      ]
-     },
-     {
-      "text": "Writers keep the editor they know. Visitors get the fast pages."
-     }
-    ]
-   },
-   {
-    "name": "Marketing wants to design pages alone",
-    "cells": [
-     {
-      "text": "Framer or Webflow",
-      "marks": [
-       "framer",
-       "webflow"
-      ]
-     },
-     {
-      "text": "A canvas beats code when layouts change every week."
-     }
+    "id": "both",
+    "marks": [
+     "nextjs",
+     "framer"
+    ],
+    "name": "Next.js and Framer",
+    "text": "The product lives in code and the website on a canvas. Each team works in the tool that suits it.",
+    "points": [
+     "Marketing never waits for a release",
+     "Both share one look"
     ]
    }
   ]

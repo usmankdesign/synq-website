@@ -34,451 +34,352 @@
  },
  "signs": {
   "eyebrow": "Sound familiar?",
-  "title": "Tick what sounds",
-  "titleGrey": "like your app.",
-  "lede": "Most apps built with AI tools have two or three of these. Your answers stay on this page, nothing is sent.",
-  "check": {
-   "legend": "Signs that an app needs a cleanup",
-   "unit": "of 6 signs",
-   "signs": [
-    {
-     "icon": "repeat",
-     "name": "Every fix breaks something",
-     "text": "A prompt repairs one screen, and another one stops working."
-    },
-    {
-     "icon": "shield",
-     "name": "We never tested who sees what",
-     "text": "One customer might be able to open the data of another.",
-     "urgent": true
-    },
-    {
-     "icon": "phone",
-     "name": "It is fine in the demo",
-     "text": "With real data or two people at once, it hangs or shows old numbers."
-    },
-    {
-     "icon": "palette",
-     "name": "No two screens match",
-     "text": "Buttons, colors and forms change from page to page."
-    },
-    {
-     "icon": "user",
-     "name": "A developer said \"start again\"",
-     "text": "You asked for a small change and got a quote for everything."
-    },
-    {
-     "icon": "handshake",
-     "name": "A big customer has questions",
-     "text": "They sent a security form, or an investor wants to see the code."
-    }
-   ],
-   "results": [
-    {
-     "id": "none",
-     "name": "Nothing ticked yet.",
-     "text": "Choose the signs you know. You will see what they usually mean, what to do first and what it costs.",
-     "facts": [
-      [
-       "One or two signs",
-       "Often a repair"
-      ],
-      [
-       "Three or more",
-       "One shared cause"
-      ],
-      [
-       "Open data",
-       "Look at it today"
-      ]
+  "title": "Built fast with AI,",
+  "titleGrey": "now hard to trust.",
+  "lede": "Six signs we look for first. Two or three of them are normal, and most can be repaired without a rebuild.",
+  "link": {
+   "href": "intro.html",
+   "label": "Book an audit"
+  },
+  "items": [
+   {
+    "name": "One fix breaks something else",
+    "text": "You ask for one small change, and a part that worked yesterday stops working. The same logic lives in many places.",
+    "picture": {
+     "alt": "A chat with an AI tool: the login is fixed, and now the checkout is broken",
+     "parts": [
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "ui/user",
+         "You",
+         "Fix the login."
+        ],
+        [
+         "ui/sparkle",
+         "AI tool",
+         "Done! The login works now."
+        ],
+        [
+         "ui/user",
+         "You",
+         "Now the checkout is broken."
+        ]
+       ]
+      }
      ]
-    },
-    {
-     "id": "few",
-     "name": "Probably a repair, not a rebuild.",
-     "text": "One or two weak spots are normal at this stage. Find out which parts are affected before you add more features.",
-     "facts": [
-      [
-       "First step",
-       "Code audit"
-      ],
-      [
-       "Time",
-       "Five to seven days"
-      ],
-      [
-       "Price",
-       "$1,500, credited"
-      ]
-     ],
-     "cta": {
-      "href": "intro.html",
-      "label": "Book an audit"
-     }
-    },
-    {
-     "id": "many",
-     "name": "The base needs work first.",
-     "text": "Three or more signs usually share one cause: the same logic was written many times. New prompts will make it harder, not easier.",
-     "facts": [
-      [
-       "First step",
-       "Audit, then cleanup"
-      ],
-      [
-       "Time",
-       "About four weeks"
-      ],
-      [
-       "Price",
-       "From $4,500"
-      ]
-     ],
-     "cta": {
-      "href": "intro.html",
-      "label": "Plan your cleanup"
-     }
-    },
-    {
-     "id": "urgent",
-     "name": "Check your data first.",
-     "text": "If nobody has tested who can open what, treat it as open. Hold back new customers for a few days and have it looked at.",
-     "facts": [
-      [
-       "First step",
-       "Access test in the audit"
-      ],
-      [
-       "Time",
-       "Results in the first days"
-      ],
-      [
-       "Price",
-       "$1,500, credited"
-      ]
-     ],
-     "cta": {
-      "href": "intro.html",
-      "label": "Book an audit"
-     }
     }
-   ],
-   "source": {
-    "text": "In tests by Veracode in 2026, about 45% of the coding tasks solved by AI brought in a known security flaw.",
-    "href": "https://www.veracode.com/?p=28620",
-    "label": "Read the report"
+   },
+   {
+    "name": "You can open other people’s data",
+    "text": "Change one number in the address and another customer’s invoice appears. Nobody has tested who can see what.",
+    "picture": {
+     "alt": "An address with the invoice number 1043, and the invoice of another customer below it",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "url",
+       "text": "yourapp.com/invoices/‹k|1043›"
+      },
+      {
+       "t": "list",
+       "title": "Invoice 1043",
+       "rows": [
+        [
+         "ui/warning",
+         "Not your invoice",
+         "It belongs to another customer",
+         "Open",
+         "orange"
+        ]
+       ],
+       "mark": "ui/receipt"
+      }
+     ]
+    }
+   },
+   {
+    "name": "It slows down with real users",
+    "text": "With five test accounts everything is quick. With fifty customers a list takes so long that people reload the page.",
+    "picture": {
+     "alt": "Example: a list opens in 0.4 seconds for one person and in 9.2 seconds for fifty",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "bars",
+       "title": "Opening the customer list",
+       "rows": [
+        [
+         "1 person",
+         "0.4 s",
+         "6%",
+         "blue"
+        ],
+        [
+         "10 people",
+         "2.1 s",
+         "24%",
+         "yellow"
+        ],
+        [
+         "50 people",
+         "9.2 s",
+         "96%",
+         "pink"
+        ]
+       ],
+       "meta": "Example"
+      }
+     ]
+    }
+   },
+   {
+    "name": "No two screens look alike",
+    "text": "Each prompt made its own buttons, colors and spacing. It works, but it does not look like one product you can trust.",
+    "picture": {
+     "alt": "Five save buttons in five different styles",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "buttons",
+       "items": [
+        [
+         "Save",
+         "1"
+        ],
+        [
+         "SAVE",
+         "2"
+        ],
+        [
+         "Save",
+         "3"
+        ],
+        [
+         "Save it",
+         "4"
+        ],
+        [
+         "save",
+         "5"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Developers want to start again",
+    "text": "You ask for a quote and hear that everything has to go. That is sometimes true, but often only a few parts are weak.",
+    "picture": {
+     "alt": "A typical answer from a developer: I would start from zero. Four months, at least",
+     "parts": [
+      {
+       "t": "text",
+       "text": "“I’d throw it away and start from zero.”",
+       "note": "Estimate: four months, at least"
+      }
+     ]
+    }
+   },
+   {
+    "name": "A big customer sends a security form",
+    "text": "The deal is almost done, then a list of questions arrives. You do not know the answers, and the AI tool does not either.",
+    "picture": {
+     "alt": "A security form with three questions that have no answer yet",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Security questions",
+       "rows": [
+        [
+         "1",
+         "Who can see our data?",
+         "",
+         "No answer"
+        ],
+        [
+         "2",
+         "Are backups tested?",
+         "",
+         "No answer"
+        ],
+        [
+         "3",
+         "Who can go live?",
+         "",
+         "No answer"
+        ]
+       ],
+       "mark": "ui/shield",
+       "meta": "0 of 42"
+      }
+     ]
+    }
    }
-  }
+  ]
  },
  "report": {
   "eyebrow": "What the audit hands you",
-  "title": "A report you can act on,",
-  "titleGrey": "with us or without us.",
-  "lede": "Every part of your app gets one of three answers: keep, repair or rebuild. Choose a finding to see how we write it down.",
+  "title": "One report that says",
+  "titleGrey": "what to do next.",
+  "lede": "It takes five to seven days and costs $1,500, credited if we do the cleanup. You can use it with any team.",
+  "link": {
+   "href": "#pricing",
+   "label": "See the audit"
+  },
   "sheet": {
-   "title": "Audit of a booking app",
    "example": "Example",
-   "legend": "Findings",
-   "readers": {
-    "legend": "Who is reading?",
-    "names": [
-     "For founders",
-     "For developers"
+   "words": {
+    "keep": "Keep",
+    "repair": "Repair",
+    "rebuild": "Rebuild",
+    "yes": "Can open it",
+    "no": "No access",
+    "open": "Open"
+   },
+   "verdict": {
+    "title": "The verdict",
+    "meta": "26 parts read",
+    "value": "Don’t start again. Repair the base.",
+    "calls": [
+     {
+      "id": "keep",
+      "name": "Keep as it is",
+      "count": 14
+     },
+     {
+      "id": "repair",
+      "name": "Repair",
+      "count": 9
+     },
+     {
+      "id": "rebuild",
+      "name": "Rebuild",
+      "count": 3
+     }
     ]
    },
-   "calls": [
-    {
-     "id": "keep",
-     "name": "parts to keep",
-     "short": "Keep",
-     "count": 14,
-     "text": "They work. We leave them alone."
-    },
-    {
-     "id": "repair",
-     "name": "parts to repair",
-     "short": "Repair",
-     "count": 9,
-     "text": "Good idea, weak inside."
-    },
-    {
-     "id": "rebuild",
-     "name": "parts to rebuild",
-     "short": "Rebuild",
-     "count": 3,
-     "text": "Not safe to keep."
-    }
-   ],
-   "labels": {
-    "found": "What we found",
-    "risk": "What could happen",
-    "fix": "What we do"
-   },
-   "findings": [
-    {
-     "name": "Customer files",
-     "area": "Data",
-     "call": "rebuild",
-     "founder": "Anyone with a link can open the files of every customer, also without an account.",
-     "developer": "The storage bucket is public and file names count upwards. There is no policy on the table.",
-     "risk": "One curious customer finds the invoices of all the others. You would have to report it.",
-     "fix": "Close the storage today, then give every file an owner and a link that expires.",
-     "facts": [
-      [
-       "Effort",
-       "2 days"
-      ],
-      [
-       "When",
-       "First"
-      ],
-      [
-       "Price",
-       "Included"
-      ]
-     ]
-    },
-    {
-     "name": "Payments",
-     "area": "Money",
-     "call": "rebuild",
-     "founder": "The app believes the browser when it says that a plan was paid.",
-     "developer": "The plan is set from a success page. Webhooks are not verified and can be sent twice.",
-     "risk": "People use the paid plan for free, and your numbers never match the bank.",
-     "fix": "Move the decision to the server and check every message from the payment service.",
-     "facts": [
-      [
-       "Effort",
-       "3 days"
-      ],
-      [
-       "When",
-       "Week 1"
-      ],
-      [
-       "Price",
-       "Included"
-      ]
-     ]
-    },
-    {
-     "name": "Sign-in",
-     "area": "Accounts",
-     "call": "repair",
-     "founder": "Sign-in works, but a person who leaves your company can still get in for a month.",
-     "developer": "Sessions last 30 days and are not ended when a role changes. Two copies of the check exist.",
-     "risk": "Somebody who was removed from a team still sees its work.",
-     "fix": "Keep the screens, use one check for all pages and end old sessions at once.",
-     "facts": [
-      [
-       "Effort",
-       "1 day"
-      ],
-      [
-       "When",
-       "Week 1"
-      ],
-      [
-       "Price",
-       "Included"
-      ]
-     ]
-    },
-    {
-     "name": "Search",
-     "area": "Speed",
-     "call": "repair",
-     "founder": "Search is quick with 50 bookings and takes nine seconds with 20,000.",
-     "developer": "The list loads every row and filters in the browser. No index on date or customer.",
-     "risk": "It gets slower with each new customer, and your largest one feels it first.",
-     "fix": "Search in the database, load one page at a time and add the missing indexes.",
-     "facts": [
-      [
-       "Effort",
-       "2 days"
-      ],
-      [
-       "When",
-       "Week 2"
-      ],
-      [
-       "Price",
-       "Included"
-      ]
-     ]
-    },
-    {
-     "name": "Calendar",
-     "area": "Screens",
-     "call": "keep",
-     "founder": "The calendar is clear, people like it and the code behind it is healthy.",
-     "developer": "One component with typed props and no side effects. Only the colors are fixed values.",
-     "risk": "Nothing. Rewriting it would only cost you money.",
-     "fix": "Leave it as it is and connect it to the shared colors.",
-     "facts": [
-      [
-       "Effort",
-       "2 hours"
-      ],
-      [
-       "When",
-       "Week 3"
-      ],
-      [
-       "Price",
-       "Included"
-      ]
-     ]
-    }
-   ]
-  }
- },
- "platforms": {
-  "eyebrow": "Framer, Webflow or code?",
-  "title": "The app stays code.",
-  "titleGrey": "The website may not.",
-  "lede": "The website in front of your app is another question. This is how we help founders choose.",
-  "label": "Astro or Next.js, Framer and Webflow, compared",
-  "corner": "What matters",
-  "heads": [
-   {
-    "name": "Astro or Next.js",
-    "marks": [
-     "astro",
-     "nextjs"
+   "findings": {
+    "title": "What we found",
+    "meta": "Most urgent first",
+    "rows": [
+     {
+      "name": "Customer files open without a login",
+      "where": "storage/invoices",
+      "call": "rebuild",
+      "time": "2 days"
+     },
+     {
+      "name": "The paid plan can be faked",
+      "where": "api/upgrade.ts",
+      "call": "rebuild",
+      "time": "3 days"
+     },
+     {
+      "name": "People who left can still log in",
+      "where": "lib/auth.ts",
+      "call": "repair",
+      "time": "1 day"
+     },
+     {
+      "name": "Search loads every row",
+      "where": "screens/search.tsx",
+      "call": "repair",
+      "time": "2 days"
+     }
     ]
    },
-   {
-    "name": "Framer",
-    "marks": [
-     "framer"
+   "access": {
+    "title": "Who can see what",
+    "meta": "Tested by hand",
+    "cols": [
+     "Invoices",
+     "Team",
+     "Settings"
+    ],
+    "rows": [
+     {
+      "name": "Owner",
+      "marks": [
+       "yes",
+       "yes",
+       "yes"
+      ]
+     },
+     {
+      "name": "Colleague",
+      "marks": [
+       "no",
+       "yes",
+       "no"
+      ]
+     },
+     {
+      "name": "Other customer",
+      "marks": [
+       "open",
+       "no",
+       "no"
+      ]
+     }
     ]
    },
-   {
-    "name": "Webflow",
-    "marks": [
-     "webflow"
+   "plan": {
+    "title": "The plan",
+    "meta": "In this order",
+    "weeks": [
+     "Week 1",
+     "Week 2",
+     "Week 3",
+     "Week 4"
+    ],
+    "rows": [
+     {
+      "name": "Close the gaps",
+      "start": 0,
+      "end": 1,
+      "call": "rebuild"
+     },
+     {
+      "name": "Repair data and sign-in",
+      "start": 0.7,
+      "end": 2.6,
+      "call": "repair"
+     },
+     {
+      "name": "One interface",
+      "start": 1.6,
+      "end": 3.2,
+      "call": "repair"
+     },
+     {
+      "name": "Tests and launch",
+      "start": 2.5,
+      "end": 4,
+      "call": "keep"
+     }
+    ]
+   },
+   "price": {
+    "title": "The price",
+    "rows": [
+     [
+      "Cleanup, fixed",
+      "$4,500"
+     ],
+     [
+      "Audit, credited",
+      "−$1,500"
+     ]
+    ],
+    "total": [
+     "Left to pay",
+     "$3,000"
     ]
    }
-  ],
-  "rows": [
-   {
-    "name": "Best for",
-    "cells": [
-     {
-      "text": "Speed, special needs, full control"
-     },
-     {
-      "text": "Design-led marketing sites"
-     },
-     {
-      "text": "Marketing sites with a lot of content"
-     }
-    ]
-   },
-   {
-    "name": "Who edits pages",
-    "cells": [
-     {
-      "text": "Words in a CMS, layouts in code"
-     },
-     {
-      "text": "Marketing, right on the page"
-     },
-     {
-      "text": "Writers in a simple editor, builders in the Designer"
-     }
-    ]
-   },
-   {
-    "name": "Time to launch",
-    "cells": [
-     {
-      "text": "Longer, when much has to be moved"
-     },
-     {
-      "text": "The quickest of the three"
-     },
-     {
-      "text": "A little longer, for the content setup"
-     }
-    ]
-   },
-   {
-    "name": "CMS",
-    "cells": [
-     {
-      "text": "The CMS you choose, in the shape you need"
-     },
-     {
-      "text": "Simple collections, up to 2,500 items on Pro"
-     },
-     {
-      "text": "Linked collections, made to grow"
-     }
-    ]
-   },
-   {
-    "name": "Motion",
-    "cells": [
-     {
-      "text": "Anything, written by a developer"
-     },
-     {
-      "text": "Its strongest side, no code needed"
-     },
-     {
-      "text": "Strong, takes longer to set up"
-     }
-    ]
-   },
-   {
-    "name": "Hosting",
-    "cells": [
-     {
-      "text": "Your own account"
-     },
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Included in the plan"
-     }
-    ]
-   },
-   {
-    "name": "Logins and data",
-    "cells": [
-     {
-      "text": "Yes, Next.js is made for it"
-     },
-     {
-      "text": "Not made for it"
-     },
-     {
-      "text": "Basic, through other tools"
-     }
-    ]
-   },
-   {
-    "name": "Look elsewhere if",
-    "cells": [
-     {
-      "text": "Nobody on your team works with code"
-     },
-     {
-      "text": "You publish hundreds of pages"
-     },
-     {
-      "text": "Speed of editing matters most"
-     }
-    ]
-   }
-  ],
-  "note": {
-   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
-   "href": "intro.html",
-   "label": "Ask us"
   }
  },
  "schedule": {
@@ -936,58 +837,44 @@
      "You decide what comes first"
     ],
     "example": {
-     "kind": "triage",
-     "app": "flow",
-     "title": "What we found",
-     "tool": [
-      "6 parts"
-     ],
-     "alt": "A board with three columns, keep, repair and rebuild. Each has cards for parts of a product, such as dashboard, sign in and payments, with their risk",
-     "lanes": [
-      [
-       "Keep",
-       "blue",
-       [
-        "Dashboard",
-        "Screens",
-        "Low risk"
+     "alt": "Example: parts of an app, each with an answer: keep the calendar, repair sign-in, rebuild payments",
+     "parts": [
+      {
+       "t": "list",
+       "title": "What happens to each part",
+       "rows": [
+        [
+         "ui/calendar",
+         "Calendar",
+         "Clear code, people like it",
+         "Keep",
+         "blue"
+        ],
+        [
+         "ui/search",
+         "Search",
+         "Loads every row at once",
+         "Repair",
+         "yellow"
+        ],
+        [
+         "ui/key",
+         "Sign-in",
+         "Two copies of one check",
+         "Repair",
+         "yellow"
+        ],
+        [
+         "ui/card",
+         "Payments",
+         "The browser decides who paid",
+         "Rebuild",
+         "pink"
+        ]
        ],
-       [
-        "Settings",
-        "Screens",
-        "Low risk"
-       ]
-      ],
-      [
-       "Repair",
-       "orange",
-       [
-        "Sign in",
-        "Accounts",
-        "Medium"
-       ],
-       [
-        "Search",
-        "Speed",
-        "Medium"
-       ]
-      ],
-      [
-       "Rebuild",
-       "pink",
-       [
-        "Payments",
-        "Money",
-        "High risk"
-       ],
-       [
-        "File access",
-        "Data",
-        "High risk"
-       ]
-      ]
-     ],
-     "done": "Nothing thrown away for no reason"
+       "meta": "Example"
+      }
+     ]
     }
    },
    {
@@ -1002,32 +889,44 @@
      "Better forms and error texts"
     ],
     "example": {
-     "kind": "tidy",
-     "app": "broom",
-     "title": "Interface",
-     "tool": [
-      "38 became 9",
-      "yellow"
-     ],
-     "alt": "A table with three columns, part, before and after. Three different buttons became one, three date formats became one, five colors became one and three corner styles became one",
-     "cols": [
-      "Part",
-      "Before",
-      "After"
-     ],
-     "rows": [
-      "Buttons",
-      "Dates",
-      "Colors",
-      "Corners"
-     ],
-     "word": "Save",
-     "dates": [
-      "4 May",
-      "05/04",
-      "May 4th"
-     ],
-     "done": "One product again"
+     "alt": "Five save buttons that all look different, and the one that replaces them",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "buttons",
+       "items": [
+        [
+         "Save",
+         "1"
+        ],
+        [
+         "SAVE",
+         "2"
+        ],
+        [
+         "Save",
+         "3"
+        ],
+        [
+         "Save it",
+         "4"
+        ],
+        [
+         "save",
+         "5"
+        ]
+       ]
+      },
+      {
+       "t": "buttons",
+       "items": [
+        [
+         "Save changes",
+         "6"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -1042,44 +941,37 @@
      "Inputs cleaned before they are saved"
     ],
     "example": {
-     "kind": "code",
-     "app": "lock",
-     "title": "delete-project.ts",
-     "tabs": [
-      "Change",
-      "Tests"
-     ],
-     "alt": "A change in the code of a delete action. One line that trusted the page is removed, and three lines that check the user and the role on the server are added. A note says that the old key was replaced",
-     "from": 12,
-     "lines": [
-      [
-       "-",
-       "const id = body.userId"
-      ],
-      [
-       "+",
-       "const user = await session()"
-      ],
-      [
-       "+",
-       "if (user.role !== 'owner')"
-      ],
-      [
-       "+",
-       "  return deny('Not allowed')"
-      ],
-      [
-       "",
-       "await project.delete()"
-      ]
-     ],
-     "note": [
-      "key",
-      "Old key replaced",
-      "It was visible in the page",
-      "pink"
-     ],
-     "done": "Safe to share the link"
+     "alt": "A change in code. Before, the browser said who is an admin. Now the server checks it",
+     "parts": [
+      {
+       "t": "code",
+       "title": "api/invoices.ts",
+       "mark": "ui/server",
+       "lines": [
+        [
+         "-",
+         "- ‹k|if› (body.isAdmin) {"
+        ],
+        [
+         "+",
+         "+ ‹k|const› user = ‹k|await› getUser(req)"
+        ],
+        [
+         "+",
+         "+ ‹k|if› (!user?.canRead(id)) {"
+        ],
+        [
+         "+",
+         "+   ‹k|return› forbidden()"
+        ],
+        [
+         "+",
+         "+ }"
+        ],
+        "  ‹k|return› invoices.find(id)"
+       ]
+      }
+     ]
     }
    },
    {
@@ -1093,50 +985,33 @@
      "Tested with a second account"
     ],
     "example": {
-     "kind": "access",
-     "app": "database",
-     "title": "Who can read what",
-     "tool": [
-      "Rules on",
-      "blue"
-     ],
-     "alt": "A table of three kinds of data, projects, invoices and files, and who may read them: the owner, the team and other customers. Other customers have no access. A note shows a stopped attempt",
-     "cols": [
-      "Data",
-      "Owner",
-      "Team",
-      "Others"
-     ],
-     "rows": [
-      [
-       "Projects",
-       "folder",
-       "1",
-       "1",
-       ""
-      ],
-      [
-       "Invoices",
-       "receipt",
-       "1",
-       "",
-       ""
-      ],
-      [
-       "Files",
-       "file",
-       "1",
-       "1",
-       ""
-      ]
-     ],
-     "note": [
-      "bug",
-      "Second account, other team",
-      "Tried to open invoice 1042",
-      "Stopped"
-     ],
-     "done": "Your data stays yours"
+     "alt": "A rule in the Supabase database: people only see their own invoices. A request for another one is refused",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "code",
+       "title": "policies.sql",
+       "mark": "supabase",
+       "lines": [
+        "‹k|create policy› ‹s|\"Own invoices only\"›",
+        "‹k|on› invoices ‹k|for select›",
+        "‹k|using› (",
+        "  (‹k|select› auth.uid()) = owner_id",
+        ")"
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/lock",
+         "/invoices/1043",
+         "Another customer’s invoice",
+         "403"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -1151,43 +1026,26 @@
      "Works with your AI tool"
     ],
     "example": {
-     "kind": "tests",
-     "app": "retry",
-     "title": "After the last prompt",
-     "tool": [
-      "Safe",
-      "blue"
-     ],
-     "alt": "A test run after a change by an AI tool: 96 checks passed in 48 seconds, with rows for sign up, payment, the main task and data access",
-     "count": [
-      "96",
-      "checks passed",
-      "48 s"
-     ],
-     "bars": 36,
-     "rows": [
-      [
-       "Sign up and sign in",
-       "22 checks",
-       "blue"
-      ],
-      [
-       "Pay and cancel",
-       "19 checks",
-       "yellow"
-      ],
-      [
-       "Create and share",
-       "31 checks",
-       "orange"
-      ],
-      [
-       "Data access",
-       "24 checks",
-       "pink"
-      ]
-     ],
-     "done": "Keep building"
+     "alt": "Example: a test run in the terminal. The paths that matter are walked through by a browser, and all pass",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "Terminal",
+       "mark": "ui/terminal",
+       "lines": [
+        "$ npx playwright test",
+        "",
+        "✓ sign up with a new account",
+        "✓ pay and get the paid plan",
+        "✓ a removed user is logged out",
+        "✓ nobody sees another team’s files",
+        "",
+        "‹s|96 passed› ‹d|(48s)›"
+       ],
+       "meta": "Example"
+      }
+     ]
     }
    },
    {
@@ -1201,79 +1059,23 @@
      "Rules for your AI tool"
     ],
     "example": {
-     "kind": "tree",
-     "app": "folder-open",
-     "title": "your-product",
-     "tool": [
-      "Clean",
-      "blue"
-     ],
-     "alt": "The folder of a product after the cleanup: screens, parts, server, data, tests and two guides. The guide is open and shows how to start, test, release and undo",
-     "files": [
-      [
-       "folder",
-       "screens",
-       0
-      ],
-      [
-       "folder",
-       "parts",
-       0
-      ],
-      [
-       "folder-open",
-       "server",
-       0
-      ],
-      [
-       "folder",
-       "rules",
-       1
-      ],
-      [
-       "folder",
-       "tests",
-       0
-      ],
-      [
-       "file",
-       "GUIDE.md",
-       0
-      ],
-      [
-       "sparkle",
-       "AGENTS.md",
-       0
-      ]
-     ],
-     "on": 5,
-     "doc": [
-      "Start here",
-      "For people and for AI tools."
-     ],
-     "rows": [
-      [
-       "Run it",
-       "5 minutes",
-       "blue"
-      ],
-      [
-       "Test it",
-       "1 command",
-       "orange"
-      ],
-      [
-       "Release",
-       "Approve it",
-       "yellow"
-      ],
-      [
-       "Undo",
-       "1 click",
-       "pink"
-      ]
-     ],
-     "done": "Ready for your first hire"
+     "alt": "A file with rules for AI tools that stays with the code, so the next prompt follows them",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "AGENTS.md",
+       "mark": "claude",
+       "lines": [
+        "‹k|# Before you change anything›",
+        "",
+        "- Use the parts in ‹s|components/ui›",
+        "- Prices are read on the server",
+        "- Every table needs an access rule",
+        "- Run ‹s|npm test› before you finish"
+       ]
+      }
+     ]
     }
    }
   ],

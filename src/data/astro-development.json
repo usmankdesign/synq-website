@@ -70,38 +70,23 @@
     "name": "Light from the start",
     "text": "Astro sends finished pages. Script is added only to the part that needs it, such as a calculator or a menu.",
     "picture": {
-     "kind": "bars",
-     "title": "Homepage",
-     "tag": [
-      "0.6 s",
-      "blue"
-     ],
-     "alt": "Example: what a homepage loads. Words, pictures and styles load, and the bar for script is empty",
-     "rows": [
-      [
-       "Words",
-       "14 KB",
-       "22%",
-       "orange"
-      ],
-      [
-       "Styles",
-       "18 KB",
-       "30%",
-       "blue"
-      ],
-      [
-       "Pictures",
-       "96 KB",
-       "84%",
-       "yellow"
-      ],
-      [
-       "Script",
-       "0 KB",
-       "0%",
-       ""
-      ]
+     "alt": "0 KB of script is sent with an Astro page unless you add some",
+     "parts": [
+      {
+       "t": "stat",
+       "value": "0 KB",
+       "label": "of script on a page, until a part needs it"
+      },
+      {
+       "t": "code",
+       "title": "build",
+       "mark": "astro",
+       "lines": [
+        "$ astro build",
+        "‹d|…›",
+        "‹s|Complete!›"
+       ]
+      }
      ]
     }
    },
@@ -109,27 +94,31 @@
     "name": "Edited by marketing",
     "text": "Your team writes in a CMS with clear fields. Nobody has to open the code to publish a story or fix a word.",
     "picture": {
-     "kind": "fields",
-     "title": "Customer story",
-     "tag": [
-      "Draft",
-      "orange"
-     ],
-     "alt": "Example: a story in a CMS with a title and a summary, and a button to publish it",
-     "rows": [
-      [
-       "Title",
-       "A faster first week"
-      ],
-      [
-       "Summary",
-       "How one team saves a day"
-      ]
-     ],
-     "foot": [
-      "eye",
-      "Preview",
-      "Publish"
+     "alt": "A story in a CMS with its picture and a summary, ready to publish",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Customer story",
+       "rows": [
+        [
+         "img/scene-story-3.webp",
+         "Hire in five countries",
+         "How one team ships laptops in a week",
+         "Draft"
+        ],
+        [
+         "check",
+         "Title, picture and summary filled in"
+        ],
+        [
+         "check",
+         "Ready to publish"
+        ]
+       ],
+       "mark": "sanity",
+       "meta": "Saved"
+      }
      ]
     }
    },
@@ -137,38 +126,21 @@
     "name": "Every address can stay",
     "text": "Your pages keep the addresses they have today. Where one has to change, the old address leads to the new one.",
     "picture": {
-     "kind": "rows",
-     "title": "Addresses",
-     "tag": [
-      "Checked",
-      "blue"
-     ],
-     "alt": "Example: four old addresses. Three stay the same and one leads to a new address",
-     "rows": [
-      [
-       "link",
-       "/pricing",
-       "Same",
-       ""
-      ],
-      [
-       "link",
-       "/blog/launch",
-       "Same",
-       ""
-      ],
-      [
-       "link",
-       "/customers",
-       "Same",
-       ""
-      ],
-      [
-       "retry",
-       "/about-us",
-       "To /about",
-       "yellow"
-      ]
+     "alt": "A redirect file: the old address /about-us leads to /about, and /blog/news leads to /news. Everything else stays",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "code",
+       "title": "_redirects",
+       "mark": "ui/file",
+       "lines": [
+        "‹d|# Old address   New address›",
+        "/about-us       ‹s|/about›      ‹k|301›",
+        "/blog/news      ‹s|/news›       ‹k|301›",
+        "",
+        "‹d|# All other addresses stay›"
+       ]
+      }
      ]
     }
    }
@@ -179,148 +151,58 @@
   "title": "When Astro is right,",
   "titleGrey": "and when it is not.",
   "lede": "Astro wins on speed and ownership. A visual builder wins when marketing wants to draw its own pages.",
-  "label": "Astro, Framer and Webflow, compared",
-  "corner": "What matters",
-  "own": "This page",
-  "heads": [
-   {
-    "name": "Astro",
-    "marks": [
-     "astro"
-    ]
-   },
-   {
-    "name": "Framer",
-    "marks": [
-     "framer"
-    ]
-   },
-   {
-    "name": "Webflow",
-    "marks": [
-     "webflow"
-    ]
-   }
-  ],
-  "rows": [
-   {
-    "name": "Best for",
-    "cells": [
-     {
-      "text": "Marketing sites, blogs and docs"
-     },
-     {
-      "text": "Design-led marketing sites"
-     },
-     {
-      "text": "Marketing sites with a lot of content"
-     }
-    ]
-   },
-   {
-    "name": "Who edits pages",
-    "cells": [
-     {
-      "text": "Words in a CMS, layouts in code"
-     },
-     {
-      "text": "Marketing, right on the page"
-     },
-     {
-      "text": "Writers in a simple editor, builders in the Designer"
-     }
-    ]
-   },
-   {
-    "name": "Time to launch",
-    "cells": [
-     {
-      "text": "Two weeks for a page, four to six for a site"
-     },
-     {
-      "text": "The quickest of the three"
-     },
-     {
-      "text": "A little longer, for the content setup"
-     }
-    ]
-   },
-   {
-    "name": "CMS",
-    "cells": [
-     {
-      "text": "The CMS you choose, in the shape you need"
-     },
-     {
-      "text": "Simple collections, up to 2,500 items on Pro"
-     },
-     {
-      "text": "Linked collections, made to grow"
-     }
-    ]
-   },
-   {
-    "name": "Motion",
-    "cells": [
-     {
-      "text": "Anything, loaded only where needed"
-     },
-     {
-      "text": "Its strongest side, no code needed"
-     },
-     {
-      "text": "Strong, takes longer to set up"
-     }
-    ]
-   },
-   {
-    "name": "Hosting",
-    "cells": [
-     {
-      "text": "Almost any host, in your account"
-     },
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Included in the plan"
-     }
-    ]
-   },
-   {
-    "name": "Logins and data",
-    "cells": [
-     {
-      "text": "A few live parts, not a whole app"
-     },
-     {
-      "text": "Not made for it"
-     },
-     {
-      "text": "Basic, through other tools"
-     }
-    ]
-   },
-   {
-    "name": "Look elsewhere if",
-    "cells": [
-     {
-      "text": "People log in on every page"
-     },
-     {
-      "text": "You publish hundreds of pages"
-     },
-     {
-      "text": "Speed of editing matters most"
-     }
-    ]
-   }
-  ],
-  "note": {
-   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+  "link": {
    "href": "intro.html",
-   "label": "Ask us"
-  }
+   "label": "Still unsure? Ask us"
+  },
+  "own": "astro",
+  "items": [
+   {
+    "id": "astro",
+    "name": "Astro",
+    "when": "Speed and search matter more than a canvas.",
+    "points": [
+     "The lightest pages of the three",
+     "Words in a CMS, code in your account",
+     "Runs on almost any host"
+    ],
+    "not": "marketing wants to draw its own layouts.",
+    "link": {
+     "href": "#pricing",
+     "label": "See prices"
+    }
+   },
+   {
+    "id": "framer",
+    "name": "Framer",
+    "when": "Design leads, and you want to launch soon.",
+    "points": [
+     "Marketing edits right on the page",
+     "The best of the three for motion",
+     "Hosting is part of the plan"
+    ],
+    "not": "you plan to publish hundreds of pages.",
+    "link": {
+     "href": "services/framer-development.html",
+     "label": "Framer development"
+    }
+   },
+   {
+    "id": "webflow",
+    "name": "Webflow",
+    "when": "You have a lot of content that belongs together.",
+    "points": [
+     "Collections that link to each other",
+     "Writers can’t break the design",
+     "Hosting is part of the plan"
+    ],
+    "not": "people need to log in to a product.",
+    "link": {
+     "href": "services/webflow-development.html",
+     "label": "Webflow development"
+    }
+   }
+  ]
  },
  "schedule": {
   "eyebrow": "Our process",
@@ -861,62 +743,31 @@
      "Measured on a phone"
     ],
     "example": {
-     "kind": "weight",
-     "app": "gauge",
-     "title": "Page weight",
-     "tool": [
-      "Home",
-      "blue"
-     ],
-     "alt": "Two bars compare the scripts of a page before and after a rebuild, 640 KB and 18 KB. A table below lists four parts of the page with their size before and after",
-     "totals": [
-      [
-       "Before",
-       "640 KB",
-       "100%"
-      ],
-      [
-       "After",
-       "18 KB",
-       "6%"
-      ]
-     ],
-     "cols": [
-      "Part",
-      "Before",
-      "After"
-     ],
-     "rows": [
-      [
-       "Menu",
-       "84 KB",
-       "2 KB",
-       "layout",
-       "yellow"
-      ],
-      [
-       "Slider",
-       "210 KB",
-       "9 KB",
-       "sliders",
-       "blue"
-      ],
-      [
-       "Form",
-       "146 KB",
-       "7 KB",
-       "edit",
-       "orange"
-      ],
-      [
-       "Text and pictures",
-       "200 KB",
-       "0 KB",
-       "image",
-       "pink"
-      ]
-     ],
-     "done": "Ready on the first tap"
+     "alt": "A file of limits for a website: 26 KB of styles, 10 KB of script, 60 KB of fonts. A page that is heavier does not go live",
+     "parts": [
+      {
+       "t": "code",
+       "title": "budget.json",
+       "mark": "astro",
+       "lines": [
+        "{",
+        "  ‹k|\"styles\"›: ‹s|\"26 KB\"›,",
+        "  ‹k|\"script\"›: ‹s|\"10 KB\"›,",
+        "  ‹k|\"fonts\"›:  ‹s|\"60 KB\"›",
+        "}"
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "check",
+         "Every page is inside its limits",
+         "Checked with every change"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -930,42 +781,47 @@
      "Loads only when it is seen"
     ],
     "example": {
-     "kind": "islands",
-     "app": "puzzle",
-     "title": "Pricing page",
-     "tool": [
-      "1 live part",
-      "yellow"
-     ],
-     "alt": "A pricing page as a map. The menu, the plans and the questions are plain pages without scripts, and only the price calculator is live, with a slider for the team size",
-     "zones": [
-      [
-       "Plain",
-       "Menu",
-       "Links and logo"
-      ],
-      [
-       "Live",
-       "Price calculator",
-       "Loads when it is seen"
-      ],
-      [
-       "Plain",
-       "Plans",
-       "Three cards"
-      ],
-      [
-       "Plain",
-       "Questions",
-       "Open and close"
-      ]
-     ],
-     "live": "Live",
-     "slider": [
-      "40 people",
-      "$320 a month"
-     ],
-     "done": "One live part, not a whole app"
+     "alt": "An Astro page in code. Plans and questions are finished HTML, and only the calculator is loaded as a live part",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "code",
+       "title": "pricing.astro",
+       "mark": "astro",
+       "lines": [
+        "<‹k|Layout› title=‹s|\"Pricing\"›>",
+        "  <‹k|Plans› />",
+        "  <‹k|Questions› />",
+        "",
+        [
+         "+",
+         "  ‹d|<!-- the only live part -->›"
+        ],
+        [
+         "+",
+         "  <‹k|Calculator› client:visible />"
+        ],
+        "</‹k|Layout›>"
+       ]
+      },
+      {
+       "t": "logos",
+       "items": [
+        [
+         "react",
+         "React"
+        ],
+        [
+         "vue",
+         "Vue"
+        ],
+        [
+         "svelte",
+         "Svelte"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -980,40 +836,36 @@
      "Structured data in every template"
     ],
     "example": {
-     "kind": "read",
-     "app": "sparkle",
-     "title": "What a crawler reads",
-     "tool": [
-      "No script",
-      "blue"
-     ],
-     "alt": "The first lines of a page as a crawler reads them: a title, a heading, a short answer and a table. Below it, an AI answer that quotes the page and names it as the source",
-     "lines": [
-      [
-       "h1",
-       "Payroll for small teams"
-      ],
-      [
-       "p",
-       "It takes one hour a month."
-      ],
-      [
-       "h2",
-       "What does it cost?"
-      ],
-      [
-       "p",
-       "$8 for each person."
-      ],
-      [
-       "table",
-       "Plans and limits"
-      ]
-     ],
-     "ask": "What does payroll cost for a small team?",
-     "answer": "About $8 for each person a month, with no setup fee.",
-     "source": "yourcompany.com/pricing",
-     "done": "Ready to be quoted"
+     "alt": "A question to an AI assistant, answered with a sentence from the page and a link to it",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "ui/user",
+         "You",
+         "Does the plan include support?"
+        ],
+        [
+         "ui/sparkle",
+         "Assistant",
+         "Yes. Every plan includes support by email and chat, with an answer within one working day.",
+         "AI answer"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/globe",
+         "yourcompany.com/pricing",
+         "Source, read without running any script"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -1027,48 +879,28 @@
      "Clear messages when something is missing"
     ],
     "example": {
-     "kind": "code",
-     "app": "code",
-     "title": "stories.ts",
-     "tabs": [
-      "Rules",
-      "Story"
-     ],
-     "alt": "A few lines of code with the rules for a customer story: a title of up to 60 characters, a cover picture, a date and a result. A note says that one story has no cover and was stopped",
-     "from": 4,
-     "lines": [
-      [
-       "",
-       "const story = z.object({"
-      ],
-      [
-       "+",
-       "  title: z.string().max(60),"
-      ],
-      [
-       "+",
-       "  cover: image(),"
-      ],
-      [
-       "+",
-       "  date: z.coerce.date(),"
-      ],
-      [
-       "+",
-       "  result: z.string(),"
-      ],
-      [
-       "",
-       "})"
-      ]
-     ],
-     "note": [
-      "warning",
-      "Cover picture is missing",
-      "Story 14 was stopped before launch",
-      "orange"
-     ],
-     "done": "Checked on every build"
+     "alt": "A build that stops because a customer story has no title. The message names the file and the missing field",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "Terminal",
+       "mark": "ui/terminal",
+       "lines": [
+        "$ astro build",
+        "",
+        [
+         "!",
+         "[InvalidContentEntryDataError]"
+        ],
+        "customers → ‹s|acme.md› is not valid",
+        "",
+        "‹k|title›: Required",
+        "",
+        "‹d|Nothing was published.›"
+       ]
+      }
+     ]
     }
    },
    {
@@ -1083,44 +915,28 @@
      "Back to the old version in a minute"
     ],
     "example": {
-     "kind": "pull",
-     "app": "pull",
-     "title": "New pricing page",
-     "tool": [
-      "Ready",
-      "blue"
-     ],
-     "alt": "A change request for a new pricing page, with a picture of the page, a preview button, three passed checks and buttons to approve or comment",
-     "face": "img/team-arslan.webp",
-     "lead": [
-      "New pricing page",
-      "4 files changed, 10 minutes ago"
-     ],
-     "picture": "img/workwize-pricing.webp",
-     "preview": [
-      "Private preview",
-      "Only for your team",
-      "Open"
-     ],
-     "rows": [
-      [
-       "Speed",
-       "97 of 100"
-      ],
-      [
-       "Accessibility",
-       "No problems"
-      ],
-      [
-       "Links",
-       "214 checked"
-      ]
-     ],
-     "buttons": [
-      "Approve",
-      "Comment"
-     ],
-     "done": "Live after your yes"
+     "alt": "A message on GitHub: the preview of a change is ready to open, and a colleague approves it",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "cloudflare",
+         "Cloudflare Pages",
+         "Your preview is ready. Only people with the link can open it.",
+         "Bot"
+        ],
+        [
+         "M",
+         "Marketing",
+         "Looks right on my phone too. Approved."
+        ]
+       ],
+       "title": "New pricing page",
+       "mark": "github"
+      }
+     ]
     }
    },
    {
@@ -1135,79 +951,38 @@
      "A guide for the next developer"
     ],
     "example": {
-     "kind": "tree",
-     "app": "folder-open",
-     "title": "your-website",
-     "tool": [
-      "Your account",
-      "yellow"
-     ],
-     "alt": "The folder of a website: pages, components, content with stories and posts, styles and a guide. The guide is open and says how to start, edit and publish the site",
-     "files": [
-      [
-       "folder-open",
-       "src",
-       0
-      ],
-      [
-       "folder",
-       "pages",
-       1
-      ],
-      [
-       "folder",
-       "components",
-       1
-      ],
-      [
-       "folder-open",
-       "content",
-       1
-      ],
-      [
-       "folder",
-       "stories",
-       2
-      ],
-      [
-       "folder",
-       "posts",
-       2
-      ],
-      [
-       "file",
-       "GUIDE.md",
-       0
-      ]
-     ],
-     "on": 6,
-     "doc": [
-      "How this site works",
-      "Written for the next person."
-     ],
-     "rows": [
-      [
-       "Start it",
-       "1 command",
-       "blue"
-      ],
-      [
-       "Edit a story",
-       "In the CMS",
-       "orange"
-      ],
-      [
-       "Publish",
-       "Approve it",
-       "yellow"
-      ],
-      [
-       "Undo",
-       "1 click",
-       "pink"
-      ]
-     ],
-     "done": "No lock-in"
+     "alt": "A website as a folder of files in your own repository, ready for Cloudflare, Vercel or Netlify",
+     "parts": [
+      {
+       "t": "code",
+       "title": "your-company/website",
+       "mark": "github",
+       "lines": [
+        "‹d|src/›",
+        "  pages/       ‹d|one file per page›",
+        "  content/     ‹d|words, as plain text›",
+        "  components/",
+        "README.md      ‹d|how it all works›"
+       ]
+      },
+      {
+       "t": "logos",
+       "items": [
+        [
+         "cloudflare",
+         "Cloudflare"
+        ],
+        [
+         "vercel",
+         "Vercel"
+        ],
+        [
+         "netlify",
+         "Netlify"
+        ]
+       ]
+      }
+     ]
     }
    }
   ],
@@ -1280,118 +1055,128 @@
  },
  "picks": {
   "eyebrow": "How we choose",
-  "title": "Which tool",
-  "titleGrey": "for which job.",
-  "lede": "We build with all of these. The job decides, and sometimes the answer is two of them together.",
-  "label": "What we suggest for which kind of project",
-  "corner": "What you're building",
-  "heads": [
+  "title": "Three questions,",
+  "titleGrey": "one honest answer.",
+  "lede": "We build with all of these tools, so we have no reason to push one. Answer for your project and see what we would take.",
+  "label": "We would take",
+  "cta": {
+   "href": "intro.html",
+   "label": "Talk it through"
+  },
+  "questions": [
    {
-    "name": "Our pick"
+    "id": "people",
+    "name": "Do people log in?",
+    "answers": [
+     {
+      "id": "public",
+      "icon": "globe",
+      "text": "No, it is a public website",
+      "on": true
+     },
+     {
+      "id": "login",
+      "icon": "key",
+      "text": "Yes, to a product or portal"
+     }
+    ]
    },
    {
-    "name": "Why"
+    "id": "layout",
+    "name": "Who changes the layouts?",
+    "answers": [
+     {
+      "id": "code",
+      "icon": "code",
+      "text": "Developers",
+      "on": true
+     },
+     {
+      "id": "canvas",
+      "icon": "palette",
+      "text": "Marketing, without code"
+     }
+    ]
+   },
+   {
+    "id": "content",
+    "name": "How often do the pages change?",
+    "answers": [
+     {
+      "id": "calm",
+      "icon": "calendar",
+      "text": "Now and then",
+      "on": true
+     },
+     {
+      "id": "live",
+      "icon": "retry",
+      "text": "All day, like prices or stock"
+     }
+    ]
    }
   ],
-  "rows": [
+  "picks": [
    {
-    "name": "Website, blog or docs",
-    "on": true,
-    "cells": [
-     {
-      "text": "Astro",
-      "marks": [
-       "astro"
-      ]
-     },
-     {
-      "text": "Finished pages with almost no script. Quick for people, easy to read for search and AI."
-     }
+    "id": "pages",
+    "marks": [
+     "astro"
+    ],
+    "name": "Astro",
+    "text": "Finished pages with almost no script. Quick for people and easy to read for search and AI.",
+    "points": [
+     "Words in the CMS you like",
+     "Live parts only where you need them"
     ]
    },
    {
-    "name": "Dashboard, portal or app",
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "Every screen depends on who is logged in, so pages are made on the server for each person."
-     }
+    "id": "app",
+    "marks": [
+     "nextjs"
+    ],
+    "name": "Next.js",
+    "text": "Each screen depends on who is logged in, so pages are made on the server for that person.",
+    "points": [
+     "Website and product share one base",
+     "One sign-in, one repository"
     ]
    },
    {
-    "name": "Website and product in one",
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "One set of components, one sign-in and one repository for both."
-     }
+    "id": "live",
+    "marks": [
+     "nextjs"
+    ],
+    "name": "Next.js",
+    "text": "When a price or a stock number changes, only that page is made again. The rest stays as it is.",
+    "points": [
+     "Fresh pages without a new build",
+     "Still finished HTML for search"
     ]
    },
    {
-    "name": "Prices or stock that change all day",
-    "cells": [
-     {
-      "text": "Next.js",
-      "marks": [
-       "nextjs"
-      ]
-     },
-     {
-      "text": "One page can be renewed by itself, without building the whole site again."
-     }
+    "id": "builder",
+    "marks": [
+     "framer",
+     "webflow"
+    ],
+    "name": "Framer or Webflow",
+    "text": "A canvas beats code when layouts change every week. Framer for design, Webflow for a lot of content.",
+    "points": [
+     "New pages without a developer",
+     "Hosting is part of the plan"
     ]
    },
    {
-    "name": "Words for a site, an app and docs",
-    "cells": [
-     {
-      "text": "Sanity, with either one",
-      "marks": [
-       "sanity"
-      ]
-     },
-     {
-      "text": "Text is written once and shown in all three places."
-     }
-    ]
-   },
-   {
-    "name": "A team that loves WordPress",
-    "cells": [
-     {
-      "text": "WordPress as the CMS",
-      "marks": [
-       "wordpress"
-      ]
-     },
-     {
-      "text": "Writers keep the editor they know. Visitors get the fast pages."
-     }
-    ]
-   },
-   {
-    "name": "Marketing wants to design pages alone",
-    "cells": [
-     {
-      "text": "Framer or Webflow",
-      "marks": [
-       "framer",
-       "webflow"
-      ]
-     },
-     {
-      "text": "A canvas beats code when layouts change every week."
-     }
+    "id": "both",
+    "marks": [
+     "nextjs",
+     "framer"
+    ],
+    "name": "Next.js and Framer",
+    "text": "The product lives in code and the website on a canvas. Each team works in the tool that suits it.",
+    "points": [
+     "Marketing never waits for a release",
+     "Both share one look"
     ]
    }
   ]

@@ -1,10 +1,10 @@
 # Audit report
-An example of the report a code audit ends with. On top the verdict as one bar: parts to keep, repair and rebuild. Below, findings to choose from, each in words for founders or for developers. Used for "What the audit hands you".
+What a code audit hands over, as one large picture: five sheets of an example report. Used for "What the audit hands you".
 
-**Markup** `<AuditReport title example legend readers calls labels findings />`, from `report.sheet` in the page's data. Up to five findings; a sixth needs its selector in the stylesheet.
+**Markup** `<AuditReport example verdict findings access plan price words />`, from `report.sheet` in the page's data. The verdict has one bar for every part that was read, so its counts add up to that number. `call` is `keep`, `repair` or `rebuild`.
 
-**Behaviour** radio buttons and CSS `:has()`, no script. All findings are in the page for readers, search and AI, and lie on one another, so the report keeps its height.
+**Look** white sheets on Dark Gold. Light blue for keep, yellow for repair, black for rebuild, orange for data that is open; always with the word.
 
-**Look** white for keep, yellow for repair, black for rebuild, always with the word.
+**Layout** two rows on twelve columns; two sheets beside each other up to 1080px, one up to 760px.
 
-**Accessibility** two named groups of radio buttons; arrow keys change the finding. The tag says "Example", because the app in it is made up.
+**Accessibility** real headings, lists and a table with row and column headers; the bars are hidden from screen readers, their counts are read. One sheet says "Example", because the app is made up.

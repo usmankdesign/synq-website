@@ -4,11 +4,11 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.58.0 · 2027-01-01
 - Five new service pages (Usman): `/services/framer-development`, `/services/webflow-development`, `/services/astro-development`, `/services/nextjs-development` and `/services/ai-mvp-cleanup`, on `<ServicePage>`, each with its own plan, steps, six results, comparison, prices and questions. The menu, footer, services page, glossary and related services link to them; the announcement bar opens the cleanup page.
-- On all five: "Framer, Webflow or code?" (`<FactTable>`). On Astro and Next.js: why this platform (`<WhyCards>`), how we choose (`<FactTable>`) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as a self check (`<SelfCheck>`) and a sample audit report (`<AuditReport>`), without recent work.
-- "Learn more" (`<LearnMore>`) right before the questions on all 11 service pages.
+- On Framer, Webflow, Astro and Next.js: "Framer, Webflow or code?" as three cards (`<PlatformCards>`). On Astro and Next.js: why this platform (`<SceneCards>`), "How we choose" as three questions and one answer (`<StackChooser>`, no script) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as six illustrated signs (`<SceneCards>`) and a sample audit report in five sheets (`<AuditReport>`), without recent work.
+- "Learn more" (`<LearnMore>`) on white right before the questions on all 11 service pages.
 - "New" in the services menu moves from Website migrations to AI MVP cleanup; "Custom development" is called "Next.js development".
 - A link such as `/migrations#from-framer` opens that platform in the route planner. `<AstroFlame>` holds the gradient of the Astro logo. New Lovable mark.
-- `SiteVisual` and `CodeVisual`: 23 kinds of product pictures for these pages. 22 new Phosphor icons in `src/icons/ui/`.
+- `<Scene>`: the pictures of these pages, real code, messages, lists, logos and a real website on one flat brand color. 22 new Phosphor icons in `src/icons/ui/`.
 - The cards section of a service page can carry a text link (`cards.link`).
 
 ## 9.57.3 · 2027-01-01

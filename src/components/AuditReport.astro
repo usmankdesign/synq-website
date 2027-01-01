@@ -1,23 +1,31 @@
 ---
-// AuditReport: an example of the report a code audit ends with. The verdict on top, the findings on the left, the chosen one on the right, in words for the founder or for the developer.
-// Radio buttons and CSS :has(), no script: every finding is in the page. See design-system/components/audit-report.md.
+// AuditReport: what a code audit hands over, as one large picture: five sheets of an example report on Dark Gold.
+// The verdict, the findings with their place in the code, who can read which data, the plan for the repair and its price. Real text, not an image. See design-system/components/audit-report.md.
+import CheckMark from './CheckMark.astro';
 import '../../css/components/audit-report.css';
 type Call = 'keep' | 'repair' | 'rebuild';
-interface Props { title: string; example: string; legend: string; readers: { legend: string; names: [string, string] }; calls: { id: Call; name: string; short: string; count: number; text: string }[]; labels: { found: string; risk: string; fix: string }; findings: { name: string; area: string; call: Call; founder: string; developer: string; risk: string; fix: string; facts: string[][] }[] }
-const { title, example, legend, readers, calls, labels, findings } = Astro.props;
-const name = (c: Call) => calls.find(x => x.id === c)!.short;
+interface Props {
+  example: string;
+  verdict: { title: string; meta: string; value: string; calls: { id: Call; name: string; count: number }[] };
+  findings: { title: string; meta: string; rows: { name: string; where: string; call: Call; time: string }[] };
+  access: { title: string; meta: string; cols: string[]; rows: { name: string; marks: ('yes' | 'no' | 'open')[] }[]; note: string };
+  plan: { title: string; meta: string; weeks: string[]; rows: { name: string; start: number; end: number; call: Call }[] };
+  price: { title: string; rows: [string, string][]; total: [string, string] };
+  words: Record<Call | 'yes' | 'no' | 'open', string>;
+}
+const { example, verdict, findings, access, plan, price, words } = Astro.props;
 ---
 <div class="audit-report">
-<div class="audit-bar"><p>{title}<span class="tag tag--sm">{example}</span></p><fieldset><legend class="sr-only">{readers.legend}</legend>{readers.names.map((n, i) => <label><input type="radio" name="audit-reader" value={i ? 'developer' : 'founder'} checked={!i}>{n}</label>)}</fieldset></div>
-<ul class="audit-calls">{calls.map(c => <li class={`is-${c.id}`} style={`flex-grow:${c.count}`}><i></i><p><strong>{c.count}</strong> {c.name}</p><p>{c.text}</p></li>)}</ul>
-<div class="audit-body">
-<fieldset class="audit-list"><legend class="sr-only">{legend}</legend>{findings.map((f, i) => <label><input type="radio" name="audit-finding" checked={!i}><span><strong>{f.name}</strong><span>{f.area}</span></span><span class={`audit-call is-${f.call}`}>{name(f.call)}</span></label>)}</fieldset>
-<div class="audit-findings">{findings.map(f => <div class="audit-finding" role="group" aria-label={f.name}>
-<h3>{f.name}</h3>
-<div><p>{labels.found}</p><p class="is-founder">{f.founder}</p><p class="is-developer">{f.developer}</p></div>
-<div><p>{labels.risk}</p><p>{f.risk}</p></div>
-<div><p>{labels.fix}</p><p>{f.fix}</p></div>
-<dl>{f.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-</div>)}</div>
-</div>
+<div class="audit-sheet audit-verdict"><h3>{verdict.title}<span>{verdict.meta}</span></h3><p class="audit-value">{verdict.value}</p>
+<p class="audit-ticks" aria-hidden="true">{verdict.calls.flatMap(c => Array.from({ length: c.count }, () => <i class={`is-${c.id}`}></i>))}</p>
+<dl>{verdict.calls.map(c => <div><dt><i class={`is-${c.id}`} aria-hidden="true"></i>{c.name}</dt><dd>{c.count}</dd></div>)}</dl></div>
+<div class="audit-sheet audit-findings"><h3>{findings.title}<span>{findings.meta}</span></h3>
+<ul>{findings.rows.map(f => <li><p><strong>{f.name}</strong><code>{f.where}</code></p><small>{f.time}</small><b class={`is-${f.call}`}>{words[f.call]}</b></li>)}</ul></div>
+<div class="audit-sheet audit-access"><h3>{access.title}<span>{access.meta}</span></h3>
+<table><thead><tr><td></td>{access.cols.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{access.rows.map(r => <tr><th scope="row">{r.name}</th>{r.marks.map(m => <td class:list={[m === 'open' && 'is-open']}>{m === 'yes' ? <><CheckMark /><span class="sr-only">{words.yes}</span></> : m === 'no' ? <><i class="audit-none" aria-hidden="true"></i><span class="sr-only">{words.no}</span></> : <b>{words.open}</b>}</td>)}</tr>)}</tbody></table></div>
+<div class="audit-sheet audit-plan"><h3>{plan.title}<span>{plan.meta}</span></h3>
+<p class="audit-weeks" aria-hidden="true">{plan.weeks.map(w => <span>{w}</span>)}</p>
+<ol>{plan.rows.map(r => <li><i style={`flex:0 1 ${r.start * 25}%`}></i><span class={`is-${r.call}`} style={`min-width:${(r.end - r.start) * 25}%`}>{r.name}</span></li>)}</ol></div>
+<div class="audit-sheet audit-price"><h3>{price.title}<span>{example}</span></h3>
+<dl>{price.rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div class="is-total"><dt>{price.total[0]}</dt><dd>{price.total[1]}</dd></div></dl></div>
 </div>

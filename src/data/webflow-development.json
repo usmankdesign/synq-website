@@ -61,149 +61,58 @@
   "title": "When Webflow is right,",
   "titleGrey": "and when it is not.",
   "lede": "Webflow is strongest when a site has a lot of content that belongs together. This is how the three compare.",
-  "label": "Webflow, Framer and Astro or Next.js, compared",
-  "corner": "What matters",
-  "own": "This page",
-  "heads": [
-   {
-    "name": "Webflow",
-    "marks": [
-     "webflow"
-    ]
-   },
-   {
-    "name": "Framer",
-    "marks": [
-     "framer"
-    ]
-   },
-   {
-    "name": "Astro or Next.js",
-    "marks": [
-     "astro",
-     "nextjs"
-    ]
-   }
-  ],
-  "rows": [
-   {
-    "name": "Best for",
-    "cells": [
-     {
-      "text": "Marketing sites with a lot of content"
-     },
-     {
-      "text": "Design-led marketing sites"
-     },
-     {
-      "text": "Speed, special needs, full control"
-     }
-    ]
-   },
-   {
-    "name": "Who edits pages",
-    "cells": [
-     {
-      "text": "Writers in a simple editor, builders in the Designer"
-     },
-     {
-      "text": "Marketing, right on the page"
-     },
-     {
-      "text": "Words in a CMS, layouts in code"
-     }
-    ]
-   },
-   {
-    "name": "Time to launch",
-    "cells": [
-     {
-      "text": "A little longer, for the content setup"
-     },
-     {
-      "text": "The quickest of the three"
-     },
-     {
-      "text": "Longer, when much has to be moved"
-     }
-    ]
-   },
-   {
-    "name": "CMS",
-    "cells": [
-     {
-      "text": "Linked collections, made to grow"
-     },
-     {
-      "text": "Simple collections, up to 2,500 items on Pro"
-     },
-     {
-      "text": "The CMS you choose, in the shape you need"
-     }
-    ]
-   },
-   {
-    "name": "Motion",
-    "cells": [
-     {
-      "text": "Strong, takes longer to set up"
-     },
-     {
-      "text": "Its strongest side, no code needed"
-     },
-     {
-      "text": "Anything, written by a developer"
-     }
-    ]
-   },
-   {
-    "name": "Hosting",
-    "cells": [
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Your own account"
-     }
-    ]
-   },
-   {
-    "name": "Logins and data",
-    "cells": [
-     {
-      "text": "Basic, through other tools"
-     },
-     {
-      "text": "Not made for it"
-     },
-     {
-      "text": "Yes, Next.js is made for it"
-     }
-    ]
-   },
-   {
-    "name": "Look elsewhere if",
-    "cells": [
-     {
-      "text": "Speed of editing matters most"
-     },
-     {
-      "text": "You publish hundreds of pages"
-     },
-     {
-      "text": "Nobody on your team works with code"
-     }
-    ]
-   }
-  ],
-  "note": {
-   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+  "link": {
    "href": "intro.html",
-   "label": "Ask us"
-  }
+   "label": "Still unsure? Ask us"
+  },
+  "own": "webflow",
+  "items": [
+   {
+    "id": "webflow",
+    "name": "Webflow",
+    "when": "You have a lot of content that belongs together.",
+    "points": [
+     "Collections that link to each other",
+     "Writers can’t break the design",
+     "Hosting is part of the plan"
+    ],
+    "not": "people need to log in to a product.",
+    "link": {
+     "href": "#pricing",
+     "label": "See prices"
+    }
+   },
+   {
+    "id": "framer",
+    "name": "Framer",
+    "when": "Design leads, and you want to launch soon.",
+    "points": [
+     "Marketing edits right on the page",
+     "The best of the three for motion",
+     "Hosting is part of the plan"
+    ],
+    "not": "you plan to publish hundreds of pages.",
+    "link": {
+     "href": "services/framer-development.html",
+     "label": "Framer development"
+    }
+   },
+   {
+    "id": "astro",
+    "name": "Astro",
+    "when": "Speed and search matter more than a canvas.",
+    "points": [
+     "The lightest pages of the three",
+     "Words in a CMS, code in your account",
+     "Runs on almost any host"
+    ],
+    "not": "marketing wants to draw its own layouts.",
+    "link": {
+     "href": "services/astro-development.html",
+     "label": "Astro development"
+    }
+   }
+  ]
  },
  "schedule": {
   "eyebrow": "Our process",
@@ -763,79 +672,25 @@
      "No leftover classes"
     ],
     "example": {
-     "kind": "vars",
-     "app": "palette",
-     "title": "Styles",
-     "tool": [
-      "32 variables"
-     ],
-     "alt": "The style panel of a website tool. A list of color variables on the left, a selected button in the middle with its class name, and its values for size, corner and space",
-     "menu": [
-      [
-       "palette",
-       "Colors",
-       "12"
-      ],
-      [
-       "letters",
-       "Type",
-       "9"
-      ],
-      [
-       "layout",
-       "Space",
-       "8"
-      ],
-      [
-       "code",
-       "Classes",
-       "3"
-      ]
-     ],
-     "colors": [
-      [
-       "Text",
-       "ink"
-      ],
-      [
-       "Brand",
-       "yellow"
-      ],
-      [
-       "Surface",
-       "blue"
-      ],
-      [
-       "Accent",
-       "orange"
-      ]
-     ],
-     "element": [
-      "Button, primary",
-      "Get started"
-     ],
-     "classes": [
-      "button",
-      "is-primary"
-     ],
-     "rows": [
-      [
-       "Background",
-       "Text",
-       "blue"
-      ],
-      [
-       "Corner",
-       "12 px",
-       "orange"
-      ],
-      [
-       "Side space",
-       "20 px",
-       "pink"
-      ]
-     ],
-     "done": "Change it once"
+     "alt": "The variables behind a Webflow site in code: colors, spaces and text sizes with clear names, used by one button class",
+     "parts": [
+      {
+       "t": "code",
+       "title": "variables.css",
+       "mark": "webflow",
+       "lines": [
+        "‹d|/* Change it here, it changes everywhere */›",
+        "--color-brand: ‹s|#3a341c›;",
+        "--color-accent: ‹s|#ffeb69›;",
+        "--space-section: ‹s|6rem›;",
+        "--text-heading: ‹s|3.75rem›;",
+        "",
+        "‹k|.button› {",
+        "  background: ‹k|var›(--color-brand);",
+        "}"
+       ]
+      }
+     ]
     }
    },
    {
@@ -850,54 +705,46 @@
      "Room for hundreds of pages"
     ],
     "example": {
-     "kind": "template",
-     "app": "database",
-     "title": "Integrations",
-     "tool": [
-      "64 pages",
-      "blue"
-     ],
-     "alt": "One template with four fields, name, picture, summary and category, connected to three finished pages that were made from it",
-     "template": [
-      "Integration page",
-      "1 template"
-     ],
-     "fields": [
-      [
-       "letters",
-       "Name"
-      ],
-      [
-       "image",
-       "Picture"
-      ],
-      [
-       "edit",
-       "Summary"
-      ],
-      [
-       "funnel",
-       "Category"
-      ]
-     ],
-     "pages": [
-      [
-       "Calendar",
-       "/calendar",
-       "img/workwize-team-at-work.webp"
-      ],
-      [
-       "Payroll",
-       "/payroll",
-       "img/workwize-new-hire.webp"
-      ],
-      [
-       "Help desk",
-       "/help-desk",
-       "img/workwize-cover.webp"
-      ]
-     ],
-     "done": "All pages from one template"
+     "alt": "Customer stories in a Webflow collection: 48 items share one template",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Customer stories",
+       "rows": [
+        [
+         "img/scene-story-2.webp",
+         "Buy or lease laptops?",
+         "/stories/buy-or-lease",
+         "Live"
+        ],
+        [
+         "img/scene-story-3.webp",
+         "Hire in five countries",
+         "/stories/five-countries",
+         "Live"
+        ],
+        [
+         "img/scene-story-4.webp",
+         "Returns without stress",
+         "/stories/returns",
+         "Live"
+        ]
+       ],
+       "mark": "webflow",
+       "meta": "48 items"
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/layout",
+         "One template",
+         "A change here reaches all 48 pages"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -912,56 +759,39 @@
      "A recorded walkthrough"
     ],
     "example": {
-     "kind": "people",
-     "app": "people",
-     "title": "Team access",
-     "tool": [
-      "4 people"
-     ],
-     "alt": "A table of four team members and what each may do: edit words, build pages and publish. Below it a note that one page waits for review, with a button to review it",
-     "cols": [
-      "Person",
-      "Edit",
-      "Build",
-      "Publish"
-     ],
-     "rows": [
-      [
-       "Writer",
-       "img/team-sibghat.webp",
-       "1",
-       "",
-       ""
-      ],
-      [
-       "Marketer",
-       "img/team-zeeshan.webp",
-       "1",
-       "1",
-       ""
-      ],
-      [
-       "Designer",
-       "img/team-usman.webp",
-       "1",
-       "1",
-       "1"
-      ],
-      [
-       "Lead",
-       "img/team-shah.webp",
-       "1",
-       "1",
-       "1"
-      ]
-     ],
-     "note": [
-      "eye",
-      "One page to review",
-      "Edited 5 minutes ago",
-      "Review"
-     ],
-     "done": "Nobody breaks the homepage"
+     "alt": "Roles in Webflow: a writer edits words, a marketer builds pages from ready parts, and a designer changes the system",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Who can change what",
+       "rows": [
+        [
+         "W",
+         "Writer",
+         "Words and pictures",
+         "Edit",
+         "blue"
+        ],
+        [
+         "M",
+         "Marketer",
+         "New pages from ready parts",
+         "Build",
+         "yellow"
+        ],
+        [
+         "D",
+         "Designer",
+         "Layouts, styles and the CMS",
+         "Design",
+         "pink"
+        ]
+       ],
+       "mark": "webflow",
+       "meta": "Roles"
+      }
+     ]
     }
    },
    {
@@ -976,49 +806,38 @@
      "Tested with real entries"
     ],
     "example": {
-     "kind": "crm",
-     "app": "mail",
-     "title": "Demo request",
-     "tool": [
-      "Connected",
-      "blue"
-     ],
-     "alt": "A short form with a work email and a team size is connected to three steps: a contact in the CRM, a message to the sales team and a welcome email",
-     "form": [
-      "Book a demo",
-      "Send"
-     ],
-     "fields": [
-      [
-       "Work email",
-       "name@company.com"
-      ],
-      [
-       "Team size",
-       "50 to 200"
-      ]
-     ],
-     "nodes": [
-      [
-       "database",
-       "New contact",
-       "In your CRM",
-       "blue"
-      ],
-      [
-       "chat",
-       "Message to sales",
-       "In 5 seconds",
-       "yellow"
-      ],
-      [
-       "mail",
-       "Welcome email",
-       "With a time to talk",
-       "orange"
-      ]
-     ],
-     "done": "No lead gets lost"
+     "alt": "A new lead from a website form reaches HubSpot, Slack and email at the same time",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "slack",
+         "Website",
+         "New demo request from a team of 40. They want to start in March.",
+         "App"
+        ]
+       ]
+      },
+      {
+       "t": "logos",
+       "items": [
+        [
+         "hubspot",
+         "HubSpot"
+        ],
+        [
+         "slack",
+         "Slack"
+        ],
+        [
+         "ui/mail",
+         "Email"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -1032,44 +851,25 @@
      "Redirects for every old address"
     ],
     "example": {
-     "kind": "search",
-     "app": "search",
-     "title": "Search preview",
-     "tool": [
-      "From the CMS",
-      "orange"
-     ],
-     "alt": "A preview of a customer story as a search result with its address, title and description. Below it four checks: title pattern, description, article data and old address, all done",
-     "hit": [
-      "globe",
-      "Your company",
-      "yourcompany.com/stories/faster-payroll",
-      "How a team of 200 cut payroll to one hour",
-      "The problem, the setup and the result, in five minutes of reading."
-     ],
-     "rows": [
-      [
-       "Title pattern",
-       "Name, topic",
-       "blue"
-      ],
-      [
-       "Description",
-       "From the summary",
-       "yellow"
-      ],
-      [
-       "Article data",
-       "Added",
-       "orange"
-      ],
-      [
-       "Old address",
-       "Redirects",
-       "pink"
-      ]
-     ],
-     "done": "Every page is complete"
+     "alt": "Structured data that a Webflow page fills from its CMS fields, so search engines and AI tools know what the page is about",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "code",
+       "title": "Structured data",
+       "mark": "ui/code",
+       "lines": [
+        "{",
+        "  ‹k|\"@type\"›: ‹s|\"Article\"›,",
+        "  ‹k|\"headline\"›: {{ ‹s|Name› }},",
+        "  ‹k|\"description\"›: {{ ‹s|Summary› }},",
+        "  ‹k|\"datePublished\"›: {{ ‹s|Date› }},",
+        "  ‹k|\"author\"›: {{ ‹s|Author› }}",
+        "}"
+       ],
+       "meta": "From the CMS"
+      }
+     ]
     }
    },
    {
@@ -1084,39 +884,41 @@
      "Measured before and after"
     ],
     "example": {
-     "kind": "score",
-     "app": "gauge",
-     "title": "Speed test",
-     "tool": [
-      "Story page",
-      "pink"
-     ],
-     "alt": "A speed test of a story page with a score of 94 and three measures in the good zone: first view, reaction to a tap and layout movement",
-     "score": [
-      "94",
-      "of 100"
-     ],
-     "rows": [
-      [
-       "First view",
-       "1.9 s",
-       "Good is under 2.5 s",
-       "38%"
-      ],
-      [
-       "Reaction to a tap",
-       "110 ms",
-       "Good is under 200 ms",
-       "27%"
-      ],
-      [
-       "Layout movement",
-       "0.02",
-       "Good is under 0.1",
-       "9%"
-      ]
-     ],
-     "done": "Good on every template"
+     "alt": "Example: the weight of a homepage before and after the cleanup, 4.8 MB and then 0.9 MB",
+     "parts": [
+      {
+       "t": "bars",
+       "title": "Homepage weight",
+       "rows": [
+        [
+         "Before",
+         "4.8 MB",
+         "92%",
+         "gray"
+        ],
+        [
+         "After",
+         "0.9 MB",
+         "18%",
+         "yellow"
+        ]
+       ],
+       "meta": "Example"
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "check",
+         "Scripts nobody used are gone"
+        ],
+        [
+         "check",
+         "Photos sized for each screen"
+        ]
+       ]
+      }
+     ]
     }
    }
   ],

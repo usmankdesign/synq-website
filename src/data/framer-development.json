@@ -61,149 +61,58 @@
   "title": "When Framer is right,",
   "titleGrey": "and when it is not.",
   "lede": "Framer is a strong choice for most startup sites, but not for all of them. This is how the three compare.",
-  "label": "Framer, Webflow and Astro or Next.js, compared",
-  "corner": "What matters",
-  "own": "This page",
-  "heads": [
-   {
-    "name": "Framer",
-    "marks": [
-     "framer"
-    ]
-   },
-   {
-    "name": "Webflow",
-    "marks": [
-     "webflow"
-    ]
-   },
-   {
-    "name": "Astro or Next.js",
-    "marks": [
-     "astro",
-     "nextjs"
-    ]
-   }
-  ],
-  "rows": [
-   {
-    "name": "Best for",
-    "cells": [
-     {
-      "text": "Design-led marketing sites"
-     },
-     {
-      "text": "Marketing sites with a lot of content"
-     },
-     {
-      "text": "Speed, special needs, full control"
-     }
-    ]
-   },
-   {
-    "name": "Who edits pages",
-    "cells": [
-     {
-      "text": "Marketing, right on the page"
-     },
-     {
-      "text": "Writers in a simple editor, builders in the Designer"
-     },
-     {
-      "text": "Words in a CMS, layouts in code"
-     }
-    ]
-   },
-   {
-    "name": "Time to launch",
-    "cells": [
-     {
-      "text": "The quickest of the three"
-     },
-     {
-      "text": "A little longer, for the content setup"
-     },
-     {
-      "text": "Longer, when much has to be moved"
-     }
-    ]
-   },
-   {
-    "name": "CMS",
-    "cells": [
-     {
-      "text": "Simple collections, up to 2,500 items on Pro"
-     },
-     {
-      "text": "Linked collections, made to grow"
-     },
-     {
-      "text": "The CMS you choose, in the shape you need"
-     }
-    ]
-   },
-   {
-    "name": "Motion",
-    "cells": [
-     {
-      "text": "Its strongest side, no code needed"
-     },
-     {
-      "text": "Strong, takes longer to set up"
-     },
-     {
-      "text": "Anything, written by a developer"
-     }
-    ]
-   },
-   {
-    "name": "Hosting",
-    "cells": [
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Included in the plan"
-     },
-     {
-      "text": "Your own account"
-     }
-    ]
-   },
-   {
-    "name": "Logins and data",
-    "cells": [
-     {
-      "text": "Not made for it"
-     },
-     {
-      "text": "Basic, through other tools"
-     },
-     {
-      "text": "Yes, Next.js is made for it"
-     }
-    ]
-   },
-   {
-    "name": "Look elsewhere if",
-    "cells": [
-     {
-      "text": "You publish hundreds of pages"
-     },
-     {
-      "text": "Speed of editing matters most"
-     },
-     {
-      "text": "Nobody on your team works with code"
-     }
-    ]
-   }
-  ],
-  "note": {
-   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+  "link": {
    "href": "intro.html",
-   "label": "Ask us"
-  }
+   "label": "Still unsure? Ask us"
+  },
+  "own": "framer",
+  "items": [
+   {
+    "id": "framer",
+    "name": "Framer",
+    "when": "Design leads, and you want to launch soon.",
+    "points": [
+     "Marketing edits right on the page",
+     "The best of the three for motion",
+     "Hosting is part of the plan"
+    ],
+    "not": "you plan to publish hundreds of pages.",
+    "link": {
+     "href": "#pricing",
+     "label": "See prices"
+    }
+   },
+   {
+    "id": "webflow",
+    "name": "Webflow",
+    "when": "You have a lot of content that belongs together.",
+    "points": [
+     "Collections that link to each other",
+     "Writers can’t break the design",
+     "Hosting is part of the plan"
+    ],
+    "not": "people need to log in to a product.",
+    "link": {
+     "href": "services/webflow-development.html",
+     "label": "Webflow development"
+    }
+   },
+   {
+    "id": "astro",
+    "name": "Astro",
+    "when": "Speed and search matter more than a canvas.",
+    "points": [
+     "The lightest pages of the three",
+     "Words in a CMS, code in your account",
+     "Runs on almost any host"
+    ],
+    "not": "marketing wants to draw its own layouts.",
+    "link": {
+     "href": "services/astro-development.html",
+     "label": "Astro development"
+    }
+   }
+  ]
  },
  "schedule": {
   "eyebrow": "Our process",
@@ -761,35 +670,31 @@
      "Tested on real phones"
     ],
     "example": {
-     "kind": "frames",
-     "app": "layout",
-     "title": "Home",
-     "tabs": [
-      "Design",
-      "Preview"
-     ],
-     "alt": "One page in a design tool at three sizes. On desktop the text stands beside a picture, on tablet and phone the picture moves below it",
-     "frames": [
-      [
-       "Desktop",
-       "1200"
-      ],
-      [
-       "Tablet",
-       "810"
-      ],
-      [
-       "Phone",
-       "390"
-      ]
-     ],
-     "page": [
-      "One page, every size",
-      "Made for each screen.",
-      "Start",
-      "image"
-     ],
-     "done": "No squeezed pages"
+     "alt": "A website we designed for Workwize, and the three screen sizes a page is drawn for: desktop 1200, tablet 810 and phone 390 pixels wide",
+     "parts": [
+      {
+       "t": "devices",
+       "desktop": "img/scene-site-desktop.webp",
+       "note": "Website design for Workwize"
+      },
+      {
+       "t": "logos",
+       "items": [
+        [
+         "ui/laptop",
+         "1200 px"
+        ],
+        [
+         "ui/tablet",
+         "810 px"
+        ],
+        [
+         "ui/phone",
+         "390 px"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -804,49 +709,33 @@
      "Respects reduced motion"
     ],
     "example": {
-     "kind": "motion",
-     "app": "curve",
-     "title": "Card, on scroll",
-     "tool": [
-      "0.6 s",
-      "blue"
-     ],
-     "alt": "A small card slides into place, with its earlier positions behind it. Below, a timeline shows three effects: fade, move and scale, all finished in 0.6 seconds",
-     "card": [
-      "chat",
-      "New message",
-      "Just now"
-     ],
-     "ruler": [
-      "0 s",
-      "0.2 s",
-      "0.4 s",
-      "0.6 s"
-     ],
-     "tracks": [
-      [
-       "Fade",
-       "0 to 100%",
-       "blue",
-       0,
-       45
-      ],
-      [
-       "Move",
-       "24 px up",
-       "yellow",
-       12,
-       78
-      ],
-      [
-       "Scale",
-       "0.98 to 1",
-       "pink",
-       30,
-       92
-      ]
-     ],
-     "done": "Done before you notice"
+     "alt": "The movement settings in Framer: a spring with a curve that rises fast and settles. Stiffness 400, damping 30, mass 1",
+     "ground": "blue",
+     "parts": [
+      {
+       "t": "curve",
+       "title": "Spring",
+       "mark": "framer",
+       "meta": "Transition",
+       "rows": [
+        [
+         "Stiffness",
+         "400",
+         "40%"
+        ],
+        [
+         "Damping",
+         "30",
+         "30%"
+        ],
+        [
+         "Mass",
+         "1",
+         "10%"
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -861,65 +750,42 @@
      "A recorded walkthrough"
     ],
     "example": {
-     "kind": "cms",
-     "app": "database",
-     "title": "Content",
-     "tool": [
-      "Draft saved",
-      "blue"
-     ],
-     "alt": "The content screen of a website tool. A side menu lists stories, posts, people and jobs. The open list shows four customer stories, one of them scheduled and marked",
-     "menu": [
-      [
-       "book",
-       "Stories",
-       "12"
-      ],
-      [
-       "edit",
-       "Posts",
-       "48"
-      ],
-      [
-       "people",
-       "People",
-       "9"
-      ],
-      [
-       "mail",
-       "Jobs",
-       "3"
-      ]
-     ],
-     "lead": "Customer stories",
-     "button": "New story",
-     "rows": [
-      [
-       "How teams save a day",
-       "",
-       "Live",
-       "blue"
-      ],
-      [
-       "Moving 40 offices online",
-       "",
-       "Friday, 9:00",
-       "yellow"
-      ],
-      [
-       "From pilot to rollout",
-       "",
-       "In review",
-       "orange"
-      ],
-      [
-       "A faster first week",
-       "",
-       "Live",
-       "blue"
-      ]
-     ],
-     "done": "Published without us"
+     "alt": "A list of stories in the Framer CMS, each with its picture. Three are live and one is a draft",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "list",
+       "title": "Blog",
+       "rows": [
+        [
+         "img/scene-story-1.webp",
+         "Plan an offsite",
+         "Updated today",
+         "Live"
+        ],
+        [
+         "img/scene-story-2.webp",
+         "Buy or lease laptops?",
+         "Updated in May",
+         "Live"
+        ],
+        [
+         "img/scene-story-3.webp",
+         "Hire in five countries",
+         "Updated in May",
+         "Live"
+        ],
+        [
+         "img/scene-story-4.webp",
+         "Returns without stress",
+         "Not published",
+         "Draft"
+        ]
+       ],
+       "mark": "framer",
+       "meta": "4 items"
+      }
+     ]
     }
    },
    {
@@ -933,43 +799,30 @@
      "Structured data and a sitemap"
     ],
     "example": {
-     "kind": "search",
-     "app": "search",
-     "title": "Search preview",
-     "tool": [
-      "Page 1 of 12"
-     ],
-     "alt": "A preview of how a page looks as a search result, with its name, address, title and description. Below it four checks: title, description, structured data and redirects, all done",
-     "hit": [
-      "globe",
-      "Your company",
-      "yourcompany.com/pricing",
-      "Pricing for growing teams",
-      "See what each plan includes and pick the one that fits. No call needed."
-     ],
-     "rows": [
-      [
-       "Title",
-       "41 of 60",
-       "blue"
-      ],
-      [
-       "Description",
-       "In range",
-       "blue"
-      ],
-      [
-       "Structured data",
-       "3 types",
-       "orange"
-      ],
-      [
-       "Redirects",
-       "18 mapped",
-       "pink"
-      ]
-     ],
-     "done": "Ready to be found"
+     "alt": "The same page found in two places: as a result in Google and as a source in an answer by an AI assistant",
+     "ground": "pink",
+     "parts": [
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/search",
+         "What does onboarding cost?",
+         "yourcompany.com › pricing"
+        ]
+       ]
+      },
+      {
+       "t": "chat",
+       "messages": [
+        [
+         "ui/sparkle",
+         "Which tool is good for onboarding?",
+         "For a small team, one option is Your Company. It starts at a fixed price and needs no setup."
+        ]
+       ]
+      }
+     ]
     }
    },
    {
@@ -984,37 +837,28 @@
      "Results in plain words"
     ],
     "example": {
-     "kind": "ab",
-     "app": "sliders",
-     "title": "Homepage test",
-     "tool": [
-      "Running",
-      "blue"
-     ],
-     "alt": "Two versions of a first screen side by side. Version A has a general line and 2.1 percent of visitors click. Version B says what the product does, 3.4 percent click, and it is marked as the winner",
-     "variants": [
-      [
-       "A",
-       "Work smarter, together",
-       "Learn more",
-       "2.1%",
-       "42%"
-      ],
-      [
-       "B",
-       "Close your books in a day",
-       "See how",
-       "3.4%",
-       "68%"
-      ]
-     ],
-     "win": "Winner",
-     "unit": "clicked",
-     "foot": [
-      "4,200 visitors each",
-      "14 days"
-     ],
-     "done": "Version B stays"
+     "alt": "Example: two headlines tested against each other. The second one brings 4.1% of visitors to a call, the first 2.6%",
+     "parts": [
+      {
+       "t": "bars",
+       "title": "Booked calls by headline",
+       "rows": [
+        [
+         "“Empower your workflow”",
+         "2.6%",
+         "42%",
+         "gray"
+        ],
+        [
+         "“Close your books in a day”",
+         "4.1%",
+         "68%",
+         "yellow"
+        ]
+       ],
+       "meta": "Example"
+      }
+     ]
     }
    },
    {
@@ -1028,39 +872,44 @@
      "Only the scripts you use"
     ],
     "example": {
-     "kind": "score",
-     "app": "gauge",
-     "title": "Speed test",
-     "tool": [
-      "Phone",
-      "orange"
-     ],
-     "alt": "A speed test on a phone with a score of 96. Three measures, first view, reaction to a tap and layout movement, all stand in the good zone",
-     "score": [
-      "96",
-      "of 100"
-     ],
-     "rows": [
-      [
-       "First view",
-       "1.6 s",
-       "Good is under 2.5 s",
-       "32%"
-      ],
-      [
-       "Reaction to a tap",
-       "80 ms",
-       "Good is under 200 ms",
-       "20%"
-      ],
-      [
-       "Layout movement",
-       "0.01",
-       "Good is under 0.1",
-       "6%"
-      ]
-     ],
-     "done": "Good on a phone"
+     "alt": "Example: a speed report with four scores: performance 98, accessibility 100, best practices 100 and search 100",
+     "ground": "ink",
+     "parts": [
+      {
+       "t": "rings",
+       "title": "Speed report",
+       "meta": "Example",
+       "rows": [
+        [
+         "Speed",
+         98
+        ],
+        [
+         "Access",
+         100
+        ],
+        [
+         "Practices",
+         100
+        ],
+        [
+         "Search",
+         100
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "rows": [
+        [
+         "ui/phone",
+         "Largest picture shown",
+         "On a phone, mobile network",
+         "1.4 s"
+        ]
+       ]
+      }
+     ]
     }
    }
   ],

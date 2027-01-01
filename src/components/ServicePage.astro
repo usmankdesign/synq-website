@@ -2,8 +2,8 @@
 // ServicePage: the whole page of one service, in the one order they all share. Copy, prices and SEO come from the service's data file
 // (its shape is ServiceData below), its pictures from src/components/visuals/. See design-system/components/service-page.md.
 // Order (Usman, 2026-12-30): work, our process, how it works, what you get, compare, cards or results, reviews, prices, related services, questions, closing CTA.
-// A development page adds (Usman, 2027-01-01): its reasons, "Framer, Webflow or code?", which tool for which job, moves from other platforms; the cleanup page a self check and a sample report in place of the work.
-// "Learn more" stands at the end of the related services, right before the questions, on every service page.
+// A development page adds (Usman, 2027-01-01): its reasons, "Framer, Webflow or code?", which tool for which job, moves from other platforms; the cleanup page six signs and a sample report in place of the work.
+// "Learn more" stands on white between the related services and the questions, on every service page.
 import type { ComponentProps } from 'astro/types';
 import type ResultCards from './ResultCards.astro';
 import type Schedule from './Schedule.astro';
@@ -37,7 +37,7 @@ import projects from '../data/projects.json';
 import '../../css/pages/service-page.css';
 
 // The shape of a service's data file.
-interface Head { eyebrow: string; title: string; titleGrey?: string; lede?: string }
+interface Head { eyebrow: string; title: string; titleGrey?: string; lede?: string; link?: { href: string; label: string } }
 export interface ServiceData {
   updated: string;
   // name: the service, as in services.json. offers: a price from (minPrice) or a price a month (monthly), as shown in the plans.
@@ -115,7 +115,7 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
-{data.platforms && <AstroFlame />}
+{(data.platforms || data.picks) && <AstroFlame />}
 {data.signs && <Section tone="muted" id="signs" labelledby="signs-h">
 <SectionHead {...data.signs} id="signs-h" layout="split" />
 <slot name="signs" />
@@ -136,7 +136,7 @@ const ld = {
 <slot name="why" />
 </Section>}
 
-{data.platforms && !data.report && <Section space={data.why ? undefined : 'continue'} id="platforms" labelledby="platforms-h">
+{data.platforms && <Section space={data.why ? undefined : 'continue'} id="platforms" labelledby="platforms-h">
 <SectionHead {...data.platforms} id="platforms-h" layout="split" />
 <slot name="platforms" />
 </Section>}
@@ -165,11 +165,6 @@ const ld = {
 <SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
 <CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
-
-{data.platforms && data.report && <Section id="platforms" labelledby="platforms-h">
-<SectionHead {...data.platforms} id="platforms-h" layout="split" />
-<slot name="platforms" />
-</Section>}
 
 {data.picks && <Section id="picks" labelledby="picks-h">
 <SectionHead {...data.picks} id="picks-h" layout="split" />
@@ -206,8 +201,9 @@ const ld = {
 <Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
 <LinkCards items={data.explore.items} />
 </AsideSplit>
-<LearnMore links={data.learn} />
 </Section>
+
+<div class="container"><LearnMore links={data.learn} /></div>
 
 <Section id="questions" labelledby="questions-h">
 <AsideSplit>

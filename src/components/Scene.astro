@@ -1,0 +1,37 @@
+---
+// Scene: the pictures of the development pages. One clear thing on a flat color: real code, a message, a list from a tool, a real website, the logos of the tools.
+// A picture is data: a ground and one to three parts. Grounds are flat brand colors: yellow (default), ink, blue, pink.
+// For a screen reader it is one picture: `alt`. --i is a part's turn when its tab opens or its card scrolls in. See design-system/components/scene.md.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+import '../../css/components/scene.css';
+type Part = { t: string; [k: string]: any };
+export interface SceneData { ground?: 'yellow' | 'ink' | 'blue' | 'pink'; alt: string; sample?: boolean; parts: Part[] }
+interface Props { example: any; wide?: boolean }
+const x: SceneData = Astro.props.example;
+const { wide } = Astro.props;
+// Code is written as text. ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word.
+const code = (line: string) => line.split(/(‹\w\|[^›]*›)/).filter(Boolean).map(p => { const m = p.match(/^‹(\w)\|([^›]*)›$/); return m ? [m[1]!, m[2]!] : ['', p]; });
+type IconName = Parameters<typeof Icon>[0]['name'];
+// A mark: "framer" is a logo of src/icons/platform, "ui/mail" an icon, "img/..." a picture, "A" a letter.
+const at = (i: number) => `--i:${i}`;
+---
+<div class:list={['scene', `scene--${x.ground ?? 'yellow'}`, wide && 'scene--wide']} role="img" aria-label={x.alt}>
+{x.parts.map((p, n) => <div class:list={['scene-part', `scene-${p.t}`, p.dark && 'is-dark']} style={at(n * 2)}>
+{p.title && <p class="scene-title">{p.mark && <Icon name={(p.mark.includes('/') ? p.mark : `platform/${p.mark}`) as IconName} />}<strong>{p.title}</strong>{p.meta && <span>{p.meta}</span>}</p>}
+{p.t === 'code' && <ol>{p.lines.map((l: string | string[]) => { const [sign, text] = Array.isArray(l) ? l : ['', l]; return <li class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old', sign === '!' && 'is-error']}>{code(text!).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{!text && ' '}</li>; })}</ol>}
+{p.t === 'list' && <ul>{p.rows.map(([mark, name, text, value, tone]: string[]) => <li>
+{mark && <i class:list={['scene-mark', mark.startsWith('img/') && 'is-picture', `is-${tone || 'none'}`]}>{mark.startsWith('img/') ? <img src={mark} alt="" loading="lazy" width="240" height="150"> : mark.length < 3 ? mark : mark === 'check' ? <CheckMark /> : <Icon name={(mark.includes('/') ? mark : `platform/${mark}`) as IconName} />}</i>}
+<p><strong>{name}</strong>{text && <span>{text}</span>}</p>{value && <b>{value}</b>}</li>)}</ul>}
+{p.t === 'chat' && <ul>{p.messages.map(([mark, name, text, app]: string[], i: number) => <li style={at(n + i * 2)}><i class="scene-mark">{mark!.length < 3 ? mark : <Icon name={(mark!.includes('/') ? mark : `platform/${mark}`) as IconName} />}</i><p><strong>{name}{app && <small>{app}</small>}</strong><span>{text}</span></p></li>)}</ul>}
+{p.t === 'logos' && <ul>{p.items.map(([mark, name]: string[]) => <li><Icon name={(mark!.includes('/') ? mark : `platform/${mark}`) as IconName} /><strong>{name}</strong></li>)}</ul>}
+{p.t === 'bars' && <ul>{p.rows.map(([name, value, width, tone]: string[]) => <li><p><strong>{name}</strong><span>{value}</span></p><i><u class={`is-${tone}`} style={`width:${width}`}></u></i></li>)}</ul>}
+{p.t === 'stat' && <><strong>{p.value}</strong><span>{p.label}</span></>}
+{p.t === 'rings' && <ul>{p.rows.map(([name, value]: [string, number]) => <li><p style={`--value:${value}`}><strong>{value}</strong></p><span>{name}</span></li>)}</ul>}
+{p.t === 'devices' && <figure><img src={p.desktop} alt="" loading="lazy" width="1206" height="728"><figcaption>{p.note}</figcaption></figure>}
+{p.t === 'url' && <><Icon name="ui/lock" /><span>{code(p.text).map(([k, v]) => k ? <mark>{v}</mark> : v)}</span></>}
+{p.t === 'buttons' && p.items.map(([text, look]: string[]) => <b data-look={look}>{text}</b>)}
+{p.t === 'text' && <><p>{p.text}</p>{p.note && <span>{p.note}</span>}</>}
+{p.t === 'curve' && <><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M0 100H320M0 20H320" /><path d="M0 100C18 100 34 -2 66 6S104 27 136 21S190 20 320 20" /></svg><ul>{p.rows.map(([name, value, width]: string[]) => <li><span>{name}</span><i><u style={`width:${width}`}></u></i><strong>{value}</strong></li>)}</ul></>}
+</div>)}
+</div>

@@ -1,37 +1,44 @@
-/* Audit report: a Mist frame with the verdict as one bar in three parts, a list of findings and the chosen one in full on white. On a white section.
-   Radio buttons and :has(): the findings lie on one another, so the report keeps its height. In a browser without :has() they all show. One column up to 900px. */
+/* Audit report: five white sheets of one report on Dark Gold. On a white section. Keep is light blue, repair yellow, rebuild black, always with the word beside it.
+   Two rows on twelve columns; up to 1080px two sheets beside each other, up to 760px one. */
 @layer components {
-.audit-report{padding:var(--card-media-inset);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.audit-report :is(p,h3,dl,dd,ul,fieldset){margin:0;padding:0;border:0;list-style:none}
-.audit-report strong{font-weight:var(--font-weight-regular)}
-.audit-bar,.audit-bar p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12)}
-.audit-bar{padding:0 0 var(--space-16) var(--space-8)}
-.audit-bar fieldset{display:flex;padding:var(--space-4);border-radius:var(--radius-chip);background:var(--color-surface-muted-strong)}
-.audit-bar label{position:relative;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);cursor:pointer}
-.audit-report input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.audit-bar label:has(:checked){background:var(--color-surface-raised);box-shadow:var(--ring-control)}
-.audit-report label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color)}
-/* The verdict: one bar, as long as the number of parts in each call */
-.audit-calls{display:flex;gap:var(--space-8);padding:var(--space-8) var(--space-8) var(--space-24)!important}
-.audit-calls li{flex:1 1 0;min-width:0}
-.audit-calls i{display:block;height:var(--size-12);margin-bottom:var(--space-12);border-radius:var(--radius-pill);background:var(--audit-tone);box-shadow:var(--ring-control)}
-.audit-calls p:last-child,.audit-list strong+span,.audit-finding>div>p:first-child,.audit-finding dt{color:var(--color-text-secondary)}
-.audit-report .is-keep{--audit-tone:var(--color-surface-raised)}.audit-report .is-repair{--audit-tone:var(--color-accent)}.audit-report .is-rebuild{--audit-tone:var(--color-surface-inverse)}
-.audit-call.is-rebuild{color:var(--color-text-inverse)}
-.audit-body{display:grid;grid-template-columns:var(--grid-split-5-7);gap:var(--space-16)}
-.audit-list{display:grid;gap:var(--space-8);min-width:0}
-.audit-list label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);padding:var(--space-16);border-radius:var(--card-radius-inset);cursor:pointer;transition:background var(--motion-fast) var(--motion-ease)}
-.audit-list :is(strong,strong+span){display:block}
-@media (hover:hover){.audit-list label:hover{background:var(--color-surface-muted-strong)}}
-.audit-list label:has(:checked){background:var(--color-surface-raised);box-shadow:var(--ring-control)}
-.audit-call{flex:none;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--audit-tone);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
-.audit-findings{display:grid;grid-template-columns:var(--grid-cols-1);padding:var(--card-padding);border-radius:var(--card-radius-inset);background:var(--color-surface-raised)}
-.audit-finding{grid-area:1/1;display:flex;flex-direction:column;gap:var(--space-20)}
-.audit-finding h3{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);font-weight:var(--font-weight-regular)}
-.audit-finding dl{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-16);margin-top:auto;padding-top:var(--space-20)!important;border-top:var(--border-width-thin) solid var(--color-border-default)!important}
-.audit-report:has([value=founder]:checked) .is-developer,.audit-report:has([value=developer]:checked) .is-founder{display:none}
-.audit-body:has(label:nth-of-type(1) :checked) .audit-finding:not(:nth-child(1)),.audit-body:has(label:nth-of-type(2) :checked) .audit-finding:not(:nth-child(2)),.audit-body:has(label:nth-of-type(3) :checked) .audit-finding:not(:nth-child(3)),.audit-body:has(label:nth-of-type(4) :checked) .audit-finding:not(:nth-child(4)),.audit-body:has(label:nth-of-type(5) :checked) .audit-finding:not(:nth-child(5)){visibility:hidden}
-@media (max-width:900px){.audit-body{grid-template-columns:var(--grid-cols-1)}}
-@media (max-width:620px){.audit-calls{flex-direction:column}.audit-calls li{flex:none}.audit-calls i{margin-bottom:var(--space-4)}.audit-finding dl{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}.audit-finding dl>div{display:flex;justify-content:space-between}}
-@media (prefers-reduced-motion:reduce){.audit-list label{transition:none}}
+.audit-report{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-12);padding:var(--space-24-40);border-radius:var(--radius-surface);background:var(--color-accent-strong);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.audit-report :is(p,h3,ul,ol,dl,dd){margin:0;padding:0;list-style:none}
+.audit-report :is(strong,b,i,code){font:inherit}
+.audit-report .is-keep{--audit-tone:var(--color-accent-blue)}.audit-report .is-repair{--audit-tone:var(--color-accent)}.audit-report .is-rebuild{--audit-tone:var(--color-surface-inverse)}
+.audit-sheet{grid-column:span 4;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--space-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);box-shadow:var(--elevation-overlay)}
+.audit-verdict{grid-column:span 4}.audit-findings{grid-column:span 8}
+.audit-sheet h3{display:flex;justify-content:space-between;gap:var(--space-12);margin-bottom:var(--space-20);font-size:inherit;line-height:inherit;letter-spacing:inherit;font-weight:var(--font-weight-semibold)}
+.audit-sheet h3 span,.audit-report :is(code,dt,.audit-weeks),.audit-findings li>small,.audit-access thead th{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
+.audit-sheet h3 span{line-height:inherit}
+.audit-value{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);text-wrap:balance}
+.audit-ticks{display:flex;gap:var(--space-4);margin:auto 0 var(--space-20)!important;padding-top:var(--space-24)!important}
+.audit-ticks i{flex:1;height:var(--size-40);border-radius:var(--radius-4);background:var(--audit-tone)}
+.audit-verdict dl>div{display:flex;justify-content:space-between;padding:var(--space-4) 0}
+.audit-verdict dt{display:flex;align-items:center;font-size:inherit;line-height:inherit;color:inherit}
+.audit-verdict dt i{margin-right:var(--space-8);width:var(--size-12);height:var(--size-12);border-radius:var(--radius-4);background:var(--audit-tone)}
+.audit-findings li{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-12) 0;border-top:var(--border-width-thin) solid var(--color-border-card)}
+.audit-findings li:last-child{padding-bottom:0}
+.audit-findings li p{flex:1;min-width:0}
+.audit-findings :is(strong,code){display:block}
+.audit-findings code{font-family:var(--font-family-mono);letter-spacing:0}
+.audit-findings b{min-width:var(--size-80);box-sizing:border-box;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--audit-tone);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);text-align:center}
+.audit-findings b.is-rebuild,.audit-plan .is-rebuild{color:var(--color-text-inverse)}
+.audit-access table{width:100%;table-layout:fixed;border-collapse:collapse}
+.audit-access thead td{width:34%}
+.audit-access :is(th,td){height:var(--size-40);padding:0;text-align:start}
+.audit-access tbody tr{border-top:var(--border-width-thin) solid var(--color-border-card)}
+.audit-access tbody th{font-weight:var(--font-weight-regular)}
+.audit-access b{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-accent-orange);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.audit-none{display:block;width:var(--size-16);height:var(--border-width-thick);background:var(--color-border-hover)}
+.audit-weeks{display:grid;grid-template-columns:var(--grid-cols-4)}
+.audit-plan ol{display:grid;align-content:space-evenly;gap:var(--space-8);flex:1;padding-top:var(--space-12)}
+.audit-plan li{display:flex}
+.audit-plan li span{flex:none;box-sizing:border-box;white-space:nowrap;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--audit-tone);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.audit-price dl{display:grid;flex:1;align-content:start}
+.audit-price dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-12);padding:var(--space-8) 0}
+.audit-price dt{font-size:inherit;line-height:inherit}
+.audit-price .is-total{align-self:end;margin-top:auto;padding:var(--space-16) 0 0;border-top:var(--border-width-thin) solid var(--color-border-card)}
+.audit-price .is-total dd{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+@media (max-width:1080px){.audit-sheet,.audit-verdict,.audit-findings{grid-column:span 6}.audit-findings,.audit-price{grid-column:span 12}}
+@media (max-width:760px){.audit-report{padding:var(--card-media-inset)}.audit-report .audit-sheet{grid-column:span 12;padding:var(--space-20)}.audit-findings li>small{display:none}}
 }

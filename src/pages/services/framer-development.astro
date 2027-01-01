@@ -2,13 +2,13 @@
 // Framer development. All copy is in src/data/framer-development.json; the page itself is ServicePage.
 import ServicePage from '../../components/ServicePage.astro';
 import Schedule from '../../components/Schedule.astro';
-import FactTable from '../../components/FactTable.astro';
+import PlatformCards from '../../components/PlatformCards.astro';
 import ResultCards from '../../components/ResultCards.astro';
-import SiteVisual from '../../components/visuals/SiteVisual.astro';
+import Scene from '../../components/Scene.astro';
 import data from '../../data/framer-development.json';
 ---
-<ServicePage data={data} visual={SiteVisual}>
-<FactTable slot="platforms" {...data.platforms} />
+<ServicePage data={data} visual={Scene}>
+<PlatformCards slot="platforms" items={data.platforms.items} own={data.platforms.own} />
 <Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 <ResultCards slot="results" items={data.proof.items} />
 </ServicePage>
