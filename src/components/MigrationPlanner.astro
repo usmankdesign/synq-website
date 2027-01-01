@@ -23,7 +23,7 @@ const tabs = [{ id: 'fixes', label: 'Issues found' }, { id: 'keys', label: 'Page
 <AstroFlame />
 <div class="field planner-ask"><label class="sr-only" for="planner-site">{f.site}</label><Icon name="globe" /><input id="planner-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" aria-describedby="planner-site-error"><Button type="submit" variant="primary">{f.button}</Button><span class="field-error" id="planner-site-error"></span></div>
 <ul class="planner-promises">{f.promises.map(t => <li><CheckMark />{t}</li>)}</ul>
-<div class="planner-links"><details><summary><span class="link link--inverse">{f.more}</span></summary><div>
+<div class="planner-links"><details><summary><span class="link link--inverse">{f.more}</span></summary><div class="planner-options">
 <fieldset class="planner-targets"><legend>{f.to}</legend>{data.rules.items.map(p => <label class="planner-target"><input type="radio" name="to" value={p.id} checked={p.id === 'framer'}><Icon name={`platform/${p.id}`} /><span>{p.name}</span></label>)}</fieldset>
 <div class="field"><label for="planner-from">{f.from}</label><select id="planner-from" name="from"><option value="">Find out for me</option>{Object.entries(NAMES).map(([id, name]) => <option value={id}>{name}</option>)}<option value="other">Something else</option></select></div>
 <div class="field"><label for="planner-list">{f.list}</label><textarea id="planner-list" name="list" rows="4" spellcheck="false" placeholder={'/pricing\n/blog/our-first-article'}></textarea></div></div></details>

@@ -34,6 +34,7 @@
 :is(.planner,.planner-links) summary{width:fit-content;list-style:none;cursor:pointer}
 :is(.planner,.planner-links) summary::-webkit-details-marker{display:none}
 .planner-links :is(summary,button):focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
+.planner-links details:not([open])>.planner-options{display:none}
 .planner-links details[open]{flex:1 1 100%}
 .planner-links details>div{display:grid;gap:var(--space-16);margin-top:var(--space-16);padding:var(--space-20);border-radius:var(--radius-surface-sm);background:color-mix(in srgb,var(--color-surface-inverse-panel) 88%,transparent);box-shadow:var(--ring-control-inverse)}
 /* the example card, and the same parts in the summary */
