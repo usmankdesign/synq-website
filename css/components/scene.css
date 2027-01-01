@@ -203,6 +203,7 @@
 .scene-tools .scene-btn{margin-left:var(--space-8);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .scene-foot{display:flex;align-items:center;gap:var(--space-8);margin:0 calc(-1*var(--scene-in)) calc(-1*var(--scene-in));padding:var(--space-12) var(--space-16);border-top:var(--border-width-thin) solid var(--scene-line);background:var(--scene-fill)}
 .scene-foot>span{display:flex;align-items:center;gap:var(--space-8)}
+:is(.scene-rows,.scene-table)+.scene-foot{margin-top:calc(-1*var(--scene-in))}
 .scene-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:var(--grid-cols-1);gap:var(--space-8)}
 .scene-tiles>div{display:grid;gap:var(--space-16);padding:var(--space-12);border-radius:var(--radius-badge);background:var(--scene-bg);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line)}
 .scene-tiles p>*{display:block}

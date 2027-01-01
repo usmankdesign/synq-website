@@ -5,7 +5,7 @@
 .audit-report :is(p,h3,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
 .audit-report :is(.audit-top p,.audit-head span,.audit-meta,dt,.audit-total){color:var(--color-text-inverse-secondary)}
 .audit-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-16)}
-.audit-top p{margin-top:var(--space-4)}
+.audit-top p{margin-top:var(--space-title-gap)}
 .audit-layers{display:flex;flex:none;flex-wrap:wrap;gap:var(--space-4)}
 .audit-layers label{padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control-inverse);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);white-space:nowrap}
 .audit-report label{cursor:pointer;transition:background var(--motion-base),color var(--motion-base),opacity var(--motion-base)}

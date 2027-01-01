@@ -10,6 +10,7 @@ import type Schedule from './Schedule.astro';
 import Page from '../layouts/Page.astro';
 import PageHeader from './PageHeader.astro';
 import PageTitle from './PageTitle.astro';
+import Icon from './Icon.astro';
 import Eyebrow from './Eyebrow.astro';
 import Section from './Section.astro';
 import SectionHead from './SectionHead.astro';
@@ -45,7 +46,7 @@ export interface ServiceData {
   hero: { eyebrow: string; title: string[]; lede: string };
   // image: the picture the card shows on this page; without one it keeps the project's own.
   work?: Head & { projects: { name: string; image?: string }[]; link: { href: string; label: string } };
-  signs?: Head; report?: Head; why?: Head; platforms?: Head; picks?: Head; routes?: Head;
+  signs?: Head; report?: Head; why?: Head; platforms?: Head & { heads: { id: string }[] }; picks?: Head; routes?: Head;
   schedule?: Head & { hint: string; keep: string; note: string; plans: ComponentProps<typeof Schedule>['plans'] };
   steps: Head & { label: string; keep: string; steps: ComponentProps<typeof StepTabs>['steps'] };
   anatomy?: Head;
@@ -107,7 +108,7 @@ const ld = {
 </Fragment>
 
 <PageHeader variant="center" labelledby="service-h">
-<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<Eyebrow marker={false}>{data.platforms && <Icon name={`platform/${data.platforms.heads[0]!.id}` as ComponentProps<typeof Icon>['name']} />}{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="service-h" lines={data.hero.title} />
 <p class="page-header-lede service-page-lede">{data.hero.lede}</p>
 <Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Start a project</Button><Button href="#how-it-works">See how it works</Button></Cluster>
