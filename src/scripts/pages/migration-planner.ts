@@ -9,7 +9,7 @@ if (form && board && card) {
   const rules = () => import('../lib/migration-plan');
   const example = async () => (await import('../../data/migration-planner.json')).example as unknown as Scan;
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
-  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!, lede = $('#plan .section-head p:not(.eyebrow)');
+  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!, mine = $('[data-tag]', board)!, find = byId<HTMLInputElement>('planner-find')!;
   const target = () => $<HTMLInputElement>('[name="to"]:checked', form)!.value as Target;
   let scan: Scan | null = null, busy = false;
 
@@ -21,10 +21,14 @@ if (form && board && card) {
     const parts = (await rules()).renderPlan(await plan());
     $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
-    if (scan && lede) lede.textContent = 'This is your plan. Pick another platform above to see what changes, and take the files with you.';
+    mine.textContent = scan ? 'Your plan' : 'Example'; find.value = '';
+    $$('[data-to]', board).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === target())));
     $('[data-do="link"]', board)!.hidden = !scan || !!scan.list;
     if (scan && !scan.list) history.replaceState(null, '', `?site=${encodeURIComponent(scan.site)}&to=${target()}`);
   };
+  /* the address list: one decision, and some text */
+  const filter = async () => { $('[data-part="rows"]', board)!.innerHTML = (await rules()).renderRows(await plan(), $('[data-show][aria-pressed="true"]', board)?.dataset.show, find.value); };
+  const press = (b: HTMLElement) => $$('button', b.parentElement!).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const say = (text: string, wrong = false) => {
     site.closest('.field')!.classList.toggle('is-invalid', wrong);
     site.setAttribute('aria-invalid', String(wrong));
@@ -68,9 +72,24 @@ if (form && board && card) {
       setTimeout(() => { b.textContent = label; }, 2000);
     });
   });
-  $$('.tab-switch', board).forEach(tabSwitch);
+  tabSwitch($('.planner-nav', board)!);
+  find.addEventListener('input', () => void filter());
   // side by side, one finding stays open: closing it would leave an empty half
+  board.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-show],[data-to]');
+    if (b?.dataset.show) { press(b); void filter(); }
+    if (b?.dataset.to) { $<HTMLInputElement>(`[name="to"][value="${b.dataset.to}"]`, form)!.checked = true; void draw(); }
+  });
   board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('details[open] > summary')) e.preventDefault(); });
+
+  const one = byId<HTMLInputElement>('check-path'), samples = $$('[data-sample]');
+  const check = async () => {
+    const [{ renderCheck }, { rules: { items } }] = await Promise.all([rules(), import('../../data/migration-planner.json')]);
+    byId('check-result')!.innerHTML = renderCheck(one!.value, Object.fromEntries(items.map(r => [r.id, r.redirects])));
+  };
+  one?.addEventListener('input', () => { samples.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.sample === one.value))); void check(); });
+  one?.form!.addEventListener('submit', e => e.preventDefault());
+  samples.forEach(s => s.addEventListener('click', () => { one!.value = s.dataset.sample!; press(s); void check(); }));
 
   // a shared link, or the address from the field of another page
   const asked = new URLSearchParams(location.search), to = asked.get('to');

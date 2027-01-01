@@ -8,23 +8,14 @@ import Eyebrow from '../../components/Eyebrow.astro';
 import Section from '../../components/Section.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
-import Cluster from '../../components/Cluster.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
-import Card from '../../components/Card.astro';
-import PlatformLogo from '../../components/PlatformLogo.astro';
-import TextLink from '../../components/TextLink.astro';
 import MigrationPlanner from '../../components/MigrationPlanner.astro';
-import MethodCards from '../../components/MethodCards.astro';
-import RowList from '../../components/RowList.astro';
-import PlanCards from '../../components/PlanCards.astro';
 import LearnMore from '../../components/LearnMore.astro';
 import AccordionList from '../../components/AccordionList.astro';
 import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/migration-planner.json';
-import migrations from '../../data/migrations.json';
 import '../../../css/components/header-inverse.css';
-import '../../../css/pages/migration-planner.css';
 
 const URL = 'https://synq.design/tools/migration-planner';
 const ORG = { '@id': 'https://synq.design/#org' };
@@ -34,7 +25,7 @@ const ld = {
     { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Free website migration planner | Synq', description: data.hero.lede, inLanguage: 'en', dateModified: data.updated,
       isPartOf: { '@id': 'https://synq.design/#site' }, publisher: ORG, mainEntity: { '@id': URL + '#app' } },
     { '@type': 'WebApplication', '@id': URL + '#app', name: 'Website migration planner', url: URL, description: data.hero.lede, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
-      isAccessibleForFree: true, inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: ORG, featureList: data.checks.items.map(i => i.name) },
+      isAccessibleForFree: true, inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: ORG, featureList: data.checks },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
       { '@type': 'ListItem', position: 2, name: 'Website migrations', item: 'https://synq.design/migrations' },
@@ -74,32 +65,14 @@ const ld = {
 </MigrationPlanner>
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h">
-<SectionHead eyebrow={data.plan.eyebrow} title={data.plan.title} titleGrey={data.plan.titleGrey} lede={data.plan.lede} id="plan-h" layout="split" />
+<Section tone="muted" space="compact" id="plan" labelledby="plan-h">
+<h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section id="checks" labelledby="checks-h">
-<SectionHead eyebrow={data.checks.eyebrow} title={data.checks.title} titleGrey={data.checks.titleGrey} lede={data.checks.lede} id="checks-h" layout="split" />
-<MethodCards items={data.checks.items} />
-</Section>
-
-<Section tone="muted" id="rules" labelledby="rules-h">
-<SectionHead eyebrow={data.rules.eyebrow} title={data.rules.title} titleGrey={data.rules.titleGrey} lede={data.rules.lede} id="rules-h" layout="split" />
-<ul class="rules">{data.rules.items.map(p => <li><Card tone="raised"><Stack gap="lg"><Cluster><PlatformLogo id={p.id} /><h3 class="text-heading-5"><TextLink href={p.href} aria-label={`${p.name} development`}>{p.name}</TextLink></h3></Cluster>
-<dl>{p.cells.map((c, i) => <div><dt>{data.rules.labels[i]}</dt><dd set:html={c} /></div>)}</dl></Stack></Card></li>)}</ul>
-</Section>
-
-<Section id="limits" labelledby="limits-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.limits.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="limits-h">{data.limits.title}<span>{data.limits.titleGrey}</span></h2><p class="text-body text-secondary">{data.limits.lede}</p></Stack></Fragment>
-<RowList items={data.limits.items} numbered stacked html />
-</AsideSplit>
-</Section>
-
-<Section tone="inverse" id="done-for-you" labelledby="done-h">
-<SectionHead eyebrow={data.done.eyebrow} title={data.done.title} titleGrey={data.done.titleGrey} lede={data.done.lede} id="done-h" layout="split" inverse />
-<PlanCards plans={migrations.pricing.plans} listLabel={migrations.pricing.listLabel} />
+<Section id="check" labelledby="check-h">
+<SectionHead title={data.check.title} titleGrey={data.check.titleGrey} lede={data.check.lede} id="check-h" layout="split" />
+<MigrationPlanner part="check" />
 </Section>
 
 <div class="container"><LearnMore links={data.learn} /></div>

@@ -285,26 +285,43 @@ export const renderScan = (site: string, done: number, found: number): string =>
   head(site, 'Reading your public pages') + figure(num(found), found === 1 ? 'address' : 'addresses', 'Found so far', 'This takes about ten seconds') + gauge(Math.max(6, Math.round(done / STEPS.length * 100)))
   + `<ol class="planner-list planner-list--steps">${STEPS.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-now' : ''}"><strong>${s}</strong><span>${i < done ? 'Done' : i === done ? 'Now' : ''}</span></li>`).join('')}</ol>`;
 
-export const renderPlan = (p: Plan): Record<'card' | 'route' | 'count' | 'size' | 'fixes' | 'addresses' | 'keys' | 'todo' | 'how', string> => {
-  const n = num, parts: [Action, string][] = [['keep', 'stay the same'], ['redirect', 'get a redirect'], ['check', 'to check by hand']];
-  const table = (head: string[], rows: string[][], label: string) => `<table aria-label="${label}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-label="${head[i]}">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const fit = p.groups.length > 8 ? 7 : 8, biggest = p.groups.slice(0, fit), others = p.groups.slice(fit);
-  const cells = (g: { rows: Row[] }) => [n(g.rows.length), ...parts.map(([a]) => n(g.rows.filter(r => r.action === a).length))];
-  const extra = others.length ? [[`Other<span>${others.length} small groups</span>`, ...cells({ rows: others.flatMap(g => g.rows) })]] : [];
-  const few = p.redirects.filter((r, i, all) => i < 3 || all.findIndex(x => x.why === r.why) === i).slice(0, 5);      // the first ones, and one of each kind
+/** What happens to an address: a mark and the word, so the color never stands alone. */
+const what = (a: Action) => `<span class="planner-do"><i class="is-${a}" aria-hidden="true"></i>${LABEL[a]}</span>`;
+const table = (head: string[], rows: string[][], label: string) => `<table aria-label="${label}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-label="${head[i]}">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const MOST = 100;      // rows drawn at once; the file has them all
+/** The address list: every row, or those with one decision and some text in them. */
+export const renderRows = (p: Plan, show = 'all', text = ''): string => {
+  const q = text.trim().toLowerCase(), rows = p.rows.filter(r => (show === 'all' || r.action === show) && (!q || `${decode(r.from)} ${decode(r.to)}`.toLowerCase().includes(q)));
+  if (!rows.length) return '<p class="planner-more">No address fits. Try another word, or show all.</p>';
+  return table(['Old address', `On ${NAMES[p.to]}`, 'What to do'], rows.slice(0, MOST).map(r => [pathOf(r.from), r.action === 'keep' ? '<span class="planner-same">Same address</span>' : `${pathOf(r.to)}<small>${esc(r.why)}</small>`, what(r.action)]), 'Addresses')
+    + (rows.length > MOST ? `<p class="planner-more">The first ${MOST} of ${num(rows.length)}. The file has them all.</p>` : '');
+};
+/** One address on all four platforms. */
+export const renderCheck = (text: string, rules: Record<string, string>): string => {
+  const typed = text.trim().replace(/\s+/g, '%20'), scan = fromList(/^(https?:|\/)/.test(typed) ? typed : '/' + typed.replace(/^[^/]+\.[a-z]{2,}(?=\/)\//i, ''));
+  const path = scan?.pages[0]?.[0] ?? '/', [kind] = kindOf(path, '', new Map(), SELLS.test(path));
+  return table(['Platform', 'New address', 'What to do', 'How it takes redirects'], (Object.keys(LIMITS) as Target[]).map(to => {
+    const [next, action, why] = route(path, kind, to, 'blog');
+    return [NAMES[to], `${pathOf(next)}<small>${esc(why)}</small>`, what(action), rules[to] ?? ''];
+  }), 'This address on four platforms');
+};
+
+export const renderPlan = (p: Plan): Record<'card' | 'route' | 'count' | 'size' | 'fixes' | 'rows' | 'keys' | 'todo' | 'how' | 'nfixes' | 'nrows' | 'nkeys' | 'ntodo', string> => {
+  const filters: [string, string, number][] = [['all', 'All', p.rows.length], ['keep', 'Stay', p.count.keep], ['redirect', 'Redirect', p.count.redirect], ['check', 'By hand', p.count.check]];
   // one finding open at a time: a list on the left, what to do and where on the right (details with one name; the page script keeps one open)
-  const note = (f: Finding, i: number) => `<details name="fix" class="is-${f.level}"${i ? '' : ' open'}><summary><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></summary><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p><h5>What to do</h5><p>${esc(f.fix)}</p>${f.items.length ? `<h5>Where</h5><ul>${f.items.slice(0, 6).map(x => `<li class="planner-path">${esc(decode(x))}</li>`).join('')}${f.total > 6 ? `<li>and ${n(f.total - Math.min(6, f.items.length))} more</li>` : ''}</ul>` : ''}</div></details>`;
-  const good = p.findings.filter(f => f.level === 'good');
+  const note = (f: Finding, i: number) => `<details name="fix" class="is-${f.level}"${i ? '' : ' open'}><summary><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></summary><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p><h5>What to do</h5><p>${esc(f.fix)}</p>${f.items.length ? `<h5>Where</h5><ul>${f.items.slice(0, 6).map(x => `<li class="planner-path">${esc(decode(x))}</li>`).join('')}${f.total > 6 ? `<li>and ${num(f.total - Math.min(6, f.items.length))} more</li>` : ''}</ul>` : ''}</div></details>`;
+  const fixes = p.findings.filter(f => f.level !== 'good'), good = p.findings.filter(f => f.level === 'good');
   return {
     card: cardOf(p),
     route: `<strong>${esc(p.site)}</strong><span>${p.from ? NAMES[p.from] + ' to ' : 'Moving to '}${NAMES[p.to]}</span>`,
-    count: `<p class="planner-total"><strong>${n(p.rows.length)}</strong> ${p.rows.length === 1 ? 'address' : 'addresses'} found</p><div class="planner-share" aria-hidden="true">${parts.filter(([a]) => p.count[a]).map(([a]) => `<i class="is-${a}" style="flex-grow:${p.count[a]}"></i>`).join('')}</div><ul>${parts.map(([a, label]) => `<li><i class="is-${a}" aria-hidden="true"></i><span><strong>${n(p.count[a])}</strong> ${label}</span></li>`).join('')}</ul>`,
-    size: `<div><dt>Size of the move</dt><dd>${p.size}</dd><dd>${p.why}</dd></div><div><dt>Done by Synq</dt><dd>${p.price}</dd><dd>${p.time}</dd></div>`,
-    fixes: `<div class="planner-fixes">${p.findings.filter(f => f.level !== 'good').map(note).join('')}</div>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li>${esc(f.title)}</li>`).join('')}</ul>` : ''}`,
-    addresses: `<div class="planner-pair"><div>${table(['Group', 'Found', 'Stay', 'Move', 'Check'], [...biggest.map(g => [`${esc(g.name)}<span>${esc(g.pattern)}</span>`, ...cells(g)]), ...extra], 'Addresses by group')}</div><div class="planner-moves"><h4>${p.redirects.length ? `The first of ${plural(p.redirects.length, 'redirect')}` : 'Redirects'}</h4>${p.redirects.length ? `<ol>${few.map(r => `<li><span class="planner-path">${esc(decode(r.from))}</span><strong class="planner-path">${esc(decode(r.to))}</strong><small>${esc(r.why)}</small></li>`).join('')}</ol>` : `<p>${p.count.check ? 'No address changes by rule. Look at the ones to check by hand in the address file.' : `None needed: ${NAMES[p.to]} can serve every address as it is.`}</p>`}</div></div>`,
+    count: filters.map(([id, label, n], i) => `<button type="button" data-show="${id}" aria-pressed="${!i}">${i ? `<i class="is-${id}" aria-hidden="true"></i>` : ''}${label} <strong>${num(n)}</strong></button>`).join(''),
+    size: `<dt>${p.size} move</dt><dd>${p.why}</dd><dt>${p.price}</dt><dd>${p.time}, done by Synq</dd>`,
+    fixes: `<div class="planner-fixes">${fixes.map(note).join('')}</div>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li>${esc(f.title)}</li>`).join('')}</ul>` : ''}`,
+    rows: renderRows(p),
     keys: p.keys.length ? table(['Page', 'Why it matters', 'Title to keep', 'On the new site'], p.keys.map(k => [pathOf(k.path), esc(k.why), esc(k.title) || 'None yet', esc(k.now)]), 'Pages to protect') : '<p class="planner-more">Enter your address instead of a list, and we read your key pages.</p>',
-    todo: `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}</h4><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('')}</ol>`,
-    how: `Based on: ${esc(p.how.join(' · '))}.${p.score === null ? '' : ' The score starts at 100. A high finding takes off 8, a medium one 4, a low one 1, and changing addresses up to 10.'}`,
+    todo: `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}</h4>${t.items.map(i => `<label><input type="checkbox"><span>${esc(i)}</span></label>`).join('')}</li>`).join('')}</ol>`,
+    how: `Based on: ${esc(p.how.join(' · '))}.${p.score === null ? '' : ' <a class="link" href="#score">How the score works</a>'}`,
+    nfixes: num(fixes.length), nrows: num(p.rows.length), nkeys: num(p.keys.length), ntodo: num(p.todo.reduce((n, t) => n + t.items.length, 0)),
   };
 };
 

@@ -20,141 +20,49 @@
     ],
     "more": "More options",
     "from": "It runs on",
-    "list": "Old addresses, or a website that isn’t public: one on each line",
-    "example": "See the full example plan"
+    "list": "Old addresses, or a website that isn’t public: one on each line"
   },
   "plan": {
-    "eyebrow": "The full plan",
-    "title": "Every address, every fix,",
-    "titleGrey": "in one plan.",
-    "lede": "This example is a made-up company. Pick another platform above to see it change, or enter your address to replace it with your own."
+    "title": "Your migration plan",
+    "search": "Find an address",
+    "brief": "Tick things off as you go. Claude or ChatGPT can take the same list as a brief.",
+    "call": "Go through it with us"
   },
-  "checks": {
-    "eyebrow": "What the planner checks",
-    "title": "Six checks that save",
-    "titleGrey": "you a bad surprise.",
-    "lede": "They are what usually goes wrong in a move, and each one comes with its fix.",
-    "items": [
-      {
-        "icon": "list",
-        "name": "Every public address",
-        "text": "It reads your robots.txt and up to 36 sitemaps with 10,000 addresses. Without a sitemap, it follows your links.",
-        "note": "An address that nobody listed is an address that breaks on launch day."
-      },
-      {
-        "icon": "signpost",
-        "name": "What stays and what moves",
-        "text": "Each address is held against the rules of the new platform, and the redirects come as a file you can upload.",
-        "note": "Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">recommends</a> permanent redirects that lead straight to the new page."
-      },
-      {
-        "icon": "path",
-        "name": "Old addresses and dead links",
-        "text": "It tests the links on your key pages. Paste old addresses, such as an export from Search Console, and it tests those too.",
-        "note": "Other websites may still link to a page you deleted years ago."
-      },
-      {
-        "icon": "robot",
-        "name": "Google and AI assistants",
-        "text": "It finds pages hidden from Google, missing titles, and crawlers of ChatGPT, Claude and Perplexity that you turn away.",
-        "note": "An assistant can’t name a company whose pages it may not open."
-      },
-      {
-        "icon": "plugs",
-        "name": "Forms and tools",
-        "text": "It notes the forms on your key pages, and the tools on your homepage and inside Google Tag Manager.",
-        "note": "A copied form can look fine and send nothing. Each one needs a test."
-      },
-      {
-        "icon": "calendar",
-        "name": "Size, price and time",
-        "text": "It counts single pages and CMS collections, and says how big the move is and what it costs with us.",
-        "note": "The price becomes fixed after <a class=\"link\" href=\"intro.html\">a 30-minute call</a>, within 48 hours."
-      }
-    ]
-  },
+  "checks": [
+    "Every public address",
+    "What stays and what moves",
+    "Old addresses and dead links",
+    "Google and AI assistants",
+    "Forms and tools",
+    "Size, price and time"
+  ],
   "rules": {
-    "eyebrow": "The rules behind the plan",
-    "title": "Where your addresses",
-    "titleGrey": "can stay the same.",
-    "lede": "Each platform has its own rules for addresses and redirects. We read them in the official help pages on January 1, 2027.",
-    "labels": [
-      "Addresses",
-      "Redirects",
-      "Good to know"
-    ],
     "items": [
       {
         "id": "webflow",
         "name": "Webflow",
         "href": "services/webflow-development.html",
-        "cells": [
-          "Small letters, numbers and hyphens only. Pages can sit in folders, and a CMS item has <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961244391059-Manage-CMS-Collections\" target=\"_blank\" rel=\"noopener\">one folder</a> in front.",
-          "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan.",
-          "A new import <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961211526291-Import-export-301-redirects\" target=\"_blank\" rel=\"noopener\">replaces</a> the redirects you have."
-        ]
+        "redirects": "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan."
       },
       {
         "id": "framer",
         "name": "Framer",
         "href": "services/framer-development.html",
-        "cells": [
-          "Pages can sit in folders. CMS pages share one path with the name of the item at the end, such as /blog/my-article.",
-          "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin.",
-          "Framer <a class=\"link\" href=\"https://www.framer.com/guides/wordpress-to-framer-seo/\" target=\"_blank\" rel=\"noopener\">advises</a> against thousands of redirects at once, and lists them from the Pro plan."
-        ]
+        "redirects": "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin."
       },
       {
         "id": "astro",
         "name": "Astro",
         "href": "services/astro-development.html",
-        "cells": [
-          "Any address can stay. <a class=\"link\" href=\"https://docs.astro.build/en/guides/routing/\" target=\"_blank\" rel=\"noopener\">Files and folders</a> make the path, at any depth.",
-          "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern.",
-          "That file can’t look at what follows a question mark in an address."
-        ]
+        "redirects": "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern."
       },
       {
         "id": "nextjs",
         "name": "Next.js",
         "href": "services/nextjs-development.html",
-        "cells": [
-          "Any address can stay, because you write the routes yourself.",
-          "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel.",
-          "Vercel sends a 308, which Google treats as permanent, like a 301."
-        ]
+        "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel."
       }
     ]
-  },
-  "limits": {
-    "eyebrow": "What it can’t see",
-    "title": "A plan, not",
-    "titleGrey": "a promise.",
-    "lede": "The planner works from public pages. These four things need your own numbers, or a person.",
-    "items": [
-      {
-        "name": "Which pages earn their place",
-        "text": "Only Search Console and your analytics know which pages bring visitors and leads. Export both, and check those addresses first."
-      },
-      {
-        "name": "What your rankings will do",
-        "text": "Nobody can promise that they won’t move. Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">expects</a> a small or medium site to take a few weeks to settle."
-      },
-      {
-        "name": "Pages behind a login",
-        "text": "Member areas, app screens and drafts aren’t in a sitemap. Add them to the list yourself."
-      },
-      {
-        "name": "If you should move at all",
-        "text": "If your team is happy and the site is quick, staying is cheaper. <a class=\"link\" href=\"migrations.html#which-stack\">Compare the platforms</a> before you decide."
-      }
-    ]
-  },
-  "done": {
-    "eyebrow": "Done for you",
-    "title": "Rather not do",
-    "titleGrey": "this yourself?",
-    "lede": "Bring your plan to a 30-minute call. We check it with you, and you get a fixed price within 48 hours."
   },
   "faq": {
     "eyebrow": "Good to know",
@@ -174,6 +82,11 @@
         "id": "score",
         "q": "What does the score mean?",
         "a": "<p>It says how ready the site is to move, from 5 to 100. It starts at 100. Each finding takes points off: 8 for a high one, 4 for a medium one and 1 for a low one. Addresses that have to change take off up to 10 more. It measures the work before the move, not the quality of your website.</p>"
+      },
+      {
+        "id": "limits",
+        "q": "What can’t the planner see?",
+        "a": "<p>Which pages earn their place: only Search Console and your analytics know that, so export both first. Pages behind a login, because they aren’t in a sitemap. And what your rankings will do: Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">expects</a> a small or medium site to take a few weeks to settle. If your team is happy and the site is quick, staying is cheaper. <a class=\"link\" href=\"migrations.html#which-stack\">Compare the platforms</a></p>"
       },
       {
         "id": "privacy",
@@ -882,5 +795,19 @@
       "Google Analytics",
       "LinkedIn Insight"
     ]
+  },
+  "check": {
+    "title": "Check one address",
+    "titleGrey": "on all four platforms.",
+    "lede": "Type an old address and see if it can stay, where it goes if not, and how each platform takes the redirect.",
+    "label": "Old address",
+    "samples": [
+      "/2024/05/our-launch",
+      "/about-us.html",
+      "/Our_Team",
+      "/category/news",
+      "/files/price-list.pdf"
+    ],
+    "note": "The rules come from the help pages of each platform, read on January 1, 2027."
   }
 }
