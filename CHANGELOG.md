@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 9.57.4 · 2027-01-01
+- Client logo strip (Usman): the 89transfers logo is gone, from the strip and from the files.
+
 ## 9.57.2 · 2027-01-01
 - `/team/usman-qureshi` (Usman): "3x design award winner" in the hero in place of the LogoLounge name, 20K+ followers across platforms, 3 design awards in the numbers, and "Articles by Usman." in one line. X joins the profile icons.
 
