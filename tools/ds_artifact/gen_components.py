@@ -141,7 +141,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--text` (`width="text"`: the container is as wide as the text of an article), `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -255,23 +255,25 @@ comp('MigrationPlanner', 'Content', 1100, """
 # Migration planner
 A free tool: an address and a new platform go in, a plan for the move comes out. Used on `/tools/migration-planner`.
 
-**Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` on a Mist section with the id `plan` and `hidden`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the whole header is dark, scrolled and with a menu open too. Copy and example: `src/data/migration-planner.json`.
+**Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` in `<Section tone="muted" width="text" id="plan">`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the whole header is dark, scrolled and with a menu open too. Copy and example: `src/data/migration-planner.json`.
 
-**Order** the page shows one thing at a time. First the field and one example card. The plan is closed until a website is scanned or "See an example plan" is pressed; then the page goes to it. Platform, old platform and a list of old URLs are under "Options".
+**Order** the field with one example card, then the plan as a dashboard. It shows the example until a website is scanned; then the page goes to it. "See an example plan" goes there too. Platform, old platform and a list of old URLs are under "Options".
 
-**Card and summary** both say the same in the same order: a ring with the score, one sentence, the issues by weight, numbers with an icon, and what to fix first. While a website is read, the card shows the steps and the ring fills.
+**Card** a ring with the score, one sentence, the issues by weight, three numbers and what to fix first. While a website is read, it shows the steps and the ring fills.
 
-**Plan** a dark summary with the platforms on top and the price at the end, then one white card with five tabs: "Issues found" (cards with a pill and "How to fix it"), "Pages to protect" (rank, share of the pages that link to it, and what to keep), "Redirect map" (files, search, filter; what changes comes first; 100 rows are drawn, the file has all), "Tools and timeline" (can be ticked off, nothing is stored), "How we checked" (with "See the fix", and the plan as PDF or text). Panels are as tall as their content; only the list of URLs scrolls. Opening a tab never moves the page.
+**Dashboard** one white window, as wide as the text of an article (`--container-text`): the website and the platforms, seven tabs in one row, the open tab, the price and the files. "Overview" has the score, four numbers that lead to their tab, what to fix first and what happens to the URLs by type. "Issues" and "Pages to protect" are rows that open. "Redirect map" has the file, a filter and a search; what changes comes first; 100 rows are drawn, the file has all. "Tools", "Timeline" (can be ticked off, nothing is stored) and "Checks" (with "See the fix") follow. Only the list of URLs scrolls inside the window. On a phone the row of tabs scrolls sideways. Opening a tab never moves the page.
 
 **Behaviour** the same code draws the example while the page is built and a visitor's plan in the browser (`src/scripts/lib/migration-plan.ts`). The button reads the website in five steps (`src/scripts/lib/migration-scan.ts`, `/api/plan`); a list pasted on its own stays in the browser, beside a website the URLs no sitemap lists are tested. The address bar then holds a link that makes the plan again. A step without an answer leaves its facts out, and "How we checked" says what the plan is based on.
 
 **Score** 100, less 8 for a high issue, 4 for a medium one, 1 for a low one, and up to 10 for URLs that change. From 80 "Ready to move", from 50 "Almost ready". The question "What does the score mean?" explains it. A pasted list has no score; its ring shows how many URLs can stay.
 
-**Color** one accent: the full color is high or a redirect, the light one is medium or by hand, gray is the rest, and the word stands in every pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. On rows and small cards the color is the left edge only, and the word stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+
+**Logos** wherever a platform or a tool is named, its logo stands in front of the name: `withLogos()` in `src/scripts/lib/platform-names.ts` for trusted or escaped text, `<PlatformSymbols>` once in the page (the form has it). A new name needs its mark in `src/icons/platform` and in both files. Black marks take the color of the text.
 
 **Words** say URL or page, never address: that reads as an email or a street.
 
-**Accessibility** a labelled field, select and radio group; an error is linked to the field and the field takes the focus. Each step and "Copied" are announced. When the plan opens, it takes the focus. Tabs work with the arrow keys. "How to fix it" is a native `details`, one open at a time; an issue pressed in the summary opens its card and takes the focus there. Filters and platforms are buttons with `aria-pressed`. Text from a scanned website is escaped before it is shown.
+**Accessibility** a labelled field, select and radio group; an error is linked to the field and the field takes the focus. Each step and "Copied" are announced. After a scan the plan takes the focus. Tabs work with the arrow keys. "How to fix it" is a native `details`, one open at a time; an issue pressed in the overview or a check opens its row and takes the focus there. Filters and platforms are buttons with `aria-pressed`. Text from a scanned website is escaped before it is shown.
 """, '<div style="display:grid;gap:24px;padding:24px;background:var(--color-surface-raised)">' + '<div style="padding:24px;background:var(--color-surface-inverse);color:var(--color-text-inverse)">' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner-hero">.*?(?=</div></section>)') + '</div>' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner" id="planner"[^>]*>.*?(?=\s*</div>\s*</section>)') + '</div>')
 
 comp('HeroGlow', 'Content', 420, """
@@ -317,7 +319,7 @@ comp('MethodCards', 'Content', 520, """
 # Method cards
 The steps of a method as Mist cards with an icon and a number: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
 
-**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `raised` for white cards on Mist.
+**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `columns={2}` for a narrow section; `raised` for white cards on Mist.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
 

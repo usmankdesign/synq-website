@@ -1,8 +1,8 @@
 ---
 // Section: one page band with the standard vertical rhythm and a centred container.
-// space: default | compact | continue (less space above, after a section on the same background) | flush-top | flush-bottom. rounded: round top corners, for the first Mist or black section after a white one. tone: default | muted (Mist; cards inside use tone="raised") | inverse. See design-system/components/composition.md.
-interface Props { as?: string; space?: 'default' | 'compact' | 'continue' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'muted' | 'inverse'; labelledby?: string; id?: string; class?: string; rounded?: boolean; container?: boolean; hidden?: boolean }
-const { as: Tag = 'section', space = 'default', tone = 'default', labelledby, id, class: extra, rounded = false, container = true, hidden } = Astro.props;
-const cls = ['section', space !== 'default' && `section--${space}`, tone !== 'default' && `section--${tone}`, rounded && 'section--rounded', extra].filter(Boolean).join(' ');
+// space: default | compact | continue (less space above, after a section on the same background) | flush-top | flush-bottom. rounded: round top corners, for the first Mist or black section after a white one. tone: default | muted (Mist; cards inside use tone="raised") | inverse. width: text makes the container as wide as the text of an article. See design-system/components/composition.md.
+interface Props { as?: string; space?: 'default' | 'compact' | 'continue' | 'flush-top' | 'flush-bottom'; tone?: 'default' | 'muted' | 'inverse'; labelledby?: string; id?: string; class?: string; rounded?: boolean; container?: boolean; width?: 'default' | 'text' }
+const { as: Tag = 'section', space = 'default', tone = 'default', labelledby, id, class: extra, rounded = false, container = true, width = 'default' } = Astro.props;
+const cls = ['section', space !== 'default' && `section--${space}`, tone !== 'default' && `section--${tone}`, rounded && 'section--rounded', width === 'text' && 'section--text', extra].filter(Boolean).join(' ');
 ---
-<Tag class={cls} id={id} aria-labelledby={labelledby} hidden={hidden}>{container ? <div class="container"><slot /></div> : <slot />}</Tag>
+<Tag class={cls} id={id} aria-labelledby={labelledby}>{container ? <div class="container"><slot /></div> : <slot />}</Tag>

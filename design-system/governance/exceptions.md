@@ -2,6 +2,11 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 10.1.0 changes
+| Change | Reason | Screenshot diff |
+|---|---|---|
+| On `/tools/migration-planner` every section between the hero and the closing call to action is as wide as the text of an article (810px at desktop), so its left edge differs from the header's | Usman asked for it on 2027-01-02. `<Section width="text">`; listed in `tools/consistency.py` | This page only |
+
 ## 9.58.0 changes
 
 | Change | Reason | Where |

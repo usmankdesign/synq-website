@@ -4,4 +4,4 @@ import '../../css/components/learn-more.css';
 interface Props { label?: string; links: { href: string; label: string }[] }
 const { label = 'Learn more', links } = Astro.props;
 ---
-<nav class="learn-more" aria-label={label}><p>{label}</p><ul>{links.map(l => <li><a class="tag tag--muted" href={l.href}>{l.label}</a></li>)}</ul></nav>
+<nav class="learn-more" aria-label={label}><p>{label}</p><ul>{links.map(l => <li><a class="tag tag--muted" href={l.href} set:html={l.label} /></li>)}</ul></nav>

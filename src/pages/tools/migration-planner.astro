@@ -1,6 +1,6 @@
 ---
 // Migration planner: a free tool at /tools/migration-planner (Usman, 2027-01-01). Copy, sources and the example are in src/data/migration-planner.json; the scan is functions/api/plan.ts.
-// The example plan is in the page, closed until "See an example plan" or a scan. Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
+// The plan is a dashboard under the hero and shows the example until a scan. Everything after the hero is as wide as the text of an article (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -8,7 +8,6 @@ import Eyebrow from '../../components/Eyebrow.astro';
 import Section from '../../components/Section.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
-import AsideSplit from '../../components/AsideSplit.astro';
 import MigrationPlanner from '../../components/MigrationPlanner.astro';
 import HeroGlow from '../../components/HeroGlow.astro';
 import MethodCards from '../../components/MethodCards.astro';
@@ -17,9 +16,11 @@ import AccordionList from '../../components/AccordionList.astro';
 import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/migration-planner.json';
+import { withLogos } from '../../scripts/lib/platform-names';
 import '../../../css/components/header-inverse.css';
 import '../../../css/components/accent-flame.css';
 
+const named = <T extends { text: string }>(m: T): T => ({ ...m, text: withLogos(m.text) });
 const URL = 'https://synq.design/tools/migration-planner';
 const ORG = { '@id': 'https://synq.design/#org' };
 const ld = {
@@ -69,28 +70,28 @@ const ld = {
 </MigrationPlanner>
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h" hidden>
+<Section tone="muted" id="plan" labelledby="plan-h" width="text">
 <h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section id="checks" labelledby="checks-h">
-<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" layout="split" />
-<MethodCards items={data.scanned.items} columns={4} numbered={false} />
+<Section id="checks" labelledby="checks-h" width="text">
+<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
+<MethodCards items={data.scanned.items.map(named)} columns={2} numbered={false} />
 </Section>
 
-<Section tone="muted" id="checklist" labelledby="checklist-h">
-<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" layout="split" />
-<MethodCards items={data.checklist.items} raised />
+<Section tone="muted" id="checklist" labelledby="checklist-h" width="text">
+<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" />
+<MethodCards items={data.checklist.items} columns={2} raised />
 </Section>
 
-<div class="container"><LearnMore links={data.learn} /></div>
-
-<Section id="questions" labelledby="questions-h">
-<AsideSplit>
-<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
-<AccordionList items={data.faq.items} />
-</AsideSplit>
+<Section id="questions" labelledby="questions-h" width="text">
+<Stack gap="xl">
+<LearnMore links={data.learn.map(l => ({ ...l, label: withLogos(l.label) }))} />
+<div><SectionHead eyebrow={data.faq.eyebrow} title={data.faq.title} id="questions-h" />
+<AccordionList items={data.faq.items.map(q => ({ ...q, a: withLogos(q.a) }))} /></div>
+<ContactCard />
+</Stack>
 </Section>
 
 <Cta />

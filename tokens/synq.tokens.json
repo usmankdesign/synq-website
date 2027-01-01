@@ -4690,6 +4690,16 @@
      "name": "--container-sm"
     }
    }
+  },
+  "text": {
+   "$value": "calc(var(--article-width)*1.125)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "calc(var(--article-width)*1.125)",
+     "name": "--container-text"
+    }
+   }
   }
  },
  "grid": {

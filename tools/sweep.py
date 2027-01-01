@@ -33,7 +33,6 @@ with sync_playwright() as p:
     for page in PAGES:
         ctx = b.new_context(viewport={'width': 1920, 'height': 900}); ctx.route('**/*', local_only)
         pg = ctx.new_page(); pg.goto(url(SITE, f'{page}.html')); pg.wait_for_timeout(500)
-        pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
         pg.evaluate("document.querySelectorAll('.reveal,.reveal-clip').forEach(e=>e.classList.add('is-visible'))")
         bad = 0
         for w in WIDTHS:
