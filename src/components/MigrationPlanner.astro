@@ -1,7 +1,7 @@
 ---
-// MigrationPlanner: the two parts of /tools/migration-planner. part="form": the website field beside a card with an example result, for the black page header. part="plan": the plan as a dashboard, one white window with its tabs on top.
+// MigrationPlanner: the two parts of /tools/migration-planner. part="form": the website field beside a card with an example result, for the black page header. part="plan": the whole plan, one dark summary and one white card with tabs.
 // Both are drawn from the example while the page is built, by the code that draws a visitor's own plan (src/scripts/lib/migration-plan.ts, started by src/scripts/pages/migration-planner.ts).
-// The window shows the example until a website is scanned. The slot of the form is the title of the page. See design-system/components/migration-planner.md.
+// The plan is hidden until a website is scanned or "See an example plan" is pressed. The slot of the form is the title of the page. See design-system/components/migration-planner.md.
 import AstroFlame from './AstroFlame.astro';
 import Button from './Button.astro';
 import CheckMark from './CheckMark.astro';
@@ -16,7 +16,7 @@ interface Props { part: 'form' | 'plan' }
 const { part } = Astro.props;
 const f = data.form;
 const plan = renderPlan(buildPlan(data.example as unknown as Scan, 'framer'));
-const tabs = [{ id: 'overview', label: 'Summary' }, { id: 'fixes', label: 'Issues', n: 'nfixes' }, { id: 'rows', label: 'Redirect map', n: 'nrows' }, { id: 'tools', label: 'Tools', n: 'ntools' }, { id: 'todo', label: 'Steps' }] as const;
+const tabs = [{ id: 'fixes', label: 'Issues found', n: 'nfixes' }, { id: 'types', label: 'URL inventory' }, { id: 'rows', label: 'Redirect map', n: 'nrows' }, { id: 'keys', label: 'Pages to protect', n: 'nkeys' }, { id: 'tools', label: 'Tools', n: 'ntools' }, { id: 'todo', label: 'Checklist' }, { id: 'checks', label: 'How we checked' }] as const;
 ---
 {part === 'form' ? <div class="planner-hero">
 <div class="planner-intro"><slot />
@@ -33,17 +33,24 @@ const tabs = [{ id: 'overview', label: 'Summary' }, { id: 'fixes', label: 'Issue
 </form></div>
 <div class="planner-card" id="planner-card" role="group" aria-label="Result"><span class="tag tag--accent" id="planner-tag">Example</span><div data-part="card" set:html={plan.card} /></div>
 </div>
-: <div class="planner" id="planner" tabindex="-1" role="group" aria-label={data.plan.name} data-yours={data.plan.yours}>
-<div class="planner-top"><div class="planner-whose"><h3 class="planner-route" id="planner-name" data-part="route" set:html={plan.route} /><span class="tag tag--muted" data-tag>Example</span></div>
-<div class="planner-toward"><span id="planner-toward">Moving to</span><div class="planner-to" role="group" aria-labelledby="planner-toward">{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><Icon name={`platform/${p.id}`} /><span>{p.name}</span></button>)}</div></div></div>
+: <div class="planner" id="planner" tabindex="-1" role="group" aria-label={data.plan.title}>
+<div class="planner-note" data-example><p><strong>{data.plan.example}</strong> {data.plan.try}</p><Button size="sm" data-try>{f.button}</Button></div>
+<div class="planner-sum">
+<div class="planner-top"><div class="planner-whose"><h3 class="planner-route" id="planner-name" data-part="route" set:html={plan.route} /><span class="tag tag--accent" data-tag>Example</span></div>
+<div class="planner-to" role="group" aria-label={f.to}>{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><Icon name={`platform/${p.id}`} /><span>{p.name}</span></button>)}</div></div>
+<div class="planner-main" data-part="sum" set:html={plan.sum} />
+<div class="planner-offer"><p data-part="size" set:html={plan.size} /><div><button type="button" class="link link--inverse" data-do="redirects">Download redirect map</button><Button variant="inverse" href="intro.html">{data.plan.call}</Button></div></div>
+</div>
+<div class="planner-plan">
 <div class="planner-tabs" role="tablist" aria-label="Parts of the plan">{tabs.map((t, i) => <button type="button" role="tab" id={`tab-plan-${t.id}`} aria-controls={`plan-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}>{t.label}{'n' in t && <span data-part={t.n} set:html={plan[t.n]} />}</button>)}</div>
 {tabs.map((t, i) => <div class="planner-panel" role="tabpanel" tabindex="0" id={`plan-${t.id}`} aria-labelledby={`tab-plan-${t.id}`} hidden={i > 0}>
+{t.id === 'keys' && <p class="planner-lede">{data.plan.keys}</p>}
+{t.id === 'types' && <p class="planner-lede">{data.plan.types}</p>}
 {t.id === 'todo' && <div class="planner-bar"><p class="planner-lede">{data.plan.brief}</p><Button size="sm" data-do="text">Download the brief</Button></div>}
-{t.id === 'rows' && <><div class="planner-bar"><p class="planner-lede" data-part="moves" set:html={plan.moves} /><Button size="sm" variant="primary" data-do="redirects">Download redirect map</Button></div>
-<div class="planner-bar"><div class="planner-show" role="group" aria-label="Show" data-part="count" set:html={plan.count} /><div class="planner-find"><Icon name="search" /><label class="sr-only" for="planner-find">{data.plan.search}</label><input id="planner-find" type="search" placeholder={data.plan.search} autocomplete="off" spellcheck="false"></div></div></>}
+{t.id === 'rows' && <div class="planner-bar"><p class="planner-lede" data-part="moves" set:html={plan.moves} /><Button size="sm" variant="primary" data-do="redirects">Download redirect map</Button><Button size="sm" data-do="addresses">All URLs</Button><Button size="sm" data-do="cloudflare">For Cloudflare</Button></div>
+<div class="planner-bar"><div class="planner-find"><Icon name="search" /><label class="sr-only" for="planner-find">{data.plan.search}</label><input id="planner-find" type="search" placeholder={data.plan.search} autocomplete="off" spellcheck="false"></div><div class="planner-show" role="group" aria-label="Show" data-part="count" set:html={plan.count} /></div>}
 <div data-part={t.id} set:html={plan[t.id]} />
-{t.id === 'rows' && <div class="planner-bar planner-files"><Button size="sm" data-do="addresses">All URLs as a list</Button><Button size="sm" data-do="cloudflare">Redirects for Cloudflare</Button></div>}
-{t.id === 'fixes' && <details class="planner-all"><summary><span class="link">{data.plan.checked}</span></summary><div data-part="checks" set:html={plan.checks} /><p class="planner-how" data-part="how" set:html={plan.how} /></details>}</div>)}
-<div class="planner-offer"><p data-part="size" set:html={plan.size} /><div><Button size="sm" data-do="link" hidden>Copy link</Button><Button size="sm" data-do="mail" hidden>Email it</Button><Button size="sm" data-do="print">Save as PDF</Button><Button size="sm" variant="primary" href="intro.html">{data.plan.call}</Button></div></div>
+{t.id === 'checks' && <div class="planner-bar planner-files"><Button size="sm" data-do="print">Save as PDF</Button><Button size="sm" data-do="link" hidden>Copy link</Button><Button size="sm" data-do="mail" hidden>Email it</Button><p class="planner-how" data-part="how" set:html={plan.how} /></div>}</div>)}
+</div>
 <p class="sr-only" role="status" id="planner-done"></p>
 </div>}

@@ -1,6 +1,6 @@
 ---
 // Migration planner: a free tool at /tools/migration-planner (Usman, 2027-01-01). Copy, sources and the example are in src/data/migration-planner.json; the scan is functions/api/plan.ts.
-// The plan is a dashboard under the hero and shows the example until a scan. Everything after the hero is as wide as the text of an article (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
+// The example plan is in the page, closed until "See an example plan" or a scan; it has the full width, the text sections after it are as wide as an article (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -70,8 +70,8 @@ const ld = {
 </MigrationPlanner>
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h" width="text">
-<SectionHead title={data.plan.title} titleGrey={data.plan.titleGrey} lede={data.plan.lede} id="plan-h" />
+<Section tone="muted" id="plan" labelledby="plan-h" hidden>
+<h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 

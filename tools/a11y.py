@@ -42,6 +42,7 @@ with sync_playwright() as p:
             ctx = b.new_context(bypass_csp=True, viewport={'width': w, 'height': 900})
             ctx.route('**/*', local_only)
             pg = ctx.new_page(); pg.goto(url(site, f'{page}.html')); pg.wait_for_timeout(400)
+            pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
             pg.add_style_tag(content='*{transition:none!important;animation:none!important}')
             pg.evaluate("()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'))")
             pg.add_script_tag(content=AXE)

@@ -24,10 +24,14 @@
   "example": "See an example plan"
  },
  "plan": {
-  "title": "One scan,", "titleGrey": "one clear plan.", "lede": "This is an example: a made-up company that moves from WordPress to Framer. Scan your site above, and your own plan takes its place.", "yours": "Made from your public pages. Start with the issues, then take the redirect map to your new site.", "name": "Migration plan", "checked": "Everything we checked",
-  "search": "Find a URL",
-  "brief": "Tick off what is done. Nothing is stored. The brief holds the whole plan as text, for your team or your AI assistant.", "call": "Book a call"
- },
+    "title": "Your migration plan",
+    "example": "This is an example for a made-up site.", "try": "A real scan uses the same rules. Try your own website.",
+    "search": "Find a URL",
+    "types": "Every URL we found, by type and pattern, and what happens to it on the new platform.",
+    "keys": "Keep the URL, title and description of these pages exactly as they are. The ones with the most links come first.",
+    "brief": "Tick off what is done. Nothing is stored. The brief holds the whole plan as text, for your team or your AI assistant.",
+    "call": "Book a call"
+  },
  "checks": [
   "Every public URL",
   "What stays and what moves",

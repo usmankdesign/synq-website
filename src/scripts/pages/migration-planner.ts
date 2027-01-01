@@ -4,8 +4,8 @@ import { $, $$, byId, reducedMotion } from '../lib/dom';
 import { tabSwitch } from '../lib/tab-switch';
 import type { Scan, Source, Target } from '../lib/migration-plan';
 
-const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card');
-if (form && board && card) {
+const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card'), part = byId('plan');
+if (form && board && card && part) {
   const rules = () => import('../lib/migration-plan');
   const example = async () => (await import('../../data/migration-planner.json')).example as unknown as Scan;
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
@@ -21,7 +21,7 @@ if (form && board && card) {
     const parts = (await rules()).renderPlan(await plan());
     $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
-    if (scan) $('.section-head p', board.parentElement!)!.textContent = board.dataset.yours!;
+    $('[data-example]', board)!.hidden = !!scan;
     mine.textContent = scan ? 'Your plan' : 'Example'; find.value = '';
     $$('[data-to]', board).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === target())));
     $$('[data-do="link"],[data-do="mail"]', board).forEach(b => { b.hidden = !scan || !!scan.list; });
@@ -38,7 +38,7 @@ if (form && board && card) {
   };
   const see = (e: HTMLElement) => e.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) see(card); };
-  const open = () => { board.focus({ preventScroll: true }); see(board); };
+  const open = () => { part.hidden = false; board.focus({ preventScroll: true }); see(board); };
   const run = async () => {
     if (busy) return;
     const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
@@ -63,6 +63,7 @@ if (form && board && card) {
     open();
   };
   form.addEventListener('submit', e => { e.preventDefault(); void run(); });
+  $('[data-try]', board)!.addEventListener('click', () => { form.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' }); site.focus({ preventScroll: true }); });
   byId('planner-example')!.addEventListener('click', open);
   form.addEventListener('focusin', () => void rules(), { once: true });
   form.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[name="to"],select')) void draw(); });
