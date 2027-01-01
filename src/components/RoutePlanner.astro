@@ -3,6 +3,7 @@
 // Radio buttons and CSS :has(), no script: every route is in the page for readers, search and AI. A route with a page of its own opens it, the others open the booking page.
 // See design-system/components/route-planner.md.
 import type data from '../data/migrations.json';
+import AstroFlame from './AstroFlame.astro';
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import PlatformLogo from './PlatformLogo.astro';
@@ -16,11 +17,11 @@ const target = (id: string) => p.targets.find(t => t.id === id)!;
 const href = (from: string, to: string) => p.routes.find(r => r.from === from && r.to === to)?.href ?? 'intro.html';
 ---
 <div class="route-planner">
-<svg class="route-flame" aria-hidden="true"><defs><linearGradient id="astro-flame" x1="0" y1=".91" x2="1.17" y2=".41"><stop stop-color="#D83333" /><stop offset="1" stop-color="#F041FF" /></linearGradient></defs></svg>
+<AstroFlame />
 <div class="route-pick">
 <fieldset class="route-sources"><legend class="sr-only">{p.from}</legend>{p.sources.map((s, i) => <label class="route-source"><input type="radio" name="route-from" value={s.id} checked={i === 0}><PlatformLogo id={s.id} /><span>{s.name}</span><b>{s.routes.length}<span class="sr-only"> routes</span></b></label>)}</fieldset>
 <div class="route-panel">
-{p.sources.map(s => <div class="route-from" data-from={s.id} role="group" aria-label={`Routes from ${s.name}`}>
+{p.sources.map(s => <div class="route-from" id={`from-${s.id}`} data-from={s.id} role="group" aria-label={`Routes from ${s.name}`}>
 <div class="route-head"><PlatformLogo id={s.id} size="md" /><h3><span>{p.from}</span>{s.name}</h3></div>
 <ul>{s.routes.map(r => { const t = target(r.to); return <li><a class="route-card" href={href(s.id, r.to)}><PlatformLogo id={r.to} size="md" /><span class="route-card-text"><strong>{s.name} to {t.name}</strong><span>{r.text}</span></span><span class="tag tag--sm">{t.kind}</span><span class="link-card-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></li>; })}</ul>
 </div>)}
@@ -38,3 +39,9 @@ const href = (from: string, to: string) => p.routes.find(r => r.from === from &&
 </div>
 <p class="route-other">{other.text} <TextLink href={other.href}>{other.label}</TextLink></p>
 </div>
+<script>
+// A link from another page opens the platform it names: /migrations#from-framer. The import keeps this in a file: our security header blocks inline scripts.
+import { $ } from '../scripts/lib/dom';
+const pick = (): void => { const i = $<HTMLInputElement>(`[name="route-from"][value="${CSS.escape(location.hash.replace('#from-', ''))}"]`); if (i) i.checked = true; };
+pick(); addEventListener('hashchange', pick);
+</script>

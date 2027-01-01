@@ -1,0 +1,14 @@
+---
+// FactTable: facts in words, side by side: platforms with their marks across the top, or a question, our pick and the reason. On a white section.
+// own: the first column is the platform the page is about: white, with a tag. Checks or no checks per option is the choice table; us beside other studios is the compare table.
+// Below 760px every row is a block, each fact under the name of its column. See design-system/components/fact-table.md.
+import PlatformLogo from './PlatformLogo.astro';
+import '../../css/components/fact-table.css';
+interface Props { label: string; corner: string; own?: string; heads: { name: string; marks?: string[] }[]; rows: { name: string; on?: boolean; cells: { text: string; marks?: string[] }[] }[]; note?: { text: string; href: string; label: string } }
+const { label, corner, own, heads, rows, note } = Astro.props;
+---
+<div class:list={['fact-table', own && 'fact-table--own']}><table aria-label={label}>
+<thead><tr><th scope="col">{corner}</th>{heads.map((h, i) => <th scope="col"><div>{h.marks && <span class="fact-marks" aria-hidden="true">{h.marks.map(m => <PlatformLogo id={m} />)}</span>}{h.name}{own && !i && <span class="tag tag--sm">{own}</span>}</div></th>)}</tr></thead>
+<tbody>{rows.map(r => <tr class:list={[r.on && 'is-on']}><th scope="row">{r.name}</th>{r.cells.map((c, i) => <td data-label={heads[i]!.name}><div>{c.marks && <span class="fact-marks" aria-hidden="true">{c.marks.map(m => <PlatformLogo id={m} />)}</span>}{c.text}</div></td>)}</tr>)}</tbody>
+</table></div>
+{note && <p class="fact-note">{note.text} <a class="link" href={note.href}>{note.label}</a></p>}

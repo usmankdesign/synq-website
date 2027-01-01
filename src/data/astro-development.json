@@ -56,6 +56,272 @@
    "label": "See all projects"
   }
  },
+ "why": {
+  "eyebrow": "Why Astro",
+  "title": "Three reasons teams",
+  "titleGrey": "choose Astro.",
+  "lede": "Astro was made for websites full of content. It does less in the browser, so visitors, Google and AI tools get the page at once.",
+  "link": {
+   "href": "https://docs.astro.build/en/concepts/why-astro/",
+   "label": "Read why Astro was made"
+  },
+  "items": [
+   {
+    "name": "Light from the start",
+    "text": "Astro sends finished pages. Script is added only to the part that needs it, such as a calculator or a menu.",
+    "picture": {
+     "kind": "bars",
+     "title": "Homepage",
+     "tag": [
+      "0.6 s",
+      "blue"
+     ],
+     "alt": "Example: what a homepage loads. Words, pictures and styles load, and the bar for script is empty",
+     "rows": [
+      [
+       "Words",
+       "14 KB",
+       "22%",
+       "orange"
+      ],
+      [
+       "Styles",
+       "18 KB",
+       "30%",
+       "blue"
+      ],
+      [
+       "Pictures",
+       "96 KB",
+       "84%",
+       "yellow"
+      ],
+      [
+       "Script",
+       "0 KB",
+       "0%",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Edited by marketing",
+    "text": "Your team writes in a CMS with clear fields. Nobody has to open the code to publish a story or fix a word.",
+    "picture": {
+     "kind": "fields",
+     "title": "Customer story",
+     "tag": [
+      "Draft",
+      "orange"
+     ],
+     "alt": "Example: a story in a CMS with a title and a summary, and a button to publish it",
+     "rows": [
+      [
+       "Title",
+       "A faster first week"
+      ],
+      [
+       "Summary",
+       "How one team saves a day"
+      ]
+     ],
+     "foot": [
+      "eye",
+      "Preview",
+      "Publish"
+     ]
+    }
+   },
+   {
+    "name": "Every address can stay",
+    "text": "Your pages keep the addresses they have today. Where one has to change, the old address leads to the new one.",
+    "picture": {
+     "kind": "rows",
+     "title": "Addresses",
+     "tag": [
+      "Checked",
+      "blue"
+     ],
+     "alt": "Example: four old addresses. Three stay the same and one leads to a new address",
+     "rows": [
+      [
+       "link",
+       "/pricing",
+       "Same",
+       ""
+      ],
+      [
+       "link",
+       "/blog/launch",
+       "Same",
+       ""
+      ],
+      [
+       "link",
+       "/customers",
+       "Same",
+       ""
+      ],
+      [
+       "retry",
+       "/about-us",
+       "To /about",
+       "yellow"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "platforms": {
+  "eyebrow": "Framer, Webflow or code?",
+  "title": "When Astro is right,",
+  "titleGrey": "and when it is not.",
+  "lede": "Astro wins on speed and ownership. A visual builder wins when marketing wants to draw its own pages.",
+  "label": "Astro, Framer and Webflow, compared",
+  "corner": "What matters",
+  "own": "This page",
+  "heads": [
+   {
+    "name": "Astro",
+    "marks": [
+     "astro"
+    ]
+   },
+   {
+    "name": "Framer",
+    "marks": [
+     "framer"
+    ]
+   },
+   {
+    "name": "Webflow",
+    "marks": [
+     "webflow"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "Best for",
+    "cells": [
+     {
+      "text": "Marketing sites, blogs and docs"
+     },
+     {
+      "text": "Design-led marketing sites"
+     },
+     {
+      "text": "Marketing sites with a lot of content"
+     }
+    ]
+   },
+   {
+    "name": "Who edits pages",
+    "cells": [
+     {
+      "text": "Words in a CMS, layouts in code"
+     },
+     {
+      "text": "Marketing, right on the page"
+     },
+     {
+      "text": "Writers in a simple editor, builders in the Designer"
+     }
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     {
+      "text": "Two weeks for a page, four to six for a site"
+     },
+     {
+      "text": "The quickest of the three"
+     },
+     {
+      "text": "A little longer, for the content setup"
+     }
+    ]
+   },
+   {
+    "name": "CMS",
+    "cells": [
+     {
+      "text": "The CMS you choose, in the shape you need"
+     },
+     {
+      "text": "Simple collections, up to 2,500 items on Pro"
+     },
+     {
+      "text": "Linked collections, made to grow"
+     }
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     {
+      "text": "Anything, loaded only where needed"
+     },
+     {
+      "text": "Its strongest side, no code needed"
+     },
+     {
+      "text": "Strong, takes longer to set up"
+     }
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     {
+      "text": "Almost any host, in your account"
+     },
+     {
+      "text": "Included in the plan"
+     },
+     {
+      "text": "Included in the plan"
+     }
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     {
+      "text": "A few live parts, not a whole app"
+     },
+     {
+      "text": "Not made for it"
+     },
+     {
+      "text": "Basic, through other tools"
+     }
+    ]
+   },
+   {
+    "name": "Look elsewhere if",
+    "cells": [
+     {
+      "text": "People log in on every page"
+     },
+     {
+      "text": "You publish hundreds of pages"
+     },
+     {
+      "text": "Speed of editing matters most"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+   "href": "intro.html",
+   "label": "Ask us"
+  }
+ },
  "schedule": {
   "eyebrow": "Our process",
   "title": "How an Astro",
@@ -75,7 +341,7 @@
     "lanes": [
      {
       "name": "You",
-      "text": "Decisions, notes and sign-off",
+      "text": "Decisions, notes and sign-offs",
       "icon": "users",
       "hue": "neutral",
       "steps": [
@@ -105,14 +371,14 @@
         ]
        },
        {
-        "name": "Pick a direction",
+        "name": "Content OK",
         "icon": "checks",
         "start": 1.1,
-        "end": 2.3,
+        "end": 2.2,
         "row": 1,
-        "text": "You choose one of the design directions, so every page after it has a clear target.",
+        "text": "You approve the pages, the words and the content types behind them.",
         "keep": [
-         "Approved direction"
+         "Approved content model"
         ],
         "milestone": true
        },
@@ -120,7 +386,7 @@
         "name": "Weekly notes",
         "icon": "pencil",
         "start": 2.5,
-        "end": 4.8,
+        "end": 4.5,
         "row": 2,
         "text": "You comment on real pages once a week, all in one place.",
         "keep": [
@@ -128,14 +394,27 @@
         ]
        },
        {
-        "name": "Sign-off",
-        "icon": "checklist",
-        "start": 4,
+        "name": "Design OK",
+        "icon": "swatches",
+        "start": 3,
+        "end": 4,
+        "row": 1,
+        "text": "You approve the finished design, so the build has a clear target.",
+        "keep": [
+         "Approved design"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Training",
+        "icon": "graduation",
+        "start": 4.25,
         "end": 5.1,
         "row": 1,
-        "text": "You walk through the finished site and approve it.",
+        "text": "Your team edits its first page in the new Astro site with us on the call.",
         "keep": [
-         "Approved site"
+         "Recorded walkthrough",
+         "Written notes"
         ],
         "milestone": true
        },
@@ -157,141 +436,122 @@
       ]
      },
      {
-      "name": "Strategy",
-      "text": "Message, page plan, copy",
-      "icon": "compass",
+      "name": "Content",
+      "text": "Model, words, pages",
+      "icon": "article",
       "hue": "pink",
       "steps": [
        {
-        "name": "Research",
-        "icon": "magnifier",
+        "name": "Scope and stack",
+        "icon": "compass",
         "start": 0.08,
-        "end": 0.98,
+        "end": 1.2,
         "row": 1,
-        "text": "We study your product, your buyers, your competitors and what the current site does well.",
+        "text": "We agree on the pages, the CMS and the host, and set a size limit for every page.",
         "keep": [
-         "Site review",
-         "Buyer questions"
+         "Written decisions",
+         "Size limits"
         ]
        },
        {
-        "name": "Page plan",
-        "icon": "sitemap",
-        "start": 0.6,
-        "end": 1.7,
+        "name": "Content model",
+        "icon": "database",
+        "start": 0.8,
+        "end": 2,
         "row": 2,
-        "text": "We list the pages the site needs and the job of each one.",
+        "text": "What a story, a post and a person are made of, and who edits them.",
         "keep": [
-         "Sitemap",
-         "Main message"
-        ]
-       },
-       {
-        "name": "Wireframes and copy",
-        "icon": "article",
-        "start": 1.3,
-        "end": 3,
-        "row": 1,
-        "text": "We settle the order and the words in gray, before any color.",
-        "keep": [
-         "Wireframes",
-         "Headlines and copy"
-        ],
-        "image": {
-         "src": "img/workwize-wireframes.webp",
-         "caption": "Wireframes, Workwize"
-        }
-       }
-      ]
-     },
-     {
-      "name": "Design",
-      "text": "Look, pages, product visuals",
-      "icon": "palette",
-      "hue": "orange",
-      "steps": [
-       {
-        "name": "Directions",
-        "icon": "swatches",
-        "start": 0.7,
-        "end": 1.95,
-        "row": 1,
-        "text": "You see the homepage in clear, different directions, drawn with your real message.",
-        "keep": [
-         "Homepage designs"
+         "Content types",
+         "Roles"
         ]
        },
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2,
-        "end": 4,
+        "start": 1.4,
+        "end": 3.6,
         "row": 1,
-        "text": "Every page is designed in full, for desktop, tablet and phone.",
+        "text": "Every page in full for desktop, tablet and phone, with your real words.",
         "keep": [
          "Final pages",
-         "Phone layouts",
-         "Component library"
+         "Phone layouts"
         ],
         "image": {
          "src": "img/workwize-pages.webp",
          "caption": "Final design, Workwize"
         }
-       },
-       {
-        "name": "Product visuals",
-        "icon": "image",
-        "start": 2.7,
-        "end": 4.4,
-        "row": 2,
-        "text": "We turn complicated features into pictures and small animations people get at a glance.",
-        "keep": [
-         "Illustrations",
-         "Product images",
-         "Motion"
-        ]
        }
       ]
      },
      {
       "name": "Build",
-      "text": "Components, CMS and tests",
+      "text": "System, pages, CMS",
       "icon": "code",
+      "hue": "orange",
+      "steps": [
+       {
+        "name": "Design system",
+        "icon": "components",
+        "start": 1.9,
+        "end": 3.2,
+        "row": 2,
+        "text": "Colors, type and parts from the design become code with the same names.",
+        "keep": [
+         "Design tokens",
+         "Components"
+        ]
+       },
+       {
+        "name": "Pages and CMS",
+        "icon": "code",
+        "start": 2.7,
+        "end": 4.8,
+        "row": 1,
+        "text": "Pages are built in your own repository and connected to the CMS, with a private preview for each change.",
+        "keep": [
+         "Your repository",
+         "Connected CMS",
+         "Private previews"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Launch",
+      "text": "Search, speed, go live",
+      "icon": "gauge",
       "hue": "blue",
       "steps": [
        {
-        "name": "Astro build",
-        "icon": "code",
-        "start": 2.3,
-        "end": 4.7,
+        "name": "Address list",
+        "icon": "list",
+        "start": 0.5,
+        "end": 1.8,
         "row": 1,
-        "text": "Every page is built from typed components in your own repository, with a private preview for each change.",
+        "text": "Every address of the old site, with its visits and its links.",
         "keep": [
-         "Your repository",
-         "Components",
-         "Private previews"
+         "List of addresses"
         ]
        },
        {
-        "name": "CMS and content",
-        "icon": "database",
-        "start": 3.6,
-        "end": 5,
-        "row": 2,
-        "text": "We connect the CMS you chose, write the content rules and move your posts, stories and redirects.",
+        "name": "Search check",
+        "icon": "magnifier",
+        "start": 3.5,
+        "end": 4.9,
+        "row": 1,
+        "text": "Titles, descriptions, data and redirects are compared with the old site, page by page.",
         "keep": [
-         "Connected CMS",
-         "Content rules",
-         "Redirect list"
+         "Redirect list",
+         "Search report"
         ]
        },
        {
-        "name": "Final checks",
+        "name": "Speed and access",
         "icon": "test",
-        "start": 4.75,
-        "end": 5.95,
-        "row": 1,
-        "text": "We test speed, accessibility, forms and tracking on every screen size.",
+        "start": 4.3,
+        "end": 5.9,
+        "row": 2,
+        "text": "Every page is tested for speed, keyboard use and contrast on real phones.",
         "keep": [
          "Test report"
         ]
@@ -956,103 +1216,235 @@
   "ours": "What you get with us"
  },
  "compare": {
-  "own": "Astro",
   "eyebrow": "Compare",
-  "title": "Astro, Next.js",
-  "titleGrey": "or a visual builder?",
-  "lede": "We build in all of them. This is how we help startups choose the right one for their website.",
-  "label": "Astro, Next.js and visual builders, compared",
+  "title": "Four ways to get",
+  "titleGrey": "an Astro site.",
+  "lede": "Each of these can be right. It depends on your deadline, your budget and who looks after the site later.",
+  "label": "Synq, an in-house hire, an agency and a freelancer, compared",
   "heads": [
-   "Next.js",
-   "Webflow or Framer"
+   "In-house hire",
+   "Large agency",
+   "Freelancer"
   ],
   "rows": [
    [
-    "Best for",
-    "Marketing sites, blogs and docs",
-    "Products with logins and live data",
-    "Sites that marketing builds alone"
+    "Who builds it",
+    "One senior team for words, design and Astro",
+    "One person, after weeks of hiring",
+    "Several people, and a manager between you",
+    "One person, for one part of the job"
    ],
    [
-    "Script on the page",
-    "None by default, only where needed",
-    "A React runtime on every page",
-    "Set by the platform"
+    "Price",
+    "Fixed, from $4,500 for a site",
+    "A salary, also in quiet months",
+    "A quote, often with extras later",
+    "By the hour or by the page"
    ],
    [
-    "Who edits words",
-    "Your team, in a CMS",
-    "Your team, in a CMS",
-    "Your team, on the page"
+    "Launch date",
+    "In the written scope, four to six weeks",
+    "Depends on what else is urgent",
+    "Often a few months",
+    "Depends on their other clients"
    ],
    [
-    "Who changes layouts",
-    "A developer, or ready sections",
-    "A developer",
-    "Your team, after training"
+    "Who owns the code",
+    "You do, from the first day",
+    "You do",
+    "Read the contract",
+    "Ask before you start"
    ],
    [
-    "Hosting",
-    "Almost any host, often free to start",
-    "Easiest on a few hosts",
-    "Only on the platform"
+    "Editing after launch",
+    "A CMS, training and a written guide",
+    "They do it for you",
+    "A support contract",
+    "You find out alone"
    ],
    [
-    "Who owns it",
-    "You own the code",
-    "You own the code",
-    "The platform runs it"
+    "Speed and redirects",
+    "A size limit for each page, tested",
+    "If they know how",
+    "Ask for it in the contract",
+    "Easy to forget"
    ],
    [
     "Look elsewhere if",
-    "Every page depends on the user",
-    "You only need a website",
-    "Speed and control matter most"
+    "You want someone in the office each day",
+    "The work ends after the launch",
+    "You need one quick, clear result",
+    "Nobody can plan or check the work"
    ]
   ]
  },
- "cards": {
-  "id": "fit",
-  "eyebrow": "Good to know",
-  "title": "Is Astro right",
-  "titleGrey": "for your website?",
-  "lede": "Four signs that it fits, and two that it does not. If it is not the right tool, we will tell you on the first call.",
-  "link": {
-   "href": "https://docs.astro.build/en/concepts/why-astro/",
-   "label": "Read why Astro was made"
-  },
-  "items": [
+ "picks": {
+  "eyebrow": "How we choose",
+  "title": "Which tool",
+  "titleGrey": "for which job.",
+  "lede": "We build with all of these. The job decides, and sometimes the answer is two of them together.",
+  "label": "What we suggest for which kind of project",
+  "corner": "What you're building",
+  "heads": [
    {
-    "icon": "article",
-    "name": "Content is the main thing",
-    "text": "Your site is mostly pages, posts, docs and stories. Astro was made for exactly this kind of site."
+    "name": "Our pick"
    },
    {
-    "icon": "magnifier",
-    "name": "Search matters to you",
-    "text": "People find you through Google and AI tools, and you want every word to be readable without a script."
+    "name": "Why"
+   }
+  ],
+  "rows": [
+   {
+    "name": "Website, blog or docs",
+    "on": true,
+    "cells": [
+     {
+      "text": "Astro",
+      "marks": [
+       "astro"
+      ]
+     },
+     {
+      "text": "Finished pages with almost no script. Quick for people, easy to read for search and AI."
+     }
+    ]
    },
    {
-    "icon": "gauge",
-    "name": "Your site feels slow",
-    "text": "The current site is heavy and each new script makes it worse. You want speed that does not fade."
+    "name": "Dashboard, portal or app",
+    "cells": [
+     {
+      "text": "Next.js",
+      "marks": [
+       "nextjs"
+      ]
+     },
+     {
+      "text": "Every screen depends on who is logged in, so pages are made on the server for each person."
+     }
+    ]
    },
    {
-    "icon": "code",
-    "name": "You want to own it",
-    "text": "The code sits in your account and Astro is free, open source software. Cloudflare has backed it since January 2026."
+    "name": "Website and product in one",
+    "cells": [
+     {
+      "text": "Next.js",
+      "marks": [
+       "nextjs"
+      ]
+     },
+     {
+      "text": "One set of components, one sign-in and one repository for both."
+     }
+    ]
    },
    {
-    "icon": "users",
-    "name": "Not if it is a product",
-    "text": "People log in, and every screen shows their own data. Then Next.js or another app framework fits better."
+    "name": "Prices or stock that change all day",
+    "cells": [
+     {
+      "text": "Next.js",
+      "marks": [
+       "nextjs"
+      ]
+     },
+     {
+      "text": "One page can be renewed by itself, without building the whole site again."
+     }
+    ]
    },
    {
-    "icon": "cursor",
-    "name": "Not if you need a canvas",
-    "text": "Your team wants to drag, drop and design new layouts alone. Choose Framer or Webflow instead."
+    "name": "Words for a site, an app and docs",
+    "cells": [
+     {
+      "text": "Sanity, with either one",
+      "marks": [
+       "sanity"
+      ]
+     },
+     {
+      "text": "Text is written once and shown in all three places."
+     }
+    ]
+   },
+   {
+    "name": "A team that loves WordPress",
+    "cells": [
+     {
+      "text": "WordPress as the CMS",
+      "marks": [
+       "wordpress"
+      ]
+     },
+     {
+      "text": "Writers keep the editor they know. Visitors get the fast pages."
+     }
+    ]
+   },
+   {
+    "name": "Marketing wants to design pages alone",
+    "cells": [
+     {
+      "text": "Framer or Webflow",
+      "marks": [
+       "framer",
+       "webflow"
+      ]
+     },
+     {
+      "text": "A canvas beats code when layouts change every week."
+     }
+    ]
    }
   ]
+ },
+ "routes": {
+  "eyebrow": "Moving to Astro",
+  "title": "Coming from",
+  "titleGrey": "another platform?",
+  "lede": "Every route starts with a list of your addresses, so visitors and search engines find what they know.",
+  "to": "astro",
+  "items": [
+   {
+    "from": "wordpress",
+    "name": "WordPress to Astro",
+    "text": "Your posts become files you own. No plugins to update, no database to protect.",
+    "href": "migrations.html#from-wordpress",
+    "label": "Explore route"
+   },
+   {
+    "from": "webflow",
+    "name": "Webflow to Astro",
+    "text": "Keep the design, drop the seats and the limits, and get code you can change.",
+    "href": "migrations/webflow-to-astro.html",
+    "label": "Explore route"
+   },
+   {
+    "from": "framer",
+    "name": "Framer to Astro",
+    "text": "For the day your site outgrows the canvas and you want to host it yourself.",
+    "href": "migrations.html#from-framer",
+    "label": "Explore route"
+   },
+   {
+    "from": "squarespace",
+    "name": "Squarespace to Astro",
+    "text": "Leave the template behind and get quick pages in your own repository.",
+    "href": "migrations.html#from-squarespace",
+    "label": "Explore route"
+   }
+  ],
+  "other": {
+   "text": "Somewhere else today?",
+   "links": [
+    {
+     "href": "migrations.html",
+     "label": "See all migrations"
+    },
+    {
+     "href": "glossary/website-migration.html",
+     "label": "What is a website migration?"
+    }
+   ]
+  }
  },
  "reviews": {
   "eyebrow": "Testimonials",
@@ -1143,9 +1535,9 @@
    },
    {
     "icon": "code",
-    "name": "Custom development",
+    "name": "Next.js development",
     "text": "For logins, dashboards and anything with live data.",
-    "href": "services/custom-development.html"
+    "href": "services/nextjs-development.html"
    },
    {
     "icon": "pen",
@@ -1167,6 +1559,32 @@
    }
   ]
  },
+ "learn": [
+  {
+   "href": "glossary/astro.html",
+   "label": "What is Astro?"
+  },
+  {
+   "href": "glossary/static-site-generator.html",
+   "label": "Static site generators"
+  },
+  {
+   "href": "glossary/headless-cms.html",
+   "label": "Headless CMS"
+  },
+  {
+   "href": "glossary/core-web-vitals.html",
+   "label": "Core Web Vitals"
+  },
+  {
+   "href": "glossary/server-side-rendering.html",
+   "label": "Server-side rendering"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "Migrate a website with Claude Code"
+  }
+ ],
  "faq": {
   "eyebrow": "Before you start",
   "title": "Questions about Astro.",

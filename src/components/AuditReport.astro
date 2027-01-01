@@ -1,0 +1,23 @@
+---
+// AuditReport: an example of the report a code audit ends with. The verdict on top, the findings on the left, the chosen one on the right, in words for the founder or for the developer.
+// Radio buttons and CSS :has(), no script: every finding is in the page. See design-system/components/audit-report.md.
+import '../../css/components/audit-report.css';
+type Call = 'keep' | 'repair' | 'rebuild';
+interface Props { title: string; example: string; legend: string; readers: { legend: string; names: [string, string] }; calls: { id: Call; name: string; short: string; count: number; text: string }[]; labels: { found: string; risk: string; fix: string }; findings: { name: string; area: string; call: Call; founder: string; developer: string; risk: string; fix: string; facts: string[][] }[] }
+const { title, example, legend, readers, calls, labels, findings } = Astro.props;
+const name = (c: Call) => calls.find(x => x.id === c)!.short;
+---
+<div class="audit-report">
+<div class="audit-bar"><p>{title}<span class="tag tag--sm">{example}</span></p><fieldset><legend class="sr-only">{readers.legend}</legend>{readers.names.map((n, i) => <label><input type="radio" name="audit-reader" value={i ? 'developer' : 'founder'} checked={!i}>{n}</label>)}</fieldset></div>
+<ul class="audit-calls">{calls.map(c => <li class={`is-${c.id}`} style={`flex-grow:${c.count}`}><i></i><p><strong>{c.count}</strong> {c.name}</p><p>{c.text}</p></li>)}</ul>
+<div class="audit-body">
+<fieldset class="audit-list"><legend class="sr-only">{legend}</legend>{findings.map((f, i) => <label><input type="radio" name="audit-finding" checked={!i}><span><strong>{f.name}</strong><span>{f.area}</span></span><span class={`audit-call is-${f.call}`}>{name(f.call)}</span></label>)}</fieldset>
+<div class="audit-findings">{findings.map(f => <div class="audit-finding" role="group" aria-label={f.name}>
+<h3>{f.name}</h3>
+<div><p>{labels.found}</p><p class="is-founder">{f.founder}</p><p class="is-developer">{f.developer}</p></div>
+<div><p>{labels.risk}</p><p>{f.risk}</p></div>
+<div><p>{labels.fix}</p><p>{f.fix}</p></div>
+<dl>{f.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+</div>)}</div>
+</div>
+</div>

@@ -56,6 +56,155 @@
    "label": "See all projects"
   }
  },
+ "platforms": {
+  "eyebrow": "Framer, Webflow or code?",
+  "title": "When Framer is right,",
+  "titleGrey": "and when it is not.",
+  "lede": "Framer is a strong choice for most startup sites, but not for all of them. This is how the three compare.",
+  "label": "Framer, Webflow and Astro or Next.js, compared",
+  "corner": "What matters",
+  "own": "This page",
+  "heads": [
+   {
+    "name": "Framer",
+    "marks": [
+     "framer"
+    ]
+   },
+   {
+    "name": "Webflow",
+    "marks": [
+     "webflow"
+    ]
+   },
+   {
+    "name": "Astro or Next.js",
+    "marks": [
+     "astro",
+     "nextjs"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "Best for",
+    "cells": [
+     {
+      "text": "Design-led marketing sites"
+     },
+     {
+      "text": "Marketing sites with a lot of content"
+     },
+     {
+      "text": "Speed, special needs, full control"
+     }
+    ]
+   },
+   {
+    "name": "Who edits pages",
+    "cells": [
+     {
+      "text": "Marketing, right on the page"
+     },
+     {
+      "text": "Writers in a simple editor, builders in the Designer"
+     },
+     {
+      "text": "Words in a CMS, layouts in code"
+     }
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     {
+      "text": "The quickest of the three"
+     },
+     {
+      "text": "A little longer, for the content setup"
+     },
+     {
+      "text": "Longer, when much has to be moved"
+     }
+    ]
+   },
+   {
+    "name": "CMS",
+    "cells": [
+     {
+      "text": "Simple collections, up to 2,500 items on Pro"
+     },
+     {
+      "text": "Linked collections, made to grow"
+     },
+     {
+      "text": "The CMS you choose, in the shape you need"
+     }
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     {
+      "text": "Its strongest side, no code needed"
+     },
+     {
+      "text": "Strong, takes longer to set up"
+     },
+     {
+      "text": "Anything, written by a developer"
+     }
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     {
+      "text": "Included in the plan"
+     },
+     {
+      "text": "Included in the plan"
+     },
+     {
+      "text": "Your own account"
+     }
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     {
+      "text": "Not made for it"
+     },
+     {
+      "text": "Basic, through other tools"
+     },
+     {
+      "text": "Yes, Next.js is made for it"
+     }
+    ]
+   },
+   {
+    "name": "Look elsewhere if",
+    "cells": [
+     {
+      "text": "You publish hundreds of pages"
+     },
+     {
+      "text": "Speed of editing matters most"
+     },
+     {
+      "text": "Nobody on your team works with code"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+   "href": "intro.html",
+   "label": "Ask us"
+  }
+ },
  "schedule": {
   "eyebrow": "Our process",
   "title": "How a Framer",
@@ -75,7 +224,7 @@
     "lanes": [
      {
       "name": "You",
-      "text": "Decisions, notes and sign-off",
+      "text": "Decisions, notes and sign-offs",
       "icon": "users",
       "hue": "neutral",
       "steps": [
@@ -105,14 +254,14 @@
         ]
        },
        {
-        "name": "Pick a direction",
+        "name": "Page plan OK",
         "icon": "checks",
         "start": 1.1,
-        "end": 2.3,
+        "end": 2.2,
         "row": 1,
-        "text": "You choose one of the design directions, so every page after it has a clear target.",
+        "text": "You approve the list of pages and the job of each one.",
         "keep": [
-         "Approved direction"
+         "Approved page plan"
         ],
         "milestone": true
        },
@@ -120,7 +269,7 @@
         "name": "Weekly notes",
         "icon": "pencil",
         "start": 2.5,
-        "end": 4.8,
+        "end": 4.5,
         "row": 2,
         "text": "You comment on real pages once a week, all in one place.",
         "keep": [
@@ -128,14 +277,27 @@
         ]
        },
        {
-        "name": "Sign-off",
-        "icon": "checklist",
-        "start": 4,
+        "name": "Design OK",
+        "icon": "swatches",
+        "start": 3,
+        "end": 4,
+        "row": 1,
+        "text": "You approve the finished design, so the build has a clear target.",
+        "keep": [
+         "Approved design"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Training",
+        "icon": "graduation",
+        "start": 4.25,
         "end": 5.1,
         "row": 1,
-        "text": "You walk through the finished site and approve it.",
+        "text": "Your team edits its first page in the new Framer site with us on the call.",
         "keep": [
-         "Approved site"
+         "Recorded walkthrough",
+         "Written notes"
         ],
         "milestone": true
        },
@@ -907,101 +1069,198 @@
   "ours": "What you get with us"
  },
  "compare": {
-  "own": "Framer",
   "eyebrow": "Compare",
-  "title": "When Framer is right,",
-  "titleGrey": "and when it is not.",
-  "lede": "We build in all three, so we have no reason to push one. This is how we help startups choose.",
-  "label": "Framer, Webflow and custom code, compared",
+  "title": "Four ways to get",
+  "titleGrey": "a Framer site.",
+  "lede": "Each of these can be right. It depends on your deadline, your budget and who looks after the site later.",
+  "label": "Synq, an in-house hire, an agency and a freelancer, compared",
   "heads": [
-   "Webflow",
-   "Astro or Next.js"
+   "In-house hire",
+   "Large agency",
+   "Freelancer"
   ],
   "rows": [
    [
-    "Best for",
-    "A design-led site, live fast",
-    "Large sites with a lot of content",
-    "Speed, special needs, full control"
+    "Who builds it",
+    "One senior team for words, design and Framer",
+    "One person, after weeks of hiring",
+    "Several people, and a manager between you",
+    "One person, for one part of the job"
    ],
    [
-    "Who edits pages",
-    "Marketing, on a canvas like Figma",
-    "Marketing, after some training",
-    "Words in a CMS, layouts in code"
+    "Price",
+    "Fixed, from $4,500 for a site",
+    "A salary, also in quiet months",
+    "A quote, often with extras later",
+    "By the hour or by the page"
    ],
    [
-    "Motion",
-    "Its strongest side, no code needed",
-    "Strong, takes longer to set up",
-    "Anything, written by a developer"
+    "Launch date",
+    "In the written scope, four to six weeks",
+    "Depends on what else is urgent",
+    "Often a few months",
+    "Depends on their other clients"
    ],
    [
-    "Content",
-    "10 collections and 2,500 items on Pro",
-    "Made for hundreds of pages",
-    "No limits, with the CMS you choose"
+    "Message and copy",
+    "Written with you, before the design",
+    "Another person to find",
+    "Usually, for an extra price",
+    "You write it"
    ],
    [
-    "Hosting",
-    "Included in the plan",
-    "Included in the plan",
-    "Your own account"
+    "Editing after launch",
+    "Training, notes and ready sections",
+    "They do it for you",
+    "A support contract",
+    "You find out alone"
    ],
    [
-    "Site plan, billed yearly",
-    "Pro, $30 a month",
-    "Premium, $25 a month",
-    "Depends on your host"
+    "Speed and redirects",
+    "Tested and handed over in a report",
+    "If they know how",
+    "Ask for it in the contract",
+    "Easy to forget"
    ],
    [
     "Look elsewhere if",
-    "You need logins or complex data",
-    "You want the quickest edits",
-    "Nobody on your team works with code"
+    "You want someone in the office each day",
+    "The work ends after the launch",
+    "You need one quick, clear result",
+    "Nobody can plan or check the work"
    ]
   ]
  },
  "cards": {
   "id": "running-costs",
   "eyebrow": "Running costs",
-  "title": "What Framer costs",
-  "titleGrey": "after the launch.",
-  "lede": "Framer bills you directly, and our price never includes a markup. These are Framer's own prices, billed yearly, checked in December 2026.",
+  "title": "What a Framer site",
+  "titleGrey": "costs every month.",
+  "lede": "Framer bills you directly and we add nothing on top. These are Framer's own prices, billed yearly, checked in December 2026.",
   "link": {
    "href": "https://www.framer.com/pricing",
    "label": "See Framer's prices"
   },
   "items": [
    {
-    "icon": "tag",
-    "name": "Pro plan",
-    "text": "$30 a month. It has 150 pages, 10 CMS collections, redirects and a staging site, so it fits most startups."
-   },
-   {
     "icon": "layout-page",
-    "name": "Basic plan",
-    "text": "$10 a month for 30 pages and 2 CMS collections. Enough for a first site without a real blog."
+    "name": "Site plan",
+    "text": "Pro is $30 a month with 150 pages, 10 CMS collections and hosting. Basic is $10 and fits a small first site."
    },
    {
-    "icon": "users",
-    "name": "Editors",
-    "text": "One owner is free. Every other person who edits the site costs $20 a month, and people who only comment cost nothing."
+    "icon": "pencil",
+    "name": "Editor seats",
+    "text": "The owner is free. Each extra person who edits the site costs $20 a month, on Basic and on Pro."
+   },
+   {
+    "icon": "chat",
+    "name": "Viewers",
+    "text": "People who only look and leave comments cost nothing, so invite everyone who has an opinion."
+   },
+   {
+    "icon": "handshake",
+    "name": "Expert seats",
+    "text": "Framer lets its Pro Experts work on a client site for free. Any other helper needs an editor seat."
    },
    {
     "icon": "megaphone",
-    "name": "Languages",
-    "text": "Each extra language is $20 a month. The first translation comes from AI, so plan time for someone to read it."
+    "name": "Extra languages",
+    "text": "$20 a month for each language. The first translation comes from AI, so plan time for a person to read it."
    },
    {
-    "icon": "chart-bar",
-    "name": "A/B tests",
-    "text": "Tests and funnels are an add-on, $50 for every 500,000 events. Start with free analytics and add it later."
+    "icon": "tag",
+    "name": "What teams pay",
+    "text": "About $70 a month: the Pro plan with an owner and two more editors. A site that you edit alone is $30."
+   }
+  ]
+ },
+ "proof": {
+  "eyebrow": "Proof",
+  "title": "Numbers our clients",
+  "titleGrey": "have published.",
+  "lede": "From the reviews and case studies of brand and website projects we worked on, on different platforms.",
+  "items": [
+   {
+    "value": "5.0",
+    "text": "Client rating on Clutch, from their own reviews.",
+    "rating": true,
+    "href": "#reviews",
+    "label": "Read the reviews"
    },
    {
-    "icon": "cloud",
-    "name": "Hosting",
-    "text": "Included in the plan, with 100 GB of traffic a month on Pro. There is no server to rent or update."
+    "company": "Aliando",
+    "logo": {
+     "src": "img/logos/aliando.svg",
+     "width": 380,
+     "height": 68
+    },
+    "value": "90 days",
+    "text": "From a merger to a complete brand, ready to launch.",
+    "to": 90,
+    "pre": "",
+    "suf": " days",
+    "href": "projects/aliando.html",
+    "label": "Read the case study"
+   },
+   {
+    "company": "Workwize",
+    "logo": {
+     "src": "img/logos/workwize.svg",
+     "width": 196,
+     "height": 30
+    },
+    "value": "$13M",
+    "text": "Series A raised within 12 months of the brand and website launch.",
+    "to": 13,
+    "pre": "$",
+    "suf": "M",
+    "href": "projects/workwize.html",
+    "label": "Read the case study"
+   },
+   {
+    "company": "AI Penguin",
+    "logo": {
+     "src": "img/logos/aipenguin.svg",
+     "width": 883,
+     "height": 180
+    },
+    "value": "+50%",
+    "text": "Deeper website engagement after the new brand launched.",
+    "to": 50,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/ai-penguin.html",
+    "label": "Read the case study"
+   },
+   {
+    "company": "Nexigence AI",
+    "logo": {
+     "src": "img/logos/nexigence.svg",
+     "width": 476,
+     "height": 75
+    },
+    "value": "+25%",
+    "text": "More consultation requests with the new brand and website.",
+    "to": 25,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/nexigence.html",
+    "label": "Read the case study"
+   },
+   {
+    "company": "Compound",
+    "logo": {
+     "src": "img/logos/compound.svg",
+     "width": 393,
+     "height": 97
+    },
+    "value": "+58%",
+    "text": "More investors in the months after the new site launched.",
+    "to": 58,
+    "pre": "+",
+    "suf": "%",
+    "href": "projects/compound.html",
+    "label": "Read the case study"
    }
   ]
  },
@@ -1118,6 +1377,32 @@
    }
   ]
  },
+ "learn": [
+  {
+   "href": "glossary/landing-page.html",
+   "label": "What is a landing page?"
+  },
+  {
+   "href": "glossary/motion-design.html",
+   "label": "Motion design"
+  },
+  {
+   "href": "glossary/conversion-rate-optimization.html",
+   "label": "Conversion rate optimization"
+  },
+  {
+   "href": "glossary/core-web-vitals.html",
+   "label": "Core Web Vitals"
+  },
+  {
+   "href": "insights/best-web-design-agencies-for-startups-usa.html",
+   "label": "Web design agencies for startups"
+  },
+  {
+   "href": "migrations.html",
+   "label": "Website migrations"
+  }
+ ],
  "faq": {
   "eyebrow": "Before you start",
   "title": "Questions about Framer.",

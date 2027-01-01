@@ -2,6 +2,16 @@
 
 Places where the approved design does not follow the system's own rules perfectly. Changes that were small enough were standardised in 2.0.0 (see the QA report). The rest are **kept on purpose**, because changing them would visibly change the approved design. Each needs Usman's approval before it is changed.
 
+## 9.58.0 changes
+
+| Change | Reason | Where |
+|---|---|---|
+| "New" tag on AI MVP cleanup instead of Website migrations; Custom development is Next.js development | Usman, 2027-01-01 | Services menu, footer, services page |
+| "Learn more" links before the questions | Usman, 2027-01-01 | All service pages |
+| Extended palette on pills and bars of the small pictures in "Why Astro" and "Why Next.js" | They are product pictures like those of "What you get" | Astro, Next.js |
+| Platform logos in their own colors in the tables and route cards | Same rule as `/migrations` | Development pages |
+| The lane labels and plan name of these pages (Architecture, Front end, Back end, Content, Launch, Next.js website) are measured like the earlier ones | Same components, same reasons (`tools/consistency.py`) | Development pages |
+
 ## 9.49.0 changes
 
 | Change | Reason | Where |

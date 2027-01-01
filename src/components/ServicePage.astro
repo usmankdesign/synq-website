@@ -2,6 +2,8 @@
 // ServicePage: the whole page of one service, in the one order they all share. Copy, prices and SEO come from the service's data file
 // (its shape is ServiceData below), its pictures from src/components/visuals/. See design-system/components/service-page.md.
 // Order (Usman, 2026-12-30): work, our process, how it works, what you get, compare, cards or results, reviews, prices, related services, questions, closing CTA.
+// A development page adds (Usman, 2027-01-01): its reasons, "Framer, Webflow or code?", which tool for which job, moves from other platforms; the cleanup page a self check and a sample report in place of the work.
+// "Learn more" stands at the end of the related services, right before the questions, on every service page.
 import type { ComponentProps } from 'astro/types';
 import type ResultCards from './ResultCards.astro';
 import type Schedule from './Schedule.astro';
@@ -26,6 +28,8 @@ import PlanCards from './PlanCards.astro';
 import ProjectCard from './ProjectCard.astro';
 import ReviewStrip from './ReviewStrip.astro';
 import LinkCards from './LinkCards.astro';
+import LearnMore from './LearnMore.astro';
+import AstroFlame from './AstroFlame.astro';
 import AccordionList from './AccordionList.astro';
 import ContactCard from './ContactCard.astro';
 import Cta from './Cta.astro';
@@ -40,24 +44,26 @@ export interface ServiceData {
   seo: { slug: string; name: string; serviceType: string; title: string; description: string; ogTitle: string; ogDescription: string; offers: { name: string; minPrice?: number; monthly?: number }[] };
   hero: { eyebrow: string; title: string[]; lede: string };
   // image: the picture the card shows on this page; without one it keeps the project's own.
-  work: Head & { projects: { name: string; image?: string }[]; link: { href: string; label: string } };
+  work?: Head & { projects: { name: string; image?: string }[]; link: { href: string; label: string } };
+  signs?: Head; report?: Head; why?: Head; platforms?: Head; picks?: Head; routes?: Head;
   schedule?: Head & { hint: string; keep: string; note: string; plans: ComponentProps<typeof Schedule>['plans'] };
   steps: Head & { label: string; keep: string; steps: ComponentProps<typeof StepTabs>['steps'] };
   anatomy?: Head;
   value: Head & { label: string; usual: string; ours: string; items: object[] };
-  compare: Head & Pick<ComponentProps<typeof CompareTable>, 'label' | 'heads' | 'rows' | 'own'>;
+  compare: Head & Pick<ComponentProps<typeof CompareTable>, 'label' | 'heads' | 'rows' >;
   cards?: Head & { id: string; link?: { href: string; label: string }; items: { icon: string; name: string; text: string }[] };
   proof?: Head & { items: ComponentProps<typeof ResultCards>['items'] };
   reviews: Head;
   pricing: Head & { listLabel: string; plans: ComponentProps<typeof PlanCards>['plans'] };
   explore: { eyebrow: string; title: string; lede: string; link: { href: string; label: string }; items: ComponentProps<typeof LinkCards>['items'] };
+  learn: ComponentProps<typeof LearnMore>['links'];
   faq: { eyebrow: string; title: string; items: ComponentProps<typeof AccordionList>['items'] };
 }
-// schedule, anatomy and results are slots, so that a page without them doesn't load their styles.
+// signs, report, why, platforms, schedule, anatomy, results, picks and routes are slots, so that a page without them doesn't load their styles.
 interface Props { data: ServiceData; visual: ComponentProps<typeof ValueTabs>['visual'] }
 const { data, visual } = Astro.props;
 const { seo } = data;
-const work = data.work.projects.map(w => { const p = projects.find(x => x.name === w.name); if (!p) throw new Error(`Unknown project: ${w.name}`); return { ...p, image: w.image ?? p.image }; });
+const work = data.work?.projects.map(w => { const p = projects.find(x => x.name === w.name); if (!p) throw new Error(`Unknown project: ${w.name}`); return { ...p, image: w.image ?? p.image }; });
 const values = data.value.items as ComponentProps<typeof ValueTabs>['items'];
 const URL = `https://synq.design/services/${seo.slug}`;
 const ld = {
@@ -109,10 +115,31 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
-<Section id="work" labelledby="work-h">
+{data.platforms && <AstroFlame />}
+{data.signs && <Section tone="muted" id="signs" labelledby="signs-h">
+<SectionHead {...data.signs} id="signs-h" layout="split" />
+<slot name="signs" />
+</Section>}
+
+{data.report && <Section id="report" labelledby="report-h">
+<SectionHead {...data.report} id="report-h" layout="split" />
+<slot name="report" />
+</Section>}
+
+{data.work && work && <Section id="work" labelledby="work-h">
 <SectionHead eyebrow={data.work.eyebrow} title={data.work.title} titleGrey={data.work.titleGrey} lede={data.work.lede} link={data.work.link} id="work-h" layout="split" />
 <ul class="project-list">{work.map(p => <ProjectCard project={p} />)}</ul>
-</Section>
+</Section>}
+
+{data.why && <Section tone="muted" id="why" labelledby="why-h">
+<SectionHead {...data.why} id="why-h" layout="split" />
+<slot name="why" />
+</Section>}
+
+{data.platforms && !data.report && <Section space={data.why ? undefined : 'continue'} id="platforms" labelledby="platforms-h">
+<SectionHead {...data.platforms} id="platforms-h" layout="split" />
+<slot name="platforms" />
+</Section>}
 
 {data.schedule && <Section tone="muted" id="timeline" labelledby="timeline-h">
 <SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
@@ -136,20 +163,35 @@ const ld = {
 
 <Section tone="inverse" id="compare" labelledby="compare-h">
 <SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} id="compare-h" layout="split" inverse />
-<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} own={data.compare.own} />
+<CompareTable heads={data.compare.heads} rows={data.compare.rows} label={data.compare.label} />
 </Section>
+
+{data.platforms && data.report && <Section id="platforms" labelledby="platforms-h">
+<SectionHead {...data.platforms} id="platforms-h" layout="split" />
+<slot name="platforms" />
+</Section>}
+
+{data.picks && <Section id="picks" labelledby="picks-h">
+<SectionHead {...data.picks} id="picks-h" layout="split" />
+<slot name="picks" />
+</Section>}
+
+{data.routes && <Section tone="muted" id="routes" labelledby="routes-h">
+<SectionHead {...data.routes} id="routes-h" layout="center" />
+<slot name="routes" />
+</Section>}
 
 {data.cards && <Section id={data.cards.id} labelledby="cards-h">
 <SectionHead eyebrow={data.cards.eyebrow} title={data.cards.title} titleGrey={data.cards.titleGrey} lede={data.cards.lede} link={data.cards.link} id="cards-h" layout="split" />
 <div class="service-page-cards">{data.cards.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>}
 
-{data.proof && <Section id="results" labelledby="results-h">
+{data.proof && <Section space={data.cards ? 'continue' : undefined} id="results" labelledby="results-h">
 <SectionHead eyebrow={data.proof.eyebrow} title={data.proof.title} titleGrey={data.proof.titleGrey} lede={data.proof.lede} id="results-h" layout="split" />
 <slot name="results" />
 </Section>}
 
-<Section space={data.cards || data.proof ? 'continue' : undefined} id="reviews" labelledby="reviews-h">
+<Section space={data.cards || data.proof || data.report ? 'continue' : undefined} id="reviews" labelledby="reviews-h">
 <SectionHead eyebrow={data.reviews.eyebrow} title={data.reviews.title} titleGrey={data.reviews.titleGrey} lede={data.reviews.lede} id="reviews-h" layout="split" />
 <ReviewStrip />
 </Section>
@@ -164,6 +206,7 @@ const ld = {
 <Fragment slot="aside"><Eyebrow marker={false}>{data.explore.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="explore-h">{data.explore.title}</h2><p class="text-body text-secondary">{data.explore.lede}</p><div><TextLink href={data.explore.link.href}>{data.explore.link.label}</TextLink></div></Stack></Fragment>
 <LinkCards items={data.explore.items} />
 </AsideSplit>
+<LearnMore links={data.learn} />
 </Section>
 
 <Section id="questions" labelledby="questions-h">

@@ -1,0 +1,18 @@
+/* Route cards: four moves to one platform, as white cards on a Mist section. Small squares travel along the dashed line from the old mark to the new one; with reduced motion they stand still.
+   Two in a row up to 1200px, one up to 620px. */
+@layer components {
+.route-cards{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.route-cards>li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-title-gap)}
+.route-cards :is(h3,p){margin:0}
+.route-cards .button{margin-top:auto}
+.route-cards .text-body{margin-bottom:var(--space-16)}
+.route-cards .route-line{display:flex;align-items:center;width:100%;margin-bottom:var(--space-24)}
+.route-line>span:not(.icon-tile){position:relative;flex:1;height:var(--size-8);margin-inline:var(--space-8);overflow:hidden;background:linear-gradient(90deg,var(--color-border-strong) 50%,transparent 50%) 0 50%/var(--size-8) var(--border-width-thin) repeat-x}
+.route-line i{position:absolute;top:0;left:32%;width:var(--size-8);height:var(--size-8);border-radius:var(--size-2);background:var(--color-surface-inverse)}
+.route-line i+i{left:64%;background:var(--color-accent)}
+.route-cards-other{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-8) var(--space-16);margin:var(--space-32) 0 0;text-align:center;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+@media (prefers-reduced-motion:no-preference){.route-line i{left:0;animation:route-travel var(--motion-loop-pulse) linear infinite}.route-line i+i{left:0;animation-delay:calc(var(--motion-loop-pulse)/-2)}}
+@keyframes route-travel{from{left:-8%}to{left:104%}}
+@media (max-width:1200px){.route-cards{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:620px){.route-cards{grid-template-columns:var(--grid-cols-1)}}
+}

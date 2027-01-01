@@ -56,6 +56,155 @@
    "label": "See all projects"
   }
  },
+ "platforms": {
+  "eyebrow": "Framer, Webflow or code?",
+  "title": "When Webflow is right,",
+  "titleGrey": "and when it is not.",
+  "lede": "Webflow is strongest when a site has a lot of content that belongs together. This is how the three compare.",
+  "label": "Webflow, Framer and Astro or Next.js, compared",
+  "corner": "What matters",
+  "own": "This page",
+  "heads": [
+   {
+    "name": "Webflow",
+    "marks": [
+     "webflow"
+    ]
+   },
+   {
+    "name": "Framer",
+    "marks": [
+     "framer"
+    ]
+   },
+   {
+    "name": "Astro or Next.js",
+    "marks": [
+     "astro",
+     "nextjs"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "Best for",
+    "cells": [
+     {
+      "text": "Marketing sites with a lot of content"
+     },
+     {
+      "text": "Design-led marketing sites"
+     },
+     {
+      "text": "Speed, special needs, full control"
+     }
+    ]
+   },
+   {
+    "name": "Who edits pages",
+    "cells": [
+     {
+      "text": "Writers in a simple editor, builders in the Designer"
+     },
+     {
+      "text": "Marketing, right on the page"
+     },
+     {
+      "text": "Words in a CMS, layouts in code"
+     }
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     {
+      "text": "A little longer, for the content setup"
+     },
+     {
+      "text": "The quickest of the three"
+     },
+     {
+      "text": "Longer, when much has to be moved"
+     }
+    ]
+   },
+   {
+    "name": "CMS",
+    "cells": [
+     {
+      "text": "Linked collections, made to grow"
+     },
+     {
+      "text": "Simple collections, up to 2,500 items on Pro"
+     },
+     {
+      "text": "The CMS you choose, in the shape you need"
+     }
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     {
+      "text": "Strong, takes longer to set up"
+     },
+     {
+      "text": "Its strongest side, no code needed"
+     },
+     {
+      "text": "Anything, written by a developer"
+     }
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     {
+      "text": "Included in the plan"
+     },
+     {
+      "text": "Included in the plan"
+     },
+     {
+      "text": "Your own account"
+     }
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     {
+      "text": "Basic, through other tools"
+     },
+     {
+      "text": "Not made for it"
+     },
+     {
+      "text": "Yes, Next.js is made for it"
+     }
+    ]
+   },
+   {
+    "name": "Look elsewhere if",
+    "cells": [
+     {
+      "text": "Speed of editing matters most"
+     },
+     {
+      "text": "You publish hundreds of pages"
+     },
+     {
+      "text": "Nobody on your team works with code"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "text": "Not sure which one fits? We build in all of them, so the answer depends on your team and not on us.",
+   "href": "intro.html",
+   "label": "Ask us"
+  }
+ },
  "schedule": {
   "eyebrow": "Our process",
   "title": "How a Webflow",
@@ -75,7 +224,7 @@
     "lanes": [
      {
       "name": "You",
-      "text": "Decisions, notes and sign-off",
+      "text": "Decisions, notes and sign-offs",
       "icon": "users",
       "hue": "neutral",
       "steps": [
@@ -105,14 +254,14 @@
         ]
        },
        {
-        "name": "Pick a direction",
+        "name": "Page plan OK",
         "icon": "checks",
         "start": 1.1,
-        "end": 2.3,
+        "end": 2.2,
         "row": 1,
-        "text": "You choose one of the design directions, so every page after it has a clear target.",
+        "text": "You approve the list of pages and the job of each one.",
         "keep": [
-         "Approved direction"
+         "Approved page plan"
         ],
         "milestone": true
        },
@@ -120,7 +269,7 @@
         "name": "Weekly notes",
         "icon": "pencil",
         "start": 2.5,
-        "end": 4.8,
+        "end": 4.5,
         "row": 2,
         "text": "You comment on real pages once a week, all in one place.",
         "keep": [
@@ -128,14 +277,27 @@
         ]
        },
        {
-        "name": "Sign-off",
-        "icon": "checklist",
-        "start": 4,
+        "name": "Design OK",
+        "icon": "swatches",
+        "start": 3,
+        "end": 4,
+        "row": 1,
+        "text": "You approve the finished design, so the build has a clear target.",
+        "keep": [
+         "Approved design"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Training",
+        "icon": "graduation",
+        "start": 4.25,
         "end": 5.1,
         "row": 1,
-        "text": "You walk through the finished site and approve it.",
+        "text": "Your team edits its first page in the new Webflow site with us on the call.",
         "keep": [
-         "Approved site"
+         "Recorded walkthrough",
+         "Written notes"
         ],
         "milestone": true
        },
@@ -963,101 +1125,108 @@
   "ours": "What you get with us"
  },
  "compare": {
-  "own": "Webflow",
   "eyebrow": "Compare",
-  "title": "When Webflow is right,",
-  "titleGrey": "and when it is not.",
-  "lede": "We build in all of these, so we can tell you when another one fits better. This is how we help teams choose.",
-  "label": "Webflow, Framer and custom code, compared",
+  "title": "Four ways to get",
+  "titleGrey": "a Webflow site.",
+  "lede": "Each of these can be right. It depends on your deadline, your budget and who looks after the site later.",
+  "label": "Synq, an in-house hire, an agency and a freelancer, compared",
   "heads": [
-   "Framer",
-   "Astro or Next.js"
+   "In-house hire",
+   "Large agency",
+   "Freelancer"
   ],
   "rows": [
    [
-    "Best for",
-    "Marketing sites with a lot of content",
-    "A design-led site, live fast",
-    "Speed, special needs, full control"
+    "Who builds it",
+    "One senior team for words, design and Webflow",
+    "One person, after weeks of hiring",
+    "Several people, and a manager between you",
+    "One person, for one part of the job"
    ],
    [
-    "Who edits",
-    "Writers in a simple editor, builders in the Designer",
-    "Marketing, on a canvas like Figma",
-    "Words in a CMS, layouts in code"
+    "Price",
+    "Fixed, from $4,500 for a site",
+    "A salary, also in quiet months",
+    "A quote, often with extras later",
+    "By the hour or by the page"
    ],
    [
-    "Content",
-    "Linked collections, made to grow",
-    "Simple collections, fewer items",
-    "No limits, with the CMS you choose"
+    "Launch date",
+    "In the written scope, four to six weeks",
+    "Depends on what else is urgent",
+    "Often a few months",
+    "Depends on their other clients"
    ],
    [
-    "Learning it",
-    "A few weeks for the Designer",
-    "A few days",
-    "Needs a developer"
+    "Classes and CMS",
+    "Planned first, with one naming system",
+    "Depends on their habits",
+    "Depends on who builds it",
+    "Often made page by page"
    ],
    [
-    "Moving away",
-    "Code export, without the CMS",
-    "No code export",
-    "The code is already yours"
+    "Editing after launch",
+    "Training, a written guide and roles",
+    "They do it for you",
+    "A support contract",
+    "You find out alone"
    ],
    [
-    "Site plan, billed yearly",
-    "Premium, $25 a month",
-    "Pro, $30 a month",
-    "Depends on your host"
+    "Speed and redirects",
+    "Tested and handed over in a report",
+    "If they know how",
+    "Ask for it in the contract",
+    "Easy to forget"
    ],
    [
     "Look elsewhere if",
-    "You need logins or a real product",
-    "You publish hundreds of pages",
-    "Nobody on your team works with code"
+    "You want someone in the office each day",
+    "The work ends after the launch",
+    "You need one quick, clear result",
+    "Nobody can plan or check the work"
    ]
   ]
  },
  "cards": {
   "id": "running-costs",
   "eyebrow": "Running costs",
-  "title": "What Webflow costs",
-  "titleGrey": "after the launch.",
-  "lede": "Webflow bills you directly, and our price never includes a markup. These are Webflow's own prices, billed yearly, checked in December 2026.",
+  "title": "What a Webflow site",
+  "titleGrey": "costs every month.",
+  "lede": "Webflow bills you directly and we add nothing on top. These are Webflow's own prices, billed yearly, checked in December 2026.",
   "link": {
    "href": "https://webflow.com/pricing",
    "label": "See Webflow's prices"
   },
   "items": [
    {
-    "icon": "tag",
-    "name": "Premium plan",
-    "text": "$25 a month with the CMS included. It is the plan most marketing sites need, and the one we usually suggest."
-   },
-   {
     "icon": "layout-page",
-    "name": "Basic plan",
-    "text": "$15 a month without a CMS. Fine for a landing page or a small site where the content rarely changes."
+    "name": "Site plan",
+    "text": "Premium is $25 a month with the CMS and hosting. Basic is $15, without a CMS, for a small site that rarely changes."
    },
    {
-    "icon": "users",
-    "name": "Seats",
-    "text": "People who build or edit in Webflow need a seat, billed by role. We plan the roles so you pay for as few as possible."
+    "icon": "database",
+    "name": "CMS limits",
+    "text": "Premium holds 20,000 items in 40 collections. Most startup sites use less than a tenth of that."
    },
    {
-    "icon": "megaphone",
-    "name": "Languages",
-    "text": "Localize starts at $9 a month. Good for a second market, once the first language is settled."
+    "icon": "wrench",
+    "name": "Full seats",
+    "text": "$39 a month for each person who designs or builds pages. Many teams need one, or none after the launch."
+   },
+   {
+    "icon": "pencil",
+    "name": "Editors and reviewers",
+    "text": "A limited seat for people who change content is $15 a month. People who only review and comment are free."
    },
    {
     "icon": "chart-bar",
-    "name": "Tests and insights",
-    "text": "Analyze starts at $9 a month. Optimize, for A/B tests, starts at $299, so wait until you have the visits."
+    "name": "A/B testing add-on",
+    "text": "Optimize starts at $299 a month, so wait until you have the visits. Analyze, for simple insights, starts at $9."
    },
    {
-    "icon": "cloud",
-    "name": "Hosting",
-    "text": "Included in the site plan, with certificates and a global network. There are no plugins to update at night."
+    "icon": "tag",
+    "name": "What teams pay",
+    "text": "About $55 a month: the Premium plan and two limited seats for the people who keep the content fresh."
    }
   ]
  },
@@ -1168,12 +1337,38 @@
    },
    {
     "icon": "code",
-    "name": "Custom development",
+    "name": "Next.js development",
     "text": "For logins, dashboards and anything with live data.",
-    "href": "services/custom-development.html"
+    "href": "services/nextjs-development.html"
    }
   ]
  },
+ "learn": [
+  {
+   "href": "glossary/headless-cms.html",
+   "label": "What is a headless CMS?"
+  },
+  {
+   "href": "glossary/design-tokens.html",
+   "label": "Design tokens"
+  },
+  {
+   "href": "glossary/schema-markup.html",
+   "label": "Schema markup"
+  },
+  {
+   "href": "glossary/301-redirect.html",
+   "label": "301 redirects"
+  },
+  {
+   "href": "migrations/webflow-to-astro.html",
+   "label": "Webflow to Astro"
+  },
+  {
+   "href": "insights/best-web-design-agencies-for-startups-usa.html",
+   "label": "Web design agencies for startups"
+  }
+ ],
  "faq": {
   "eyebrow": "Before you start",
   "title": "Questions about Webflow.",

@@ -1,0 +1,27 @@
+/* Fact table: a darker gray header, light gray rows, one short fact in every cell. --own: the first option is the one the page is about, in white.
+   .is-on: the row that the page is about. On a white section. Below 760px every row is a block: its question, then each fact beside the name of its column. */
+@layer components {
+.fact-table{overflow:hidden;border-radius:var(--radius-surface);background:var(--color-surface-muted)}
+.fact-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.fact-table :is(th,td){padding:var(--space-20) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle;text-wrap:pretty}
+.fact-table thead{background:var(--color-surface-muted-strong)}
+.fact-table th,.fact-table--own td:nth-child(2),.fact-table .is-on td{color:var(--color-text-primary)}
+.fact-table :is(th,td)>div{display:flex;align-items:center;gap:var(--space-12)}
+.fact-table thead .tag{margin-left:auto}
+.fact-marks{display:flex;flex:none;gap:var(--space-4)}
+.fact-table td .icon-tile{background:var(--color-surface-raised)}
+.fact-table tbody tr+tr{border-top:var(--border-width-thin) solid var(--color-border-default)}
+.fact-table--own td:nth-child(2),.fact-table .is-on{background:var(--color-surface-raised)}
+.fact-table--own td:nth-child(2){border-inline:var(--border-width-thin) solid var(--color-border-card)}
+.fact-note{margin:var(--space-24) 0 0;text-align:center;text-wrap:balance;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+@media (max-width:1000px){.fact-table :is(th,td){padding-inline:var(--space-12)}.fact-table thead :is(th)>div{flex-wrap:wrap;gap:var(--space-8)}.fact-table thead .tag{margin-left:0}}
+@media (max-width:760px){
+.fact-table thead{position:absolute;width:var(--size-1);height:var(--size-1);overflow:hidden;clip-path:inset(50%)}
+.fact-table :is(table,tbody,tr,th){display:block}
+.fact-table tbody tr{padding:var(--space-16)}
+.fact-table tbody :is(th,td){padding:0}
+.fact-table tbody th{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.fact-table.fact-table tbody td{display:grid;grid-template-columns:var(--grid-split-2-3);gap:var(--space-12);margin-top:var(--space-12);border:0;background:none}
+.fact-table tbody td:before{content:attr(data-label);color:var(--color-text-secondary)}
+}
+}

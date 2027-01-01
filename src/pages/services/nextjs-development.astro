@@ -1,0 +1,18 @@
+---
+// Next.js development. All copy is in src/data/nextjs-development.json; the page itself is ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import Schedule from '../../components/Schedule.astro';
+import FactTable from '../../components/FactTable.astro';
+import WhyCards from '../../components/WhyCards.astro';
+import RouteCards from '../../components/RouteCards.astro';
+import type { ComponentProps } from 'astro/types';
+import NextVisual from '../../components/visuals/NextVisual.astro';
+import data from '../../data/nextjs-development.json';
+---
+<ServicePage data={data} visual={NextVisual}>
+<WhyCards slot="why" items={data.why.items as ComponentProps<typeof WhyCards>['items']} />
+<FactTable slot="platforms" {...data.platforms} />
+<Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
+<FactTable slot="picks" {...data.picks} />
+<RouteCards slot="routes" to={data.routes.to} items={data.routes.items} other={data.routes.other} />
+</ServicePage>

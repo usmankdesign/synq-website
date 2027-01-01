@@ -1,0 +1,25 @@
+---
+// SelfCheck: signs to tick, and beside them what the answer means: the likely cause, the first step and what it costs. See design-system/components/self-check.md.
+// Every result is in the page; the script shows the one that fits the number of ticks. A sign marked urgent (open data) always leads to the urgent result.
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import TabScripts from './TabScripts.astro';
+import '../../css/components/self-check.css';
+type IconName = Parameters<typeof Icon>[0]['name'];
+interface Props { legend: string; signs: { icon: string; name: string; text: string; urgent?: boolean }[]; unit: string; results: { id: 'none' | 'few' | 'many' | 'urgent'; name: string; text: string; facts?: string[][]; cta?: { href: string; label: string } }[]; source: { text: string; href: string; label: string } }
+const { legend, signs, unit, results, source } = Astro.props;
+---
+<div class="self-check" data-count="0">
+<fieldset><legend class="sr-only">{legend}</legend>{signs.map(s => <label class="self-sign"><input type="checkbox" data-urgent={s.urgent ? '' : undefined}><span class="self-box"><Icon name="check" /></span><span><strong>{s.name}</strong><span>{s.text}</span></span></label>)}</fieldset>
+<div class="self-result">
+<p class="self-meter"><span><b>0</b> {unit}</span><span aria-hidden="true">{signs.map(() => <i></i>)}</span></p>
+<div aria-live="polite">{results.map((r, i) => <div class="self-answer" data-result={r.id} hidden={i > 0}>
+<h3>{r.name}</h3><p>{r.text}</p>
+{r.facts && <dl>{r.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+{r.cta && <Button href={r.cta.href} variant="inverse">{r.cta.label}</Button>}
+</div>)}</div>
+<p class="self-source">{source.text} <TextLink inverse href={source.href}>{source.label}</TextLink></p>
+</div>
+</div>
+<TabScripts />
