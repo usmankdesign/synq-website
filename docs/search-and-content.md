@@ -27,6 +27,7 @@ URLs are lowercase and hyphenated. Service pages live in `src/pages/services/` a
 | Glossary term | `/glossary/<term>` | the definition in one or two sentences | question headings, a comparison table or list, limits, how Synq handles it, common questions, sources, author, date | Article, DefinedTerm, BreadcrumbList | the matching service and related terms |
 | Comparison | `/<a>-vs-<b>` | who should choose which | one table, cases where we are the wrong choice | Article, BreadcrumbList | the matching service |
 | Industry | `/<industry>-website-design` | what is different about this industry | at least two relevant projects; without them the page waits | Service, BreadcrumbList | case studies |
+| Tool | `/tools/<name>` | what you enter and what you get | a worked example in the page itself, the rules with their sources, what the tool can't see, what it reads and stores | WebApplication, BreadcrumbList | the matching service |
 | Person | `/team/<name>` | who this person is, what they are good at, what they wrote | facts the person confirmed; never a made-up biography | ProfilePage, Person, BreadcrumbList | About, articles, service pages |
 
 A glossary term gets a page when founders look it up before a decision we can help with, and when the page can say something beyond the definition. Add it as `src/data/glossary/<term>.md` (the fields are described in `src/data/glossary.ts`), then to the search map and `llms.txt`. The index, the letters, the counts and the sitemap follow by themselves.

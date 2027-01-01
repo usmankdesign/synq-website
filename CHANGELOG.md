@@ -2,6 +2,12 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.1.0 · 2027-01-01
+- New page `/tools/migration-planner` (Usman): a free website migration planner. A visitor enters an address and picks Webflow, Framer, Astro or Next.js, and gets every public address with its decision, the redirect file for that platform, findings (AI crawlers, missing pages, forms, tools, titles), a to-do list, the size, the price and the time. No sign-up, and an address list can be pasted instead. `<MigrationPlanner>`.
+- The scan runs in a new function, `/api/plan`: public web addresses only, checked at every redirect, with limits on size, time and requests. Nothing is stored.
+- The example plan is part of the page and is made by the same code as a real one (`src/scripts/lib/migration-plan.ts`), which the browser loads only when the form is used.
+- `/migrations` and the glossary terms website migration and 301 redirect link to the planner. `/tools` leads there.
+
 ## 10.0.1 · 2027-01-01
 - Services menu (Usman): Framer, Webflow, Astro and Next.js development carry the logo of their platform in black instead of a general icon.
 - "Sound familiar?" (Usman): the large cards have no colored edge; the rows of the result keep theirs.

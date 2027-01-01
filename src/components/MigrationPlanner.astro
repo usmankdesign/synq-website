@@ -1,0 +1,35 @@
+---
+// MigrationPlanner: the two parts of /tools/migration-planner. part="form": the address, the platform it runs on and the new one. part="plan": the board with the plan, drawn from the example while the page is built,
+// so it is there for readers, search and AI before anything is typed. src/scripts/pages/migration-planner.ts replaces it with the visitor's own plan; both use src/scripts/lib/migration-plan.ts.
+// See design-system/components/migration-planner.md.
+import AstroFlame from './AstroFlame.astro';
+import Button from './Button.astro';
+import PlatformLogo from './PlatformLogo.astro';
+import TabSwitch from './TabSwitch.astro';
+import data from '../data/migration-planner.json';
+import { buildPlan, renderPlan, NAMES, type Scan } from '../scripts/lib/migration-plan';
+import '../../css/components/field.css';
+import '../../css/components/migration-planner.css';
+interface Props { part: 'form' | 'plan' }
+const { part } = Astro.props;
+const f = data.form;
+const plan = renderPlan(buildPlan(data.example as unknown as Scan, 'framer'));
+const tabs = [{ id: 'addresses', label: 'Addresses' }, { id: 'redirects', label: 'Redirects' }, { id: 'found', label: 'Findings' }, { id: 'todo', label: 'To do' }] as const;
+---
+{part === 'form' ? <form class="planner-form" id="planner-form" novalidate>
+<AstroFlame />
+<div class="planner-fields">
+<div class="field"><label for="planner-site">{f.site}</label><input id="planner-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" aria-describedby="planner-site-error"><span class="field-error" id="planner-site-error"></span></div>
+<div class="field"><label for="planner-from">{f.from}</label><select id="planner-from" name="from"><option value="">Find out for me</option>{Object.entries(NAMES).map(([id, name]) => <option value={id}>{name}</option>)}<option value="other">Something else</option></select></div>
+</div>
+<fieldset class="field planner-targets"><legend>{f.to}</legend>{data.rules.items.map(p => <label class="planner-target"><input class="sr-only" type="radio" name="to" value={p.id} checked={p.id === 'framer'}><PlatformLogo id={p.id} /><span>{p.name}</span></label>)}</fieldset>
+<details class="planner-paste"><summary><span class="link">{f.paste}</span></summary><div class="field"><label for="planner-list">{f.list}</label><textarea id="planner-list" name="list" rows="5" spellcheck="false" placeholder={'/pricing\n/blog/our-first-article'}></textarea></div></details>
+<div class="planner-send"><Button type="submit" variant="primary">{f.button}</Button><p role="status" id="planner-status">{f.free} {f.hint}</p></div>
+</form>
+: <div class="planner" id="planner">
+<div class="planner-top"><h3 class="planner-route" id="planner-name" tabindex="-1" data-part="route" set:html={plan.route} /><span class="tag tag--accent" id="planner-tag">Example</span></div>
+<div class="planner-summary"><div class="planner-count" data-part="count" set:html={plan.count} /><dl class="planner-size" data-part="size" set:html={plan.size} /></div>
+<TabSwitch label="Parts of the plan" tabs={tabs.map(t => ({ ...t, id: `plan-${t.id}` }))} />
+<div class="planner-panels">{tabs.map((t, i) => <div class="planner-panel" role="tabpanel" id={`plan-${t.id}`} aria-labelledby={`tab-plan-${t.id}`} hidden={i > 0} data-part={t.id} set:html={plan[t.id]} />)}</div>
+<div class="planner-actions"><Button variant="primary" data-do="redirects">Download redirects</Button><Button data-do="addresses">Download all addresses</Button><Button data-do="text">Copy for an AI assistant</Button><Button data-do="link" hidden>Copy link to this plan</Button><Button class="planner-call" href="intro.html">Go through it with us</Button><p class="sr-only" role="status" id="planner-done"></p></div>
+</div>}

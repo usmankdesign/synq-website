@@ -1,6 +1,7 @@
 """Serve a built site over HTTP the way Cloudflare Pages does, for the test tools.
 - /projects and /projects.html both serve projects.html, even beside a projects/ folder; unknown paths get 404.html with status 404.
 - _redirects apply, so /case-compound leads to /projects/compound.
+- POST /api/plan answers with the example of the migration planner.
 - POST /api/contact answers 200 JSON, so form flows can be tested without the real function.
 Usage in a tool:  with serve(site) as base: page.goto(f'{base}/projects.html')"""
 import fnmatch, contextlib, functools, gzip, http.server, io, json, os, socketserver, threading
@@ -67,7 +68,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         n = int(self.headers.get('Content-Length') or 0); self.rfile.read(n)
         body = json.dumps({'ok': True}).encode() if self.path.startswith('/api/contact') else b'{}'
-        self.send_response(200 if self.path.startswith('/api/contact') else 404)
+        if self.path.startswith('/api/plan'):      # the planner's scan: the example of the page under another name
+            data = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/data/migration-planner.json')
+            if os.path.exists(data): body = json.dumps({**json.load(open(data))['example'], 'site': 'scanned.test'}).encode()
+        self.send_response(200 if self.path.startswith(('/api/contact', '/api/plan')) else 404)
         self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers()
         self.wfile.write(body)
 
