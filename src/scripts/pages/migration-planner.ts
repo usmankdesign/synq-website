@@ -42,13 +42,13 @@ if (form && board && card) {
       if (pasted) { next = fromList(pasted); if (!next) wrong = 'list'; }
       if (address && !wrong) {
         const { scanSite } = await import('../lib/migration-scan'), name = address.replace(/^https?:\/\/|\/.*$/gi, '');
-        result.style.minHeight = `${result.offsetHeight}px`; card.classList.add('is-yours'); tag.textContent = 'Reading'; show();
+        result.style.minHeight = `${result.offsetHeight}px`; tag.textContent = 'Reading'; show();
         const answer = await scanSite(address, next?.pages.map(([p]) => p) ?? [], (done, found) => { result.innerHTML = renderScan(name, done, found); status.textContent = STEPS[done] ?? ''; });
         if (!('error' in answer)) next = answer; else if (!next) wrong = answer.error;      // a pasted list still makes a plan
       }
     } catch { wrong = 'other'; }
     busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy');
-    scan = next ?? scan; card.classList.toggle('is-yours', !!scan);
+    scan = next ?? scan;
     await draw();
     if (wrong) { say(problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
     say('Your plan is ready.');
@@ -68,6 +68,8 @@ if (form && board && card) {
     });
   });
   $$('.tab-switch', board).forEach(tabSwitch);
+  // side by side, one finding stays open: closing it would leave an empty half
+  board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('details[open] > summary')) e.preventDefault(); });
 
   // a shared link, or the address from the field of another page
   const asked = new URLSearchParams(location.search), to = asked.get('to');

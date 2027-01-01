@@ -196,10 +196,10 @@ JS = r"""() => {
   for (const c of main.querySelectorAll('.container')) if (shown(c)) { const s = css(c), l = Math.round(box(c).left + parseFloat(s.paddingLeft)); (edges[l] ??= []).push(name(c.closest('section') || c)); }
   if (Object.keys(edges).length > 1) add('sections', 'content edges', JSON.stringify(edges));
 
-  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row, .link-card, .route-card, .term-card, .planner-open (the strip under the result of the migration planner), the title of an .insight-card, the name in .team-list); .article-contents and .term-letters are menus, .article-pills and a.tag are chips
+  // text links: anything that is not a button, a menu, a chip, a whole-card link or a whole-row link (.link-row, .link-card, .route-card, .term-card, the title of an .insight-card, the name in .team-list); .article-contents and .term-letters are menus, .article-pills and a.tag are chips
   const linkColor = (() => { const a = document.createElement('a'); a.className = 'link'; main.append(a); const c = css(a).color; a.remove(); return c; })();
   for (const a of main.querySelectorAll('a')) {
-    if (!a.textContent.trim() || a.matches('.button, .tag, .avail, .link-row, .link-card, .route-card, .planner-open, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc, .article-contents, .article-pills, .term-letters, .term-card, .insight-card :is(h2, h3), .team-list-name')) continue; measured++;
+    if (!a.textContent.trim() || a.matches('.button, .tag, .avail, .link-row, .link-card, .route-card, .link--inverse, [aria-disabled="true"], [aria-label]') || a.closest('.toc, .article-contents, .article-pills, .term-letters, .term-card, .insight-card :is(h2, h3), .team-list-name')) continue; measured++;
     const s = css(a), wrong = [];
     if (!s.backgroundImage.startsWith('linear-gradient') || s.backgroundSize !== '100% 1px') wrong.push('no moving underline');
     if (s.textDecorationLine !== 'none') wrong.push('browser underline');

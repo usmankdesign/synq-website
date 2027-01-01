@@ -8,6 +8,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - The example plan is part of the page and is made by the same code as a real one (`src/scripts/lib/migration-plan.ts`), which the browser loads only when the form is used.
 - Second round (Usman: tested with a live website against the two planners it learns from). The hero is black with the form on the left and the result on the right, and the site header is black with it until the page is scrolled (`<Page headerTone="inverse">`, `<PageHeader variant="inverse">`, `css/components/header-inverse.css`).
 - The scan reads up to 36 sitemaps and 10,000 addresses, 32 key pages in full, tests links and redirects, tests old addresses a visitor pastes (such as an export from Search Console) and looks into the Google Tag Manager container. The result has a score, findings by weight with what to do and where, and the pages to protect. New files to take along: a brief for an AI assistant and a PDF.
+- Third round (Usman): a straight result card that reads like a report, a globe in the website field (new icon `globe`), and "Fix first" as a list with the chosen finding beside it.
 - `/migrations` and the glossary terms website migration and 301 redirect link to the planner. `/tools` leads there.
 - Scripts that load late no longer bring a 1 KB loading helper (`astro.config.mjs`), which makes the About page and the planner lighter.
 

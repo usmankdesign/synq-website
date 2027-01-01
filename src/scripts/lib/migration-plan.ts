@@ -264,35 +264,43 @@ export const planText = (p: Plan): string => {
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const pathOf = (s: string) => `<span class="planner-path">${esc(decode(s))}</span>`;
 const verdict = (p: Plan) => p.score === null ? 'Your addresses are sorted' : p.score >= 80 ? 'Ready to move' : p.score >= 50 ? 'Almost ready to move' : 'Not ready to move yet';
-const WEIGHT: Level[] = ['high', 'medium', 'low'];
-/** The card beside the form. A plan: the score, three numbers, and what to fix first. */
+const num = (x: number) => x.toLocaleString('en-US');
+/* The card beside the form is one report with two states: reading and read. Both have the name on top, one large number with a sentence, a gauge and a list, so nothing jumps when the result arrives. */
+const gauge = (x: number) => `<div class="planner-gauge" style="--gauge:${x}%" aria-hidden="true"></div>`;
+const head = (site: string, text: string) => `<div class="planner-id"><p class="planner-says">${esc(site)}</p><p class="planner-sub">${esc(text)}</p></div>`;
+const figure = (big: string, unit: string, title: string, text: string) => `<div class="planner-figure"><p class="planner-big"><strong>${big}</strong><span>${unit}</span></p><div><p class="planner-says">${title}</p><p class="planner-sub">${text}</p></div></div>`;
+/** A plan: the score, three numbers, and what to fix first. */
 const cardOf = (p: Plan): string => {
-  const n = (x: number) => x.toLocaleString('en-US'), first = p.findings.filter(f => f.level !== 'good').slice(0, 3), by = WEIGHT.map(l => [l, p.findings.filter(f => f.level === l).length] as const).filter(([, x]) => x);
-  const facts: [string, string][] = [['Addresses', n(p.rows.length)], ['Can stay', `${Math.round(p.count.keep / p.rows.length * 100)}%`], p.reads.length ? ['Pages read', n(p.reads.length)] : ['Redirects', n(p.redirects.length)]];
-  return `<div class="planner-verdict">${p.score === null ? '' : `<p class="planner-score" style="--score:${p.score}"><strong>${p.score}</strong><span>out of 100</span></p>`}<div><p class="planner-site">${esc(p.site)}</p><p class="planner-says">${verdict(p)}</p><p class="planner-levels">${by.map(([l, x]) => `<span class="is-${l}">${x} ${l}</span>`).join('')}</p></div></div>`
+  const todo = p.findings.filter(f => f.level !== 'good'), high = todo.filter(f => f.level === 'high').length, keep = Math.round(p.count.keep / p.rows.length * 100);
+  const facts: [string, string][] = [['Addresses', num(p.rows.length)], ['Can stay', `${keep}%`], ['Redirects', num(p.redirects.length)]];
+  return head(p.site, `${p.from ? NAMES[p.from] + ' to ' : 'Moving to '}${NAMES[p.to]}`)
+    + (p.score === null ? figure(num(p.rows.length), p.rows.length === 1 ? 'address' : 'addresses', verdict(p), `${keep}% can stay as they are`) + gauge(keep)
+      : figure(String(p.score), 'of 100', verdict(p), todo.length ? `${plural(todo.length, 'thing')} to fix${high ? `, ${high} of them first` : ''}` : 'Nothing to fix first') + gauge(p.score))
     + `<dl class="planner-facts">${facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`
-    + `<ol class="planner-first" aria-label="Fix these first">${first.map(f => `<li class="is-${f.level}"><span>${LEVEL[f.level]}</span>${esc(f.title)}</li>`).join('')}</ol>`;
+    + `<ol class="planner-list" aria-label="Fix these first">${todo.slice(0, 3).map(f => `<li class="is-${f.level}"><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></li>`).join('')}</ol>`;
 };
-/** The same card while a website is read. done: how many of the steps are finished. */
+/** The card while a website is read. done: how many of the steps are finished. */
 export const STEPS = ['Opening your website', 'Reading your sitemaps', 'Reading your key pages', 'Testing links and redirects', 'Putting your plan together'];
 export const renderScan = (site: string, done: number, found: number): string =>
-  `<div class="planner-scan"><p class="planner-says">${esc(site)}</p><div class="planner-bar" aria-hidden="true"><i style="inline-size:${Math.max(6, Math.round(done / STEPS.length * 100))}%"></i></div><ol>${STEPS.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-now' : ''}">${s}</li>`).join('')}</ol><p class="planner-found"><strong>${found.toLocaleString('en-US')}</strong> addresses found</p></div>`;
+  head(site, 'Reading your public pages') + figure(num(found), found === 1 ? 'address' : 'addresses', 'Found so far', 'This takes about ten seconds') + gauge(Math.max(6, Math.round(done / STEPS.length * 100)))
+  + `<ol class="planner-list planner-list--steps">${STEPS.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-now' : ''}"><strong>${s}</strong><span>${i < done ? 'Done' : i === done ? 'Now' : ''}</span></li>`).join('')}</ol>`;
 
 export const renderPlan = (p: Plan): Record<'card' | 'route' | 'count' | 'size' | 'fixes' | 'addresses' | 'keys' | 'todo' | 'how', string> => {
-  const n = (x: number) => x.toLocaleString('en-US'), parts: [Action, string][] = [['keep', 'stay the same'], ['redirect', 'get a redirect'], ['check', 'to check by hand']];
+  const n = num, parts: [Action, string][] = [['keep', 'stay the same'], ['redirect', 'get a redirect'], ['check', 'to check by hand']];
   const table = (head: string[], rows: string[][], label: string) => `<table aria-label="${label}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-label="${head[i]}">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
   const fit = p.groups.length > 8 ? 7 : 8, biggest = p.groups.slice(0, fit), others = p.groups.slice(fit);
   const cells = (g: { rows: Row[] }) => [n(g.rows.length), ...parts.map(([a]) => n(g.rows.filter(r => r.action === a).length))];
   const extra = others.length ? [[`Other<span>${others.length} small groups</span>`, ...cells({ rows: others.flatMap(g => g.rows) })]] : [];
   const few = p.redirects.filter((r, i, all) => i < 3 || all.findIndex(x => x.why === r.why) === i).slice(0, 5);      // the first ones, and one of each kind
-  const card = (f: Finding) => `<li class="is-${f.level}"><details><summary><strong>${esc(f.title)}</strong><span class="planner-level">${LEVEL[f.level]}</span><span class="planner-text">${esc(f.text)}</span></summary><div><p>${esc(f.fix)}</p>${f.items.length ? `<ul>${f.items.map(i => `<li>${esc(decode(i))}</li>`).join('')}${f.total > f.items.length ? `<li>and ${n(f.total - f.items.length)} more, in the files below</li>` : ''}</ul>` : ''}</div></details></li>`;
+  // one finding open at a time: a list on the left, what to do and where on the right (details with one name; the page script keeps one open)
+  const note = (f: Finding, i: number) => `<details name="fix" class="is-${f.level}"${i ? '' : ' open'}><summary><strong>${esc(f.title)}</strong><span>${LEVEL[f.level]}</span></summary><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p><h5>What to do</h5><p>${esc(f.fix)}</p>${f.items.length ? `<h5>Where</h5><ul>${f.items.slice(0, 6).map(x => `<li class="planner-path">${esc(decode(x))}</li>`).join('')}${f.total > 6 ? `<li>and ${n(f.total - Math.min(6, f.items.length))} more</li>` : ''}</ul>` : ''}</div></details>`;
   const good = p.findings.filter(f => f.level === 'good');
   return {
     card: cardOf(p),
     route: `<strong>${esc(p.site)}</strong><span>${p.from ? NAMES[p.from] + ' to ' : 'Moving to '}${NAMES[p.to]}</span>`,
     count: `<p class="planner-total"><strong>${n(p.rows.length)}</strong> ${p.rows.length === 1 ? 'address' : 'addresses'} found</p><div class="planner-share" aria-hidden="true">${parts.filter(([a]) => p.count[a]).map(([a]) => `<i class="is-${a}" style="flex-grow:${p.count[a]}"></i>`).join('')}</div><ul>${parts.map(([a, label]) => `<li><i class="is-${a}" aria-hidden="true"></i><span><strong>${n(p.count[a])}</strong> ${label}</span></li>`).join('')}</ul>`,
     size: `<div><dt>Size of the move</dt><dd>${p.size}</dd><dd>${p.why}</dd></div><div><dt>Done by Synq</dt><dd>${p.price}</dd><dd>${p.time}</dd></div>`,
-    fixes: `<ul class="planner-notes">${p.findings.filter(f => f.level !== 'good').map(card).join('')}</ul>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li><strong>${esc(f.title)}</strong> ${esc(f.text)}</li>`).join('')}</ul>` : ''}`,
+    fixes: `<div class="planner-fixes">${p.findings.filter(f => f.level !== 'good').map(note).join('')}</div>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li>${esc(f.title)}</li>`).join('')}</ul>` : ''}`,
     addresses: `<div class="planner-pair"><div>${table(['Group', 'Found', 'Stay', 'Move', 'Check'], [...biggest.map(g => [`${esc(g.name)}<span>${esc(g.pattern)}</span>`, ...cells(g)]), ...extra], 'Addresses by group')}</div><div class="planner-moves"><h4>${p.redirects.length ? `The first of ${plural(p.redirects.length, 'redirect')}` : 'Redirects'}</h4>${p.redirects.length ? `<ol>${few.map(r => `<li><span class="planner-path">${esc(decode(r.from))}</span><strong class="planner-path">${esc(decode(r.to))}</strong><small>${esc(r.why)}</small></li>`).join('')}</ol>` : `<p>${p.count.check ? 'No address changes by rule. Look at the ones to check by hand in the address file.' : `None needed: ${NAMES[p.to]} can serve every address as it is.`}</p>`}</div></div>`,
     keys: p.keys.length ? table(['Page', 'Why it matters', 'Title to keep', 'On the new site'], p.keys.map(k => [pathOf(k.path), esc(k.why), esc(k.title) || 'None yet', esc(k.now)]), 'Pages to protect') : '<p class="planner-more">Enter your address instead of a list, and we read your key pages.</p>',
     todo: `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}</h4><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('')}</ol>`,
@@ -320,6 +328,6 @@ export async function deliver(plan: Plan, job: string): Promise<string> {
   }
   if (job === 'addresses') { save('addresses.csv', 'text/csv', addressFile(plan)); return 'Downloaded'; }
   if (job === 'text') { save(`migration-brief-${plan.site.replace(/[^a-z0-9.-]/gi, '-')}.md`, 'text/markdown', planText(plan)); return 'Downloaded'; }
-  if (job === 'print') { document.querySelectorAll<HTMLDetailsElement>('.planner details').forEach(d => { d.open = true; }); print(); return 'Save as PDF'; }
+  if (job === 'print') { const all = [...document.querySelectorAll<HTMLDetailsElement>('.planner details')]; all.forEach(d => { d.removeAttribute('name'); d.open = true; }); print(); all.forEach((d, i) => { d.open = !i; d.setAttribute('name', 'fix'); }); return 'Save as PDF'; }
   try { await navigator.clipboard.writeText(location.href); return 'Copied'; } catch { return 'Copying was blocked'; }
 }
