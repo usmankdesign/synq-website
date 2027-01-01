@@ -7,4 +7,5 @@
 .learn-more .tag{text-decoration:none;transition:background var(--motion-fast),color var(--motion-fast)}
 .learn-more .tag:hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 @media (max-width:760px){.learn-more{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:360px){.learn-more .tag{height:auto;min-height:var(--tag-height);padding-block:var(--space-4);line-height:var(--text-caption-line-height);white-space:normal}}
 }
