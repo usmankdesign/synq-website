@@ -2,6 +2,9 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.0.1 · 2027-01-01
+- Services menu (Usman): Framer, Webflow, Astro and Next.js development carry the logo of their platform in its own colors instead of a general icon. `<AstroFlame>` moves into the header.
+
 ## 10.0.0 · 2027-01-01
 - New extended palette (Usman), in place of the orange, blue and pink pairs: soft colors butter, peach, rose, lavender, sky and mint with one light tint each, and six deep gradients gold, violet, cobalt, ember, forest and midnight.
 - One color, one meaning: strategy lavender, design peach, build sky, growth mint, AI butter; in the pictures added, passed and live are mint, removed and wrong are rose. Changed in the schedules, the service pills on pricing and the pictures of "What you get" on all 11 service pages.

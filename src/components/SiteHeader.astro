@@ -6,10 +6,12 @@ interface Props { home?: boolean; current?: string; currentAria?: boolean; bookH
 const { home = false } = Astro.props;
 const { current, currentAria = true, bookHref = 'intro.html' } = Astro.props;
 import Button from './Button.astro';
+import AstroFlame from './AstroFlame.astro';
 import ServicesMenu from './ServicesMenu.astro';
 import WorkMenu from './WorkMenu.astro';
 import { nav, navHref } from '../data/nav';
 ---
+<AstroFlame />
 <header class="site-header" id="hdr"><div class="container">
 <a class="site-header-logo" href={home ? '#top' : 'index.html'} aria-label="Synq home"><img src="img/synq-black.svg" alt="Synq" width="92" height="28"></a>
 <ul class="site-nav" id="nav" {...(home ? { 'data-spy': '' } : {})}><span class="site-nav-indicator" aria-hidden="true"></span>{nav.map(item => <li class={['work', 'services'].includes(item.id) ? 'has-menu' : undefined}><a href={navHref(item, home)} data-s={item.id} class={current === item.id ? 'is-active' : undefined} aria-current={current === item.id && currentAria ? 'page' : undefined}>{item.label}</a>{item.id === 'work' && <WorkMenu />}{item.id === 'services' && <ServicesMenu bookHref={bookHref} />}</li>)}</ul>

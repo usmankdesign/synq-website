@@ -3,7 +3,6 @@
 // Radio buttons and CSS :has(), no script: every route is in the page for readers, search and AI. A route with a page of its own opens it, the others open the booking page.
 // See design-system/components/route-planner.md.
 import type data from '../data/migrations.json';
-import AstroFlame from './AstroFlame.astro';
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import PlatformLogo from './PlatformLogo.astro';
@@ -17,7 +16,6 @@ const target = (id: string) => p.targets.find(t => t.id === id)!;
 const href = (from: string, to: string) => p.routes.find(r => r.from === from && r.to === to)?.href ?? 'intro.html';
 ---
 <div class="route-planner">
-<AstroFlame />
 <div class="route-pick">
 <fieldset class="route-sources"><legend class="sr-only">{p.from}</legend>{p.sources.map((s, i) => <label class="route-source"><input type="radio" name="route-from" value={s.id} checked={i === 0}><PlatformLogo id={s.id} /><span>{s.name}</span><b>{s.routes.length}<span class="sr-only"> routes</span></b></label>)}</fieldset>
 <div class="route-panel">
