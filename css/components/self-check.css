@@ -1,4 +1,4 @@
-/* Self check: a stack of cards on a Mist section, black and white in turn, with two more cards showing under the first. An answer moves the card away and fills a step of the bar; "yes" counts.
+/* Self check: a stack of cards on a Mist section, each in its own soft color with a white window on a lighter tint, and two more cards showing under the first. An answer moves the card away and fills a step of the bar; "yes" counts.
    Shown is the first card without an answer, and after the last one the result. Up to 900px the picture stands under the text. */
 @layer components {
 .self-check{--self-radius:var(--radius-surface);counter-reset:yes;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:var(--space-20) var(--space-4);align-items:center;padding-bottom:var(--space-32)}
@@ -11,19 +11,22 @@
 .self-score b:before{content:counter(yes) " of 6"}
 .self-card:has([value=yes]:checked){counter-increment:yes}
 .self-card{grid-area:2/1/3/-1;z-index:calc(6 - var(--n,6));display:grid;grid-template-columns:var(--grid-cols-2);align-self:stretch;box-sizing:border-box;min-width:0;margin:0;padding:var(--card-media-inset);border:0;border-radius:var(--self-radius);transition:transform var(--motion-slow) var(--motion-ease),opacity var(--motion-moderate) var(--motion-ease),visibility var(--motion-none)}
-.self-card.is-black,.self-result{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-.self-card.is-white{background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
-.self-card.is-black{box-shadow:var(--ring-media-inverse)}
+.self-check .is-butter{--self-tone:var(--color-accent-butter);--self-tint:var(--color-accent-faint)}
+.self-check .is-rose{--self-tone:var(--color-accent-rose);--self-tint:var(--color-accent-rose-soft)}
+.self-check .is-sky{--self-tone:var(--color-accent-sky);--self-tint:var(--color-accent-sky-soft)}
+.self-check .is-lavender{--self-tone:var(--color-accent-lavender);--self-tint:var(--color-accent-lavender-soft)}
+.self-check .is-mint{--self-tone:var(--color-accent-mint);--self-tint:var(--color-accent-mint-soft)}
+.self-check .is-peach{--self-tone:var(--color-accent-peach);--self-tint:var(--color-accent-peach-soft)}
+.self-card{background:var(--self-tone)}
 .self-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-heading-gap);padding:var(--space-16-24)}
 .self-text h3{max-width:var(--size-400);text-wrap:balance}
 .self-text>.text-lead,.self-result [data-result] p{max-width:var(--size-480);text-wrap:pretty}
 .self-count,.self-cause>span,.self-text .text-lead{color:var(--color-text-secondary)}
-:is(.is-black,.self-result)>.self-text :is(.self-count,.self-cause>span,.text-lead){color:var(--color-text-inverse-secondary)}
 .self-cause{display:grid;gap:var(--space-4);margin-top:auto!important;padding-top:0}
 .self-answers{display:flex;flex-wrap:wrap;gap:var(--space-8)}
-.self-answers label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
-.is-black .self-answers .button:not(.button--inverse),.self-result [type=reset]{background:none;border-color:var(--color-border-inverse-default);box-shadow:none;color:var(--color-text-inverse)}
-.self-card .scene{min-height:var(--size-400)}
+.self-answers label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-focus-ring);outline-offset:var(--focus-ring-offset-2)}
+.self-card .scene{min-height:var(--size-400);background:var(--self-tint)}
+.self-card .scene-win.is-fit{flex:none;margin-bottom:0;border-radius:var(--radius-chip)}
 /* Answered: gone. Behind the first open card: two edges, then nothing */
 .self-card:has(:checked){visibility:hidden;opacity:0;transform:translateX(calc(-1*var(--size-64))) rotate(-2deg);transition-delay:var(--motion-none),var(--motion-none),var(--motion-moderate)}
 .self-card:has([value=yes]:checked){transform:translateX(var(--size-64)) rotate(2deg)}
@@ -31,12 +34,14 @@
 .self-card:not(:has(:checked),.self-result)~.self-card>*{visibility:hidden}
 .self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card{transform:translateY(var(--space-32)) scale(.94)}
 .self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card:not(:has(:checked),.self-result)~.self-card{opacity:0}
-/* The result */
-.self-result{align-items:stretch}
+/* The result: mint without a sign, butter with one or two, rose from three */
+.self-result{--self-tone:var(--color-accent-mint);align-items:stretch}
+.self-card:has([value=yes]:checked)~.self-result{--self-tone:var(--color-accent-butter)}
+.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-card:has([value=yes]:checked)~.self-result{--self-tone:var(--color-accent-rose)}
 .self-result [data-result]{display:none;gap:var(--space-heading-gap)}
 .self-result ul{display:grid;align-content:center;gap:var(--space-8);padding:var(--space-16)}
-.self-result li{display:flex;gap:var(--space-16);align-items:flex-start;padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-raised);color:var(--color-text-primary)}
-.self-result li .tag{justify-content:center;width:var(--size-80);box-sizing:border-box}
+.self-result li{display:flex;gap:var(--space-16);align-items:flex-start;padding:var(--space-12) var(--space-16);border-radius:var(--radius-chip);background:var(--color-surface-raised)}
+.self-help{flex:none;width:var(--size-80);box-sizing:border-box;padding:var(--space-4);border-radius:var(--radius-badge);background:var(--self-tone);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);text-align:center}
 .self-result li p>*{display:block}
 .self-result strong{font-weight:var(--font-weight-semibold)}
 .self-result li p>span{color:var(--color-text-secondary)}

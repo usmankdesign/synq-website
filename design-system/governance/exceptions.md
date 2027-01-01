@@ -7,6 +7,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Change | Reason | Where |
 |---|---|---|
 | "New" tag on AI MVP cleanup instead of Website migrations; Custom development is Next.js development | Usman, 2027-01-01 | Services menu, footer, services page |
+| Full cards and columns in the soft colors, instead of light tints only | Usman, 2027-01-01 | "Sound familiar?" and "What the audit hands you" on AI MVP cleanup |
 | "Learn more" links before the questions | Usman, 2027-01-01 | All service pages |
 | A light outline around a white scene, although pictures have none | The picture is a white area in a white panel; the outline is its edge. Soft colors mark states inside the scenes | Development pages |
 | Platform logos in their own colors in the comparison table, the chooser, the scenes and the route cards | Same rule as `/migrations` | Development pages |

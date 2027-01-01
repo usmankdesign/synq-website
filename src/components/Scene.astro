@@ -1,5 +1,5 @@
 ---
-// Scene: the small pictures of <SelfCheck>, one window on black or on white, written as data. The pictures of "What you get" have their own components in visuals/ (see tool.md) and share the windows, rows and pills of scene.css.
+// Scene: the small pictures of <SelfCheck>, one window on a soft color, written as data. The pictures of "What you get" have their own components in visuals/ (see tool.md) and share the windows, rows and pills of scene.css.
 // A picture is data: a ground, a description and its windows. A window has a title bar and blocks: rows, labels and values, a field, a chart, buttons, a message.
 // For a screen reader it is one picture: `alt`. --i is a window's turn when its tab opens or its card scrolls in. See design-system/components/scene.md.
 import Icon from './Icon.astro';
@@ -8,7 +8,7 @@ import '../../css/components/scene.css';
 type Bits = string | string[];
 interface Block { t: string; [k: string]: any }
 export interface Win { bar?: { m?: string; n: string; s?: string; r?: string[] }; dark?: boolean; fit?: boolean; body: Block[] }
-export interface SceneData { ground: 'black' | 'white'; alt: string; wins: Win[] }
+export interface SceneData { ground: 'black' | 'white' | 'soft'; alt: string; wins: Win[] }
 interface Props { example: any; wide?: boolean }
 const x: SceneData = Astro.props.example;
 const { wide } = Astro.props;

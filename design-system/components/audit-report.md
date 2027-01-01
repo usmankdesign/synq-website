@@ -5,7 +5,7 @@ What a code audit hands over, on one screen: twelve parts of an example product 
 
 **Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
-**Look** dark cards on black, the picked card and its details white. No other color.
+**Look** a white board. Every column stands on the light tint of its decision: keep mint, repair butter, redesign lavender, rebuild rose. The cards are white; the picked one has the full color and a black edge, and its details the same color. The bar at the end shows how many days go to each decision, added up from the cards.
 
 **Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 

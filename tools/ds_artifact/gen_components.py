@@ -332,18 +332,18 @@ The pictures of the development pages: "What you get" and the cards of "Why Astr
 """, grab(open(D + '/services/webflow-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
 comp('Scene', 'Content', 400, """
 # Scene
-The small pictures in the cards of `<SelfCheck>`, written as data: one window on black or on white. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
+The small pictures in the cards of `<SelfCheck>`, written as data: one white window on the light tint of its card. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (runs out of the picture at the bottom) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (as tall as its content inside a self check, out of the picture at the bottom elsewhere) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
 
-**Look** plain black or white, a light outline and a soft shadow, no gradients. Color only marks a state.
+**Look** `ground: "soft"` takes the tint from the card around it; black and white are plain. A light outline and a soft shadow, no gradients. Color only marks a state.
 
 **Content** made-up numbers carry "Example".
 
 **Motion** windows arrive in turn; with reduced motion the finished picture stands still.
 
 **Accessibility** one image with a text alternative that says what the picture shows.
-""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="self|\s*</fieldset>)'))
+""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="scene scene--soft.*?(?=\s*</div>\s*<div class="self|\s*</fieldset>)'))
 comp('SceneCards', 'Content', 560, """
 # Scene cards
 White cards with a picture, a name and a sentence. Used for "Why Astro" and "Why Next.js".
@@ -383,9 +383,9 @@ comp('SelfCheck', 'Content', 640, """
 # Self check
 A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". The last card gives the result: what the number of signs means, what each one needs, and the next step. Used for "Sound familiar?" on AI MVP cleanup.
 
-**Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` on the opposite ground of its card. Three results: none, one or two, three or more.
+**Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` with `ground: "soft"`. Three results: none, one or two, three or more.
 
-**Look** cards on black and white in turn, the edges of the next two below. A line of six steps fills as you answer, darker for a yes, with the score beside it.
+**Look** every card in its own soft color: butter, rose, sky, lavender, mint, peach, the edges of the next two below. The picture stands on the lighter tint. The result is mint without a sign, butter with one or two, rose from three; its labels have the colors of the audit board. A line of six steps fills as you answer, darker for a yes, with the score beside it.
 
 **Behaviour** a form with radio buttons, CSS `:has()` and a CSS counter, no script. "Start again" is a reset button. Nothing is stored or sent.
 
@@ -402,7 +402,7 @@ What a code audit hands over, on one screen: twelve parts of an example product 
 
 **Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
-**Look** dark cards on black, the picked card and its details white. No other color.
+**Look** a white board. Every column stands on the light tint of its decision: keep mint, repair butter, redesign lavender, rebuild rose. The cards are white; the picked one has the full color and a black edge, and its details the same color. The bar at the end shows how many days go to each decision, added up from the cards.
 
 **Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 

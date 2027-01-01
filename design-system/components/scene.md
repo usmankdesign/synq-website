@@ -1,9 +1,9 @@
 # Scene
-The small pictures in the cards of `<SelfCheck>`, written as data: one window on black or on white. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
+The small pictures in the cards of `<SelfCheck>`, written as data: one white window on the light tint of its card. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (runs out of the picture at the bottom) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (as tall as its content inside a self check, out of the picture at the bottom elsewhere) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
 
-**Look** plain black or white, a light outline and a soft shadow, no gradients. Color only marks a state.
+**Look** `ground: "soft"` takes the tint from the card around it; black and white are plain. A light outline and a soft shadow, no gradients. Color only marks a state.
 
 **Content** made-up numbers carry "Example".
 

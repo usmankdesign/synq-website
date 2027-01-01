@@ -1,9 +1,9 @@
 # Self check
 A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". The last card gives the result: what the number of signs means, what each one needs, and the next step. Used for "Sound familiar?" on AI MVP cleanup.
 
-**Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` on the opposite ground of its card. Three results: none, one or two, three or more.
+**Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` with `ground: "soft"`. Three results: none, one or two, three or more.
 
-**Look** cards on black and white in turn, the edges of the next two below. A line of six steps fills as you answer, darker for a yes, with the score beside it.
+**Look** every card in its own soft color: butter, rose, sky, lavender, mint, peach, the edges of the next two below. The picture stands on the lighter tint. The result is mint without a sign, butter with one or two, rose from three; its labels have the colors of the audit board. A line of six steps fills as you answer, darker for a yes, with the score beside it.
 
 **Behaviour** a form with radio buttons, CSS `:has()` and a CSS counter, no script. "Start again" is a reset button. Nothing is stored or sent.
 

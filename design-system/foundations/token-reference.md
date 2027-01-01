@@ -720,6 +720,12 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 ## 3. Component
 
 
+### Audit
+
+| Token | Value |
+|---|---|
+| `--audit-detail-height` | `var(--size-96)` |
+
 ### Scene
 
 | Token | Value |

@@ -5830,6 +5830,19 @@
    }
   }
  },
+ "audit": {
+  "detail-height": {
+   "$value": "{size.96}",
+   "$type": "dimension",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--size-96)",
+     "name": "--audit-detail-height"
+    }
+   }
+  }
+ },
  "scene": {
   "bg": {
    "$value": "{color.surface-raised}",

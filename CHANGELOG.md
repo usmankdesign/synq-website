@@ -7,6 +7,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - One color, one meaning: strategy lavender, design peach, build sky, growth mint, AI butter; in the pictures added, passed and live are mint, removed and wrong are rose. Changed in the schedules, the service pills on pricing and the pictures of "What you get" on all 11 service pages.
 - Text and icons on a soft color are near-black instead of a dark partner color.
 - The neutrals follow the palette: main text `#141414`, secondary `#3F3F3F`, tertiary `#717171`, lines and hovers `#E6E6E6`. Mist stays `#F4F4F4`, black surfaces and buttons stay black. The yellow hover is `#F5DA3D`, the light yellows `#FFF7C7` and `#FFF1A3`.
+- "Sound familiar?" and "What the audit hands you" are no longer black (Usman): each sign card has its own soft color with the picture on its light tint, and the audit board is white with one color for each decision, keep mint, repair butter, redesign lavender, rebuild rose. New on the board: a bar that shows where the days go.
 - The deep gradients are in the system and on no page yet.
 
 ## 9.58.0 · 2027-01-01
