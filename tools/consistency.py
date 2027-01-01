@@ -28,7 +28,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
-    ('sections', '"section.section.section--tool","section.section.section--muted.section--tool"', 'Usman, 2027-01-02: the migration planner follows Goodspeed\'s, and its plan and the sections up to the questions are 1080px wide (Section width="tool")'),
+    ('sections', '"section.section.section--flush-bottom.section--muted.section--tool","section.section.section--muted.section--tool"', 'Usman, 2027-01-02: the migration planner follows Goodspeed\'s, and its plan and the sections up to the questions are 1080px wide (Section width="tool")'),
     ('siblings', 'div.pricing-offers > div.pricing-row', 'the offers in pairs have the price at the right and no button; the three main offers have both under the name'),
     ('siblings', 'face-wall-column', 'the columns of the face wall start at different heights, like tiles in motion'),
     ('titles', '"Landing page"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
