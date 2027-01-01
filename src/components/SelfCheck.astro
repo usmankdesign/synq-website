@@ -7,11 +7,10 @@ import '../../css/components/self-check.css';
 interface Props { signs: { name: string; text: string; cause: string; help: string; fix: string; picture: SceneData }[]; results: { id: 'none' | 'few' | 'many'; name: string; text: string }[]; cta: { href: string; label: string } }
 const { signs, results, cta } = Astro.props;
 // Each card has its own soft color at the left edge. Where the color stands for a decision (keep mint, repair butter, redesign lavender, rebuild rose), card and answer agree.
-const tones = ['butter', 'rose', 'sky', 'lavender', 'mint', 'peach'];
 const decision: Record<string, string> = { Keep: 'mint', Repair: 'butter', Redesign: 'lavender', Rebuild: 'rose' };
 ---
 <form class="self-check" aria-label="Six signs, yes or no">
-{signs.map((s, i) => <><i class="self-step" aria-hidden="true"></i><fieldset class={`self-card is-${tones[i % 6]}`} style={`--n:${i}`}>
+{signs.map((s, i) => <><i class="self-step" aria-hidden="true"></i><fieldset class="self-card" style={`--n:${i}`}>
 <legend class="sr-only">{`Sign ${i + 1} of ${signs.length}: ${s.name}`}</legend>
 <div class="self-text"><p class="self-count">{i + 1} of {signs.length}</p><h3 class="text-heading-4">{s.name}</h3><p class="text-lead">{s.text}</p><p class="self-cause"><span>Usual cause</span>{s.cause}</p>
 <div class="self-answers">{[['no', 'Not us'], ['yes', 'Yes, that’s us']].map(([v, l]) => <label class:list={['button', v === 'yes' && 'button--primary']}><input class="sr-only" type="radio" name={`sign-${i + 1}`} value={v}>{l}</label>)}</div></div>

@@ -30,6 +30,7 @@ import ProjectCard from './ProjectCard.astro';
 import ReviewStrip from './ReviewStrip.astro';
 import LinkCards from './LinkCards.astro';
 import LearnMore from './LearnMore.astro';
+import AstroFlame from './AstroFlame.astro';
 import AccordionList from './AccordionList.astro';
 import ContactCard from './ContactCard.astro';
 import Cta from './Cta.astro';
@@ -115,6 +116,7 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
+{(data.platforms || data.picks) && <AstroFlame />}
 {data.signs && <Section tone="muted" id="signs" labelledby="signs-h">
 <SectionHead {...data.signs} id="signs-h" layout="split" />
 <slot name="signs" />

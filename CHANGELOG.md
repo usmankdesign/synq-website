@@ -3,7 +3,8 @@
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
 ## 10.0.1 · 2027-01-01
-- Services menu (Usman): Framer, Webflow, Astro and Next.js development carry the logo of their platform in its own colors instead of a general icon. `<AstroFlame>` moves into the header.
+- Services menu (Usman): Framer, Webflow, Astro and Next.js development carry the logo of their platform in black instead of a general icon.
+- "Sound familiar?" (Usman): the large cards have no colored edge; the rows of the result keep theirs.
 
 ## 10.0.0 · 2027-01-01
 - New extended palette (Usman), in place of the orange, blue and pink pairs: soft colors butter, peach, rose, lavender, sky and mint with one light tint each, and six deep gradients gold, violet, cobalt, ember, forest and midnight.

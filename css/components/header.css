@@ -37,6 +37,7 @@ body:has(.site-header:not(.is-hidden) .has-menu.is-open):after{opacity:var(--opa
 .nav-menu-item{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8);border-radius:var(--radius-control);transition:background var(--motion-fast)}
 .nav-menu-item:is(:hover,[aria-current]){background:var(--color-surface-muted)}
 .nav-menu-item:is(:hover,[aria-current]) .icon-tile{background:var(--icon-tile-raised-bg)}
+.nav-menu-item .icon-tile path{fill:currentColor}
 .nav-menu span:not(.icon-tile,.badge){font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .nav-menu-item .badge,.mobile-nav-group .badge{--badge-height:var(--size-20);margin-left:var(--space-4);vertical-align:middle}
 .nav-menu small{display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
