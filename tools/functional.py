@@ -63,8 +63,8 @@ def run(site):
             c,pg=page('tools/migration-planner');num="[...document.querySelectorAll('.planner-count strong')].map(e=>+e.textContent)";sums="(a=>a[0]>0&&a[0]===a[1]+a[2]+a[3])("+num+")"
             R['planner:example']=pg.evaluate(sums);before=pg.evaluate(num);pg.check('[name=to][value=astro]',force=True);pg.wait_for_timeout(600);R['planner:platform']=pg.evaluate(sums) and pg.evaluate(num)!=before
             pg.click('#planner-form [type=submit]');pg.wait_for_selector('#planner-site[aria-invalid=true]');R['planner:empty']=True
-            pg.fill('#planner-site','scanned.test');pg.click('#planner-form [type=submit]');pg.wait_for_selector("#planner-tag:text-is('Your plan')");R['planner:scan']=pg.evaluate("document.querySelector('.planner-route strong').textContent+location.search")
-            pg.click('.planner-paste summary');pg.fill('#planner-list','https://a.test/\nhttps://a.test/2024/05/x\n/<img src=x onerror=alert(1)>');pg.check('[name=to][value=webflow]',force=True);pg.click('#planner-form [type=submit]');pg.wait_for_selector(".planner-route strong:text-is('a.test')")
+            pg.fill('#planner-site','scanned.test');pg.click('#planner-form [type=submit]');pg.wait_for_selector("#planner-tag:text-is('Your result')");R['planner:scan']=pg.evaluate("document.querySelector('.planner-route strong').textContent+location.search")
+            pg.click('.planner-more-options summary');pg.fill('#planner-list','https://a.test/\nhttps://a.test/2024/05/x\n/<img src=x onerror=alert(1)>');pg.check('[name=to][value=webflow]',force=True);pg.click('#planner-form [type=submit]');pg.wait_for_selector(".planner-route strong:text-is('a.test')")
             R['planner:list']=pg.evaluate("!document.querySelector('#planner img')&&"+sums);c.close()
         if os.path.exists(site+'/insights'):
             # every copy button takes exactly the text of its own block

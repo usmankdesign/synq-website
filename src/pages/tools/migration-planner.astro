@@ -23,6 +23,7 @@ import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/migration-planner.json';
 import migrations from '../../data/migrations.json';
+import '../../../css/components/header-inverse.css';
 import '../../../css/pages/migration-planner.css';
 
 const URL = 'https://synq.design/tools/migration-planner';
@@ -41,16 +42,16 @@ const ld = {
   ],
 };
 ---
-<Page current="services" currentAria={false}>
+<Page current="services" currentAria={false} headerTone="inverse">
 <Fragment slot="head">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free website migration planner | Synq</title>
-<meta name="description" content="Plan your website migration for free: every address on your site, what stays, a redirect file to upload, a to-do list, the price and the time. No sign-up.">
+<meta name="description" content="Scan your site for free before you move it: a readiness score, what to fix first, every address, the redirect file, the price and the time. No sign-up.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Plan your website migration before you move a page">
@@ -65,11 +66,12 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader variant="center" labelledby="mp-h">
+<PageHeader variant="inverse" labelledby="mp-h">
+<MigrationPlanner part="form">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="mp-h" lines={data.hero.title} />
 <p class="page-header-lede">{data.hero.lede}</p>
-<MigrationPlanner part="form" />
+</MigrationPlanner>
 </PageHeader>
 
 <Section tone="muted" id="plan" labelledby="plan-h">

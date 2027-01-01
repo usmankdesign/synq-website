@@ -1,15 +1,15 @@
-/* Migration planner: sends the address to functions/api/plan.ts, or reads the pasted list, and puts the plan in place of the example.
+/* Migration planner: reads the website step by step (lib/migration-scan.ts), or takes the pasted list, and puts the plan in place of the example.
  * The rules and the markup of the plan (lib/migration-plan.ts) load when the form is first used. */
 import { $, $$, byId, reducedMotion } from '../lib/dom';
 import { tabSwitch } from '../lib/tab-switch';
 import type { Scan, Source, Target } from '../lib/migration-plan';
 
-const form = byId<HTMLFormElement>('planner-form'), board = byId('planner');
-if (form && board) {
+const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card');
+if (form && board && card) {
   const rules = () => import('../lib/migration-plan');
   const example = async () => (await import('../../data/migration-planner.json')).example as unknown as Scan;
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
-  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, calm = status.textContent;
+  const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!;
   const target = () => $<HTMLInputElement>('[name="to"]:checked', form)!.value as Target;
   let scan: Scan | null = null, busy = false;
 
@@ -19,8 +19,8 @@ if (form && board) {
   };
   const draw = async () => {
     const parts = (await rules()).renderPlan(await plan());
-    $$('[data-part]', board).forEach(e => { e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
-    byId('planner-tag')!.textContent = scan ? 'Your plan' : 'Example';
+    $$('[data-part]').forEach(e => { if (!busy || e !== result) e.innerHTML = parts[e.dataset.part as keyof typeof parts]; });
+    if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
     $('[data-do="link"]', board)!.hidden = !scan || !!scan.list;
     if (scan && !scan.list) history.replaceState(null, '', `?site=${encodeURIComponent(scan.site)}&to=${target()}`);
   };
@@ -28,34 +28,36 @@ if (form && board) {
     site.closest('.field')!.classList.toggle('is-invalid', wrong);
     site.setAttribute('aria-invalid', String(wrong));
     error.textContent = wrong ? text : '';
-    status.textContent = wrong ? calm : text;
+    status.textContent = wrong ? '' : text;
   };
+  const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); };
   const run = async () => {
     if (busy) return;
-    const pasted = list.value.trim();
-    if (!site.value.trim() && !pasted) { say((await rules()).problem('address'), true); site.focus(); return; }
+    const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
+    if (!address && !pasted) { say(problem('address'), true); site.focus(); return; }
     busy = true; send.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true');
-    say('Reading robots.txt, your sitemap and a few pages…');
-    let wrong = '';
+    say('');
+    let wrong = '', next: Scan | null = null;
     try {
-      if (pasted) { scan = (await rules()).fromList(pasted); if (!scan) wrong = 'list'; }
+      if (pasted) { next = fromList(pasted); if (!next) wrong = 'list'; }
       else {
-        const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: site.value }) });
-        const answer = await r.json() as Scan & { error?: string };
-        if (answer.pages) scan = answer; else wrong = answer.error || 'other';
+        const { scanSite } = await import('../lib/migration-scan'), name = address.replace(/^https?:\/\/|\/.*$/gi, '');
+        result.style.minHeight = `${result.offsetHeight}px`; card.classList.add('is-yours'); tag.textContent = 'Reading'; show();
+        const answer = await scanSite(address, (done, found) => { result.innerHTML = renderScan(name, done, found); status.textContent = STEPS[done] ?? ''; });
+        if ('error' in answer) wrong = answer.error; else next = answer;
       }
     } catch { wrong = 'other'; }
     busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy');
-    if (wrong) { say((await rules()).problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
+    scan = next ?? scan; card.classList.toggle('is-yours', !!scan);
     await draw();
+    if (wrong) { say(problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
     say('Your plan is ready.');
-    byId('planner-name')!.focus({ preventScroll: true });
-    board.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    card.focus({ preventScroll: true }); show();
   };
   form.addEventListener('submit', e => { e.preventDefault(); void run(); });
   form.addEventListener('focusin', () => void rules(), { once: true });
   form.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[name="to"],select')) void draw(); });
-  site.addEventListener('input', () => { if (error.textContent) say(calm ?? ''); });
+  site.addEventListener('input', () => { if (error.textContent) say(''); });
 
   $$<HTMLButtonElement>('[data-do]', board).forEach(b => {
     const label = b.textContent;

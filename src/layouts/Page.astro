@@ -51,8 +51,9 @@ interface Props {
   current?: string;            // nav item to mark as current
   currentAria?: boolean;       // false on a sub-page of that item
   bookHref?: string;           // where "Book a call" goes (Intro books on the page itself)
+  headerTone?: 'inverse';      // the header on black, for a page that opens on black: also import css/components/header-inverse.css
 }
-const { home = false, current, currentAria = true, bookHref = 'intro.html' } = Astro.props;
+const { home = false, current, currentAria = true, bookHref = 'intro.html', headerTone } = Astro.props;
 // Search engines and AI assistants read one page at a time, so every page says who publishes it. The homepage has the full record.
 const org = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': 'https://synq.design/#org', name: 'Synq', url: 'https://synq.design/', logo: 'https://synq.design/logo.png',
@@ -79,7 +80,7 @@ const sprite = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-h
 <TopBar />
 <Fragment set:html={sprite} />
 
-<SiteHeader home={home} current={current} currentAria={currentAria} bookHref={bookHref} />
+<SiteHeader home={home} current={current} currentAria={currentAria} bookHref={bookHref} tone={headerTone} />
 <MobileNav home={home} bookHref={bookHref} />
 
 <main id="main"><span id="top"></span>

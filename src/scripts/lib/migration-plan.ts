@@ -5,19 +5,26 @@
 
 export type Source = 'wordpress' | 'webflow' | 'framer' | 'wix' | 'squarespace' | 'shopify' | 'hubspot' | 'ghost' | 'drupal' | 'astro' | 'nextjs';
 export type Target = 'webflow' | 'framer' | 'astro' | 'nextjs';
+export interface Read { path: string; status: number; title: string; description: string; h1: boolean; schema: boolean; noindex: boolean; canonical: string; forms: string[]; links: string[] }
+export interface Test { path: string; status: number; hops: number; end: string }
 export interface Scan {
-  site: string; platform: Source | null; pages: [path: string, hint: string][]; capped: boolean; sitemaps: number; robots: boolean; llms: boolean; blocked: string[];
-  title: boolean; description: boolean; schema: boolean; forms: boolean; tools: string[]; languages: number;
-  samples: { path: string; status: number; title: boolean; description: boolean; noindex: boolean }[];
-  list?: boolean;      // pasted by the visitor: only the addresses are known
+  site: string; origin: string; platform: Source | null; pages: [path: string, hint: string][]; slashes: number; capped: boolean; sitemaps: number; robots: boolean; llms: boolean; blocked: string[];
+  gtm: string; tools: string[]; languages: number;
+  reads?: Read[];                                      // key pages, read in full
+  tests?: Test[];                                      // links on those pages that no sitemap lists
+  old?: { known: number; tests: Test[] } | null;       // addresses from the Internet Archive that the site no longer lists; null: it didn't answer
+  tags?: string[];                                     // tools inside the Google Tag Manager container
+  list?: boolean;                                      // pasted by the visitor: only the addresses are known
 }
 type Action = 'keep' | 'redirect' | 'check';
 interface Row { from: string; to: string; action: Action; why: string; group: string }
 interface Group { name: string; pattern: string; rows: Row[]; kind: string }
-interface Note { tone: 'rose' | 'butter' | 'mint'; title: string; text: string }
+type Level = 'high' | 'medium' | 'low' | 'good';
+interface Finding { level: Level; title: string; text: string; fix: string; items: string[]; total: number }
+interface Key { path: string; why: string; title: string; now: string }
 export interface Plan {
-  site: string; from: Source | null; to: Target; rows: Row[]; groups: Group[]; redirects: Row[]; notes: Note[]; todo: { when: string; items: string[] }[];
-  size: 'Small' | 'Medium' | 'Large'; why: string; templates: number; time: string; price: string; count: Record<Action, number>;
+  site: string; from: Source | null; to: Target; rows: Row[]; groups: Group[]; redirects: Row[]; findings: Finding[]; keys: Key[]; score: number | null; how: string[]; todo: { when: string; items: string[] }[];
+  size: 'Small' | 'Medium' | 'Large'; why: string; templates: number; time: string; price: string; count: Record<Action, number>; reads: Read[];
 }
 export const NAMES: Record<Source, string> = { wordpress: 'WordPress', webflow: 'Webflow', framer: 'Framer', wix: 'Wix', squarespace: 'Squarespace', shopify: 'Shopify', hubspot: 'HubSpot', ghost: 'Ghost', drupal: 'Drupal', astro: 'Astro', nextjs: 'Next.js' };
 const LIMITS: Record<Target, number> = { webflow: 1000, framer: 1000, astro: 2000, nextjs: 2048 };
@@ -41,7 +48,7 @@ export const fromList = (text: string): Scan | null => {
   const hosts = urls.map(u => u.hostname.replace(/^www\./, '')).filter(h => h !== 'your-site'), site = hosts.sort((a, b) => hosts.filter(h => h === b).length - hosts.filter(h => h === a).length)[0];
   const own = urls.filter(u => [site, 'your-site'].includes(u.hostname.replace(/^www\./, '')));
   const pages = [...new Set(own.map(u => u.pathname.replace(/(.)\/+$/, '$1') + u.search))].filter(p => !/sitemap.*\.xml$/i.test(p));
-  return pages.length ? { site: site ?? 'Your site', platform: null, pages: pages.map(p => [p, '']), capped: false, sitemaps: 0, robots: true, llms: true, blocked: [], title: true, description: true, schema: true, forms: false, tools: [], languages: 0, samples: [], list: true } : null;
+  return pages.length ? { site: site ?? 'Your site', origin: '', platform: null, pages: pages.map(p => [p, '']), slashes: 0, capped: false, sitemaps: 0, robots: true, llms: true, blocked: [], gtm: '', tools: [], languages: 0, list: true } : null;
 };
 
 const kindOf = (path: string, hint: string, sections: Map<string, number>, sells: boolean): [kind: string, name: string, pattern: string] => {
@@ -56,6 +63,28 @@ const kindOf = (path: string, hint: string, sections: Map<string, number>, sells
   if (sells && SHOP.test(clean) && parts.length > 1) return ['shop', 'Products', `/${top}/…`];
   if (parts.length > 1 && (sections.get(top) ?? 0) > 2) return ['collection', human(top), `/${top}/…`];
   return ['page', 'Pages', '/…'];
+};
+
+/** What a page is for, if that makes it worth protecting first. */
+const JOBS: [RegExp, string][] = [
+  [/^\/$/, 'Homepage'], [/^\/(pricing|prices|plans)$/i, 'Pricing'], [/(demo|contact|get-started|book|trial|sign-?up|quote)/i, 'Brings in leads'], [/^\/(products?|features?|platform|solutions?|services?)(\/[^/]+)?$/i, 'What you sell'],
+  [/^\/(customers?|case-stud(y|ies)|work|projects|portfolio)(\/|$)/i, 'Proof'], [/(compare|-vs-|alternatives?)/i, 'Comparison'], [/^\/(integrations?|partners?)$/i, 'Integrations'], [/^\/(about|company|team)$/i, 'Company'], [/^\/(blog|news|insights|resources|articles)$/i, 'Articles'],
+];
+const jobOf = (path: string) => JOBS.find(([re]) => re.test(path.replace(LANGUAGE, '') || '/'));
+/** The pages to read in full: the ones with a job first, then some from all over the list, so every page type is seen. */
+export const keyPaths = (scan: Scan, most = 24): string[] => {
+  const all = scan.pages.map(([p]) => p).filter(p => !FILE.test(p) && !p.includes('?'));
+  const jobs = all.filter(p => !LANGUAGE.test(p) && jobOf(p)).sort((a, b) => JOBS.indexOf(jobOf(a)!) - JOBS.indexOf(jobOf(b)!) || a.length - b.length);
+  const first: string[] = [], seen = new Map<string, number>();
+  for (const p of jobs) { const job = jobOf(p)![1], n = seen.get(job) ?? 0; if (n < 3) { first.push(p); seen.set(job, n + 1); } }
+  const rest = all.filter(p => !first.includes(p)), take = most - Math.min(first.length, 16);
+  return [...new Set([...first.slice(0, 16), ...Array.from({ length: Math.min(take, rest.length) }, (_, i) => rest[Math.floor(i * rest.length / Math.min(take, rest.length))]!)])];
+};
+/** Links on the pages we read that lead to addresses no sitemap lists: the ones worth testing. */
+export const strayLinks = (scan: Scan): string[] => {
+  const known = new Set(scan.pages.map(([p]) => p)), stray = new Map<string, number>();
+  for (const r of scan.reads ?? []) for (const l of r.links) if (!known.has(l) && !FILE.test(l)) stray.set(l, (stray.get(l) ?? 0) + 1);
+  return [...stray].sort((a, b) => b[1] - a[1]).map(([p]) => p);
 };
 
 /** Where one address goes on the new platform, and why. */
@@ -136,38 +165,67 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
 
   const single = sorted.filter(g => g.kind === 'page').reduce((n, g) => n + g.rows.length, 0), sets = sorted.filter(g => ['post', 'collection', 'shop'].includes(g.kind)).length;
   const size = single > 60 || rows.length > 800 || sets > 6 ? 'Large' : single > 15 || rows.length > 120 || sets > 2 ? 'Medium' : 'Small';
-  const shop = groups.has('shop');
+  const shop = groups.has('shop'), n = (x: number) => x.toLocaleString('en-US');
 
-  const notes: Note[] = [], note = (tone: Note['tone'], title: string, text: string) => notes.push({ tone, title, text });
-  if (!scan.list) {
-    const bots = scan.blocked.filter(b => b !== 'Googlebot'), broken = scan.samples.filter(s => s.status >= 400 || s.status === 0), moved = scan.samples.filter(s => s.status >= 300 && s.status < 400), bare = scan.samples.filter(s => s.status === 200 && (!s.title || !s.description));
-    if (scan.blocked.includes('Googlebot')) note('rose', 'Google can’t read your site', 'Your robots.txt keeps Googlebot out. Fix this before you plan anything else.');
-    if (bots.length) note('rose', 'AI assistants are turned away', `Your robots.txt keeps out ${listed(bots)}. Decide if you want that on the new site, because they can’t cite what they can’t read.`);
-    if (!scan.sitemaps) note('rose', 'No sitemap found', 'We followed the links on your pages instead, so some addresses may be missing. Compare the list with Search Console.');
-    if (broken.length) note('rose', `${plural(broken.length, 'page')} didn’t open`, `We opened ${scan.samples.length} pages from your sitemap. ${listed(broken.slice(0, 2).map(s => s.path))} answered with an error.`);
-    if (moved.length) note('butter', 'The sitemap lists old addresses', `${plural(moved.length, 'page')} of ${scan.samples.length} we opened already redirect. Send the old address straight to the last one, without a stop in between.`);
-    if (bare.length) note('butter', 'Titles or descriptions are missing', `${bare.length} of ${scan.samples.length} pages we opened lack one. Write them while you move, since Google shows them in its results.`);
-    if (scan.forms) note('butter', 'Your forms have to be connected again', 'A form belongs to the platform it was made on. List each one with the inbox or CRM it feeds, then test it on launch day.');
-    if (scan.tools.length) note('butter', `${plural(scan.tools.length, 'tool')} to bring along`, `We saw ${listed(scan.tools)} on your homepage. Add them to the new site with the same settings, or your numbers start at zero.`);
-    if (scan.languages > 1) note('butter', `${scan.languages} languages`, 'Each language has its own addresses and its own links between versions. Check what the new platform charges for languages.');
-    if (!scan.schema) note('butter', 'No structured data on the homepage', 'It tells search engines and AI assistants who you are. A move is a good moment to add it.');
-  } else note('butter', 'You pasted the addresses', 'So we didn’t open your site. Enter its address as well to see what else has to move, like forms and tools.');
-  if (redirects.length > LIMITS[to]) note('rose', 'More redirects than one file should hold', to === 'webflow' ? 'Webflow advises up to 1,000. Replace groups that move the same way with one rule.' : to === 'framer' ? 'Framer advises against thousands at once. Replace groups that move the same way with one rule.' : `The limit is ${LIMITS[to].toLocaleString('en-US')} on ${to === 'astro' ? 'Cloudflare Pages' : 'Vercel'}. Replace groups that move the same way with one rule.`);
-  if (shop) note('butter', 'You sell products here', 'A shop has a checkout, stock and customer accounts. Often the website moves and the shop stays.');
-  if (from === to) note('butter', `You are on ${NAMES[to]} already`, 'Then this is a redesign rather than a move: keep every address and change what people see.');
-  if (scan.capped) note('butter', `We stopped at ${plural(scan.pages.length, 'address', 'addresses')}`, 'Your site has more. Export the full list from Search Console before you start.');
-  if (count.keep === rows.length) note('mint', 'Every address can stay', `${NAMES[to]} can serve all of them as they are, so nothing needs a redirect.`);
-  else if (count.keep >= rows.length / 2) note('mint', `${Math.round(count.keep / rows.length * 100)}% of your addresses can stay`, 'Google and old links find these pages where they always were.');
-  if (!scan.list && scan.sitemaps) note('mint', 'Your sitemap works', 'That gives you a list to compare the new site with. Send Google the new one on launch day.');
-  if (!scan.list && scan.llms) note('mint', 'You have an llms.txt file', 'Update its links when addresses change, and take it with you.');
+  const findings: Finding[] = [], find = (level: Level, title: string, text: string, fix = '', items: string[] = [], total = items.length) => { findings.push({ level, title, text, fix, items: items.slice(0, 8), total }); };
+  const reads = scan.reads ?? [], open = reads.filter(r => r.status === 200), has = (test: (r: Read) => unknown) => open.filter(test).map(r => r.path), name = NAMES[to];
+  const changing = count.redirect + count.check, share = changing / rows.length, dead = (t: Test) => t.status === 404 || t.status === 410 || t.status >= 500;
+  const end = (t: Test) => t.end === '/' ? `${t.path} ends on the homepage` : t.path, tests = scan.tests ?? [], old = scan.old?.tests ?? [];
+  const forms = [...new Set(open.flatMap(r => r.forms))], tools = [...new Set([...scan.tools, ...(scan.tags ?? [])])], hidden = (scan.tags ?? []).filter(t => !scan.tools.includes(t));
+  const twice = has(r => r.title && !r.noindex && open.some(x => x !== r && x.title === r.title && !x.noindex));
+  if (scan.blocked.includes('Googlebot')) find('high', 'Google can’t read your site', 'Your robots.txt keeps Googlebot out of every page.', 'Remove the rule now, and make sure it isn’t copied to the new site.');
+  if (changing) find(share > .25 ? 'high' : 'medium', `${plural(changing, 'address changes', 'addresses change')} on ${name}`, 'Old links and Google lead nowhere if one of them is missed.', `${count.redirect ? 'Upload the redirect file before launch day. ' : ''}${count.check ? `Decide on the ${n(count.check)} marked “check by hand”.` : ''}`, rows.filter(r => r.action !== 'keep').map(r => r.from));
+  const gone = old.filter(t => dead(t) || (t.end === '/' && t.path !== '/'));
+  if (gone.length) find('high', `${plural(gone.length, 'old address', 'old addresses')} already lead nowhere`, `The Internet Archive knows them from before. ${gone.length} of ${old.length} we tested end in an error or on the homepage.`, 'Give each one a redirect to its closest page. Other websites may still link to it.', gone.map(end));
+  const closed = reads.filter(r => r.status >= 400);
+  if (closed.length) find('high', `${plural(closed.length, 'page')} in your sitemap ${closed.length === 1 ? 'doesn’t' : 'don’t'} open`, 'Google is asked to visit pages that answer with an error.', 'Bring the page back or take it off the list, so it isn’t rebuilt by mistake.', closed.map(r => r.path));
+  if (forms.length) find('high', 'Your forms have to be made again', `We saw ${forms[0] === 'own code' && forms.length === 1 ? 'a form in the site’s own code' : `forms by ${listed(forms.filter(f => f !== 'own code'))}`}. A copied form can look fine and send nothing.`, 'List each form with the inbox or CRM it feeds, rebuild it, and send yourself a test message on launch day.', has(r => r.forms.length));
+  const unseen = has(r => r.noindex);
+  if (unseen.length) find('high', `${plural(unseen.length, 'page')} ${unseen.length === 1 ? 'is' : 'are'} hidden from Google`, 'The page is in your sitemap but tells search engines to stay away.', 'Decide for each if that is meant. Then set it the same way on the new site.', unseen);
+  const foreign = open.filter(r => r.canonical);
+  if (foreign.length) find('high', 'Pages name another website as the original', 'Their canonical tag points to a different domain, so Google may show that one instead.', 'Point each tag to the page itself.', foreign.map(r => `${r.path} names ${r.canonical}`));
+  if (!scan.list && !scan.sitemaps) find('high', 'No sitemap found', 'We followed the links on your pages instead, so some addresses may be missing.', 'Compare this list with the Pages report in Search Console before you start.');
+  if (redirects.length > LIMITS[to]) find('high', 'Too many redirects for one file', to === 'webflow' ? 'Webflow advises up to 1,000.' : to === 'framer' ? 'Framer advises against thousands at once.' : `The limit is ${n(LIMITS[to])} on ${to === 'astro' ? 'Cloudflare Pages' : 'Vercel'}.`, 'Replace groups that move the same way with one rule.');
+  const broken = tests.filter(dead);
+  if (broken.length) find('medium', `${plural(broken.length, 'link')} on your pages ${broken.length === 1 ? 'is' : 'are'} broken`, 'Visitors reach a dead end today, and a rebuild copies the links along.', 'Correct them while the content moves.', broken.map(t => t.path));
+  const bots = scan.blocked.filter(b => b !== 'Googlebot');
+  if (bots.length) find('medium', 'AI assistants are turned away', `Your robots.txt keeps out ${listed(bots)}. They can’t recommend what they can’t read.`, 'Decide if you want that, and write the robots.txt of the new site accordingly.');
+  const bare = has(r => !r.noindex && (!r.title || !r.description));
+  if (bare.length) find('medium', `${plural(bare.length, 'page')} without a title or description`, `We read ${open.length} pages. Google writes its own text where one is missing.`, 'Write them while the page is open anyway.', bare);
+  if (hidden.length) find('medium', `${plural(hidden.length, 'tool')} hidden in Tag Manager`, `${listed(hidden)}: you don’t see them in the page, so they are easily forgotten.`, 'Move the container to the new site, then check each tool for one test visit.');
+  if (scan.slashes > rows.length / 4) find('medium', 'Your addresses end with a slash', `${n(scan.slashes)} of ${n(rows.length)} do. For Google, /page and /page/ are two addresses.`, to === 'astro' ? 'Set trailingSlash to “always” in astro.config, and nothing changes.' : to === 'nextjs' ? 'Set trailingSlash to true in next.config.js, and nothing changes.' : `Open one on your ${name} staging site. If it doesn’t lead to the version without a slash, add one rule for all of them.`);
+  if (scan.languages > 1) find('medium', `${scan.languages} languages`, 'Each has its own addresses and its own links between versions.', `Check what ${name} charges for languages, and test the links between them.`);
+  if (shop) find('medium', 'You sell products here', 'A shop has a checkout, stock and customer accounts.', 'Often the website moves and the shop stays where it is.');
+  const chains = [...tests, ...old].filter(t => t.hops > 1 && !dead(t));
+  if (chains.length) find('low', `${plural(chains.length, 'redirect')} with a stop in between`, 'Each extra step costs time and can lose visitors.', 'Lead the first address straight to the last one.', chains.map(t => `${t.path} ends at ${t.end}`));
+  if (twice.length) find('low', `${twice.length} pages share a title`, 'Google can’t tell them apart in its results.', 'Give each its own title.', twice);
+  const headless = has(r => !r.h1);
+  if (headless.length) find('low', `${plural(headless.length, 'page')} without a main heading`, 'Search engines and screen readers use it to see what a page is about.', 'Give each page one H1.', headless);
+  if (tools.length) find('low', `${plural(tools.length, 'tool')} to bring along`, `We saw ${listed(tools)}.`, 'Add them with the same settings, or your numbers start at zero.');
+  if (open.length && !open.some(r => r.schema)) find('low', 'No structured data', 'It tells search engines and AI assistants who you are.', 'Add it during the move, starting with the homepage.');
+  if (scan.capped) find('low', `We stopped at ${plural(scan.pages.length, 'address', 'addresses')}`, 'Your site has more.', 'Export the full list from Search Console before you start.');
+  if (scan.list) find('low', 'You pasted the addresses', 'So we didn’t open your site.', 'Enter its address as well to see forms, tools and dead links.');
+  if (from === to) find('low', `You are on ${name} already`, 'So this is a redesign rather than a move.', 'Keep every address and change what people see.');
+  if (!changing) find('good', 'Every address can stay', `${name} can serve all of them as they are.`);
+  if (!scan.list && scan.sitemaps) find('good', 'Your sitemap works', 'You can hold the new site against it. Send Google the new one on launch day.');
+  if (!scan.list && scan.llms) find('good', 'You have an llms.txt file', 'Take it along, and update the links that change.');
+  if (old.length && !gone.length) find('good', 'Your old addresses are looked after', `We tested ${old.length} that the Internet Archive remembers, and all of them lead to a page.`);
 
-  const top = scan.forms || scan.list ? 'Connect every form, and send yourself a test message from each one.' : 'Connect analytics and consent, and check that visits are counted.';
+  const COST: Record<Level, number> = { high: 8, medium: 4, low: 1, good: 0 };
+  const score = scan.reads ? Math.max(5, 100 - findings.reduce((sum, f) => sum + COST[f.level], 0) - Math.round(share * 10)) : null;
+  const moves = new Map(rows.map(r => [r.from, r])), linked = (p: string) => reads.filter(r => r.path !== p && r.links.includes(p)).length;
+  const keys: Key[] = rows.filter(r => !LANGUAGE.test(r.from)).map(r => ({ r, job: jobOf(r.from), links: linked(r.from) })).filter(k => k.job || k.links > 2)
+    .sort((a, b) => (b.r.from === '/' ? 1 : 0) - (a.r.from === '/' ? 1 : 0) || b.links + (b.job ? 8 - JOBS.indexOf(b.job) : 0) - a.links - (a.job ? 8 - JOBS.indexOf(a.job) : 0)).slice(0, 8)
+    .map(({ r, job, links }) => ({ path: r.from, why: [job?.[1], links ? `linked from ${links} of ${reads.length} pages` : ''].filter(Boolean).join(', '), title: open.find(x => x.path === r.from)?.title ?? '', now: moves.get(r.from)!.action === 'keep' ? 'Stays' : r.action === 'redirect' ? `Moves to ${r.to}` : 'Check by hand' }));
+  const how = scan.list ? ['The list you pasted'] : [scan.sitemaps ? plural(scan.sitemaps, 'sitemap') : 'Links on your pages', `${plural(reads.length, 'page')} read in full`, `${plural(tests.length, 'link')} tested`, scan.old ? `${n(scan.old.known)} old addresses in the Internet Archive, ${old.length} tested` : 'The Internet Archive gave no answer this time'];
+
+  const top = forms.length || scan.list ? 'Connect every form, and send yourself a test message from each one.' : 'Connect analytics and consent, and check that visits are counted.';
   const todo = [
     { when: 'Before you start', items: ['Export all pages with clicks from Search Console. They decide which addresses matter most.', EXPORT[from ?? 'other'], count.check ? `Decide on the ${plural(count.check, 'address', 'addresses')} marked “check by hand”.` : 'Read the address list once, and add what only you know, like campaign pages.'] },
     { when: 'While you build', items: [CONTENT[to], 'Copy every page title, description and share picture, and compare them with the old page.', top] },
     { when: 'Launch and after', items: [redirects.length ? IMPORT[to] : 'Open your ten most visited pages on the new site before you switch the domain.', 'Send Google the new sitemap, then look for missing pages every day in the first two weeks.', 'Keep the redirects for at least a year, which is Google’s advice. We would never remove them.'] },
   ];
-  return { site: scan.site, from, to, rows, groups: sorted, redirects, notes, todo, size, templates: single + sets * 2, count,
+  return { site: scan.site, from, to, rows, groups: sorted, redirects, findings, keys, score, how, reads, todo, size, templates: single + sets * 2, count,
     why: `${plural(single, 'single page')}${sets ? ` and ${plural(sets, 'set')} of CMS content` : ''}`,
     time: size === 'Large' ? 'Agreed on a call' : 'Three to four weeks', price: 'From $4,500' };
 };
@@ -186,6 +244,7 @@ export const addressFile = (plan: Plan): string => {
   const cell = (s: string) => `"${(/^[=+\-@\t]/.test(s) ? "'" + s : s).replaceAll('"', '""')}"`;
   return ['Old address,New address,What to do,Why,Group', ...plan.rows.map(r => [r.from, r.to, LABEL[r.action], r.why, r.group].map(cell).join(','))].join('\n') + '\n';
 };
+const LEVEL: Record<Level, string> = { high: 'High', medium: 'Medium', low: 'Low', good: 'Good' };
 const LABEL: Record<Action, string> = { keep: 'Stays', redirect: 'Redirect', check: 'Check by hand' };
 /** The plan as plain text: to paste into a document, or into Claude or ChatGPT as the brief for the move. */
 export const planText = (p: Plan): string => {
@@ -193,30 +252,49 @@ export const planText = (p: Plan): string => {
   return [`# Migration plan: ${p.site}, ${route}`, '', `${p.rows.length} addresses: ${p.count.keep} stay, ${p.count.redirect} get a 301 redirect, ${p.count.check} to check by hand.`, `Size: ${p.size} (${p.why}).`,
     '', '## Rules for the move', '- Keep every address as it is unless the list below says otherwise.', '- One 301 redirect for each changed address, straight to its new place.', '- Keep titles, descriptions, canonicals and structured data the same on each page.', '- Change nothing in the copy during the move.',
     '', '## Addresses by group', ...p.groups.map(g => `- ${g.name} (${g.pattern}): ${g.rows.length}`),
-    '', '## What we found', ...p.notes.map(n => `- ${n.title}. ${n.text}`), ...p.todo.flatMap(t => ['', `## ${t.when}`, ...t.items.map(i => `- [ ] ${i}`)]),
+    ...(p.score === null ? [] : ['', `Ready to move: ${p.score} out of 100.`]), '', '## What we found', ...p.findings.flatMap(f => [`- [${LEVEL[f.level]}] ${f.title}. ${f.text} ${f.fix}`.trim(), ...f.items.map(i => `  - ${i}`), ...(f.total > f.items.length ? [`  - and ${f.total - f.items.length} more`] : [])]),
+    ...(p.keys.length ? ['', '## Pages to protect', ...p.keys.map(k => `- ${k.path} (${k.why}): ${k.now}`)] : []), ...(p.reads.length ? ['', '## Titles and descriptions to keep', ...p.reads.filter(r => r.status === 200).map(r => `- ${r.path} | ${r.title || 'no title'} | ${r.description || 'no description'}`)] : []),
+    ...p.todo.flatMap(t => ['', `## ${t.when}`, ...t.items.map(i => `- [ ] ${i}`)]),
     '', `## Redirects (${p.redirects.length})`, ...p.redirects.map(r => `${r.from} -> ${r.to}`), '', '## Check by hand', ...p.rows.filter(r => r.action === 'check').map(r => `${r.from}: ${r.why}`), '', 'Made with https://synq.design/tools/migration-planner', ''].join('\n');
 };
 
 /* The parts of the plan as markup. Everything that comes from a website passes esc(). */
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const pathOf = (s: string) => `<span class="planner-path">${esc(decode(s))}</span>`;
-const SHOWN = 7;
-export const renderPlan = (p: Plan): Record<'route' | 'count' | 'size' | 'addresses' | 'redirects' | 'found' | 'todo', string> => {
+const verdict = (p: Plan) => p.score === null ? 'Your addresses are sorted' : p.score >= 80 ? 'Ready to move' : p.score >= 50 ? 'Almost ready to move' : 'Not ready to move yet';
+const WEIGHT: Level[] = ['high', 'medium', 'low'];
+/** The card beside the form. A plan: the score, three numbers, and what to fix first. */
+const cardOf = (p: Plan): string => {
+  const n = (x: number) => x.toLocaleString('en-US'), first = p.findings.filter(f => f.level !== 'good').slice(0, 3), by = WEIGHT.map(l => [l, p.findings.filter(f => f.level === l).length] as const).filter(([, x]) => x);
+  const facts: [string, string][] = [['Addresses', n(p.rows.length)], ['Can stay', `${Math.round(p.count.keep / p.rows.length * 100)}%`], p.reads.length ? ['Pages read', n(p.reads.length)] : ['Redirects', n(p.redirects.length)]];
+  return `<div class="planner-verdict">${p.score === null ? '' : `<p class="planner-score" style="--score:${p.score}"><strong>${p.score}</strong><span>out of 100</span></p>`}<div><p class="planner-site">${esc(p.site)}</p><p class="planner-says">${verdict(p)}</p><p class="planner-levels">${by.map(([l, x]) => `<span class="is-${l}">${x} ${l}</span>`).join('')}</p></div></div>`
+    + `<dl class="planner-facts">${facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`
+    + `<ol class="planner-first" aria-label="Fix these first">${first.map(f => `<li class="is-${f.level}"><span>${LEVEL[f.level]}</span>${esc(f.title)}</li>`).join('')}</ol>`;
+};
+/** The same card while a website is read. done: how many of the steps are finished. */
+export const STEPS = ['Opening your website', 'Reading your sitemaps', 'Reading your key pages', 'Testing links and redirects', 'Looking for old addresses'];
+export const renderScan = (site: string, done: number, found: number): string =>
+  `<div class="planner-scan"><p class="planner-site">Reading</p><p class="planner-says">${esc(site)}</p><div class="planner-bar" aria-hidden="true"><i style="inline-size:${Math.max(6, Math.round(done / STEPS.length * 100))}%"></i></div><ol>${STEPS.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-now' : ''}">${s}</li>`).join('')}</ol><p class="planner-found"><strong>${found.toLocaleString('en-US')}</strong> addresses found</p></div>`;
+
+export const renderPlan = (p: Plan): Record<'card' | 'route' | 'count' | 'size' | 'fixes' | 'addresses' | 'keys' | 'todo' | 'how', string> => {
   const n = (x: number) => x.toLocaleString('en-US'), parts: [Action, string][] = [['keep', 'stay the same'], ['redirect', 'get a redirect'], ['check', 'to check by hand']];
   const table = (head: string[], rows: string[][], label: string) => `<table aria-label="${label}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-label="${head[i]}">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
   const fit = p.groups.length > 8 ? 7 : 8, biggest = p.groups.slice(0, fit), others = p.groups.slice(fit);
   const cells = (g: { rows: Row[] }) => [n(g.rows.length), ...parts.map(([a]) => n(g.rows.filter(r => r.action === a).length))];
   const extra = others.length ? [[`Other<span>${others.length} small groups</span>`, ...cells({ rows: others.flatMap(g => g.rows) })]] : [];
-  const few = p.redirects.filter((r, i, all) => i < SHOWN - 2 || all.findIndex(x => x.why === r.why) === i).slice(0, SHOWN);      // the first ones, and one of each kind
+  const few = p.redirects.filter((r, i, all) => i < 3 || all.findIndex(x => x.why === r.why) === i).slice(0, 5);      // the first ones, and one of each kind
+  const card = (f: Finding) => `<li class="is-${f.level}"><details><summary><strong>${esc(f.title)}</strong><span class="planner-level">${LEVEL[f.level]}</span><span class="planner-text">${esc(f.text)}</span></summary><div><p>${esc(f.fix)}</p>${f.items.length ? `<ul>${f.items.map(i => `<li>${esc(decode(i))}</li>`).join('')}${f.total > f.items.length ? `<li>and ${n(f.total - f.items.length)} more, in the files below</li>` : ''}</ul>` : ''}</div></details></li>`;
+  const good = p.findings.filter(f => f.level === 'good');
   return {
+    card: cardOf(p),
     route: `<strong>${esc(p.site)}</strong><span>${p.from ? NAMES[p.from] + ' to ' : 'Moving to '}${NAMES[p.to]}</span>`,
     count: `<p class="planner-total"><strong>${n(p.rows.length)}</strong> ${p.rows.length === 1 ? 'address' : 'addresses'} found</p><div class="planner-share" aria-hidden="true">${parts.filter(([a]) => p.count[a]).map(([a]) => `<i class="is-${a}" style="flex-grow:${p.count[a]}"></i>`).join('')}</div><ul>${parts.map(([a, label]) => `<li><i class="is-${a}" aria-hidden="true"></i><span><strong>${n(p.count[a])}</strong> ${label}</span></li>`).join('')}</ul>`,
     size: `<div><dt>Size of the move</dt><dd>${p.size}</dd><dd>${p.why}</dd></div><div><dt>Done by Synq</dt><dd>${p.price}</dd><dd>${p.time}</dd></div>`,
-    addresses: table(['Group', 'Found', 'Stay', 'Move', 'Check'], [...biggest.map(g => [`${esc(g.name)}<span>${esc(g.pattern)}</span>`, ...cells(g)]), ...extra], 'Addresses by group'),
-    redirects: p.redirects.length ? table(['Old address', 'New address', 'Why'], few.map(r => [pathOf(r.from), pathOf(r.to), esc(r.why)]), 'The first redirects') + (p.redirects.length > few.length ? `<p class="planner-more">${few.length} of ${n(p.redirects.length)} redirects. The file has them all.</p>` : '')
-      : `<p class="planner-more">${p.count.check ? 'No address has to change by rule. Look at the ones to check by hand in the address list.' : `Nothing to redirect: ${NAMES[p.to]} can serve every address as it is.`}</p>`,
-    found: `<ul class="planner-notes">${p.notes.slice(0, 8).map(x => `<li class="is-${x.tone}"><strong>${esc(x.title)}</strong><p>${esc(x.text)}</p></li>`).join('')}</ul>`,
+    fixes: `<ul class="planner-notes">${p.findings.filter(f => f.level !== 'good').map(card).join('')}</ul>${good.length ? `<ul class="planner-good" aria-label="What is good already">${good.map(f => `<li><strong>${esc(f.title)}</strong> ${esc(f.text)}</li>`).join('')}</ul>` : ''}`,
+    addresses: `<div class="planner-pair"><div>${table(['Group', 'Found', 'Stay', 'Move', 'Check'], [...biggest.map(g => [`${esc(g.name)}<span>${esc(g.pattern)}</span>`, ...cells(g)]), ...extra], 'Addresses by group')}</div><div class="planner-moves"><h4>${p.redirects.length ? `The first of ${plural(p.redirects.length, 'redirect')}` : 'Redirects'}</h4>${p.redirects.length ? `<ol>${few.map(r => `<li><span class="planner-path">${esc(decode(r.from))}</span><strong class="planner-path">${esc(decode(r.to))}</strong><small>${esc(r.why)}</small></li>`).join('')}</ol>` : `<p>${p.count.check ? 'No address changes by rule. Look at the ones to check by hand in the address file.' : `None needed: ${NAMES[p.to]} can serve every address as it is.`}</p>`}</div></div>`,
+    keys: p.keys.length ? table(['Page', 'Why it matters', 'Title to keep', 'On the new site'], p.keys.map(k => [pathOf(k.path), esc(k.why), esc(k.title) || 'None yet', esc(k.now)]), 'Pages to protect') : '<p class="planner-more">Enter your address instead of a list, and we read your key pages.</p>',
     todo: `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}</h4><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('')}</ol>`,
+    how: `Based on: ${esc(p.how.join(' · '))}.${p.score === null ? '' : ' The score starts at 100. A high finding takes off 8, a medium one 4, a low one 1, and changing addresses up to 10.'}`,
   };
 };
 
@@ -239,5 +317,7 @@ export async function deliver(plan: Plan, job: string): Promise<string> {
     const f = redirectFile(plan); save(f.name, f.type, f.text); return 'Downloaded';
   }
   if (job === 'addresses') { save('addresses.csv', 'text/csv', addressFile(plan)); return 'Downloaded'; }
-  try { await navigator.clipboard.writeText(job === 'text' ? planText(plan) : location.href); return 'Copied'; } catch { return 'Copying was blocked'; }
+  if (job === 'text') { save(`migration-brief-${plan.site.replace(/[^a-z0-9.-]/gi, '-')}.md`, 'text/markdown', planText(plan)); return 'Downloaded'; }
+  if (job === 'print') { document.querySelectorAll<HTMLDetailsElement>('.planner details').forEach(d => { d.open = true; }); print(); return 'Save as PDF'; }
+  try { await navigator.clipboard.writeText(location.href); return 'Copied'; } catch { return 'Copying was blocked'; }
 }

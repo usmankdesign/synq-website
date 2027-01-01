@@ -1,17 +1,23 @@
 /**
- * POST /api/plan: reads the public addresses of a website for /tools/migration-planner (Cloudflare Pages Function).
+ * POST /api/plan: reads the public side of a website for /tools/migration-planner (Cloudflare Pages Function).
  *
- * Takes { site }, answers with the facts the planner needs (src/scripts/lib/migration-plan.ts turns them into a plan in the browser):
- * robots.txt, the homepage, llms.txt, up to MAX_SITEMAPS sitemap files and up to SAMPLES pages. Nothing is stored or logged.
+ * One scan is a few short calls, so the page can show each step and no call comes near the 50 requests a function may make:
+ *   { site }                 robots.txt, the homepage, llms.txt and up to MAX_SITEMAPS sitemap files -> Scan
+ *   { site, read: paths }    up to READS pages in full: title, description, indexing, headings, forms, links -> Read[]
+ *   { site, test: paths }    up to TESTS addresses: does it open, how many redirects, where does it end -> Test[]
+ *   { site, old: true }      the addresses the Internet Archive knows -> string[] | null (null: it gave no answer in time)
+ *   { tags: 'GTM-…' }        the tools inside a public Google Tag Manager container -> string[]
+ * src/scripts/lib/migration-scan.ts makes the calls, src/scripts/lib/migration-plan.ts turns the answers into a plan. Nothing is stored or logged.
  *
- * It only ever opens public web addresses: http(s), a real domain name, the usual port, no login in the address. Every
- * redirect is checked again before it is followed. Every answer is cut at a size and a time limit, and the number of requests
- * stays under the 50 a Pages Function may make. One visitor can ask LIMIT times a minute.
+ * It only ever opens public web addresses: http(s), a real domain name, the usual port, no login in the address, and pages of that one
+ * website. Every redirect is checked again before it is followed. Every answer is cut at a size and a time limit, and one visitor can make
+ * each call only so often a minute (LIMITS). The answers hold facts about the pages, never the pages themselves.
  */
-import type { Scan } from '../../src/scripts/lib/migration-plan';
+import type { Read, Scan, Test } from '../../src/scripts/lib/migration-plan';
 
 const UA = 'Mozilla/5.0 (compatible; MigrationPlanner/1.0; +https://synq.design/tools/migration-planner)';
-const MAX_PAGES = 3000, MAX_SITEMAPS = 14, SAMPLES = 10, REQUESTS = 44, LIMIT = 8, TIME = 20_000;
+const MAX_PAGES = 10_000, MAX_SITEMAPS = 36, READS = 8, TESTS = 20, REQUESTS = 44, TIME = 20_000;
+const LIMITS = { scan: 6, read: 24, test: 24, old: 6, tags: 6 };      // calls of one visitor in one minute
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -42,10 +48,14 @@ const PLATFORMS: [Scan['platform'], RegExp][] = [
   ['nextjs', /\/_next\/static\//],
 ];
 const TOOLS: [string, RegExp][] = [
-  ['Google Tag Manager', /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{5,}/], ['Google Analytics', /gtag\/js\?id=G-|google-analytics\.com/],
+  ['Google Tag Manager', /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{5,}/], ['Google Analytics', /gtag\/js\?id=G-|google-analytics\.com|["']G-[A-Z0-9]{8,12}["']/], ['Google Ads', /["']AW-\d{8,}/], ['TikTok Pixel', /analytics\.tiktok\.com/],
   ['HubSpot', /js\.hs-scripts\.com|hsforms\.net/], ['Segment', /cdn\.segment\.com/], ['PostHog', /posthog/i], ['Hotjar', /hotjar\.com/], ['Microsoft Clarity', /clarity\.ms/],
   ['Plausible', /plausible\.io/], ['LinkedIn Insight', /snap\.licdn\.com/], ['Meta Pixel', /connect\.facebook\.net/], ['Intercom', /intercom/i], ['Crisp', /client\.crisp\.chat/],
-  ['Calendly', /calendly\.com/], ['Cal.com', /app\.cal\.com/], ['Cookiebot', /cookiebot\.com/], ['OneTrust', /onetrust|cookielaw\.org/i], ['Marketo', /marketo\.(net|com)/], ['Typeform', /typeform\.com/],
+  ['Calendly', /calendly\.com/], ['Cal.com', /app\.cal\.com/], ['Cookiebot', /cookiebot\.com/], ['OneTrust', /onetrust|cookielaw\.org/i], ['CookieYes', /cookieyes\.com/], ['Marketo', /marketo\.(net|com)/], ['Typeform', /typeform\.com/],
+];
+const FORMS: [string, RegExp][] = [
+  ['Webflow', /class="[^"]*\bw-form\b/], ['Contact Form 7', /wpcf7/], ['Gravity Forms', /gform_wrapper/], ['WPForms', /wpforms-form/], ['Elementor', /elementor-form/], ['Ninja Forms', /nf-form-cont/],
+  ['HubSpot', /hsforms\.(net|com)|hbspt\.forms/], ['Typeform', /typeform\.com/], ['Marketo', /mktoForm/], ['Calendly', /calendly\.com/], ['Squarespace', /sqs-block-form/], ['Framer', /framer[^>]*<form/],
 ];
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Googlebot'];
 
@@ -75,18 +85,18 @@ const description = (html: string) => first(html, /<meta[^>]+name=["']descriptio
 /** One scan: a small browser with a budget. */
 const scanner = (signal: AbortSignal) => {
   let left = REQUESTS;
-  const get = async (url: URL, max = 400_000, hops = 4): Promise<{ status: number; url: URL; text: string; type: string; to?: string } | null> => {
+  const get = async (url: URL, max = 400_000, hops = 4): Promise<{ status: number; url: URL; text: string; type: string; to?: string; hops: number; noindex: boolean } | null> => {
     if (left-- <= 0 || signal.aborted) return null;
     try {
       const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), headers: { 'User-Agent': UA, Accept: 'text/html,application/xml,text/plain,*/*;q=.5' } });
-      const type = r.headers.get('Content-Type') ?? '';
+      const type = r.headers.get('Content-Type') ?? '', noindex = /noindex/i.test(r.headers.get('X-Robots-Tag') ?? '');
       if (r.status >= 300 && r.status < 400) {
         const where = r.headers.get('Location'), next = where && URL.canParse(where, url) ? publicUrl(new URL(where, url).href) : null;
         await r.body?.cancel();
-        return hops > 0 && next ? await get(next, max, hops - 1) : { status: r.status, url, text: '', type, to: next?.href };
+        return hops > 0 && next ? await get(next, max, hops - 1) : { status: r.status, url, text: '', type, to: next?.href, hops, noindex };
       }
       let body = r.body;
-      if (!body || !r.ok) { await body?.cancel(); return { status: r.status, url, text: '', type }; }
+      if (!body || !r.ok || !max) { await body?.cancel(); return { status: r.status, url, text: '', type, hops, noindex }; }
       if (/\.gz$/.test(url.pathname)) body = body.pipeThrough(new DecompressionStream('gzip') as unknown as TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>);
       const reader = body.getReader(), dec = new TextDecoder();
       let text = '', size = 0;
@@ -96,7 +106,7 @@ const scanner = (signal: AbortSignal) => {
         size += value.byteLength; text += dec.decode(value, { stream: true });
       }
       await reader.cancel().catch(() => undefined);
-      return { status: r.status, url, text, type };
+      return { status: r.status, url, text, type, hops, noindex };
     } catch { return null; }
   };
   return get;
@@ -115,17 +125,18 @@ export const scan = async (start: URL): Promise<Scan | { error: string }> => {
 
   // addresses: the sitemaps robots.txt names, otherwise the usual places
   const pages = new Map<string, string>();      // path -> what its sitemap file says it is
+  let slashes = 0;
   const add = (href: string, hint: string) => {
     if (pages.size >= MAX_PAGES || !URL.canParse(href, origin)) return;
     const u = new URL(href, origin);
-    if (same(u) && /^https?:$/.test(u.protocol)) { const p = (u.pathname.replace(/(.)\/+$/, '$1')) + u.search; if (!pages.has(p)) pages.set(p, hint); }
+    if (same(u) && /^https?:$/.test(u.protocol)) { const p = (u.pathname.replace(/(.)\/+$/, '$1')) + u.search; if (!pages.has(p)) { pages.set(p, hint); if (/.\/$/.test(u.pathname)) slashes++; } }
   };
   const hintOf = (file: string) => /(categor|tag|author)/i.test(file) ? 'archive' : /(posts?-?(type-)?(post|sitemap|\d)|blog)/i.test(file) ? 'post' : /product/i.test(file) ? 'product' : '';
   let sitemaps = 0, unread = false;
   const seen = new Set<string>();
   const readMaps = async (queue: URL[]) => {
     while (queue.length && sitemaps < MAX_SITEMAPS && pages.size < MAX_PAGES) {
-      const batch = queue.splice(0, Math.min(5, MAX_SITEMAPS - sitemaps)).filter(u => !seen.has(u.href) && seen.add(u.href));
+      const batch = queue.splice(0, Math.min(6, MAX_SITEMAPS - sitemaps)).filter(u => !seen.has(u.href) && seen.add(u.href));
       for (const file of await Promise.all(batch.map(u => get(u, 1_500_000)))) {
         if (!file?.text || !/<(urlset|sitemapindex)/i.test(file.text)) continue;
         sitemaps++;
@@ -140,7 +151,7 @@ export const scan = async (start: URL): Promise<Scan | { error: string }> => {
     unread ||= queue.length > 0;
   };
   const named = [...robots.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim)].map(m => publicUrl(m[1]!)).filter((u): u is URL => !!u && same(u));
-  await readMaps(named.slice(0, 6));
+  await readMaps(named);
   for (const p of ['/sitemap.xml', '/sitemap_index.xml', '/wp-sitemap.xml']) if (!pages.size) await readMaps([new URL(p, origin)]);
 
   // without a sitemap: the links on the homepage and on the first pages behind it
@@ -154,40 +165,91 @@ export const scan = async (start: URL): Promise<Scan | { error: string }> => {
   const total = pages.size;
   add('/', '');
 
-  // a few pages, spread over the whole list: do they open, and do they carry what a search result shows?
-  const all = [...pages.keys()].filter(p => p !== '/' && !/\.(pdf|jpe?g|png|webp|svg|gif|zip|mp4|csv|xml|txt)$/i.test(p));
-  const picks = [...new Set(Array.from({ length: Math.min(SAMPLES, all.length) }, (_, i) => all[Math.floor(i * all.length / Math.min(SAMPLES, all.length))]!))];
-  const samples = (await Promise.all(picks.map(async path => {
-    const r = await get(new URL(path, origin), 60_000, 0);
-    return r && { path, status: r.status, title: !!title(r.text), description: !!description(r.text), noindex: /<meta[^>]+name=["']robots["'][^>]*noindex/i.test(r.text) };
-  }))).filter(s => !!s);
   return {
-    site: origin.hostname.replace(/^www\./, ''), platform: PLATFORMS.find(([, re]) => re.test(html))?.[0] ?? null,
+    site: origin.hostname.replace(/^www\./, ''), origin: origin.origin, slashes, platform: PLATFORMS.find(([, re]) => re.test(html))?.[0] ?? null,
     pages: [...pages], capped: total >= MAX_PAGES || unread, sitemaps, robots: !!robots, llms: !!llms?.text && !/html/i.test(llms.type), blocked: blockedBots(robots),
-    title: !!title(html), description: !!description(html), schema: /application\/ld\+json/i.test(html),
-    forms: /<form\b/i.test(html.replace(/<form[^>]*role=["']search["']/gi, '')), tools: TOOLS.filter(([, re]) => re.test(html)).map(([name]) => name),
-    languages: new Set([...html.matchAll(/hreflang=["']([a-z]{2})/gi)].map(m => m[1]!.toLowerCase())).size, samples,
+    gtm: html.match(/\bGTM-[A-Z0-9]{5,9}\b/)?.[0] ?? '', tools: TOOLS.filter(([, re]) => re.test(html)).map(([name]) => name),
+    languages: new Set([...html.matchAll(/hreflang=["']([a-z]{2})/gi)].map(m => m[1]!.toLowerCase())).size,
   };
 };
 
-/** True when this visitor has asked too often in the last minute. The count lives in the cache of the data center for that minute. */
-const tooMany = async (request: Request): Promise<boolean> => {
+/** The facts of a few pages. Only paths of the website itself are opened. */
+const inside = (site: URL, paths: unknown, most: number): URL[] => (Array.isArray(paths) ? paths : []).slice(0, most)
+  .filter((p): p is string => typeof p === 'string' && p.startsWith('/') && p.length < 600 && URL.canParse(p, site)).map(p => new URL(p, site)).filter(u => u.origin === site.origin);
+const pathOf = (u: URL) => u.pathname.replace(/(.)\/+$/, '$1') + u.search;
+
+const read = async (site: URL, paths: unknown): Promise<Read[]> => {
+  const get = scanner(AbortSignal.timeout(TIME)), host = site.hostname.replace(/^www\./, '');
+  const facts = await Promise.all(inside(site, paths, READS).map(async (u): Promise<Read | null> => {
+    const r = await get(u, 350_000);
+    if (!r) return null;
+    const html = r.text, canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i)?.[0].match(/href=["']([^"']+)/i)?.[1] ?? '', links = new Set<string>();
+    for (const m of html.matchAll(/<a\b[^>]*\bhref=["']([^"'#]+)/gi)) {
+      if (links.size >= 250 || !URL.canParse(m[1]!.replaceAll('&amp;', '&'), r.url)) continue;
+      const to = new URL(m[1]!.replaceAll('&amp;', '&'), r.url);
+      if (/^https?:$/.test(to.protocol) && to.hostname.replace(/^www\./, '') === host && !/^\/(cdn-cgi|wp-admin|wp-login)/.test(to.pathname)) links.add(pathOf(to).slice(0, 300));
+    }
+    const own = /<form\b/i.test(html.replace(/<form[^>]*role=["']search["']/gi, '')), by = FORMS.filter(([, re]) => re.test(html)).map(([name]) => name);
+    return {
+      path: pathOf(u), status: r.status, title: title(html), description: description(html), h1: /<h1\b/i.test(html), schema: /application\/ld\+json/i.test(html),
+      noindex: r.noindex || /<meta[^>]+name=["'](robots|googlebot)["'][^>]*noindex/i.test(html),
+      canonical: URL.canParse(canonical, r.url) && new URL(canonical, r.url).hostname.replace(/^www\./, '') !== host ? new URL(canonical, r.url).hostname : '',
+      forms: by.length ? by : own ? ['own code'] : [], links: [...links],
+    };
+  }));
+  return facts.filter(f => !!f);
+};
+const test = async (site: URL, paths: unknown): Promise<Test[]> => {
+  const get = scanner(AbortSignal.timeout(TIME)), host = site.hostname.replace(/^www\./, '');
+  const found = await Promise.all(inside(site, paths, TESTS).map(async (u): Promise<Test | null> => {
+    const r = await get(u, 0);
+    return r && { path: pathOf(u), status: r.status, hops: 4 - r.hops, end: r.url.hostname.replace(/^www\./, '') === host ? pathOf(r.url) : r.url.href.slice(0, 300) };
+  }));
+  return found.filter(f => !!f);
+};
+/** Addresses the Internet Archive has seen working. It is often slow, so no answer is a normal answer. */
+const old = async (site: URL): Promise<string[] | null> => {
+  const q = new URLSearchParams({ url: site.hostname.replace(/^www\./, ''), matchType: 'host', output: 'json', fl: 'original', collapse: 'urlkey', limit: '4000' });
+  q.append('filter', 'statuscode:200'); q.append('filter', 'mimetype:text/html');
+  try {
+    const r = await fetch('https://web.archive.org/cdx/search/cdx?' + q, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(14_000) });
+    if (!r.ok) return null;
+    const rows = await r.json() as string[][];
+    return [...new Set(rows.slice(1).map(([u]) => u && URL.canParse(u) ? new URL(u) : null).filter(u => u && !u.search && !/[%"'<>\\]|\/\/|\/(feed|amp|embed|cdn-cgi|wp-|_next|assets|static|api)\b|\.(js|css|json|xml|txt|ico|png|jpe?g|gif|svg|webp|pdf|woff2?)$/i.test(u.pathname)).map(u => pathOf(u!)))].slice(0, 3000);
+  } catch { return null; }
+};
+const tags = async (id: string): Promise<string[]> => {
+  try {
+    const r = await fetch('https://www.googletagmanager.com/gtm.js?id=' + id, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(8000) });
+    const code = r.ok ? (await r.text()).slice(0, 1_500_000) : '';
+    return TOOLS.slice(1).filter(([, re]) => re.test(code)).map(([name]) => name);
+  } catch { return []; }
+};
+
+/** True when this visitor has made this call too often in the last minute. The count lives in the cache of the data center for that minute. */
+const tooMany = async (request: Request, step: keyof typeof LIMITS): Promise<boolean> => {
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   if (!cache) return false;
-  const key = new URL('/api/plan-count/' + encodeURIComponent(request.headers.get('CF-Connecting-IP') ?? 'none') + '/' + Math.floor(Date.now() / 60_000), request.url).href;
+  const key = new URL(`/api/plan-count/${step}/${encodeURIComponent(request.headers.get('CF-Connecting-IP') ?? 'none')}/${Math.floor(Date.now() / 60_000)}`, request.url).href;
   const n = Number(await (await cache.match(key))?.text() ?? 0);
   await cache.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=60' } }));
-  return n >= LIMIT;
+  return n >= LIMITS[step];
 };
 
 export const onRequestPost = async ({ request }: { request: Request }): Promise<Response> => {
   const origin = request.headers.get('Origin');
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host) return json(403, { error: 'origin' });
-  const body = await request.json().catch(() => null) as { site?: unknown } | null;
-  const start = typeof body?.site === 'string' ? publicUrl(body.site) : null;
-  if (!start) return json(422, { error: 'address' });
-  if (await tooMany(request)) return json(429, { error: 'busy' });
-  const result = await scan(start);
+  const body = (await request.json().catch(() => null) ?? {}) as { site?: unknown; read?: unknown; test?: unknown; old?: unknown; tags?: unknown };
+  const step = body.read ? 'read' : body.test ? 'test' : body.old ? 'old' : body.tags ? 'tags' : 'scan';
+  const site = typeof body.site === 'string' ? publicUrl(body.site) : null;
+  const id = typeof body.tags === 'string' && /^GTM-[A-Z0-9]{5,9}$/.test(body.tags) ? body.tags : '';
+  if (step === 'tags' ? !id : !site) return json(422, { error: 'address' });
+  if (await tooMany(request, step)) return json(429, { error: 'busy' });
+  if (step === 'tags') return json(200, await tags(id));
+  if (step === 'read') return json(200, await read(site!, body.read));
+  if (step === 'test') return json(200, await test(site!, body.test));
+  if (step === 'old') return json(200, await old(site!));
+  const result = await scan(site!);
   return json('error' in result ? 502 : 200, result);
 };
 
