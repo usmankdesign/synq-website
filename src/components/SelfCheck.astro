@@ -1,25 +1,23 @@
 ---
-// SelfCheck: signs to tick, and beside them what the answer means: the likely cause, the first step and what it costs. See design-system/components/self-check.md.
-// Every result is in the page; the script shows the one that fits the number of ticks. A sign marked urgent (open data) always leads to the urgent result.
-import Icon from './Icon.astro';
+// SelfCheck: six signs as a stack of cards, answered one by one. A bar counts, and the last card says what the answers mean and what each sign usually needs.
+// Radio buttons in a form and CSS, no script: nothing is stored or sent, and "Start again" is the form's own reset. See design-system/components/self-check.md.
 import Button from './Button.astro';
-import TextLink from './TextLink.astro';
-import TabScripts from './TabScripts.astro';
+import Scene, { type SceneData } from './Scene.astro';
 import '../../css/components/self-check.css';
-type IconName = Parameters<typeof Icon>[0]['name'];
-interface Props { legend: string; signs: { icon: string; name: string; text: string; urgent?: boolean }[]; unit: string; results: { id: 'none' | 'few' | 'many' | 'urgent'; name: string; text: string; facts?: string[][]; cta?: { href: string; label: string } }[]; source: { text: string; href: string; label: string } }
-const { legend, signs, unit, results, source } = Astro.props;
+interface Props { signs: { name: string; text: string; cause: string; help: string; fix: string; picture: SceneData }[]; results: { id: 'none' | 'few' | 'many'; name: string; text: string }[]; cta: { href: string; label: string } }
+const { signs, results, cta } = Astro.props;
 ---
-<div class="self-check" data-count="0">
-<fieldset><legend class="sr-only">{legend}</legend>{signs.map(s => <label class="self-sign"><input type="checkbox" data-urgent={s.urgent ? '' : undefined}><span class="self-box"><Icon name="check" /></span><span><strong>{s.name}</strong><span>{s.text}</span></span></label>)}</fieldset>
-<div class="self-result">
-<p class="self-meter"><span><b>0</b> {unit}</span><span aria-hidden="true">{signs.map(() => <i></i>)}</span></p>
-<div aria-live="polite">{results.map((r, i) => <div class="self-answer" data-result={r.id} hidden={i > 0}>
-<h3>{r.name}</h3><p>{r.text}</p>
-{r.facts && <dl>{r.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
-{r.cta && <Button href={r.cta.href} variant="inverse">{r.cta.label}</Button>}
-</div>)}</div>
-<p class="self-source">{source.text} <TextLink inverse href={source.href}>{source.label}</TextLink></p>
+<form class="self-check" aria-label="Six signs, yes or no">
+{signs.map((s, i) => <><i class="self-step" aria-hidden="true"></i><fieldset class:list={['self-card', i % 2 ? 'is-white' : 'is-black']} style={`--n:${i}`}>
+<legend class="sr-only">{`Sign ${i + 1} of ${signs.length}: ${s.name}`}</legend>
+<div class="self-text"><p class="self-count">{i + 1} of {signs.length}</p><h3 class="text-heading-4">{s.name}</h3><p class="text-lead">{s.text}</p><p class="self-cause"><span>Usual cause</span>{s.cause}</p>
+<div class="self-answers">{[['no', 'Not us'], ['yes', 'Yes, that’s us']].map(([v, l]) => <label class:list={['button', v === 'yes' && (i % 2 ? 'button--primary' : 'button--inverse')]}><input class="sr-only" type="radio" name={`sign-${i + 1}`} value={v}>{l}</label>)}</div></div>
+<Scene example={s.picture} />
+</fieldset></>)}
+<div class="self-card self-result" role="status">
+<div class="self-text">{results.map(r => <div data-result={r.id}><h3 class="text-heading-4">{r.name}</h3><p class="text-lead">{r.text}</p></div>)}
+<div class="self-answers"><Button href={cta.href} variant="inverse">{cta.label}</Button><button class="button" type="reset">Start again</button></div></div>
+<ul>{signs.map((s, i) => <li data-sign={i + 1}><span class="tag tag--sm">{s.help}</span><p><strong>{s.name}</strong><span>{s.fix}</span></p></li>)}</ul>
 </div>
-</div>
-<TabScripts />
+<p class="self-score"><span>Your score</span><b></b></p>
+</form>

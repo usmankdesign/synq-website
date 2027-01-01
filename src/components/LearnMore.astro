@@ -1,8 +1,12 @@
 ---
-// LearnMore: the words "Learn more" and the links that go deeper: glossary terms, articles, guides. A strip on white, before the questions. See design-system/components/learn-more.md.
+// LearnMore: the links that go deeper, in three groups: terms of the glossary, articles and guides. A strip on white, before the questions. The address of a link decides its group. See design-system/components/learn-more.md.
+import Icon from './Icon.astro';
 import TextLink from './TextLink.astro';
 import '../../css/components/learn-more.css';
-interface Props { label?: string; links: { href: string; label: string }[] }
+interface Link { href: string; label: string }
+interface Props { label?: string; links: Link[] }
 const { label = 'Learn more', links } = Astro.props;
+const is = (l: Link, k: string) => l.href.startsWith(k + '/');
+const groups = ([['ui/book', 'Terms, explained', links.filter(l => is(l, 'glossary'))], ['ui/edit', 'Articles', links.filter(l => is(l, 'insights'))], ['ui/layers', 'Guides and prices', links.filter(l => !is(l, 'glossary') && !is(l, 'insights'))]] as const).filter(g => g[2].length);
 ---
-<nav class="learn-more" aria-label={label}><p>{label}</p><ul>{links.map(l => <li><TextLink href={l.href}>{l.label}</TextLink></li>)}</ul></nav>
+<nav class="learn-more" aria-labelledby="learn-more-h"><h2 class="text-heading-5" id="learn-more-h">{label}</h2>{groups.map(([icon, name, items], i) => <div class:list={['learn-group', !i && 'learn-group--wide']}><h3><Icon name={icon} />{name}</h3><ul>{items.map(l => <li><TextLink href={l.href}>{l.label}</TextLink></li>)}</ul></div>)}</nav>

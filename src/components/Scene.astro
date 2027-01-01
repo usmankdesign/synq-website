@@ -1,37 +1,45 @@
 ---
-// Scene: the pictures of the development pages. One clear thing on a flat color: real code, a message, a list from a tool, a real website, the logos of the tools.
-// A picture is data: a ground and one to three parts. Grounds are flat brand colors: yellow (default), ink, blue, pink.
-// For a screen reader it is one picture: `alt`. --i is a part's turn when its tab opens or its card scrolls in. See design-system/components/scene.md.
+// Scene: the pictures of the development pages. The screen of a tool people know from their work, on black or on white: one window, and at most two smaller ones in front of it.
+// A picture is data: a ground, a description and its windows. A window has a title bar, an optional side menu and blocks: rows, a table, labels and values, a form, a chart, code, a message.
+// For a screen reader it is one picture: `alt`. --i is a window's turn when its tab opens or its card scrolls in. See design-system/components/scene.md.
 import Icon from './Icon.astro';
-import CheckMark from './CheckMark.astro';
+import Bit from './SceneBit.astro';
 import '../../css/components/scene.css';
-type Part = { t: string; [k: string]: any };
-export interface SceneData { ground?: 'yellow' | 'ink' | 'blue' | 'pink'; alt: string; sample?: boolean; parts: Part[] }
+type Bits = string | string[];
+interface Block { t: string; [k: string]: any }
+export interface Win { bar?: { m?: string; n: string; s?: string; r?: string[] }; nav?: [string, string, string?][]; on?: number; dark?: boolean; at?: 'right' | 'left' | 'wide'; bleed?: boolean; plain?: boolean; body: Block[] }
+export interface SceneData { ground: 'black' | 'white'; alt: string; wins: Win[] }
 interface Props { example: any; wide?: boolean }
 const x: SceneData = Astro.props.example;
 const { wide } = Astro.props;
-// Code is written as text. ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word.
-const code = (line: string) => line.split(/(‹\w\|[^›]*›)/).filter(Boolean).map(p => { const m = p.match(/^‹(\w)\|([^›]*)›$/); return m ? [m[1]!, m[2]!] : ['', p]; });
+const arr = (b: Bits | undefined) => b === undefined ? [] : Array.isArray(b) ? b : [b];
 type IconName = Parameters<typeof Icon>[0]['name'];
-// A mark: "framer" is a logo of src/icons/platform, "ui/mail" an icon, "img/..." a picture, "A" a letter.
-const at = (i: number) => `--i:${i}`;
+// Code is written as text. ‹k|import› is a keyword, ‹s|"text"› a string, ‹d|note› a quiet word, ‹u|Name› a field of the CMS.
+const code = (line: string) => line.split(/(‹\w\|[^›]*›)/).filter(Boolean).map(p => { const m = p.match(/^‹(\w)\|([^›]*)›$/); return m ? [m[1]!, m[2]!] : ['', p]; });
 ---
-<div class:list={['scene', `scene--${x.ground ?? 'yellow'}`, wide && 'scene--wide']} role="img" aria-label={x.alt}>
-{x.parts.map((p, n) => <div class:list={['scene-part', `scene-${p.t}`, p.dark && 'is-dark']} style={at(n * 2)}>
-{p.title && <p class="scene-title">{p.mark && <Icon name={(p.mark.includes('/') ? p.mark : `platform/${p.mark}`) as IconName} />}<strong>{p.title}</strong>{p.meta && <span>{p.meta}</span>}</p>}
-{p.t === 'code' && <ol>{p.lines.map((l: string | string[]) => { const [sign, text] = Array.isArray(l) ? l : ['', l]; return <li class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old', sign === '!' && 'is-error']}>{code(text!).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{!text && ' '}</li>; })}</ol>}
-{p.t === 'list' && <ul>{p.rows.map(([mark, name, text, value, tone]: string[]) => <li>
-{mark && <i class:list={['scene-mark', mark.startsWith('img/') && 'is-picture', `is-${tone || 'none'}`]}>{mark.startsWith('img/') ? <img src={mark} alt="" loading="lazy" width="240" height="150"> : mark.length < 3 ? mark : mark === 'check' ? <CheckMark /> : <Icon name={(mark.includes('/') ? mark : `platform/${mark}`) as IconName} />}</i>}
-<p><strong>{name}</strong>{text && <span>{text}</span>}</p>{value && <b>{value}</b>}</li>)}</ul>}
-{p.t === 'chat' && <ul>{p.messages.map(([mark, name, text, app]: string[], i: number) => <li style={at(n + i * 2)}><i class="scene-mark">{mark!.length < 3 ? mark : <Icon name={(mark!.includes('/') ? mark : `platform/${mark}`) as IconName} />}</i><p><strong>{name}{app && <small>{app}</small>}</strong><span>{text}</span></p></li>)}</ul>}
-{p.t === 'logos' && <ul>{p.items.map(([mark, name]: string[]) => <li><Icon name={(mark!.includes('/') ? mark : `platform/${mark}`) as IconName} /><strong>{name}</strong></li>)}</ul>}
-{p.t === 'bars' && <ul>{p.rows.map(([name, value, width, tone]: string[]) => <li><p><strong>{name}</strong><span>{value}</span></p><i><u class={`is-${tone}`} style={`width:${width}`}></u></i></li>)}</ul>}
-{p.t === 'stat' && <><strong>{p.value}</strong><span>{p.label}</span></>}
-{p.t === 'rings' && <ul>{p.rows.map(([name, value]: [string, number]) => <li><p style={`--value:${value}`}><strong>{value}</strong></p><span>{name}</span></li>)}</ul>}
-{p.t === 'devices' && <figure><img src={p.desktop} alt="" loading="lazy" width="1206" height="728"><figcaption>{p.note}</figcaption></figure>}
-{p.t === 'url' && <><Icon name="ui/lock" /><span>{code(p.text).map(([k, v]) => k ? <mark>{v}</mark> : v)}</span></>}
-{p.t === 'buttons' && p.items.map(([text, look]: string[]) => <b data-look={look}>{text}</b>)}
-{p.t === 'text' && <><p>{p.text}</p>{p.note && <span>{p.note}</span>}</>}
-{p.t === 'curve' && <><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M0 100H320M0 20H320" /><path d="M0 100C18 100 34 -2 66 6S104 27 136 21S190 20 320 20" /></svg><ul>{p.rows.map(([name, value, width]: string[]) => <li><span>{name}</span><i><u style={`width:${width}`}></u></i><strong>{value}</strong></li>)}</ul></>}
-</div>)}
+<div class:list={['scene', `scene--${x.ground}`, wide && 'scene--wide']} role="img" aria-label={x.alt}>
+{x.wins.map((w, n) => <div class:list={['scene-win', w.dark && 'is-dark', w.at && `is-${w.at}`, w.bleed && 'is-bleed', w.plain && 'is-plain']} style={`--i:${n * 3}`}>
+{w.bar && <div class="scene-bar">{w.bar.m && <Bit v={w.bar.m} />}<strong>{w.bar.n}</strong>{w.bar.s && <span class="scene-quiet">{w.bar.s}</span>}{w.bar.r && <span class="scene-end">{w.bar.r.map(v => <Bit v={v} />)}</span>}</div>}
+<div class:list={['scene-main', w.nav && 'has-nav']}>
+{w.nav && <ul class="scene-nav">{w.nav.map(([icon, name, count], i) => <li class:list={[i === (w.on ?? 0) && 'is-on']}><Icon name={`ui/${icon}` as IconName} />{name}{count && <span>{count}</span>}</li>)}</ul>}
+<div class="scene-body">{w.body.map(b => <div class={`scene-${b.t}`}>
+{b.t === 'rows' && b.rows.map((r: { m?: Bits; n: string; s?: string; r?: Bits; on?: boolean }) => <div class:list={['scene-row', r.on && 'is-on']}>{arr(r.m).map(v => <Bit v={v} />)}<p><strong>{r.n}</strong>{r.s && <span>{r.s}</span>}</p><span class="scene-end">{arr(r.r).map(v => <Bit v={v} />)}</span></div>)}
+{b.t === 'table' && <table><tbody><tr class="scene-th">{b.cols.map((c: string) => <td>{c}</td>)}</tr>{b.rows.map((r: Bits[], i: number) => <tr class:list={[i === b.on && 'is-on']}>{r.map(c => <td><span>{arr(c).map(v => <Bit v={v} />)}</span></td>)}</tr>)}</tbody></table>}
+{b.t === 'kv' && b.items.map(([k, v]: [string, Bits]) => <p><span>{k}</span><span>{arr(v).map(i => <Bit v={i} />)}</span></p>)}
+{b.t === 'tabs' && b.items.map((t: string, i: number) => <span class:list={[i === b.on && 'is-on']}>{t}</span>)}
+{b.t === 'field' && <><p>{b.label}{b.hint && <span>{b.hint}</span>}</p><div class:list={['scene-input', b.focus && 'is-focus', b.error && 'is-error', b.tall && 'is-tall']}>{code(b.value).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{b.focus && <i class="scene-caret"></i>}{b.end && <span class="scene-end"><Bit v={b.end} /></span>}</div>{b.error && <p class="scene-wrong"><Icon name="ui/warning" />{b.error}</p>}</>}
+{b.t === 'line' && <><div><svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path class="is-grid" d="M0 20H400M0 60H400M0 100H400M0 139H400" />{b.base && <path class="is-base" d={b.base} />}<path d={b.path} /></svg>{b.tip && <p class="scene-tip" style={`left:${b.tip[0]}%;top:${b.tip[1]}%`}><strong>{b.tip[2]}</strong><span>{b.tip[3]}</span></p>}</div>{b.x && <p class="scene-axis">{b.x.map((v: string) => <span>{v}</span>)}</p>}</>}
+{b.t === 'bars' && b.rows.map(([name, value, width, tone]: string[]) => <div><p><span>{name}</span><strong>{value}</strong></p><i><u class={`is-${tone ?? 'ink'}`} style={`width:${width}`}></u></i></div>)}
+{b.t === 'split' && <><div>{b.parts.map(([w, tone]: string[]) => <i class={`is-${tone}`} style={`flex:${w}`}></i>)}</div><p>{b.keys.map(([tone, name, v]: string[]) => <span><i class={`scene-sw is-${tone}`}></i>{name} <strong>{v}</strong></span>)}</p></>}
+{b.t === 'ticks' && <><p><span>{b.label}</span><strong>{b.value}</strong></p><i style={`--v:${b.at}%`}></i></>}
+{b.t === 'code' && <ol>{b.lines.map((l: Bits) => { const [sign, text] = Array.isArray(l) ? l : ['', l]; return <li class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old', sign === '!' && 'is-wrong']}>{code(text!).map(([k, v]) => k ? <span class={`is-${k}`}>{v}</span> : v)}{!text && ' '}</li>; })}</ol>}
+{b.t === 'big' && <><p><strong>{b.v}</strong>{arr(b.d).map(v => <Bit v={v} />)}</p><span>{b.l}</span></>}
+{b.t === 'ring' && <><p style={`--v:${b.v}`}><strong>{b.v}</strong></p><div><strong>{b.n}</strong><span>{b.s}</span></div></>}
+{b.t === 'msg' && <><Bit v={b.m} /><div><p><strong>{b.n}</strong><span>{b.s}</span></p><p>{b.old && <del>{b.old}</del>}{b.text}</p>{b.r && <span>{arr(b.r).map(v => <Bit v={v} />)}</span>}</div></>}
+{b.t === 'text' && <>{b.s && <span>{b.s}</span>}<p>{b.n}</p>{b.p && <p>{b.p}</p>}</>}
+{b.t === 'shot' && <><p><span>{b.n}</span><span>{b.s}</span></p><img src={`img/${b.src}.webp`} alt="" loading="lazy" width="1206" height="728"></>}
+{b.t === 'foot' && <><span>{arr(b.l).map(v => <Bit v={v} />)}</span><span class="scene-end">{arr(b.r).map(v => <Bit v={v} />)}</span></>}
+{b.t === 'tiles' && b.items.map(([m, n, s]: string[]) => <div><Bit v={m!} /><p><strong>{n}</strong>{s && <span>{s}</span>}</p></div>)}
+{b.t === 'looks' && b.items.map(([n, look]: string[]) => <span data-look={look}>{n}</span>)}
+</div>)}</div></div></div>)}
 </div>

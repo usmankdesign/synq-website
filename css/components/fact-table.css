@@ -1,27 +1,42 @@
-/* Fact table: a darker gray header, light gray rows, one short fact in every cell. --own: the first option is the one the page is about, in white.
-   .is-on: the row that the page is about. On a white section. Below 760px every row is a block: its question, then each fact beside the name of its column. */
+/* Fact table: platforms across the top, one question a row, the answer in front of its detail. On a white section. The first column is the platform of the page: a white panel that stands out of the gray table.
+   Up to 760px a switch shows one platform at a time. */
 @layer components {
-.fact-table{overflow:hidden;border-radius:var(--radius-surface);background:var(--color-surface-muted)}
-.fact-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
-.fact-table :is(th,td){padding:var(--space-20) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle;text-wrap:pretty}
-.fact-table thead{background:var(--color-surface-muted-strong)}
-.fact-table th,.fact-table--own td:nth-child(2),.fact-table .is-on td{color:var(--color-text-primary)}
-.fact-table :is(th,td)>div{display:flex;align-items:center;gap:var(--space-12)}
-.fact-table thead .tag{margin-left:auto}
-.fact-marks{display:flex;flex:none;gap:var(--space-4)}
-.fact-table td .icon-tile{background:var(--color-surface-raised)}
-.fact-table tbody tr+tr{border-top:var(--border-width-thin) solid var(--color-border-default)}
-.fact-table--own td:nth-child(2),.fact-table .is-on{background:var(--color-surface-raised)}
-.fact-table--own td:nth-child(2){border-inline:var(--border-width-thin) solid var(--color-border-card)}
-.fact-note{margin:var(--space-24) 0 0;text-align:center;text-wrap:balance;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
-@media (max-width:1000px){.fact-table :is(th,td){padding-inline:var(--space-12)}.fact-table thead :is(th)>div{flex-wrap:wrap;gap:var(--space-8)}.fact-table thead .tag{margin-left:0}}
+.fact-table{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.fact-table table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:var(--radius-surface);background:var(--color-surface-muted)}
+.fact-table :is(th,td){padding:var(--space-20) var(--space-16-24);border-top:var(--border-width-thin) solid var(--color-border-card);font-weight:var(--font-weight-regular);text-align:start;vertical-align:top;text-wrap:pretty}
+.fact-table :is(thead :is(th,td),tbody tr:first-child>*){border-top-color:transparent}
+.fact-table tr>:first-child{width:18%;color:var(--color-text-secondary)}
+.fact-table thead th{padding-block:var(--space-24)}
+.fact-table thead td{vertical-align:bottom}
+.fact-table p{margin:var(--space-12) 0 0;color:var(--color-text-secondary)}
+.fact-head{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-12);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.fact-head .icon-tile{background:var(--color-surface-raised)}
+.fact-head .tag{margin-left:auto}
+.fact-table td>:is(strong,span){display:block}
+.fact-table strong{font-weight:var(--font-weight-semibold)}
+.fact-table td>span{color:var(--color-text-secondary)}
+.fact-table tr>:nth-child(2){position:relative;background:var(--color-surface-raised);border-inline:var(--border-width-thin) solid var(--color-border-card)}
+.fact-table thead tr>:nth-child(2){border-top-color:var(--color-border-card);border-radius:var(--radius-surface) var(--radius-surface) 0 0}
+.fact-table .fact-links>:nth-child(2){border-bottom:var(--border-width-thin) solid var(--color-border-card);border-radius:0 0 var(--radius-surface) var(--radius-surface)}
+.fact-table table{box-shadow:var(--ring-control)}
+@media (hover:hover){.fact-table tbody tr:not(.fact-links):hover>:not(:nth-child(2)){background:var(--color-surface-muted-hover)}}
+.fact-switch{display:none}
+@media (max-width:1000px){.fact-table :is(th,td){padding-inline:var(--space-12)}.fact-table tr>:first-child{width:16%}.fact-head .tag{margin-left:0}}
 @media (max-width:760px){
-.fact-table thead{position:absolute;width:var(--size-1);height:var(--size-1);overflow:hidden;clip-path:inset(50%)}
-.fact-table :is(table,tbody,tr,th){display:block}
-.fact-table tbody tr{padding:var(--space-16)}
-.fact-table tbody :is(th,td){padding:0}
-.fact-table tbody th{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.fact-table.fact-table tbody td{display:grid;grid-template-columns:var(--grid-split-2-3);gap:var(--space-12);margin-top:var(--space-12);border:0;background:none}
-.fact-table tbody td:before{content:attr(data-label);color:var(--color-text-secondary)}
+.fact-switch{display:flex;gap:var(--space-4);margin:0 0 var(--space-12);padding:var(--space-4);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
+.fact-switch label{flex:1;padding:var(--space-8) 0;border-radius:var(--radius-control-sm);text-align:center;cursor:pointer}
+.fact-switch label:has(:checked){background:var(--color-surface-raised);box-shadow:var(--ring-control)}
+.fact-switch label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color)}
+.fact-table table{background:var(--color-surface-raised)}
+.fact-table tr>:first-child{width:36%}
+.fact-table :is(th,td){padding:var(--space-16)}
+.fact-table thead tr>:first-child,.fact-table .fact-links>:first-child{display:none}
+.fact-table :is(thead,.fact-links) tr,.fact-table tr:is(.fact-links){display:block}
+.fact-table :is(table,thead,tbody){display:block}
+.fact-table tr{display:grid!important;grid-template-columns:var(--grid-split-2-3)}
+.fact-table :is(thead tr,.fact-links){grid-template-columns:var(--grid-cols-1)}
+.fact-table tr>:first-child{width:auto}
+.fact-table.fact-table tr>:nth-child(n+2){border-inline:0;border-bottom:0;border-radius:0;background:none}
+.fact-table:has([value="1"]:checked) tr>:nth-child(n+3),.fact-table:has([value="2"]:checked) tr>:is(:nth-child(2),:nth-child(4)),.fact-table:has([value="3"]:checked) tr>:is(:nth-child(2),:nth-child(3)){display:none}
 }
 }

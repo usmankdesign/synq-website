@@ -3,13 +3,13 @@
 import type { ComponentProps } from 'astro/types';
 import ServicePage from '../../components/ServicePage.astro';
 import Schedule from '../../components/Schedule.astro';
-import SceneCards from '../../components/SceneCards.astro';
+import SelfCheck from '../../components/SelfCheck.astro';
 import AuditReport from '../../components/AuditReport.astro';
 import Scene from '../../components/Scene.astro';
 import data from '../../data/ai-mvp-cleanup.json';
 ---
 <ServicePage data={data} visual={Scene}>
-<SceneCards slot="signs" items={data.signs.items as ComponentProps<typeof SceneCards>['items']} />
-<AuditReport slot="report" {...data.report.sheet as ComponentProps<typeof AuditReport>} />
+<SelfCheck slot="signs" signs={data.signs.items as ComponentProps<typeof SelfCheck>['signs']} results={data.signs.results as ComponentProps<typeof SelfCheck>['results']} cta={data.signs.cta} />
+<AuditReport slot="report" {...data.report.board as ComponentProps<typeof AuditReport>} />
 <Schedule slot="schedule" plans={data.schedule.plans} label="Choose a project" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
 </ServicePage>

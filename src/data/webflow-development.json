@@ -5,7 +5,7 @@
   "name": "Webflow development",
   "serviceType": "Webflow website design and development",
   "title": "Webflow agency for B2B and SaaS startups | Synq",
-  "description": "Webflow websites with a clean style system, a planned CMS and forms that reach your CRM. Full sites from $4,500 in four to six weeks, landing pages from $1,500.",
+  "description": "Webflow websites with a clean style system, a planned CMS and forms that reach your CRM. Full sites from $4,500 in three to four weeks, landing pages from $1,500.",
   "ogTitle": "Webflow agency for B2B and SaaS startups | Synq",
   "ogDescription": "A Webflow site your marketing team can run: CMS, roles, integrations and search. See the plan, the running costs and when to choose something else.",
   "offers": [
@@ -30,7 +30,7 @@
    "Webflow websites that grow",
    "with your marketing team."
   ],
-  "lede": "A planned CMS, a clean style system and forms that reach your CRM. Live in four to six weeks, from $4,500."
+  "lede": "A planned CMS, a clean style system and forms that reach your CRM. Live in three to four weeks, from $4,500."
  },
  "work": {
   "eyebrow": "Recent websites",
@@ -65,18 +65,14 @@
    "href": "intro.html",
    "label": "Still unsure? Ask us"
   },
-  "own": "webflow",
-  "items": [
+  "label": "Webflow, Framer and Astro, compared",
+  "own": "This page",
+  "corner": "Pick it when",
+  "heads": [
    {
     "id": "webflow",
     "name": "Webflow",
-    "when": "You have a lot of content that belongs together.",
-    "points": [
-     "Collections that link to each other",
-     "Writers can’t break the design",
-     "Hosting is part of the plan"
-    ],
-    "not": "people need to log in to a product.",
+    "text": "You have a lot of linked content.",
     "link": {
      "href": "#pricing",
      "label": "See prices"
@@ -85,13 +81,7 @@
    {
     "id": "framer",
     "name": "Framer",
-    "when": "Design leads, and you want to launch soon.",
-    "points": [
-     "Marketing edits right on the page",
-     "The best of the three for motion",
-     "Hosting is part of the plan"
-    ],
-    "not": "you plan to publish hundreds of pages.",
+    "text": "Design leads and time is short.",
     "link": {
      "href": "services/framer-development.html",
      "label": "Framer development"
@@ -100,17 +90,149 @@
    {
     "id": "astro",
     "name": "Astro",
-    "when": "Speed and search matter more than a canvas.",
-    "points": [
-     "The lightest pages of the three",
-     "Words in a CMS, code in your account",
-     "Runs on almost any host"
-    ],
-    "not": "marketing wants to draw its own layouts.",
+    "text": "Speed and search come first.",
     "link": {
      "href": "services/astro-development.html",
      "label": "Astro development"
     }
+   }
+  ],
+  "rows": [
+   {
+    "name": "Who edits pages",
+    "cells": [
+     [
+      "Marketing and writers",
+      "Writers can’t break the design"
+     ],
+     [
+      "Marketing",
+      "Right on the page, no code"
+     ],
+     [
+      "Writers in a CMS",
+      "Developers change the layouts"
+     ]
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     [
+      "Three to four weeks",
+      "The content setup takes some of it"
+     ],
+     [
+      "About three weeks",
+      "A landing page in five to seven days"
+     ],
+     [
+      "Three to four weeks",
+      "A landing page in five to seven days"
+     ]
+    ]
+   },
+   {
+    "name": "Content",
+    "cells": [
+     [
+      "Linked collections",
+      "Stories, people and products that connect"
+     ],
+     [
+      "Simple collections",
+      "Up to 2,500 items on the Pro plan"
+     ],
+     [
+      "Any CMS you like",
+      "In the shape your content needs"
+     ]
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     [
+      "Strong",
+      "Takes longer to set up than Framer"
+     ],
+     [
+      "Its strongest side",
+      "Springs, scroll and hover without code"
+     ],
+     [
+      "Anything",
+      "Written by a developer, loaded where needed"
+     ]
+    ]
+   },
+   {
+    "name": "Speed",
+    "cells": [
+     [
+      "Fast",
+      "After old scripts and styles are removed"
+     ],
+     [
+      "Fast",
+      "When pictures and effects stay light"
+     ],
+     [
+      "The fastest here",
+      "Almost no script on a page"
+     ]
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     [
+      "Included",
+      "Part of the Webflow plan"
+     ],
+     [
+      "Included",
+      "Part of the Framer plan"
+     ],
+     [
+      "Your own account",
+      "Runs on almost any host"
+     ]
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     [
+      "Basic",
+      "Through other tools"
+     ],
+     [
+      "Not made for it",
+      "Use a product behind the website"
+     ],
+     [
+      "A few live parts",
+      "Not a whole product"
+     ]
+    ]
+   },
+   {
+    "name": "Skip it if",
+    "cells": [
+     [
+      "Speed of editing matters most",
+      "Framer is quicker for small teams"
+     ],
+     [
+      "You publish hundreds of pages",
+      "Content gets hard to manage"
+     ],
+     [
+      "Marketing draws its own layouts",
+      "A visual builder suits you better"
+     ]
+    ]
    }
   ]
  },
@@ -118,7 +240,7 @@
   "eyebrow": "Our process",
   "title": "How a Webflow",
   "titleGrey": "project works.",
-  "lede": "A full Webflow site in four to six weeks, or a landing page in two. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "lede": "A full Webflow site in three to four weeks, or a landing page in five to seven days. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
   "hint": "Choose any step to see what happens there.",
   "keep": "What you keep",
   "note": "A typical plan. The dates for your project are in your written scope.",
@@ -126,10 +248,10 @@
    {
     "id": "site",
     "name": "Webflow site",
-    "time": "4 to 6 weeks",
+    "time": "3 to 4 weeks",
     "summary": "Strategy, design and build",
     "unit": "Week",
-    "count": 6,
+    "count": 4,
     "lanes": [
      {
       "name": "You",
@@ -140,8 +262,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 0.9,
+        "start": 0.05,
+        "end": 0.6,
         "row": 1,
         "text": "One call to agree on the goals, the buyers and who signs off.",
         "keep": [
@@ -154,8 +276,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.3,
-        "end": 1.8,
+        "start": 0.2,
+        "end": 1.2,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -213,8 +335,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 5.15,
-        "end": 5.96,
+        "start": 3.43,
+        "end": 3.97,
         "row": 1,
         "text": "The new site goes live on your domain, and everything is yours.",
         "keep": [
@@ -236,8 +358,8 @@
        {
         "name": "Research",
         "icon": "magnifier",
-        "start": 0.08,
-        "end": 0.98,
+        "start": 0.05,
+        "end": 0.65,
         "row": 1,
         "text": "We study your product, your buyers, your competitors and what the current site does well.",
         "keep": [
@@ -248,8 +370,8 @@
        {
         "name": "Page plan",
         "icon": "sitemap",
-        "start": 0.6,
-        "end": 1.7,
+        "start": 0.4,
+        "end": 1.13,
         "row": 2,
         "text": "We list the pages the site needs and the job of each one.",
         "keep": [
@@ -260,8 +382,8 @@
        {
         "name": "Wireframes and copy",
         "icon": "article",
-        "start": 1.3,
-        "end": 3,
+        "start": 0.87,
+        "end": 2.0,
         "row": 1,
         "text": "We settle the order and the words in gray, before any color.",
         "keep": [
@@ -284,8 +406,8 @@
        {
         "name": "Directions",
         "icon": "swatches",
-        "start": 0.7,
-        "end": 1.95,
+        "start": 0.47,
+        "end": 1.3,
         "row": 1,
         "text": "You see the homepage in clear, different directions, drawn with your real message.",
         "keep": [
@@ -295,8 +417,8 @@
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2,
-        "end": 4,
+        "start": 1.33,
+        "end": 2.67,
         "row": 1,
         "text": "Every page is designed in full, for desktop, tablet and phone.",
         "keep": [
@@ -312,8 +434,8 @@
        {
         "name": "Product visuals",
         "icon": "image",
-        "start": 2.7,
-        "end": 4.4,
+        "start": 1.8,
+        "end": 2.93,
         "row": 2,
         "text": "We turn complicated features into pictures and small animations people get at a glance.",
         "keep": [
@@ -333,8 +455,8 @@
        {
         "name": "Webflow build",
         "icon": "code",
-        "start": 2.3,
-        "end": 4.7,
+        "start": 1.53,
+        "end": 3.13,
         "row": 1,
         "text": "Variables and a style guide first, then every page as reusable components, for desktop, tablet and phone.",
         "keep": [
@@ -346,8 +468,8 @@
        {
         "name": "CMS and forms",
         "icon": "database",
-        "start": 3.6,
-        "end": 5,
+        "start": 2.4,
+        "end": 3.33,
         "row": 2,
         "text": "Collections and templates are filled with your content, and each form is connected to your CRM.",
         "keep": [
@@ -359,8 +481,8 @@
        {
         "name": "Final checks",
         "icon": "test",
-        "start": 4.75,
-        "end": 5.95,
+        "start": 3.17,
+        "end": 3.97,
         "row": 1,
         "text": "We test speed, accessibility, forms and tracking on every screen size.",
         "keep": [
@@ -374,10 +496,10 @@
    {
     "id": "landing",
     "name": "Landing page",
-    "time": "2 weeks",
+    "time": "5 to 7 days",
     "summary": "One page, designed and built",
     "unit": "Day",
-    "count": 10,
+    "count": 7,
     "lanes": [
      {
       "name": "You",
@@ -388,8 +510,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 1.3,
+        "start": 0.06,
+        "end": 0.91,
         "row": 1,
         "text": "One call to agree on the offer, the audience and the goal of the page.",
         "keep": [
@@ -401,8 +523,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.5,
-        "end": 3,
+        "start": 0.35,
+        "end": 2.1,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -412,8 +534,8 @@
        {
         "name": "Pick a direction",
         "icon": "checks",
-        "start": 3.4,
-        "end": 5.4,
+        "start": 2.38,
+        "end": 3.78,
         "row": 1,
         "text": "You choose the design we take all the way.",
         "keep": [
@@ -424,8 +546,8 @@
        {
         "name": "Last notes",
         "icon": "pencil",
-        "start": 6.6,
-        "end": 8.3,
+        "start": 4.62,
+        "end": 5.81,
         "row": 2,
         "text": "Your final comments, collected in one list.",
         "keep": [
@@ -435,8 +557,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 9,
-        "end": 9.94,
+        "start": 6.3,
+        "end": 6.96,
         "row": 1,
         "text": "The page goes live, ready for the campaign.",
         "keep": [
@@ -457,8 +579,8 @@
        {
         "name": "Message",
         "icon": "megaphone",
-        "start": 0.4,
-        "end": 2,
+        "start": 0.28,
+        "end": 1.4,
         "row": 1,
         "text": "We find the one promise the page has to make, and the proof behind it.",
         "keep": [
@@ -469,8 +591,8 @@
        {
         "name": "Structure and copy",
         "icon": "article",
-        "start": 1.6,
-        "end": 4,
+        "start": 1.12,
+        "end": 2.8,
         "row": 2,
         "text": "We write the page and set its order in gray, before any design.",
         "keep": [
@@ -493,8 +615,8 @@
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2.6,
-        "end": 5.8,
+        "start": 1.82,
+        "end": 4.06,
         "row": 1,
         "text": "The full page, designed for desktop, tablet and phone.",
         "keep": [
@@ -509,8 +631,8 @@
        {
         "name": "Product visuals",
         "icon": "image",
-        "start": 4.2,
-        "end": 6.4,
+        "start": 2.94,
+        "end": 4.48,
         "row": 2,
         "text": "One or two pictures that show the product at a glance.",
         "keep": [
@@ -529,8 +651,8 @@
        {
         "name": "Webflow build",
         "icon": "code",
-        "start": 5,
-        "end": 8.2,
+        "start": 3.5,
+        "end": 5.74,
         "row": 1,
         "text": "The page is built in Webflow from components you can use again for the next campaign.",
         "keep": [
@@ -541,8 +663,8 @@
        {
         "name": "Final checks",
         "icon": "test",
-        "start": 7.8,
-        "end": 9.6,
+        "start": 5.46,
+        "end": 6.72,
         "row": 2,
         "text": "We test speed, forms and tracking, on every screen size.",
         "keep": [
@@ -586,7 +708,7 @@
    },
    {
     "id": "design",
-    "when": "Week 2 to 4",
+    "when": "Week 1 to 2",
     "name": "Design",
     "icon": "palette",
     "text": "You choose a direction for the homepage, then we design every page and every CMS template with real content, from the shortest story to the longest.",
@@ -608,7 +730,7 @@
    },
    {
     "id": "build",
-    "when": "Week 3 to 5",
+    "when": "Week 2 to 3",
     "name": "Build",
     "icon": "blocks",
     "text": "We start with variables and a style guide, then build components, collections and pages. Forms, analytics and your CRM are connected as we go.",
@@ -630,7 +752,7 @@
    },
    {
     "id": "launch",
-    "when": "Week 6",
+    "when": "Week 4",
     "name": "Launch",
     "icon": "rocket-launch",
     "text": "We test each template, redirect old addresses and publish on your domain. Your team gets a walkthrough and edits its first story with us on the call.",
@@ -672,22 +794,84 @@
      "No leftover classes"
     ],
     "example": {
-     "alt": "The variables behind a Webflow site in code: colors, spaces and text sizes with clear names, used by one button class",
-     "parts": [
+     "ground": "white",
+     "alt": "The variables of a Webflow site: colors, a space and a text size with clear names. A button next to them uses three of them",
+     "wins": [
       {
-       "t": "code",
-       "title": "variables.css",
-       "mark": "webflow",
-       "lines": [
-        "‹d|/* Change it here, it changes everywhere */›",
-        "--color-brand: ‹s|#3a341c›;",
-        "--color-accent: ‹s|#ffeb69›;",
-        "--space-section: ‹s|6rem›;",
-        "--text-heading: ‹s|3.75rem›;",
-        "",
-        "‹k|.button› {",
-        "  background: ‹k|var›(--color-brand);",
-        "}"
+       "bar": {
+        "n": "Variables",
+        "m": "logo/webflow",
+        "s": "Base",
+        "r": [
+         "ghost/New"
+        ]
+       },
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "brand",
+           "m": "sw/gold",
+           "s": "Color",
+           "r": [
+            "m/#3a341c",
+            "q/42 uses"
+           ]
+          },
+          {
+           "n": "accent",
+           "m": "sw/yellow",
+           "s": "Color",
+           "r": [
+            "m/#ffeb69",
+            "q/18 uses"
+           ],
+           "on": true
+          },
+          {
+           "n": "section-space",
+           "m": "icon/layout",
+           "s": "Size",
+           "r": [
+            "m/6rem",
+            "q/31 uses"
+           ]
+          },
+          {
+           "n": "heading",
+           "m": "icon/type",
+           "s": "Size",
+           "r": [
+            "m/3.75rem",
+            "q/12 uses"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "body": [
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Button",
+           [
+            "btn/Book a call"
+           ]
+          ],
+          [
+           "Uses",
+           [
+            "sw/gold",
+            "brand"
+           ]
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -705,43 +889,88 @@
      "Room for hundreds of pages"
     ],
     "example": {
-     "alt": "Customer stories in a Webflow collection: 48 items share one template",
-     "ground": "blue",
-     "parts": [
+     "ground": "black",
+     "alt": "A Webflow collection with a side menu. Customer stories are open: 48 items that share one template",
+     "wins": [
       {
-       "t": "list",
-       "title": "Customer stories",
-       "rows": [
+       "bar": {
+        "n": "Collections",
+        "m": "logo/webflow",
+        "r": [
+         "ghost/Export",
+         "btn/New story"
+        ]
+       },
+       "nav": [
         [
-         "img/scene-story-2.webp",
-         "Buy or lease laptops?",
-         "/stories/buy-or-lease",
-         "Live"
+         "book",
+         "Stories",
+         "48"
         ],
         [
-         "img/scene-story-3.webp",
-         "Hire in five countries",
-         "/stories/five-countries",
-         "Live"
+         "edit",
+         "Posts",
+         "96"
         ],
         [
-         "img/scene-story-4.webp",
-         "Returns without stress",
-         "/stories/returns",
-         "Live"
+         "user",
+         "Writers",
+         "6"
+        ],
+        [
+         "package",
+         "Products",
+         "12"
         ]
        ],
-       "mark": "webflow",
-       "meta": "48 items"
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Buy or lease?",
+           "m": "img/scene-story-2",
+           "s": "Links to 2 products",
+           "r": [
+            "pill/blue/Live"
+           ]
+          },
+          {
+           "n": "Hire abroad",
+           "m": "img/scene-story-3",
+           "s": "Links to 1 product",
+           "r": [
+            "pill/blue/Live"
+           ]
+          },
+          {
+           "n": "Easy returns",
+           "m": "img/scene-story-4",
+           "s": "Links to 3 products",
+           "r": [
+            "pill/yellow/Ready"
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
-       "t": "list",
-       "rows": [
-        [
-         "ui/layout",
-         "One template",
-         "A change here reaches all 48 pages"
-        ]
+       "at": "right",
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "One template",
+           "m": "icon/layout",
+           "s": "Changes all 48 pages",
+           "r": [
+            "ok"
+           ]
+          }
+         ]
+        }
        ]
       }
      ]
@@ -759,37 +988,78 @@
      "A recorded walkthrough"
     ],
     "example": {
-     "alt": "Roles in Webflow: a writer edits words, a marketer builds pages from ready parts, and a designer changes the system",
-     "ground": "ink",
-     "parts": [
+     "ground": "white",
+     "alt": "The people who work in a Webflow site and what each one can do. The role of a marketer is being chosen in a small menu",
+     "wins": [
       {
-       "t": "list",
-       "title": "Who can change what",
-       "rows": [
-        [
-         "W",
-         "Writer",
-         "Words and pictures",
-         "Edit",
-         "blue"
-        ],
-        [
-         "M",
-         "Marketer",
-         "New pages from ready parts",
-         "Build",
-         "yellow"
-        ],
-        [
-         "D",
-         "Designer",
-         "Layouts, styles and the CMS",
-         "Design",
-         "pink"
+       "bar": {
+        "n": "People",
+        "m": "logo/webflow",
+        "s": "4 of 6 seats",
+        "r": [
+         "btn/Invite"
         ]
-       ],
-       "mark": "webflow",
-       "meta": "Roles"
+       },
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Designer",
+           "m": "face/design",
+           "s": "Layouts, styles and the CMS",
+           "r": [
+            "ghost/Can design"
+           ]
+          },
+          {
+           "n": "Marketer",
+           "m": "face/growth",
+           "s": "New pages from ready parts",
+           "r": [
+            "ghost/Can build"
+           ],
+           "on": true
+          },
+          {
+           "n": "Writer",
+           "m": "face/plan",
+           "s": "Words and pictures",
+           "r": [
+            "ghost/Can edit"
+           ]
+          },
+          {
+           "n": "Founder",
+           "m": "face/build",
+           "s": "Comments and sign-off",
+           "r": [
+            "ghost/Can review"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Can build",
+           "m": "box",
+           "s": "Pages from ready parts"
+          },
+          {
+           "n": "Can edit",
+           "m": "nobox",
+           "s": "Words and pictures only"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -806,35 +1076,76 @@
      "Tested with real entries"
     ],
     "example": {
-     "alt": "A new lead from a website form reaches HubSpot, Slack and email at the same time",
-     "ground": "ink",
-     "parts": [
+     "ground": "black",
+     "alt": "A demo request from a website form goes to HubSpot, to a Slack channel and into an email, all within seconds",
+     "wins": [
       {
-       "t": "chat",
-       "messages": [
-        [
-         "slack",
-         "Website",
-         "New demo request from a team of 40. They want to start in March.",
-         "App"
+       "bar": {
+        "n": "Demo request",
+        "m": "icon/form",
+        "s": "Website form",
+        "r": [
+         "pill/blue/New"
         ]
+       },
+       "body": [
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Company size",
+           [
+            "b/40 people"
+           ]
+          ],
+          [
+           "Found you through",
+           [
+            "logo/claude",
+            "b/An AI answer"
+           ]
+          ],
+          [
+           "Wants to start",
+           [
+            "b/In March"
+           ]
+          ],
+          [
+           "Owner",
+           [
+            "face/growth",
+            "b/Sales"
+           ]
+          ]
+         ]
+        }
        ]
       },
       {
-       "t": "logos",
-       "items": [
-        [
-         "hubspot",
-         "HubSpot"
-        ],
-        [
-         "slack",
-         "Slack"
-        ],
-        [
-         "ui/mail",
-         "Email"
-        ]
+       "at": "wide",
+       "plain": true,
+       "body": [
+        {
+         "t": "tiles",
+         "items": [
+          [
+           "logo/hubspot",
+           "Contact created",
+           "1 s"
+          ],
+          [
+           "logo/slack",
+           "Sent to #leads",
+           "1 s"
+          ],
+          [
+           "icon/mail",
+           "Reply sent",
+           "4 s"
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -851,23 +1162,48 @@
      "Redirects for every old address"
     ],
     "example": {
-     "alt": "Structured data that a Webflow page fills from its CMS fields, so search engines and AI tools know what the page is about",
-     "ground": "pink",
-     "parts": [
+     "ground": "white",
+     "alt": "The search settings of a CMS template in Webflow. Title and description are filled from fields, and the result is shown as Google would show it",
+     "wins": [
       {
-       "t": "code",
-       "title": "Structured data",
-       "mark": "ui/code",
-       "lines": [
-        "{",
-        "  ‹k|\"@type\"›: ‹s|\"Article\"›,",
-        "  ‹k|\"headline\"›: {{ ‹s|Name› }},",
-        "  ‹k|\"description\"›: {{ ‹s|Summary› }},",
-        "  ‹k|\"datePublished\"›: {{ ‹s|Date› }},",
-        "  ‹k|\"author\"›: {{ ‹s|Author› }}",
-        "}"
-       ],
-       "meta": "From the CMS"
+       "bar": {
+        "n": "Search settings",
+        "m": "logo/webflow",
+        "s": "Story template",
+        "r": [
+         "btn/Save"
+        ]
+       },
+       "body": [
+        {
+         "t": "field",
+         "label": "Title",
+         "value": "‹u|Name›  ‹d|for›  ‹u|Industry›",
+         "hint": "46 of 60"
+        },
+        {
+         "t": "field",
+         "label": "Description",
+         "value": "‹u|Summary›",
+         "hint": "142 of 160"
+        },
+        {
+         "t": "field",
+         "label": "Type of page",
+         "value": "Article, with writer and date"
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "dark": true,
+       "body": [
+        {
+         "t": "text",
+         "n": "Hire abroad, for logistics teams",
+         "s": "yourcompany.com › stories"
+        }
+       ]
       }
      ]
     }
@@ -884,38 +1220,82 @@
      "Measured before and after"
     ],
     "example": {
-     "alt": "Example: the weight of a homepage before and after the cleanup, 4.8 MB and then 0.9 MB",
-     "parts": [
+     "ground": "black",
+     "alt": "Example: a homepage that went from 4.8 to 0.9 megabytes. Most of what left were scripts nobody used",
+     "wins": [
       {
-       "t": "bars",
-       "title": "Homepage weight",
-       "rows": [
-        [
-         "Before",
-         "4.8 MB",
-         "92%",
-         "gray"
-        ],
-        [
-         "After",
-         "0.9 MB",
-         "18%",
-         "yellow"
+       "bar": {
+        "n": "Page weight",
+        "m": "logo/webflow",
+        "s": "Example",
+        "r": [
+         "pill/blue/81% lighter"
         ]
-       ],
-       "meta": "Example"
-      },
-      {
-       "t": "list",
-       "rows": [
-        [
-         "check",
-         "Scripts nobody used are gone"
-        ],
-        [
-         "check",
-         "Photos sized for each screen"
-        ]
+       },
+       "dark": true,
+       "body": [
+        {
+         "t": "big",
+         "v": "0.9 MB",
+         "l": "after the cleanup, 4.8 MB before"
+        },
+        {
+         "t": "split",
+         "parts": [
+          [
+           "58",
+           "pink"
+          ],
+          [
+           "30",
+           "orange"
+          ],
+          [
+           "12",
+           "yellow"
+          ]
+         ],
+         "keys": [
+          [
+           "pink",
+           "Scripts",
+           "2.8 MB"
+          ],
+          [
+           "orange",
+           "Pictures",
+           "1.4 MB"
+          ],
+          [
+           "yellow",
+           "Fonts",
+           "0.6 MB"
+          ]
+         ]
+        },
+        {
+         "t": "bars",
+         "rows": [
+          [
+           "Scripts now",
+           "0.2 MB",
+           "7%",
+           "pink"
+          ],
+          [
+           "Pictures now",
+           "0.6 MB",
+           "20%",
+           "orange"
+          ],
+          [
+           "Fonts now",
+           "0.1 MB",
+           "4%",
+           "yellow"
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -954,7 +1334,7 @@
    ],
    [
     "Launch date",
-    "In the written scope, four to six weeks",
+    "In the written scope, three to four weeks",
     "Depends on what else is urgent",
     "Often a few months",
     "Depends on their other clients"
@@ -1051,7 +1431,7 @@
     "from": "From",
     "price": "$1,500",
     "per": "per project",
-    "time": "two weeks",
+    "time": "five to seven days",
     "text": "One page for a launch, designed, built and live.",
     "cta": "Plan a landing page",
     "items": [
@@ -1068,7 +1448,7 @@
     "from": "From",
     "price": "$4,500",
     "per": "per project",
-    "time": "four to six weeks",
+    "time": "three to four weeks",
     "text": "A full marketing site in Webflow, designed, built and handed over.",
     "cta": "Plan your Webflow site",
     "featured": true,
@@ -1148,7 +1528,7 @@
  "learn": [
   {
    "href": "glossary/headless-cms.html",
-   "label": "What is a headless CMS?"
+   "label": "Headless CMS"
   },
   {
    "href": "glossary/design-tokens.html",
@@ -1160,15 +1540,47 @@
   },
   {
    "href": "glossary/301-redirect.html",
-   "label": "301 redirects"
+   "label": "301 redirect"
+  },
+  {
+   "href": "glossary/core-web-vitals.html",
+   "label": "Core Web Vitals"
+  },
+  {
+   "href": "glossary/search-intent.html",
+   "label": "Search intent"
+  },
+  {
+   "href": "glossary/landing-page.html",
+   "label": "Landing page"
+  },
+  {
+   "href": "glossary/website-migration.html",
+   "label": "Website migration"
+  },
+  {
+   "href": "insights/best-web-design-agencies-for-startups-usa.html",
+   "label": "The best web design agencies for startups"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "How to migrate a website with Claude Code"
   },
   {
    "href": "migrations/webflow-to-astro.html",
    "label": "Webflow to Astro"
   },
   {
-   "href": "insights/best-web-design-agencies-for-startups-usa.html",
-   "label": "Web design agencies for startups"
+   "href": "migrations.html",
+   "label": "Website migrations"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "process.html",
+   "label": "Our process in six steps"
   }
  ],
  "faq": {
@@ -1188,7 +1600,7 @@
    {
     "id": "time",
     "q": "How long does a Webflow site take?",
-    "a": "<p>Four to six weeks for a full site and two weeks for a landing page. The usual delay is not the build, it is late content, so we collect texts and pictures from week one.</p>"
+    "a": "<p>Three to four weeks for a full site and five to seven days for a landing page. The usual delay is not the build, it is late content, so we collect texts and pictures from week one.</p>"
    },
    {
     "id": "fix",

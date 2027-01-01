@@ -5,7 +5,7 @@
   "name": "Astro development",
   "serviceType": "Astro website design and development",
   "title": "Astro development agency for startups | Synq",
-  "description": "Astro websites with almost no script, a CMS your team can edit and code you own. Full sites from $4,500 in four to six weeks, landing pages from $1,500.",
+  "description": "Astro websites with almost no script, a CMS your team can edit and code you own. Full sites from $4,500 in three to four weeks, landing pages from $1,500.",
   "ogTitle": "Astro development agency for startups | Synq",
   "ogDescription": "Very fast websites that search engines and AI tools can read. See the plan, when Astro fits, when it does not and what it costs.",
   "offers": [
@@ -30,7 +30,7 @@
    "Astro websites that load",
    "before you can blink."
   ],
-  "lede": "Very fast sites with a CMS for your team and code that you own. Live in four to six weeks, from $4,500."
+  "lede": "Very fast sites with a CMS for your team and code that you own. Live in three to four weeks, from $4,500."
  },
  "work": {
   "eyebrow": "Recent websites",
@@ -70,21 +70,41 @@
     "name": "Light from the start",
     "text": "Astro sends finished pages. Script is added only to the part that needs it, such as a calculator or a menu.",
     "picture": {
-     "alt": "0 KB of script is sent with an Astro page unless you add some",
-     "parts": [
+     "ground": "black",
+     "alt": "Example of the script on a page: 0 KB for Astro until a part needs it",
+     "wins": [
       {
-       "t": "stat",
-       "value": "0 KB",
-       "label": "of script on a page, until a part needs it"
-      },
-      {
-       "t": "code",
-       "title": "build",
-       "mark": "astro",
-       "lines": [
-        "$ astro build",
-        "‹d|…›",
-        "‹s|Complete!›"
+       "bar": {
+        "n": "Script on the page",
+        "m": "logo/astro",
+        "r": [
+         "pill/gray/Example"
+        ]
+       },
+       "dark": true,
+       "body": [
+        {
+         "t": "big",
+         "v": "0 KB",
+         "l": "until a part of the page needs it"
+        },
+        {
+         "t": "bars",
+         "rows": [
+          [
+           "Your page in Astro",
+           "0 KB",
+           "1%",
+           "yellow"
+          ],
+          [
+           "The same page as an app",
+           "310 KB",
+           "92%",
+           "pink"
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -94,30 +114,44 @@
     "name": "Edited by marketing",
     "text": "Your team writes in a CMS with clear fields. Nobody has to open the code to publish a story or fix a word.",
     "picture": {
-     "alt": "A story in a CMS with its picture and a summary, ready to publish",
-     "ground": "ink",
-     "parts": [
+     "ground": "white",
+     "alt": "A story in a CMS with its picture and writer, ready to publish",
+     "wins": [
       {
-       "t": "list",
-       "title": "Customer story",
-       "rows": [
-        [
-         "img/scene-story-3.webp",
-         "Hire in five countries",
-         "How one team ships laptops in a week",
-         "Draft"
-        ],
-        [
-         "check",
-         "Title, picture and summary filled in"
-        ],
-        [
-         "check",
-         "Ready to publish"
+       "bar": {
+        "n": "Customer story",
+        "m": "logo/sanity",
+        "r": [
+         "btn/Publish"
         ]
-       ],
-       "mark": "sanity",
-       "meta": "Saved"
+       },
+       "body": [
+        {
+         "t": "field",
+         "label": "Title",
+         "value": "Hire abroad, without the paperwork",
+         "focus": true
+        },
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Writer",
+           [
+            "face/growth",
+            "Marketing"
+           ]
+          ],
+          [
+           "Picture",
+           [
+            "img/scene-story-3",
+            "ok"
+           ]
+          ]
+         ]
+        }
+       ]
       }
      ]
     }
@@ -126,19 +160,45 @@
     "name": "Every address can stay",
     "text": "Your pages keep the addresses they have today. Where one has to change, the old address leads to the new one.",
     "picture": {
-     "alt": "A redirect file: the old address /about-us leads to /about, and /blog/news leads to /news. Everything else stays",
-     "ground": "blue",
-     "parts": [
+     "ground": "black",
+     "alt": "A list of redirects: two old addresses lead to their new pages, and the other 46 stay as they are",
+     "wins": [
       {
-       "t": "code",
-       "title": "_redirects",
-       "mark": "ui/file",
-       "lines": [
-        "‹d|# Old address   New address›",
-        "/about-us       ‹s|/about›      ‹k|301›",
-        "/blog/news      ‹s|/news›       ‹k|301›",
-        "",
-        "‹d|# All other addresses stay›"
+       "bar": {
+        "n": "Addresses",
+        "m": "icon/link",
+        "r": [
+         "pill/blue/48 checked"
+        ]
+       },
+       "body": [
+        {
+         "t": "table",
+         "cols": [
+          "Old",
+          "New",
+          ""
+         ],
+         "rows": [
+          [
+           "m//about-us",
+           "m//about",
+           "ok"
+          ],
+          [
+           "m//blog/news",
+           "m//news",
+           "ok"
+          ]
+         ]
+        },
+        {
+         "t": "foot",
+         "l": [
+          "q/46 addresses stay the same"
+         ],
+         "r": []
+        }
        ]
       }
      ]
@@ -155,18 +215,14 @@
    "href": "intro.html",
    "label": "Still unsure? Ask us"
   },
-  "own": "astro",
-  "items": [
+  "label": "Astro, Framer and Webflow, compared",
+  "own": "This page",
+  "corner": "Pick it when",
+  "heads": [
    {
     "id": "astro",
     "name": "Astro",
-    "when": "Speed and search matter more than a canvas.",
-    "points": [
-     "The lightest pages of the three",
-     "Words in a CMS, code in your account",
-     "Runs on almost any host"
-    ],
-    "not": "marketing wants to draw its own layouts.",
+    "text": "Speed and search come first.",
     "link": {
      "href": "#pricing",
      "label": "See prices"
@@ -175,13 +231,7 @@
    {
     "id": "framer",
     "name": "Framer",
-    "when": "Design leads, and you want to launch soon.",
-    "points": [
-     "Marketing edits right on the page",
-     "The best of the three for motion",
-     "Hosting is part of the plan"
-    ],
-    "not": "you plan to publish hundreds of pages.",
+    "text": "Design leads and time is short.",
     "link": {
      "href": "services/framer-development.html",
      "label": "Framer development"
@@ -190,17 +240,149 @@
    {
     "id": "webflow",
     "name": "Webflow",
-    "when": "You have a lot of content that belongs together.",
-    "points": [
-     "Collections that link to each other",
-     "Writers can’t break the design",
-     "Hosting is part of the plan"
-    ],
-    "not": "people need to log in to a product.",
+    "text": "You have a lot of linked content.",
     "link": {
      "href": "services/webflow-development.html",
      "label": "Webflow development"
     }
+   }
+  ],
+  "rows": [
+   {
+    "name": "Who edits pages",
+    "cells": [
+     [
+      "Writers in a CMS",
+      "Developers change the layouts"
+     ],
+     [
+      "Marketing",
+      "Right on the page, no code"
+     ],
+     [
+      "Marketing and writers",
+      "Writers can’t break the design"
+     ]
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     [
+      "Three to four weeks",
+      "A landing page in five to seven days"
+     ],
+     [
+      "About three weeks",
+      "A landing page in five to seven days"
+     ],
+     [
+      "Three to four weeks",
+      "The content setup takes some of it"
+     ]
+    ]
+   },
+   {
+    "name": "Content",
+    "cells": [
+     [
+      "Any CMS you like",
+      "In the shape your content needs"
+     ],
+     [
+      "Simple collections",
+      "Up to 2,500 items on the Pro plan"
+     ],
+     [
+      "Linked collections",
+      "Stories, people and products that connect"
+     ]
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     [
+      "Anything",
+      "Written by a developer, loaded where needed"
+     ],
+     [
+      "Its strongest side",
+      "Springs, scroll and hover without code"
+     ],
+     [
+      "Strong",
+      "Takes longer to set up than Framer"
+     ]
+    ]
+   },
+   {
+    "name": "Speed",
+    "cells": [
+     [
+      "The fastest here",
+      "Almost no script on a page"
+     ],
+     [
+      "Fast",
+      "When pictures and effects stay light"
+     ],
+     [
+      "Fast",
+      "After old scripts and styles are removed"
+     ]
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     [
+      "Your own account",
+      "Runs on almost any host"
+     ],
+     [
+      "Included",
+      "Part of the Framer plan"
+     ],
+     [
+      "Included",
+      "Part of the Webflow plan"
+     ]
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     [
+      "A few live parts",
+      "Not a whole product"
+     ],
+     [
+      "Not made for it",
+      "Use a product behind the website"
+     ],
+     [
+      "Basic",
+      "Through other tools"
+     ]
+    ]
+   },
+   {
+    "name": "Skip it if",
+    "cells": [
+     [
+      "Marketing draws its own layouts",
+      "A visual builder suits you better"
+     ],
+     [
+      "You publish hundreds of pages",
+      "Content gets hard to manage"
+     ],
+     [
+      "Speed of editing matters most",
+      "Framer is quicker for small teams"
+     ]
+    ]
    }
   ]
  },
@@ -208,7 +390,7 @@
   "eyebrow": "Our process",
   "title": "How an Astro",
   "titleGrey": "project works.",
-  "lede": "A full Astro site in four to six weeks, or a landing page in two. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "lede": "A full Astro site in three to four weeks, or a landing page in five to seven days. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
   "hint": "Choose any step to see what happens there.",
   "keep": "What you keep",
   "note": "A typical plan. The dates for your project are in your written scope.",
@@ -216,10 +398,10 @@
    {
     "id": "site",
     "name": "Astro site",
-    "time": "4 to 6 weeks",
+    "time": "3 to 4 weeks",
     "summary": "Strategy, design and build",
     "unit": "Week",
-    "count": 6,
+    "count": 4,
     "lanes": [
      {
       "name": "You",
@@ -230,8 +412,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 0.9,
+        "start": 0.05,
+        "end": 0.6,
         "row": 1,
         "text": "One call to agree on the goals, the buyers and who signs off.",
         "keep": [
@@ -244,8 +426,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.3,
-        "end": 1.8,
+        "start": 0.2,
+        "end": 1.2,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -303,8 +485,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 5.15,
-        "end": 5.96,
+        "start": 3.43,
+        "end": 3.97,
         "row": 1,
         "text": "The new site goes live on your domain, and everything is yours.",
         "keep": [
@@ -445,10 +627,10 @@
    {
     "id": "landing",
     "name": "Landing page",
-    "time": "2 weeks",
+    "time": "5 to 7 days",
     "summary": "One page, designed and built",
     "unit": "Day",
-    "count": 10,
+    "count": 7,
     "lanes": [
      {
       "name": "You",
@@ -459,8 +641,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 1.3,
+        "start": 0.06,
+        "end": 0.91,
         "row": 1,
         "text": "One call to agree on the offer, the audience and the goal of the page.",
         "keep": [
@@ -472,8 +654,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.5,
-        "end": 3,
+        "start": 0.35,
+        "end": 2.1,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -483,8 +665,8 @@
        {
         "name": "Pick a direction",
         "icon": "checks",
-        "start": 3.4,
-        "end": 5.4,
+        "start": 2.38,
+        "end": 3.78,
         "row": 1,
         "text": "You choose the design we take all the way.",
         "keep": [
@@ -495,8 +677,8 @@
        {
         "name": "Last notes",
         "icon": "pencil",
-        "start": 6.6,
-        "end": 8.3,
+        "start": 4.62,
+        "end": 5.81,
         "row": 2,
         "text": "Your final comments, collected in one list.",
         "keep": [
@@ -506,8 +688,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 9,
-        "end": 9.94,
+        "start": 6.3,
+        "end": 6.96,
         "row": 1,
         "text": "The page goes live, ready for the campaign.",
         "keep": [
@@ -528,8 +710,8 @@
        {
         "name": "Message",
         "icon": "megaphone",
-        "start": 0.4,
-        "end": 2,
+        "start": 0.28,
+        "end": 1.4,
         "row": 1,
         "text": "We find the one promise the page has to make, and the proof behind it.",
         "keep": [
@@ -540,8 +722,8 @@
        {
         "name": "Structure and copy",
         "icon": "article",
-        "start": 1.6,
-        "end": 4,
+        "start": 1.12,
+        "end": 2.8,
         "row": 2,
         "text": "We write the page and set its order in gray, before any design.",
         "keep": [
@@ -564,8 +746,8 @@
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2.6,
-        "end": 5.8,
+        "start": 1.82,
+        "end": 4.06,
         "row": 1,
         "text": "The full page, designed for desktop, tablet and phone.",
         "keep": [
@@ -580,8 +762,8 @@
        {
         "name": "Product visuals",
         "icon": "image",
-        "start": 4.2,
-        "end": 6.4,
+        "start": 2.94,
+        "end": 4.48,
         "row": 2,
         "text": "One or two pictures that show the product at a glance.",
         "keep": [
@@ -600,8 +782,8 @@
        {
         "name": "Astro build",
         "icon": "code",
-        "start": 5,
-        "end": 8.2,
+        "start": 3.5,
+        "end": 5.74,
         "row": 1,
         "text": "The page is built in Astro from components you can use again for the next campaign.",
         "keep": [
@@ -612,8 +794,8 @@
        {
         "name": "Final checks",
         "icon": "test",
-        "start": 7.8,
-        "end": 9.6,
+        "start": 5.46,
+        "end": 6.72,
         "row": 2,
         "text": "We test speed, forms and tracking, on every screen size.",
         "keep": [
@@ -657,7 +839,7 @@
    },
    {
     "id": "design",
-    "when": "Week 2 to 4",
+    "when": "Week 1 to 2",
     "name": "Design",
     "icon": "palette",
     "text": "You choose a direction for the homepage, then we design every page for desktop, tablet and phone. Colors, type and space become tokens the code uses too.",
@@ -679,7 +861,7 @@
    },
    {
     "id": "build",
-    "when": "Week 3 to 5",
+    "when": "Week 2 to 3",
     "name": "Build",
     "icon": "code",
     "text": "We build components and pages in your own repository and connect the CMS. You follow along on a private address and comment on what you see.",
@@ -701,7 +883,7 @@
    },
    {
     "id": "launch",
-    "when": "Week 6",
+    "when": "Week 4",
     "name": "Launch",
     "icon": "rocket-launch",
     "text": "We test speed, accessibility and every redirect, then go live on your domain and hosting. Your team publishes its first story with us on the call.",
@@ -743,28 +925,46 @@
      "Measured on a phone"
     ],
     "example": {
-     "alt": "A file of limits for a website: 26 KB of styles, 10 KB of script, 60 KB of fonts. A page that is heavier does not go live",
-     "parts": [
+     "ground": "black",
+     "alt": "The limits of a website, checked with every change: 21 of 26 KB of styles, 6 of 10 KB of script, 54 of 60 KB of fonts. All pages are inside them",
+     "wins": [
       {
-       "t": "code",
-       "title": "budget.json",
-       "mark": "astro",
-       "lines": [
-        "{",
-        "  ‹k|\"styles\"›: ‹s|\"26 KB\"›,",
-        "  ‹k|\"script\"›: ‹s|\"10 KB\"›,",
-        "  ‹k|\"fonts\"›:  ‹s|\"60 KB\"›",
-        "}"
-       ]
-      },
-      {
-       "t": "list",
-       "rows": [
-        [
-         "check",
-         "Every page is inside its limits",
-         "Checked with every change"
+       "bar": {
+        "n": "Page limits",
+        "m": "logo/astro",
+        "s": "Homepage",
+        "r": [
+         "pill/blue/Passed"
         ]
+       },
+       "dark": true,
+       "body": [
+        {
+         "t": "ticks",
+         "label": "Styles",
+         "value": "21 of 26 KB",
+         "at": 81
+        },
+        {
+         "t": "ticks",
+         "label": "Script",
+         "value": "6 of 10 KB",
+         "at": 60
+        },
+        {
+         "t": "ticks",
+         "label": "Fonts",
+         "value": "54 of 60 KB",
+         "at": 90
+        },
+        {
+         "t": "foot",
+         "l": [
+          "icon/branch",
+          "q/A heavier page is not published"
+         ],
+         "r": []
+        }
        ]
       }
      ]
@@ -781,44 +981,69 @@
      "Loads only when it is seen"
     ],
     "example": {
-     "alt": "An Astro page in code. Plans and questions are finished HTML, and only the calculator is loaded as a live part",
-     "ground": "blue",
-     "parts": [
+     "ground": "white",
+     "alt": "A pricing page seen from above. Headline, plans and questions are finished HTML, and only the calculator is a live part",
+     "wins": [
       {
-       "t": "code",
-       "title": "pricing.astro",
-       "mark": "astro",
-       "lines": [
-        "<‹k|Layout› title=‹s|\"Pricing\"›>",
-        "  <‹k|Plans› />",
-        "  <‹k|Questions› />",
-        "",
-        [
-         "+",
-         "  ‹d|<!-- the only live part -->›"
-        ],
-        [
-         "+",
-         "  <‹k|Calculator› client:visible />"
-        ],
-        "</‹k|Layout›>"
+       "bar": {
+        "n": "pricing.astro",
+        "m": "logo/astro",
+        "r": [
+         "ghost/Preview"
+        ]
+       },
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Headline",
+           "m": "icon/title",
+           "s": "Finished HTML",
+           "r": [
+            "0 KB"
+           ]
+          },
+          {
+           "n": "Plans",
+           "m": "icon/card",
+           "s": "Finished HTML",
+           "r": [
+            "0 KB"
+           ]
+          },
+          {
+           "n": "Calculator",
+           "m": "icon/sliders",
+           "s": "Loads when somebody scrolls to it",
+           "r": [
+            "logo/react",
+            "pill/yellow/Live part"
+           ],
+           "on": true
+          },
+          {
+           "n": "Questions",
+           "m": "icon/chat",
+           "s": "Finished HTML",
+           "r": [
+            "0 KB"
+           ]
+          }
+         ]
+        }
        ]
       },
       {
-       "t": "logos",
-       "items": [
-        [
-         "react",
-         "React"
-        ],
-        [
-         "vue",
-         "Vue"
-        ],
-        [
-         "svelte",
-         "Svelte"
-        ]
+       "at": "right",
+       "dark": true,
+       "body": [
+        {
+         "t": "code",
+         "lines": [
+          "<‹k|Calculator› client:visible/>"
+         ]
+        }
        ]
       }
      ]
@@ -836,33 +1061,51 @@
      "Structured data in every template"
     ],
     "example": {
-     "alt": "A question to an AI assistant, answered with a sentence from the page and a link to it",
-     "ground": "pink",
-     "parts": [
+     "ground": "black",
+     "alt": "A question to an AI assistant. The answer quotes a pricing page and links to it as its source",
+     "wins": [
       {
-       "t": "chat",
-       "messages": [
-        [
-         "ui/user",
-         "You",
-         "Does the plan include support?"
-        ],
-        [
-         "ui/sparkle",
-         "Assistant",
-         "Yes. Every plan includes support by email and chat, with an answer within one working day.",
-         "AI answer"
-        ]
+       "body": [
+        {
+         "t": "msg",
+         "m": "face/plan",
+         "n": "You",
+         "s": "now",
+         "text": "Does the Team plan include support?"
+        },
+        {
+         "t": "msg",
+         "m": "icon/sparkle",
+         "n": "Assistant",
+         "s": "now",
+         "text": "Yes. Every plan includes support by email and chat, with an answer within one working day."
+        },
+        {
+         "t": "foot",
+         "l": [
+          "icon/globe",
+          "yourcompany.com/pricing"
+         ],
+         "r": [
+          "pill/gray/Source"
+         ]
+        }
        ]
       },
       {
-       "t": "list",
-       "rows": [
-        [
-         "ui/globe",
-         "yourcompany.com/pricing",
-         "Source, read without running any script"
-        ]
+       "at": "right",
+       "dark": true,
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "The whole text is in the HTML",
+           "m": "ok",
+           "s": "Read without running a script"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -879,25 +1122,68 @@
      "Clear messages when something is missing"
     ],
     "example": {
-     "alt": "A build that stops because a customer story has no title. The message names the file and the missing field",
-     "ground": "ink",
-     "parts": [
+     "ground": "white",
+     "alt": "A customer story in a CMS. The title is missing, the field says so, and the website keeps its last good version",
+     "wins": [
       {
-       "t": "code",
-       "title": "Terminal",
-       "mark": "ui/terminal",
-       "lines": [
-        "$ astro build",
-        "",
-        [
-         "!",
-         "[InvalidContentEntryDataError]"
-        ],
-        "customers → ‹s|acme.md› is not valid",
-        "",
-        "‹k|title›: Required",
-        "",
-        "‹d|Nothing was published.›"
+       "bar": {
+        "n": "Customer story",
+        "m": "logo/sanity",
+        "s": "Draft",
+        "r": [
+         "ghost/Preview",
+         "btn/Publish"
+        ]
+       },
+       "body": [
+        {
+         "t": "field",
+         "label": "Title",
+         "value": "",
+         "focus": false,
+         "error": "A story needs a title"
+        },
+        {
+         "t": "field",
+         "label": "Summary",
+         "value": "How one team ships laptops to new people in a week.",
+         "hint": "51 of 160"
+        },
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Writer",
+           [
+            "face/growth",
+            "Marketing"
+           ]
+          ],
+          [
+           "Picture",
+           [
+            "img/scene-story-3",
+            "ok"
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "dark": true,
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Nothing was published",
+           "m": "logo/astro",
+           "s": "Visitors still see the last version"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -915,26 +1201,50 @@
      "Back to the old version in a minute"
     ],
     "example": {
-     "alt": "A message on GitHub: the preview of a change is ready to open, and a colleague approves it",
-     "ground": "ink",
-     "parts": [
+     "ground": "black",
+     "alt": "A change on GitHub with its own preview address. The checks have passed and a colleague from marketing approves it",
+     "wins": [
       {
-       "t": "chat",
-       "messages": [
-        [
-         "cloudflare",
-         "Cloudflare Pages",
-         "Your preview is ready. Only people with the link can open it.",
-         "Bot"
-        ],
-        [
-         "M",
-         "Marketing",
-         "Looks right on my phone too. Approved."
+       "bar": {
+        "n": "New pricing page",
+        "m": "logo/github",
+        "s": "#218",
+        "r": [
+         "pill/yellow/Open"
         ]
-       ],
-       "title": "New pricing page",
-       "mark": "github"
+       },
+       "body": [
+        {
+         "t": "msg",
+         "m": "logo/cloudflare",
+         "n": "Preview is ready",
+         "s": "2 min ago",
+         "text": "Only people with the link can open it.",
+         "r": [
+          "ghost/Open preview"
+         ]
+        },
+        {
+         "t": "msg",
+         "m": "face/growth",
+         "n": "Marketing",
+         "s": "just now",
+         "text": "Looks right on my phone too. Please publish it today.",
+         "r": [
+          "pill/blue/Approved"
+         ]
+        },
+        {
+         "t": "foot",
+         "l": [
+          "ok",
+          "q/4 checks passed"
+         ],
+         "r": [
+          "btn/Publish"
+         ]
+        }
+       ]
       }
      ]
     }
@@ -951,35 +1261,82 @@
      "A guide for the next developer"
     ],
     "example": {
-     "alt": "A website as a folder of files in your own repository, ready for Cloudflare, Vercel or Netlify",
-     "parts": [
+     "ground": "white",
+     "alt": "A website as a folder in your own GitHub account, with the last change beside every folder. It is hosted on Cloudflare and could move to Vercel or Netlify",
+     "wins": [
       {
-       "t": "code",
-       "title": "your-company/website",
-       "mark": "github",
-       "lines": [
-        "‹d|src/›",
-        "  pages/       ‹d|one file per page›",
-        "  content/     ‹d|words, as plain text›",
-        "  components/",
-        "README.md      ‹d|how it all works›"
+       "bar": {
+        "n": "your-company/website",
+        "m": "logo/github",
+        "s": "Private",
+        "r": [
+         "ghost/main"
+        ]
+       },
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "pages",
+           "m": "icon/folder",
+           "s": "One file for every page",
+           "r": [
+            "q/2 days ago"
+           ]
+          },
+          {
+           "n": "content",
+           "m": "icon/folder",
+           "s": "Your words, as plain text",
+           "r": [
+            "q/today"
+           ]
+          },
+          {
+           "n": "components",
+           "m": "icon/folder",
+           "s": "Parts that pages share",
+           "r": [
+            "q/last week"
+           ]
+          },
+          {
+           "n": "README",
+           "m": "icon/book",
+           "s": "How it all works",
+           "r": [
+            "q/last week"
+           ]
+          }
+         ]
+        }
        ]
       },
       {
-       "t": "logos",
-       "items": [
-        [
-         "cloudflare",
-         "Cloudflare"
-        ],
-        [
-         "vercel",
-         "Vercel"
-        ],
-        [
-         "netlify",
-         "Netlify"
-        ]
+       "at": "wide",
+       "plain": true,
+       "body": [
+        {
+         "t": "tiles",
+         "items": [
+          [
+           "logo/cloudflare",
+           "Cloudflare",
+           "In use"
+          ],
+          [
+           "logo/vercel",
+           "Vercel",
+           "Possible"
+          ],
+          [
+           "logo/netlify",
+           "Netlify",
+           "Possible"
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -1018,7 +1375,7 @@
    ],
    [
     "Launch date",
-    "In the written scope, four to six weeks",
+    "In the written scope, three to four weeks",
     "Depends on what else is urgent",
     "Often a few months",
     "Depends on their other clients"
@@ -1250,7 +1607,7 @@
     "from": "From",
     "price": "$1,500",
     "per": "per project",
-    "time": "two weeks",
+    "time": "five to seven days",
     "text": "One page for a launch, designed, built and live.",
     "cta": "Plan a landing page",
     "items": [
@@ -1267,7 +1624,7 @@
     "from": "From",
     "price": "$4,500",
     "per": "per project",
-    "time": "four to six weeks",
+    "time": "three to four weeks",
     "text": "A full marketing site in Astro, designed, built and handed over.",
     "cta": "Plan your Astro site",
     "featured": true,
@@ -1347,11 +1704,11 @@
  "learn": [
   {
    "href": "glossary/astro.html",
-   "label": "What is Astro?"
+   "label": "Astro"
   },
   {
    "href": "glossary/static-site-generator.html",
-   "label": "Static site generators"
+   "label": "Static site generator"
   },
   {
    "href": "glossary/headless-cms.html",
@@ -1366,8 +1723,40 @@
    "label": "Server-side rendering"
   },
   {
+   "href": "glossary/schema-markup.html",
+   "label": "Schema markup"
+  },
+  {
+   "href": "glossary/llms-txt.html",
+   "label": "llms.txt"
+  },
+  {
+   "href": "glossary/design-tokens.html",
+   "label": "Design tokens"
+  },
+  {
    "href": "insights/migrate-website-with-claude-code.html",
-   "label": "Migrate a website with Claude Code"
+   "label": "How to migrate a website with Claude Code"
+  },
+  {
+   "href": "insights/best-web-design-agencies-for-startups-usa.html",
+   "label": "The best web design agencies for startups"
+  },
+  {
+   "href": "migrations/webflow-to-astro.html",
+   "label": "Webflow to Astro"
+  },
+  {
+   "href": "migrations.html",
+   "label": "Website migrations"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "process.html",
+   "label": "Our process in six steps"
   }
  ],
  "faq": {
@@ -1387,7 +1776,7 @@
    {
     "id": "time",
     "q": "How long does it take?",
-    "a": "<p>Four to six weeks for a full site and two weeks for a landing page. If your designs are finished, the build alone is faster.</p>"
+    "a": "<p>Three to four weeks for a full site and five to seven days for a landing page. If your designs are finished, the build alone is faster.</p>"
    },
    {
     "id": "edit",

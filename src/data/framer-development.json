@@ -5,7 +5,7 @@
   "name": "Framer development",
   "serviceType": "Framer website design and development",
   "title": "Framer agency for AI and tech startups | Synq",
-  "description": "Framer websites designed and built by one team, with a CMS your marketing team runs. Full sites from $4,500 in four to six weeks, landing pages from $1,500.",
+  "description": "Framer websites designed and built by one team, with a CMS your marketing team runs. Full sites from $4,500 in three to four weeks, landing pages from $1,500.",
   "ogTitle": "Framer agency for AI and tech startups | Synq",
   "ogDescription": "Design, build, CMS and motion in Framer. See the plan week by week, what Framer costs to run and when to choose something else.",
   "offers": [
@@ -30,7 +30,7 @@
    "Framer websites your team",
    "can launch and edit."
   ],
-  "lede": "We design and build Framer sites with a CMS, motion and search set up. Live in four to six weeks, from $4,500."
+  "lede": "We design and build Framer sites with a CMS, motion and search set up. Live in three to four weeks, from $4,500."
  },
  "work": {
   "eyebrow": "Recent websites",
@@ -65,18 +65,14 @@
    "href": "intro.html",
    "label": "Still unsure? Ask us"
   },
-  "own": "framer",
-  "items": [
+  "label": "Framer, Webflow and Astro, compared",
+  "own": "This page",
+  "corner": "Pick it when",
+  "heads": [
    {
     "id": "framer",
     "name": "Framer",
-    "when": "Design leads, and you want to launch soon.",
-    "points": [
-     "Marketing edits right on the page",
-     "The best of the three for motion",
-     "Hosting is part of the plan"
-    ],
-    "not": "you plan to publish hundreds of pages.",
+    "text": "Design leads and time is short.",
     "link": {
      "href": "#pricing",
      "label": "See prices"
@@ -85,13 +81,7 @@
    {
     "id": "webflow",
     "name": "Webflow",
-    "when": "You have a lot of content that belongs together.",
-    "points": [
-     "Collections that link to each other",
-     "Writers can’t break the design",
-     "Hosting is part of the plan"
-    ],
-    "not": "people need to log in to a product.",
+    "text": "You have a lot of linked content.",
     "link": {
      "href": "services/webflow-development.html",
      "label": "Webflow development"
@@ -100,17 +90,149 @@
    {
     "id": "astro",
     "name": "Astro",
-    "when": "Speed and search matter more than a canvas.",
-    "points": [
-     "The lightest pages of the three",
-     "Words in a CMS, code in your account",
-     "Runs on almost any host"
-    ],
-    "not": "marketing wants to draw its own layouts.",
+    "text": "Speed and search come first.",
     "link": {
      "href": "services/astro-development.html",
      "label": "Astro development"
     }
+   }
+  ],
+  "rows": [
+   {
+    "name": "Who edits pages",
+    "cells": [
+     [
+      "Marketing",
+      "Right on the page, no code"
+     ],
+     [
+      "Marketing and writers",
+      "Writers can’t break the design"
+     ],
+     [
+      "Writers in a CMS",
+      "Developers change the layouts"
+     ]
+    ]
+   },
+   {
+    "name": "Time to launch",
+    "cells": [
+     [
+      "About three weeks",
+      "A landing page in five to seven days"
+     ],
+     [
+      "Three to four weeks",
+      "The content setup takes some of it"
+     ],
+     [
+      "Three to four weeks",
+      "A landing page in five to seven days"
+     ]
+    ]
+   },
+   {
+    "name": "Content",
+    "cells": [
+     [
+      "Simple collections",
+      "Up to 2,500 items on the Pro plan"
+     ],
+     [
+      "Linked collections",
+      "Stories, people and products that connect"
+     ],
+     [
+      "Any CMS you like",
+      "In the shape your content needs"
+     ]
+    ]
+   },
+   {
+    "name": "Motion",
+    "cells": [
+     [
+      "Its strongest side",
+      "Springs, scroll and hover without code"
+     ],
+     [
+      "Strong",
+      "Takes longer to set up than Framer"
+     ],
+     [
+      "Anything",
+      "Written by a developer, loaded where needed"
+     ]
+    ]
+   },
+   {
+    "name": "Speed",
+    "cells": [
+     [
+      "Fast",
+      "When pictures and effects stay light"
+     ],
+     [
+      "Fast",
+      "After old scripts and styles are removed"
+     ],
+     [
+      "The fastest here",
+      "Almost no script on a page"
+     ]
+    ]
+   },
+   {
+    "name": "Hosting",
+    "cells": [
+     [
+      "Included",
+      "Part of the Framer plan"
+     ],
+     [
+      "Included",
+      "Part of the Webflow plan"
+     ],
+     [
+      "Your own account",
+      "Runs on almost any host"
+     ]
+    ]
+   },
+   {
+    "name": "Logins and data",
+    "cells": [
+     [
+      "Not made for it",
+      "Use a product behind the website"
+     ],
+     [
+      "Basic",
+      "Through other tools"
+     ],
+     [
+      "A few live parts",
+      "Not a whole product"
+     ]
+    ]
+   },
+   {
+    "name": "Skip it if",
+    "cells": [
+     [
+      "You publish hundreds of pages",
+      "Content gets hard to manage"
+     ],
+     [
+      "Speed of editing matters most",
+      "Framer is quicker for small teams"
+     ],
+     [
+      "Marketing draws its own layouts",
+      "A visual builder suits you better"
+     ]
+    ]
    }
   ]
  },
@@ -118,7 +240,7 @@
   "eyebrow": "Our process",
   "title": "How a Framer",
   "titleGrey": "project works.",
-  "lede": "A full Framer site in four to six weeks, or a landing page in two. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
+  "lede": "A full Framer site in three to four weeks, or a landing page in five to seven days. Colored rows are our work, the gray one is yours. Choose a step to see what you keep.",
   "hint": "Choose any step to see what happens there.",
   "keep": "What you keep",
   "note": "A typical plan. The dates for your project are in your written scope.",
@@ -126,10 +248,10 @@
    {
     "id": "site",
     "name": "Framer site",
-    "time": "4 to 6 weeks",
+    "time": "3 to 4 weeks",
     "summary": "Strategy, design and build",
     "unit": "Week",
-    "count": 6,
+    "count": 4,
     "lanes": [
      {
       "name": "You",
@@ -140,8 +262,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 0.9,
+        "start": 0.05,
+        "end": 0.6,
         "row": 1,
         "text": "One call to agree on the goals, the buyers and who signs off.",
         "keep": [
@@ -154,8 +276,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.3,
-        "end": 1.8,
+        "start": 0.2,
+        "end": 1.2,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -213,8 +335,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 5.15,
-        "end": 5.96,
+        "start": 3.43,
+        "end": 3.97,
         "row": 1,
         "text": "The new site goes live on your domain, and everything is yours.",
         "keep": [
@@ -236,8 +358,8 @@
        {
         "name": "Research",
         "icon": "magnifier",
-        "start": 0.08,
-        "end": 0.98,
+        "start": 0.05,
+        "end": 0.65,
         "row": 1,
         "text": "We study your product, your buyers, your competitors and what the current site does well.",
         "keep": [
@@ -248,8 +370,8 @@
        {
         "name": "Page plan",
         "icon": "sitemap",
-        "start": 0.6,
-        "end": 1.7,
+        "start": 0.4,
+        "end": 1.13,
         "row": 2,
         "text": "We list the pages the site needs and the job of each one.",
         "keep": [
@@ -260,8 +382,8 @@
        {
         "name": "Wireframes and copy",
         "icon": "article",
-        "start": 1.3,
-        "end": 3,
+        "start": 0.87,
+        "end": 2.0,
         "row": 1,
         "text": "We settle the order and the words in gray, before any color.",
         "keep": [
@@ -284,8 +406,8 @@
        {
         "name": "Directions",
         "icon": "swatches",
-        "start": 0.7,
-        "end": 1.95,
+        "start": 0.47,
+        "end": 1.3,
         "row": 1,
         "text": "You see the homepage in clear, different directions, drawn with your real message.",
         "keep": [
@@ -295,8 +417,8 @@
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2,
-        "end": 4,
+        "start": 1.33,
+        "end": 2.67,
         "row": 1,
         "text": "Every page is designed in full, for desktop, tablet and phone.",
         "keep": [
@@ -312,8 +434,8 @@
        {
         "name": "Product visuals",
         "icon": "image",
-        "start": 2.7,
-        "end": 4.4,
+        "start": 1.8,
+        "end": 2.93,
         "row": 2,
         "text": "We turn complicated features into pictures and small animations people get at a glance.",
         "keep": [
@@ -333,8 +455,8 @@
        {
         "name": "Framer build",
         "icon": "code",
-        "start": 2.3,
-        "end": 4.7,
+        "start": 1.53,
+        "end": 3.13,
         "row": 1,
         "text": "Every page is built in Framer from reusable sections, with its own layout for desktop, tablet and phone.",
         "keep": [
@@ -346,8 +468,8 @@
        {
         "name": "CMS and search",
         "icon": "database",
-        "start": 3.6,
-        "end": 5,
+        "start": 2.4,
+        "end": 3.33,
         "row": 2,
         "text": "Posts, stories and jobs move into collections, and every page gets its title, description and redirects.",
         "keep": [
@@ -358,8 +480,8 @@
        {
         "name": "Final checks",
         "icon": "test",
-        "start": 4.75,
-        "end": 5.95,
+        "start": 3.17,
+        "end": 3.97,
         "row": 1,
         "text": "We test speed, accessibility, forms and tracking on every screen size.",
         "keep": [
@@ -373,10 +495,10 @@
    {
     "id": "landing",
     "name": "Landing page",
-    "time": "2 weeks",
+    "time": "5 to 7 days",
     "summary": "One page, designed and built",
     "unit": "Day",
-    "count": 10,
+    "count": 7,
     "lanes": [
      {
       "name": "You",
@@ -387,8 +509,8 @@
        {
         "name": "Kickoff",
         "icon": "chat",
-        "start": 0.08,
-        "end": 1.3,
+        "start": 0.06,
+        "end": 0.91,
         "row": 1,
         "text": "One call to agree on the offer, the audience and the goal of the page.",
         "keep": [
@@ -400,8 +522,8 @@
        {
         "name": "Content and access",
         "icon": "folder",
-        "start": 0.5,
-        "end": 3,
+        "start": 0.35,
+        "end": 2.1,
         "row": 2,
         "text": "You share brand files, product facts and the logins we need.",
         "keep": [
@@ -411,8 +533,8 @@
        {
         "name": "Pick a direction",
         "icon": "checks",
-        "start": 3.4,
-        "end": 5.4,
+        "start": 2.38,
+        "end": 3.78,
         "row": 1,
         "text": "You choose the design we take all the way.",
         "keep": [
@@ -423,8 +545,8 @@
        {
         "name": "Last notes",
         "icon": "pencil",
-        "start": 6.6,
-        "end": 8.3,
+        "start": 4.62,
+        "end": 5.81,
         "row": 2,
         "text": "Your final comments, collected in one list.",
         "keep": [
@@ -434,8 +556,8 @@
        {
         "name": "Launch",
         "icon": "rocket-launch",
-        "start": 9,
-        "end": 9.94,
+        "start": 6.3,
+        "end": 6.96,
         "row": 1,
         "text": "The page goes live, ready for the campaign.",
         "keep": [
@@ -456,8 +578,8 @@
        {
         "name": "Message",
         "icon": "megaphone",
-        "start": 0.4,
-        "end": 2,
+        "start": 0.28,
+        "end": 1.4,
         "row": 1,
         "text": "We find the one promise the page has to make, and the proof behind it.",
         "keep": [
@@ -468,8 +590,8 @@
        {
         "name": "Structure and copy",
         "icon": "article",
-        "start": 1.6,
-        "end": 4,
+        "start": 1.12,
+        "end": 2.8,
         "row": 2,
         "text": "We write the page and set its order in gray, before any design.",
         "keep": [
@@ -492,8 +614,8 @@
        {
         "name": "Page design",
         "icon": "layout-page",
-        "start": 2.6,
-        "end": 5.8,
+        "start": 1.82,
+        "end": 4.06,
         "row": 1,
         "text": "The full page, designed for desktop, tablet and phone.",
         "keep": [
@@ -508,8 +630,8 @@
        {
         "name": "Product visuals",
         "icon": "image",
-        "start": 4.2,
-        "end": 6.4,
+        "start": 2.94,
+        "end": 4.48,
         "row": 2,
         "text": "One or two pictures that show the product at a glance.",
         "keep": [
@@ -528,8 +650,8 @@
        {
         "name": "Framer build",
         "icon": "code",
-        "start": 5,
-        "end": 8.2,
+        "start": 3.5,
+        "end": 5.74,
         "row": 1,
         "text": "The page is built in Framer from sections you can copy for the next campaign.",
         "keep": [
@@ -540,8 +662,8 @@
        {
         "name": "Final checks",
         "icon": "test",
-        "start": 7.8,
-        "end": 9.6,
+        "start": 5.46,
+        "end": 6.72,
         "row": 2,
         "text": "We test speed, forms and tracking, on every screen size.",
         "keep": [
@@ -566,7 +688,7 @@
     "when": "Week 1",
     "name": "Plan",
     "icon": "compass",
-    "text": "We agree on the message, the pages and what your team wants to edit later. If Framer is not the right tool for that, we tell you now, not in week five.",
+    "text": "We agree on the message, the pages and what your team wants to edit later. If Framer is not the right tool for that, we tell you now, not in week three.",
     "keep": [
      "Main message",
      "Page plan",
@@ -585,7 +707,7 @@
    },
    {
     "id": "design",
-    "when": "Week 2 to 4",
+    "when": "Week 1 to 2",
     "name": "Design",
     "icon": "palette",
     "text": "You choose a direction for the homepage, then we design every page for desktop, tablet and phone, with your real words and product pictures in place.",
@@ -607,7 +729,7 @@
    },
    {
     "id": "build",
-    "when": "Week 3 to 5",
+    "when": "Week 2 to 3",
     "name": "Build",
     "icon": "framer",
     "text": "We build the site in Framer from reusable sections, set up the CMS, add motion where it explains something and connect your forms and analytics.",
@@ -629,7 +751,7 @@
    },
    {
     "id": "launch",
-    "when": "Week 6",
+    "when": "Week 4",
     "name": "Launch",
     "icon": "rocket-launch",
     "text": "We test every page on real phones, redirect old addresses and go live on your domain. Then your team gets a walkthrough and edits its first page with us.",
@@ -670,28 +792,59 @@
      "Tested on real phones"
     ],
     "example": {
-     "alt": "A website we designed for Workwize, and the three screen sizes a page is drawn for: desktop 1200, tablet 810 and phone 390 pixels wide",
-     "parts": [
+     "ground": "black",
+     "alt": "A page on the Framer canvas: the desktop layout of a website we designed for Workwize, and the list of screen sizes, each one checked",
+     "wins": [
       {
-       "t": "devices",
-       "desktop": "img/scene-site-desktop.webp",
-       "note": "Website design for Workwize"
+       "plain": true,
+       "body": [
+        {
+         "t": "shot",
+         "src": "scene-site-desktop",
+         "n": "Desktop, 1200 px",
+         "s": "Website design for Workwize"
+        }
+       ]
       },
       {
-       "t": "logos",
-       "items": [
-        [
-         "ui/laptop",
-         "1200 px"
-        ],
-        [
-         "ui/tablet",
-         "810 px"
-        ],
-        [
-         "ui/phone",
-         "390 px"
+       "bar": {
+        "n": "Breakpoints",
+        "m": "logo/framer",
+        "r": [
+         "pill/gray/3"
         ]
+       },
+       "at": "right",
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Desktop",
+           "m": "icon/laptop",
+           "s": "1200 px and wider",
+           "r": [
+            "ok"
+           ]
+          },
+          {
+           "n": "Tablet",
+           "m": "icon/tablet",
+           "s": "810 to 1199 px",
+           "r": [
+            "ok"
+           ]
+          },
+          {
+           "n": "Phone",
+           "m": "icon/phone",
+           "s": "Up to 809 px",
+           "r": [
+            "pill/yellow/In review"
+           ]
+          }
+         ]
+        }
        ]
       }
      ]
@@ -709,30 +862,75 @@
      "Respects reduced motion"
     ],
     "example": {
-     "alt": "The movement settings in Framer: a spring with a curve that rises fast and settles. Stiffness 400, damping 30, mass 1",
-     "ground": "blue",
-     "parts": [
+     "ground": "white",
+     "alt": "The transition settings of a button in Framer: a spring with its curve and the values for stiffness, damping and mass",
+     "wins": [
       {
-       "t": "curve",
-       "title": "Spring",
-       "mark": "framer",
-       "meta": "Transition",
-       "rows": [
-        [
-         "Stiffness",
-         "400",
-         "40%"
-        ],
-        [
-         "Damping",
-         "30",
-         "30%"
-        ],
-        [
-         "Mass",
-         "1",
-         "10%"
+       "bar": {
+        "n": "Transition",
+        "m": "logo/framer",
+        "s": "Button, hover",
+        "r": [
+         "ghost/Replay"
         ]
+       },
+       "body": [
+        {
+         "t": "tabs",
+         "on": 1,
+         "items": [
+          "Ease",
+          "Spring",
+          "None"
+         ]
+        },
+        {
+         "t": "line",
+         "path": "M0 139C22 139 42 0 82 6S134 50 170 40S240 36 400 38",
+         "tip": [
+          20,
+          4,
+          "0.24 s",
+          "112%"
+         ],
+         "x": [
+          "0 s",
+          "0.2 s",
+          "0.4 s",
+          "0.6 s",
+          "0.8 s"
+         ]
+        },
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Stiffness",
+           [
+            "m/400"
+           ]
+          ],
+          [
+           "Damping",
+           [
+            "m/30"
+           ]
+          ],
+          [
+           "Mass",
+           [
+            "m/1"
+           ]
+          ],
+          [
+           "Reduced motion",
+           [
+            "on",
+            "Fade only"
+           ]
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -750,40 +948,96 @@
      "A recorded walkthrough"
     ],
     "example": {
-     "alt": "A list of stories in the Framer CMS, each with its picture. Three are live and one is a draft",
-     "ground": "ink",
-     "parts": [
+     "ground": "black",
+     "alt": "The CMS of a Framer site. Four posts with their writer and state, and a small window that publishes two changes",
+     "wins": [
       {
-       "t": "list",
-       "title": "Blog",
-       "rows": [
-        [
-         "img/scene-story-1.webp",
-         "Plan an offsite",
-         "Updated today",
-         "Live"
-        ],
-        [
-         "img/scene-story-2.webp",
-         "Buy or lease laptops?",
-         "Updated in May",
-         "Live"
-        ],
-        [
-         "img/scene-story-3.webp",
-         "Hire in five countries",
-         "Updated in May",
-         "Live"
-        ],
-        [
-         "img/scene-story-4.webp",
-         "Returns without stress",
-         "Not published",
-         "Draft"
+       "bar": {
+        "n": "Blog",
+        "m": "logo/framer",
+        "s": "48 posts",
+        "r": [
+         "ghost/Filter",
+         "btn/New post"
         ]
-       ],
-       "mark": "framer",
-       "meta": "4 items"
+       },
+       "body": [
+        {
+         "t": "table",
+         "cols": [
+          "Title",
+          "Writer",
+          "State"
+         ],
+         "rows": [
+          [
+           [
+            "img/scene-story-1",
+            "b/Plan an offsite"
+           ],
+           [
+            "face/growth",
+            "Marketing"
+           ],
+           "pill/blue/Live"
+          ],
+          [
+           [
+            "img/scene-story-2",
+            "b/Buy or lease?"
+           ],
+           [
+            "face/plan",
+            "Operations"
+           ],
+           "pill/blue/Live"
+          ],
+          [
+           [
+            "img/scene-story-3",
+            "b/Hire abroad"
+           ],
+           [
+            "face/growth",
+            "Marketing"
+           ],
+           "pill/yellow/Changed"
+          ],
+          [
+           [
+            "img/scene-story-4",
+            "b/Easy returns"
+           ],
+           [
+            "face/design",
+            "Design"
+           ],
+           "pill/gray/Draft"
+          ]
+         ],
+         "on": 2
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "2 changes are ready",
+           "m": [
+            "face/growth"
+           ],
+           "s": "Checked on a phone",
+           "r": [
+            "btn/Publish"
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -799,27 +1053,43 @@
      "Structured data and a sitemap"
     ],
     "example": {
-     "alt": "The same page found in two places: as a result in Google and as a source in an answer by an AI assistant",
-     "ground": "pink",
-     "parts": [
+     "ground": "white",
+     "alt": "One page found in two places: as the first result of a search, and as the source of an answer by an AI assistant",
+     "wins": [
       {
-       "t": "list",
-       "rows": [
-        [
-         "ui/search",
-         "What does onboarding cost?",
-         "yourcompany.com › pricing"
-        ]
+       "body": [
+        {
+         "t": "field",
+         "label": "Search",
+         "value": "onboarding software price",
+         "end": "icon/search"
+        },
+        {
+         "t": "text",
+         "s": "yourcompany.com › pricing",
+         "n": "Pricing for small teams",
+         "p": "Three plans, no setup fee. See what each plan includes and how long it takes to start."
+        }
        ]
       },
       {
-       "t": "chat",
-       "messages": [
-        [
-         "ui/sparkle",
-         "Which tool is good for onboarding?",
-         "For a small team, one option is Your Company. It starts at a fixed price and needs no setup."
+       "bar": {
+        "n": "AI answer",
+        "m": "icon/sparkle",
+        "r": [
+         "pill/gray/1 source"
         ]
+       },
+       "at": "right",
+       "dark": true,
+       "body": [
+        {
+         "t": "msg",
+         "m": "icon/globe",
+         "n": "Your Company",
+         "s": "yourcompany.com",
+         "text": "For a small team, the first plan is enough. It has no setup fee, and most teams start within a week."
+        }
        ]
       }
      ]
@@ -837,26 +1107,67 @@
      "Results in plain words"
     ],
     "example": {
-     "alt": "Example: two headlines tested against each other. The second one brings 4.1% of visitors to a call, the first 2.6%",
-     "parts": [
+     "ground": "black",
+     "alt": "Example of a headline test. Version B brings 4.1% of visitors to a call, version A 2.6%. The line of B rises over four weeks",
+     "wins": [
       {
-       "t": "bars",
-       "title": "Booked calls by headline",
-       "rows": [
-        [
-         "“Empower your workflow”",
-         "2.6%",
-         "42%",
-         "gray"
-        ],
-        [
-         "“Close your books in a day”",
-         "4.1%",
-         "68%",
-         "yellow"
+       "bar": {
+        "n": "Headline test",
+        "m": "icon/gauge",
+        "s": "Example",
+        "r": [
+         "pill/yellow/Running"
         ]
-       ],
-       "meta": "Example"
+       },
+       "body": [
+        {
+         "t": "kv",
+         "items": [
+          [
+           "A  “Empower your workflow”",
+           [
+            "b/2.6%",
+            "q/booked a call"
+           ]
+          ],
+          [
+           "B  “Close your books in a day”",
+           [
+            "b/4.1%",
+            "pill/blue/+58%"
+           ]
+          ]
+         ]
+        },
+        {
+         "t": "line",
+         "path": "M0 122C50 118 70 104 110 100S170 84 210 74S300 44 400 22",
+         "base": "M0 124C60 120 100 112 150 110S260 96 400 84",
+         "tip": [
+          75,
+          31,
+          "4.1%",
+          "Version B"
+         ],
+         "x": [
+          "Week 1",
+          "Week 2",
+          "Week 3",
+          "Week 4"
+         ]
+        },
+        {
+         "t": "foot",
+         "l": [
+          "face/growth",
+          "face/design",
+          "q/Ends on Friday"
+         ],
+         "r": [
+          "btn/Use version B"
+         ]
+        }
+       ]
       }
      ]
     }
@@ -872,41 +1183,43 @@
      "Only the scripts you use"
     ],
     "example": {
-     "alt": "Example: a speed report with four scores: performance 98, accessibility 100, best practices 100 and search 100",
-     "ground": "ink",
-     "parts": [
+     "ground": "white",
+     "alt": "Example of a speed report for a phone: a score of 98, the largest picture shown after 1.4 seconds, an answer to a tap in 80 milliseconds and no moving layout",
+     "wins": [
       {
-       "t": "rings",
-       "title": "Speed report",
-       "meta": "Example",
-       "rows": [
-        [
-         "Speed",
-         98
-        ],
-        [
-         "Access",
-         100
-        ],
-        [
-         "Practices",
-         100
-        ],
-        [
-         "Search",
-         100
+       "bar": {
+        "n": "Speed on a phone",
+        "m": "icon/phone",
+        "s": "Example",
+        "r": [
+         "ghost/Run again"
         ]
-       ]
-      },
-      {
-       "t": "list",
-       "rows": [
-        [
-         "ui/phone",
-         "Largest picture shown",
-         "On a phone, mobile network",
-         "1.4 s"
-        ]
+       },
+       "body": [
+        {
+         "t": "ring",
+         "v": 98,
+         "n": "Good",
+         "s": "Tested on a slow mobile network, on every page"
+        },
+        {
+         "t": "ticks",
+         "label": "Largest picture shown",
+         "value": "1.4 s",
+         "at": 56
+        },
+        {
+         "t": "ticks",
+         "label": "Answer to a tap",
+         "value": "80 ms",
+         "at": 40
+        },
+        {
+         "t": "ticks",
+         "label": "Layout that moves",
+         "value": "0.01",
+         "at": 10
+        }
        ]
       }
      ]
@@ -945,7 +1258,7 @@
    ],
    [
     "Launch date",
-    "In the written scope, four to six weeks",
+    "In the written scope, three to four weeks",
     "Depends on what else is urgent",
     "Often a few months",
     "Depends on their other clients"
@@ -1132,7 +1445,7 @@
     "from": "From",
     "price": "$1,500",
     "per": "per project",
-    "time": "two weeks",
+    "time": "five to seven days",
     "text": "One page for a launch, designed, built and live.",
     "cta": "Plan a landing page",
     "items": [
@@ -1149,7 +1462,7 @@
     "from": "From",
     "price": "$4,500",
     "per": "per project",
-    "time": "four to six weeks",
+    "time": "three to four weeks",
     "text": "A full marketing site in Framer, designed, built and handed over.",
     "cta": "Plan your Framer site",
     "featured": true,
@@ -1229,7 +1542,7 @@
  "learn": [
   {
    "href": "glossary/landing-page.html",
-   "label": "What is a landing page?"
+   "label": "Landing page"
   },
   {
    "href": "glossary/motion-design.html",
@@ -1237,19 +1550,51 @@
   },
   {
    "href": "glossary/conversion-rate-optimization.html",
-   "label": "Conversion rate optimization"
+   "label": "Conversion optimization"
   },
   {
    "href": "glossary/core-web-vitals.html",
    "label": "Core Web Vitals"
   },
   {
+   "href": "glossary/ab-testing.html",
+   "label": "A/B testing"
+  },
+  {
+   "href": "glossary/social-proof.html",
+   "label": "Social proof"
+  },
+  {
+   "href": "glossary/search-intent.html",
+   "label": "Search intent"
+  },
+  {
+   "href": "glossary/schema-markup.html",
+   "label": "Schema markup"
+  },
+  {
    "href": "insights/best-web-design-agencies-for-startups-usa.html",
-   "label": "Web design agencies for startups"
+   "label": "The best web design agencies for startups"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "How to migrate a website with Claude Code"
   },
   {
    "href": "migrations.html",
    "label": "Website migrations"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "process.html",
+   "label": "Our process in six steps"
+  },
+  {
+   "href": "projects.html",
+   "label": "Our work"
   }
  ],
  "faq": {
@@ -1269,7 +1614,7 @@
    {
     "id": "time",
     "q": "How long does it take?",
-    "a": "<p>Four to six weeks for a full site and two weeks for a landing page. If your Figma designs are finished, the build alone is faster. We confirm the dates in the written scope.</p>"
+    "a": "<p>Three to four weeks for a full site and five to seven days for a landing page. If your Figma designs are finished, the build alone is faster. We confirm the dates in the written scope.</p>"
    },
    {
     "id": "serious",

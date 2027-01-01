@@ -1,44 +1,57 @@
-/* Audit report: five white sheets of one report on Dark Gold. On a white section. Keep is light blue, repair yellow, rebuild black, always with the word beside it.
-   Two rows on twelve columns; up to 1080px two sheets beside each other, up to 760px one. */
+/* Audit report: a black board on a white section. On top the name of the example and the switch between "As found" and "After the audit", then the layers, four columns of white cards and the sum.
+   Risk is the only color: gray, yellow, pink, always with the word. Four columns, two up to 1080px, one up to 620px. */
 @layer components {
-.audit-report{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-12);padding:var(--space-24-40);border-radius:var(--radius-surface);background:var(--color-accent-strong);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.audit-report :is(p,h3,ul,ol,dl,dd){margin:0;padding:0;list-style:none}
-.audit-report :is(strong,b,i,code){font:inherit}
-.audit-report .is-keep{--audit-tone:var(--color-accent-blue)}.audit-report .is-repair{--audit-tone:var(--color-accent)}.audit-report .is-rebuild{--audit-tone:var(--color-surface-inverse)}
-.audit-sheet{grid-column:span 4;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--space-24);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);box-shadow:var(--elevation-overlay)}
-.audit-verdict{grid-column:span 4}.audit-findings{grid-column:span 8}
-.audit-sheet h3{display:flex;justify-content:space-between;gap:var(--space-12);margin-bottom:var(--space-20);font-size:inherit;line-height:inherit;letter-spacing:inherit;font-weight:var(--font-weight-semibold)}
-.audit-sheet h3 span,.audit-report :is(code,dt,.audit-weeks),.audit-findings li>small,.audit-access thead th{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
-.audit-sheet h3 span{line-height:inherit}
-.audit-value{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing);text-wrap:balance}
-.audit-ticks{display:flex;gap:var(--space-4);margin:auto 0 var(--space-20)!important;padding-top:var(--space-24)!important}
-.audit-ticks i{flex:1;height:var(--size-40);border-radius:var(--radius-4);background:var(--audit-tone)}
-.audit-verdict dl>div{display:flex;justify-content:space-between;padding:var(--space-4) 0}
-.audit-verdict dt{display:flex;align-items:center;font-size:inherit;line-height:inherit;color:inherit}
-.audit-verdict dt i{margin-right:var(--space-8);width:var(--size-12);height:var(--size-12);border-radius:var(--radius-4);background:var(--audit-tone)}
-.audit-findings li{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-12) 0;border-top:var(--border-width-thin) solid var(--color-border-card)}
-.audit-findings li:last-child{padding-bottom:0}
-.audit-findings li p{flex:1;min-width:0}
-.audit-findings :is(strong,code){display:block}
-.audit-findings code{font-family:var(--font-family-mono);letter-spacing:0}
-.audit-findings b{min-width:var(--size-80);box-sizing:border-box;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--audit-tone);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);text-align:center}
-.audit-findings b.is-rebuild,.audit-plan .is-rebuild{color:var(--color-text-inverse)}
-.audit-access table{width:100%;table-layout:fixed;border-collapse:collapse}
-.audit-access thead td{width:34%}
-.audit-access :is(th,td){height:var(--size-40);padding:0;text-align:start}
-.audit-access tbody tr{border-top:var(--border-width-thin) solid var(--color-border-card)}
-.audit-access tbody th{font-weight:var(--font-weight-regular)}
-.audit-access b{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-accent-orange);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
-.audit-none{display:block;width:var(--size-16);height:var(--border-width-thick);background:var(--color-border-hover)}
-.audit-weeks{display:grid;grid-template-columns:var(--grid-cols-4)}
-.audit-plan ol{display:grid;align-content:space-evenly;gap:var(--space-8);flex:1;padding-top:var(--space-12)}
-.audit-plan li{display:flex}
-.audit-plan li span{flex:none;box-sizing:border-box;white-space:nowrap;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--audit-tone);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
-.audit-price dl{display:grid;flex:1;align-content:start}
-.audit-price dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-12);padding:var(--space-8) 0}
-.audit-price dt{font-size:inherit;line-height:inherit}
-.audit-price .is-total{align-self:end;margin-top:auto;padding:var(--space-16) 0 0;border-top:var(--border-width-thin) solid var(--color-border-card)}
-.audit-price .is-total dd{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
-@media (max-width:1080px){.audit-sheet,.audit-verdict,.audit-findings{grid-column:span 6}.audit-findings,.audit-price{grid-column:span 12}}
-@media (max-width:760px){.audit-report{padding:var(--card-media-inset)}.audit-report .audit-sheet{grid-column:span 12;padding:var(--space-20)}.audit-findings li>small{display:none}}
+.audit-report{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-24);padding:var(--space-24-40);border-radius:var(--radius-surface);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.audit-report :is(p,h3,h4,h5,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
+.audit-report :is(h4,h5){font:inherit;letter-spacing:inherit}
+.audit-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-24)}
+.audit-top p{margin-top:var(--space-title-gap);color:var(--color-text-inverse-secondary)}
+.audit-report .audit-view{display:flex;flex:none;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-control);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
+.audit-view label,.audit-layers label{cursor:pointer;white-space:nowrap;transition:background var(--motion-base),color var(--motion-base)}
+.audit-view label{padding:var(--space-8) var(--space-16);border-radius:var(--radius-control-sm);color:var(--color-text-inverse-secondary)}
+.audit-layers{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.audit-layers label{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control-inverse);font-size:var(--text-caption-size)}
+.audit-report label:has(:checked){background:var(--color-surface-raised);color:var(--color-text-primary)}
+@media (hover:hover){.audit-report label:hover:not(:has(:checked)){color:var(--color-text-inverse);background:var(--color-surface-inverse-raised)}}
+.audit-report label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
+.audit-board{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12);align-items:start}
+.audit-column{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
+.audit-head{padding:var(--space-16) var(--space-20)!important;min-height:var(--size-96);box-sizing:border-box;border-radius:var(--card-radius-inset);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
+.audit-head h4{display:flex;justify-content:space-between;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.audit-head :is(p,h4 span+span){color:var(--color-text-inverse-secondary)}
+.audit-head p{margin-top:var(--space-title-gap);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.audit-card{box-sizing:border-box;min-width:0;padding:var(--space-20);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);color:var(--color-text-primary);transition:opacity var(--motion-base)}
+.audit-card h5{margin-top:var(--space-16);font-weight:var(--font-weight-semibold);text-wrap:balance}
+.audit-card h5+p{margin-top:var(--space-title-gap);color:var(--color-text-secondary)}
+.audit-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-secondary)}
+.audit-risk{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-primary);white-space:nowrap}
+.audit-risk.is-medium{background:var(--color-accent-soft)}
+.audit-risk.is-high{background:var(--color-accent-pink-soft)}
+.audit-card details{margin-top:var(--space-16);padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--color-border-card)}
+.audit-card summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:var(--text-caption-size)}
+.audit-card summary::-webkit-details-marker{display:none}
+.audit-card summary:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
+.audit-card svg{flex:none;width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base)}
+.audit-card [open] summary svg{transform:rotate(45deg)}
+.audit-card details p{margin-top:var(--space-8)}
+.audit-card .audit-time{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);color:var(--color-text-secondary)}
+.audit-total{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12)}
+.audit-total>div{padding:var(--space-16) var(--space-20) 0;border-top:var(--border-width-thin) solid var(--color-border-inverse-default)}
+.audit-total dt{color:var(--color-text-inverse-secondary)}
+.audit-total dd{margin-top:var(--space-4);font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
+/* As found: the same cards in one loose pile, without decisions */
+.audit-report:has([value=found]:checked) .audit-column{display:contents}
+.audit-report:has([value=found]:checked) :is(.audit-head,.audit-risk,details){display:none}
+.audit-report:has([value=found]:checked) .audit-card{order:var(--o)}
+.audit-report:has([value=found]:checked) .audit-total dd{color:var(--color-text-inverse-tertiary)}
+.audit-report:has([value=found]:checked) .audit-total>div:not(:first-child) dd{font-size:0}
+.audit-report:has([value=found]:checked) .audit-total>div:not(:first-child) dd:after{content:"Unknown";font-size:var(--text-heading-5-size)}
+/* One layer: the others step back */
+.audit-report:has([value=screens]:checked) .audit-card:not([data-layer=screens]),.audit-report:has([value=code]:checked) .audit-card:not([data-layer=code]),.audit-report:has([value=server]:checked) .audit-card:not([data-layer=server]),.audit-report:has([value=data]:checked) .audit-card:not([data-layer=data]){opacity:.3}
+@media (prefers-reduced-motion:no-preference){.audit-card{animation:audit-sort var(--motion-slow) var(--motion-ease) backwards;animation-delay:calc(var(--o)*var(--motion-stagger-fine))}.audit-report:has([value=found]:checked) .audit-card{animation-name:audit-pile}}
+@keyframes audit-sort{from{opacity:0;transform:translateY(var(--motion-distance-lg))}}
+@keyframes audit-pile{from{opacity:0;transform:translateY(calc(-1*var(--motion-distance-lg)))}}
+@media (max-width:1080px){.audit-board,.audit-total{grid-template-columns:var(--grid-cols-2)}.audit-head{min-height:0}}
+@media (max-width:760px){.audit-top{display:grid;grid-template-columns:var(--grid-cols-1)}.audit-view label{flex:1;text-align:center}}
+@media (max-width:620px){.audit-report{padding:var(--space-20) var(--space-12)}.audit-board{grid-template-columns:var(--grid-cols-1)}.audit-column+.audit-column{margin-top:var(--space-16)}.audit-total>div{padding-inline:var(--space-8)}}
 }

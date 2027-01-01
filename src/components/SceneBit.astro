@@ -1,0 +1,24 @@
+---
+// SceneBit: one small thing in the window of a <Scene>, written as "kind/value": a pill, a face, a button, a switch, a logo, an icon, a picture. Anything else is text.
+import Icon from './Icon.astro';
+import CheckMark from './CheckMark.astro';
+interface Props { v: string }
+type IconName = Parameters<typeof Icon>[0]['name'];
+const m = Astro.props.v.match(/^(pill|face|btn|ghost|logo|icon|sw|q|b|m|img|on|off|ok|box|nobox)(?:\/(.*))?$/s);
+const [kind, rest] = m ? [m[1]!, m[2] ?? ''] : ['', Astro.props.v];
+const [tone, ...more] = rest.split('/');
+---
+{kind === '' && rest}
+{kind === 'pill' && <span class:list={['scene-pill', `is-${tone}`]}>{more.join('/')}</span>}
+{kind === 'face' && <img class="scene-face" src={`img/face-${rest}.webp`} alt="" loading="lazy" width="96" height="96">}
+{kind === 'btn' && <span class="scene-btn">{rest}</span>}
+{kind === 'ghost' && <span class="scene-btn is-ghost">{rest}</span>}
+{(kind === 'logo' || kind === 'icon') && <i class:list={['scene-icon', kind === 'logo' && 'is-logo']}><Icon name={`${kind === 'logo' ? 'platform' : 'ui'}/${rest}` as IconName} /></i>}
+{kind === 'sw' && <i class:list={['scene-sw', `is-${rest}`]}></i>}
+{kind === 'q' && <span class="scene-quiet">{rest}</span>}
+{kind === 'b' && <strong>{rest}</strong>}
+{kind === 'm' && <code>{rest}</code>}
+{kind === 'img' && <img class="scene-thumb" src={`img/${rest}.webp`} alt="" loading="lazy" width="240" height="150">}
+{(kind === 'on' || kind === 'off') && <i class:list={['scene-switch', `is-${kind}`]}></i>}
+{(kind === 'box' || kind === 'nobox') && <i class:list={['scene-box', kind === 'box' && 'is-on']}>{kind === 'box' && <Icon name="check-small" />}</i>}
+{kind === 'ok' && <CheckMark />}

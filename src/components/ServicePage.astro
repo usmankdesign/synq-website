@@ -142,12 +142,12 @@ const ld = {
 </Section>}
 
 {data.schedule && <Section tone="muted" id="timeline" labelledby="timeline-h">
-<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" />
+<SectionHead eyebrow={data.schedule.eyebrow} title={data.schedule.title} titleGrey={data.schedule.titleGrey} lede={data.schedule.lede} id="timeline-h" layout="center" line />
 <slot name="schedule" />
 </Section>}
 
 <Section tone="muted" space={data.schedule ? 'continue' : undefined} id="how-it-works" labelledby="steps-h">
-<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" />
+<SectionHead eyebrow={data.steps.eyebrow} title={data.steps.title} titleGrey={data.steps.titleGrey} lede={data.steps.lede} id="steps-h" layout="center" line />
 <StepTabs steps={data.steps.steps} label={data.steps.label} keep={data.steps.keep} />
 </Section>
 
