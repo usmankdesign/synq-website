@@ -3,7 +3,7 @@ A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". 
 
 **Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` with `ground: "soft"`. Three results: none, one or two, three or more.
 
-**Look** every card in its own soft color: butter, rose, sky, lavender, mint, peach, the edges of the next two below. The picture stands on the lighter tint. The result is mint without a sign, butter with one or two, rose from three; its labels have the colors of the audit board. A line of six steps fills as you answer, darker for a yes, with the score beside it.
+**Look** white cards with a light outline on a Mist section. Each sign has one soft color, butter, rose, sky, lavender, mint, peach, only as an edge on the left; the picture stands on light gray. The rows of the result are light gray with the color of their decision on the left. A line of six steps fills as you answer, darker for a yes, with the score beside it.
 
 **Behaviour** a form with radio buttons, CSS `:has()` and a CSS counter, no script. "Start again" is a reset button. Nothing is stored or sent.
 

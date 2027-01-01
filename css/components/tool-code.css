@@ -8,13 +8,13 @@
 .code-address{display:flex;flex:1;align-items:center;gap:var(--space-8);min-width:0;min-height:var(--size-32);margin:0 var(--space-4);padding:0 var(--space-12);border-radius:var(--radius-pill);background:var(--scene-fill)}
 .code-address svg{width:var(--size-12);height:var(--size-12)}
 /* Bars with a logo at the start, as on the site of Astro */
-.code-bars{display:grid;gap:var(--space-8);padding:var(--space-16)}
+.code-bars{--l:0%;display:grid;gap:var(--space-8);padding:var(--space-16)}
 .code-bars p{display:grid;grid-template-columns:var(--grid-split-3-8);align-items:center;gap:var(--space-12)}
 .code-bars i{position:relative;display:flex;align-items:center;min-height:var(--size-32);padding:var(--space-4);border-radius:var(--radius-badge);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line)}
 .code-bars u{display:flex;align-items:center;box-sizing:border-box;min-width:var(--size-24);width:var(--w);height:var(--size-24);padding-left:var(--space-4);border-radius:var(--radius-4);background:var(--scene-fill)}
 .code-bars strong{margin-left:var(--space-8)}
 .code-bars .is-on u{background:var(--tool-color)}
-.code-bars .is-limit:after{content:"";position:absolute;left:var(--l);top:0;bottom:0;border-left:var(--size-1) dashed var(--scene-soft)}
+.code-bars .is-limit:after{content:"";position:absolute;left:var(--l,0%);top:0;bottom:0;border-left:var(--size-1) dashed var(--scene-soft)}
 /* The small toolbar both Astro and Vercel lay over a page */
 .code-toolbar{position:absolute!important;left:50%;bottom:calc(var(--scene-pad)/2);display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4)!important;border-radius:var(--radius-pill);background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--ring-media-inverse),var(--shadow-3);transform:translateX(-50%)}
 .code-toolbar .tool-key{border-radius:var(--radius-pill)}
@@ -31,12 +31,12 @@
 .code-range{display:block;height:var(--size-4);margin:var(--space-16) 0 var(--space-4);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--scene-ink) var(--v),var(--scene-line) 0)}
 .code-row{display:flex;justify-content:space-between;gap:var(--space-12)}
 /* A trace: each step begins where the one before it ends */
-.code-trace{display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16)}
+.code-trace{--a:0%;display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16)}
 .code-trace p{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-12);min-height:var(--size-32);white-space:nowrap}
 .code-trace i{position:relative;display:block;height:var(--size-24);background:repeating-linear-gradient(90deg,var(--scene-line) 0 var(--size-1),transparent 0 25%)}
-.code-trace u{position:absolute;left:var(--a);width:var(--w);height:100%;min-width:var(--size-4);border-radius:var(--radius-4);background:var(--scene-tone)}
+.code-trace u{position:absolute;left:var(--a,0%);width:var(--w);height:100%;min-width:var(--size-4);border-radius:var(--radius-4);background:var(--scene-tone)}
 .code-trace p:first-child u{background:var(--scene-ink)}
-.code-trace b{position:absolute;top:0;left:calc(var(--a) + var(--w));padding-left:var(--space-8);font-weight:var(--font-weight-regular);color:var(--scene-soft)}
+.code-trace b{position:absolute;top:0;left:calc(var(--a,0%) + var(--w));padding-left:var(--space-8);font-weight:var(--font-weight-regular);color:var(--scene-soft)}
 .code-stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-16);min-height:var(--size-160-200);padding:var(--space-16)}
 .code-stage .scene-btn{padding:var(--space-8) var(--space-16)}
 .code-ring{display:grid;place-items:center;flex:none;width:var(--size-80);height:var(--size-80);border-radius:var(--radius-round);background:radial-gradient(closest-side,var(--scene-bg) 86%,transparent 88%),conic-gradient(var(--color-accent-mint) calc(var(--v)*1%),var(--scene-line) 0);font-size:var(--text-heading-5-size)}

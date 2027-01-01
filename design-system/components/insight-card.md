@@ -1,7 +1,7 @@
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`) on the same frame as every picture (`foundations/pictures.md`): the check of a move in a dark window, or a map with a pin for each city, both on black (Usman, 2026-12-31). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 

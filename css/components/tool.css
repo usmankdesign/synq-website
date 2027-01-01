@@ -1,52 +1,116 @@
-/* Tool: the window of a real tool in the pictures of a platform page, on top of the base in scene.css. The layout is the one the platform has itself (its bars, panels, canvas and fields); text, space and corners are ours.
-   --tool-color is the color of the platform's own logo: what is selected, and the one button that publishes. Nothing else takes it. */
+/* Tool: what stands in the window of a development picture, on top of the frame in scene.css. Real screens of a website, a search or a message first, the platform second: its logo in the bar and its color on the one thing that is selected.
+   Every word is one a client uses; no code, no file names. --tool-color is the color of the platform's own logo. See design-system/components/tool.md. */
 @layer components {
-.tool{--tool-color:var(--scene-ink);--tool-ink:var(--scene-bg)}
-.tool--framer{--tool-color:var(--color-platform-framer);--tool-ink:var(--color-text-inverse)}
-.tool--webflow{--tool-color:var(--color-platform-webflow);--tool-ink:var(--color-text-inverse)}
-.tool--astro{--tool-color:var(--color-platform-astro);--tool-ink:var(--color-text-primary)}
-.tool--supabase{--tool-color:var(--color-platform-supabase);--tool-ink:var(--color-text-primary)}
-/* What stands on the canvas stays under the small window in front */
-.tool{isolation:isolate}
-/* A window wider than its picture: it runs out at the right too */
-.tool.is-cut{align-self:stretch;max-width:none;width:auto;margin-left:0;margin-right:calc(-1*var(--scene-pad));border-top-right-radius:0}
-.tool-top{display:flex;align-items:center;gap:var(--space-4);flex:none;min-height:var(--size-48);box-sizing:border-box;padding:0 var(--space-8);border-bottom:var(--border-width-thin) solid var(--scene-line);white-space:nowrap}
-.tool-top>strong{padding:0 var(--space-8)}
-.tool-key{display:grid;place-items:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge)}
-.tool-key.is-on{background:var(--scene-fill)}
-.tool .scene-btn.is-tool{background:var(--tool-color);color:var(--tool-ink)}
-.tool-main{display:flex;flex:1;min-height:0}
-.tool-side{flex:none;box-sizing:border-box;width:36%;padding:var(--space-8);border-right:var(--border-width-thin) solid var(--scene-line)}
-.tool-rail{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-8);border-right:var(--border-width-thin) solid var(--scene-line);color:var(--scene-soft)}
-.tool-rail .is-on{color:var(--scene-ink)}
-.tool-panel{flex:1;min-width:0;overflow:hidden}
-.tool-canvas{position:relative;flex:1;min-width:0;padding:var(--space-16);background:var(--scene-fill)}
-.is-dark .tool-canvas{background:var(--color-surface-inverse)}
-.tool .tool-head{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);white-space:nowrap}
-.tool .tool-side .tool-head{padding:0 var(--space-8)}
-.tool .tool-item{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8);border-radius:var(--radius-badge);color:var(--scene-soft);white-space:nowrap;overflow:hidden}
-.tool .tool-item.is-on{background:var(--scene-fill);color:var(--scene-ink)}
-.tool .tool-item.is-sub{padding-left:var(--space-24)}
-/* Label on the left, field on the right */
-.tool-props{display:grid;gap:var(--space-8);padding:var(--space-16)}
-.tool-props+.tool-props,.tool-line{border-top:var(--border-width-thin) solid var(--scene-line)}
-.tool-prop{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-4) var(--space-12);color:var(--scene-soft);white-space:nowrap}
-.tool-prop.is-tall{grid-template-columns:var(--grid-cols-1)}
-.tool-field{display:flex;align-items:center;gap:var(--space-4);min-height:var(--size-32);box-sizing:border-box;padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--scene-fill);color:var(--scene-ink);min-width:0;overflow:hidden}
-.tool-field.is-on{box-shadow:inset 0 0 0 var(--size-2) var(--tool-color)}
-.tool-field.is-long{white-space:normal}
-.tool .scene-tabs .is-on{flex:1}
-/* A selected part: the line, four handles and the name of the part */
+.scene{--tool-color:var(--color-accent-strong);--tool-ink:var(--color-text-inverse)}
+.scene--black{--tool-color:var(--color-accent);--tool-ink:var(--color-text-primary)}
+.scene.tool--framer{--tool-color:var(--color-platform-framer);--tool-ink:var(--color-text-inverse)}
+.scene.tool--webflow{--tool-color:var(--color-platform-webflow);--tool-ink:var(--color-text-inverse)}
+.scene.tool--astro{--tool-color:var(--color-platform-astro);--tool-ink:var(--color-text-primary)}
+.scene-btn.is-tool{background:var(--tool-color);color:var(--tool-ink)}
+/* A box with rows, and a card on its own. A page or a part of it is always white (is-page), as on the web */
+.tool-box,.tool-card,.tool-page{box-sizing:border-box;min-width:0;border-radius:var(--radius-chip);background:var(--scene-bg);box-shadow:inset 0 0 0 var(--size-1) var(--scene-line)}
+.tool-box{overflow:hidden}
+.tool-card{display:grid;align-content:start;grid-template-columns:var(--grid-cols-1);gap:var(--space-8);padding:var(--space-16)}
+.is-dark .tool-card,.tool-card.is-quiet{background:var(--scene-fill)}
+.tool-page{--scene-bg:var(--color-surface-raised);--scene-ink:var(--color-text-primary);--scene-soft:var(--color-text-secondary);--scene-line:var(--color-border-card);--scene-fill:var(--color-surface-muted);display:grid;align-content:start;gap:var(--space-8);padding:var(--space-16);color:var(--scene-ink)}
+.tool-page.is-flush{padding:0;gap:0;overflow:hidden}
+.tool-page.is-flush>div{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-4);padding:var(--space-12)}
+.tool-on{outline:var(--size-2) solid var(--tool-color);outline-offset:calc(-1*var(--size-1))}
+.tool-two{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-12)}
+.tool-two.is-wide-left{grid-template-columns:var(--grid-split-2-1)}
+.tool-three{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-12)}
+.tool-stack{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-12);align-content:start;min-width:0}
+.tool-between{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);white-space:nowrap}
+.tool-row{display:flex;align-items:center;gap:var(--space-8)}
+.scene .tool-title{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
+.scene .tool-number{font-size:var(--text-heading-4-size);line-height:var(--text-heading-4-line-height);letter-spacing:var(--text-heading-4-letter-spacing)}
+.scene del{color:var(--scene-soft);text-decoration:line-through}
+/* Pictures of a page, from its top */
+.tool-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:var(--radius-badge)}
+.tool-frame{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-8);height:var(--size-240-280);min-width:0}
+.tool-frame>div{min-height:0;border-radius:var(--radius-badge)}
+.tool-thumb{display:block;width:100%;height:var(--size-80);object-fit:cover}
+/* The selected part: a line, four handles and its name */
 .tool-select{position:relative;outline:var(--size-2) solid var(--tool-color)}
 .tool-select:after{content:"";position:absolute;inset:calc(-1*var(--size-4) - var(--size-1));--dot:linear-gradient(var(--tool-color),var(--tool-color));background:var(--dot) 0 0,var(--dot) 100% 0,var(--dot) 0 100%,var(--dot) 100% 100%;background-size:var(--size-8) var(--size-8);background-repeat:no-repeat}
-.tool-name{position:absolute;left:calc(-1*var(--size-2));bottom:100%;z-index:1;display:flex;align-items:center;gap:var(--space-4);padding:0 var(--space-8);background:var(--tool-color);color:var(--tool-ink);white-space:nowrap}
+.tool-name{justify-self:start;padding:var(--space-2) var(--space-8);border-radius:var(--radius-4);background:var(--scene-fill);color:var(--scene-ink);white-space:nowrap}
+.tool-name.is-tool{background:var(--tool-color);color:var(--tool-ink)}
+/* A field: a label above, a value in a line; is-on is being edited */
+.tool-field{display:grid;gap:var(--space-4);min-width:0;color:var(--scene-soft)}
+.tool-field>span{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);box-sizing:border-box;padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);background:var(--scene-fill);color:var(--scene-ink);white-space:nowrap;overflow:hidden}
+.tool-field.is-on>span{box-shadow:inset 0 0 0 var(--size-2) var(--tool-color)}
+.tool-field.is-wrong>span{box-shadow:inset 0 0 0 var(--size-2) var(--color-accent-rose)}
+/* Bars: how much, before and after */
+.tool-bar{display:block;height:var(--size-12);border-radius:var(--radius-4);background:var(--scene-fill);overflow:hidden}
+.tool-bar>i{display:block;width:var(--w);height:100%;border-radius:inherit;background:var(--scene-soft)}
+.tool-bar.is-tool>i{background:var(--tool-color)}
+.tool-bar.is-tall{height:var(--size-24)}
 .tool-dot{flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-round);background:var(--scene-tone)}
 .tool-dot.is-quiet{background:var(--scene-soft)}
-.tool-dot.is-tool{background:var(--tool-color)}
-.scene-pill:has(.tool-dot){display:flex;align-items:center;gap:var(--space-8)}
-/* A comment on the page: the face of the writer in a drop */
+/* A search result, and a question with its answer */
+.tool-serp{display:grid;gap:var(--space-4)}
+.tool-serp>strong{font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-platform-framer)}
+.scene .tool-ask{justify-self:end;align-self:end;max-width:85%;padding:var(--space-8) var(--space-16);border-radius:var(--radius-16) var(--radius-16) var(--radius-4);background:var(--scene-ink);color:var(--scene-bg)}
+.tool-mark{padding:var(--space-2) 0;background:color-mix(in srgb,var(--tool-color) 25%,transparent);color:var(--scene-ink)}
+.is-yellow>.tool-mark{background:var(--color-accent-soft)}
+/* Steps with a line between them */
+.tool-steps{display:grid;gap:var(--space-16)}
+.tool-steps>*{position:relative}
+.tool-steps>*+*:before{content:"";position:absolute;left:var(--size-32);bottom:100%;height:var(--space-16);border-left:var(--size-2) solid var(--tool-color)}
+/* A score in a ring */
+.tool-ring{display:grid;place-items:center;flex:none;width:var(--size-80);height:var(--size-80);border-radius:var(--radius-round);background:radial-gradient(closest-side,var(--scene-bg) 86%,transparent 88%),conic-gradient(var(--tool-color) calc(var(--v)*1%),var(--scene-fill) 0)}
+.tool-wait{display:grid;place-items:center;border-radius:var(--radius-badge);background:var(--scene-fill);color:var(--scene-soft)}
+.tool-wait svg{width:var(--size-24);height:var(--size-24)}
 .tool-pin{position:absolute;padding:var(--space-4);border-radius:var(--radius-pill) var(--radius-pill) var(--radius-pill) 0;background:var(--color-surface-raised);box-shadow:var(--shadow-2),var(--ring-control)}
-.tool-shot{display:block;width:100%;height:auto}
-.tool .scene-table,.tool .scene-code,.tool .scene-rows{margin:0}
-@media (max-width:480px){.tool-side{display:none}.tool-side.is-kept{display:block}.tool .is-extra{display:none}}
+.scene-btn.is-off{background:var(--scene-fill);color:var(--scene-soft)}
+}
+@layer components {
+.scene-thumb{display:block;flex:none;width:var(--size-40);height:var(--size-32);object-fit:cover;border-radius:var(--radius-badge)}
+.tool-demo{min-height:var(--size-120);grid-template-rows:auto 1fr;justify-items:center}
+.tool-demo>p{justify-self:start}
+.tool-demo .scene-btn{position:relative;align-self:center;padding:var(--space-8) var(--space-16)}
+.tool-demo .is-big{scale:1.12}
+.tool-demo .is-big svg{position:absolute;right:0;bottom:calc(-1*var(--space-20));width:var(--size-20);height:var(--size-20);color:var(--scene-ink)}
+.tool-clamp{min-height:2lh}
+.tool-score{gap:var(--space-16)}
+.tool-score p>*{display:block}
+.scene-row>.scene-end.scene-tabs{gap:var(--space-2)}
+}
+@layer components {
+/* Brand color: five to choose from, and the pages that take the chosen one */
+.tool-colors{gap:var(--space-12)}
+.tool-colors i{width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round);background:var(--scene-tone)}
+.tool-colors .is-tool{background:var(--tool-color)}
+.tool-colors .is-butter{background:var(--color-accent)}
+.tool-colors .is-lavender{background:var(--color-accent-lavender)}
+.tool-colors .is-on{box-shadow:0 0 0 var(--size-2) var(--scene-bg),0 0 0 var(--size-4) var(--scene-ink)}
+.tool-paint{display:block;height:var(--size-64);background:var(--tool-color)}
+.tool-mini>div{justify-items:start;gap:var(--space-12)}
+.tool-mini strong{min-height:3lh}
+/* A template with its slots, and a deck of pages */
+.scene .tool-slot{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-12);border-radius:var(--radius-badge);border:var(--size-1) dashed var(--scene-soft)}
+.scene .tool-slot:first-child{min-height:var(--size-80)}
+.tool-deck{display:grid;align-content:start}
+.tool-deck>*{box-shadow:0 0 0 var(--size-1) var(--scene-line),var(--shadow-2)}
+.tool-deck>*+*{margin-top:calc(-1*var(--space-64) - var(--space-24))}
+.tool-tight{gap:var(--space-8)}
+.tool-lines>*{display:block}
+.scene-icon.is-big{width:var(--size-32);height:var(--size-32);background:var(--scene-bg)}
+.scene .tool-drop{box-sizing:border-box;min-height:var(--size-64)}
+.tool-view{position:relative;flex:1;min-height:var(--size-240-280)}
+.tool-view>img{position:absolute;inset:0;box-shadow:0 0 0 var(--size-1) var(--scene-line)}
+.tool-view .tool-pin{top:34%;right:30%}
+.tool-big{padding:var(--space-4) 0}
+.scene-face.is-big{width:var(--size-32);height:var(--size-32)}
+.tool-same .scene-btn{text-align:center}
+.tool-same>div+div{border-top:var(--border-width-thin) solid var(--scene-line);gap:var(--space-8)}
+.tool-same>div:first-child{min-height:var(--size-96);align-content:center}
+.tool-center{justify-items:center}
+.tool-join{justify-content:center}
+/* A soft color stands at the left edge of a white or gray card, never behind it */
+.tool-tone{background:linear-gradient(90deg,var(--scene-tone) var(--size-4),transparent 0) var(--scene-bg)}
+.scene-row>.tool-tint.scene-icon{background:var(--scene-tone-soft)}
+.tool-locked{color:var(--scene-soft)}
+.tool-wait p{display:grid;justify-items:center;gap:var(--space-8)}
+@media (max-width:480px){.scene .is-extra{display:none}.tool-card,.tool-page{padding:var(--space-12)}.tool-two,.tool-three{gap:var(--space-8)}.tool-between{flex-wrap:wrap}.tool-title{white-space:normal}.tool-number{white-space:nowrap}.tool-mini .scene-btn{padding-inline:var(--space-8)}.tool-deck>:not(:last-child),.tool-three:has(.tool-mini)>:nth-child(n+3){display:none}.tool-deck>*+*{margin-top:0}.tool-three:has(.tool-mini){grid-template-columns:var(--grid-cols-2)}.tool-two .scene-row{gap:var(--space-8);padding-inline:var(--space-8)}.tool-same .tool-name{display:none}}
 }

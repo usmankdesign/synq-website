@@ -172,7 +172,6 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--color-platform-astro` | `#F041FF` |
 | `--color-platform-framer` | `#0055FF` |
-| `--color-platform-supabase` | `#3ECF8E` |
 | `--color-platform-webflow` | `#146EF5` |
 
 ### Colour: black overlays (5 to 95%)
@@ -734,7 +733,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--scene-fill` | `var(--color-surface-muted)` |
 | `--scene-ink` | `var(--color-text-primary)` |
 | `--scene-line` | `var(--color-border-card)` |
-| `--scene-pad` | `var(--space-24-40)` |
+| `--scene-pad` | `var(--space-24-32)` |
 | `--scene-soft` | `var(--color-text-secondary)` |
 | `--scene-tone` | `var(--color-accent)` |
 | `--scene-tone-soft` | `var(--color-accent-soft)` |

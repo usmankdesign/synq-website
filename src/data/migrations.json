@@ -437,8 +437,9 @@
         ],
         "example": {
           "kind": "redirects",
+          "say": "Old links and bookmarks still work",
           "app": "link",
-          "title": "Redirect list",
+          "title": "Old and new addresses",
           "tool": [
             "Signed off",
             "yellow"
@@ -468,13 +469,13 @@
             [
               "/about-us",
               "/about",
-              "301",
+              "Moved",
               "is-on"
             ],
             [
               "/blog/first-post",
               "/insights/first-post",
-              "301",
+              "Moved",
               "is-on"
             ],
             [
@@ -486,7 +487,7 @@
             [
               "/old-offer",
               "No longer needed",
-              "410",
+              "Gone",
               ""
             ]
           ],
@@ -506,13 +507,15 @@
         ],
         "example": {
           "kind": "parity",
+          "dark": true,
+          "say": "Google finds the page it knew",
           "app": "search",
           "title": "Old and new, compared",
           "tool": [
             "48 of 48 pages",
             "sky"
           ],
-          "alt": "Example of a comparison between the old and the new version of one page: title, description, main heading, canonical and structured data all match, and the page is ready.",
+          "alt": "Example of a comparison between the old and the new version of one page: title, description, main heading, address and page type all match, and the page is ready.",
           "page": "/guides/getting-started",
           "heads": [
             "Old site",
@@ -535,12 +538,12 @@
               "1"
             ],
             [
-              "Canonical",
-              "Itself",
-              "Itself"
+              "Address",
+              "Its own",
+              "Its own"
             ],
             [
-              "Structured data",
+              "Page type",
               "Article",
               "Article"
             ]
@@ -561,6 +564,7 @@
         ],
         "example": {
           "kind": "transfer",
+          "say": "Nothing is lost on the way",
           "app": "folder",
           "title": "Content transfer",
           "tool": [
@@ -614,6 +618,8 @@
         ],
         "example": {
           "kind": "speed",
+          "dark": true,
+          "say": "The page opens before people leave",
           "app": "gauge",
           "title": "Homepage on a phone",
           "tool": [
@@ -661,6 +667,7 @@
         ],
         "example": {
           "kind": "change",
+          "say": "You ask in your own words",
           "app": "sparkle",
           "title": "Website changes",
           "tool": [
@@ -699,6 +706,8 @@
         ],
         "example": {
           "kind": "watch",
+          "dark": true,
+          "say": "We look every week after the launch",
           "app": "reports",
           "title": "After launch",
           "tool": [

@@ -1,15 +1,15 @@
 # Tool
-The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Every platform is shown in the look of its own tools, drawn by us in our type, corners and spacing: the canvas and panels of Framer, the dark designer of Webflow, editor and terminal for Astro, logs, traces and deployments for Next.js, and GitHub, Supabase, a canvas and a terminal for the cleanup.
+The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Each one shows a piece of the platform that a client without a technical background understands: a page and the button that publishes it, a color and the pages that follow it, a visitor and how long the page takes. The rules for every picture are in `foundations/pictures.md`.
 
-**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`. Inside: `<div class="scene scene--black"><div class="scene-win is-dark is-fit tool tool--webflow is-cut">`. `.tool` gives the title bar (`tool-top`, `tool-key`), side panel (`tool-side`, `tool-item`), rail, canvas, fields (`tool-field`), the selection with its handles (`tool-select`, `tool-name`) and dots. `<Code lines numbers from>` writes code.
+**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`, each on `<Picture ground dark tool icon title sub end note alt>`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`.
 
-**Styles** `scene.css` (ground, windows, rows, table, pills, buttons), `tool.css` (the shared parts of a tool), one sheet for each platform (`tool-framer.css`, `tool-webflow.css`, `tool-code.css`, `tool-rescue.css`) and `tool-lines.css` for code. A page loads only its own.
+**Styles** `scene.css` (the frame, rows, pills, buttons) and `tool.css` (small pages, photos, swatches, columns, before and after, one large number).
 
-**Look** plain black or white ground, in turn. The window runs out of the picture at the bottom and the right, like a cropped screenshot. The platform's own color (`--color-platform-*`) marks one thing: what is selected. No gradients.
+**Look** plain black or white ground, in turn, the same space on all four sides. The platform's own color (`--color-platform-*`) marks one thing: what is selected. A soft color is a 4px edge on the left of a row.
 
-**Content** the site in the pictures is our own: synq.design, our pages, prices and headlines. Made-up numbers carry "Example". Faces are our own team.
+**Content** plain words, no code and no panels of settings. The site in the pictures is our own: synq.design. Made-up numbers carry "Example". Faces are our own team.
 
-**Small screens** side panels and `is-extra` parts go at 480px, the window fills the picture.
+**Small screens** parts marked `is-extra` and a third column go at 480px.
 
 **Accessibility** one image with a text alternative that says what the picture shows.
 

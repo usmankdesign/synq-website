@@ -229,7 +229,7 @@ comp('InsightCard', 'Content', 460, """
 # Insight card
 One article on `/insights`: its cover, topic, title, summary, date and reading time.
 
-**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`): a dark window with the check of the move (total, one tick for five pages, a row for each kind of page), and a black window with the steps in front of it, all on black (Usman, 2026-12-31) with white, gray and yellow; or a dotted map with a pin for each city (`.cover-map`). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
+**Markup** `<InsightCard article featured level="h3" />`; `level` is `h2` on its own page and `h3` under a section heading. The cover is a kind of `components/visuals/InsightVisual` (`insight-visual.css`) on the same frame as every picture (`foundations/pictures.md`): the check of a move in a dark window, or a map with a pin for each city, both on black (Usman, 2026-12-31). `.reading-time` (`reading-time.css`) sets the dot, the clock and the minutes after the date.
 
 **Layout** the cover on top, inset by `--card-media-inset`. In the list (`--list`): white with a light border, three in a row; topic and date in one row over a line, then the title with an arrow tile and the summary cut at two lines; every cover is 3 by 2. `--featured`, for the newest article on top of the page, is a Mist card that puts it beside the text above 1000px, centers the text on the picture and adds a button.
 
@@ -316,27 +316,27 @@ The words "Learn more" and text links that go deeper: glossary terms, articles, 
 
 comp('Tool', 'Content', 560, """
 # Tool
-The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Every platform is shown in the look of its own tools, drawn by us in our type, corners and spacing: the canvas and panels of Framer, the dark designer of Webflow, editor and terminal for Astro, logs, traces and deployments for Next.js, and GitHub, Supabase, a canvas and a terminal for the cleanup.
+The pictures of the development pages: "What you get" and the cards of "Why Astro" and "Why Next.js". Each one shows a piece of the platform that a client without a technical background understands: a page and the button that publishes it, a color and the pages that follow it, a visitor and how long the page takes. The rules for every picture are in `foundations/pictures.md`.
 
-**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`. Inside: `<div class="scene scene--black"><div class="scene-win is-dark is-fit tool tool--webflow is-cut">`. `.tool` gives the title bar (`tool-top`, `tool-key`), side panel (`tool-side`, `tool-item`), rail, canvas, fields (`tool-field`), the selection with its handles (`tool-select`, `tool-name`) and dots. `<Code lines numbers from>` writes code.
+**Markup** one component per page in `src/components/visuals/`: `FramerVisual`, `WebflowVisual`, `AstroVisual`, `NextPageVisual`, `RescueVisual`, each on `<Picture ground dark tool icon title sub end note alt>`. The page hands it to `<ServicePage visual>` and `<SceneCards visual>`; the data holds only `{ pic, ground, alt }`.
 
-**Styles** `scene.css` (ground, windows, rows, table, pills, buttons), `tool.css` (the shared parts of a tool), one sheet for each platform (`tool-framer.css`, `tool-webflow.css`, `tool-code.css`, `tool-rescue.css`) and `tool-lines.css` for code. A page loads only its own.
+**Styles** `scene.css` (the frame, rows, pills, buttons) and `tool.css` (small pages, photos, swatches, columns, before and after, one large number).
 
-**Look** plain black or white ground, in turn. The window runs out of the picture at the bottom and the right, like a cropped screenshot. The platform's own color (`--color-platform-*`) marks one thing: what is selected. No gradients.
+**Look** plain black or white ground, in turn, the same space on all four sides. The platform's own color (`--color-platform-*`) marks one thing: what is selected. A soft color is a 4px edge on the left of a row.
 
-**Content** the site in the pictures is our own: synq.design, our pages, prices and headlines. Made-up numbers carry "Example". Faces are our own team.
+**Content** plain words, no code and no panels of settings. The site in the pictures is our own: synq.design. Made-up numbers carry "Example". Faces are our own team.
 
-**Small screens** side panels and `is-extra` parts go at 480px, the window fills the picture.
+**Small screens** parts marked `is-extra` and a third column go at 480px.
 
 **Accessibility** one image with a text alternative that says what the picture shows.
 """, grab(open(D + '/services/webflow-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
 comp('Scene', 'Content', 400, """
 # Scene
-The small pictures in the cards of `<SelfCheck>`, written as data: one white window on the light tint of its card. The large pictures of the development pages are drawn by hand, see Tool; both share the windows, rows and pills of `scene.css`.
+The small pictures in the cards of `<SelfCheck>`, written as data: one white window on the light gray of its card. The large pictures use the same windows, rows and pills through `<Picture>`, see Tool and `foundations/pictures.md`.
 
 **Markup** `<Scene example={{ ground, alt, wins: [...] }} />`. A window has a `bar` (mark, name, quiet text, things at the right), `dark`, `fit` (as tall as its content inside a self check, out of the picture at the bottom elsewhere) and a `body` of blocks: `rows`, `kv`, `field`, `line`, `looks`, `msg`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `icon/layout`, `ok` (`<SceneBit>`).
 
-**Look** `ground: "soft"` takes the tint from the card around it; black and white are plain. A light outline and a soft shadow, no gradients. Color only marks a state.
+**Look** `ground: "soft"` is the light gray inside a card; black and white are plain. A light outline and a soft shadow, no gradients. Color only marks a state.
 
 **Content** made-up numbers carry "Example".
 
@@ -385,7 +385,7 @@ A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". 
 
 **Markup** `<SelfCheck signs={[{ name, text, cause, fix, need, picture }]} results={...} />`; `picture` is the data of a `<Scene>` with `ground: "soft"`. Three results: none, one or two, three or more.
 
-**Look** every card in its own soft color: butter, rose, sky, lavender, mint, peach, the edges of the next two below. The picture stands on the lighter tint. The result is mint without a sign, butter with one or two, rose from three; its labels have the colors of the audit board. A line of six steps fills as you answer, darker for a yes, with the score beside it.
+**Look** white cards with a light outline on a Mist section. Each sign has one soft color, butter, rose, sky, lavender, mint, peach, only as an edge on the left; the picture stands on light gray. The rows of the result are light gray with the color of their decision on the left. A line of six steps fills as you answer, darker for a yes, with the score beside it.
 
 **Behaviour** a form with radio buttons, CSS `:has()` and a CSS counter, no script. "Start again" is a reset button. Nothing is stored or sent.
 
@@ -402,7 +402,7 @@ What a code audit hands over, on one screen: twelve parts of an example product 
 
 **Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
-**Look** a white board. Every column stands on the light tint of its decision: keep mint, repair butter, redesign lavender, rebuild rose. The cards are white; the picked one has the full color and a black edge, and its details the same color. The bar at the end shows how many days go to each decision, added up from the cards.
+**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
 
 **Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 
@@ -778,32 +778,32 @@ What you get, as six numbered results in one white frame. Each says what usually
 
 comp('ResultVisual', 'Content', 560, """
 # Result visual
-The picture on the right of the value tabs: one calm white window in the middle of a Mist stage, with a small note on its corner that says the outcome.
+The picture on the right of the value tabs, written as data: one window on a plain black or white ground with the same space on all sides and a note at the bottom that says the outcome. It uses the frame of `<Picture>`; the rules for every picture are in `foundations/pictures.md`.
 
-**Markup** `<ResultVisual example={{ kind: 'headline', title, alt, done, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`), `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). The development pages use `<Scene>` instead. A new service page gets its own file with six new ideas, or shares one with a neighbour in the same field, always with its own content.
+**Markup** `<ResultVisual example={{ kind: 'headline', ground, dark, title, alt, done, say, ... }} />`. This is the frame; the pictures live in `src/components/visuals/`, one file for each service page with its own stylesheet, so a page loads only its own six: `BrandVisual` (`scale`, `logo`, `palette`, `rules`, `launch`, `folder`), `WebsiteVisual` (`headline`, `answer`, `site`, `editor`, `booking`, `checks`), `ProductVisual` (`onboard`, `flow`, `dash`, `agent`, `states`, `system`), `MobileVisual` (`first`, `platforms`, `reach`, `offline`, `notify`, `store`), `MotionVisual` (`player`, `board`, `curve`, `timeline`, `formats`, `export`), `DeckVisual` (`outline`, `slide`, `growth`, `mail`, `match`, `master`). The development pages draw theirs on `<Picture>`, see Tool. A new service page gets its own file with six new ideas, or shares one with a neighbour in the same field, always with its own content.
 
 **A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
 
 **The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
 
-**Pictures of an app** the mobile page shows finished interface cards on the stage (`.app`), without a phone, a table or an outcome note: a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two message cards, a small dashboard, 344px high. They share 24px corners, an outline icon and an 18px title in the head with a status on the right, and a gray label over a black value. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
+**Pictures of an app** the mobile page shows finished interface cards (`.app`), without a phone, in the same window as the others. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
 **The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
 
-**Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
+**Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`). A part that only one page uses stays in that page's stylesheet.
 
 **Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 
-**Same in every one** much room around the window, a 48px header, 24px inside, 12px between parts, 40px rows, caption text, "Example" at the top left. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
+**Same in every one** the ground, the space on all sides, the bar with icon, name and "Example", and the note with the result. **Different in every one** the content: one simple idea, shown as a real product screen: real names, prices and controls, never gray bars in place of text.
 
 **Content** made-up content is always marked "Example". Never put words, numbers or a review in a client's mouth.
 
 **Motion** the parts arrive one after the other when the tab opens (`--i`, `--visual-stagger`). With reduced motion the finished picture stands still.
 
 **Tokens** `--visual-*`.
-""", grab(WD, r'<div class="visual visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
+""", grab(WD, r'<div class="scene[^"]*visual--headline".*?(?=</div>\s*</div>\s*<div class="value-panel")'))
 
 comp('CompareTable', 'Content', 620, """
 # Compare table

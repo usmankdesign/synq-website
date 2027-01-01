@@ -43,5 +43,5 @@ const icon = (name: string) => `ui/${name}` as IconName;
 <div class="visual-score"><p><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray={`${x.score[0]} 100`} /></svg><strong>{x.score[0]}</strong></p><p><strong>{x.score[1]}</strong><span class="visual-quiet">{x.score[2]}</span></p></div>
 <ul class="visual-rows visual-rows--icons">{x.rows.map(([i, name, text, tone]: string[], n: number) => <li style={at(n * 2)}><Tile icon={i} tone={tone} /><span>{name}</span><b>{text}</b><CheckMark /></li>)}</ul>
 </>}
-{x.phone && <img slot="over" class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
+{x.phone && <img class="visual-phone" src={x.phone} alt="" loading="lazy" style={at(4)}>}
 </ResultVisual>

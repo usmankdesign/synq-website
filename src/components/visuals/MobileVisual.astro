@@ -22,7 +22,7 @@ const turn = (i: number) => `rotate(${i * 4.5 - 90} 100 100)`;
 const chart = 'M0 73C6 74 11 76 17 77S27 76 33 74S44 71 50 64S60 45 67 37S77 25 83 20S94 15 100 13';
 ---
 <ResultVisual example={x}>
-<div slot="over" class={`app app--${x.kind}`}>
+<div class={`app app--${x.kind}`}>
 {x.kind === 'first' && <Fragment>
 <svg class="app-links" viewBox="0 0 472 344" preserveAspectRatio="none" aria-hidden="true"><path d="M236 86V97Q236 107 226 107H114Q104 107 104 117V129M236 97Q236 107 246 107H358Q368 107 368 117V129M104 215V226Q104 236 114 236H226Q236 236 236 246V258M368 215V226Q368 236 358 236H246Q236 236 236 246" /></svg>
 {x.nodes.map(([mark, tone, step, time, name, text]: string[], i: number) => <div class={`app-node is-${tone}`} style={at(i * 2)}><p><span>{step}</span><span>{time}</span></p><p class="visual-row"><Tile icon={mark} /><span class="visual-name"><span>{name}</span><span class="visual-quiet">{text}</span></span></p></div>)}

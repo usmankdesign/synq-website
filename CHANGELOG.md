@@ -7,7 +7,8 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - One color, one meaning: strategy lavender, design peach, build sky, growth mint, AI butter; in the pictures added, passed and live are mint, removed and wrong are rose. Changed in the schedules, the service pills on pricing and the pictures of "What you get" on all 11 service pages.
 - Text and icons on a soft color are near-black instead of a dark partner color.
 - The neutrals follow the palette: main text `#141414`, secondary `#3F3F3F`, tertiary `#717171`, lines and hovers `#E6E6E6`. Mist stays `#F4F4F4`, black surfaces and buttons stay black. The yellow hover is `#F5DA3D`, the light yellows `#FFF7C7` and `#FFF1A3`.
-- "Sound familiar?" and "What the audit hands you" are no longer black (Usman): each sign card has its own soft color with the picture on its light tint, and the audit board is white with one color for each decision, keep mint, repair butter, redesign lavender, rebuild rose. New on the board: a bar that shows where the days go.
+- One visual system for every picture (Usman; `design-system/foundations/pictures.md`): one frame (`<Picture>`, also inside `<ResultVisual>`), plain black or white ground in turn, the same space on all sides, one idea in plain words and one note with the result. Redrawn in it: the pictures of the five development pages, which now read without technical knowledge, the 36 pictures of the six design pages, `/migrations` and the covers of the articles.
+- "Sound familiar?" and "What the audit hands you" (Usman): white cards on light gray, with the extended colors only as an edge on the left. New on the board: a bar that shows where the days go.
 - The deep gradients are in the system and on no page yet.
 
 ## 9.58.0 · 2027-01-01
@@ -24,6 +25,9 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - The eyebrow above the title of a platform page carries the platform's logo in its own colors (Usman).
 - The cards section of a service page can carry a text link (`cards.link`).
 - Whole site: a click on a tab or an option close to the header no longer moves the page (`label>.sr-only` in `utilities.css`).
+
+## 9.57.4 · 2027-01-01
+- The 89transfers logo is gone from the logo strip on every page (Usman).
 
 ## 9.57.3 · 2027-01-01
 - Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.

@@ -32,8 +32,6 @@
 .visual-ghosts i:last-child{opacity:var(--opacity-1);box-shadow:var(--ring-control-active)}
 .visual .visual-ease li{display:grid;grid-template-columns:var(--size-40) minmax(0,1fr) auto;gap:var(--space-8);align-items:center;min-height:var(--size-40);border-top:var(--border-width-thin) solid var(--visual-edge)}
 .visual-ease li i{display:block;height:var(--size-8);border-radius:var(--radius-pill);background:var(--visual-tone)}
-.visual .visual-token{margin:var(--space-12) calc(-1*var(--space-16-24)) calc(-1*var(--space-16-24));padding:var(--space-12) var(--space-16-24);background:var(--color-surface-inverse);color:var(--color-text-inverse)}
-.visual-token b{color:var(--color-accent)}
 /* A timeline under the card it moves: each part starts a little later */
 .visual-body:has(>.visual-paper+.visual-keys){gap:0}
 .visual-paper:has(.visual-product){justify-items:center}

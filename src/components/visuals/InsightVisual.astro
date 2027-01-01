@@ -1,24 +1,23 @@
 ---
 // InsightVisual: the covers of the articles in /insights. kinds: migration, agencies. An article names its kind in the front matter (`cover`).
-// A dark window with the check of the move (pages that match, one tick for five pages, a row for each kind), and in front of it the black window where the work is done.
+// migration: a black window on <Picture> with the check of the move (pages that match, one tick for five pages, a row for each kind) and the result in the note.
 // agencies: the United States in dots with a pin in each city of the article, and nothing else (Usman, 2026-12-31: simple and clean).
-// Black, white, gray and yellow only. The numbers belong together: the rows add up to the total, and the black window repeats them.
-// For a screen reader it is one picture: `alt`. See design-system/components/insight-card.md.
+// Black, white, gray and yellow only. The numbers belong together: the rows add up to the total. In a small card only the total and the ticks stay.
+// For a screen reader it is one picture: `alt`. See design-system/foundations/pictures.md.
 import maps from '../../data/dot-maps.json';
 import CheckMark from '../CheckMark.astro';
-import Icon from '../Icon.astro';
-import '../../../css/components/visual.css';
-import '../../../css/components/code-font.css';
+import Picture from '../Picture.astro';
+import '../../../css/components/scene.css';
 import '../../../css/components/insight-visual.css';
 interface Props { kind: string }
 const { kind } = Astro.props;
-interface Cover { alt: string; place: string[]; status: string; total: number; label: string; tabs: string[]; kinds: [string, number][]; ask: string; steps: [string, string][] }
+interface Cover { alt: string; title: string; sub: string; total: number; label: string; note: [string, string, string]; kinds: [string, number][] }
 const covers: Record<string, Cover> = {
   migration: {
-    alt: 'Example of a website migration with Claude Code: a report in which all 250 pages match the old site, and the four steps that led to it, from the list of 250 addresses to a comparison with 0 problems.',
-    place: ['yoursite.com', 'Migration'], status: 'Ready to launch', total: 250, label: 'of 250 pages match', tabs: ['Pages', 'Links'],
+    alt: 'Example of a website migration with Claude Code: all 250 pages match the old site, from 212 articles to 2 legal pages, and the comparison found 0 problems.',
+    title: 'yoursite.com', sub: 'Migration', total: 250, label: 'of 250 pages match',
     kinds: [['Articles', 212], ['Case studies', 16], ['Services', 9], ['Landing pages', 8], ['Company', 3], ['Legal', 2]],
-    ask: 'Move yoursite.com to Astro', steps: [['List addresses', '250'], ['Import articles', '212'], ['Write redirects', '38'], ['Compare pages', '0 problems']] },
+    note: ['ok', 'Ready to launch', 'Every page compared, 0 problems'] },
 };
 // The dots are those of <LocationMap>. x and y: the city on that map in %, worked out with the projection of tools/dot_maps.mjs.
 const map = {
@@ -31,24 +30,13 @@ const x = covers[isMap ? 'migration' : kind];
 if (!x) throw new Error(`Insights: there is no cover "${kind}"`);
 const ticks = x.kinds.flatMap(([, n], i) => Array.from({ length: Math.round(n / 5) }, () => i + 1));
 ---
-{isMap ? <div class="visual visual--cover visual--map" role="img" aria-label={map.alt}>
+{isMap ? <div class="scene scene--black cover cover--map" role="img" aria-label={map.alt}>
 <div class="cover-map">
 <svg viewBox={`-.5 -.5 ${maps.us.rows[0]!.length} ${maps.us.rows.length}`}><path d={map.dots} /></svg>
 {map.pins.map(([x, y]) => <i style={`--pin-x:${x}%;--pin-y:${y}%`}></i>)}
 </div>
-</div> : <div class="visual visual--cover" role="img" aria-label={x.alt}>
-<div class="cover">
-<div class="cover-page">
-<p class="cover-bar"><span class="cover-logo"><Icon name="ui/globe" /></span><span>{x.place[0]}</span><i>/</i><strong>{x.place[1]}</strong><span class="cover-status">{x.status}</span></p>
-<div class="cover-report">
-<div class="cover-total"><p><strong>{x.total}</strong>{x.label}</p><p class="cover-tabs">{x.tabs.map((t, i) => <span class={i ? undefined : 'is-active'}>{t}</span>)}</p></div>
+</div> : <Picture ground="black" dark class="cover" icon="ai/claude" title={x.title} sub={x.sub} end={['pill/gray/Example']} note={x.note} alt={x.alt}>
+<p class="cover-total"><strong>{x.total}</strong>{x.label}</p>
 <p class="cover-ticks">{ticks.map(k => <i class={`cover-kind-${k}`}></i>)}</p>
-<ul class="cover-kinds">{x.kinds.map(([name, n], i) => <li><i class={`cover-kind-${i + 1}`}></i>{name}<span>{n}</span><span class="cover-match"><CheckMark />Matched</span></li>)}</ul>
-</div>
-</div>
-<div class="cover-work">
-<p class="cover-ask"><Icon name="ai/claude" />{x.ask}</p>
-<ul>{x.steps.map(([name, result]) => <li><CheckMark />{name}<span>{result}</span></li>)}</ul>
-</div>
-</div>
-</div>}
+<ul class="cover-kinds">{x.kinds.map(([name, n], i) => <li><i class={`cover-kind-${i + 1}`}></i>{name}<span>{n}</span><CheckMark /></li>)}</ul>
+</Picture>}

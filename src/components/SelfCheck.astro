@@ -6,7 +6,7 @@ import Scene, { type SceneData } from './Scene.astro';
 import '../../css/components/self-check.css';
 interface Props { signs: { name: string; text: string; cause: string; help: string; fix: string; picture: SceneData }[]; results: { id: 'none' | 'few' | 'many'; name: string; text: string }[]; cta: { href: string; label: string } }
 const { signs, results, cta } = Astro.props;
-// Each card has its own soft color. Where the color stands for a decision (keep mint, repair butter, redesign lavender, rebuild rose), card and answer agree.
+// Each card has its own soft color at the left edge. Where the color stands for a decision (keep mint, repair butter, redesign lavender, rebuild rose), card and answer agree.
 const tones = ['butter', 'rose', 'sky', 'lavender', 'mint', 'peach'];
 const decision: Record<string, string> = { Keep: 'mint', Repair: 'butter', Redesign: 'lavender', Rebuild: 'rose' };
 ---
@@ -20,7 +20,7 @@ const decision: Record<string, string> = { Keep: 'mint', Repair: 'butter', Redes
 <div class="self-card self-result" role="status">
 <div class="self-text">{results.map(r => <div data-result={r.id}><h3 class="text-heading-4">{r.name}</h3><p class="text-lead">{r.text}</p></div>)}
 <div class="self-answers"><Button href={cta.href} variant="primary">{cta.label}</Button><button class="button" type="reset">Start again</button></div></div>
-<ul>{signs.map((s, i) => <li data-sign={i + 1}><span class={`self-help is-${decision[s.help]}`}>{s.help}</span><p><strong>{s.name}</strong><span>{s.fix}</span></p></li>)}</ul>
+<ul>{signs.map((s, i) => <li data-sign={i + 1} class={`is-${decision[s.help]}`}><span class="self-help">{s.help}</span><p><strong>{s.name}</strong><span>{s.fix}</span></p></li>)}</ul>
 </div>
 <p class="self-score"><span>Your score</span><b></b></p>
 </form>

@@ -1,7 +1,7 @@
 /* Pictures of the mobile app page: finished interface cards on the stage. A flow, a settings window, a gauge, a list, two message cards, a small dashboard. At most about 340px high. The stage and shared parts: visual.css. */
 @layer components {
 .app{position:relative;display:grid;gap:var(--space-12);height:calc(var(--size-320) + var(--size-24));box-sizing:border-box}
-.app-card,.app--platforms,.app--store{box-sizing:border-box;border-radius:var(--radius-surface);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-raised),var(--elevation-overlay)}
+.app-card{box-sizing:border-box;border-radius:var(--radius-surface);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-raised),var(--elevation-overlay)}
 .app-card{display:grid;padding:var(--space-16) var(--space-20)}
 .app-title{font-size:var(--text-lead-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .app-head{display:flex;align-items:center;gap:var(--space-8)}
@@ -12,7 +12,6 @@
 .app-ends{display:flex;justify-content:space-between}
 /* A flow: a colored head on each node, dashed lines between them */
 .app--first{grid-template-columns:var(--grid-cols-2);justify-items:center;align-content:space-between;gap:0 var(--space-24)}
-.app--first:before{content:"";position:absolute;inset:calc(-1*var(--space-96));background:radial-gradient(var(--color-border-default) var(--size-1),transparent var(--size-1)) 0 0/var(--size-16) var(--size-16)}
 .app-node{position:relative;width:calc(var(--size-240) - var(--space-32));max-width:100%;box-sizing:border-box;overflow:hidden;border:var(--border-width-thin) solid var(--visual-tone);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--elevation-overlay)}
 .app-node:is(:nth-of-type(1),:nth-of-type(4)){grid-column:1/-1}
 .app-node:nth-of-type(2){justify-self:start}
@@ -24,8 +23,9 @@
 .visual .app-links{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--color-text-secondary);stroke-width:1.5;stroke-dasharray:4 4}
 .app-links path{vector-effect:non-scaling-stroke}
 .app-or{position:absolute;top:50%;left:50%;border-radius:var(--radius-pill);background:var(--visual-bg);translate:-50% -50%}
-/* A settings window */
-.app--platforms{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;overflow:hidden}
+/* A settings window and a dashboard reach the edges of their window */
+.visual .visual-body:has(>.app--platforms){align-content:stretch;padding:0 0 var(--space-12)}
+.app--platforms{height:auto;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;overflow:hidden}
 .app-side{padding:var(--space-16) var(--space-12);border-right:var(--border-width-thin) solid var(--visual-edge)}
 .visual .app-side>p{padding:0 var(--space-8) var(--space-4)}
 .visual .app-side ul+p{padding-top:var(--space-12)}
@@ -45,7 +45,6 @@
 .app-wheel{display:grid;text-align:center;line-height:var(--size-20);mask:linear-gradient(transparent,var(--color-surface-inverse) 35% 65%,transparent)}
 .app-days{display:flex;justify-content:space-between}
 .app-days span{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round)}
-.app-days .is-on{background:var(--color-accent-sky)}
 .app-date{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);box-shadow:var(--ring-control)}
 /* A gauge, and a card for each hand */
 .app--reach{grid-template-columns:minmax(0,5fr) minmax(0,3fr);grid-template-rows:var(--grid-cols-2)}
@@ -92,11 +91,11 @@
 .app-faces{display:flex}
 .app-faces img{width:var(--size-32);height:var(--size-32);box-sizing:border-box;border:var(--border-width-thick) solid var(--visual-bg)}
 .app-faces img+img{margin-left:var(--space-n8)}
-.app-button{display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
+.app-button{white-space:nowrap;display:flex;align-items:center;gap:var(--space-8);height:var(--size-32);padding:0 var(--space-16);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
 .app-button.is-dark{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .app-button svg{color:var(--color-accent)}
 /* A small dashboard */
-.app--store{grid-template-rows:auto auto minmax(0,1fr);padding:var(--space-16)}
+.app--store{grid-template-rows:auto auto minmax(0,1fr)}
 .visual .app--store ul{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8)}
 .app--store .app-card{border-radius:var(--radius-surface-sm);box-shadow:var(--ring-control)}
 .app--store li{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-12);padding:var(--space-12)}
@@ -113,5 +112,5 @@
 .app-tip .visual-row>b:first-child{font-size:var(--text-lead-size)}
 @media (prefers-reduced-motion:no-preference){.is-active .app-links{animation:app-flow var(--duration-1200) linear 3}}
 @keyframes app-flow{to{stroke-dashoffset:-16}}
-@media (max-width:480px){.app-title{font-size:var(--text-body-size)}.app-node:is(:nth-of-type(2),:nth-of-type(3)) .visual-tile,.app-side,.app--reach .app-ends,.app-hello b,.app-or,.app-plot .app-ends span:is(:nth-child(2),:nth-child(3)),.app--reach .visual-name span+span,.app--notify dl :nth-child(3),.app--notify .visual-quiet,.app--store .visual-tile,.app-tip>.visual-quiet{display:none}.app--first{gap:0 var(--space-12)}.app--platforms{grid-template-columns:var(--grid-cols-1)}.app--reach{grid-template-columns:var(--grid-cols-2);grid-template-rows:auto minmax(0,1fr)}.app--reach>:first-child{grid-area:auto/span 2;padding-bottom:var(--space-12)}.app--reach>:nth-child(n+2){padding:var(--space-12)}.visual .app-gauge{width:68%;margin:0 auto var(--space-8)}.app-faces{flex:1}.app--notify dl{grid-template-columns:var(--grid-cols-2)}.app--store li{grid-template-columns:auto}}
+@media (max-width:480px){.app-title{font-size:var(--text-body-size)}.app-node:is(:nth-of-type(2),:nth-of-type(3)) .visual-tile,.app-side,.app--reach .app-ends,.app-hello b,.app-or,.app-plot .app-ends span:is(:nth-child(2),:nth-child(3)),.app--reach .visual-name span+span,.app--notify dl :nth-child(3),.app--notify .visual-quiet,.app-button svg,.app--store .visual-tile,.app-tip>.visual-quiet{display:none}.app--first{gap:0 var(--space-12)}.app--platforms{grid-template-columns:var(--grid-cols-1)}.app--reach{grid-template-columns:var(--grid-cols-2);grid-template-rows:auto minmax(0,1fr)}.app--reach>:first-child{grid-area:auto/span 2;padding-bottom:var(--space-12)}.app--reach>:nth-child(n+2){padding:var(--space-12)}.visual .app-gauge{width:68%;margin:0 auto var(--space-8)}.app-faces{flex:1}.app--notify dl{grid-template-columns:var(--grid-cols-2)}.app--store li{grid-template-columns:auto}}
 }

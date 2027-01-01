@@ -12,7 +12,6 @@
 .trust-marquee .trust-logo[src*="compound"]{height:var(--size-32)}
 .trust-marquee .trust-logo[src*="workwize"]{height:var(--size-24)}
 .trust-marquee .trust-logo[src*="aipenguin"]{height:var(--size-24)}
-.trust-marquee .trust-logo[src*="89transfers"]{height:var(--size-24)}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.trust-marquee ul{animation:none;flex-wrap:wrap;width:auto}.trust-marquee ul li[aria-hidden]{display:none}.trust-marquee{-webkit-mask:none;mask:none}}
 @media (prefers-reduced-motion:reduce) and (max-width:900px){.trust{flex-wrap:wrap;gap:var(--space-16)}.trust-marquee{flex-basis:100%}.trust-marquee ul{gap:var(--space-8) var(--space-24)}.trust-marquee li{padding:0}}
