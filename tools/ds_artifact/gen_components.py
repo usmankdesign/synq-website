@@ -1198,7 +1198,7 @@ for name, (readme, prev) in list(COMPS.items()):
         k = prev.rfind('</div>\n')
         prev = prev[:k] + extra_body + prev[k:]
     COMPS[name] = (readme, prev)
-missing = [n for n in COMPS if n not in A11Y]
+missing = [n for n, (readme, _) in COMPS.items() if '**Accessibility**' not in readme]
 assert not missing, missing
 
 for name, (readme, prev) in COMPS.items():
