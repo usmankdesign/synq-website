@@ -38,7 +38,7 @@
 .move-chart{position:relative;border-bottom:var(--border-width-thin) solid var(--visual-edge)}
 .visual .move-chart svg{display:block;width:100%;height:var(--size-96);fill:none;stroke:var(--color-surface-inverse);stroke-width:var(--border-width-thick)}
 .move-chart path{vector-effect:non-scaling-stroke}
-.move-chart path:first-child{fill:var(--color-accent-blue-soft);stroke:none}
+.move-chart path:first-child{fill:var(--color-accent-sky-soft);stroke:none}
 /* The launch stands at 36% of the weeks shown */
 .move-chart span{position:absolute;top:0;bottom:0;left:36.4%;padding-left:var(--space-8);border-left:var(--border-width-thin) dashed var(--color-border-hover);color:var(--color-text-secondary)}
 .visual .move-rows li{grid-template-columns:auto minmax(0,1fr) auto auto;min-height:var(--size-48)}

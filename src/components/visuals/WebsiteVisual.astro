@@ -21,7 +21,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 </>}
 {x.kind === 'answer' && <>
 <p class="visual-ask" style={at(0)}>{x.ask}</p>
-<div class="visual-reply" style={at(3)}><Tile icon="sparkle" tone="blue" /><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
+<div class="visual-reply" style={at(3)}><Tile icon="sparkle" tone="sky" /><div><p>{x.answer}</p><ol>{x.steps.map((t: string, i: number) => <li style={at(4 + i)}><b>{i + 1}</b>{t}</li>)}</ol></div></div>
 <p class="visual-source" style={at(8)}><Tile icon="book" /><span><strong>{x.source[0]}</strong>{x.source[1]}</span><b class="visual-pill">{x.source[2]}</b></p>
 <p class="visual-prompt"><span>{x.prompt}</span><i><Icon name="arrow-right" /></i></p>
 </>}

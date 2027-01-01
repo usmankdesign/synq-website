@@ -474,7 +474,7 @@ A solid icon in a small rounded tile, before the text it stands for: 40px for a 
 
 **Tokens** `--icon-tile-size`, `--icon-tile-size-sm`, `--icon-tile-icon-size`, `--icon-tile-icon-size-sm`, `--icon-tile-radius`, `--icon-tile-radius-sm`, `--icon-tile-bg`, `--icon-tile-color`, `--icon-tile-ring`, `--icon-tile-active-bg`, `--icon-tile-active-color`, `--icon-tile-raised-bg`, `--icon-tile-solid-bg`, `--icon-tile-solid-color`.
 
-**Tones** `tone="pink"`, `"orange"` and `"blue"` are only for the lanes of a schedule.
+**Tones** `tone="lavender"`, `"peach"` and `"sky"` are only for the lanes of a schedule.
 """, '<div style="display:flex;gap:16px;align-items:center">' + ''.join(re.findall(r'<span class="icon-tile" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6] + re.findall(r'<span class="icon-tile icon-tile--sm" aria-hidden="true"><svg.*?</svg>\s*</span>', S, re.S)[:6]) + '</div>')
 
 comp('MotionClip', 'Content', 480, """
@@ -701,7 +701,7 @@ How a monthly plan works: the client's teams, Synq under them with the people an
 
 **Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
 
-**Color** a pill has the light tint of its area: `design` pink, `build` blue, `growth` orange, `ai` yellow.
+**Color** a pill has the color of its area: `design` peach, `build` sky, `growth` mint, `ai` butter.
 
 **Tokens** `--team-plan-*`.
 """, grab(PP, r'<div class="team-plan">.*?(?=<div class="pricing-row)'), bg='var(--color-surface-muted)')
@@ -792,7 +792,7 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 
@@ -841,7 +841,7 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
-**Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+**Color** each lane has one light tint of the extended palette: strategy lavender, design peach, build sky. The client's own lane is neutral gray.
 
 **Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 

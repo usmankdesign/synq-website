@@ -68,7 +68,7 @@
 .visual-records .visual-tile{width:var(--size-24);height:var(--size-24)}
 .visual-records span:last-child{text-align:right}
 .visual-limit{height:var(--size-8);margin-top:var(--space-8);border-radius:var(--radius-pill);background:var(--color-surface-muted)}
-.visual-limit i{display:block;height:100%;border-radius:inherit;background:var(--color-accent-blue)}
+.visual-limit i{display:block;height:100%;border-radius:inherit;background:var(--color-accent-sky)}
 @media (prefers-reduced-motion:no-preference){
 .is-active .visual-graph path:nth-child(3){animation:visual-draw var(--motion-loop-pulse) var(--motion-ease) backwards}
 .is-active .visual-head-line i{animation:visual-play var(--motion-loop-pulse) var(--motion-ease-linear) backwards}

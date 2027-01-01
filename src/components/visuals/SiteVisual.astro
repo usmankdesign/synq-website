@@ -19,11 +19,11 @@ const icon = (name: string) => `ui/${name}` as IconName;
 
 {x.kind === 'frames' && <div class="visual-paper"><ul class="visual-frames">{x.frames.map(([name, size]: string[], i: number) => <li style={at(i * 3)}>
 <p class="visual-row is-between"><strong>{name}</strong><span class="visual-quiet">{size}</span></p>
-<div class="visual-mini"><p><strong class="visual-mini-title">{x.page[0]}</strong><span class="visual-quiet">{x.page[1]}</span><b class="visual-button">{x.page[2]}</b></p><i class={`is-${['blue', 'blue', 'blue'][i]}`}><Tile icon={x.page[3]} /></i></div>
+<div class="visual-mini"><p><strong class="visual-mini-title">{x.page[0]}</strong><span class="visual-quiet">{x.page[1]}</span><b class="visual-button">{x.page[2]}</b></p><i class={`is-${['sky', 'sky', 'sky'][i]}`}><Tile icon={x.page[3]} /></i></div>
 </li>)}</ul></div>}
 
 {x.kind === 'motion' && <>
-<div class="visual-stagebox">{[0, 1, 2, 3].map(i => <div class="visual-card visual-row" style={`--n:${i}`}><Tile icon={x.card[0]} tone="blue" /><p class="visual-name"><strong>{x.card[1]}</strong><span class="visual-quiet">{x.card[2]}</span></p></div>)}</div>
+<div class="visual-stagebox">{[0, 1, 2, 3].map(i => <div class="visual-card visual-row" style={`--n:${i}`}><Tile icon={x.card[0]} tone="sky" /><p class="visual-name"><strong>{x.card[1]}</strong><span class="visual-quiet">{x.card[2]}</span></p></div>)}</div>
 <div class="visual-tracks"><ol>{x.ruler.map((t: string) => <li>{t}</li>)}</ol>
 {x.tracks.map(([name, value, tone, from, to]: [string, string, string, number, number], i: number) => <p style={at(i * 2)}><span>{name}</span><span class="visual-track"><b class={`is-${tone}`} style={`left:${from}%;right:${100 - to}%`}>{value}</b></span></p>)}
 <i class="visual-playhead"></i></div>
@@ -36,7 +36,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 </div></div>}
 
 {x.kind === 'search' && <>
-<div class="visual-card visual-stack visual-hit"><p class="visual-row"><Tile icon={x.hit[0]} tone="blue" /><span class="visual-name"><strong>{x.hit[1]}</strong><span class="visual-quiet">{x.hit[2]}</span></span></p><p><strong class="visual-hit-title">{x.hit[3]}</strong></p><p class="visual-quiet">{x.hit[4]}</p></div>
+<div class="visual-card visual-stack visual-hit"><p class="visual-row"><Tile icon={x.hit[0]} tone="sky" /><span class="visual-name"><strong>{x.hit[1]}</strong><span class="visual-quiet">{x.hit[2]}</span></span></p><p><strong class="visual-hit-title">{x.hit[3]}</strong></p><p class="visual-quiet">{x.hit[4]}</p></div>
 <ul class="visual-rows">{x.rows.map(([name, value, tone]: string[], i: number) => <li style={at(i * 2)}><span>{name}</span><b class={`visual-pill is-${tone}`}>{value}</b><CheckMark /></li>)}</ul>
 </>}
 
@@ -60,7 +60,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 </div></div>}
 
 {x.kind === 'template' && <div class="visual-paper"><div class="visual-merge">
-<div class="visual-card visual-stack"><p class="visual-row"><Tile icon="layout" tone="orange" /><span class="visual-name"><strong>{x.template[0]}</strong><span class="visual-quiet">{x.template[1]}</span></span></p>{x.fields.map((f: string, i: number) => <p class="visual-slot" style={at(i)}><Icon name={icon(f[0]!)} /><span>{f[1]}</span></p>)}</div>
+<div class="visual-card visual-stack"><p class="visual-row"><Tile icon="layout" tone="peach" /><span class="visual-name"><strong>{x.template[0]}</strong><span class="visual-quiet">{x.template[1]}</span></span></p>{x.fields.map((f: string, i: number) => <p class="visual-slot" style={at(i)}><Icon name={icon(f[0]!)} /><span>{f[1]}</span></p>)}</div>
 <ul>{x.pages.map(([name, path, image]: string[], i: number) => <li class="visual-card visual-row" style={at(4 + i * 2)}><img src={image} alt="" loading="lazy"><span class="visual-name"><strong>{name}</strong><span class="visual-quiet">{path}</span></span></li>)}</ul>
 </div></div>}
 

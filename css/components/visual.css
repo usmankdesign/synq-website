@@ -11,9 +11,10 @@
 .visual img{display:block;max-width:none}
 .visual-frame{position:relative;width:100%;max-width:var(--visual-width);margin:0 auto}
 /* The extended palette: a tone for a tile, a pill, a picture */
-.visual .is-blue{--visual-tone:var(--color-accent-blue);--visual-tone-soft:var(--color-accent-blue-soft)}
-.visual .is-orange{--visual-tone:var(--color-accent-orange);--visual-tone-soft:var(--color-accent-orange-soft)}
-.visual .is-pink{--visual-tone:var(--color-accent-pink);--visual-tone-soft:var(--color-accent-pink-soft)}
+.visual .is-sky{--visual-tone:var(--color-accent-sky);--visual-tone-soft:var(--color-accent-sky-soft)}
+.visual .is-peach{--visual-tone:var(--color-accent-peach);--visual-tone-soft:var(--color-accent-peach-soft)}
+.visual .is-rose{--visual-tone:var(--color-accent-rose);--visual-tone-soft:var(--color-accent-rose-soft)}
+.visual .is-mint{--visual-tone:var(--color-accent-mint);--visual-tone-soft:var(--color-accent-mint-soft)}
 .visual .is-yellow{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
 .visual .visual-done{position:absolute;right:var(--space-n8);bottom:calc(-1*var(--space-32));display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-40);padding:0 var(--space-16);border-radius:var(--radius-chip);background:var(--visual-bg);box-shadow:var(--ring-control),var(--elevation-float);font-weight:var(--font-weight-semibold)}
 .visual .visual-quiet{color:var(--color-text-secondary)}

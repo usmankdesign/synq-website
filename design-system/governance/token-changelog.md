@@ -2,6 +2,11 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 10.0.0
+**Removed, primitive:** `--color-orange-*`, `--color-blue-*`, `--color-pink-*` and their alpha twins (72). **Removed, semantic:** `--color-accent-orange*`, `--color-accent-blue*`, `--color-accent-pink*` (15). Use instead: orange to peach, blue to sky (or mint for passed and added), pink to rose (or lavender for strategy), `-strong` to `--color-text-primary`, `-line` to the color itself, `-faint` to `-soft`.
+**Added, primitive:** `--color-peach`, `-rose`, `-lavender`, `-sky`, `-mint`, each with `-light`; `--color-deep-<name>-from`, `-to`, `-turn` for gold, violet, cobalt, ember, forest and midnight; `--color-gold-black`. **Added, semantic:** `--color-accent-<soft color>` and `-soft`, `--color-accent-butter`, `--effect-deep-<name>`, `--effect-soft-flow`, `--color-surface-subtle`, `--color-surface-gold-black`.
+**Changed, primitive:** the gray scale takes the palette's neutrals. Mist moves from step 2 to step 3, step 2 is `#FAFAFA`, step 12 is `#141414`; roles point at the step with the same job. `--color-yellow-4`, `-6` and `-10`.
+
 ## 9.56.0
 **Added, semantic:** `--effect-mask-edge-fade-bottom`: an example window that fades out at the bottom of its stage.
 

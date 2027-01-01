@@ -3,13 +3,13 @@
 .scene-code{padding:var(--space-12) 0;line-height:var(--text-body-line-height);counter-reset:line}
 .scene-code li{padding:var(--space-2) var(--space-16);overflow:hidden;white-space:pre}
 .scene-code .is-d{color:var(--scene-soft)}
-.is-dark .scene-code .is-k{color:var(--color-accent-blue)}
+.is-dark .scene-code .is-k{color:var(--color-accent-sky)}
 .is-dark .scene-code .is-s{color:var(--color-accent)}
-.scene-code .is-new{background:color-mix(in srgb,var(--color-accent-blue) 20%,transparent)}
-.scene-code .is-old{color:var(--scene-soft);background:color-mix(in srgb,var(--color-accent-pink) 15%,transparent)}
-.scene-code .is-wrong{color:var(--color-accent-orange)}
+.scene-code .is-new{background:color-mix(in srgb,var(--color-accent-mint) 20%,transparent)}
+.scene-code .is-old{color:var(--scene-soft);background:color-mix(in srgb,var(--color-accent-rose) 15%,transparent)}
+.scene-code .is-wrong{color:var(--color-accent-peach)}
 .tool .scene-code{padding:var(--space-12) 0}
-.scene-code .is-t{color:var(--color-accent-pink)}
+.scene-code .is-t{color:var(--color-accent-rose)}
 .scene-win:not(.is-dark) .scene-code :is(.is-k,.is-t){color:var(--color-text-primary);font-weight:var(--font-weight-semibold)}
 .scene-win:not(.is-dark) .scene-code .is-s{color:var(--color-text-secondary)}
 .scene-code .is-on{background:color-mix(in srgb,var(--tool-color) 22%,transparent);box-shadow:inset var(--size-2) 0 0 var(--tool-color)}

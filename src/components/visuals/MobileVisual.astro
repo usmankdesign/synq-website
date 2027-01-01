@@ -44,7 +44,7 @@ const chart = 'M0 73C6 74 11 76 17 77S27 76 33 74S44 71 50 64S60 45 67 37S77 25 
 <div class="app-gauge"><svg viewBox="0 0 200 108" aria-hidden="true">{lines.map(i => <path class:list={[i <= share && 'is-in', i === share && 'is-at']} opacity={i < share ? (.3 + .7 * i / share).toFixed(2) : undefined} d={i === share ? 'M0 100H26' : 'M4 100H22'} transform={turn(i).replace(/rotate\((\S+)/, (_, a) => `rotate(${Number(a) + 90}`)} />)}{lines.map(i => <circle cx="34" cy="100" r=".8" transform={`rotate(${i * 4.5} 100 100)`} />)}</svg>
 <p><strong>{x.value}</strong><span class="visual-quiet">{x.label}</span></p></div><p class="app-ends visual-quiet"><span>{x.ends[0]}</span><span>{x.ends[1]}</span></p>
 <p class="app-bar visual-row"><i class="app-round"><Icon name={icon('plus')} /></i><span class="visual-grow">{x.main[0]}</span><span class="visual-quiet">{x.main[1]}</span></p></div>
-{x.hands.map(([m, name, text]: string[], i: number) => <div class:list={['app-card', !i && 'is-blue']} style={at(2 + i * 2)}><p class="app-head"><i class="app-round"><Icon name={icon(m)} /></i><i class:list={['app-pick', !i && 'is-on']}>{!i && <Icon name="check" />}</i></p><p class="visual-name"><span class="app-title">{name}</span><span>{text}</span></p></div>)}
+{x.hands.map(([m, name, text]: string[], i: number) => <div class:list={['app-card', !i && 'is-sky']} style={at(2 + i * 2)}><p class="app-head"><i class="app-round"><Icon name={icon(m)} /></i><i class:list={['app-pick', !i && 'is-on']}>{!i && <Icon name="check" />}</i></p><p class="visual-name"><span class="app-title">{name}</span><span>{text}</span></p></div>)}
 </Fragment>}
 
 {x.kind === 'offline' && <Fragment>

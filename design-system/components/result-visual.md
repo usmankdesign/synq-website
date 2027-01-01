@@ -13,7 +13,7 @@ The picture on the right of the value tabs: one calm white window in the middle 
 
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`) and a dotted design canvas (`.visual-paper`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% orange, blue and pink. On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 

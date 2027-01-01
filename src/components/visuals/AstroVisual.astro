@@ -37,7 +37,7 @@ const bars: [string, string, string][] = [['/', '2 KB', '20%'], ['/pricing', '6 
 {pic === 'content' && <><div class="scene-win is-dark is-fit tool tool--astro is-cut">
 <div class="tool-top"><span class="code-tab"><Icon name="ui/file" />launch.md</span><span class="code-tab is-on is-mono"><Icon name="platform/astro" />content.config.ts</span></div>
 <Code numbers lines={['‹k|const› insights = ‹t|defineCollection›({', '  schema: z.object({', '!|    title: z.string().max(‹s|65›),', '    summary: z.string().max(‹s|160›),', '    writer: reference(‹s|"team"›),', '    date: z.date(),', '  }),', '})', '', '‹k|export const› collections = { insights }']} /></div>
-<div class="scene-win is-right tool tool--astro code-error"><p class="tool-head"><i class="tool-dot is-orange"></i><strong>An article needs a title</strong></p><Code lines={['insights → launch.md', '‹d|title:› Required']} /><p class="tool-head tool-line scene-quiet">Nothing was published</p></div></>}
+<div class="scene-win is-right tool tool--astro code-error"><p class="tool-head"><i class="tool-dot is-peach"></i><strong>An article needs a title</strong></p><Code lines={['insights → launch.md', '‹d|title:› Required']} /><p class="tool-head tool-line scene-quiet">Nothing was published</p></div></>}
 
 {pic === 'preview' && <><div class="scene-win is-fit tool tool--astro is-cut">
 <div class="tool-top"><i class="tool-key is-extra"><Icon name="ui/back" /></i><span class="code-address"><Icon name="ui/lock" />preview.synq.design</span><span class="scene-pill is-yellow">Preview</span></div>
@@ -60,6 +60,6 @@ const bars: [string, string, string][] = [['/', '2 KB', '20%'], ['/pricing', '6 
 <div class="tool-props"><p class="tool-prop is-tall"><span>Title</span><span class="tool-field is-on">What a website costs a startup<i class="scene-caret"></i></span></p><p class="tool-prop is-tall"><span>Address</span><span class="tool-field"><code>/insights/website-cost</code></span></p><p class="tool-prop is-tall"><span>Writer</span><span class="tool-field"><Bit v="face/growth" />Marketing</span></p></div></div>}
 
 {pic === 'why-address' && <div class="scene-win is-dark is-fit tool tool--astro is-cut">
-<div class="tool-top"><span class="code-tab is-on"><Icon name="ui/link" />_redirects</span><span class="scene-end code-gap"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>48 checked</span></span></div>
+<div class="tool-top"><span class="code-tab is-on"><Icon name="ui/link" />_redirects</span><span class="scene-end code-gap"><span class="scene-pill is-gray"><i class="tool-dot is-mint"></i>48 checked</span></span></div>
 <Code numbers lines={['/about-us      ‹s|/about›      301', '/blog/*        ‹s|/insights›   301', '/work/website  ‹s|/projects›   301', '', '‹d|# 45 addresses stay as they are›']} /></div>}
 </div>

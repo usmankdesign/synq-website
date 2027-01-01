@@ -61,7 +61,7 @@ const line = points.map((n, i) => `${i / (points.length - 1) * 100},${100 - n}`)
 <p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
 {x.rows.map(([name, i1, ...marks]: string[], i: number) => <p style={at(i * 2)}><span class="visual-row"><Tile icon={i1!} />{name}</span>{marks.map(m => <span>{m ? <CheckMark /> : <i class="visual-none"></i>}</span>)}</p>)}
 </div>
-<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="pink" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-pill">{x.note[3]}</b></div>
+<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="rose" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-pill">{x.note[3]}</b></div>
 </>}
 
 {x.kind === 'api' && <>

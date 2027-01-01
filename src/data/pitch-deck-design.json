@@ -255,7 +255,7 @@
           "Problem before product",
           "One thread from start to end"
         ],
-        "example": {"kind": "outline", "title": "Seed deck", "alt": "A presentation tool with the five main slides of a pitch deck on the left. The first one is open: a headline and nine days in a row, the last one marked, and the note the founder says with it", "slides": [["Problem", "wait", "orange"], ["Why now", "truck", "pink"], ["Product", "laptop", "blue"], ["Proof", "", ""], ["The ask", "", ""]], "line": "New hires wait nine days for a laptop.", "note": ["Say it in one breath", "Ask who in the room has waited too."], "done": "Reads like one story", "app": "slides", "tool": ["5 slides", "blue"], "days": ["Day 1", "Day 9"]}
+        "example": {"kind": "outline", "title": "Seed deck", "alt": "A presentation tool with the five main slides of a pitch deck on the left. The first one is open: a headline and nine days in a row, the last one marked, and the note the founder says with it", "slides": [["Problem", "wait", "peach"], ["Why now", "truck", "rose"], ["Product", "laptop", "sky"], ["Proof", "", ""], ["The ask", "", ""]], "line": "New hires wait nine days for a laptop.", "note": ["Say it in one breath", "Ask who in the room has waited too."], "done": "Reads like one story", "app": "slides", "tool": ["5 slides", "sky"], "days": ["Day 1", "Day 9"]}
       },
       {
         "id": "point",
@@ -279,7 +279,7 @@
           "The right chart for each number",
           "Honest scales and sources"
         ],
-        "example": {"kind": "growth", "title": "Traction slide", "alt": "A slide with the headline that growth started with paid plans. Below it a line chart of monthly revenue over four quarters, with a note where paid plans started and the last value written at the end of the line", "headline": "Growth started with paid plans", "label": "Monthly revenue", "note": "Paid plans", "values": ["$60k", "$30k", "$0"], "end": "$54k", "axis": ["Q1", "Q2", "Q3", "Q4"], "source": "Source: your own numbers", "page": "7", "done": "The point, at a glance", "app": "growth", "tool": ["Slide 7", "blue"]}
+        "example": {"kind": "growth", "title": "Traction slide", "alt": "A slide with the headline that growth started with paid plans. Below it a line chart of monthly revenue over four quarters, with a note where paid plans started and the last value written at the end of the line", "headline": "Growth started with paid plans", "label": "Monthly revenue", "note": "Paid plans", "values": ["$60k", "$30k", "$0"], "end": "$54k", "axis": ["Q1", "Q2", "Q3", "Q4"], "source": "Source: your own numbers", "page": "7", "done": "The point, at a glance", "app": "growth", "tool": ["Slide 7", "sky"]}
       },
       {
         "id": "alone",
@@ -292,7 +292,7 @@
           "Readable on a phone",
           "Small file, opens anywhere"
         ],
-        "example": {"kind": "mail", "title": "Inbox", "alt": "An email with a pitch deck, forwarded by one investor to a partner. The first slide shows in the message, with two more next to it", "face": "Investor", "sender": ["Investor", "To: Partner", "9:41"], "subject": "Fwd: Worth a look before Monday", "text": "Short read. The third slide says it all.", "file": ["Deck.pdf", "12 slides, 3 MB"], "slide": ["Every new hire, ready on day one.", "people", "pink"], "next": [["growth", "blue"], ["orders", "orange"]], "buttons": ["Reply", "Forward"], "done": "Survives being forwarded", "app": "mail"}
+        "example": {"kind": "mail", "title": "Inbox", "alt": "An email with a pitch deck, forwarded by one investor to a partner. The first slide shows in the message, with two more next to it", "face": "Investor", "sender": ["Investor", "To: Partner", "9:41"], "subject": "Fwd: Worth a look before Monday", "text": "Short read. The third slide says it all.", "file": ["Deck.pdf", "12 slides, 3 MB"], "slide": ["Every new hire, ready on day one.", "people", "rose"], "next": [["growth", "sky"], ["orders", "peach"]], "buttons": ["Reply", "Forward"], "done": "Survives being forwarded", "app": "mail"}
       },
       {
         "id": "match",
@@ -304,7 +304,7 @@
           "Your brand, not a template",
           "Matches your site and product"
         ],
-        "example": {"kind": "match", "title": "Aliando, one look", "alt": "Five pieces from Aliando with the same look: the website, business cards, a poster, a social post and posters in the street", "items": [["img/aliando-cover.webp", "Website"], ["img/aliando-business-cards.webp", "Cards"], ["img/aliando-event-poster.webp", "Poster"], ["img/aliando-social.webp", "Social"], ["img/aliando-posters.webp", "Street"]], "done": "One company everywhere", "app": "pattern", "tool": ["5 pieces", "blue"]}
+        "example": {"kind": "match", "title": "Aliando, one look", "alt": "Five pieces from Aliando with the same look: the website, business cards, a poster, a social post and posters in the street", "items": [["img/aliando-cover.webp", "Website"], ["img/aliando-business-cards.webp", "Cards"], ["img/aliando-event-poster.webp", "Poster"], ["img/aliando-social.webp", "Social"], ["img/aliando-posters.webp", "Street"]], "done": "One company everywhere", "app": "pattern", "tool": ["5 pieces", "sky"]}
       },
       {
         "id": "edit",
@@ -316,7 +316,7 @@
           "PowerPoint, Keynote, Slides or Figma",
           "Charts you can update"
         ],
-        "example": {"kind": "master", "title": "Your template", "alt": "A slide in a presentation tool. The headline and the chart can be edited: a small table holds the four numbers, one of them is being changed, and the layouts of the template are listed beside it", "tools": ["Keynote", "PowerPoint", "Slides"], "line": "Orders doubled in a year", "rows": [["Q1", 40], ["Q2", 52], ["Q3", 66], ["Q4", 84]], "layouts": [["Title", "title"], ["Picture", "image", "pink"], ["Chart", "reports", "blue"], ["Quote", "quote"]], "done": "Edit it in a minute", "app": "layout"}
+        "example": {"kind": "master", "title": "Your template", "alt": "A slide in a presentation tool. The headline and the chart can be edited: a small table holds the four numbers, one of them is being changed, and the layouts of the template are listed beside it", "tools": ["Keynote", "PowerPoint", "Slides"], "line": "Orders doubled in a year", "rows": [["Q1", 40], ["Q2", 52], ["Q3", 66], ["Q4", 84]], "layouts": [["Title", "title"], ["Picture", "image", "rose"], ["Chart", "reports", "sky"], ["Quote", "quote"]], "done": "Edit it in a minute", "app": "layout"}
       }
     ]
   },

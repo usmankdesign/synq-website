@@ -3,7 +3,7 @@ How a monthly plan works: the client's teams, Synq under them with the people an
 
 **Markup** `<TeamPlan title text tags mapLabel map rows />`. In `rows`, `{ face }` shows a portrait from `img/team-<face>.webp` and `{ name, area, icon }` a service pill.
 
-**Color** a pill has the light tint of its area: `design` pink, `build` blue, `growth` orange, `ai` yellow.
+**Color** a pill has the color of its area: `design` peach, `build` sky, `growth` mint, `ai` butter.
 
 **Tokens** `--team-plan-*`.
 

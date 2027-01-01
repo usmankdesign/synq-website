@@ -3,7 +3,7 @@ A project on a grid of weeks or days, one lane for each kind of work, with a swi
 
 **Markup** `<Schedule plans={...} label hint keep note />`, data in `src/data/website-design.json`. A step has a start, an end, a row, a text and what the client keeps.
 
-**Color** each lane has one light tint of the extended palette: strategy pink, design orange, build blue. The client's own lane is neutral gray.
+**Color** each lane has one light tint of the extended palette: strategy lavender, design peach, build sky. The client's own lane is neutral gray.
 
 **Optional work** `optional: true` on a step draws a white bar with a dashed line and the word "Optional", for work that is not part of the price. Say so in its text too.
 

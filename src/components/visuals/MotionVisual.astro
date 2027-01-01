@@ -14,8 +14,8 @@ const at = (i: number) => `--i:${i}`;
 ---
 <ResultVisual example={x}>
 {x.kind === 'player' && <>
-<Still class="visual-film" icon={x.still[0]} tone="blue" name={x.still[1]} text={x.still[2]} />
-<div class="visual-row visual-controls"><Icon name="pause" /><span>{x.time[0]}</span><div class="visual-scrub">{x.parts.map(([, , size, , tone]: [string, string, number, string, string], i: number) => i === 1 ? <><i class="is-blue" style="flex:6"></i><i style="flex:40"></i></> : <i class:list={[!i && `is-${tone}`]} style={`flex:${size}`}></i>)}</div><span>{x.time[1]}</span></div>
+<Still class="visual-film" icon={x.still[0]} tone="sky" name={x.still[1]} text={x.still[2]} />
+<div class="visual-row visual-controls"><Icon name="pause" /><span>{x.time[0]}</span><div class="visual-scrub">{x.parts.map(([, , size, , tone]: [string, string, number, string, string], i: number) => i === 1 ? <><i class="is-sky" style="flex:6"></i><i style="flex:40"></i></> : <i class:list={[!i && `is-${tone}`]} style={`flex:${size}`}></i>)}</div><span>{x.time[1]}</span></div>
 <ol class="visual-chapters">{x.parts.map(([name, start, , i, tone]: [string, string, number, string, string], n: number) => <li class:list={['visual-name', n === 1 && 'is-on']} style={at(4 + n)}><Still icon={i} tone={tone} /><strong>{name}</strong><span class="visual-quiet">{start}</span></li>)}</ol>
 </>}
 {x.kind === 'board' && <>
@@ -30,7 +30,7 @@ const at = (i: number) => `--i:${i}`;
 <p class="visual-token" style={at(9)}><b>{x.token[0]}</b>: {x.token[1]}</p>
 </>}
 {x.kind === 'timeline' && <>
-<div class="visual-paper"><div class="visual-card is-float visual-product"><Tile icon={x.card[0]} tone="orange" /><div><p class="visual-name"><strong>{x.card[1]}</strong><span>{x.card[2]}</span></p><b class="visual-button">{x.card[3]}</b></div></div></div>
+<div class="visual-paper"><div class="visual-card is-float visual-product"><Tile icon={x.card[0]} tone="peach" /><div><p class="visual-name"><strong>{x.card[1]}</strong><span>{x.card[2]}</span></p><b class="visual-button">{x.card[3]}</b></div></div></div>
 <div class="visual-keys">
 <ol class="visual-marks">{x.marks.map((t: string) => <li>{t}</li>)}</ol>
 <ul>{x.layers.map(([name, i, from, to, tone]: [string, string, number, number, string], n: number) => <li><span class="visual-row"><Icon name={`ui/${i}`} />{name}</span><p><i class={`is-${tone}`} style={`left:${from}%;width:${to - from}%;${at(n * 2)}`}></i></p></li>)}</ul>

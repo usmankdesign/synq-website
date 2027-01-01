@@ -50,15 +50,15 @@ const line = points.map((n, i) => `${i * 20},${100 - n / 12 * 100}`).join(' ');
 </div>}
 {x.kind === 'agent' && <div class="visual-card visual-stack visual-helper" style={at(9)}>
 <div class="visual-row"><Tile icon="sparkle" /><p class="visual-name"><strong>{x.ask}</strong><span class="visual-quiet">{x.why}</span></p></div>
-<p class="visual-row"><span class="visual-quiet visual-grow">{x.label}</span>{x.files.map((t: string, i: number) => <b class={`visual-pill visual-row is-${['blue', 'orange'][i]}`}><Icon name="ui/file" />{t}</b>)}</p>
+<p class="visual-row"><span class="visual-quiet visual-grow">{x.label}</span>{x.files.map((t: string, i: number) => <b class={`visual-pill visual-row is-${['sky', 'peach'][i]}`}><Icon name="ui/file" />{t}</b>)}</p>
 <p class="visual-row"><span class="visual-quiet visual-grow">{x.total[0]}</span><s class="visual-quiet">{x.total[1]}</s><strong>{x.total[2]}</strong></p>
 <p class="visual-buttons">{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
 </div>}
 
-{x.kind === 'states' && <ul slot="over" class="visual-states">{x.names.map((name: string, i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><strong>{x.name}</strong><b class={`visual-pill is-${['blue', 'orange', 'pink', 'yellow'][i]}`}>{name}</b></p><div>
-{i === 0 && <><Tile icon="orders" tone="blue" /><span>{x.empty[0]}</span><b class="visual-button">{x.empty[1]}</b></>}
+{x.kind === 'states' && <ul slot="over" class="visual-states">{x.names.map((name: string, i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><strong>{x.name}</strong><b class={`visual-pill is-${['sky', 'peach', 'rose', 'yellow'][i]}`}>{name}</b></p><div>
+{i === 0 && <><Tile icon="orders" tone="sky" /><span>{x.empty[0]}</span><b class="visual-button">{x.empty[1]}</b></>}
 {i === 1 && [72, 48, 60].map(w => <p class="visual-bones"><i style={`width:${w}%`}></i><i></i></p>)}
-{i === 2 && <><Tile icon="offline" tone="pink" /><span>{x.error[0]}</span><b class="visual-button is-light">{x.error[1]}</b></>}
+{i === 2 && <><Tile icon="offline" tone="rose" /><span>{x.error[0]}</span><b class="visual-button is-light">{x.error[1]}</b></>}
 {i === 3 && x.rows.map(([a, b]: string[]) => <p class="visual-row is-between"><span>{a}</span><span class="visual-quiet">{b}</span></p>)}
 </div></li>)}</ul>}
 

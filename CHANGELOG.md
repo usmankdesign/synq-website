@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.0.0 · 2027-01-01
+- New extended palette (Usman), in place of the orange, blue and pink pairs: soft colors butter, peach, rose, lavender, sky and mint with one light tint each, and six deep gradients gold, violet, cobalt, ember, forest and midnight.
+- One color, one meaning: strategy lavender, design peach, build sky, growth mint, AI butter; in the pictures added, passed and live are mint, removed and wrong are rose. Changed in the schedules, the service pills on pricing and the pictures of "What you get" on all 11 service pages.
+- Text and icons on a soft color are near-black instead of a dark partner color.
+- The neutrals follow the palette: main text `#141414`, secondary `#3F3F3F`, tertiary `#717171`, lines and hovers `#E6E6E6`. Mist stays `#F4F4F4`, black surfaces and buttons stay black. The yellow hover is `#F5DA3D`, the light yellows `#FFF7C7` and `#FFF1A3`.
+- The deep gradients are in the system and on no page yet.
+
 ## 9.58.0 · 2027-01-01
 - Five new service pages (Usman): `/services/framer-development`, `/services/webflow-development`, `/services/astro-development`, `/services/nextjs-development` and `/services/ai-mvp-cleanup`, on `<ServicePage>`, each with its own plan, steps, six results, comparison, prices and questions. The menu, footer, services page, glossary and related services link to them; the announcement bar opens the cleanup page.
 - On Framer, Webflow, Astro and Next.js: "Framer, Webflow or code?" as one compact table with two short lines in every cell, a switch on phones (`<FactTable>`). On Astro and Next.js: why this platform (`<SceneCards>`), "How we choose" as a table of projects, our pick, the reason and the time (`<StackChooser>`) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as a stack of cards to answer (`<SelfCheck>`) and the audit as a board that fits on one screen (`<AuditReport>`), both without a script and without recent work.

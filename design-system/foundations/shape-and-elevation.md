@@ -27,31 +27,31 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | Token | Value |
 |---|---|
 | `--elevation-float` | `0 32px 64px -32px rgba(0,0,0,.4)` |
-| `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.125)` |
+| `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.129)` |
 | `--elevation-overlay` | `0 8px 24px -8px rgba(0,0,0,.3)` |
 | `--elevation-raised` | `0 1px 2px rgba(0,0,0,.05),0 4px 12px -4px rgba(0,0,0,.2)` |
-| `--ring-accent` | `inset 0 0 0 1px #fff3a5` |
+| `--ring-accent` | `inset 0 0 0 1px #FFF1A3` |
 | `--ring-bevel-dark` | `inset 0 1px 0 rgba(255,255,255,.2)` |
 | `--ring-bevel-light` | `inset 0 1px 0 #fff` |
-| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.086)` |
+| `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.098)` |
 | `--ring-control-active` | `inset 0 0 0 1px #000` |
 | `--ring-control-inverse` | `inset 0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-dot` | `0 0 0 1px #000` |
 | `--ring-halo` | `0 0 0 4px rgba(0,0,0,.05)` |
 | `--ring-halo-accent` | `0 0 0 4px rgba(255,235,105,.2)` |
-| `--ring-media` | `0 0 0 1px rgba(0,0,0,.125)` |
+| `--ring-media` | `0 0 0 1px rgba(0,0,0,.129)` |
 | `--ring-media-inverse` | `0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-none` | `inset 0 0 0 1px transparent` |
 | `--ring-note` | `0 0 0 2px #FFEB69` |
 | `--ring-pulse-end` | `0 0 0 8px transparent` |
-| `--ring-pulse-start` | `0 0 0 0 rgba(255,235,105,.6)` |
+| `--ring-pulse-start` | `0 0 0 0 rgba(255,233,113,.65)` |
 | `--ring-selected` | `0 0 0 2px #000` |
 | `--ring-selected-inset` | `inset 0 0 0 2px #000` |
 
 ## Focus
 | Token | Value |
 |---|---|
-| `--focus-ring-color` | #000 |
+| `--focus-ring-color` | #141414 |
 | `--focus-ring-offset` | 2px |
 | `--focus-ring-width` | 2px |
 

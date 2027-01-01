@@ -34,7 +34,7 @@ const posts = [['What a website costs', 'website-cost', 'Live'], ['Move with Cla
 {pic === 'edit' && <><div class="scene-win is-dark is-fit tool tool--framer is-cut">
 <div class="tool-top"><i class="tool-key"><Icon name="platform/framer" /></i><strong>CMS</strong><span class="scene-end"><span class="scene-btn is-ghost is-extra">Import</span><span class="scene-btn is-tool">New item</span></span></div>
 <div class="tool-main"><div class="tool-side"><p class="tool-head"><strong>Collections</strong></p>{[['Articles', '24'], ['Case studies', '7'], ['Glossary', '32'], ['Reviews', '9'], ['Jobs', '2'], ['Authors', '3']].map(([n, c], i) => <p class:list={['tool-item', !i && 'is-on']}><Icon name="ui/database" />{n}<span class="scene-end">{c}</span></p>)}</div>
-<div class="tool-panel"><div class="scene-table"><table><tbody><tr class="scene-th"><td>Title</td><td>State</td></tr>{posts.map(([t, , s], i) => <tr class:list={[i === 3 && 'is-on']}><td>{t}</td><td><span><i class:list={['tool-dot', s === 'Live' ? 'is-blue' : s === 'Changed' ? 'is-yellow' : 'is-quiet']}></i>{s}</span></td></tr>)}</tbody></table></div></div></div></div>
+<div class="tool-panel"><div class="scene-table"><table><tbody><tr class="scene-th"><td>Title</td><td>State</td></tr>{posts.map(([t, , s], i) => <tr class:list={[i === 3 && 'is-on']}><td>{t}</td><td><span><i class:list={['tool-dot', s === 'Live' ? 'is-mint' : s === 'Changed' ? 'is-yellow' : 'is-quiet']}></i>{s}</span></td></tr>)}</tbody></table></div></div></div></div>
 <div class="scene-win is-right tool tool--framer"><div class="scene-row"><i class="scene-icon"><Icon name="ui/globe" /></i><p><strong>synq.design</strong><span>2 changes since this morning</span></p><span class="scene-end"><span class="scene-btn is-tool">Update</span></span></div></div></>}
 
 {pic === 'found' && <><div class="scene-win is-fit tool tool--framer is-cut">
@@ -47,7 +47,7 @@ const posts = [['What a website costs', 'website-cost', 'Live'], ['Move with Cla
 <div class="scene-win is-dark is-right tool"><div class="scene-row"><p><strong>Open to AI search</strong><span>Every word is in the page</span></p><span class="scene-end">{(['openai', 'claude', 'perplexity'] as const).map(n => <i class="scene-icon"><Icon name={`ai/${n}`} /></i>)}</span></div></div></>}
 
 {pic === 'test' && <div class="scene-win is-dark is-fit tool tool--framer is-cut">
-<div class="tool-top"><i class="tool-key"><Icon name="platform/framer" /></i><strong>Headline test</strong><span class="scene-quiet">Example</span><span class="scene-end"><span class="scene-pill is-gray"><i class="tool-dot is-blue"></i>Running</span></span></div>
+<div class="tool-top"><i class="tool-key"><Icon name="platform/framer" /></i><strong>Headline test</strong><span class="scene-quiet">Example</span><span class="scene-end"><span class="scene-pill is-gray"><i class="tool-dot is-mint"></i>Running</span></span></div>
 <div class="tool-main"><div class="tool-panel">
 <div class="tool-head"><span class="scene-quiet">Booked calls, last 4 weeks</span></div>
 <div class="framer-line"><svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path class="is-grid" d="M0 1H400M0 47H400M0 93H400M0 139H400" /><path class="is-base" d="M0 124C60 120 100 112 150 110S260 96 400 84" /><path d="M0 122C50 118 70 104 110 100S170 84 210 74S300 44 400 22" /></svg><p class="scene-axis">{['Week 1', 'Week 2', 'Week 3', 'Week 4'].map(w => <span>{w}</span>)}</p></div>
@@ -61,6 +61,6 @@ const posts = [['What a website costs', 'website-cost', 'Live'], ['Move with Cla
 <div class="tool-top"><i class="tool-key"><Icon name="platform/framer" /></i><strong>Site speed</strong><span class="scene-quiet">Example</span><span class="scene-end"><i class="tool-key is-on"><Icon name="ui/phone" /></i><i class="tool-key"><Icon name="ui/laptop" /></i></span></div>
 <div class="tool-main"><div class="tool-panel">
 <div class="framer-rings">{[['98', 'Speed'], ['100', 'Access'], ['100', 'Practices'], ['100', 'Search']].map(([v, l]) => <p><i style={`--v:${v}`}>{v}</i>{l}</p>)}</div>
-<div class="scene-table tool-line"><table><tbody><tr class="scene-th"><td>Page</td><td>Shown</td><td>Tap</td><td>Moves</td></tr>{[['/', '1.4 s', '80 ms', '0.01'], ['/pricing', '1.1 s', '64 ms', '0'], ['/projects', '1.6 s', '88 ms', '0.02'], ['/insights', '0.9 s', '48 ms', '0'], ['/services', '1.2 s', '72 ms', '0'], ['/glossary', '0.8 s', '40 ms', '0'], ['/contact', '1.0 s', '56 ms', '0']].map(r => <tr>{r.map((c, i) => <td>{i ? <span><i class="tool-dot is-blue"></i>{c}</span> : <code>{c}</code>}</td>)}</tr>)}</tbody></table></div>
+<div class="scene-table tool-line"><table><tbody><tr class="scene-th"><td>Page</td><td>Shown</td><td>Tap</td><td>Moves</td></tr>{[['/', '1.4 s', '80 ms', '0.01'], ['/pricing', '1.1 s', '64 ms', '0'], ['/projects', '1.6 s', '88 ms', '0.02'], ['/insights', '0.9 s', '48 ms', '0'], ['/services', '1.2 s', '72 ms', '0'], ['/glossary', '0.8 s', '40 ms', '0'], ['/contact', '1.0 s', '56 ms', '0']].map(r => <tr>{r.map((c, i) => <td>{i ? <span><i class="tool-dot is-mint"></i>{c}</span> : <code>{c}</code>}</td>)}</tr>)}</tbody></table></div>
 </div></div></div>}
 </div>

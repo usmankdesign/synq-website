@@ -8,7 +8,7 @@ Places where the approved design does not follow the system's own rules perfectl
 |---|---|---|
 | "New" tag on AI MVP cleanup instead of Website migrations; Custom development is Next.js development | Usman, 2027-01-01 | Services menu, footer, services page |
 | "Learn more" links before the questions | Usman, 2027-01-01 | All service pages |
-| A light outline around a white scene, although pictures have none | The picture is a white area in a white panel; the outline is its edge. Light blue, orange and pink mark states inside the scenes | Development pages |
+| A light outline around a white scene, although pictures have none | The picture is a white area in a white panel; the outline is its edge. Soft colors mark states inside the scenes | Development pages |
 | Platform logos in their own colors in the comparison table, the chooser, the scenes and the route cards | Same rule as `/migrations` | Development pages |
 | The colors of Framer, Webflow, Astro and Supabase (`--color-platform-*`) inside the pictures | Usman, 2027-01-01: each platform in its own visual style. Only what is selected, in that platform's picture, never outside | Development pages |
 | Pictures that show synq.design | Usman, 2027-01-01: example addresses are ours | Development pages |
@@ -308,6 +308,18 @@ Each neutral moved to the exact tone its name states. Largest pixel change 10/25
 | inverse tertiary `chalk-550` | 50% white | 51.6% |
 | accent soft `yellow-a60` | 55% yellow | 60% |
 | placeholder `gray-925` | `#ebebeb` | `#e9e9e9` |
+
+## Changed in 10.0.0: the new extended palette (Usman, 2027-01-01)
+
+| Role | 9.58 | 10.0 |
+|---|---|---|
+| main text, icons | `#000` | `#141414` |
+| secondary text | `#525252` | `#3F3F3F` |
+| tertiary text | `#6b6b6b` | `#717171` (4.5:1 on Mist through the alpha step) |
+| Mist hover, placeholder, card outline | `#e9e9e9` | `#E6E6E6` |
+| strong ornament | `#c7c7c7` | `#D2D2D2` |
+| schedule lanes | pink, orange, blue tints | lavender, peach, sky |
+| service pills on pricing | pink, blue, orange, yellow tints | peach, sky, mint, butter |
 
 ## Standardised in 8.0.0: 12-step scales
 

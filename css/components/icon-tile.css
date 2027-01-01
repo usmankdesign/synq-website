@@ -6,9 +6,9 @@
 .icon-tile--sm svg{width:var(--icon-tile-icon-size-sm);height:var(--icon-tile-icon-size-sm)}
 .icon-tile--raised{background:var(--icon-tile-raised-bg)}
 .icon-tile--solid{background:var(--icon-tile-solid-bg);box-shadow:none;color:var(--icon-tile-solid-color)}
-.icon-tile--pink{background:var(--color-accent-pink-soft);box-shadow:none;color:var(--color-accent-pink-strong)}
-.icon-tile--orange{background:var(--color-accent-orange-soft);box-shadow:none;color:var(--color-accent-orange-strong)}
-.icon-tile--blue{background:var(--color-accent-blue-soft);box-shadow:none;color:var(--color-accent-blue-strong)}
+.icon-tile--lavender{background:var(--color-accent-lavender);box-shadow:none;color:var(--color-text-primary)}
+.icon-tile--peach{background:var(--color-accent-peach);box-shadow:none;color:var(--color-text-primary)}
+.icon-tile--sky{background:var(--color-accent-sky);box-shadow:none;color:var(--color-text-primary)}
 .is-open>.service-heading .icon-tile{background:var(--icon-tile-active-bg);color:var(--icon-tile-active-color)}
 @media (prefers-reduced-motion:reduce){.icon-tile{transition:none}}
 }

@@ -15,10 +15,10 @@ def layer(n):
     if re.match(SEM_RX, n): return 'semantic'
     return 'primitive'
 GROUPS = {
- 'primitive': [('Font family', '--font-family-'), ('Colour: base', '--color-(black|white)$'), ('Colour: gray scale (1 page, 2 Mist, 12 black)', '--color-gray-\\d'), ('Colour: gray alpha (renders the gray scale on white)', '--color-gray-a'),
+ 'primitive': [('Font family', '--font-family-'), ('Colour: base', '--color-(black|white)$'), ('Colour: gray scale (1 page, 3 Mist, 12 text)', '--color-gray-\\d'), ('Colour: gray alpha (renders the gray scale on white)', '--color-gray-a'),
    ('Colour: yellow scale (9 Bright Yellow, 12 Dark Gold)', '--color-yellow-\\d'), ('Colour: yellow alpha', '--color-yellow-a'), ('Colour: red scale (feedback; 11 error red)', '--color-red-\\d'), ('Colour: red alpha', '--color-red-a'),
-   ('Colour: orange scale (9 Bright Orange, 12 Dark Purple)', '--color-orange-\\d'), ('Colour: orange alpha', '--color-orange-a'), ('Colour: blue scale (9 Bright Blue, 12 Dark Charcoal)', '--color-blue-\\d'), ('Colour: blue alpha', '--color-blue-a'),
-   ('Colour: pink scale (9 Bright Pink, 12 Dark Maroon)', '--color-pink-\\d'), ('Colour: pink alpha', '--color-pink-a'), ('Colour: platforms (the color of a logo, only in the pictures of that platform)', '--color-platform-'),
+   ('Colour: gold black', '--color-gold-black'), ('Colour: soft colors of the extended palette, each with a light tint (black text)', '--color-(peach|rose|lavender|sky|mint)'), ('Colour: deep gradients of the extended palette, from, to and turn (white text)', '--color-deep-'),
+   ('Colour: platforms (the color of a logo, only in the pictures of that platform)', '--color-platform-'),
    ('Colour: black overlays (5 to 95%)', '--color-black-a'), ('Colour: white overlays (5 to 95%)', '--color-white-a'), ('Font size: text 1 to 3 in 2px steps, headings 4 to 10 on a 4px grid', '--font-size-'), ('Font weight', '--font-weight-'),
    ('Line height', '--line-height-'), ('Letter spacing (em)', '--letter-spacing-'), ('Space: 14 steps on a 4px grid, and 10 fluid pairs between two steps (320 -> 1440px)', '--space-'),
    ('Size: controls and icons to 120px, layout from 240px in steps of 80', '--size-'), ('Radius', '--radius-'), ('Border width', '--border-width-'),

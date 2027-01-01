@@ -61,7 +61,7 @@
 .visual .visual-speed ul{display:grid;gap:var(--space-12)}
 .visual-speed li{display:grid;gap:var(--space-4)}
 .visual-speed li+li{padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--visual-edge)}
-.visual-zones{position:relative;height:var(--size-6);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent) 50%,var(--color-surface-placeholder) 50% 75%,var(--color-accent-pink) 75%)}
+.visual-zones{position:relative;height:var(--size-6);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent) 50%,var(--color-surface-placeholder) 50% 75%,var(--color-accent-rose) 75%)}
 .visual-zones i{position:absolute;top:50%;width:var(--size-12);height:var(--size-12);box-sizing:border-box;translate:-50% -50%;border:var(--border-width-thick) solid var(--visual-bg);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--ring-control)}
 /* Variables, and the class that uses them */
 .visual .visual-swatches{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-8)}
