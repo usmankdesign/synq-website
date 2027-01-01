@@ -38,22 +38,6 @@ if (form && board && card && part) {
   /* the address list: one decision, and some text */
   const filter = async () => { $('[data-part="rows"]', board)!.innerHTML = (await rules()).renderRows(await plan(), $('[data-show][aria-pressed="true"]', board)?.dataset.show, find.value); };
   const keep = async () => { if (scan) (await desk()).keepWork(scan.site, work); };
-  /* a tick changes the numbers around it and leaves the cards alone, so nothing under the pointer moves */
-  const ticked = async () => {
-    await keep();
-    const parts = (await rules()).renderPlan(await plan());
-    $$('[data-part="sum"],[data-part="live"],[data-part="nfixes"],[data-part="nmove"],[data-part="card"]').forEach(e => fill(e, parts[e.dataset.part as 'sum']));
-  };
-  /* new places for URLs: the whole plan follows, the list keeps its search and filter */
-  const decide = async (to: Record<string, string>) => {
-    work.routes[target()] = { ...work.routes[target()], ...to };
-    await keep();
-    const text = find.value, shown = $('[data-show][aria-pressed="true"]', board)?.dataset.show;
-    await draw();
-    find.value = text;
-    if (shown) press($(`[data-show="${shown}"]`, board)!);
-    await filter();
-  };
   const press = (b: HTMLElement) => $$('button', b.parentElement!).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const say = (text: string, wrong = false) => {
     site.closest('.field')!.classList.toggle('is-invalid', wrong);
@@ -63,7 +47,13 @@ if (form && board && card && part) {
   };
   const see = (e: HTMLElement) => e.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) see(card); };
-  const open = () => { part.hidden = false; board.focus({ preventScroll: true }); see(board); };
+  /* ticks, decisions and the launch check (lib/migration-work.ts) start when the plan opens for the first time */
+  let works: Promise<void> | undefined;
+  const open = () => {
+    works ??= desk().then(d => d.startWork(board, { plan, draw, filter, press, fill, keep, work: () => work, target, scanned: () => !!scan }));
+    part.hidden = false; board.focus({ preventScroll: true }); see(board);
+  };
+  board.addEventListener('submit', e => e.preventDefault());
   const run = async () => {
     if (busy) return;
     const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
@@ -103,54 +93,6 @@ if (form && board && card && part) {
     });
   });
   tabSwitch($('.planner-tabs', board)!);
-  // with the tabs stuck to the top, another tab opens at its beginning; the tabs themselves stay where they are
-  const nav = $('.planner-nav', board)!;
-  nav.addEventListener('click', () => { const over = $('.planner-panel:not([hidden])', board)!.getBoundingClientRect().top - nav.getBoundingClientRect().bottom; if (over < 0) scrollBy({ top: over, behavior: 'instant' }); });
-  board.addEventListener('change', e => {
-    const box = e.target as HTMLInputElement, id = box.dataset.done;
-    if (!id) return;
-    work.done = box.checked ? [...work.done, id] : work.done.filter(d => d !== id);
-    void ticked();
-  });
-  board.addEventListener('submit', async e => {
-    const f = e.target as HTMLFormElement, field = $<HTMLInputElement>('input', f)!;
-    e.preventDefault();
-    const { cleanPath, launchCheck } = await desk();
-    if (f.id === 'planner-launch') {
-      const say = byId('planner-launch-say')!, out = $('[data-part="landed"]', board)!, b = $('button', f)!;
-      if (b.ariaDisabled === 'true') return;
-      const wrong = (text?: string) => { say.textContent = text ?? ''; field.setAttribute('aria-invalid', String(!!text)); if (text) field.focus(); };
-      if (!scan) { wrong(f.dataset.first); return; }
-      if (!field.value.trim()) { wrong(f.dataset.empty); return; }
-      b.ariaDisabled = 'true'; wrong(); say.textContent = 'Opening the URLs of your plan…';
-      const landed = await launchCheck(await plan(), field.value);
-      b.removeAttribute('aria-disabled');
-      if (!landed) { wrong(f.dataset.none); return; }
-      say.textContent = ''; fill(out, (await rules()).renderLanded(landed));
-      byId('planner-done')!.textContent = `${landed.tested - landed.wrong.length} of ${landed.tested} land where planned`;
-      return;
-    }
-    const to = cleanPath(field.value);
-    if (!to) { field.setAttribute('aria-invalid', 'true'); field.focus(); return; }
-    await settle(f, { [f.dataset.path!]: to });
-  });
-  /* after a decision the next open one is ready; in the list the focus goes back to the row */
-  const settle = async (f: HTMLElement, to: Record<string, string>) => {
-    const queued = !!f.closest('.planner-queue'), path = f.dataset.path;
-    await decide(to);
-    byId('planner-done')!.textContent = 'Saved in your plan';
-    (queued ? $('.planner-queue input', board) ?? $('[data-part="decide"] h3', board) : $$('[data-edit]', board).find(b => b.dataset.edit === path))?.focus({ preventScroll: true });
-  };
-  board.addEventListener('click', async e => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-keep],[data-all],[data-edit]');
-    if (!b) return;
-    const f = b.closest<HTMLElement>('form');
-    if (f) { const path = f.dataset.path!; await settle(f, { [path]: path }); return; }
-    const p = await plan();
-    if (b.dataset.edit !== undefined) { const row = p.rows.find(r => r.from === b.dataset.edit)!, cell = b.closest('tr')!.cells[2]!; cell.innerHTML = (await rules()).decideForm(row.from, row.to, false); $<HTMLInputElement>('input', cell)!.select(); b.hidden = true; return; }
-    await decide(Object.fromEntries(p.asks.filter(a => a.to).map(a => [a.path, a.to])));
-    $('[data-part="decide"] h3', board)?.focus({ preventScroll: true });
-  });
   find.addEventListener('input', () => void filter());
   board.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-show],[data-to]');
