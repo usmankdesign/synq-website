@@ -9,7 +9,7 @@ import '../../../css/components/tool.css';
 import '../../../css/components/tool-rescue.css';
 interface Props { example: any }
 const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
-const issues = [['Payments are checked in the browser', 'rose', 'Rebuild', '#12'], ['Files open without an account', 'rose', 'Rebuild', '#11'], ['Sign-in exists twice', 'yellow', 'Repair', '#9'], ['Search loads every row', 'yellow', 'Repair', '#8'], ['Calendar works as it should', 'sky', 'Keep', '#5'], ['Emails are sent once', 'sky', 'Keep', '#4'], ['Settings are easy to read', 'sky', 'Keep', '#3']];
+const issues = [['Payments are checked in the browser', 'rose', 'Rebuild', '#12'], ['Files open without an account', 'rose', 'Rebuild', '#11'], ['Sign-in exists twice', 'yellow', 'Repair', '#9'], ['Search loads every row', 'yellow', 'Repair', '#8'], ['Calendar works as it should', 'mint', 'Keep', '#5'], ['Emails are sent once', 'mint', 'Keep', '#4'], ['Settings are easy to read', 'mint', 'Keep', '#3']];
 ---
 <div class:list={['scene', `scene--${ground}`]} role="img" aria-label={alt}>
 {pic === 'triage' && <div class="scene-win is-fit tool is-cut">
