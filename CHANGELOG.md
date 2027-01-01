@@ -11,6 +11,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - "New" in the services menu moves from Website migrations to AI MVP cleanup; "Custom development" is called "Next.js development".
 - A link such as `/migrations#from-framer` opens that platform in the route planner. `<AstroFlame>` holds the gradient of the Astro logo. New Lovable mark.
 - `<Scene>`: the pictures of these pages, screens of real tools on plain black and white in turn, most of them cropped at the bottom like a screenshot, with small portraits of our team (`img/face-*.webp`). 22 new Phosphor icons in `src/icons/ui/`.
+- The comparison table and the "How we choose" table have 20px above and below the text of every cell (Usman: more air).
 - The eyebrow above the title of a platform page carries the platform's logo in its own colors (Usman).
 - The cards section of a service page can carry a text link (`cards.link`).
 - Whole site: a click on a tab or an option close to the header no longer moves the page (`label>.sr-only` in `utilities.css`).

@@ -3,7 +3,7 @@
 @layer components {
 .fact-table{font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .fact-table table{width:100%;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);overflow:hidden;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:var(--radius-surface-sm);outline:var(--card-outline);outline-offset:var(--card-outline-offset);color:var(--color-text-secondary)}
-.fact-table :is(th,td){padding:var(--space-12) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle;text-wrap:pretty}
+.fact-table :is(th,td){padding:var(--space-20) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle;text-wrap:pretty}
 .fact-table tr>*+*{border-inline-start:var(--border-width-thin) solid var(--color-border-card)}
 .fact-table tbody tr>*{border-top:var(--border-width-thin) solid var(--color-border-card)}
 .fact-table tr>:first-child{width:16%}
@@ -14,7 +14,7 @@
 .fact-head{font-size:var(--text-body-size);display:flex;align-items:center;gap:var(--space-12)}
 .fact-head .tag{font-weight:var(--font-weight-regular);white-space:nowrap}
 .fact-switch{display:none}
-@media (max-width:1000px){.fact-table :is(th,td){padding-inline:var(--space-12)}.fact-head{flex-wrap:wrap;gap:var(--space-8)}}
+@media (max-width:1000px){.fact-table :is(th,td){padding:var(--space-16)}.fact-head{flex-wrap:wrap;gap:var(--space-8)}}
 @media (max-width:760px){
 .fact-switch{display:flex;gap:var(--space-4);margin:0 0 var(--space-12);padding:var(--space-4);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control)}
 .fact-switch label{flex:1;padding:var(--space-8) 0;border-radius:var(--radius-control-sm);text-align:center;cursor:pointer}
@@ -25,7 +25,7 @@
 .fact-table thead tr{grid-template-columns:var(--grid-cols-1)}
 .fact-table thead td{display:none}
 .fact-table tr>:first-child{width:auto}
-.fact-table :is(th,td){padding:var(--space-12) var(--space-16)}
+.fact-table :is(th,td){padding:var(--space-20) var(--space-16)}
 .fact-table.fact-table tr>:nth-child(n+2){border-inline:0;background:none;color:var(--color-text-primary)}
 .fact-table tbody tr>:first-child{font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
 .fact-table:has([value="1"]:checked) tr>:nth-child(n+3),.fact-table:has([value="2"]:checked) tr>:is(:nth-child(2),:nth-child(4)),.fact-table:has([value="3"]:checked) tr>:is(:nth-child(2),:nth-child(3)){display:none}
