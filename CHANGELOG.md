@@ -7,6 +7,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - The scan runs in a new function, `/api/plan`: public web addresses only, checked at every redirect, with limits on size, time and requests. Nothing is stored.
 - The example plan is part of the page and is made by the same code as a real one (`src/scripts/lib/migration-plan.ts`), which the browser loads only when the form is used.
 - `/migrations` and the glossary terms website migration and 301 redirect link to the planner. `/tools` leads there.
+- Scripts that load late no longer bring a 1 KB loading helper (`astro.config.mjs`), which makes the About page and the planner lighter.
 
 ## 10.0.1 · 2027-01-01
 - Services menu (Usman): Framer, Webflow, Astro and Next.js development carry the logo of their platform in black instead of a general icon.

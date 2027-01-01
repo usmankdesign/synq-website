@@ -207,6 +207,14 @@ const synq = () => ({
   },
 });
 
+/* Vite wraps every import() in a 1 KB helper that loads the styles and preloads of the late module first. Ours have neither, so the helper is one line.
+ * The build stops if a late module ever brings its own styles: import them from the page or the component instead. */
+const lightImport = () => ({
+  name: 'light-import', enforce: 'pre', apply: 'build',
+  load(id) { if (id === '\0vite/preload-helper.js') return 'export const __vitePreload = load => load();'; },
+  writeBundle(_, bundle) { for (const f of Object.values(bundle)) if (f.type === 'chunk' && /__vite__mapDeps[^;]*\.css/.test(f.code)) this.error(`${f.fileName}: a module loaded with import() brings its own styles`); },
+});
+
 export default defineConfig({
   markdown: { syntaxHighlight: false },      // fenced blocks are figures and files (src/data/figures.ts), in our own style
   output: 'static',
@@ -215,5 +223,5 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'never', assets: 'assets' },   // bundled files in /assets (the artifact host reserves _ names)
   devToolbar: { enabled: false },
   integrations: [synq()],
-  vite: { server: { fs: { allow: ['.'] } }, build: { modulePreload: false } },
+  vite: { plugins: [lightImport()], server: { fs: { allow: ['.'] } }, build: { modulePreload: false } },
 });
