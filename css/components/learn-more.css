@@ -1,8 +1,10 @@
-/* Learn more: a label on the left, text links that wrap on the right and a hairline below. A strip on white between two sections, in a container. Up to 760px the links stand under the label. */
+/* Learn more: a label on the left, small pills that wrap on the right and a hairline below. A strip on white between two sections, in a container. Up to 760px the links stand under the label. */
 @layer components {
-.learn-more{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-32-48) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.learn-more{display:grid;grid-template-columns:var(--grid-split-3-8);align-items:baseline;gap:var(--space-16);padding:var(--space-32-48) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .learn-more :is(p,ul){margin:0;padding:0;list-style:none}
 .learn-more p{color:var(--color-text-secondary)}
-.learn-more ul{display:flex;flex-wrap:wrap;gap:var(--space-12) var(--space-32)}
+.learn-more ul{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.learn-more .tag{text-decoration:none;transition:background var(--motion-fast),color var(--motion-fast)}
+.learn-more .tag:hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 @media (max-width:760px){.learn-more{grid-template-columns:var(--grid-cols-1)}}
 }

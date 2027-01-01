@@ -255,15 +255,15 @@ comp('MigrationPlanner', 'Content', 1100, """
 # Migration planner
 A free tool: an address and a new platform go in, a plan for the move comes out. Used on `/tools/migration-planner`.
 
-**Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` on a Mist section with the id `plan`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the site header shares the black ground until the page is scrolled. Copy and example: `src/data/migration-planner.json`.
+**Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` on a Mist section with the id `plan`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the whole header is dark, scrolled and with a menu open too. Copy and example: `src/data/migration-planner.json`.
 
 **Behaviour** card and board show an example that is drawn while the page is built, by the same code as a visitor's plan (`src/scripts/lib/migration-plan.ts`). Another platform redraws both at once. The button reads the website in five steps (`src/scripts/lib/migration-scan.ts`, `/api/plan`) and the card names the step; a list pasted on its own stays in the browser, beside a website the addresses no sitemap lists are tested. The result takes the place of the example, its tag changes to "Your result", and the address bar holds a link that makes it again. A step without an answer leaves its facts out, and the line under the workspace says what the plan is based on. Files: the redirects in the form of the platform, the same for a domain on Cloudflare, all URLs as a CSV, a brief for an AI assistant, and the page as a PDF by printing.
 
 **Score** 100, less 8 for a high finding, 4 for a medium one, 1 for a low one, and up to 10 for addresses that change. From 80 "Ready to move", from 50 "Almost ready to move". The question "What does the score mean?" explains it. A pasted list has no score.
 
-**Layout** the title and the form on the left in one width, the card on the right, up to 560px wide; up to 1000px the card comes below. The card is one report with two states, reading and read: the name, one large number with a sentence, a gauge of thin lines filled in yellow, three numbers, three findings (or the five steps), and one white button to the workspace.
+**Layout** two columns of the same width on `<HeroGlow>`, the title and the form on the left, the card on the right; up to 1000px the card comes below. The card is one report with two states, reading and read: the name, one large number with a sentence, a gauge of thin lines filled in yellow, four number cards with an icon (or the five steps), and one white button to the workspace.
 
-**Workspace** one window that works like an app, half on the black of the header (`class="planner-header"` on the page header, `space="flush-top"` on the section). Bar: whose plan, the four platforms, the files. Left: the parts of the plan with an icon and their numbers, and the size and price. Right: the open part. "Overview" shows what the score is made of, what happens to the URLs and the site by section; "Fix first" is a list with the chosen finding beside it; "URLs" is a list to search and to filter by decision (100 rows are drawn, the file has all); "Key pages" shows the title, description and structured data of the chosen page, to keep them; "Tools" says for each form, tracker and banner if it comes along, has to be built again or needs care; "Timeline" has the to-do list under three parts of the move and what changes for the team, can be ticked off, and nothing of it is stored; "Checks" lists what was looked at, and leads to the fix. The overview opens with the plan in two sentences. Every number and finding leads to its place (`data-go`, `data-fix`, `data-with`). Yellow stays, black is a redirect, a ring is checked by hand. The window keeps its height and a long part scrolls inside it; up to 760px each part has its own height. While a website is read, the window is dimmed.
+**Workspace** one window that works like an app, half on the black of the header (`class="planner-header"` on the page header, `space="flush-top"` on the section). Bar: whose plan, the four platforms, the files. Left: the parts of the plan with an icon and their numbers, and the size and price. Right: the open part. "Overview" has four number cards, what to fix first, and every URL by type; "Issues found" are cards with a pill for the risk (high rose, medium butter, low gray) and "How to fix it" to open; "Redirect map" is a list to search and to filter by decision (100 rows are drawn, the file has all); "Pages to protect" shows the title, description and structured data of the chosen page, to keep them; "Forms and tools" says for each form, tracker and banner if it comes along, has to be built again or needs care; "Timeline" has the to-do list under three parts of the move and what changes for the team, can be ticked off, and nothing of it is stored; "How we checked" lists what was looked at, and leads to the fix. The overview opens with the plan in two sentences. Every number and finding leads to its place (`data-go`, `data-fix`, `data-with`). Yellow stays, black is a redirect, a ring is checked by hand. The window keeps its height and a long part scrolls inside it; up to 760px each part has its own height. While a website is read, the window is dimmed.
 
 **Check one URL** `<MigrationPlanner part="check" />`: one typed URL on all four platforms, with the same rules (`checkOne`), five examples to press, and how each platform takes redirects with its source.
 
@@ -271,6 +271,17 @@ A free tool: an address and a new platform go in, a plan for the move comes out.
 
 **Accessibility** a labelled field, select and radio group; an error is linked to the field and the field takes the focus. Each step and "Copied" are announced. After a scan the focus moves to the card. Levels always stand in words beside the color. The parts are tabs in a vertical list (arrow keys). Findings are native `details` with one name, so one is open at a time. Filters and platforms are buttons with `aria-pressed`; the checked URL is announced. Text from a scanned website is escaped before it is shown.
 """, '<div style="display:grid;gap:24px;padding:24px;background:var(--color-surface-raised)">' + '<div style="padding:24px;background:var(--color-surface-inverse);color:var(--color-text-inverse)">' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner-hero">.*?(?=</div></section>)') + '</div>' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner" id="planner">.*?(?=\s*</div>\s*</section>)') + '</div>')
+
+comp('HeroGlow', 'Content', 420, """
+# Hero glow
+A soft light in deep gold that rises from the bottom of a black page header and drifts slowly. Used on `/tools/migration-planner`.
+
+**Markup** `<HeroGlow />`, first in `<PageHeader variant="inverse">`.
+
+**Look** black on top, so the site header joins it, dark gold at the bottom, and two wide beams that move at their own pace. Only `transform` moves and the softness comes from the gradients, so it costs no script and no blur filter. The light stays dark enough for the light gray text in front of it (4.5:1 at its brightest).
+
+**Accessibility** the light is hidden from screen readers. A small round checkbox, "Pause the moving background", stops it without a script. With reduced motion it stands still.
+""", '<section class="page-header page-header--inverse" style="min-height:320px"><div class="container">' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="hero-glow".*?</label>') + '<p class="page-header-lede">Text in front of the light</p></div></section>')
 
 comp('ShiftCards', 'Content', 560, """
 # Shift cards
@@ -302,7 +313,7 @@ comp('MethodCards', 'Content', 520, """
 # Method cards
 The steps of a method as Mist cards with an icon and a number: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
 
-**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `raised` for white cards on Mist.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
 
@@ -326,7 +337,7 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 comp('LearnMore', 'Content', 120, """
 # Learn more
-The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
+The words "Learn more" and small pills that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
 
 **Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Seven or eight links: four terms, one article and two or three pages.
 

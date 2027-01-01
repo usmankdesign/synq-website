@@ -438,6 +438,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-surface-gold-black` | `var(--color-gold-black)` |
 | `--color-surface-hover-subtle` | `var(--color-gray-a3)` |
 | `--color-surface-inverse` | `var(--color-black)` |
+| `--color-surface-inverse-panel` | `color-mix(in srgb,var(--color-white) 12%,var(--color-black))` |
 | `--color-surface-inverse-raised` | `var(--color-white-a2)` |
 | `--color-surface-media` | `var(--color-black-a12)` |
 | `--color-surface-muted` | `var(--color-gray-3)` |
@@ -1555,6 +1556,17 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--footer-legal-size` | `var(--text-caption-size)` |
 | `--footer-location-columns` | `minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)` |
 | `--footer-text` | `var(--color-text-inverse)` |
+
+### Hero glow
+
+| Token | Value |
+|---|---|
+| `--hero-glow-beam` | `radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--color-yellow-9) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--color-deep-gold-from) 68%,transparent),transparent)` |
+| `--hero-glow-beam-2` | `radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--color-deep-gold-from) 56%,transparent),transparent)` |
+| `--hero-glow-duration` | `calc(2*var(--motion-loop-drift))` |
+| `--hero-glow-duration-2` | `calc(3*var(--motion-loop-drift))` |
+| `--hero-glow-ground` | `linear-gradient(180deg,transparent 30%,var(--color-deep-gold-to) 100%)` |
+| `--hero-glow-inset` | `-20%` |
 
 ### Hero
 

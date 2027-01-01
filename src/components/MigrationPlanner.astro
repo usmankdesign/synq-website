@@ -15,7 +15,7 @@ interface Props { part: 'form' | 'plan' | 'check' }
 const { part } = Astro.props;
 const f = data.form;
 const plan = renderPlan(buildPlan(data.example as unknown as Scan, 'framer'));
-const tabs = [{ id: 'overview', label: 'Overview', icon: 'gauge', n: '' }, { id: 'fixes', label: 'Fix first', icon: 'wrench', n: plan.nfixes }, { id: 'rows', label: 'URLs', icon: 'path', n: plan.nrows }, { id: 'keys', label: 'Key pages', icon: 'layout-page', n: plan.nkeys }, { id: 'tools', label: 'Tools', icon: 'plugs', n: plan.ntools }, { id: 'todo', label: 'Timeline', icon: 'calendar', n: plan.ntodo }, { id: 'checks', label: 'Checks', icon: 'checks', n: '' }] as const;
+const tabs = [{ id: 'overview', label: 'Overview', icon: 'gauge', n: '' }, { id: 'fixes', label: 'Issues found', icon: 'wrench', n: plan.nfixes }, { id: 'rows', label: 'Redirect map', icon: 'path', n: plan.nrows }, { id: 'keys', label: 'Pages to protect', icon: 'shield', n: plan.nkeys }, { id: 'tools', label: 'Forms and tools', icon: 'plugs', n: plan.ntools }, { id: 'todo', label: 'Timeline', icon: 'calendar', n: plan.ntodo }, { id: 'checks', label: 'How we checked', icon: 'checks', n: '' }] as const;
 const c = data.check, checked = checkOne(c.samples[0]!);
 ---
 {part === 'form' ? <div class="planner-hero">
@@ -35,7 +35,7 @@ const c = data.check, checked = checkOne(c.samples[0]!);
 : part === 'plan' ? <div class="planner" id="planner">
 <div class="planner-top"><div class="planner-whose"><h3 class="planner-route" id="planner-name" data-part="route" set:html={plan.route} /><span class="tag tag--accent" data-tag>Example</span></div>
 <div class="planner-to" role="group" aria-label={f.to}>{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><Icon name={`platform/${p.id}`} /><span>{p.name}</span></button>)}</div>
-<div class="planner-files"><Button size="sm" data-do="link" hidden>Copy link</Button><Button size="sm" data-do="mail" hidden>Email it</Button><Button size="sm" data-do="print">Save as PDF</Button><Button size="sm" variant="primary" data-do="redirects">Download redirects</Button></div></div>
+<div class="planner-files"><Button size="sm" data-do="link" hidden>Copy link</Button><Button size="sm" data-do="mail" hidden>Email it</Button><Button size="sm" data-do="print">Save as PDF</Button><Button size="sm" variant="primary" data-do="redirects">Download redirect map</Button></div></div>
 <div class="planner-side"><div class="planner-nav" role="tablist" aria-label="Parts of the plan" aria-orientation="vertical">{tabs.map((t, i) => <button type="button" role="tab" id={`tab-plan-${t.id}`} aria-controls={`plan-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}><Icon name={`service/${t.icon}`} /><b>{t.label}</b>{t.n && <span data-part={`n${t.id}`} set:html={t.n} />}</button>)}</div>
 <div class="planner-offer"><dl data-part="size" set:html={plan.size} /><Button size="sm" href="intro.html">{data.plan.call}</Button></div></div>
 <div class="planner-panels">{tabs.map((t, i) => <div class="planner-panel" role="tabpanel" tabindex="0" id={`plan-${t.id}`} aria-labelledby={`tab-plan-${t.id}`} hidden={i > 0}>

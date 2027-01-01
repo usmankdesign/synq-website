@@ -74,7 +74,7 @@ if (form && board && card) {
   });
   tabSwitch($('.planner-nav', board)!);
   find.addEventListener('input', () => void filter());
-  // side by side, one finding stays open: closing it would leave an empty half
+  // a key page stays open beside the list: closing it would leave an empty half
   board.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-show],[data-to]');
     if (b?.dataset.show) { press(b); void filter(); }
@@ -86,13 +86,13 @@ if (form && board && card) {
     if (!b) return;
     const { go, fix, with: only } = b.dataset;
     byId(`tab-plan-${go}`)!.click();
-    if (fix) $$<HTMLDetailsElement>('#plan-fixes details', board).forEach((d, i) => { d.open = i === +fix; });
+    if (fix) { const d = $<HTMLDetailsElement>(`[data-nth="${fix}"]`, board)!; d.open = true; byId('plan-fixes')!.scrollTop = d.parentElement!.offsetTop - 16; }
     if (only) $(`[data-show="${only}"]`, board)?.click();
     byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
     if (!board.contains(b)) board.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
   board.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[type="checkbox"]')) $('[data-part="ntodo"]', board)!.textContent = `${$$('#plan-todo :checked').length} of ${$$('#plan-todo [type="checkbox"]').length}`; });
-  board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('details[open] > summary')) e.preventDefault(); });
+  board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('.planner-keys [open] > summary')) e.preventDefault(); });
 
   const one = byId<HTMLInputElement>('check-path'), samples = $$('[data-sample]');
   const check = async () => {

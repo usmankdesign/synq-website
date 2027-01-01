@@ -1,8 +1,8 @@
 ---
-// MethodCards: the rules or steps of a method as numbered cards, three in a row: what we do, and why under a line. See design-system/components/method-cards.md.
+// MethodCards: the rules or steps of a method as numbered cards, three in a row: what we do, and why under a line. columns={4} numbered={false}: short points without an order; raised: white, on Mist. See design-system/components/method-cards.md.
 import IconTile from './IconTile.astro';
 import '../../css/components/method-cards.css';
-interface Props { items: { icon: string; name: string; text: string; note: string }[] }   // note may hold a link (trusted HTML from src/data)
-const { items } = Astro.props;
+interface Props { items: { icon: string; name: string; text: string; note?: string }[]; columns?: 3 | 4; numbered?: boolean; raised?: boolean }   // note may hold a link (trusted HTML from src/data)
+const { items, columns = 3, numbered = true, raised } = Astro.props, List = numbered ? 'ol' : 'ul';
 ---
-<ol class="method-cards">{items.map((m, i) => <li><div class="method-head"><IconTile name={`service/${m.icon}`} raised /><h3>{m.name}</h3><span aria-hidden="true">{i + 1}</span></div><p>{m.text}</p><p class="method-note" set:html={m.note} /></li>)}</ol>
+<List class:list={['method-cards', columns === 4 && 'method-cards--four', raised && 'method-cards--raised']}>{items.map((m, i) => <li><div class="method-head"><IconTile name={`service/${m.icon}`} raised /><h3>{m.name}</h3>{numbered && <span aria-hidden="true">{i + 1}</span>}</div><p>{m.text}</p>{m.note && <p class="method-note" set:html={m.note} />}</li>)}</List>

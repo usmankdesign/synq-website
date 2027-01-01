@@ -5,10 +5,14 @@
 .method-cards>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--card-surface);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .method-cards :is(h3,p){margin:0}
 .method-head{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-24)}
-.method-head>span:last-child{margin-inline-start:auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-variant-numeric:tabular-nums;color:var(--color-text-tertiary)}
+.method-head>h3+span{margin-inline-start:auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-variant-numeric:tabular-nums;color:var(--color-text-tertiary)}
 .method-cards h3{font-size:var(--text-heading-6-size);font-weight:var(--text-heading-6-weight);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .method-cards .method-note{margin-top:var(--space-24);padding-top:var(--space-16);border-top:var(--border-width-thin) solid var(--color-border-default);color:var(--color-text-secondary)}
-@media (hover:hover){.method-cards>li:hover .method-head>span:last-child{margin-inline-start:auto;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-variant-numeric:tabular-nums;color:var(--color-text-tertiary)}
+@media (hover:hover){.method-cards>li:hover{--icon-tile-bg:var(--icon-tile-active-bg);--icon-tile-raised-bg:var(--icon-tile-active-bg);--icon-tile-color:var(--icon-tile-active-color)}}
+.method-cards--raised>li{background:var(--color-surface-raised)}
+.method-cards--four{grid-template-columns:var(--grid-cols-4)}
+.method-cards--four .method-head{flex-direction:column;align-items:flex-start;gap:var(--space-24);margin-bottom:var(--space-title-gap)}
+.method-cards--four p{color:var(--color-text-secondary)}
 @media (max-width:1080px){.method-cards{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:760px){.method-cards{grid-template-columns:var(--grid-cols-1)}}
 }

@@ -1,15 +1,20 @@
-/* Header on black: for a page that opens with <PageHeader variant="inverse">. At the top of the page the header shares its black ground;
-   scrolled, or with a menu open, it is the white header of every page. <Page headerTone="inverse"> sets the class. Loaded by the page. */
+/* Header on black: for a page that opens with <PageHeader variant="inverse">. The header shares its black ground,
+   scrolled and with a menu open too, and the announcement bar above it is a lighter black (Usman, 2027-01-01). <Page headerTone="inverse"> sets the class. Loaded by the page. */
 @layer components {
 .page-header--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse);--page-header-lede-color:var(--color-text-inverse-secondary);--page-header-padding-bottom:var(--space-section)}
 .page-header--inverse .eyebrow.eyebrow{background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse-secondary)}
-.site-header--inverse:not(.is-scrolled,:has(.is-open,.menu-button[aria-expanded="true"])){
-&{background:var(--color-surface-inverse);-webkit-backdrop-filter:none;backdrop-filter:none}
-.site-header-logo img{filter:invert(1)}
-.site-nav>li>a,.availability{color:var(--color-text-inverse-secondary)}
-.site-nav>li>a:is(:hover,.is-active){color:var(--color-text-inverse)}
-.site-nav>li>a.is-active,.site-nav-indicator{background:var(--color-surface-inverse-raised)}
-.nav-menu-button:before{border-color:var(--color-text-inverse-secondary)}
-.button.button--primary{background:var(--color-surface-raised);border-color:var(--color-border-inverse);box-shadow:none;color:var(--color-text-primary)}
-}
+/* the whole header is dark on such a page, at the top and scrolled, with its menus and the menu on a phone. The roles change, so every part follows */
+.site-header--inverse,body:has(.site-header--inverse) .mobile-nav{
+--color-text-primary:var(--color-text-inverse);--color-text-secondary:var(--color-text-inverse-secondary);--color-surface-raised:var(--color-surface-inverse-panel);--color-surface-muted:var(--color-surface-inverse-raised);--color-border-default:var(--color-border-inverse-default);--ring-control:var(--ring-control-inverse);
+--icon-tile-bg:var(--color-surface-inverse-raised);--icon-tile-raised-bg:var(--color-surface-inverse-raised);--icon-tile-color:var(--color-text-inverse);--icon-tile-ring:var(--ring-control-inverse);
+color:var(--color-text-inverse)}
+.site-header--inverse.site-header.site-header{background:var(--color-surface-inverse);-webkit-backdrop-filter:none;backdrop-filter:none}
+.site-header--inverse.is-scrolled{box-shadow:0 var(--border-width-thin) 0 var(--color-border-inverse-default)}
+.site-header--inverse .site-header-logo img{filter:invert(1)}
+.site-header--inverse .menu-button span{background:var(--color-border-inverse)}
+.site-header--inverse .nav-menu-help{--color-text-primary:var(--color-text-on-accent)}
+.site-header--inverse .button.button--primary,body:has(.site-header--inverse) .mobile-nav .button.button--primary{background:var(--color-border-inverse);border-color:var(--color-border-inverse);box-shadow:none;color:var(--color-text-on-accent)}
+body:has(.site-header--inverse) .mobile-nav{background:var(--color-surface-inverse)}
+body:has(.site-header--inverse) .mobile-nav-email.mobile-nav-email{color:var(--color-text-inverse)}
+body:has(.site-header--inverse) .topbar{background:var(--color-surface-inverse-panel)}
 }

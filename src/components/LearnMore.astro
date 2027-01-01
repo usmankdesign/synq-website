@@ -1,8 +1,7 @@
 ---
 // LearnMore: the words "Learn more" and the links that go deeper: glossary terms, articles, guides. A strip on white, before the questions. See design-system/components/learn-more.md.
-import TextLink from './TextLink.astro';
 import '../../css/components/learn-more.css';
 interface Props { label?: string; links: { href: string; label: string }[] }
 const { label = 'Learn more', links } = Astro.props;
 ---
-<nav class="learn-more" aria-label={label}><p>{label}</p><ul>{links.map(l => <li><TextLink href={l.href}>{l.label}</TextLink></li>)}</ul></nav>
+<nav class="learn-more" aria-label={label}><p>{label}</p><ul>{links.map(l => <li><a class="tag tag--muted" href={l.href}>{l.label}</a></li>)}</ul></nav>

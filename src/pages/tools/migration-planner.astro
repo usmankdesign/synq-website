@@ -10,6 +10,8 @@ import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
 import AsideSplit from '../../components/AsideSplit.astro';
 import MigrationPlanner from '../../components/MigrationPlanner.astro';
+import HeroGlow from '../../components/HeroGlow.astro';
+import MethodCards from '../../components/MethodCards.astro';
 import LearnMore from '../../components/LearnMore.astro';
 import AccordionList from '../../components/AccordionList.astro';
 import ContactCard from '../../components/ContactCard.astro';
@@ -39,14 +41,14 @@ const ld = {
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free website migration planner | Synq</title>
-<meta name="description" content="Scan your site for free before you move it: a readiness score, what to fix first, every address, the redirect file, the price and the time. No sign-up.">
+<meta name="description" content="Scan your site for free before you move it: a readiness score, what to fix first, every URL, the redirect map, the price and the time. No sign-up.">
 <link rel="canonical" href={URL}>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synq">
 <meta property="og:title" content="Plan your website migration before you move a page">
-<meta property="og:description" content="Enter your address and pick a new platform: you get the address list, the redirects, a to-do list, the price and the time. Free, without signing up.">
+<meta property="og:description" content="Enter your website and pick a new platform: you get every URL, the redirect map, a to-do list, the price and the time. Free, without signing up.">
 <meta property="og:url" content={URL}>
 <meta property="og:image" content="https://synq.design/og.png">
 <meta property="og:image:width" content="1200">
@@ -58,6 +60,7 @@ const ld = {
 </Fragment>
 
 <PageHeader variant="inverse" class="planner-header" labelledby="mp-h">
+<HeroGlow />
 <MigrationPlanner part="form">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
 <PageTitle id="mp-h" lines={data.hero.title} />
@@ -73,6 +76,16 @@ const ld = {
 <Section id="check" labelledby="check-h">
 <SectionHead title={data.check.title} titleGrey={data.check.titleGrey} lede={data.check.lede} id="check-h" layout="split" />
 <MigrationPlanner part="check" />
+</Section>
+
+<Section tone="muted" id="checks" labelledby="checks-h">
+<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" layout="split" />
+<MethodCards items={data.scanned.items} columns={4} numbered={false} raised />
+</Section>
+
+<Section id="checklist" labelledby="checklist-h">
+<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" layout="split" />
+<MethodCards items={data.checklist.items} />
 </Section>
 
 <div class="container"><LearnMore links={data.learn} /></div>

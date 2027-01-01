@@ -1713,6 +1713,16 @@
     }
    }
   },
+  "surface-inverse-panel": {
+   "$value": "color-mix(in srgb,var(--color-white) 12%,var(--color-black))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "color-mix(in srgb,var(--color-white) 12%,var(--color-black))",
+     "name": "--color-surface-inverse-panel"
+    }
+   }
+  },
   "surface-inverse-raised": {
    "$value": "{color.white.a2}",
    "$type": "color",
@@ -10994,6 +11004,66 @@
   }
  },
  "hero": {
+  "glow-beam": {
+   "$value": "radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--color-yellow-9) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--color-deep-gold-from) 68%,transparent),transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--color-yellow-9) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--color-deep-gold-from) 68%,transparent),transparent)",
+     "name": "--hero-glow-beam"
+    }
+   }
+  },
+  "glow-beam-2": {
+   "$value": "radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--color-deep-gold-from) 56%,transparent),transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--color-deep-gold-from) 56%,transparent),transparent)",
+     "name": "--hero-glow-beam-2"
+    }
+   }
+  },
+  "glow-duration": {
+   "$value": "calc(2*var(--motion-loop-drift))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(2*var(--motion-loop-drift))",
+     "name": "--hero-glow-duration"
+    }
+   }
+  },
+  "glow-duration-2": {
+   "$value": "calc(3*var(--motion-loop-drift))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(3*var(--motion-loop-drift))",
+     "name": "--hero-glow-duration-2"
+    }
+   }
+  },
+  "glow-ground": {
+   "$value": "linear-gradient(180deg,transparent 30%,var(--color-deep-gold-to) 100%)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "linear-gradient(180deg,transparent 30%,var(--color-deep-gold-to) 100%)",
+     "name": "--hero-glow-ground"
+    }
+   }
+  },
+  "glow-inset": {
+   "$value": "-20%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "-20%",
+     "name": "--hero-glow-inset"
+    }
+   }
+  },
   "proof-overlap": {
    "$value": "clamp(64px,45.7141px + 5.7143vw,128px)",
    "$type": "dimension",
