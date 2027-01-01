@@ -303,20 +303,6 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 **Accessibility** a real table with a name, column headers and row headers; the logos are hidden from screen readers.
 """, grab(open(D + '/services/astro-development.html').read(), r'<div class="fact-table.*?</table>\s*</div>'))
 
-# Platform cards
-Three website platforms side by side, one card each. Used for "Framer, Webflow or code?" on the Framer, Webflow, Astro and Next.js pages.
-
-**Markup** `<PlatformCards items={[{ id, name, when, points, not, link }]} own="astro" />`. `id` is a mark of `src/icons/platform`. A page with the Astro mark holds `<AstroFlame />` once (ServicePage does it).
-
-**Order of reading** the name, one large sentence that says when to choose it, three facts, when not to, and a link to that platform's page. The same five parts stand in line across the cards, so they can be compared without a table.
-
-**Look** Mist cards on white; the platform of the page comes first and is black.
-
-**Layout** three in a row, one column up to 1000px.
-
-**Accessibility** a list; the logos are hidden from screen readers, the names stand beside them.
-""", grab(open(D + '/services/astro-development.html').read(), r'<ul class="platform-cards">.*?</ul>(?=\s*</div>\s*</section>)'))
-
 comp('LearnMore', 'Content', 300, """
 # Learn more
 Text links that go deeper, in three groups: terms of the glossary, articles, guides and prices. A strip on white between the gray related services and the questions on every service page.
@@ -326,16 +312,6 @@ Text links that go deeper, in three groups: terms of the glossary, articles, gui
 **Layout** the title on the left, then the groups, the terms in two columns; two groups beside each other up to 1080px, one up to 620px.
 
 **Accessibility** a navigation landmark with its own name, each group a heading and a list.
-""", grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
-
-# Learn more
-The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
-
-**Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Five or six links, the first one phrased as the question people search for.
-
-**Layout** the label on the left, the links in a row that wraps on the right; up to 760px the links stand below.
-
-**Accessibility** a navigation landmark with its own name.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
 
 comp('Scene', 'Content', 400, """
@@ -354,20 +330,6 @@ The pictures of the development pages: "What you get", the scene cards and the s
 
 **Accessibility** one image with a text alternative that says what the picture shows.
 """, grab(open(D + '/services/astro-development.html').read(), r'<div class="scene scene--white.*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
-
-# Scene
-The pictures of the development pages: "What you get" and the scene cards. One clear thing in each, made of real material: code, a message, a list from a tool, a real website, the logos of the tools.
-
-**Markup** `<Scene example={{ ground, alt, parts: [...] }} wide />`. `ground`: yellow (default), `ink` (Dark Gold), `blue` or `pink`. `wide` is the shorter form for a card. A part has a type `t`: `code` (title is the file, lines with `‹k|keyword›`, `‹s|"text"›` and `‹d|quiet›`, signs `+`, `-`, `!`), `list`, `chat`, `logos`, `bars`, `rings`, `curve`, `stat`, `url`, `buttons`, `text`, `devices`. `title`, `mark` and `meta` give a part its title line.
-
-**Look** one flat color, no gradients, no window dots, no gray bars in place of text. White sheets, black code. Code that stands alone runs out of the picture at the right and the bottom. Four of six pictures on yellow or Dark Gold, two on the extended palette.
-
-**Content** real syntax and real wording of the tools. Made-up numbers carry "Example" in the title line. Never tell the story of one client or product.
-
-**Motion** parts arrive in turn when a tab opens, or as a card scrolls in; with reduced motion the finished picture stands still.
-
-**Accessibility** one image with a text alternative that says what the picture shows.
-""", grab(open(D + '/services/astro-development.html').read(), r'<div class="scene scene--yellow" .*?(?=\s*</div>\s*<div class="value-panel-text|\s*</div>\s*</div>\s*<div)'))
 
 comp('SceneCards', 'Content', 560, """
 # Scene cards
@@ -434,18 +396,6 @@ What a code audit hands over, as a board to try: twelve parts of an example prod
 **Layout** four columns, two up to 1200px, one on a phone.
 
 **Accessibility** two named groups of radio buttons, lists with headings. "Example" and "Not a real client" stand in the title.
-""", grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
-
-# Audit report
-What a code audit hands over, as one large picture: five sheets of an example report. Used for "What the audit hands you".
-
-**Markup** `<AuditReport example verdict findings access plan price words />`, from `report.sheet` in the page's data. The verdict has one bar for every part that was read, so its counts add up to that number. `call` is `keep`, `repair` or `rebuild`.
-
-**Look** white sheets on Dark Gold. Light blue for keep, yellow for repair, black for rebuild, orange for data that is open; always with the word.
-
-**Layout** two rows on twelve columns; two sheets beside each other up to 1080px, one up to 760px.
-
-**Accessibility** real headings, lists and a table with row and column headers; the bars are hidden from screen readers, their counts are read. One sheet says "Example", because the app is made up.
 """, grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
 
 comp('ChoiceTable', 'Content', 640, """

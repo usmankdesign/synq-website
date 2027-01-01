@@ -4,15 +4,15 @@
 @layer components {
 .stack-chooser{display:grid;grid-template-columns:var(--grid-split-6-5);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .stack-chooser :is(p,h3,ul,fieldset){margin:0;padding:0;border:0;list-style:none}
-.chooser-questions{display:grid;gap:var(--space-row-gap);align-content:space-between;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-surface-muted);box-shadow:var(--card-outline)}
+.chooser-questions{display:grid;gap:var(--space-row-gap);align-content:space-between;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
 .chooser-questions fieldset{min-width:0}
 .chooser-questions legend{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-16);padding:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .chooser-questions legend span{display:grid;place-items:center;flex:none;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-round);background:var(--color-surface-inverse);font-size:var(--text-caption-size);letter-spacing:0;color:var(--color-text-inverse)}
 .chooser-questions fieldset>div{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8)}
-.chooser-questions label{position:relative;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);box-shadow:var(--card-outline);color:var(--color-text-secondary);cursor:pointer;transition:box-shadow var(--motion-base),color var(--motion-base)}
+.chooser-questions label{position:relative;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset);color:var(--color-text-secondary);cursor:pointer;transition:box-shadow var(--motion-base),color var(--motion-base)}
 .chooser-questions input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
 .chooser-questions svg{flex:none;width:var(--size-20);height:var(--size-20)}
-.chooser-questions label:has(:checked){box-shadow:var(--ring-control-active);color:var(--color-text-primary)}
+.chooser-questions label:has(:checked){outline:0;box-shadow:var(--ring-control-active);color:var(--color-text-primary)}
 @media (hover:hover){.chooser-questions label:hover{color:var(--color-text-primary)}}
 .chooser-questions label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 .chooser-answer{display:grid;grid-template-columns:var(--grid-cols-1);grid-template-rows:auto 1fr auto;gap:var(--space-32);justify-items:start;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-accent-strong);color:var(--color-text-inverse)}
