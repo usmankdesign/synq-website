@@ -72,7 +72,7 @@ const JOBS: [RegExp, string][] = [
 ];
 const jobOf = (path: string) => JOBS.find(([re]) => re.test(path.replace(LANGUAGE, '') || '/'));
 /** The pages to read in full: the ones with a job first, then some from all over the list, so every page type is seen. */
-export const keyPaths = (scan: Scan, most = 24): string[] => {
+export const keyPaths = (scan: Scan, most = 32): string[] => {
   const all = scan.pages.map(([p]) => p).filter(p => !FILE.test(p) && !p.includes('?'));
   const jobs = all.filter(p => !LANGUAGE.test(p) && jobOf(p)).sort((a, b) => JOBS.indexOf(jobOf(a)!) - JOBS.indexOf(jobOf(b)!) || a.length - b.length);
   const first: string[] = [], seen = new Map<string, number>();
@@ -196,7 +196,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   if (scan.slashes > rows.length / 4) find('medium', 'Your addresses end with a slash', `${n(scan.slashes)} of ${n(rows.length)} do. For Google, /page and /page/ are two addresses.`, to === 'astro' ? 'Set trailingSlash to “always” in astro.config, and nothing changes.' : to === 'nextjs' ? 'Set trailingSlash to true in next.config.js, and nothing changes.' : `Open one on your ${name} staging site. If it doesn’t lead to the version without a slash, add one rule for all of them.`);
   if (scan.languages > 1) find('medium', `${scan.languages} languages`, 'Each has its own addresses and its own links between versions.', `Check what ${name} charges for languages, and test the links between them.`);
   if (shop) find('medium', 'You sell products here', 'A shop has a checkout, stock and customer accounts.', 'Often the website moves and the shop stays where it is.');
-  const chains = [...tests, ...old].filter(t => t.hops > 1 && !dead(t));
+  const chains = [...tests, ...old].filter(t => t.hops > 1 && !dead(t) && !t.end.startsWith('http'));
   if (chains.length) find('low', `${plural(chains.length, 'redirect')} with a stop in between`, 'Each extra step costs time and can lose visitors.', 'Lead the first address straight to the last one.', chains.map(t => `${t.path} ends at ${t.end}`));
   if (twice.length) find('low', `${twice.length} pages share a title`, 'Google can’t tell them apart in its results.', 'Give each its own title.', twice);
   const headless = has(r => !r.h1);
@@ -211,6 +211,8 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   if (!scan.list && scan.llms) find('good', 'You have an llms.txt file', 'Take it along, and update the links that change.');
   if (old.length && !gone.length) find('good', 'Your old addresses are looked after', `We tested ${old.length} that the Internet Archive remembers, and all of them lead to a page.`);
 
+  const ranks: Level[] = ['high', 'medium', 'low', 'good'];
+  findings.sort((a, b) => ranks.indexOf(a.level) - ranks.indexOf(b.level));
   const COST: Record<Level, number> = { high: 8, medium: 4, low: 1, good: 0 };
   const score = scan.reads ? Math.max(5, 100 - findings.reduce((sum, f) => sum + COST[f.level], 0) - Math.round(share * 10)) : null;
   const moves = new Map(rows.map(r => [r.from, r])), linked = (p: string) => reads.filter(r => r.path !== p && r.links.includes(p)).length;

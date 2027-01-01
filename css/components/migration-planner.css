@@ -32,6 +32,7 @@
 .planner-more-options summary .link:hover{color:var(--color-link-inverse-hover)}
 .planner-more-options summary::-webkit-details-marker{display:none}
 .planner-more-options summary:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
+.planner-more-options:not([open])>div{display:none}
 .planner-more-options>div{display:grid;gap:var(--space-16);margin-top:var(--space-16)}
 /* The result card */
 .planner-card{display:grid;gap:var(--space-20);box-sizing:border-box;padding:var(--space-24);border-radius:var(--radius-surface);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);rotate:2deg;scroll-margin-top:var(--space-80);outline:none;transition:rotate var(--motion-slow) var(--motion-ease);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
