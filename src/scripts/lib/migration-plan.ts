@@ -29,6 +29,7 @@ const ARCHIVE = /(^|\/)(tags?|categor(y|ies)|authors?|topics?)\/[^/]|\/page\/\d+
 const LANGUAGE = /^\/[a-z]{2}(-[a-z]{2})?(?=\/)/i;      // /en/pricing: the language is a folder in front
 const LEGAL = /(privacy|terms|cookie|legal|imprint|gdpr|disclaimer|dpa|accessibility-statement)/i;
 const SHOP = /^\/(products?|shop|store|collections)(\/|$)/i;
+const SELLS = /^\/(shop|store|collections|cart|basket|checkout|my-account)(\/|$)/i;      // /product/… alone is no shop: software companies use it for features
 const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 const human = (s: string) => { const t = decode(s).replace(/[-_]+/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 const decode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -43,7 +44,7 @@ export const fromList = (text: string): Scan | null => {
   return pages.length ? { site: site ?? 'Your site', platform: null, pages: pages.map(p => [p, '']), capped: false, sitemaps: 0, robots: true, llms: true, blocked: [], title: true, description: true, schema: true, forms: false, tools: [], languages: 0, samples: [], list: true } : null;
 };
 
-const kindOf = (path: string, hint: string, sections: Map<string, number>): [kind: string, name: string, pattern: string] => {
+const kindOf = (path: string, hint: string, sections: Map<string, number>, sells: boolean): [kind: string, name: string, pattern: string] => {
   const clean = path.split('?')[0]!.replace(LANGUAGE, ''), parts = clean.split('/').filter(Boolean), top = parts[0] ?? '';
   if (path.includes('?')) return ['query', 'With a question mark', '/?…'];
   if (FILE.test(clean)) return ['file', 'Files', '/….pdf, .jpg'];
@@ -52,7 +53,7 @@ const kindOf = (path: string, hint: string, sections: Map<string, number>): [kin
   if (parts.length > 1 && BLOG.test(top)) return ['post', 'Articles', `/${top}/…`];
   if (hint === 'post' && parts.length === 1 && !BLOG.test(top)) return ['post', 'Articles', '/…'];
   if (parts.length < 3 && LEGAL.test(clean)) return ['legal', 'Legal pages', '/privacy, /terms'];
-  if (SHOP.test(clean) && parts.length > 1) return ['shop', 'Products', `/${top}/…`];
+  if (sells && SHOP.test(clean) && parts.length > 1) return ['shop', 'Products', `/${top}/…`];
   if (parts.length > 1 && (sections.get(top) ?? 0) > 2) return ['collection', human(top), `/${top}/…`];
   return ['page', 'Pages', '/…'];
 };
@@ -64,7 +65,7 @@ const route = (path: string, kind: string, to: Target, blog: string): [to: strin
   if (kind === 'query') return [clean, 'check', code ? 'Redirect files match the path, not what follows the question mark' : 'Test this one by hand after the import'];
   if (kind === 'file') return code ? [path, 'keep', 'Files keep their path in the public folder'] : [path, 'check', `${NAMES[to]} gives uploaded files a new address`];
   const list = /\/page\/\d+$/.test(clean) ? clean.replace(/\/page\/\d+$/, '') || '/' : '';
-  if (list) return [list, 'redirect', 'Page 2 and up lead to the list'];
+  if (list && (code || !ARCHIVE.test(list))) return [list, 'redirect', 'Page 2 and up lead to the list'];
   if (kind === 'archive' && !code) return [`${lang}/${blog}`, 'redirect', 'Topic lists lead to the articles'];
   let next = clean, why = '';
   if (/\.(html?|php|aspx?)$/i.test(next)) { next = next.replace(/(\/index)?\.(html?|php|aspx?)$/i, '') || '/'; why = 'The file ending goes'; }
@@ -110,10 +111,11 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   const sections = new Map<string, number>();
   for (const [p] of scan.pages) { const parts = p.replace(LANGUAGE, '').split('/').filter(Boolean); if (parts.length > 1) sections.set(parts[0]!, (sections.get(parts[0]!) ?? 0) + 1); }
   const blog = [...sections].filter(([s]) => BLOG.test(s)).sort((a, b) => b[1] - a[1])[0]?.[0].toLowerCase() ?? 'blog';      // the folder the articles are in, or will be
+  const sells = from === 'shopify' || scan.pages.some(([p, hint]) => hint === 'product' || SELLS.test(p.replace(LANGUAGE, '')) || (from === 'wordpress' && /^\/product\//i.test(p)));
   const groups = new Map<string, Group>();
   const taken = new Set<string>();
   const rows: Row[] = scan.pages.map(([path, hint]) => {
-    const [kind, name, pattern] = kindOf(path, hint, sections), key = kind + (kind === 'collection' ? name : '');
+    const [kind, name, pattern] = kindOf(path, hint, sections, sells), key = kind + (kind === 'collection' ? name : '');
     const [next, action, why] = route(path, kind, to, blog), row: Row = { from: path, to: next, action, why, group: name };
     if (action === 'keep') taken.add(next);
     const g = groups.get(key) ?? { name, pattern, kind, rows: [] };
