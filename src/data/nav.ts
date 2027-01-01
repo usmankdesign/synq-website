@@ -13,9 +13,10 @@ export const navHref = (item: { id: string; page?: string }, home: boolean) => i
 
 // The services menu: the three practices with their services. A service with a page of its own opens it, the others open their row on the services page.
 import data from './services.json';
+const logos: Record<string, string> = { 'framer-development': 'framer', 'webflow-development': 'webflow', 'astro-development': 'astro', 'nextjs-development': 'nextjs' };   // these show the platform's own logo
 export const serviceGroups = data.practices.map(p => ({ id: p.id, name: p.name, items: p.services.map(s => {
   const page = 'more' in s ? s.more?.href : undefined;
-  return { id: s.id, name: 'menu' in s ? s.menu : s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: `service/${s.icon}`, href: page && /^(services\/|migrations\.html)/.test(page) ? page : `services.html#${s.id}` };
+  return { id: s.id, name: 'menu' in s ? s.menu : s.name, badge: 'badge' in s ? s.badge : undefined, line: s.line, icon: logos[s.id] ? `platform/${logos[s.id]}` : `service/${s.icon}`, href: page && /^(services\/|migrations\.html)/.test(page) ? page : `services.html#${s.id}` };
 }) }));
 
 // The row of links under the services
