@@ -118,4 +118,6 @@ export const startWork = (board: HTMLElement, { plan, draw, filter, press, fill,
     await decide(Object.fromEntries(p.asks.filter(a => a.to).map(a => [a.path, a.to])));
     $('[data-part="decide"] h3', board)?.focus({ preventScroll: true });
   });
+  // a box that was ticked while this file was still loading
+  $$<HTMLInputElement>('[data-done]:checked', board).filter(b => !work().done.includes(b.dataset.done!)).forEach(b => b.dispatchEvent(new Event('change', { bubbles: true })));
 };
