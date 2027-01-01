@@ -100,7 +100,8 @@
           "pill/orange/3rd time today"
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -144,7 +145,8 @@
           }
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -185,7 +187,8 @@
           "50"
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -235,7 +238,8 @@
           ]
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -280,7 +284,8 @@
           ]
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -330,7 +335,8 @@
           }
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -347,12 +353,8 @@
    "label": "See the audit"
   },
   "board": {
-   "title": "Example: a client portal",
-   "text": "Not a real client. Built with an AI tool in three weeks, now with 30 paying teams.",
-   "views": [
-    "As found",
-    "After the audit"
-   ],
+   "title": "Example: a client portal with 30 paying teams",
+   "hint": "Pick a part to see what we found.",
    "layers": [
     {
      "id": "screens",
@@ -371,155 +373,115 @@
      "name": "Data"
     }
    ],
+   "start": "Files open without a login",
    "columns": [
     {
      "name": "Keep",
-     "text": "It works, it is safe, and the next developer will understand it.",
+     "text": "Works and is safe",
      "cards": [
       {
        "layer": "data",
-       "risk": "Low",
-       "name": "The tables are well planned",
+       "name": "Well planned tables",
        "text": "Teams, people and files connect the way they should.",
-       "fix": "Changing them would cost money and give you nothing.",
-       "order": 4
+       "fix": "Nothing. Changing them would cost money and give you nothing."
       },
       {
        "layer": "screens",
-       "risk": "Low",
-       "name": "The overview people open daily",
+       "name": "The daily overview",
        "text": "All 30 teams use it, and nobody asks how it works.",
-       "fix": "We only give it the new buttons and colors.",
-       "order": 9
+       "fix": "Only the new buttons and colors."
       },
       {
        "layer": "server",
-       "risk": "Low",
-       "name": "Emails arrive on time",
+       "name": "Emails on time",
        "text": "A proper service sends them, with a log you can read.",
-       "fix": "We add an alert for the day it stops.",
-       "order": 7
+       "fix": "An alert for the day it stops."
       }
      ]
     },
     {
      "name": "Repair",
-     "text": "The idea is right, but the code makes every change slow or risky.",
+     "text": "Right idea, weak code",
      "cards": [
       {
        "layer": "code",
-       "risk": "Medium",
-       "name": "The sign-in check exists twice",
+       "name": "Two sign-in checks",
        "text": "One copy was fixed, the other one was forgotten.",
        "fix": "One check that every page uses, with a test.",
-       "order": 2,
        "time": "1 day"
       },
       {
        "layer": "data",
-       "risk": "Medium",
-       "name": "Search loads every row",
+       "name": "Slow search",
        "text": "Quick with 50 files, nine seconds with 20,000.",
        "fix": "Load one page of results and add an index.",
-       "order": 10,
        "time": "2 days"
       },
       {
        "layer": "server",
-       "risk": "Medium",
-       "name": "Errors leave no trace",
+       "name": "Silent errors",
        "text": "Something fails, and nobody on the team hears of it.",
        "fix": "A log, and a message to the team when it happens.",
-       "order": 11,
        "time": "1 day"
       }
      ]
     },
     {
      "name": "Redesign",
-     "text": "The code is fine, but people get lost on the screen.",
+     "text": "People get lost",
      "cards": [
       {
        "layer": "screens",
-       "risk": "Medium",
-       "name": "New people see an empty page",
+       "name": "Empty first page",
        "text": "Nothing says what to do first, so many never come back.",
        "fix": "A first step, an example file and one clear button.",
-       "order": 5,
        "time": "2 days"
       },
       {
        "layer": "screens",
-       "risk": "Medium",
        "name": "Five kinds of buttons",
        "text": "Every prompt made its own, so nothing feels connected.",
        "fix": "One set of parts, used on all 24 screens.",
-       "order": 1,
        "time": "3 days"
       },
       {
        "layer": "screens",
-       "risk": "Medium",
-       "name": "Settings sit on four pages",
+       "name": "Settings on four pages",
        "text": "People ask support how to add a colleague.",
        "fix": "One page, in the order people need it.",
-       "order": 12,
        "time": "2 days"
       }
      ]
     },
     {
      "name": "Rebuild",
-     "text": "It is unsafe, or it blocks what you want to build next.",
+     "text": "Unsafe or in the way",
      "cards": [
       {
        "layer": "data",
-       "risk": "High",
        "name": "Files open without a login",
        "text": "Anyone who has the link can read them.",
-       "fix": "Private storage and links that expire.",
-       "order": 3,
+       "fix": "Private storage, and links that expire.",
        "time": "2 days"
       },
       {
        "layer": "server",
-       "risk": "High",
-       "name": "The paid plan can be faked",
+       "name": "A paid plan can be faked",
        "text": "The browser tells the server who has paid.",
        "fix": "The payment service tells it, and the server checks.",
-       "order": 8,
        "time": "3 days"
       },
       {
        "layer": "code",
-       "risk": "High",
-       "name": "Secret keys sit in the browser",
+       "name": "Keys in the browser",
        "text": "Everyone can read them in two clicks.",
        "fix": "New keys, kept on the server only.",
-       "order": 6,
        "time": "1 day"
       }
      ]
     }
    ],
-   "total": [
-    [
-     "Parts checked",
-     "12"
-    ],
-    [
-     "Stay as they are",
-     "3"
-    ],
-    [
-     "Need work",
-     "9"
-    ],
-    [
-     "Work in total",
-     "17 days"
-    ]
-   ]
+   "total": "9 of 12 parts need work, 17 days in total."
   }
  },
  "schedule": {
@@ -978,7 +940,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "Example of an audit list. Each part of an app has a risk and a decision: keep the calendar, repair search and sign-in, rebuild payments",
+     "alt": "Example of an audit list. Each part of an app has a risk and a decision, and a note explains why payments are rebuilt",
      "wins": [
       {
        "bar": {
@@ -989,6 +951,7 @@
          "pill/gray/26 parts"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "table",
@@ -1002,6 +965,14 @@
            [
             "icon/calendar",
             "b/Calendar"
+           ],
+           "Low",
+           "pill/blue/Keep"
+          ],
+          [
+           [
+            "icon/mail",
+            "b/Emails"
            ],
            "Low",
            "pill/blue/Keep"
@@ -1029,9 +1000,25 @@
            ],
            "High",
            "pill/pink/Rebuild"
+          ],
+          [
+           [
+            "icon/folder",
+            "b/Files"
+           ],
+           "High",
+           "pill/pink/Rebuild"
+          ],
+          [
+           [
+            "icon/sliders",
+            "b/Settings"
+           ],
+           "Low",
+           "pill/blue/Keep"
           ]
          ],
-         "on": 3
+         "on": 4
         }
        ]
       },
@@ -1041,9 +1028,9 @@
         {
          "t": "msg",
          "m": "face/build",
-         "n": "Why rebuild?",
-         "s": "Payments",
-         "text": "The browser decides who has paid. That check has to live on the server."
+         "n": "Why rebuild payments?",
+         "s": "",
+         "text": "The browser decides who has paid. That check belongs on the server."
         }
        ]
       }
@@ -1113,15 +1100,17 @@
        "at": "wide",
        "body": [
         {
-         "t": "looks",
-         "items": [
+         "t": "table",
+         "cols": [
+          "Default",
+          "Focus",
+          "Off"
+         ],
+         "rows": [
           [
-           "Save changes",
-           "6"
-          ],
-          [
-           "Saved",
-           "7"
+           "btn/Save changes",
+           "focus/Save changes",
+           "pill/gray/Save changes"
           ]
          ]
         },
@@ -1157,39 +1146,47 @@
        "bar": {
         "n": "api/invoices.ts",
         "m": "icon/server",
-        "s": "+4 −1",
-        "r": [
-         "pill/gray/Security"
-        ]
+        "s": "+4 −3"
        },
+       "fit": true,
        "dark": true,
+       "tall": true,
        "body": [
         {
          "t": "code",
          "lines": [
+          "‹k|export async function› GET(req) {",
+          "  ‹k|const› { id, body } = ‹k|await› read(req)",
           [
            "-",
-           "- ‹k|if› (body.isAdmin) {"
+           "  ‹k|if› (body.isAdmin) {"
+          ],
+          [
+           "-",
+           "    ‹k|return› invoices.find(id)"
+          ],
+          [
+           "-",
+           "  }"
           ],
           [
            "+",
-           "+ ‹k|const› user = ‹k|await› getUser(req)"
+           "  ‹k|const› user = ‹k|await› getUser(req)"
           ],
           [
            "+",
-           "+ ‹k|if› (!user?.canRead(id)) {"
+           "  ‹k|if› (!user?.canRead(id)) {"
           ],
           [
            "+",
-           "+   ‹k|return› forbidden()"
+           "    ‹k|return› forbidden()"
           ],
           [
            "+",
-           "+ }"
+           "  }"
           ],
           "  ‹k|return› invoices.find(id)",
-          "",
-          ""
+          "}"
          ]
         }
        ]
@@ -1200,9 +1197,9 @@
         {
          "t": "msg",
          "m": "face/build",
-         "n": "Engineer",
+         "n": "Second engineer",
          "s": "Review",
-         "text": "The browser can be changed by anyone. Now the server decides.",
+         "text": "Right. Anyone can change what the browser says.",
          "r": [
           "pill/blue/Solved"
          ]
@@ -1224,22 +1221,28 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "The log of a database with access rules. People open their own invoices, and a request for somebody else’s is refused",
+     "alt": "The access rule of a database table and its log. People open their own invoices, and a request for somebody else’s is refused",
      "wins": [
       {
        "bar": {
-        "n": "Access rules",
+        "n": "invoices",
         "m": "logo/supabase",
-        "s": "invoices",
+        "s": "Access rule",
         "r": [
          "on"
         ]
        },
        "body": [
         {
-         "t": "field",
-         "label": "Who can read a row",
-         "value": "Only the customer who owns it"
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Only the owner can read a row",
+           "m": "icon/shield",
+           "s": "Checked by the database itself"
+          }
+         ],
+         "panel": true
         },
         {
          "t": "table",
@@ -1263,6 +1266,11 @@
            "m//invoices/1043",
            "Stranger",
            "pill/pink/Refused"
+          ],
+          [
+           "m//invoices/1044",
+           "Owner",
+           "pill/blue/Allowed"
           ]
          ],
          "on": 2
@@ -1285,7 +1293,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "Example of a test run. A browser signs up, pays, removes a person and tries to open another team’s files. All 96 tests pass",
+     "alt": "Example of a test run. 96 small squares, one for each path a browser walks through, and all have passed",
      "wins": [
       {
        "bar": {
@@ -1293,14 +1301,18 @@
         "m": "icon/terminal",
         "s": "Example",
         "r": [
-         "pill/blue/Passed"
+         "ghost/Run again"
         ]
        },
        "body": [
         {
          "t": "big",
          "v": "96 of 96",
-         "l": "paths walked through by a browser, in 48 seconds"
+         "l": "paths passed in 48 seconds"
+        },
+        {
+         "t": "grid",
+         "n": 96
         },
         {
          "t": "rows",
@@ -1317,13 +1329,6 @@
            "n": "Pay and get the paid plan",
            "r": [
             "q/6 s"
-           ]
-          },
-          {
-           "m": "ok",
-           "n": "A removed person is logged out",
-           "r": [
-            "q/4 s"
            ]
           },
           {
@@ -1363,6 +1368,7 @@
          "ghost/Edit"
         ]
        },
+       "fit": true,
        "nav": [
         [
          "home",
@@ -1379,6 +1385,10 @@
         [
          "launch",
          "Release"
+        ],
+        [
+         "warning",
+         "Problems"
         ]
        ],
        "on": 1,
@@ -1392,7 +1402,7 @@
          "t": "rows",
          "rows": [
           {
-           "n": "Use the parts in components/ui",
+           "n": "Use parts from components/ui",
            "m": "ok"
           },
           {
@@ -1400,11 +1410,19 @@
            "m": "ok"
           },
           {
-           "n": "Give every table an access rule",
+           "n": "Give every table a rule",
            "m": "ok"
           },
           {
-           "n": "Run the tests before you finish",
+           "n": "Run the tests at the end",
+           "m": "ok"
+          },
+          {
+           "n": "Write down what changed",
+           "m": "ok"
+          },
+          {
+           "n": "Ask before adding a tool",
            "m": "ok"
           }
          ]
@@ -1419,9 +1437,9 @@
          "t": "rows",
          "rows": [
           {
-           "n": "AGENTS.md was read",
+           "n": "Claude read AGENTS.md",
            "m": "logo/claude",
-           "s": "Then the change was made"
+           "s": "Then it made the change"
           }
          ]
         }
@@ -1628,36 +1646,12 @@
    "label": "UX audit"
   },
   {
-   "href": "glossary/model-context-protocol.html",
-   "label": "Model Context Protocol"
-  },
-  {
-   "href": "glossary/ai-agent.html",
-   "label": "AI agent"
-  },
-  {
-   "href": "glossary/server-side-rendering.html",
-   "label": "Server-side rendering"
-  },
-  {
-   "href": "glossary/retrieval-augmented-generation.html",
-   "label": "Retrieval-augmented generation"
-  },
-  {
    "href": "insights/migrate-website-with-claude-code.html",
    "label": "How to migrate a website with Claude Code"
   },
   {
-   "href": "insights/best-web-design-agencies-for-startups-usa.html",
-   "label": "The best web design agencies for startups"
-  },
-  {
    "href": "pricing.html",
    "label": "All prices"
-  },
-  {
-   "href": "process.html",
-   "label": "Our process in six steps"
   },
   {
    "href": "services/product-design.html",

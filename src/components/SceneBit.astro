@@ -4,14 +4,15 @@ import Icon from './Icon.astro';
 import CheckMark from './CheckMark.astro';
 interface Props { v: string }
 type IconName = Parameters<typeof Icon>[0]['name'];
-const m = Astro.props.v.match(/^(pill|face|btn|ghost|logo|icon|sw|q|b|m|img|on|off|ok|box|nobox)(?:\/(.*))?$/s);
+const m = Astro.props.v.match(/^(pill|face|btn|ghost|logo|icon|sw|q|b|m|img|on|off|ok|box|nobox|focus|ring|mark|accent)(?:\/(.*))?$/s);
 const [kind, rest] = m ? [m[1]!, m[2] ?? ''] : ['', Astro.props.v];
 const [tone, ...more] = rest.split('/');
 ---
 {kind === '' && rest}
 {kind === 'pill' && <span class:list={['scene-pill', `is-${tone}`]}>{more.join('/')}</span>}
 {kind === 'face' && <img class="scene-face" src={`img/face-${rest}.webp`} alt="" loading="lazy" width="96" height="96">}
-{kind === 'btn' && <span class="scene-btn">{rest}</span>}
+{(kind === 'btn' || kind === 'accent') && <span class:list={['scene-btn', kind === 'accent' && 'is-accent']}>{rest}</span>}
+{(kind === 'focus' || kind === 'ring' || kind === 'mark') && <span class:list={['scene-btn is-focus', kind === 'ring' && 'is-ghost', kind === 'mark' && 'is-accent']}>{rest}</span>}
 {kind === 'ghost' && <span class="scene-btn is-ghost">{rest}</span>}
 {(kind === 'logo' || kind === 'icon') && <i class:list={['scene-icon', kind === 'logo' && 'is-logo']}><Icon name={`${kind === 'logo' ? 'platform' : 'ui'}/${rest}` as IconName} /></i>}
 {kind === 'sw' && <i class:list={['scene-sw', `is-${rest}`]}></i>}

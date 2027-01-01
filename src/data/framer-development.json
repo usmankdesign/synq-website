@@ -89,57 +89,57 @@
    {
     "name": "Best for",
     "cells": [
-     "Design-led sites, live soon",
-     "Sites with a lot of content",
-     "Speed and search"
+     "Design-led sites and landing pages that have to be live soon, with a lot of movement.",
+     "Sites with a lot of content that links to each other, such as stories and guides.",
+     "Websites where speed and visitors from search and AI matter more than anything."
     ]
    },
    {
     "name": "Who edits pages",
     "cells": [
-     "Marketing, right on the page",
-     "Marketing and writers",
-     "Writers, in a CMS"
+     "Marketing, right on the page. Nobody waits for a developer to change a word.",
+     "Marketing and writers, each with their own rights and a check before it goes live.",
+     "Writers, in a CMS with clear fields. New layouts need a developer."
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     "About 3 weeks",
-     "3 to 4 weeks",
-     "3 to 4 weeks"
+     "About three weeks for a full site, and five to seven days for a landing page.",
+     "Three to four weeks for a full site, with your old content moved over.",
+     "Three to four weeks for a full site, with the CMS set up for your team."
     ]
    },
    {
     "name": "Content",
     "cells": [
-     "Built in, up to 2,500 items",
-     "Built in, linked collections",
-     "Any CMS you like"
+     "Built in. Good for a blog or a job list, up to 2,500 items on the larger plans.",
+     "Built in, with collections that link to each other and fill their pages.",
+     "Any CMS you like, or plain text files that live next to the code."
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     "Its strongest side, no code",
-     "Strong, takes longer to set up",
-     "Anything, written in code"
+     "Its strongest side: springs, scroll effects and loops without any code.",
+     "Strong, with a timeline for every step. It takes longer to set up.",
+     "Anything you can imagine, written in code and light enough for a phone."
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     "Included in the plan",
-     "Included in the plan",
-     "Your own account, any host"
+     "Included in the plan. The site stays in Framer and can’t move elsewhere.",
+     "Included in the plan. The code can be exported, the content system can’t.",
+     "Your own account on any host. For many sites the free plan is enough."
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     "Forms only",
-     "Basic, through other tools",
-     "A few live parts"
+     "Forms only. Accounts and payments need another tool next to it.",
+     "Basic. Accounts and payments mostly run through other tools.",
+     "A few live parts, such as a calculator, a search or a form."
     ]
    }
   ]
@@ -701,56 +701,24 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "A page on the Framer canvas: the desktop layout of a website we designed for Workwize, and the list of screen sizes, each one checked",
+     "alt": "A Framer canvas with the website we designed for Workwize, selected at desktop size, its phone layout in front of it and the tools below",
      "wins": [
       {
        "plain": true,
+       "fit": true,
        "body": [
         {
-         "t": "shot",
+         "t": "canvas",
          "src": "scene-site-desktop",
-         "n": "Desktop, 1200 px",
-         "s": "Website design for Workwize"
-        }
-       ]
-      },
-      {
-       "bar": {
-        "n": "Breakpoints",
-        "m": "logo/framer",
-        "r": [
-         "pill/gray/3"
-        ]
-       },
-       "at": "right",
-       "body": [
-        {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Desktop",
-           "m": "icon/laptop",
-           "s": "1200 px and wider",
-           "r": [
-            "ok"
-           ]
-          },
-          {
-           "n": "Tablet",
-           "m": "icon/tablet",
-           "s": "810 to 1199 px",
-           "r": [
-            "ok"
-           ]
-          },
-          {
-           "n": "Phone",
-           "m": "icon/phone",
-           "s": "Up to 809 px",
-           "r": [
-            "pill/yellow/In review"
-           ]
-          }
+         "n": "Desktop",
+         "s": "1200 px",
+         "phone": "Phone",
+         "tools": [
+          "cursor",
+          "layout",
+          "type",
+          "image",
+          "chat"
          ]
         }
        ]
@@ -771,26 +739,21 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "The transition settings of a button in Framer: a spring with its curve and the values for stiffness, damping and mass",
+     "alt": "A button that grows a little when the mouse arrives. Below it the spring behind the movement, with its curve and three sliders",
      "wins": [
       {
        "bar": {
-        "n": "Transition",
+        "n": "Button, hover",
         "m": "logo/framer",
-        "s": "Button, hover",
         "r": [
          "ghost/Replay"
         ]
        },
+       "fit": true,
        "body": [
         {
-         "t": "tabs",
-         "on": 1,
-         "items": [
-          "Ease",
-          "Spring",
-          "None"
-         ]
+         "t": "stage",
+         "text": "Book a call"
         },
         {
          "t": "line",
@@ -800,44 +763,25 @@
           4,
           "0.24 s",
           "112%"
-         ],
-         "x": [
-          "0 s",
-          "0.2 s",
-          "0.4 s",
-          "0.6 s",
-          "0.8 s"
          ]
         },
         {
-         "t": "kv",
-         "items": [
-          [
-           "Stiffness",
-           [
-            "m/400"
-           ]
-          ],
-          [
-           "Damping",
-           [
-            "m/30"
-           ]
-          ],
-          [
-           "Mass",
-           [
-            "m/1"
-           ]
-          ],
-          [
-           "Reduced motion",
-           [
-            "on",
-            "Fade only"
-           ]
-          ]
-         ]
+         "t": "range",
+         "label": "Stiffness",
+         "value": "400",
+         "at": 66
+        },
+        {
+         "t": "range",
+         "label": "Damping",
+         "value": "30",
+         "at": 38
+        },
+        {
+         "t": "range",
+         "label": "Mass",
+         "value": "1",
+         "at": 16
         }
        ]
       }
@@ -857,7 +801,7 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "The CMS of a Framer site. Four posts with their writer and state, and a small window that publishes two changes",
+     "alt": "The blog in the CMS of a Framer site. Six posts with their writer and state, and a small window that publishes two changes",
      "wins": [
       {
        "bar": {
@@ -869,6 +813,7 @@
          "btn/New post"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "table",
@@ -920,10 +865,42 @@
             "face/design",
             "Design"
            ],
+           "pill/yellow/Changed"
+          ],
+          [
+           [
+            "icon/image",
+            "b/First week at work"
+           ],
+           [
+            "face/plan",
+            "Operations"
+           ],
+           "pill/gray/Draft"
+          ],
+          [
+           [
+            "icon/image",
+            "b/Devices by country"
+           ],
+           [
+            "face/growth",
+            "Marketing"
+           ],
+           "pill/gray/Draft"
+          ],
+          [
+           [
+            "icon/image",
+            "b/Our new office"
+           ],
+           [
+            "face/design",
+            "Design"
+           ],
            "pill/gray/Draft"
           ]
-         ],
-         "on": 2
+         ]
         }
        ]
       },
@@ -934,11 +911,11 @@
          "t": "rows",
          "rows": [
           {
-           "n": "2 changes are ready",
+           "n": "Publish 2 changes",
            "m": [
             "face/growth"
            ],
-           "s": "Checked on a phone",
+           "s": "Both are checked on a phone",
            "r": [
             "btn/Publish"
            ]
@@ -962,41 +939,40 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "One page found in two places: as the first result of a search, and as the source of an answer by an AI assistant",
+     "alt": "A search for the price of onboarding software. An AI answer names a pricing page as its source, and the same page is the first result",
      "wins": [
       {
+       "fit": true,
        "body": [
         {
          "t": "field",
-         "label": "Search",
+         "label": "",
          "value": "onboarding software price",
          "end": "icon/search"
+        },
+        {
+         "t": "msg",
+         "m": "icon/sparkle",
+         "n": "AI answer",
+         "s": "",
+         "text": "For a small team, the first plan is enough. It has no setup fee, and most teams start within a week.",
+         "r": [
+          "ghost/yourcompany.com",
+          "ghost/2 more"
+         ],
+         "panel": true
         },
         {
          "t": "text",
          "s": "yourcompany.com › pricing",
          "n": "Pricing for small teams",
          "p": "Three plans, no setup fee. See what each plan includes and how long it takes to start."
-        }
-       ]
-      },
-      {
-       "bar": {
-        "n": "AI answer",
-        "m": "icon/sparkle",
-        "r": [
-         "pill/gray/1 source"
-        ]
-       },
-       "at": "right",
-       "dark": true,
-       "body": [
+        },
         {
-         "t": "msg",
-         "m": "icon/globe",
-         "n": "Your Company",
-         "s": "yourcompany.com",
-         "text": "For a small team, the first plan is enough. It has no setup fee, and most teams start within a week."
+         "t": "text",
+         "s": "yourcompany.com › guides",
+         "n": "What onboarding really costs",
+         "p": "The hours, the tools and the three costs most teams forget."
         }
        ]
       }
@@ -1029,22 +1005,19 @@
        },
        "body": [
         {
-         "t": "kv",
+         "t": "plans",
          "items": [
-          [
-           "A  “Empower your workflow”",
-           [
-            "b/2.6%",
-            "q/booked a call"
-           ]
-          ],
-          [
-           "B  “Close your books in a day”",
-           [
-            "b/4.1%",
-            "pill/blue/+58%"
-           ]
-          ]
+          {
+           "n": "A  Empower your workflow",
+           "v": "2.6%",
+           "s": "booked a call"
+          },
+          {
+           "n": "B  Close your books in a day",
+           "v": "4.1%",
+           "s": "booked a call",
+           "on": true
+          }
          ]
         },
         {
@@ -1054,7 +1027,7 @@
          "tip": [
           75,
           31,
-          "4.1%",
+          "+58%",
           "Version B"
          ],
          "x": [
@@ -1092,7 +1065,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "Example of a speed report for a phone: a score of 98, the largest picture shown after 1.4 seconds, an answer to a tap in 80 milliseconds and no moving layout",
+     "alt": "Example of a speed report for a phone: a score of 98, and the three numbers Google looks at, all in the good range",
      "wins": [
       {
        "bar": {
@@ -1108,25 +1081,46 @@
          "t": "ring",
          "v": 98,
          "n": "Good",
-         "s": "Tested on a slow mobile network, on every page"
+         "s": "Slow mobile network, every page"
         },
         {
-         "t": "ticks",
-         "label": "Largest picture shown",
-         "value": "1.4 s",
-         "at": 56
+         "t": "stats",
+         "items": [
+          [
+           "1.4 s",
+           "Main picture shown"
+          ],
+          [
+           "80 ms",
+           "Answer to a tap"
+          ],
+          [
+           "0.01",
+           "Layout that moves"
+          ]
+         ]
         },
         {
-         "t": "ticks",
-         "label": "Answer to a tap",
-         "value": "80 ms",
-         "at": 40
-        },
-        {
-         "t": "ticks",
-         "label": "Layout that moves",
-         "value": "0.01",
-         "at": 10
+         "t": "cols",
+         "vals": [
+          61,
+          64,
+          60,
+          72,
+          78,
+          84,
+          83,
+          90,
+          94,
+          96,
+          98,
+          98
+         ],
+         "limit": null,
+         "x": [
+          "First draft",
+          "Today"
+         ]
         }
        ]
       }
@@ -1465,28 +1459,8 @@
    "label": "Core Web Vitals"
   },
   {
-   "href": "glossary/ab-testing.html",
-   "label": "A/B testing"
-  },
-  {
-   "href": "glossary/social-proof.html",
-   "label": "Social proof"
-  },
-  {
-   "href": "glossary/search-intent.html",
-   "label": "Search intent"
-  },
-  {
-   "href": "glossary/schema-markup.html",
-   "label": "Schema markup"
-  },
-  {
    "href": "insights/best-web-design-agencies-for-startups-usa.html",
    "label": "The best web design agencies for startups"
-  },
-  {
-   "href": "insights/migrate-website-with-claude-code.html",
-   "label": "How to migrate a website with Claude Code"
   },
   {
    "href": "migrations.html",
@@ -1495,10 +1469,6 @@
   {
    "href": "pricing.html",
    "label": "All prices"
-  },
-  {
-   "href": "process.html",
-   "label": "Our process in six steps"
   },
   {
    "href": "projects.html",

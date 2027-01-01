@@ -1,57 +1,31 @@
-/* Audit report: a black board on a white section. On top the name of the example and the switch between "As found" and "After the audit", then the layers, four columns of white cards and the sum.
-   Risk is the only color: gray, yellow, pink, always with the word. Four columns, two up to 1080px, one up to 620px. */
+/* Audit report: a black board that fits on one screen. On top the name of the example and the layers, then four columns with three small cards each, and below them the card that is picked: what we found, what we do, how long it takes.
+   The picked card is white, all others are dark. Up to 1080px two columns; up to 620px one, and the details open right under their card. */
 @layer components {
-.audit-report{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-24);padding:var(--space-24-40);border-radius:var(--radius-surface);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.audit-report :is(p,h3,h4,h5,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
-.audit-report :is(h4,h5){font:inherit;letter-spacing:inherit}
-.audit-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-24)}
-.audit-top p{margin-top:var(--space-title-gap);color:var(--color-text-inverse-secondary)}
-.audit-report .audit-view{display:flex;flex:none;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-control);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
-.audit-view label,.audit-layers label{cursor:pointer;white-space:nowrap;transition:background var(--motion-base),color var(--motion-base)}
-.audit-view label{padding:var(--space-8) var(--space-16);border-radius:var(--radius-control-sm);color:var(--color-text-inverse-secondary)}
-.audit-layers{display:flex;flex-wrap:wrap;gap:var(--space-8)}
-.audit-layers label{padding:var(--space-4) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control-inverse);font-size:var(--text-caption-size)}
-.audit-report label:has(:checked){background:var(--color-surface-raised);color:var(--color-text-primary)}
-@media (hover:hover){.audit-report label:hover:not(:has(:checked)){color:var(--color-text-inverse);background:var(--color-surface-inverse-raised)}}
+.audit-report{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-24);padding:var(--space-24-32);border-radius:var(--radius-surface);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.audit-report :is(p,h3,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
+.audit-report :is(.audit-top p,.audit-head span,.audit-meta,dt,.audit-total){color:var(--color-text-inverse-secondary)}
+.audit-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-16)}
+.audit-top p{margin-top:var(--space-4)}
+.audit-layers{display:flex;flex:none;flex-wrap:wrap;gap:var(--space-4)}
+.audit-layers label{padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);box-shadow:var(--ring-control-inverse);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);white-space:nowrap}
+.audit-report label{cursor:pointer;transition:background var(--motion-base),color var(--motion-base),opacity var(--motion-base)}
+.audit-report .audit-layers label:has(:checked),.audit-report .audit-card:has(:checked){background:var(--color-surface-raised);color:var(--color-text-primary)}
+@media (hover:hover){.audit-report label:hover:not(:has(:checked)){background:var(--color-border-inverse-default)}}
 .audit-report label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
-.audit-board{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12);align-items:start}
-.audit-column{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-8)}
-.audit-head{padding:var(--space-16) var(--space-20)!important;min-height:var(--size-96);box-sizing:border-box;border-radius:var(--card-radius-inset);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
-.audit-head h4{display:flex;justify-content:space-between;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.audit-head :is(p,h4 span+span){color:var(--color-text-inverse-secondary)}
-.audit-head p{margin-top:var(--space-title-gap);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
-.audit-card{box-sizing:border-box;min-width:0;padding:var(--space-20);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);color:var(--color-text-primary);transition:opacity var(--motion-base)}
-.audit-card h5{margin-top:var(--space-16);font-weight:var(--font-weight-semibold);text-wrap:balance}
-.audit-card h5+p{margin-top:var(--space-title-gap);color:var(--color-text-secondary)}
-.audit-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-secondary)}
-.audit-risk{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-primary);white-space:nowrap}
-.audit-risk.is-medium{background:var(--color-accent-soft)}
-.audit-risk.is-high{background:var(--color-accent-pink-soft)}
-.audit-card details{margin-top:var(--space-16);padding-top:var(--space-12);border-top:var(--border-width-thin) solid var(--color-border-card)}
-.audit-card summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:var(--text-caption-size)}
-.audit-card summary::-webkit-details-marker{display:none}
-.audit-card summary:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
-.audit-card svg{flex:none;width:var(--size-16);height:var(--size-16);transition:transform var(--motion-base)}
-.audit-card [open] summary svg{transform:rotate(45deg)}
-.audit-card details p{margin-top:var(--space-8)}
-.audit-card .audit-time{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-caption-size);color:var(--color-text-secondary)}
-.audit-total{display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-12)}
-.audit-total>div{padding:var(--space-16) var(--space-20) 0;border-top:var(--border-width-thin) solid var(--color-border-inverse-default)}
-.audit-total dt{color:var(--color-text-inverse-secondary)}
-.audit-total dd{margin-top:var(--space-4);font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
-/* As found: the same cards in one loose pile, without decisions */
-.audit-report:has([value=found]:checked) .audit-column{display:contents}
-.audit-report:has([value=found]:checked) :is(.audit-head,.audit-risk,details){display:none}
-.audit-report:has([value=found]:checked) .audit-card{order:var(--o)}
-.audit-report:has([value=found]:checked) .audit-total dd{color:var(--color-text-inverse-tertiary)}
-.audit-report:has([value=found]:checked) .audit-total>div:not(:first-child) dd{font-size:0}
-.audit-report:has([value=found]:checked) .audit-total>div:not(:first-child) dd:after{content:"Unknown";font-size:var(--text-heading-5-size)}
+.audit-board{position:relative;display:grid;grid-template-columns:var(--grid-cols-4);gap:var(--space-16);padding-bottom:calc(var(--size-120) + var(--space-16))!important}
+.audit-column{display:grid;grid-template-columns:var(--grid-cols-1);align-content:start;gap:var(--space-8)}
+.audit-head{padding-bottom:var(--space-4)!important}
+.audit-head>*{display:block}
+.audit-head strong{font-weight:var(--font-weight-semibold)}
+.audit-card{display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16);border-radius:var(--radius-control);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse)}
+.audit-meta{display:flex;justify-content:space-between;gap:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height)}
+.audit-card:has(:checked) .audit-meta{color:var(--color-text-secondary)}
+.audit-detail{display:none;position:absolute;inset:auto 0 0;align-content:center;grid-template-columns:var(--grid-cols-4);gap:var(--space-16);box-sizing:border-box;height:var(--size-120);padding:var(--space-20) var(--space-16)!important;border-radius:var(--radius-control);background:var(--color-surface-raised);color:var(--color-text-primary)}
+.audit-report .audit-detail dt{margin-bottom:var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);color:var(--color-text-secondary)}
+.audit-card:has(:checked)+.audit-detail{display:grid}
 /* One layer: the others step back */
-.audit-report:has([value=screens]:checked) .audit-card:not([data-layer=screens]),.audit-report:has([value=code]:checked) .audit-card:not([data-layer=code]),.audit-report:has([value=server]:checked) .audit-card:not([data-layer=server]),.audit-report:has([value=data]:checked) .audit-card:not([data-layer=data]){opacity:.3}
-@media (prefers-reduced-motion:no-preference){.audit-card{animation:audit-sort var(--motion-slow) var(--motion-ease) backwards;animation-delay:calc(var(--o)*var(--motion-stagger-fine))}.audit-report:has([value=found]:checked) .audit-card{animation-name:audit-pile}}
-@keyframes audit-sort{from{opacity:0;transform:translateY(var(--motion-distance-lg))}}
-@keyframes audit-pile{from{opacity:0;transform:translateY(calc(-1*var(--motion-distance-lg)))}}
-@media (max-width:1080px){.audit-board,.audit-total{grid-template-columns:var(--grid-cols-2)}.audit-head{min-height:0}}
-@media (max-width:760px){.audit-top{display:grid;grid-template-columns:var(--grid-cols-1)}.audit-view label{flex:1;text-align:center}}
-@media (max-width:620px){.audit-report{padding:var(--space-20) var(--space-12)}.audit-board{grid-template-columns:var(--grid-cols-1)}.audit-column+.audit-column{margin-top:var(--space-16)}.audit-total>div{padding-inline:var(--space-8)}}
+.audit-report:has([value=screens]:checked) .audit-card:not([data-layer=screens],:has(:checked)),.audit-report:has([value=code]:checked) .audit-card:not([data-layer=code],:has(:checked)),.audit-report:has([value=server]:checked) .audit-card:not([data-layer=server],:has(:checked)),.audit-report:has([value=data]:checked) .audit-card:not([data-layer=data],:has(:checked)){opacity:.4}
+@media (max-width:1080px){.audit-board{grid-template-columns:var(--grid-cols-2)}}
+@media (max-width:900px){.audit-top{display:grid;grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:620px){.audit-report{padding:var(--space-20) var(--space-12)}.audit-board{grid-template-columns:var(--grid-cols-1);padding-bottom:0!important}.audit-detail{position:static;height:auto;grid-template-columns:var(--grid-cols-1)}.audit-detail>:first-child{display:none}}
 }

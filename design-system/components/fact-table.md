@@ -3,7 +3,7 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 **Markup** `<FactTable slot="platforms" {...data.platforms} />`: `label`, `own` (the text of the tag), `heads` (platform, name, and for the others `href` and `label`) and `rows` (name, and one text for each platform).
 
-**Content** one line in every cell, at most about 30 characters. A fact that needs two lines belongs in the questions below.
+**Content** two short lines in every cell, 60 to 85 characters, in caption size. Keep the cells of a row about equally long, so the rows stay even.
 
 **Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
 

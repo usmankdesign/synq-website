@@ -1,21 +1,18 @@
 ---
-// AuditReport: an example of what a code audit hands over, as a board. Every part of the product is a card with a risk; after the audit each card stands under one of four decisions, with the work it needs.
-// "As found" shows the same cards unsorted, and the layers light up one kind of part. Radio buttons, <details> and CSS :has(), no script. See design-system/components/audit-report.md.
-import Icon from './Icon.astro';
+// AuditReport: an example of what a code audit hands over. Twelve parts of a product in four columns, one for each decision; the part that is picked shows below what we found, what we do and how long it takes.
+// The layers on top light up one kind of part. Radio buttons and CSS :has(), no script. See design-system/components/audit-report.md.
 import '../../css/components/audit-report.css';
-interface Props { title: string; text: string; views: [string, string]; layers: { id: string; name: string }[]; columns: { name: string; text: string; cards: { layer: string; risk: 'Low' | 'Medium' | 'High'; name: string; text: string; fix: string; time?: string; order: number }[] }[]; total: string[][] }
-const { title, text, views, layers, columns, total } = Astro.props;
+interface Props { title: string; hint: string; start: string; total: string; layers: { id: string; name: string }[]; columns: { name: string; text: string; cards: { layer: string; name: string; text: string; fix: string; time?: string }[] }[] }
+const { title, hint, start, total, layers, columns } = Astro.props;
 const layer = (id: string) => layers.find(l => l.id === id)!.name;
 ---
 <div class="audit-report">
-<div class="audit-top"><div><h3 class="text-heading-5">{title}</h3><p>{text}</p></div>
-<fieldset class="audit-view"><legend class="sr-only">Show the list</legend>{views.map((v, i) => <label><input class="sr-only" type="radio" name="audit-view" value={i ? 'sorted' : 'found'} checked={i === 1}>{v}</label>)}</fieldset></div>
-<fieldset class="audit-layers"><legend class="sr-only">Show one layer</legend>{[{ id: 'all', name: 'All parts' }, ...layers].map((l, i) => <label><input class="sr-only" type="radio" name="audit-layer" value={l.id} checked={!i}>{l.name}</label>)}</fieldset>
-<div class="audit-board">{columns.map(c => <div class="audit-column">
-<div class="audit-head"><h4><span>{c.name}</span><span>{c.cards.length}</span></h4><p>{c.text}</p></div>
-{c.cards.map(k => <div class="audit-card" data-layer={k.layer} style={`--o:${k.order}`}><p class="audit-meta"><span>{layer(k.layer)}</span><span class={`audit-risk is-${k.risk.toLowerCase()}`}>{k.risk} risk</span></p>
-<h5>{k.name}</h5><p>{k.text}</p>
-<details><summary>{k.time ? 'How we fix it' : 'Why it stays'}<Icon name="ui/plus" /></summary><p>{k.fix}</p>{k.time && <p class="audit-time"><Icon name="ui/clock" />{k.time}</p>}</details></div>)}
-</div>)}</div>
-<dl class="audit-total">{total.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+<div class="audit-top"><div><h3 class="text-heading-6">{title}</h3><p>{hint}</p></div>
+<fieldset class="audit-layers"><legend class="sr-only">Light up one layer</legend>{[{ id: 'all', name: 'All' }, ...layers].map((l, i) => <label><input class="sr-only" type="radio" name="audit-layer" value={l.id} checked={!i}>{l.name}</label>)}</fieldset></div>
+<fieldset class="audit-board"><legend class="sr-only">{hint}</legend>{columns.map(c => <div class="audit-column">
+<p class="audit-head"><strong>{c.name}</strong><span>{c.text}</span></p>
+{c.cards.map(k => <><label class="audit-card" data-layer={k.layer}><input class="sr-only" type="radio" name="audit-part" checked={k.name === start}><span>{k.name}</span><span class="audit-meta"><span>{layer(k.layer)}</span><span>{k.time ?? 'No work'}</span></span></label>
+<dl class="audit-detail"><div><dt>{c.name}</dt><dd>{k.name}</dd></div><div><dt>What we found</dt><dd>{k.text}</dd></div><div><dt>What we do</dt><dd>{k.fix}</dd></div><div><dt>Work</dt><dd>{k.time ?? 'None'}</dd></div></dl></>)}
+</div>)}</fieldset>
+<p class="audit-total">{total}</p>
 </div>

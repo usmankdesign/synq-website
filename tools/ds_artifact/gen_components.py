@@ -294,7 +294,7 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 **Markup** `<FactTable slot="platforms" {...data.platforms} />`: `label`, `own` (the text of the tag), `heads` (platform, name, and for the others `href` and `label`) and `rows` (name, and one text for each platform).
 
-**Content** one line in every cell, at most about 30 characters. A fact that needs two lines belongs in the questions below.
+**Content** two short lines in every cell, 60 to 85 characters, in caption size. Keep the cells of a row about equally long, so the rows stay even.
 
 **Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
 
@@ -303,24 +303,24 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 **Accessibility** a real table with a name, column headers and row headers; the logos are hidden from screen readers.
 """, grab(open(D + '/services/astro-development.html').read(), r'<div class="fact-table.*?</table>\s*</div>'))
 
-comp('LearnMore', 'Content', 300, """
+comp('LearnMore', 'Content', 120, """
 # Learn more
-Text links that go deeper, in three groups: terms of the glossary, articles, guides and prices. A strip on white between the gray related services and the questions on every service page.
+The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
 
-**Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. The address decides the group, so the list can stand in any order. About 14 links; only link pages that exist.
+**Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Seven or eight links: four terms, one article and two or three pages.
 
-**Layout** the title on the left, then the groups, the terms in two columns; two groups beside each other up to 1080px, one up to 620px.
+**Layout** the label on the left, the links in a row that wraps on the right; up to 760px the links stand below.
 
-**Accessibility** a navigation landmark with its own name, each group a heading and a list.
+**Accessibility** a navigation landmark with its own name.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<nav class="learn-more".*?</nav>'))
 
 comp('Scene', 'Content', 400, """
 # Scene
-The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most two smaller ones in front.
+The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most one smaller one with it.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `at` (`right`, `left`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `shot`, `foot`, `tiles`, `looks`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `fit` (the window fills the picture and runs out of it at the bottom, like a cropped screenshot), `tall` (line numbers for code), `at` (`right`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `foot`, `tiles`, `looks`, `plans`, `stats`, `range`, `stage`, `flow`, `cols`, `grid`, `bubble`, `board`, `canvas`. A block with `panel` stands on a light ground, `tag` labels it, `mark` gives it a yellow line. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
 
-**Look** black or white with a fine grid of dots. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
+**Look** plain black or plain white. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
 
 **Content** real wording of the tools. Made-up numbers carry "Example" in the title bar. Faces are our own team. Never tell the story of one client or product.
 
@@ -353,20 +353,18 @@ Moves from other platforms to the one of the page: both marks, a dashed line on 
 **Accessibility** the line of marks is hidden from screen readers; the button's name holds the route. With reduced motion the squares stand still.
 """, grab(open(D + '/services/nextjs-development.html').read(), r'<ul class="route-cards">.*?</ul>\s*<p class="route-cards-other">.*?</p>'), bg='var(--color-surface-muted)')
 
-comp('StackChooser', 'Content', 560, """
+comp('StackChooser', 'Content', 460, """
 # Stack chooser
-Three questions with two answers each and, beside them, the tool we would take. Used for "How we choose" on the Astro and Next.js pages.
+What somebody wants to build, the tool we would take, why, and how long it takes. Used for "How we choose" on the Astro and Next.js pages.
 
-**Markup** `<StackChooser questions label picks cta />`. The values are fixed: people `public` or `login`, layouts `code` or `canvas`, pages `calm` or `live`. The picks: `app` (login, code), `both` (login, canvas), `builder` (public, canvas), `live` (public, code, live) and `pages` (public, code, calm). `on` marks the answers a page starts with.
+**Markup** `<StackChooser label heads rows />`. A row has an `icon`, a `name`, `pick` (a platform id), `pickName`, `href` to the page of that tool, `why` and `time`. The rows of the page's own tool come first and have no link.
 
-**Behaviour** radio buttons and CSS `:has()`, no script. All picks are in the page for readers, search and AI, and lie on one another, so the card keeps its height.
+**Content** one line in every cell on a desktop; the reason in caption size, at most about 80 characters.
 
-**Look** the questions on Mist, the answer on Dark Gold.
+**Small screens** up to 900px every row is a block: the project and the tool, then the reason and the time.
 
-**Layout** two columns, one up to 1000px; the two answers stand below one another up to 480px.
-
-**Accessibility** three named groups of radio buttons, arrow keys change the answer; the pick is a polite live region.
-""", grab(open(D + '/services/astro-development.html').read(), r'<div class="stack-chooser">.*?(?=\s*</div>\s*</section>)'))
+**Accessibility** a real table with a name, column headers and row headers; icons and logos are hidden from screen readers.
+""", grab(open(D + '/services/astro-development.html').read(), r'<table class="stack-chooser".*?</table>'))
 
 comp('SelfCheck', 'Content', 640, """
 # Self check
@@ -383,19 +381,19 @@ A stack of cards, one sign on each, answered with "Not us" or "Yes, that's us". 
 **Accessibility** every card is a named group of two radio buttons, and the whole check works with the keyboard.
 """, grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<form class="self-check.*?</form>'), bg='var(--color-surface-muted)')
 
-comp('AuditReport', 'Content', 1180, """
+comp('AuditReport', 'Content', 620, """
 # Audit report
-What a code audit hands over, as a board to try: twelve parts of an example product, first as a loose pile, then sorted into Keep, Repair, Redesign and Rebuild. Used for "What the audit hands you".
+What a code audit hands over, on one screen: twelve parts of an example product in four columns, Keep, Repair, Redesign and Rebuild. The part that is picked shows below what we found, what we do and how long it takes. Used for "What the audit hands you".
 
-**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a risk, a name, a sentence, the fix and its time. The totals below must match the cards.
+**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
 
-**Behaviour** a switch "As found" and "After the audit", a filter for the layer, and a fix that opens on every card. Radio buttons, CSS and `<details>`, no script.
+**Behaviour** radio buttons and CSS `:has()`, no script. A layer lights up its parts, the others step back; nothing moves.
 
-**Look** white cards on black. Color only on the risk: gray, yellow, pink, always with the word.
+**Look** dark cards on black, the picked card and its details white. No other color.
 
-**Layout** four columns, two up to 1200px, one on a phone.
+**Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 
-**Accessibility** two named groups of radio buttons, lists with headings. "Example" and "Not a real client" stand in the title.
+**Accessibility** two named groups of radio buttons; the details follow their part in the page. "Example" stands in the title.
 """, grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
 
 comp('ChoiceTable', 'Content', 640, """

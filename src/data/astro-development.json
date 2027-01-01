@@ -105,7 +105,8 @@
           ]
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -151,7 +152,8 @@
           ]
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -199,7 +201,8 @@
          ],
          "r": []
         }
-       ]
+       ],
+       "fit": false
       }
      ]
     }
@@ -239,57 +242,57 @@
    {
     "name": "Best for",
     "cells": [
-     "Speed and search",
-     "Design-led sites, live soon",
-     "Sites with a lot of content"
+     "Websites where speed and visitors from search and AI matter more than anything.",
+     "Design-led sites and landing pages that have to be live soon, with a lot of movement.",
+     "Sites with a lot of content that links to each other, such as stories and guides."
     ]
    },
    {
     "name": "Who edits pages",
     "cells": [
-     "Writers, in a CMS",
-     "Marketing, right on the page",
-     "Marketing and writers"
+     "Writers, in a CMS with clear fields. New layouts need a developer.",
+     "Marketing, right on the page. Nobody waits for a developer to change a word.",
+     "Marketing and writers, each with their own rights and a check before it goes live."
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     "3 to 4 weeks",
-     "About 3 weeks",
-     "3 to 4 weeks"
+     "Three to four weeks for a full site, with the CMS set up for your team.",
+     "About three weeks for a full site, and five to seven days for a landing page.",
+     "Three to four weeks for a full site, with your old content moved over."
     ]
    },
    {
     "name": "Content",
     "cells": [
-     "Any CMS you like",
-     "Built in, up to 2,500 items",
-     "Built in, linked collections"
+     "Any CMS you like, or plain text files that live next to the code.",
+     "Built in. Good for a blog or a job list, up to 2,500 items on the larger plans.",
+     "Built in, with collections that link to each other and fill their pages."
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     "Anything, written in code",
-     "Its strongest side, no code",
-     "Strong, takes longer to set up"
+     "Anything you can imagine, written in code and light enough for a phone.",
+     "Its strongest side: springs, scroll effects and loops without any code.",
+     "Strong, with a timeline for every step. It takes longer to set up."
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     "Your own account, any host",
-     "Included in the plan",
-     "Included in the plan"
+     "Your own account on any host. For many sites the free plan is enough.",
+     "Included in the plan. The site stays in Framer and can’t move elsewhere.",
+     "Included in the plan. The code can be exported, the content system can’t."
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     "A few live parts",
-     "Forms only",
-     "Basic, through other tools"
+     "A few live parts, such as a calculator, a search or a form.",
+     "Forms only. Accounts and payments need another tool next to it.",
+     "Basic. Accounts and payments mostly run through other tools."
     ]
    }
   ]
@@ -834,13 +837,13 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "The limits of a website, checked with every change: 21 of 26 KB of styles, 6 of 10 KB of script, 54 of 60 KB of fonts. All pages are inside them",
+     "alt": "Example of the script on a homepage over twelve changes. Every bar stays under the limit of 10 KB, and a page above it is not published",
      "wins": [
       {
        "bar": {
-        "n": "Page limits",
+        "n": "Script on the page",
         "m": "logo/astro",
-        "s": "Homepage",
+        "s": "Example",
         "r": [
          "pill/blue/Passed"
         ]
@@ -848,28 +851,37 @@
        "dark": true,
        "body": [
         {
-         "t": "ticks",
-         "label": "Styles",
-         "value": "21 of 26 KB",
-         "at": 81
+         "t": "big",
+         "v": "6 KB",
+         "l": "of 10 KB allowed"
         },
         {
-         "t": "ticks",
-         "label": "Script",
-         "value": "6 of 10 KB",
-         "at": 60
-        },
-        {
-         "t": "ticks",
-         "label": "Fonts",
-         "value": "54 of 60 KB",
-         "at": 90
+         "t": "cols",
+         "vals": [
+          42,
+          44,
+          44,
+          52,
+          58,
+          58,
+          71,
+          64,
+          64,
+          60,
+          60,
+          60
+         ],
+         "limit": 84,
+         "x": [
+          "12 changes ago",
+          "Today"
+         ]
         },
         {
          "t": "foot",
          "l": [
           "icon/branch",
-          "q/A heavier page is not published"
+          "q/Above the line, nothing is published"
          ],
          "r": []
         }
@@ -890,66 +902,72 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "A pricing page seen from above. Headline, plans and questions are finished HTML, and only the calculator is a live part",
+     "alt": "A pricing page. Headline, plans and questions are finished HTML without any script. Only the price calculator is a live part",
      "wins": [
       {
        "bar": {
-        "n": "pricing.astro",
-        "m": "logo/astro",
-        "r": [
-         "ghost/Preview"
-        ]
+        "n": "yourcompany.com/pricing",
+        "m": "icon/globe"
        },
+       "fit": true,
        "body": [
+        {
+         "t": "text",
+         "n": "One price for the whole team",
+         "s": "Headline",
+         "tag": "0 KB"
+        },
+        {
+         "t": "plans",
+         "items": [
+          {
+           "n": "Start",
+           "v": "$19",
+           "s": "a month"
+          },
+          {
+           "n": "Team",
+           "v": "$49",
+           "s": "a month",
+           "on": true
+          },
+          {
+           "n": "Company",
+           "v": "$99",
+           "s": "a month"
+          }
+         ]
+        },
+        {
+         "t": "range",
+         "label": "How many people?",
+         "value": "24 people",
+         "at": 48,
+         "panel": true,
+         "tag": "Live part, 11 KB",
+         "mark": true
+        },
         {
          "t": "rows",
          "rows": [
           {
-           "n": "Headline",
-           "m": "icon/title",
-           "s": "Finished HTML",
+           "n": "Is there a setup fee?",
            "r": [
-            "0 KB"
+            "icon/plus"
            ]
           },
           {
-           "n": "Plans",
-           "m": "icon/card",
-           "s": "Finished HTML",
+           "n": "Can we change plans?",
            "r": [
-            "0 KB"
+            "icon/plus"
            ]
           },
           {
-           "n": "Calculator",
-           "m": "icon/sliders",
-           "s": "Loads when somebody scrolls to it",
+           "n": "Who owns the data?",
            "r": [
-            "logo/react",
-            "pill/yellow/Live part"
-           ],
-           "on": true
-          },
-          {
-           "n": "Questions",
-           "m": "icon/chat",
-           "s": "Finished HTML",
-           "r": [
-            "0 KB"
+            "icon/plus"
            ]
           }
-         ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
-        {
-         "t": "code",
-         "lines": [
-          "<‹k|Calculator› client:visible/>"
          ]
         }
        ]
@@ -970,49 +988,58 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "A question to an AI assistant. The answer quotes a pricing page and links to it as its source",
+     "alt": "A question to an AI assistant. The answer quotes a pricing page word by word and links to it",
      "wins": [
       {
+       "bar": {
+        "n": "New chat",
+        "m": "icon/sparkle",
+        "r": [
+         "ghost/Share"
+        ]
+       },
+       "fit": true,
        "body": [
         {
-         "t": "msg",
-         "m": "face/plan",
-         "n": "You",
-         "s": "now",
+         "t": "bubble",
          "text": "Does the Team plan include support?"
         },
         {
          "t": "msg",
          "m": "icon/sparkle",
          "n": "Assistant",
-         "s": "now",
+         "s": "",
          "text": "Yes. Every plan includes support by email and chat, with an answer within one working day."
         },
         {
-         "t": "foot",
-         "l": [
-          "icon/globe",
-          "yourcompany.com/pricing"
-         ],
-         "r": [
-          "pill/gray/Source"
-         ]
+         "t": "text",
+         "s": "yourcompany.com › pricing",
+         "n": "Support in every plan",
+         "p": "Email and chat, answered within one working day.",
+         "tag": "Source",
+         "panel": true
+        },
+        {
+         "t": "bubble",
+         "text": "And what if we leave?"
+        },
+        {
+         "t": "msg",
+         "m": "icon/sparkle",
+         "n": "Assistant",
+         "s": "",
+         "text": "You can export everything in one file, at any time."
         }
        ]
       },
       {
-       "at": "right",
-       "dark": true,
+       "at": "wide",
        "body": [
         {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "The whole text is in the HTML",
-           "m": "ok",
-           "s": "Read without running a script"
-          }
-         ]
+         "t": "field",
+         "label": "",
+         "value": "Ask a question",
+         "end": "btn/Ask"
         }
        ]
       }
@@ -1043,12 +1070,12 @@
          "btn/Publish"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "field",
          "label": "Title",
          "value": "",
-         "focus": false,
          "error": "A story needs a title"
         },
         {
@@ -1070,11 +1097,20 @@
           [
            "Picture",
            [
-            "img/scene-story-3",
-            "ok"
+            "img/scene-story-3"
            ]
           ]
          ]
+        },
+        {
+         "t": "field",
+         "label": "Industry",
+         "value": "Logistics"
+        },
+        {
+         "t": "field",
+         "label": "Quote",
+         "value": "Choose a quote"
         }
        ]
       },
@@ -1088,7 +1124,7 @@
           {
            "n": "Nothing was published",
            "m": "logo/astro",
-           "s": "Visitors still see the last version"
+           "s": "Visitors see the last good version"
           }
          ]
         }
@@ -1110,46 +1146,85 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "A change on GitHub with its own preview address. The checks have passed and a colleague from marketing approves it",
+     "alt": "A new pricing page at its own preview address. A colleague leaves a note on the page, and another approves it",
      "wins": [
       {
        "bar": {
-        "n": "New pricing page",
-        "m": "logo/github",
-        "s": "#218",
+        "n": "preview.yourcompany.com",
+        "m": "icon/lock",
         "r": [
-         "pill/yellow/Open"
+         "pill/yellow/Preview"
         ]
        },
+       "fit": true,
        "body": [
         {
+         "t": "text",
+         "n": "One price for the whole team",
+         "p": "Start free, and add people when you need them."
+        },
+        {
+         "t": "plans",
+         "items": [
+          {
+           "n": "Start",
+           "v": "$19",
+           "s": "a month"
+          },
+          {
+           "n": "Team",
+           "v": "$49",
+           "s": "a month",
+           "on": true
+          }
+         ]
+        },
+        {
          "t": "msg",
-         "m": "logo/cloudflare",
-         "n": "Preview is ready",
+         "m": "face/plan",
+         "n": "Founder",
          "s": "2 min ago",
-         "text": "Only people with the link can open it.",
+         "text": "Can we say “the whole team” here too?",
          "r": [
-          "ghost/Open preview"
-         ]
-        },
-        {
-         "t": "msg",
-         "m": "face/growth",
-         "n": "Marketing",
-         "s": "just now",
-         "text": "Looks right on my phone too. Please publish it today.",
-         "r": [
-          "pill/blue/Approved"
-         ]
-        },
-        {
-         "t": "foot",
-         "l": [
-          "ok",
-          "q/4 checks passed"
+          "pill/blue/Done"
          ],
-         "r": [
-          "btn/Publish"
+         "panel": true
+        },
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Is there a setup fee?",
+           "r": [
+            "icon/plus"
+           ]
+          },
+          {
+           "n": "Can we change plans?",
+           "r": [
+            "icon/plus"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "at": "right",
+       "body": [
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Marketing approved",
+           "m": [
+            "face/growth"
+           ],
+           "s": "4 checks passed",
+           "r": [
+            "btn/Publish"
+           ]
+          }
          ]
         }
        ]
@@ -1170,7 +1245,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "A website as a folder in your own GitHub account, with the last change beside every folder. It is hosted on Cloudflare and could move to Vercel or Netlify",
+     "alt": "A website as a folder in your own GitHub account, with the last change beside every file. It is hosted on Cloudflare and could move to Vercel or Netlify",
      "wins": [
       {
        "bar": {
@@ -1186,25 +1261,25 @@
          "t": "rows",
          "rows": [
           {
-           "n": "pages",
-           "m": "icon/folder",
-           "s": "One file for every page",
-           "r": [
-            "q/2 days ago"
-           ]
-          },
-          {
            "n": "content",
            "m": "icon/folder",
-           "s": "Your words, as plain text",
+           "s": "New customer story",
            "r": [
             "q/today"
            ]
           },
           {
+           "n": "pages",
+           "m": "icon/folder",
+           "s": "Pricing: yearly plans",
+           "r": [
+            "q/2 days ago"
+           ]
+          },
+          {
            "n": "components",
            "m": "icon/folder",
-           "s": "Parts that pages share",
+           "s": "Softer shadow on cards",
            "r": [
             "q/last week"
            ]
@@ -1320,129 +1395,81 @@
  },
  "picks": {
   "eyebrow": "How we choose",
-  "title": "Three questions,",
-  "titleGrey": "one honest answer.",
-  "lede": "We build with all of these tools, so we have no reason to push one. Answer for your project and see what we would take.",
-  "label": "We would take",
-  "cta": {
+  "title": "What you build decides",
+  "titleGrey": "what we build it with.",
+  "lede": "We work with all of these tools, so we have no reason to push one. Find your project and see our pick.",
+  "link": {
    "href": "intro.html",
-   "label": "Talk it through"
+   "label": "Not on the list? Ask us"
   },
-  "questions": [
-   {
-    "id": "people",
-    "name": "Do people log in?",
-    "answers": [
-     {
-      "id": "public",
-      "icon": "globe",
-      "text": "No, it is a public website",
-      "on": true
-     },
-     {
-      "id": "login",
-      "icon": "key",
-      "text": "Yes, to a product or portal"
-     }
-    ]
-   },
-   {
-    "id": "layout",
-    "name": "Who changes the layouts?",
-    "answers": [
-     {
-      "id": "code",
-      "icon": "code",
-      "text": "Developers",
-      "on": true
-     },
-     {
-      "id": "canvas",
-      "icon": "palette",
-      "text": "Marketing, without code"
-     }
-    ]
-   },
-   {
-    "id": "content",
-    "name": "How often do the pages change?",
-    "answers": [
-     {
-      "id": "calm",
-      "icon": "calendar",
-      "text": "Now and then",
-      "on": true
-     },
-     {
-      "id": "live",
-      "icon": "retry",
-      "text": "All day, like prices or stock"
-     }
-    ]
-   }
+  "label": "What we suggest for which kind of project",
+  "heads": [
+   "What you’re building",
+   "Our pick",
+   "Why",
+   "Time to launch"
   ],
-  "picks": [
+  "rows": [
    {
-    "id": "pages",
-    "marks": [
-     "astro"
-    ],
-    "name": "Astro",
-    "text": "Finished pages with almost no script. Quick for people and easy to read for search and AI.",
-    "points": [
-     "Words in the CMS you like",
-     "Live parts only where you need them"
-    ]
+    "icon": "globe",
+    "name": "A company website or blog",
+    "pick": "astro",
+    "pickName": "Astro",
+    "why": "Finished pages with almost no script. Fast for people, clear for search and AI.",
+    "time": "3 to 4 weeks"
    },
    {
-    "id": "app",
-    "marks": [
-     "nextjs"
-    ],
-    "name": "Next.js",
-    "text": "Each screen depends on who is logged in, so pages are made on the server for that person.",
-    "points": [
-     "Website and product share one base",
-     "One sign-in, one repository"
-    ]
+    "icon": "key",
+    "name": "A product with accounts",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Each screen depends on who is logged in, so the server makes it for them.",
+    "time": "6 to 10 weeks",
+    "href": "services/nextjs-development.html"
    },
    {
-    "id": "live",
-    "marks": [
-     "nextjs"
-    ],
-    "name": "Next.js",
-    "text": "When a price or a stock number changes, only that page is made again. The rest stays as it is.",
-    "points": [
-     "Fresh pages without a new build",
-     "Still finished HTML for search"
-    ]
+    "icon": "layers",
+    "name": "A website and a product in one",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Both share their parts, one sign-in and one repository.",
+    "time": "6 to 10 weeks",
+    "href": "services/nextjs-development.html"
    },
    {
-    "id": "builder",
-    "marks": [
-     "framer",
-     "webflow"
-    ],
-    "name": "Framer or Webflow",
-    "text": "A canvas beats code when layouts change every week. Framer for design, Webflow for a lot of content.",
-    "points": [
-     "New pages without a developer",
-     "Hosting is part of the plan"
-    ]
+    "icon": "retry",
+    "name": "Prices or stock that change all day",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Only the page that changed is made again. The others stay as they are.",
+    "time": "3 to 4 weeks",
+    "href": "services/nextjs-development.html"
    },
    {
-    "id": "both",
-    "marks": [
-     "nextjs",
-     "framer"
-    ],
-    "name": "Next.js and Framer",
-    "text": "The product lives in code and the website on a canvas. Each team works in the tool that suits it.",
-    "points": [
-     "Marketing never waits for a release",
-     "Both share one look"
-    ]
+    "icon": "launch",
+    "name": "Campaign pages, new every month",
+    "pick": "framer",
+    "pickName": "Framer",
+    "why": "Marketing designs and publishes on a canvas, without waiting for code.",
+    "time": "5 to 7 days each",
+    "href": "services/framer-development.html"
+   },
+   {
+    "icon": "book",
+    "name": "Hundreds of stories and guides",
+    "pick": "webflow",
+    "pickName": "Webflow",
+    "why": "Writers fill in fields. One template changes all the pages made from it.",
+    "time": "3 to 4 weeks",
+    "href": "services/webflow-development.html"
+   },
+   {
+    "icon": "devices",
+    "name": "Content for a site, an app and docs",
+    "pick": "sanity",
+    "pickName": "Sanity",
+    "why": "A text is written once and shown in all three places.",
+    "time": "Part of the build"
    }
   ]
  },
@@ -1627,28 +1654,8 @@
    "label": "Core Web Vitals"
   },
   {
-   "href": "glossary/server-side-rendering.html",
-   "label": "Server-side rendering"
-  },
-  {
-   "href": "glossary/schema-markup.html",
-   "label": "Schema markup"
-  },
-  {
-   "href": "glossary/llms-txt.html",
-   "label": "llms.txt"
-  },
-  {
-   "href": "glossary/design-tokens.html",
-   "label": "Design tokens"
-  },
-  {
    "href": "insights/migrate-website-with-claude-code.html",
    "label": "How to migrate a website with Claude Code"
-  },
-  {
-   "href": "insights/best-web-design-agencies-for-startups-usa.html",
-   "label": "The best web design agencies for startups"
   },
   {
    "href": "migrations/webflow-to-astro.html",
@@ -1661,10 +1668,6 @@
   {
    "href": "pricing.html",
    "label": "All prices"
-  },
-  {
-   "href": "process.html",
-   "label": "Our process in six steps"
   }
  ],
  "faq": {

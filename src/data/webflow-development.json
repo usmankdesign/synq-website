@@ -89,57 +89,57 @@
    {
     "name": "Best for",
     "cells": [
-     "Sites with a lot of content",
-     "Design-led sites, live soon",
-     "Speed and search"
+     "Sites with a lot of content that links to each other, such as stories and guides.",
+     "Design-led sites and landing pages that have to be live soon, with a lot of movement.",
+     "Websites where speed and visitors from search and AI matter more than anything."
     ]
    },
    {
     "name": "Who edits pages",
     "cells": [
-     "Marketing and writers",
-     "Marketing, right on the page",
-     "Writers, in a CMS"
+     "Marketing and writers, each with their own rights and a check before it goes live.",
+     "Marketing, right on the page. Nobody waits for a developer to change a word.",
+     "Writers, in a CMS with clear fields. New layouts need a developer."
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     "3 to 4 weeks",
-     "About 3 weeks",
-     "3 to 4 weeks"
+     "Three to four weeks for a full site, with your old content moved over.",
+     "About three weeks for a full site, and five to seven days for a landing page.",
+     "Three to four weeks for a full site, with the CMS set up for your team."
     ]
    },
    {
     "name": "Content",
     "cells": [
-     "Built in, linked collections",
-     "Built in, up to 2,500 items",
-     "Any CMS you like"
+     "Built in, with collections that link to each other and fill their pages.",
+     "Built in. Good for a blog or a job list, up to 2,500 items on the larger plans.",
+     "Any CMS you like, or plain text files that live next to the code."
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     "Strong, takes longer to set up",
-     "Its strongest side, no code",
-     "Anything, written in code"
+     "Strong, with a timeline for every step. It takes longer to set up.",
+     "Its strongest side: springs, scroll effects and loops without any code.",
+     "Anything you can imagine, written in code and light enough for a phone."
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     "Included in the plan",
-     "Included in the plan",
-     "Your own account, any host"
+     "Included in the plan. The code can be exported, the content system can’t.",
+     "Included in the plan. The site stays in Framer and can’t move elsewhere.",
+     "Your own account on any host. For many sites the free plan is enough."
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     "Basic, through other tools",
-     "Forms only",
-     "A few live parts"
+     "Basic. Accounts and payments mostly run through other tools.",
+     "Forms only. Accounts and payments need another tool next to it.",
+     "A few live parts, such as a calculator, a search or a form."
     ]
    }
   ]
@@ -703,17 +703,39 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "The variables of a Webflow site: colors, a space and a text size with clear names. A button next to them uses three of them",
+     "alt": "The color variables of a Webflow site with clear names and the places that use them. A button in front takes its color from one of them",
      "wins": [
       {
        "bar": {
         "n": "Variables",
         "m": "logo/webflow",
-        "s": "Base",
         "r": [
-         "ghost/New"
+         "btn/New"
         ]
        },
+       "fit": true,
+       "nav": [
+        [
+         "palette",
+         "Colors",
+         "7"
+        ],
+        [
+         "layout",
+         "Spaces",
+         "8"
+        ],
+        [
+         "type",
+         "Text",
+         "6"
+        ],
+        [
+         "layers",
+         "Shadows",
+         "3"
+        ]
+       ],
        "body": [
         {
          "t": "rows",
@@ -721,38 +743,58 @@
           {
            "n": "brand",
            "m": "sw/gold",
-           "s": "Color",
+           "s": "42 places",
            "r": [
-            "m/#3a341c",
-            "q/42 uses"
+            "m/#3a341c"
            ]
           },
           {
            "n": "accent",
            "m": "sw/yellow",
-           "s": "Color",
+           "s": "18 places",
            "r": [
-            "m/#ffeb69",
-            "q/18 uses"
+            "m/#ffeb69"
            ],
            "on": true
           },
           {
-           "n": "section-space",
-           "m": "icon/layout",
-           "s": "Size",
+           "n": "text",
+           "m": "sw/ink",
+           "s": "All pages",
            "r": [
-            "m/6rem",
-            "q/31 uses"
+            "m/#000000"
            ]
           },
           {
-           "n": "heading",
-           "m": "icon/type",
-           "s": "Size",
+           "n": "surface",
+           "m": "sw/gray",
+           "s": "31 places",
            "r": [
-            "m/3.75rem",
-            "q/12 uses"
+            "m/#ededed"
+           ]
+          },
+          {
+           "n": "success",
+           "m": "sw/blue",
+           "s": "6 places",
+           "r": [
+            "m/#a0e1e1"
+           ]
+          },
+          {
+           "n": "notice",
+           "m": "sw/orange",
+           "s": "4 places",
+           "r": [
+            "m/#ffc091"
+           ]
+          },
+          {
+           "n": "alert",
+           "m": "sw/pink",
+           "s": "3 places",
+           "r": [
+            "m/#ffd8ef"
            ]
           }
          ]
@@ -772,10 +814,10 @@
            ]
           ],
           [
-           "Uses",
+           "Background",
            [
             "sw/gold",
-            "brand"
+            "b/brand"
            ]
           ]
          ]
@@ -809,6 +851,7 @@
          "btn/New story"
         ]
        },
+       "fit": true,
        "nav": [
         [
          "book",
@@ -838,7 +881,7 @@
           {
            "n": "Buy or lease?",
            "m": "img/scene-story-2",
-           "s": "Links to 2 products",
+           "s": "2 products",
            "r": [
             "pill/blue/Live"
            ]
@@ -846,7 +889,7 @@
           {
            "n": "Hire abroad",
            "m": "img/scene-story-3",
-           "s": "Links to 1 product",
+           "s": "1 product",
            "r": [
             "pill/blue/Live"
            ]
@@ -854,9 +897,33 @@
           {
            "n": "Easy returns",
            "m": "img/scene-story-4",
-           "s": "Links to 3 products",
+           "s": "3 products",
            "r": [
             "pill/yellow/Ready"
+           ]
+          },
+          {
+           "n": "Plan an offsite",
+           "m": "img/scene-story-1",
+           "s": "1 product",
+           "r": [
+            "pill/blue/Live"
+           ]
+          },
+          {
+           "n": "First week",
+           "m": "icon/image",
+           "s": "2 products",
+           "r": [
+            "pill/gray/Draft"
+           ]
+          },
+          {
+           "n": "By country",
+           "m": "icon/image",
+           "s": "1 product",
+           "r": [
+            "pill/gray/Draft"
            ]
           }
          ]
@@ -870,11 +937,11 @@
          "t": "rows",
          "rows": [
           {
-           "n": "One template",
+           "n": "Story template",
            "m": "icon/layout",
-           "s": "Changes all 48 pages",
+           "s": "One change, 48 pages",
            "r": [
-            "ok"
+            "btn/Edit"
            ]
           }
          ]
@@ -897,7 +964,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "The people who work in a Webflow site and what each one can do. The role of a marketer is being chosen in a small menu",
+     "alt": "The people who work in a Webflow site. The role of a marketer is being chosen in an open menu: design, build or edit",
      "wins": [
       {
        "bar": {
@@ -908,6 +975,7 @@
          "btn/Invite"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "rows",
@@ -915,34 +983,50 @@
           {
            "n": "Designer",
            "m": "face/design",
-           "s": "Layouts, styles and the CMS",
+           "s": "design@yourcompany.com",
            "r": [
-            "ghost/Can design"
+            "q/Can design"
+           ]
+          },
+          {
+           "n": "Writer",
+           "m": "face/plan",
+           "s": "words@yourcompany.com",
+           "r": [
+            "q/Can edit"
+           ]
+          },
+          {
+           "n": "Founder",
+           "m": "face/build",
+           "s": "hello@yourcompany.com",
+           "r": [
+            "q/Can review"
            ]
           },
           {
            "n": "Marketer",
            "m": "face/growth",
-           "s": "New pages from ready parts",
+           "s": "growth@yourcompany.com",
            "r": [
             "ghost/Can build"
            ],
            "on": true
           },
           {
-           "n": "Writer",
-           "m": "face/plan",
-           "s": "Words and pictures",
+           "n": "Developer",
+           "m": "face/code",
+           "s": "code@yourcompany.com",
            "r": [
-            "ghost/Can edit"
+            "q/Can design"
            ]
           },
           {
-           "n": "Founder",
-           "m": "face/build",
-           "s": "Comments and sign-off",
+           "n": "Agency",
+           "m": "icon/mail",
+           "s": "Invited today",
            "r": [
-            "ghost/Can review"
+            "q/Can edit"
            ]
           }
          ]
@@ -958,7 +1042,7 @@
           {
            "n": "Can build",
            "m": "box",
-           "s": "Pages from ready parts"
+           "s": "New pages from ready parts"
           },
           {
            "n": "Can edit",
@@ -985,7 +1069,7 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "A demo request from a website form goes to HubSpot, to a Slack channel and into an email, all within seconds",
+     "alt": "A demo request from a website form. Four seconds later the contact is in HubSpot, the team knows on Slack and the visitor has a reply",
      "wins": [
       {
        "bar": {
@@ -998,60 +1082,38 @@
        },
        "body": [
         {
-         "t": "kv",
-         "items": [
-          [
-           "Company size",
-           [
-            "b/40 people"
-           ]
-          ],
-          [
-           "Found you through",
-           [
-            "logo/claude",
-            "b/An AI answer"
-           ]
-          ],
-          [
-           "Wants to start",
-           [
-            "b/In March"
-           ]
-          ],
-          [
-           "Owner",
-           [
-            "face/growth",
-            "b/Sales"
-           ]
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "at": "wide",
-       "plain": true,
-       "body": [
+         "t": "text",
+         "n": "“We need a new website before our launch in March.”",
+         "s": "40 people, found through an AI answer",
+         "panel": true
+        },
         {
-         "t": "tiles",
-         "items": [
-          [
-           "logo/hubspot",
-           "Contact created",
-           "1 s"
-          ],
-          [
-           "logo/slack",
-           "Sent to #leads",
-           "1 s"
-          ],
-          [
-           "icon/mail",
-           "Reply sent",
-           "4 s"
-          ]
+         "t": "flow",
+         "steps": [
+          {
+           "m": "icon/form",
+           "n": "Form sent",
+           "s": "Pricing page",
+           "r": "10:42:01"
+          },
+          {
+           "m": "logo/hubspot",
+           "n": "Contact created",
+           "s": "Owner: Sales",
+           "r": "10:42:02"
+          },
+          {
+           "m": "logo/slack",
+           "n": "Posted to #leads",
+           "s": "Seen by 3 people",
+           "r": "10:42:02"
+          },
+          {
+           "m": "icon/mail",
+           "n": "Reply sent",
+           "s": "With two dates for a call",
+           "r": "10:42:05"
+          }
          ]
         }
        ]
@@ -1082,34 +1144,37 @@
          "btn/Save"
         ]
        },
+       "fit": true,
        "body": [
+        {
+         "t": "text",
+         "s": "yourcompany.com › stories",
+         "n": "Hire abroad, for logistics teams",
+         "p": "How one team sends laptops to new people in 30 countries, within a week.",
+         "panel": true
+        },
         {
          "t": "field",
          "label": "Title",
          "value": "‹u|Name›  ‹d|for›  ‹u|Industry›",
-         "hint": "46 of 60"
+         "hint": "32 of 60",
+         "focus": true
         },
         {
          "t": "field",
          "label": "Description",
          "value": "‹u|Summary›",
-         "hint": "142 of 160"
+         "hint": "72 of 160"
         },
         {
          "t": "field",
-         "label": "Type of page",
-         "value": "Article, with writer and date"
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
+         "label": "Address",
+         "value": "stories/  ‹u|Slug›"
+        },
         {
-         "t": "text",
-         "n": "Hire abroad, for logistics teams",
-         "s": "yourcompany.com › stories"
+         "t": "field",
+         "label": "Shared picture",
+         "value": "‹u|Main picture›"
         }
        ]
       }
@@ -1129,7 +1194,7 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "Example: a homepage that went from 4.8 to 0.9 megabytes. Most of what left were scripts nobody used",
+     "alt": "Example: a homepage that went from 4.8 to 0.9 megabytes. Unused scripts, large pictures and extra fonts are gone",
      "wins": [
       {
        "bar": {
@@ -1142,11 +1207,6 @@
        },
        "dark": true,
        "body": [
-        {
-         "t": "big",
-         "v": "0.9 MB",
-         "l": "after the cleanup, 4.8 MB before"
-        },
         {
          "t": "split",
          "parts": [
@@ -1163,45 +1223,68 @@
            "yellow"
           ]
          ],
-         "keys": [
-          [
-           "pink",
-           "Scripts",
-           "2.8 MB"
-          ],
-          [
-           "orange",
-           "Pictures",
-           "1.4 MB"
-          ],
-          [
-           "yellow",
-           "Fonts",
-           "0.6 MB"
-          ]
-         ]
+         "keys": [],
+         "n": "Before",
+         "v": "4.8 MB"
         },
         {
-         "t": "bars",
-         "rows": [
+         "t": "split",
+         "parts": [
           [
-           "Scripts now",
-           "0.2 MB",
-           "7%",
+           "22",
            "pink"
           ],
           [
-           "Pictures now",
-           "0.6 MB",
-           "20%",
+           "67",
            "orange"
           ],
           [
-           "Fonts now",
-           "0.1 MB",
-           "4%",
+           "11",
            "yellow"
           ]
+         ],
+         "keys": [
+          [
+           "pink",
+           "Scripts"
+          ],
+          [
+           "orange",
+           "Pictures"
+          ],
+          [
+           "yellow",
+           "Fonts"
+          ]
+         ],
+         "n": "After",
+         "v": "0.9 MB",
+         "w": "19%"
+        },
+        {
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Scripts nobody used",
+           "m": "icon/code",
+           "r": [
+            "b/−2.6 MB"
+           ]
+          },
+          {
+           "n": "Pictures too large",
+           "m": "icon/image",
+           "r": [
+            "b/−0.8 MB"
+           ]
+          },
+          {
+           "n": "Extra font files",
+           "m": "icon/type",
+           "r": [
+            "b/−0.5 MB"
+           ]
+          }
          ]
         }
        ]
@@ -1451,28 +1534,8 @@
    "label": "301 redirect"
   },
   {
-   "href": "glossary/core-web-vitals.html",
-   "label": "Core Web Vitals"
-  },
-  {
-   "href": "glossary/search-intent.html",
-   "label": "Search intent"
-  },
-  {
-   "href": "glossary/landing-page.html",
-   "label": "Landing page"
-  },
-  {
-   "href": "glossary/website-migration.html",
-   "label": "Website migration"
-  },
-  {
    "href": "insights/best-web-design-agencies-for-startups-usa.html",
    "label": "The best web design agencies for startups"
-  },
-  {
-   "href": "insights/migrate-website-with-claude-code.html",
-   "label": "How to migrate a website with Claude Code"
   },
   {
    "href": "migrations/webflow-to-astro.html",
@@ -1485,10 +1548,6 @@
   {
    "href": "pricing.html",
    "label": "All prices"
-  },
-  {
-   "href": "process.html",
-   "label": "Our process in six steps"
   }
  ],
  "faq": {

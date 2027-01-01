@@ -1,12 +1,8 @@
-/* Learn more: a title and three groups of text links between two hairlines. A strip on white between two sections, in a container. The terms stand in two columns. Two groups beside each other up to 1080px, one up to 620px. */
+/* Learn more: a label on the left, text links that wrap on the right and a hairline below. A strip on white between two sections, in a container. Up to 760px the links stand under the label. */
 @layer components {
-.learn-more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-32) var(--space-24);padding:var(--space-40-64) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.learn-more :is(h2,h3,ul){margin:0;padding:0;list-style:none}
-.learn-more h3{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-16);font:inherit;letter-spacing:inherit;color:var(--color-text-secondary)}
-.learn-more svg{flex:none;width:var(--size-16);height:var(--size-16)}
-.learn-group ul{display:grid;gap:var(--space-12) var(--space-24)}
-.learn-group--wide{grid-column:span 2}
-.learn-group--wide ul{grid-template-columns:var(--grid-cols-2)}
-@media (max-width:1080px){.learn-more{grid-template-columns:var(--grid-cols-2)}.learn-more>h2{grid-column:1/-1}}
-@media (max-width:620px){.learn-more{grid-template-columns:var(--grid-cols-1)}.learn-group--wide{grid-column:auto}}
+.learn-more{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-32-48) 0;border-bottom:var(--border-width-thin) solid var(--color-border-default);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.learn-more :is(p,ul){margin:0;padding:0;list-style:none}
+.learn-more p{color:var(--color-text-secondary)}
+.learn-more ul{display:flex;flex-wrap:wrap;gap:var(--space-12) var(--space-32)}
+@media (max-width:760px){.learn-more{grid-template-columns:var(--grid-cols-1)}}
 }

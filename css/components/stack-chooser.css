@@ -1,38 +1,23 @@
-/* Stack chooser: three questions on Mist with two answers each, and beside them the answer on Dark Gold. On a white section.
-   Which pick shows: logins and code: app. Logins and a canvas: both. No logins and a canvas: builder. No logins, code, content that changes all day: live. Otherwise: pages.
-   The picks lie on one another, so the card keeps its height. Without :has() the picks stand below one another. One column up to 1000px. */
+/* Stack chooser: a white table with a light outline on a white section. What somebody builds and the tool we would take are in dark text, the reason and the time in gray caption size.
+   Up to 900px each row is a block: the project, the tool, the reason and the time below one another. */
 @layer components {
-.stack-chooser{display:grid;grid-template-columns:var(--grid-split-6-5);gap:var(--space-card-gap);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
-.stack-chooser :is(p,h3,ul,fieldset){margin:0;padding:0;border:0;list-style:none}
-.chooser-questions{display:grid;gap:var(--space-row-gap);align-content:space-between;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
-.chooser-questions fieldset{min-width:0}
-.chooser-questions legend{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-16);padding:0;font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.chooser-questions legend span{display:grid;place-items:center;flex:none;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-round);background:var(--color-surface-inverse);font-size:var(--text-caption-size);letter-spacing:0;color:var(--color-text-inverse)}
-.chooser-questions fieldset>div{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-8)}
-.chooser-questions label{position:relative;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-radius:var(--card-radius-inset);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset);color:var(--color-text-secondary);cursor:pointer;transition:box-shadow var(--motion-base),color var(--motion-base)}
-.chooser-questions input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.chooser-questions svg{flex:none;width:var(--size-20);height:var(--size-20)}
-.chooser-questions label:has(:checked){outline:0;box-shadow:var(--ring-control-active);color:var(--color-text-primary)}
-@media (hover:hover){.chooser-questions label:hover{color:var(--color-text-primary)}}
-.chooser-questions label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
-.chooser-answer{display:grid;grid-template-columns:var(--grid-cols-1);grid-template-rows:auto 1fr auto;gap:var(--space-32);justify-items:start;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--color-accent-strong);color:var(--color-text-inverse)}
-.chooser-answer p{color:var(--color-text-inverse-secondary)}
-.chooser-picks{display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-32)}
-.chooser-marks{display:flex;gap:var(--space-8);margin-bottom:var(--space-24)!important}
-.chooser-marks i{display:grid;place-items:center;width:var(--size-64);height:var(--size-64);border-radius:var(--radius-16);background:var(--color-surface-raised)}
-.chooser-marks svg{width:var(--size-32);height:var(--size-32)}
-.chooser-picks h3{margin-bottom:var(--space-heading-gap);font-size:var(--text-heading-3-size);line-height:var(--text-heading-3-line-height);letter-spacing:var(--text-heading-3-letter-spacing);font-weight:var(--font-weight-regular)}
-.chooser-picks ul{display:grid;gap:var(--space-12);margin-top:var(--space-24)}
-.chooser-picks li{display:flex;gap:var(--space-8)}
-@supports selector(:has(*)){
-.chooser-picks>*{grid-area:1/1;visibility:hidden;opacity:var(--opacity-0);transition:opacity var(--motion-moderate) var(--motion-ease)}
-.stack-chooser:has([value=login]:checked):has([value=code]:checked) [data-pick=app],
-.stack-chooser:has([value=login]:checked):has([value=canvas]:checked) [data-pick=both],
-.stack-chooser:has([value=public]:checked):has([value=canvas]:checked) [data-pick=builder],
-.stack-chooser:has([value=public]:checked):has([value=code]:checked):has([value=live]:checked) [data-pick=live],
-.stack-chooser:has([value=public]:checked):has([value=code]:checked):has([value=calm]:checked) [data-pick=pages]{visibility:visible;opacity:1}
+.stack-chooser{width:100%;overflow:hidden;border-collapse:separate;border-spacing:0;border-radius:var(--radius-surface-sm);outline:var(--card-outline);outline-offset:var(--card-outline-offset);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.stack-chooser :is(th,td){padding:var(--space-12) var(--space-16-24);font-weight:var(--font-weight-regular);text-align:start;vertical-align:middle}
+.stack-chooser :is(thead th,td:nth-child(n+3)){font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.stack-chooser thead th{background:var(--color-surface-muted)}
+.stack-chooser tbody :is(th,td){border-top:var(--border-width-thin) solid var(--color-border-card)}
+.stack-chooser :is(th,td)>span{display:flex;align-items:center;gap:var(--space-12)}
+.stack-chooser tbody th{font-weight:var(--font-weight-semibold)}
+.stack-chooser tbody th svg{flex:none;width:var(--size-20);height:var(--size-20)}
+.stack-chooser td:last-child{white-space:nowrap}
+@media (hover:hover){.stack-chooser tbody tr:hover{background:var(--color-surface-hover-subtle)}}
+@media (max-width:900px){
+.stack-chooser :is(tbody,tr,th,td){display:block}
+.stack-chooser thead{display:none}
+.stack-chooser tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8) var(--space-16);align-items:center;padding:var(--space-16)}
+.stack-chooser tbody tr+tr{border-top:var(--border-width-thin) solid var(--color-border-card)}
+.stack-chooser.stack-chooser tbody :is(th,td){padding:0;border:0}
+.stack-chooser td:nth-child(3){grid-column:1/-1;grid-row:2}
+.stack-chooser td:last-child{grid-column:1/-1}
 }
-@media (max-width:1000px){.stack-chooser{grid-template-columns:var(--grid-cols-1)}}
-@media (max-width:480px){.chooser-questions fieldset>div{grid-template-columns:var(--grid-cols-1)}}
-@media (prefers-reduced-motion:reduce){.chooser-questions label,.chooser-picks>*{transition:none}}
 }

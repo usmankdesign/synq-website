@@ -4,14 +4,15 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 9.58.0 · 2027-01-01
 - Five new service pages (Usman): `/services/framer-development`, `/services/webflow-development`, `/services/astro-development`, `/services/nextjs-development` and `/services/ai-mvp-cleanup`, on `<ServicePage>`, each with its own plan, steps, six results, comparison, prices and questions. The menu, footer, services page, glossary and related services link to them; the announcement bar opens the cleanup page.
-- On Framer, Webflow, Astro and Next.js: "Framer, Webflow or code?" as one compact table with one short line in every cell, a switch on phones (`<FactTable>`). On Astro and Next.js: why this platform (`<SceneCards>`), "How we choose" as three questions and one answer (`<StackChooser>`, no script) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as a stack of cards to answer (`<SelfCheck>`) and the audit as a board to try (`<AuditReport>`), both without a script and without recent work.
-- "Learn more" (`<LearnMore>`) with about 14 links in three groups, right before the questions on all 11 service pages.
+- On Framer, Webflow, Astro and Next.js: "Framer, Webflow or code?" as one compact table with two short lines in every cell, a switch on phones (`<FactTable>`). On Astro and Next.js: why this platform (`<SceneCards>`), "How we choose" as a table of projects, our pick, the reason and the time (`<StackChooser>`) and coming from another platform (`<RouteCards>`). On Framer and Webflow: what a site costs every month. On Framer: proof. On AI MVP cleanup: "Sound familiar?" as a stack of cards to answer (`<SelfCheck>`) and the audit as a board that fits on one screen (`<AuditReport>`), both without a script and without recent work.
+- "Learn more" (`<LearnMore>`) with one row of links, right before the questions on all 11 service pages.
 - Times (Usman): a landing page takes five to seven days, a website three to four weeks, on every page that names them: homepage, services, pricing, process, FAQ, contact, migrations, the insights article, website design and the four platform pages with their schedules and steps.
 - The headings of "Our process" and "How it works" stand in one line (Usman): `<SectionHead line>`.
 - "New" in the services menu moves from Website migrations to AI MVP cleanup; "Custom development" is called "Next.js development".
 - A link such as `/migrations#from-framer` opens that platform in the route planner. `<AstroFlame>` holds the gradient of the Astro logo. New Lovable mark.
-- `<Scene>`: the pictures of these pages, screens of real tools on black and on white in turn, with small portraits of our team (`img/face-*.webp`). 22 new Phosphor icons in `src/icons/ui/`.
+- `<Scene>`: the pictures of these pages, screens of real tools on plain black and white in turn, most of them cropped at the bottom like a screenshot, with small portraits of our team (`img/face-*.webp`). 22 new Phosphor icons in `src/icons/ui/`.
 - The cards section of a service page can carry a text link (`cards.link`).
+- Whole site: a click on a tab or an option close to the header no longer moves the page (`label>.sr-only` in `utilities.css`).
 
 ## 9.57.3 · 2027-01-01
 - Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.

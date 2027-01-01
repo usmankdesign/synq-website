@@ -1,9 +1,9 @@
 # Scene
-The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most two smaller ones in front.
+The pictures of the development pages: "What you get", the scene cards and the self check. The screen of a real tool, as a product team would draw it: one window and at most one smaller one with it.
 
-**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `at` (`right`, `left`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `shot`, `foot`, `tiles`, `looks`. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
+**Markup** `<Scene example={{ ground, alt, wins: [...] }} wide />`. `ground` is `black` or `white`; on a tab panel the two take turns. `wide` is the shorter form for a card. A window has a `bar` (mark, name, quiet text, things at the right), `nav` (a side menu), `dark`, `fit` (the window fills the picture and runs out of it at the bottom, like a cropped screenshot), `tall` (line numbers for code), `at` (`right`, `wide`) and a `body` of blocks: `rows`, `table`, `kv`, `tabs`, `field`, `line`, `bars`, `split`, `ticks`, `code`, `big`, `ring`, `msg`, `text`, `foot`, `tiles`, `looks`, `plans`, `stats`, `range`, `stage`, `flow`, `cols`, `grid`, `bubble`, `board`, `canvas`. A block with `panel` stands on a light ground, `tag` labels it, `mark` gives it a yellow line. Small things are written as text: `pill/blue/Live`, `face/growth`, `btn/Publish`, `ghost/Filter`, `logo/webflow`, `icon/layout`, `sw/gold`, `on`, `ok` (`<SceneBit>`).
 
-**Look** black or white with a fine grid of dots. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
+**Look** plain black or plain white. White or dark windows, a light outline and a soft shadow, no gradients, no window dots. Color only marks a state: a pill, a bar, a changed line. Text is caption size.
 
 **Content** real wording of the tools. Made-up numbers carry "Example" in the title bar. Faces are our own team. Never tell the story of one client or product.
 

@@ -107,7 +107,8 @@
           ]
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -158,7 +159,8 @@
           }
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -213,7 +215,8 @@
           }
          ]
         }
-       ]
+       ],
+       "fit": true
       }
      ]
     }
@@ -253,57 +256,57 @@
    {
     "name": "Best for",
     "cells": [
-     "Website and product in one",
-     "Design-led sites, live soon",
-     "Sites with a lot of content"
+     "A website and a product that share their parts, one sign-in and one team.",
+     "Design-led sites and landing pages that have to be live soon, with a lot of movement.",
+     "Sites with a lot of content that links to each other, such as stories and guides."
     ]
    },
    {
     "name": "Who edits pages",
     "cells": [
-     "Writers, in a CMS",
-     "Marketing, right on the page",
-     "Marketing and writers"
+     "Writers, in a CMS with clear fields. New layouts need a developer.",
+     "Marketing, right on the page. Nobody waits for a developer to change a word.",
+     "Marketing and writers, each with their own rights and a check before it goes live."
     ]
    },
    {
     "name": "Time to launch",
     "cells": [
-     "3 to 4 weeks",
-     "About 3 weeks",
-     "3 to 4 weeks"
+     "Three to four weeks for a website, six to ten for the first version of a product.",
+     "About three weeks for a full site, and five to seven days for a landing page.",
+     "Three to four weeks for a full site, with your old content moved over."
     ]
    },
    {
     "name": "Content",
     "cells": [
-     "Any CMS you like",
-     "Built in, up to 2,500 items",
-     "Built in, linked collections"
+     "Any CMS you like, together with live data from your own product.",
+     "Built in. Good for a blog or a job list, up to 2,500 items on the larger plans.",
+     "Built in, with collections that link to each other and fill their pages."
     ]
    },
    {
     "name": "Motion",
     "cells": [
-     "Anything, written in code",
-     "Its strongest side, no code",
-     "Strong, takes longer to set up"
+     "Anything you can imagine, written in code and shared with the product.",
+     "Its strongest side: springs, scroll effects and loops without any code.",
+     "Strong, with a timeline for every step. It takes longer to set up."
     ]
    },
    {
     "name": "Hosting",
     "cells": [
-     "Your own account, any host",
-     "Included in the plan",
-     "Included in the plan"
+     "Your own account, on any host that runs Node. It costs more than plain pages.",
+     "Included in the plan. The site stays in Framer and can’t move elsewhere.",
+     "Included in the plan. The code can be exported, the content system can’t."
     ]
    },
    {
     "name": "Logins and data",
     "cells": [
-     "Accounts, roles and live data",
-     "Forms only",
-     "Basic, through other tools"
+     "Accounts, roles, payments and live data, all in the same code.",
+     "Forms only. Accounts and payments need another tool next to it.",
+     "Basic. Accounts and payments mostly run through other tools."
     ]
    }
   ]
@@ -898,27 +901,35 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "The title and description of a page in Next.js code, and the search result they make",
+     "alt": "The code of a pricing page with its title and description, and the search result they make",
      "wins": [
       {
        "bar": {
         "n": "pricing/page.tsx",
         "m": "logo/nextjs",
         "r": [
-         "pill/gray/Metadata"
+         "q/TypeScript"
         ]
        },
+       "fit": true,
        "dark": true,
+       "tall": true,
        "body": [
         {
          "t": "code",
          "lines": [
+          "‹k|import› { getPlans } ‹k|from› ‹s|\"@/lib/plans\"›",
+          "",
           "‹k|export const› metadata = {",
           "  title: ‹s|\"Pricing for small teams\"›,",
           "  description: ‹s|\"Three plans, no setup fee.\"›,",
           "  alternates: { canonical: ‹s|\"/pricing\"› },",
           "}",
-          ""
+          "",
+          "‹k|export default async function› Page() {",
+          "  ‹k|const› plans = ‹k|await› getPlans()",
+          "  ‹k|return› <‹k|Plans› items={plans} />",
+          "}"
          ]
         }
        ]
@@ -929,7 +940,7 @@
         {
          "t": "text",
          "n": "Pricing for small teams",
-         "p": "Three plans, no setup fee.",
+         "p": "Three plans, no setup fee. See what each one includes.",
          "s": "yourcompany.com › pricing"
         }
        ]
@@ -950,23 +961,24 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "A headline is rewritten in a shared draft. The old line is crossed out, and a comment explains why the new one is clearer",
+     "alt": "The first screen of a homepage in a shared draft. An old headline is crossed out, the new one stands below it, and two people comment",
      "wins": [
       {
        "bar": {
         "n": "Homepage, first screen",
         "m": "icon/edit",
-        "s": "Draft 3",
         "r": [
          "face/design",
          "face/plan",
          "face/growth"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "text",
          "s": "Headline",
+         "old": "Empowering smarter work",
          "n": "Close your books in one day"
         },
         {
@@ -976,28 +988,24 @@
          "focus": true
         },
         {
-         "t": "foot",
-         "l": [
-          "q/Before:",
-          "“Empowering smarter work”"
-         ],
-         "r": []
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "body": [
-        {
          "t": "msg",
          "m": "face/plan",
          "n": "Founder",
-         "s": "2 min ago",
+         "s": "10:12",
          "text": "A customer said exactly this on a call.",
+         "panel": true
+        },
+        {
+         "t": "msg",
+         "m": "face/growth",
+         "n": "Marketing",
+         "s": "10:15",
+         "text": "Then let’s use it on the pricing page too.",
          "r": [
           "ghost/Reply",
           "btn/Accept"
-         ]
+         ],
+         "panel": true
         }
        ]
       }
@@ -1022,32 +1030,68 @@
        "bar": {
         "n": "Button",
         "m": "icon/component",
-        "s": "3 looks, 3 states",
         "r": [
          "pill/blue/In use"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "table",
          "cols": [
           "Look",
           "Default",
-          "Hover",
+          "Focus",
           "Off"
          ],
          "rows": [
           [
            "Main",
            "btn/Save",
-           "btn/Save",
+           "focus/Save",
            "pill/gray/Save"
           ],
           [
            "Quiet",
            "ghost/Cancel",
-           "ghost/Cancel",
+           "ring/Cancel",
            "pill/gray/Cancel"
+          ],
+          [
+           "Accent",
+           "accent/Upgrade",
+           "mark/Upgrade",
+           "pill/gray/Upgrade"
+          ]
+         ]
+        },
+        {
+         "t": "kv",
+         "items": [
+          [
+           "Height",
+           [
+            "m/40 px"
+           ]
+          ],
+          [
+           "Corner",
+           [
+            "m/8 px"
+           ]
+          ],
+          [
+           "Text",
+           [
+            "m/16 px, regular"
+           ]
+          ],
+          [
+           "Contrast",
+           [
+            "m/21 : 1",
+            "ok"
+           ]
           ]
          ]
         }
@@ -1058,24 +1102,16 @@
        "dark": true,
        "body": [
         {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Website",
-           "m": "icon/globe",
-           "s": "18 pages",
-           "r": [
-            "ok"
-           ]
-          },
-          {
-           "n": "Product",
-           "m": "icon/layout",
-           "s": "64 screens",
-           "r": [
-            "ok"
-           ]
-          }
+         "t": "stats",
+         "items": [
+          [
+           "18",
+           "pages on the website"
+          ],
+          [
+           "64",
+           "screens in the product"
+          ]
          ]
         }
        ]
@@ -1096,18 +1132,18 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "Marketing changes the price of a plan in the CMS. Only the pricing page is made again, about one second later",
+     "alt": "Marketing changes the price of a plan in the CMS. Only the two pages that show it are made again, in about one second",
      "wins": [
       {
        "bar": {
         "n": "Team plan",
         "m": "logo/sanity",
-        "s": "Pricing",
         "r": [
          "face/growth",
          "btn/Publish"
         ]
        },
+       "fit": true,
        "body": [
         {
          "t": "field",
@@ -1121,20 +1157,28 @@
          "value": "Start with your team"
         },
         {
-         "t": "kv",
-         "items": [
-          [
-           "Shown on",
-           [
-            "Pricing, homepage"
-           ]
-          ],
-          [
-           "Seats",
-           [
-            "Up to 20"
-           ]
-          ]
+         "t": "rows",
+         "rows": [
+          {
+           "n": "Up to 20 people",
+           "m": "box"
+          },
+          {
+           "n": "Roles and permissions",
+           "m": "box"
+          },
+          {
+           "n": "Answer within one working day",
+           "m": "box"
+          },
+          {
+           "n": "Single sign-on",
+           "m": "nobox"
+          },
+          {
+           "n": "Own contract",
+           "m": "nobox"
+          }
          ]
         }
        ]
@@ -1173,64 +1217,74 @@
     ],
     "example": {
      "ground": "black",
-     "alt": "A new demo request in a sales tool, with the size of the team, where it came from and the colleague who takes it",
+     "alt": "Requests from a website in a sales board. Three are new, two have a call booked, and each one shows where it came from",
      "wins": [
       {
        "bar": {
-        "n": "New request",
-        "m": "icon/mail",
-        "s": "2 min ago",
+        "n": "Requests",
+        "m": "icon/board",
+        "s": "This week",
         "r": [
-         "pill/yellow/Hot"
+         "btn/Add"
         ]
        },
+       "fit": true,
        "body": [
         {
-         "t": "kv",
-         "items": [
-          [
-           "Team",
-           [
-            "b/40 people"
+         "t": "board",
+         "cols": [
+          {
+           "n": "New",
+           "c": "3",
+           "cards": [
+            {
+             "n": "Team of 40",
+             "s": "Google, pricing page",
+             "r": [
+              "pill/yellow/Hot",
+              "face/growth"
+             ]
+            },
+            {
+             "n": "Team of 12",
+             "s": "An AI answer",
+             "r": [
+              "pill/gray/New",
+              "face/plan"
+             ]
+            },
+            {
+             "n": "Team of 90",
+             "s": "LinkedIn",
+             "r": [
+              "pill/gray/New",
+              "face/growth"
+             ]
+            }
            ]
-          ],
-          [
-           "Came from",
-           [
-            "b/Google, pricing page"
+          },
+          {
+           "n": "Call booked",
+           "c": "2",
+           "cards": [
+            {
+             "n": "Team of 25",
+             "s": "Google, a guide",
+             "r": [
+              "pill/blue/Tue 15:00",
+              "face/plan"
+             ]
+            },
+            {
+             "n": "Team of 60",
+             "s": "A customer story",
+             "r": [
+              "pill/blue/Wed 10:30",
+              "face/growth"
+             ]
+            }
            ]
-          ],
-          [
-           "Plan",
-           [
-            "b/Team, yearly"
-           ]
-          ],
-          [
-           "Owner",
-           [
-            "face/growth",
-            "b/Sales"
-           ]
-          ]
-         ]
-        },
-        {
-         "t": "msg",
-         "m": "face/growth",
-         "n": "Sales",
-         "s": "just now",
-         "text": "Mine. Calling them in ten minutes."
-        },
-        {
-         "t": "foot",
-         "l": [
-          "logo/slack",
-          "q/Also sent to #leads"
-         ],
-         "r": [
-          "ghost/Assign",
-          "btn/Book a call"
+          }
          ]
         }
        ]
@@ -1251,7 +1305,7 @@
     ],
     "example": {
      "ground": "white",
-     "alt": "Checks that run with every change. Build, tests, speed and accessibility have passed, and the change can go live",
+     "alt": "Checks that run with every change. Build, tests, speed and accessibility have passed, a second engineer has read the code",
      "wins": [
       {
        "bar": {
@@ -1259,8 +1313,7 @@
         "m": "logo/github",
         "s": "#342",
         "r": [
-         "face/code",
-         "face/build"
+         "pill/blue/Ready"
         ]
        },
        "body": [
@@ -1296,24 +1349,21 @@
            ]
           }
          ]
-        }
-       ]
-      },
-      {
-       "at": "right",
-       "dark": true,
-       "body": [
+        },
         {
-         "t": "rows",
-         "rows": [
-          {
-           "n": "Second engineer",
-           "m": "face/build",
-           "s": "Approved this change",
-           "r": [
-            "btn/Merge"
-           ]
-          }
+         "t": "msg",
+         "m": "face/build",
+         "n": "Second engineer",
+         "s": "Approved",
+         "text": "Clear names, and the old price still works."
+        },
+        {
+         "t": "foot",
+         "l": [
+          "q/All checks passed"
+         ],
+         "r": [
+          "btn/Merge"
          ]
         }
        ]
@@ -1391,129 +1441,79 @@
  },
  "picks": {
   "eyebrow": "How we choose",
-  "title": "Three questions,",
-  "titleGrey": "one honest answer.",
-  "lede": "We build with all of these tools, so we have no reason to push one. Answer for your project and see what we would take.",
-  "label": "We would take",
-  "cta": {
+  "title": "What you build decides",
+  "titleGrey": "what we build it with.",
+  "lede": "We work with all of these tools, so we have no reason to push one. Find your project and see our pick.",
+  "link": {
    "href": "intro.html",
-   "label": "Talk it through"
+   "label": "Not on the list? Ask us"
   },
-  "questions": [
-   {
-    "id": "people",
-    "name": "Do people log in?",
-    "answers": [
-     {
-      "id": "public",
-      "icon": "globe",
-      "text": "No, it is a public website"
-     },
-     {
-      "id": "login",
-      "icon": "key",
-      "text": "Yes, to a product or portal",
-      "on": true
-     }
-    ]
-   },
-   {
-    "id": "layout",
-    "name": "Who changes the layouts?",
-    "answers": [
-     {
-      "id": "code",
-      "icon": "code",
-      "text": "Developers",
-      "on": true
-     },
-     {
-      "id": "canvas",
-      "icon": "palette",
-      "text": "Marketing, without code"
-     }
-    ]
-   },
-   {
-    "id": "content",
-    "name": "How often do the pages change?",
-    "answers": [
-     {
-      "id": "calm",
-      "icon": "calendar",
-      "text": "Now and then",
-      "on": true
-     },
-     {
-      "id": "live",
-      "icon": "retry",
-      "text": "All day, like prices or stock"
-     }
-    ]
-   }
+  "label": "What we suggest for which kind of project",
+  "heads": [
+   "What you’re building",
+   "Our pick",
+   "Why",
+   "Time to launch"
   ],
-  "picks": [
+  "rows": [
    {
-    "id": "pages",
-    "marks": [
-     "astro"
-    ],
-    "name": "Astro",
-    "text": "Finished pages with almost no script. Quick for people and easy to read for search and AI.",
-    "points": [
-     "Words in the CMS you like",
-     "Live parts only where you need them"
-    ]
+    "icon": "key",
+    "name": "A product with accounts",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Each screen depends on who is logged in, so the server makes it for them.",
+    "time": "6 to 10 weeks"
    },
    {
-    "id": "app",
-    "marks": [
-     "nextjs"
-    ],
-    "name": "Next.js",
-    "text": "Each screen depends on who is logged in, so pages are made on the server for that person.",
-    "points": [
-     "Website and product share one base",
-     "One sign-in, one repository"
-    ]
+    "icon": "layers",
+    "name": "A website and a product in one",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Both share their parts, one sign-in and one repository.",
+    "time": "6 to 10 weeks"
    },
    {
-    "id": "live",
-    "marks": [
-     "nextjs"
-    ],
-    "name": "Next.js",
-    "text": "When a price or a stock number changes, only that page is made again. The rest stays as it is.",
-    "points": [
-     "Fresh pages without a new build",
-     "Still finished HTML for search"
-    ]
+    "icon": "retry",
+    "name": "Prices or stock that change all day",
+    "pick": "nextjs",
+    "pickName": "Next.js",
+    "why": "Only the page that changed is made again. The others stay as they are.",
+    "time": "3 to 4 weeks"
    },
    {
-    "id": "builder",
-    "marks": [
-     "framer",
-     "webflow"
-    ],
-    "name": "Framer or Webflow",
-    "text": "A canvas beats code when layouts change every week. Framer for design, Webflow for a lot of content.",
-    "points": [
-     "New pages without a developer",
-     "Hosting is part of the plan"
-    ]
+    "icon": "globe",
+    "name": "A company website or blog",
+    "pick": "astro",
+    "pickName": "Astro",
+    "why": "Finished pages with almost no script. Fast for people, clear for search and AI.",
+    "time": "3 to 4 weeks",
+    "href": "services/astro-development.html"
    },
    {
-    "id": "both",
-    "marks": [
-     "nextjs",
-     "framer"
-    ],
-    "name": "Next.js and Framer",
-    "text": "The product lives in code and the website on a canvas. Each team works in the tool that suits it.",
-    "points": [
-     "Marketing never waits for a release",
-     "Both share one look"
-    ]
+    "icon": "launch",
+    "name": "Campaign pages, new every month",
+    "pick": "framer",
+    "pickName": "Framer",
+    "why": "Marketing designs and publishes on a canvas, without waiting for code.",
+    "time": "5 to 7 days each",
+    "href": "services/framer-development.html"
+   },
+   {
+    "icon": "book",
+    "name": "Hundreds of stories and guides",
+    "pick": "webflow",
+    "pickName": "Webflow",
+    "why": "Writers fill in fields. One template changes all the pages made from it.",
+    "time": "3 to 4 weeks",
+    "href": "services/webflow-development.html"
+   },
+   {
+    "icon": "devices",
+    "name": "Content for a site, an app and docs",
+    "pick": "sanity",
+    "pickName": "Sanity",
+    "why": "A text is written once and shown in all three places.",
+    "time": "Part of the build"
    }
   ]
  },
@@ -1698,28 +1698,8 @@
    "label": "Core Web Vitals"
   },
   {
-   "href": "glossary/technical-debt.html",
-   "label": "Technical debt"
-  },
-  {
-   "href": "glossary/website-migration.html",
-   "label": "Website migration"
-  },
-  {
-   "href": "glossary/static-site-generator.html",
-   "label": "Static site generator"
-  },
-  {
-   "href": "glossary/ai-agent.html",
-   "label": "AI agent"
-  },
-  {
    "href": "insights/migrate-website-with-claude-code.html",
    "label": "How to migrate a website with Claude Code"
-  },
-  {
-   "href": "insights/best-web-design-agencies-for-startups-usa.html",
-   "label": "The best web design agencies for startups"
   },
   {
    "href": "migrations.html",
@@ -1728,10 +1708,6 @@
   {
    "href": "pricing.html",
    "label": "All prices"
-  },
-  {
-   "href": "process.html",
-   "label": "Our process in six steps"
   },
   {
    "href": "projects.html",
