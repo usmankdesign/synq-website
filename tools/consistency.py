@@ -239,6 +239,7 @@ def measure(job):
         pg.route('**/*', local_only)
         for page in names:
             pg.goto(f'{base}/{page}', wait_until='load')
+            pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
             pg.add_style_tag(content='.reveal{transform:none!important}')
             r = pg.evaluate(JS); n += r['measured']
             rows += [(page, w, *x) for x in r['out']]

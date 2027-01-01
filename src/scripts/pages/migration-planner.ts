@@ -4,8 +4,8 @@ import { $, $$, byId, reducedMotion } from '../lib/dom';
 import { tabSwitch } from '../lib/tab-switch';
 import type { Scan, Source, Target } from '../lib/migration-plan';
 
-const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card');
-if (form && board && card) {
+const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card'), part = byId('plan');
+if (form && board && card && part) {
   const rules = () => import('../lib/migration-plan');
   const example = async () => (await import('../../data/migration-planner.json')).example as unknown as Scan;
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
@@ -35,7 +35,9 @@ if (form && board && card) {
     error.textContent = wrong ? text : '';
     status.textContent = wrong ? '' : text;
   };
-  const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); };
+  const see = (e: HTMLElement) => e.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) see(card); };
+  const open = () => { part.hidden = false; board.focus({ preventScroll: true }); see(board); };
   const run = async () => {
     if (busy) return;
     const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
@@ -57,9 +59,10 @@ if (form && board && card) {
     await draw();
     if (wrong) { say(problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
     say('Your plan is ready.');
-    card.focus({ preventScroll: true }); show();
+    open();
   };
   form.addEventListener('submit', e => { e.preventDefault(); void run(); });
+  byId('planner-example')!.addEventListener('click', open);
   form.addEventListener('focusin', () => void rules(), { once: true });
   form.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[name="to"],select')) void draw(); });
   site.addEventListener('input', () => { if (error.textContent) say(''); });
@@ -72,36 +75,22 @@ if (form && board && card) {
       setTimeout(() => { b.textContent = label; }, 2000);
     });
   });
-  tabSwitch($('.planner-nav', board)!);
+  tabSwitch($('.planner-tabs', board)!);
   find.addEventListener('input', () => void filter());
-  // a key page stays open beside the list: closing it would leave an empty half
   board.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-show],[data-to]');
     if (b?.dataset.show) { press(b); void filter(); }
     if (b?.dataset.to) { $<HTMLInputElement>(`[name="to"][value="${b.dataset.to}"]`, form)!.checked = true; void draw(); }
   });
-  /* a number or a finding leads to its place in the workspace */
-  document.addEventListener('click', e => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-go]');
-    if (!b) return;
-    const { go, fix, with: only } = b.dataset;
-    byId(`tab-plan-${go}`)!.click();
-    if (fix) { const d = $<HTMLDetailsElement>(`[data-nth="${fix}"]`, board)!; d.open = true; byId('plan-fixes')!.scrollTop = d.parentElement!.offsetTop - 16; }
-    if (only) $(`[data-show="${only}"]`, board)?.click();
-    byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
-    if (!board.contains(b)) board.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+  /* an issue in the summary or a check leads to its card */
+  board.addEventListener('click', e => {
+    const fix = (e.target as HTMLElement).closest<HTMLElement>('[data-fix]')?.dataset.fix;
+    if (!fix) return;
+    byId('tab-plan-fixes')!.click();
+    const d = $<HTMLDetailsElement>(`[data-nth="${fix}"]`, board)!;
+    d.open = true; $('summary', d)!.focus({ preventScroll: true });
+    d.parentElement!.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
   });
-  board.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[type="checkbox"]')) $('[data-part="ntodo"]', board)!.textContent = `${$$('#plan-todo :checked').length} of ${$$('#plan-todo [type="checkbox"]').length}`; });
-  board.addEventListener('click', e => { if (innerWidth > 760 && (e.target as HTMLElement).closest('.planner-keys [open] > summary')) e.preventDefault(); });
-
-  const one = byId<HTMLInputElement>('check-path'), samples = $$('[data-sample]');
-  const check = async () => {
-    const all = (await rules()).checkOne(one!.value);
-    $$('#check-result [data-on]').forEach(r => { const { to, what } = all[r.dataset.on!]!; r.children[1]!.innerHTML = to; r.children[2]!.innerHTML = what; });
-  };
-  one?.addEventListener('input', () => { samples.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.sample === one.value))); void check(); });
-  one?.form!.addEventListener('submit', e => e.preventDefault());
-  samples.forEach(s => s.addEventListener('click', () => { one!.value = s.dataset.sample!; press(s); void check(); }));
 
   // a shared link, or the address from the field of another page
   const asked = new URLSearchParams(location.search), to = asked.get('to');

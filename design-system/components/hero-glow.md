@@ -3,6 +3,8 @@ A soft light in deep gold that rises from the bottom of a black page header and 
 
 **Markup** `<HeroGlow />`, first in `<PageHeader variant="inverse">`.
 
+**Color** `--hero-glow-light`, `-warm` and `-deep`: our gold, or flame on a page with `accent-flame.css`.
+
 **Look** black on top, so the site header joins it, dark gold at the bottom, and two wide beams that move at their own pace. Only `transform` moves and the softness comes from the gradients, so it costs no script and no blur filter. The light stays dark enough for the light gray text in front of it (4.5:1 at its brightest).
 
 **Accessibility** the light is hidden from screen readers. A small round checkbox, "Pause the moving background", stops it without a script. With reduced motion it stands still.

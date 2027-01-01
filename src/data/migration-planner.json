@@ -7,7 +7,7 @@
    "Plan your website",
    "migration for free."
   ],
-  "lede": "Enter your website. You see how ready it is to move, what to fix first, and the redirects your new platform needs."
+  "lede": "Enter your website. You get one score, what to fix first, and the redirects your new platform needs."
  },
  "form": {
   "site": "Your website",
@@ -18,15 +18,16 @@
    "Public pages only",
    "Nothing stored"
   ],
-  "more": "More options",
+  "more": "Options: platform and old URLs",
   "from": "It runs on",
-  "list": "Old URLs, or a website that isn’t public: one on each line"
+  "list": "Old URLs, or a website that isn’t public: one on each line",
+  "example": "See an example plan"
  },
  "plan": {
   "title": "Your migration plan",
-  "search": "Find an URL",
-  "brief": "Tick things off as you go. Claude or ChatGPT can take the whole plan as a brief.",
-  "call": "Go through it with us"
+  "search": "Find a URL",
+  "keys": "Keep the URL, title and description of these pages exactly as they are. The ones with the most links come first.",
+  "call": "Book a call"
  },
  "checks": [
   "Every public URL",
@@ -142,20 +143,6 @@
    "label": "Migrate with Claude Code"
   }
  ],
- "check": {
-  "title": "Check one URL",
-  "titleGrey": "on all four platforms.",
-  "lede": "Type an old URL. See if it can stay, where it goes if not, and how each platform takes the redirect.",
-  "label": "Old URL",
-  "samples": [
-   "/2024/05/our-launch",
-   "/about-us.html",
-   "/Our_Team",
-   "/category/news",
-   "/files/price-list.pdf"
-  ],
-  "note": "The rules come from the help pages of each platform, read on January 1, 2027."
- },
  "example": {
   "site": "acme.example",
   "platform": "wordpress",
@@ -958,43 +945,37 @@
  "checklist": {
   "title": "Website migration",
   "titleGrey": "checklist.",
-  "lede": "Six steps, in this order. The planner does three of them for you.",
+  "lede": "Six steps, in this order.",
   "items": [
    {
     "icon": "list",
     "name": "List every URL",
-    "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to.",
-    "note": "The planner lists your sitemaps. Paste the rest under More options."
+    "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to."
    },
    {
     "icon": "folder",
     "name": "Save your content",
-    "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out.",
-    "note": "The planner saves the titles and descriptions of your key pages."
+    "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out."
    },
    {
     "icon": "shield",
     "name": "Keep what Google reads",
-    "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time.",
-    "note": "Pages to protect shows what to keep on each one."
+    "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time."
    },
    {
     "icon": "signpost",
     "name": "Approve the redirect map",
-    "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage.",
-    "note": "The planner writes the map in the format of your platform."
+    "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage."
    },
    {
     "icon": "plugs",
     "name": "Connect forms and tools",
-    "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form.",
-    "note": "This one is yours, or ours if we do the move."
+    "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form."
    },
    {
     "icon": "chart-line",
     "name": "Watch it after launch",
-    "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year.",
-    "note": "This one takes a few minutes a week."
+    "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year."
    }
   ]
  }

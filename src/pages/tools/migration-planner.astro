@@ -1,6 +1,6 @@
 ---
 // Migration planner: a free tool at /tools/migration-planner (Usman, 2027-01-01). Copy, sources and the example are in src/data/migration-planner.json; the scan is functions/api/plan.ts.
-// The example plan is in the page, so readers, search and AI see what the tool gives. JSON-LD: WebApplication, BreadcrumbList.
+// The example plan is in the page, closed until "See an example plan" or a scan. Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
 import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -18,6 +18,7 @@ import ContactCard from '../../components/ContactCard.astro';
 import Cta from '../../components/Cta.astro';
 import data from '../../data/migration-planner.json';
 import '../../../css/components/header-inverse.css';
+import '../../../css/components/accent-flame.css';
 
 const URL = 'https://synq.design/tools/migration-planner';
 const ORG = { '@id': 'https://synq.design/#org' };
@@ -59,7 +60,7 @@ const ld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
 </Fragment>
 
-<PageHeader variant="inverse" class="planner-header" labelledby="mp-h">
+<PageHeader variant="inverse" labelledby="mp-h">
 <HeroGlow />
 <MigrationPlanner part="form">
 <Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
@@ -68,24 +69,19 @@ const ld = {
 </MigrationPlanner>
 </PageHeader>
 
-<Section tone="muted" space="flush-top" id="plan" labelledby="plan-h">
+<Section tone="muted" id="plan" labelledby="plan-h" hidden>
 <h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section id="check" labelledby="check-h">
-<SectionHead title={data.check.title} titleGrey={data.check.titleGrey} lede={data.check.lede} id="check-h" layout="split" />
-<MigrationPlanner part="check" />
-</Section>
-
-<Section tone="muted" id="checks" labelledby="checks-h">
+<Section id="checks" labelledby="checks-h">
 <SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" layout="split" />
-<MethodCards items={data.scanned.items} columns={4} numbered={false} raised />
+<MethodCards items={data.scanned.items} columns={4} numbered={false} />
 </Section>
 
-<Section id="checklist" labelledby="checklist-h">
+<Section tone="muted" id="checklist" labelledby="checklist-h">
 <SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" layout="split" />
-<MethodCards items={data.checklist.items} />
+<MethodCards items={data.checklist.items} raised />
 </Section>
 
 <div class="container"><LearnMore links={data.learn} /></div>

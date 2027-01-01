@@ -152,6 +152,8 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-accent` | `#FFEB69` | Bright Yellow: status dots, highlights, the one accent per view |
 | `--color-accent-butter` | `#FFF1A3` |  |
 | `--color-accent-faint` | `#FFF7C7` |  |
+| `--color-accent-flame` | `#F55C35` |  |
+| `--color-accent-flame-soft` | `#FFC3B1` |  |
 | `--color-accent-lavender` | `#DCD0FF` |  |
 | `--color-accent-lavender-soft` | `#EEE8FF` |  |
 | `--color-accent-mint` | `#C0F0DA` |  |

@@ -14,5 +14,8 @@
 .method-cards--four .method-head{flex-direction:column;align-items:flex-start;gap:var(--space-24);margin-bottom:var(--space-title-gap)}
 .method-cards--four p{color:var(--color-text-secondary)}
 @media (max-width:1080px){.method-cards{grid-template-columns:var(--grid-cols-2)}}
-@media (max-width:760px){.method-cards{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:760px){
+.method-cards{grid-template-columns:var(--grid-cols-1)}
+.method-cards--four .method-head{flex-direction:row;align-items:center;gap:var(--space-12)}
+}
 }

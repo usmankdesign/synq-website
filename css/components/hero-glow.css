@@ -6,7 +6,7 @@
 .hero-glow i{position:absolute;inset:var(--hero-glow-inset);background:var(--hero-glow-beam);animation:hero-glow var(--hero-glow-duration) ease-in-out infinite alternate}
 .hero-glow i+i{background:var(--hero-glow-beam-2);animation-duration:var(--hero-glow-duration-2);animation-direction:alternate-reverse}
 .page-header:has(.hero-glow-pause :checked) .hero-glow i{animation-play-state:paused}
-.hero-glow-pause{position:absolute;right:var(--layout-gutter);bottom:calc(var(--space-96) + var(--space-8));display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse-secondary)}
+.hero-glow-pause{position:absolute;right:var(--layout-gutter);bottom:var(--space-16);display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse-secondary)}
 .hero-glow-pause:hover{color:var(--color-text-inverse)}
 .hero-glow-pause input{position:absolute;inset:0;margin:0;border-radius:inherit;appearance:none;cursor:pointer}
 .hero-glow-pause input:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}

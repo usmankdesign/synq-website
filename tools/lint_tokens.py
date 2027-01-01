@@ -24,7 +24,7 @@ import re, glob, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 
 TIERS = [1360, 1200, 1080, 1000, 900, 760, 620, 480, 360]
-PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|peach|rose|lavender|sky|mint|deep|gold)(-[a-z0-9-]*)?\)')
+PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|peach|rose|lavender|sky|mint|deep|gold|flame)(-[a-z0-9-]*)?\)')
 LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch)\b|#[0-9a-fA-F]{3,8}\b|rgba?\(|cubic-bezier\(')
 
 tok = open('css/tokens.css').read()
@@ -125,9 +125,10 @@ ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xFA, 0xFA, 0xFA
 ANCHOR.update({f'--color-gray-{s}': (v, v, v) for s, v in ((5, 0xE6), (7, 0xD2), (9, 0xA1), (10, 0x71), (11, 0x3F))})
 # the extended palette (Usman, 2027-01-01): five soft colors (butter is yellow-6) and six deep gradients of three stops
 SOFT = {'peach': 'FFD9BF', 'rose': 'FFC9DC', 'lavender': 'DCD0FF', 'sky': 'B5DCFF', 'mint': 'C0F0DA'}
+FLAME = {'flame': 'F55C35', 'flame-light': 'FFC3B1'}      # Usman, 2027-01-02: in place of the yellow on /tools/migration-planner
 DEEP = {'gold': '8A6508 2A1E04 A3520A', 'violet': '6A45DB 211152 9A35A8', 'cobalt': '2A5BE0 0E1D5C 5A45CF', 'ember': 'C4441C 5A1A0A B0285A', 'forest': '167A52 06301F 3F7414', 'midnight': '123A66 050E1C 3A2A70'}
 _hex = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-ANCHOR.update({f'--color-{n}': _hex(h) for n, h in SOFT.items()})
+ANCHOR.update({f'--color-{n}': _hex(h) for n, h in (SOFT | FLAME).items()})
 ANCHOR.update({f'--color-deep-{n}-{s}': _hex(h) for n, hs in DEEP.items() for s, h in zip(('from', 'to', 'turn'), hs.split())})
 EXTENDED = set(ANCHOR) | {f'--color-{n}-light' for n in SOFT}
 for n, want in ANCHOR.items():
@@ -144,7 +145,7 @@ for sc in SCALES:
 for n in TOK:
     if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
         problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
-    if re.match(r'--color-(deep|gold|orange|blue|pink|peach|rose|lavender|sky|mint)(-|$)', n) and n not in EXTENDED:
+    if re.match(r'--color-(deep|gold|orange|blue|pink|peach|rose|lavender|sky|mint|flame)(-|$)', n) and n not in EXTENDED:
         problems.append(('css/tokens.css', 'scale', f'{n}: not a color of the extended palette'))
 # extended palette: each light tint is halfway to white; black text passes on the soft colors, white text on every stop of a gradient
 for n in SOFT:

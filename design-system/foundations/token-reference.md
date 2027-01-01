@@ -128,6 +128,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--color-gold-black` | `#14120A` |
 
+### Colour: flame, in place of the yellow on single tool pages (near-black text)
+
+| Token | Value |
+|---|---|
+| `--color-flame` | `#F55C35` |
+| `--color-flame-light` | `#FFC3B1` |
+
 ### Colour: soft colors of the extended palette, each with a light tint (black text)
 
 | Token | Value |
@@ -481,6 +488,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-accent` | `var(--color-yellow-9)` |
 | `--color-accent-butter` | `var(--color-yellow-6)` |
 | `--color-accent-faint` | `var(--color-yellow-4)` |
+| `--color-accent-flame` | `var(--color-flame)` |
+| `--color-accent-flame-soft` | `var(--color-flame-light)` |
 | `--color-accent-lavender` | `var(--color-lavender)` |
 | `--color-accent-lavender-soft` | `var(--color-lavender-light)` |
 | `--color-accent-mint` | `var(--color-mint)` |
@@ -1561,12 +1570,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 
 | Token | Value |
 |---|---|
-| `--hero-glow-beam` | `radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--color-yellow-9) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--color-deep-gold-from) 68%,transparent),transparent)` |
-| `--hero-glow-beam-2` | `radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--color-deep-gold-from) 56%,transparent),transparent)` |
+| `--hero-glow-beam` | `radial-gradient(26% 7% at 62% 56%,color-mix(in srgb,var(--hero-glow-light) 24%,transparent),transparent),radial-gradient(36% 22% at 62% 58%,color-mix(in srgb,var(--hero-glow-warm) 68%,transparent),transparent)` |
+| `--hero-glow-beam-2` | `radial-gradient(34% 18% at 36% 66%,color-mix(in srgb,var(--hero-glow-warm) 56%,transparent),transparent)` |
+| `--hero-glow-deep` | `var(--color-deep-gold-to)` |
 | `--hero-glow-duration` | `calc(2*var(--motion-loop-drift))` |
 | `--hero-glow-duration-2` | `calc(3*var(--motion-loop-drift))` |
-| `--hero-glow-ground` | `linear-gradient(180deg,transparent 30%,var(--color-deep-gold-to) 100%)` |
+| `--hero-glow-ground` | `linear-gradient(180deg,transparent 30%,var(--hero-glow-deep) 100%)` |
 | `--hero-glow-inset` | `-20%` |
+| `--hero-glow-light` | `var(--color-accent)` |
+| `--hero-glow-warm` | `var(--color-deep-gold-from)` |
 
 ### Hero
 
