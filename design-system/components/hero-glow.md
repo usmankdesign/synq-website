@@ -1,7 +1,7 @@
 # Hero glow
 A soft light in deep gold that rises from the bottom of a black page header and drifts slowly. Used on `/tools/migration-planner`.
 
-**Markup** `<HeroGlow />`, first in `<PageHeader variant="inverse">`.
+**Markup** `<HeroGlow />`, last in `<PageHeader variant="inverse">`: the light is placed when the header has its full height, so it never jumps while the page loads.
 
 **Color** `--hero-glow-light`, `-warm` and `-deep`: our gold, or flame on a page with `accent-flame.css`.
 
