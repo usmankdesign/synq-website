@@ -20,7 +20,7 @@
     ],
     "more": "More options",
     "from": "It runs on",
-    "list": "No public website? Paste its addresses, one on each line",
+    "list": "Old addresses, or a website that isn’t public: one on each line",
     "example": "See the full example plan"
   },
   "plan": {
@@ -50,7 +50,7 @@
       {
         "icon": "path",
         "name": "Old addresses and dead links",
-        "text": "It asks the Internet Archive for pages you once had, and tests if they and your links still lead somewhere.",
+        "text": "It tests the links on your key pages. Paste old addresses, such as an export from Search Console, and it tests those too.",
         "note": "Other websites may still link to a page you deleted years ago."
       },
       {
@@ -168,7 +168,7 @@
       {
         "id": "what-is-read",
         "q": "What does the planner read?",
-        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 32 key pages in full. It also tests links on those pages, asks the Internet Archive for old addresses, and looks into your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your addresses instead.</p>"
+        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 32 key pages in full. It also tests links on those pages, tests the addresses you paste beside your own, and looks into your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your addresses instead.</p>"
       },
       {
         "id": "score",
@@ -844,7 +844,7 @@
       }
     ],
     "old": {
-      "known": 31,
+      "known": 5,
       "tests": [
         {
           "path": "/free-trial",

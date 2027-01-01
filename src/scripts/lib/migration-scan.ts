@@ -11,7 +11,8 @@ const ask = async <T>(body: object): Promise<T | null> => {
 const inGroups = <T>(list: T[], size: number): T[][] => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
 const spread = <T>(list: T[], most: number): T[] => list.length <= most ? list : Array.from({ length: most }, (_, i) => list[Math.floor(i * list.length / most)]!);
 
-export const scanSite = async (address: string, step: (done: number, found: number) => void): Promise<Scan | { error: string }> => {
+/** pasted: addresses the visitor added, for example from Search Console. The ones no sitemap lists are tested. */
+export const scanSite = async (address: string, pasted: string[], step: (done: number, found: number) => void): Promise<Scan | { error: string }> => {
   step(0, 0);
   const later = setTimeout(() => step(1, 0), 900);
   let scan: Scan;
@@ -23,16 +24,16 @@ export const scanSite = async (address: string, step: (done: number, found: numb
   } catch { return { error: 'other' }; } finally { clearTimeout(later); }
   const site = scan.origin, found = scan.pages.length;
   step(2, found);
-  const archive = ask<string[] | null>({ site, old: true }), container = scan.gtm ? ask<string[]>({ tags: scan.gtm }) : null;      // slow, so they start early
+  const container = scan.gtm ? ask<string[]>({ tags: scan.gtm }) : null;      // starts early, it can be slow
   scan.reads = (await Promise.all(inGroups(keyPaths(scan), 8).map(read => ask<Read[]>({ site, read })))).flatMap(x => x ?? []);
   step(3, found);
   const test = async (paths: string[]) => (await Promise.all(inGroups(paths, 20).map(group => ask<Test[]>({ site, test: group })))).flatMap(x => x ?? []);
-  scan.tests = await test(strayLinks(scan).slice(0, 40));
+  const stray = strayLinks(scan), listed = new Set([...scan.pages.map(([p]) => p), ...stray]), gone = pasted.filter(p => !listed.has(p));
+  const [tests, old] = await Promise.all([test(stray.slice(0, 40)), test(spread(gone, 60))]);
+  scan.tests = tests;
+  if (pasted.length) scan.old = { known: gone.length, tests: old };
   step(4, found);
   scan.tags = await container ?? [];
-  const known = await archive, listed = new Set([...scan.pages.map(([p]) => p), ...strayLinks(scan)]);
-  const gone = (known ?? []).filter(p => !listed.has(p));
-  scan.old = known ? { known: gone.length, tests: await test(spread(gone, 40)) } : null;
   step(5, found);
   return scan;
 };

@@ -5,7 +5,6 @@
  *   { site }                 robots.txt, the homepage, llms.txt and up to MAX_SITEMAPS sitemap files -> Scan
  *   { site, read: paths }    up to READS pages in full: title, description, indexing, headings, forms, links -> Read[]
  *   { site, test: paths }    up to TESTS addresses: does it open, how many redirects, where does it end -> Test[]
- *   { site, old: true }      the addresses the Internet Archive knows -> string[] | null (null: it gave no answer in time)
  *   { tags: 'GTM-…' }        the tools inside a public Google Tag Manager container -> string[]
  * src/scripts/lib/migration-scan.ts makes the calls, src/scripts/lib/migration-plan.ts turns the answers into a plan. Nothing is stored or logged.
  *
@@ -17,7 +16,7 @@ import type { Read, Scan, Test } from '../../src/scripts/lib/migration-plan';
 
 const UA = 'Mozilla/5.0 (compatible; MigrationPlanner/1.0; +https://synq.design/tools/migration-planner)';
 const MAX_PAGES = 10_000, MAX_SITEMAPS = 36, READS = 8, TESTS = 20, REQUESTS = 44, TIME = 20_000;
-const LIMITS = { scan: 6, read: 24, test: 24, old: 6, tags: 6 };      // calls of one visitor in one minute
+const LIMITS = { scan: 6, read: 24, test: 24, tags: 6 };      // calls of one visitor in one minute
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -207,17 +206,7 @@ const test = async (site: URL, paths: unknown): Promise<Test[]> => {
   }));
   return found.filter(f => !!f);
 };
-/** Addresses the Internet Archive has seen working. It is often slow, so no answer is a normal answer. */
-const old = async (site: URL): Promise<string[] | null> => {
-  const q = new URLSearchParams({ url: site.hostname.replace(/^www\./, ''), matchType: 'host', output: 'json', fl: 'original', collapse: 'urlkey', limit: '4000' });
-  q.append('filter', 'statuscode:200'); q.append('filter', 'mimetype:text/html');
-  try {
-    const r = await fetch('https://web.archive.org/cdx/search/cdx?' + q, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(14_000) });
-    if (!r.ok) return null;
-    const rows = await r.json() as string[][];
-    return [...new Set(rows.slice(1).map(([u]) => u && URL.canParse(u) ? new URL(u) : null).filter(u => u && !u.search && !/[%"'<>\\]|\/\/|\/(feed|amp|embed|cdn-cgi|wp-|_next|assets|static|api)\b|\.(js|css|json|xml|txt|ico|png|jpe?g|gif|svg|webp|pdf|woff2?)$/i.test(u.pathname)).map(u => pathOf(u!)))].slice(0, 3000);
-  } catch { return null; }
-};
+/** What a public Tag Manager container loads. */
 const tags = async (id: string): Promise<string[]> => {
   try {
     const r = await fetch('https://www.googletagmanager.com/gtm.js?id=' + id, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(8000) });
@@ -239,8 +228,8 @@ const tooMany = async (request: Request, step: keyof typeof LIMITS): Promise<boo
 export const onRequestPost = async ({ request }: { request: Request }): Promise<Response> => {
   const origin = request.headers.get('Origin');
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host) return json(403, { error: 'origin' });
-  const body = (await request.json().catch(() => null) ?? {}) as { site?: unknown; read?: unknown; test?: unknown; old?: unknown; tags?: unknown };
-  const step = body.read ? 'read' : body.test ? 'test' : body.old ? 'old' : body.tags ? 'tags' : 'scan';
+  const body = (await request.json().catch(() => null) ?? {}) as { site?: unknown; read?: unknown; test?: unknown; tags?: unknown };
+  const step = body.read ? 'read' : body.test ? 'test' : body.tags ? 'tags' : 'scan';
   const site = typeof body.site === 'string' ? publicUrl(body.site) : null;
   const id = typeof body.tags === 'string' && /^GTM-[A-Z0-9]{5,9}$/.test(body.tags) ? body.tags : '';
   if (step === 'tags' ? !id : !site) return json(422, { error: 'address' });
@@ -248,7 +237,6 @@ export const onRequestPost = async ({ request }: { request: Request }): Promise<
   if (step === 'tags') return json(200, await tags(id));
   if (step === 'read') return json(200, await read(site!, body.read));
   if (step === 'test') return json(200, await test(site!, body.test));
-  if (step === 'old') return json(200, await old(site!));
   const result = await scan(site!);
   return json('error' in result ? 502 : 200, result);
 };

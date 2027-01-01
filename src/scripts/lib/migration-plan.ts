@@ -12,7 +12,7 @@ export interface Scan {
   gtm: string; tools: string[]; languages: number;
   reads?: Read[];                                      // key pages, read in full
   tests?: Test[];                                      // links on those pages that no sitemap lists
-  old?: { known: number; tests: Test[] } | null;       // addresses from the Internet Archive that the site no longer lists; null: it didn't answer
+  old?: { known: number; tests: Test[] };              // addresses the visitor pasted beside the website, that no sitemap lists
   tags?: string[];                                     // tools inside the Google Tag Manager container
   list?: boolean;                                      // pasted by the visitor: only the addresses are known
 }
@@ -176,7 +176,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   if (scan.blocked.includes('Googlebot')) find('high', 'Google can’t read your site', 'Your robots.txt keeps Googlebot out of every page.', 'Remove the rule now, and make sure it isn’t copied to the new site.');
   if (changing) find(share > .25 ? 'high' : 'medium', `${plural(changing, 'address changes', 'addresses change')} on ${name}`, 'Old links and Google lead nowhere if one of them is missed.', `${count.redirect ? 'Upload the redirect file before launch day. ' : ''}${count.check ? `Decide on the ${n(count.check)} marked “check by hand”.` : ''}`, rows.filter(r => r.action !== 'keep').map(r => r.from));
   const gone = old.filter(t => dead(t) || (t.end === '/' && t.path !== '/'));
-  if (gone.length) find('high', `${plural(gone.length, 'old address', 'old addresses')} already lead nowhere`, `The Internet Archive knows them from before. ${gone.length} of ${old.length} we tested end in an error or on the homepage.`, 'Give each one a redirect to its closest page. Other websites may still link to it.', gone.map(end));
+  if (gone.length) find('high', `${plural(gone.length, 'old address', 'old addresses')} already lead nowhere`, `${gone.length} of the ${old.length} we tested from your list end in an error or on the homepage.`, 'Give each one a redirect to its closest page. Other websites may still link to it.', gone.map(end));
   const closed = reads.filter(r => r.status >= 400);
   if (closed.length) find('high', `${plural(closed.length, 'page')} in your sitemap ${closed.length === 1 ? 'doesn’t' : 'don’t'} open`, 'Google is asked to visit pages that answer with an error.', 'Bring the page back or take it off the list, so it isn’t rebuilt by mistake.', closed.map(r => r.path));
   if (forms.length) find('high', 'Your forms have to be made again', `We saw ${forms[0] === 'own code' && forms.length === 1 ? 'a form in the site’s own code' : `forms by ${listed(forms.filter(f => f !== 'own code'))}`}. A copied form can look fine and send nothing.`, 'List each form with the inbox or CRM it feeds, rebuild it, and send yourself a test message on launch day.', has(r => r.forms.length));
@@ -209,7 +209,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   if (!changing) find('good', 'Every address can stay', `${name} can serve all of them as they are.`);
   if (!scan.list && scan.sitemaps) find('good', 'Your sitemap works', 'You can hold the new site against it. Send Google the new one on launch day.');
   if (!scan.list && scan.llms) find('good', 'You have an llms.txt file', 'Take it along, and update the links that change.');
-  if (old.length && !gone.length) find('good', 'Your old addresses are looked after', `We tested ${old.length} that the Internet Archive remembers, and all of them lead to a page.`);
+  if (old.length && !gone.length) find('good', 'Your old addresses are looked after', `We tested ${old.length} from your list, and all of them lead to a page.`);
 
   const ranks: Level[] = ['high', 'medium', 'low', 'good'];
   findings.sort((a, b) => ranks.indexOf(a.level) - ranks.indexOf(b.level));
@@ -219,7 +219,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   const keys: Key[] = rows.filter(r => !LANGUAGE.test(r.from)).map(r => ({ r, job: jobOf(r.from), links: linked(r.from) })).filter(k => k.job || k.links > 2)
     .sort((a, b) => (b.r.from === '/' ? 1 : 0) - (a.r.from === '/' ? 1 : 0) || b.links + (b.job ? 8 - JOBS.indexOf(b.job) : 0) - a.links - (a.job ? 8 - JOBS.indexOf(a.job) : 0)).slice(0, 8)
     .map(({ r, job, links }) => ({ path: r.from, why: [job?.[1], links ? `linked from ${links} of ${reads.length} pages` : ''].filter(Boolean).join(', '), title: open.find(x => x.path === r.from)?.title ?? '', now: moves.get(r.from)!.action === 'keep' ? 'Stays' : r.action === 'redirect' ? `Moves to ${r.to}` : 'Check by hand' }));
-  const how = scan.list ? ['The list you pasted'] : [scan.sitemaps ? plural(scan.sitemaps, 'sitemap') : 'Links on your pages', `${plural(reads.length, 'page')} read in full`, `${plural(tests.length, 'link')} tested`, scan.old ? `${n(scan.old.known)} old addresses in the Internet Archive, ${old.length} tested` : 'The Internet Archive gave no answer this time'];
+  const how = scan.list ? ['The list you pasted'] : [scan.sitemaps ? plural(scan.sitemaps, 'sitemap') : 'Links on your pages', `${plural(reads.length, 'page')} read in full`, `${plural(tests.length, 'link')} tested`, scan.old ? `${plural(scan.old.known, 'address', 'addresses')} from your list, ${old.length} tested` : 'no old addresses pasted'];
 
   const top = forms.length || scan.list ? 'Connect every form, and send yourself a test message from each one.' : 'Connect analytics and consent, and check that visits are counted.';
   const todo = [
@@ -274,7 +274,7 @@ const cardOf = (p: Plan): string => {
     + `<ol class="planner-first" aria-label="Fix these first">${first.map(f => `<li class="is-${f.level}"><span>${LEVEL[f.level]}</span>${esc(f.title)}</li>`).join('')}</ol>`;
 };
 /** The same card while a website is read. done: how many of the steps are finished. */
-export const STEPS = ['Opening your website', 'Reading your sitemaps', 'Reading your key pages', 'Testing links and redirects', 'Looking for old addresses'];
+export const STEPS = ['Opening your website', 'Reading your sitemaps', 'Reading your key pages', 'Testing links and redirects', 'Putting your plan together'];
 export const renderScan = (site: string, done: number, found: number): string =>
   `<div class="planner-scan"><p class="planner-site">Reading</p><p class="planner-says">${esc(site)}</p><div class="planner-bar" aria-hidden="true"><i style="inline-size:${Math.max(6, Math.round(done / STEPS.length * 100))}%"></i></div><ol>${STEPS.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-now' : ''}">${s}</li>`).join('')}</ol><p class="planner-found"><strong>${found.toLocaleString('en-US')}</strong> addresses found</p></div>`;
 

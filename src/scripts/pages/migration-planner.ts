@@ -40,11 +40,11 @@ if (form && board && card) {
     let wrong = '', next: Scan | null = null;
     try {
       if (pasted) { next = fromList(pasted); if (!next) wrong = 'list'; }
-      else {
+      if (address && !wrong) {
         const { scanSite } = await import('../lib/migration-scan'), name = address.replace(/^https?:\/\/|\/.*$/gi, '');
         result.style.minHeight = `${result.offsetHeight}px`; card.classList.add('is-yours'); tag.textContent = 'Reading'; show();
-        const answer = await scanSite(address, (done, found) => { result.innerHTML = renderScan(name, done, found); status.textContent = STEPS[done] ?? ''; });
-        if ('error' in answer) wrong = answer.error; else next = answer;
+        const answer = await scanSite(address, next?.pages.map(([p]) => p) ?? [], (done, found) => { result.innerHTML = renderScan(name, done, found); status.textContent = STEPS[done] ?? ''; });
+        if (!('error' in answer)) next = answer; else if (!next) wrong = answer.error;      // a pasted list still makes a plan
       }
     } catch { wrong = 'other'; }
     busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy');
