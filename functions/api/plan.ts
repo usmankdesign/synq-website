@@ -180,9 +180,9 @@ const pathOf = (u: URL) => u.pathname.replace(/(.)\/+$/, '$1') + u.search;
 const read = async (site: URL, paths: unknown): Promise<Read[]> => {
   const get = scanner(AbortSignal.timeout(TIME)), host = site.hostname.replace(/^www\./, '');
   const facts = await Promise.all(inside(site, paths, READS).map(async (u): Promise<Read | null> => {
-    const r = await get(u, 350_000);
+    const r = await get(u, 900_000);
     if (!r) return null;
-    const html = r.text, canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i)?.[0].match(/href=["']([^"']+)/i)?.[1] ?? '', links = new Set<string>();
+    const html = r.text, cut = html.length > 800_000 && !/<\/html>/i.test(html), canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i)?.[0].match(/href=["']([^"']+)/i)?.[1] ?? '', links = new Set<string>();
     for (const m of html.matchAll(/<a\b[^>]*\bhref=["']([^"'#]+)/gi)) {
       if (links.size >= 250 || !URL.canParse(m[1]!.replaceAll('&amp;', '&'), r.url)) continue;
       const to = new URL(m[1]!.replaceAll('&amp;', '&'), r.url);
@@ -190,7 +190,7 @@ const read = async (site: URL, paths: unknown): Promise<Read[]> => {
     }
     const own = /<form\b/i.test(html.replace(/<form[^>]*role=["']search["']/gi, '')), by = FORMS.filter(([, re]) => re.test(html)).map(([name]) => name);
     return {
-      path: pathOf(u), status: r.status, title: title(html), description: description(html), h1: /<h1\b/i.test(html), schema: /application\/ld\+json/i.test(html),
+      path: pathOf(u), status: r.status, title: title(html), description: description(html), h1: cut || /<h1\b/i.test(html), schema: cut || /application\/ld\+json/i.test(html),
       noindex: r.noindex || /<meta[^>]+name=["'](robots|googlebot)["'][^>]*noindex/i.test(html),
       canonical: URL.canParse(canonical, r.url) && new URL(canonical, r.url).hostname.replace(/^www\./, '') !== host ? new URL(canonical, r.url).hostname : '',
       forms: by.length ? by : own ? ['own code'] : [], links: [...links],

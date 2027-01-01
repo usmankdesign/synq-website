@@ -65,7 +65,7 @@
 .planner-open:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
 /* While a website is read */
 .planner-scan{display:grid;gap:var(--space-20)}
-.planner-scan .planner-site{margin-bottom:calc(-1*var(--space-20))}
+.planner-card:has(.planner-scan) .planner-open{visibility:hidden}
 .planner-bar{height:var(--size-8);border-radius:var(--radius-pill);background:var(--color-border-inverse-default)}
 .planner-bar i{display:block;height:100%;border-radius:inherit;background:var(--color-accent)}
 .planner-scan ol{display:grid;gap:var(--space-12)}
@@ -73,7 +73,7 @@
 .planner-scan li:before{content:"";flex:none;box-sizing:border-box;width:var(--size-16);height:var(--size-16);border:var(--border-width-thick) solid currentColor;border-radius:var(--radius-round)}
 .planner-scan :is(.is-now,.is-done){color:var(--color-text-inverse)}
 .planner-scan .is-now:before{border-right-color:transparent;animation:planner-turn var(--motion-spin) linear infinite}
-.planner-scan .is-done:before{border-color:var(--color-accent);background:var(--color-accent)}
+.planner-scan .is-done:before{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent)}
 .planner-found strong{color:var(--color-text-inverse)}
 @keyframes planner-turn{to{rotate:1turn}}
 /* The board */
