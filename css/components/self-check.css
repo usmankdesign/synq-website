@@ -20,7 +20,7 @@
 .self-count,.self-cause>span,.self-text .text-lead{color:var(--color-text-secondary)}
 :is(.is-black,.self-result)>.self-text :is(.self-count,.self-cause>span,.text-lead){color:var(--color-text-inverse-secondary)}
 .self-cause{display:grid;gap:var(--space-4);margin-top:auto!important;padding-top:0}
-.self-answers{display:flex;gap:var(--space-8)}
+.self-answers{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .self-answers label:has(:focus-visible){outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
 .is-black .self-answers .button:not(.button--inverse),.self-result [type=reset]{background:none;border-color:var(--color-border-inverse-default);box-shadow:none;color:var(--color-text-inverse)}
 .self-card .scene{min-height:var(--size-400)}
