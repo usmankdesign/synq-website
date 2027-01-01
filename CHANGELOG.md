@@ -17,6 +17,9 @@ All notable changes to the Synq website and design system. Versions follow `desi
 - The cards section of a service page can carry a text link (`cards.link`).
 - Whole site: a click on a tab or an option close to the header no longer moves the page (`label>.sr-only` in `utilities.css`).
 
+## 9.57.4 · 2027-01-01
+- Client logo strip (Usman): the 89transfers logo is gone, from the strip and from the files.
+
 ## 9.57.3 · 2027-01-01
 - Client logos show their own colors on hover (Usman): in the logo strip, on the result cards and on the review wall, where the hovered card is black and the letters turn white (`img/logos/<client>-color-on-dark.svg`). The Workwize icon is in its brand blue.
 - Process is gone from the main menu (Usman); it stays in the Our work menu, the services menu and the footer. On `/process`, Our work is marked as the open item.
