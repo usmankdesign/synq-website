@@ -27,7 +27,7 @@
   "title": "Your migration plan",
   "example": "Example for a made-up website",
   "search": "Find a URL",
-  "keys": "Keep the URL, title and form of each of these pages as they are. The ones with the most links from your other pages come first.",
+  "keys": "These pages win customers or hold most of your links. Give each new one the same URL, title and description.",
   "brief": {
    "title": "Get the free brief",
    "text": "One file with every fix, redirect and step of the move. Give it to your team, or to Claude or ChatGPT.",
@@ -40,8 +40,15 @@
    "button": "Write the email"
   },
   "dev": {
-   "title": "For your developer",
-   "text": "The redirect file for the new platform, every URL as a spreadsheet, and the redirects for Cloudflare."
+   "title": "The redirect file, and every URL"
+  },
+  "checks": "What we checked",
+  "types": "URLs by type of page",
+  "tools": "Every form and tool we saw on your pages, and what happens to it when you move.",
+  "us": {
+   "title": "Want us to do it?",
+   "text": "From $4,500, in three to four weeks. After a 30-minute call you get the scope, timeline and fixed price within 48 hours.",
+   "button": "Book a call"
   }
  },
  "checks": [
@@ -626,7 +633,7 @@
     "path": "/features/forecasting",
     "status": 200,
     "title": "Forecasting | Acme",
-    "description": "A short description.",
+    "description": "Forecast revenue from your own pipeline, and see what changed since last week.",
     "h1": true,
     "schema": false,
     "noindex": false,
@@ -651,7 +658,7 @@
     "path": "/features/pipeline",
     "status": 200,
     "title": "Pipeline | Acme",
-    "description": "A short description.",
+    "description": "See every deal by stage, owner and age, and which ones have gone quiet.",
     "h1": true,
     "schema": false,
     "noindex": false,
@@ -675,7 +682,7 @@
     "path": "/customers/orbit",
     "status": 200,
     "title": "Orbit closes its quarter two weeks early | Acme",
-    "description": "A short description.",
+    "description": "How Acme helps sales teams plan the quarter.",
     "h1": true,
     "schema": false,
     "noindex": false,
@@ -737,7 +744,7 @@
     "path": "/2024/03/crm-data-clean-up",
     "status": 200,
     "title": "Clean up your CRM data | Acme",
-    "description": "A short description.",
+    "description": "How Acme helps sales teams plan the quarter.",
     "h1": true,
     "schema": false,
     "noindex": false,
@@ -786,7 +793,7 @@
     "path": "/privacy-policy",
     "status": 200,
     "title": "Privacy policy | Acme",
-    "description": "A short description.",
+    "description": "How Acme helps sales teams plan the quarter.",
     "h1": true,
     "schema": false,
     "noindex": false,
@@ -810,7 +817,7 @@
     "path": "/careers",
     "status": 200,
     "title": "Careers | Acme",
-    "description": "A short description.",
+    "description": "How Acme helps sales teams plan the quarter.",
     "h1": true,
     "schema": false,
     "noindex": false,

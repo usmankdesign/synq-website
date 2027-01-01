@@ -92,9 +92,9 @@ if (form && board && card && part) {
     const { go, fix } = b.dataset, tab = byId(`tab-plan-${go}`)!;
     tab.click();
     if (!fix) { tab.focus({ preventScroll: true }); return; }
-    const d = $<HTMLDetailsElement>(`[data-nth="${fix}"]`, board)!;
-    d.open = true; $('summary', d)!.focus({ preventScroll: true });
-    d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    const d = $(`[data-nth="${fix}"]`, board)!;
+    d.focus({ preventScroll: true });
+    d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
   });
 
   // a shared link, or the address from the field of another page

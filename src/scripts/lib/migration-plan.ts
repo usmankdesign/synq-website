@@ -33,11 +33,10 @@ type Level = 'high' | 'medium' | 'low' | 'good';
 interface Finding { level: Level; title: string; text: string; fix: string; items: string[]; total: number; show?: Action }
 interface Key { path: string; job: string; links: number; of: number; read?: Read; row: Row }
 interface Tool { name: string; job: string; seen: string; now: Action | 'again'; how: string }
-interface Live { path: string; note: string }      // a redirect or an URL that needs a look today
-interface Match { path: string; to: string; why: string }
+interface Repair { path: string; now: string; to: string }      // an URL or a redirect that fails today, and the page to lead it to; to is empty when none comes close
 interface Check { name: string; saw: string; ok: boolean | null; fix?: number }      // null: a fact without a verdict
 export interface Plan {
-  site: string; from: Source | null; to: Target; rows: Row[]; groups: Group[]; redirects: Row[]; findings: Finding[]; keys: Key[]; tools: Tool[]; checks: Check[]; live: Live[]; matches: Match[]; runs: string; score: number | null; how: string[]; todo: { when: string; week: string; items: string[] }[];
+  site: string; from: Source | null; to: Target; rows: Row[]; groups: Group[]; redirects: Row[]; findings: Finding[]; keys: Key[]; tools: Tool[]; checks: Check[]; repairs: Repair[]; runs: string; score: number | null; how: string[]; todo: { when: string; week: string; items: string[] }[];
   size: 'Small' | 'Medium' | 'Large'; why: string; templates: number; time: string; price: string; count: Record<Action, number>; reads: Read[];
 }
 export const NAMES: Record<Source, string> = { wordpress: 'WordPress', webflow: 'Webflow', framer: 'Framer', wix: 'Wix', squarespace: 'Squarespace', shopify: 'Shopify', hubspot: 'HubSpot', ghost: 'Ghost', drupal: 'Drupal', astro: 'Astro', nextjs: 'Next.js' };
@@ -225,7 +224,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   if (!scan.list && !scan.sitemaps) find('high', 'No sitemap found', 'We followed the links on your pages instead, so some URLs may be missing.', 'Compare this list with the Pages report in Search Console before you start.');
   if (redirects.length > LIMITS[to]) find('high', 'Too many redirects for one file', to === 'webflow' ? 'Webflow advises up to 1,000.' : to === 'framer' ? 'Framer advises against thousands at once.' : `The limit is ${n(LIMITS[to])} on ${to === 'astro' ? 'Cloudflare Pages' : 'Vercel'}.`, 'Replace groups that move the same way with one rule.');
   const broken = tests.filter(dead);
-  if (broken.length) find('medium', `${plural(broken.length, 'link')} on your pages ${broken.length === 1 ? 'is' : 'are'} broken`, 'Visitors reach a dead end today, and a rebuild copies the links along.', 'Correct them while the content moves.', broken.map(t => t.path));
+  if (broken.length) find('medium', `${plural(broken.length, 'link')} on your pages ${broken.length === 1 ? 'is' : 'are'} broken`, 'Visitors reach a dead end today, and a rebuild copies the links along.', `Correct ${broken.length === 1 ? 'it' : 'them'} while the content moves.`, broken.map(t => t.path));
   const bots = scan.blocked.filter(b => b !== 'Googlebot');
   if (bots.length) find('medium', 'AI assistants are turned away', `Your robots.txt keeps out ${listed(bots)}. They can’t recommend what they can’t read.`, 'Decide if you want that, and write the robots.txt of the new site accordingly.');
   const bare = has(r => !r.noindex && (!r.title || !r.description));
@@ -277,7 +276,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   const todo = [
     { when: 'Prepare', week: big ? 'First' : 'Week 1', items: ['Export all pages with clicks from Search Console. They decide which URLs matter most.', EXPORT[from ?? 'other'], count.check ? `Decide on the ${plural(count.check, 'URL', 'URLs')} marked “check by hand”.` : 'Read the URL list once, and add what only you know, like campaign pages.'] },
     { when: 'Build', week: big ? 'Then' : 'Weeks 2 and 3', items: [CONTENT[to], 'Copy every page title, description and share picture, and compare them with the old page.', top] },
-    { when: 'Launch', week: big ? 'Last' : 'Week 4', items: [redirects.length ? IMPORT[to] : 'Open your ten most visited pages on the new site before you switch the domain.', 'Send Google the new sitemap, then look for missing pages every day in the first two weeks.', 'Keep the redirects for at least a year, which is Google’s advice. We would never remove them.'] },
+    { when: 'Launch', week: big ? 'Last' : 'Week 4', items: [redirects.length ? IMPORT[to] : 'Open your ten most visited pages on the new site before you switch the domain.', 'Send Google the new sitemap, then look for missing pages every day in the first two weeks.', 'Keep the old website until Search Console shows no new errors, and the redirects for at least a year, which is Google’s advice.'] },
   ];
   const at = (word: RegExp) => { const i = findings.findIndex(f => word.test(f.title)); return i < 0 ? undefined : i; };
   const see = (name: string, saw: string, word: RegExp): Check => { const fix = at(word); return { name, saw, ok: fix === undefined, fix }; }, fact = (name: string, saw: string): Check => ({ name, saw, ok: null });
@@ -295,10 +294,9 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
     fact('llms.txt', scan.llms ? 'You have one' : 'Not there. It’s optional'),
   ];
   const nowhere = [...gone, ...broken];
-  const live: Live[] = [...lost.map(h => ({ path: h.from, note: h.end ? `Ends at ${h.end}, not at your site` : 'Doesn’t open' })), ...far.map(h => ({ path: h.from, note: `${h.hops} stops before it reaches your site` })),
-    ...chains.map(t => ({ path: t.path, note: `${t.hops} stops, ends at ${t.end}` })), ...nowhere.map(t => ({ path: t.path, note: dead(t) ? `Answers with an error (${t.status})` : 'Ends on the homepage' }))].slice(0, 12);
-  const matches: Match[] = nowhere.slice(0, 8).map(t => { const m = closest(t.path, rows); return { path: t.path, to: m?.to ?? '', why: m ? 'The words in both URLs agree' : 'Nothing comes close enough. Choose the page yourself.' }; });
-  return { live, matches, runs: scan.list ? 'From the list you pasted' : `${from ? `Runs on ${NAMES[from]}, read` : 'Read'} from ${scan.sitemaps ? plural(scan.sitemaps, 'sitemap') : 'the links on your pages'}`, site: scan.site, from, to, rows, groups: sorted, redirects, findings, keys, tools: kit, checks, score, how, reads, todo, size, templates: single + sets * 2, count,
+  const repairs: Repair[] = [...nowhere.map(t => ({ path: t.path, now: dead(t) ? `Error ${t.status}` : 'Ends on the homepage', to: closest(t.path, rows)?.to ?? '' })),
+    ...chains.map(t => ({ path: t.path, now: `${t.hops} stops`, to: t.end })), ...lost.map(h => ({ path: h.from, now: h.end ? `Ends at ${h.end}` : 'Doesn’t open', to: scan.origin })), ...far.map(h => ({ path: h.from, now: `${h.hops} stops`, to: scan.origin }))].slice(0, 12);
+  return { repairs, runs: scan.list ? 'From the list you pasted' : `${from ? `Runs on ${NAMES[from]}, read` : 'Read'} from ${scan.sitemaps ? plural(scan.sitemaps, 'sitemap') : 'the links on your pages'}`, site: scan.site, from, to, rows, groups: sorted, redirects, findings, keys, tools: kit, checks, score, how, reads, todo, size, templates: single + sets * 2, count,
     why: `${plural(single, 'single page')}${sets ? ` and ${plural(sets, 'set')} of CMS content` : ''}`,
     time: size === 'Large' ? 'Agreed on a call' : 'Three to four weeks', price: 'From $4,500' };
 };
@@ -391,45 +389,40 @@ const summary = (p: Plan): string => {
 /** The URLs by type and pattern, with what happens to each group. */
 const ACTIONS: Action[] = ['keep', 'redirect', 'check'];
 const inventory = (p: Plan): string => table(['Group', 'URLs', 'Keep', '301', 'By hand'], p.groups.map(g => [`${esc(g.name)}<small>${esc(g.pattern)}</small>`, num(g.rows.length), ...ACTIONS.map(a => num(g.rows.filter(r => r.action === a).length))]), 'URLs by type');
-/** The page of a plan that says it all in short: the route, one sentence and four numbers. */
+/** What happens to the URLs: one sentence, one bar and a number for each decision. */
+const DECIDES: Record<Action, string> = { keep: 'Keep their URL', redirect: 'Get a 301 redirect', check: 'Need your decision' };
 const brief = (p: Plan): string => {
-  const { keep, redirect, check } = p.count, all = p.rows.length, safe = p.keys.filter(k => k.row.action === 'keep').length;
-  const parts = [keep && `${num(keep)} ${keep === 1 ? 'keeps its' : 'keep their'} URL`, redirect && `${num(redirect)} ${redirect === 1 ? 'gets' : 'get'} a redirect`, check && `${num(check)} ${check === 1 ? 'needs' : 'need'} your decision`].filter(Boolean) as string[];
-  const fact = (n: string, label: string) => `<div><dd>${n}</dd><dt>${label}</dt></div>`;
-  return `<h3>${esc(p.site)}</h3><p class="planner-way">${p.from ? `<span>${withLogos(NAMES[p.from])}</span><i aria-hidden="true"></i><span class="sr-only">to</span>` : ''}<span>${withLogos(NAMES[p.to])}</span></p>`
-    + `<p class="planner-says">Your site has ${plural(all, 'URL', 'URLs')}. ${listed(parts)}.${p.keys.length && safe === p.keys.length ? ' Every key page stays where it is.' : ''}</p>`
-    + `<dl class="planner-facts">${fact(num(all), 'URLs in the plan')}${fact(`${Math.round(keep / all * 100)}%`, 'Keep their URL')}${p.keys.length ? fact(`${safe} of ${p.keys.length}`, 'Key pages stay') : fact(num(redirect), 'Redirects')}${fact(p.size === 'Large' ? 'On a call' : '3 to 4 weeks', 'Timeline')}</dl>`
-    + '<p class="planner-warn">Keep the old website running until every redirect works and Search Console shows no new errors.</p>';
+  const safe = p.keys.filter(k => k.row.action === 'keep').length, there = ACTIONS.filter(a => p.count[a]);
+  return `<h3>${withLogos(summary(p))}</h3>${p.keys.length ? `<p class="planner-lede">${safe === p.keys.length ? 'Every key page stays where it is.' : `${safe} of ${p.keys.length} key pages stay where they are.`}</p>` : ''}`
+    + `<div class="planner-bars" aria-hidden="true">${there.map(a => `<i class="is-${a}" style="flex-grow:${p.count[a]}"></i>`).join('')}</div><dl class="planner-split">${ACTIONS.map(a => `<div class="is-${a}"><dd>${num(p.count[a])}</dd><dt>${DECIDES[a]}</dt></div>`).join('')}</dl>`;
 };
-const box = (title: string, text: string, body: string) => `<section class="planner-box"><h3>${title}</h3>${text && `<p class="planner-lede">${text}</p>`}${body}</section>`;
+const box = (title: string, text: string, body: string) => `<div class="planner-box"><h3>${title}</h3>${text && `<p class="planner-lede">${text}</p>`}${body}</div>`;
 const ticks = (items: string[]) => `<ul class="planner-ticks">${items.map(t => `<li>${withLogos(t)}</li>`).join('')}</ul>`;
-/** The cards of the redirect plan between the brief and the files for the developer. */
-const story = (p: Plan): string => {
-  const keys = p.keys.filter(k => k.job).slice(0, 6), carry = p.keys.filter(k => k.read).slice(0, 4), team = TEAM[p.to], care = p.tools.filter(t => t.now !== 'keep').length;
-  const line = (label: string, t: string) => `<div><dt>${label}</dt><dd>${t ? esc(t) : 'None yet. Write one while you move the page.'}</dd></div>`;
-  const weeks: [string, string, number, string][] = [['Prepare', '1 week', 1, 'Every page, form and tool is on the list, and you approve the redirect map.'], ['Design and build', '2 weeks', 2, 'Your pages become reusable sections. Content, forms and tools move across.'], ['Redirects and launch', '1 week', 1, 'Redirects, titles and descriptions are checked on every page type, then the domain switches over.']];
-  return (p.score === null ? '' : box('Redirects you have today', 'We followed the links and versions of your domain we could reach. These need a look before the move.', p.live.length ? `<ul class="planner-live">${p.live.map(l => `<li>${pill('high', 'Check')}<div><strong class="planner-url">${esc(decode(l.path))}</strong><span>${esc(l.note)}</span></div></li>`).join('')}</ul>` : '<p class="planner-more">All of them go straight to a page.</p>'))
-    + (p.matches.length ? box('Where old URLs could lead', 'We only suggest a page when the words in both URLs agree.', `<div class="planner-table">${table(['Old URL', 'Closest page', 'Why'], p.matches.map(m => [`<span class="planner-url">${esc(decode(m.path))}</span>`, m.to ? `<span class="planner-url">${esc(decode(m.to))}</span>` : '<span class="planner-same">No safe match</span>', `<span class="planner-same">${m.why}</span>`]), 'Suggested pages')}</div>`) : '')
-    + (keys.length ? box('Your key pages', 'The pages that win customers, and what happens to each.', `<ul class="planner-rows">${keys.map(k => `<li><span>${k.job}</span><strong class="planner-url">${esc(decode(k.path))}</strong>${what(k.row.action)}</li>`).join('')}</ul>`) : '')
-    + (carry.length ? box('Take these with you', 'What Google shows and reads on your most important pages. Give the new ones the same.', `<ul class="planner-carry">${carry.map(k => `<li><strong class="planner-url">${esc(decode(k.path))}</strong><dl>${line('Title', k.read!.title)}${line('Description', k.read!.description)}${k.read!.types?.length ? line('Structured data', k.read!.types.slice(0, 8).join(', ')) : ''}</dl></li>`).join('')}</ul>`) : '')
-    + (p.score === null ? '' : box('Your tools move with you', p.tools.length ? `${plural(p.tools.length, 'form or tool', 'forms and tools')} on the pages we read${care ? `, and ${num(care)} ${care === 1 ? 'needs' : 'need'} care` : ''}. Tools that only some pages load may be missing here.` : 'We saw no forms or tools on the pages we read.', p.tools.length ? `<ul class="planner-tools">${p.tools.map(t => `<li><span class="planner-tile" aria-hidden="true">${logoIn(t.name) || iPlug}</span><div><p><strong>${esc(t.name)}</strong>${pill(t.now === 'again' ? 'high' : t.now === 'check' ? 'medium' : 'keep', DOES[t.now])}</p><p>${named(t.how)} <span>Seen: ${esc(t.seen.charAt(0).toLowerCase() + t.seen.slice(1))}.</span></p></div></li>`).join('')}</ul>` : ''))
-    + `<div class="planner-pair">${box('What changes for your team', '', `${ticks(team.items)}<h4>For your security team: ${withLogos(team.who)}</h4>${ticks(team.large)}<p class="planner-how">Stated by <a class="link" href="${team.href}" target="_blank" rel="noopener">${team.who}</a>, read in January 2027.</p>`)}`
-    + box(p.size === 'Large' ? 'A large move: the time is agreed on a call' : 'A realistic timeline: three to four weeks', `Based on ${plural(p.rows.length, 'URL', 'URLs')}${p.tools.length ? ` and ${plural(p.tools.length, 'tool')}` : ''}. We fix the dates on a call.`, `<div class="planner-weeks" aria-hidden="true">${weeks.map(w => `<i style="flex-grow:${w[2]}"></i>`).join('')}</div><ol class="planner-time">${weeks.map(w => `<li><strong>${w[0]}</strong><span>${p.size === 'Large' ? '' : w[1]}</span><p>${w[3]}</p></li>`).join('')}</ol><p class="planner-how">Google advises to keep the redirects for at least a year.</p>`) + '</div>';
+const url = (s: string) => `<span class="planner-url">${esc(decode(s))}</span>`;
+/** Old URLs and redirects that fail today. Left out when there are none. */
+const repair = (p: Plan): string => p.repairs.length ? box('Repair these on the way', 'They fail today. We suggest a page only if the words in both URLs agree.', `<div class="planner-table">${table(['Old URL', 'Today', 'Lead it to'], p.repairs.map(l => [url(l.path), esc(l.now), l.to ? url(l.to) : '<span class="planner-same">Nothing comes close, choose a page</span>']), 'URLs to repair')}</div>`) : '';
+const toolCards = (p: Plan): string => p.tools.length ? `<ul class="planner-tools">${p.tools.map(t => `<li><span class="planner-tile" aria-hidden="true">${logoIn(t.name) || iPlug}</span><div><p><strong>${esc(t.name)}</strong>${pill(t.now === 'again' ? 'high' : t.now === 'check' ? 'medium' : 'keep', DOES[t.now])}</p><p>${named(t.how)}</p><p class="planner-sub">${esc(t.job)}, seen ${t.seen === 'Homepage' ? 'on the homepage' : t.seen === 'Inside Tag Manager' ? 'inside Tag Manager' : `on ${esc(t.seen)}`}</p></div></li>`).join('')}</ul>` : `<div class="planner-box"><p class="planner-more">${p.score === null ? 'Enter your website instead of a list to see its forms and tools.' : 'We saw no forms or tools on the pages we read.'}</p></div>`;
+/** The move in three steps, and what the team gets. */
+const move = (p: Plan): string => {
+  const team = TEAM[p.to], large = p.size === 'Large';
+  return box(large ? 'A large move: the time is agreed on a call' : 'Three to four weeks, in three steps', `Based on ${plural(p.rows.length, 'URL', 'URLs')}${p.tools.length ? ` and ${plural(p.tools.length, 'tool')}` : ''}${p.from ? `, and written for a move from ${withLogos(NAMES[p.from])} to ${withLogos(NAMES[p.to])}` : ''}.`, `<ol class="planner-steps">${p.todo.map(t => `<li><h4>${t.when}<span>${t.week}</span></h4>${ticks(t.items)}</li>`).join('')}</ol>`)
+    + box('What changes for your team', '', `<div class="planner-team">${ticks(team.items)}<div><h4>If your security team asks</h4>${ticks(team.large)}<p class="planner-how">Stated by <a class="link" href="${team.href}" target="_blank" rel="noopener">${team.who}</a>, read in January 2027.</p></div></div>`);
 };
 
-type Part = 'card' | 'route' | 'sum' | 'size' | 'count' | 'moves' | 'fixes' | 'brief' | 'story' | 'types' | 'rows' | 'keys' | 'checks' | 'how' | 'nfixes' | 'rule';
+type Part = 'card' | 'route' | 'sum' | 'size' | 'count' | 'fixes' | 'brief' | 'repair' | 'types' | 'rows' | 'keys' | 'tools' | 'move' | 'checks' | 'how' | 'nfixes' | 'nrows' | 'nkeys' | 'ntools' | 'rule';
 export const renderPlan = (p: Plan): Record<Part, string> => {
   const filters: [string, string, number][] = [['all', 'All', p.rows.length], ['keep', 'Keep', p.count.keep], ['redirect', 'Redirect', p.count.redirect], ['check', 'By hand', p.count.check]];
   const fixes = issuesOf(p), top = fixes.slice(0, 3);
-  const note = (f: Finding, i: number) => `<li>${pill(f.level, LEVEL[f.level])}<h4>${named(f.title)}</h4><p>${named(f.text)}</p><details name="fix" data-nth="${i}"><summary><span class="link">How to fix it</span></summary><div><p>${named(f.fix)}</p>${f.items.length ? `<ul>${f.items.slice(0, 6).map(x => `<li class="planner-path">${esc(decode(x))}</li>`).join('')}${f.total > 6 ? `<li>and ${num(f.total - Math.min(6, f.items.length))} more</li>` : ''}</ul>` : ''}</div></details></li>`;
-  const page = (k: Key, i: number) => `<li class="is-${k.row.action}"><b>${i + 1}</b><div><p><strong class="planner-path">${esc(decode(k.path))}</strong>${k.job ? pill('', k.job) : ''}</p><i style="--share:${k.of ? Math.round(k.links / k.of * 100) : 0}%" aria-hidden="true"></i><p>${k.links ? `Linked from ${k.links} of ${k.of} pages` : 'Worth protecting for what it does'}${nowOf(k) === 'Stays' ? '' : `. ${esc(nowOf(k))}`}</p></div></li>`;
+  const note = (f: Finding, i: number) => `<li data-nth="${i}" tabindex="-1">${pill(f.level, LEVEL[f.level])}<h3>${named(f.title)}</h3><p>${named(f.text)}</p>${f.fix ? `<p class="planner-do"><strong>Do this</strong>${named(f.fix)}</p>` : ''}${f.items.length ? `<details><summary><span class="link">${f.total === 1 ? 'Show where' : f.total > f.items.length ? `Show the first ${f.items.length} of ${num(f.total)}` : `Show all ${num(f.total)}`}</span></summary><ul>${f.items.map(x => `<li class="planner-url">${esc(decode(x))}</li>`).join('')}${f.total > f.items.length ? `<li>and ${num(f.total - f.items.length)} more in the brief and the URL list</li>` : ''}</ul></details>` : ''}</li>`;
+  const line = (label: string, t: string) => `<div><dt>${label}</dt><dd>${t ? esc(t) : 'None yet. Write one while you move the page.'}</dd></div>`;
+  const page = (k: Key, i: number) => `<li class="is-${k.row.action}"><b>${i + 1}</b><div><p><strong class="planner-path">${esc(decode(k.path))}</strong>${what(k.row.action)}</p><p class="planner-sub">${[k.job, k.links ? `linked from ${k.links} of ${k.of} pages` : '', k.row.action === 'keep' ? '' : esc(nowOf(k).replace('Moves', 'moves').replace('Check', 'check'))].filter(Boolean).join(', ')}</p><i style="--share:${k.of ? Math.round(k.links / k.of * 100) : 0}%" aria-hidden="true"></i>${k.read ? `<dl>${line('Title', k.read.title)}${line('Description', k.read.description)}</dl>` : '<p class="planner-sub">We didn’t read this page in full. Copy its title and description by hand.</p>'}</div></li>`;
   return {
     card: cardOf(p),
     route: `<strong>${esc(p.site)}</strong><span>${withLogos(p.runs)}</span>`,
     sum: `<div class="planner-verdict">${score(p)}<div><p class="planner-says">${verdict(p)}</p><p class="planner-sub">${first(p)}</p>${levels(p)}</div></div>${chips(numbers(p))}`
       + (top.length ? `<div class="planner-first"><h4>Fix these first</h4><ul>${top.map((f, i) => `<li><button type="button" data-go="fixes" data-fix="${i}">${pill(f.level, LEVEL[f.level])}<strong>${named(f.title)}</strong><span>${named(f.text)}</span></button></li>`).join('')}</ul></div>` : ''),
     size: `Rather have us do it? ${p.price}`,
-    moves: withLogos(summary(p)), types: inventory(p), brief: brief(p), story: story(p),
+    types: inventory(p), brief: brief(p), repair: repair(p), tools: toolCards(p), move: move(p),
     rule: p.redirects.length ? `${plural(p.redirects.length, 'redirect')} in the file. ${p.to === 'framer' ? 'Framer advises against thousands at once.' : `${p.to === 'webflow' ? 'Webflow advises' : p.to === 'astro' ? 'Cloudflare Pages takes' : 'Vercel takes'} up to ${num(LIMITS[p.to])}.`}` : 'No URL has to change, so you need no redirect file.',
     count: filters.map(([id, label, n], i) => `<button type="button" data-show="${id}" aria-pressed="${!i}">${label} <strong>${num(n)}</strong></button>`).join(''),
     fixes: fixes.length ? `<ul class="planner-issues">${fixes.map(note).join('')}</ul>` : '<p class="planner-more">Nothing stands in the way.</p>',
@@ -437,7 +430,7 @@ export const renderPlan = (p: Plan): Record<Part, string> => {
     keys: p.keys.length ? `<ol class="planner-keys">${p.keys.map(page).join('')}</ol>` : '<p class="planner-more">Enter your website instead of a list, and we read your key pages.</p>',
     checks: `<ul class="planner-checks">${p.checks.map(c => `<li class="${c.ok === false ? 'is-wrong' : c.ok ? 'is-right' : ''}"><strong>${esc(c.name)}:</strong> ${esc(c.saw)}${c.ok === false ? ` <button type="button" class="link" data-go="fixes" data-fix="${c.fix}">See the fix</button>` : ''}</li>`).join('')}</ul>`,
     how: `We read public pages only and store nothing. Based on ${esc(p.how.join(', '))}.${p.score === null ? '' : ' <a class="link" href="#score">How the score works</a>'}`,
-    nfixes: num(fixes.length),
+    nfixes: num(fixes.length), nrows: num(p.count.redirect + p.count.check), nkeys: num(p.keys.length), ntools: num(p.tools.length),
   };
 };
 
