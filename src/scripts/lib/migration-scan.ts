@@ -1,6 +1,6 @@
 /* Migration scan: the calls to functions/api/plan.ts, one after another, so the page can show each step. Only the first has to succeed: a later
  * step without an answer leaves its facts out, and the plan says so. Loaded with lib/migration-plan.ts when the form is used. */
-import { keyPaths, strayLinks, type Read, type Scan, type Test } from './migration-plan';
+import { keyPaths, strayLinks, type Host, type Read, type Scan, type Test } from './migration-plan';
 
 const ask = async <T>(body: object): Promise<T | null> => {
   try {
@@ -25,6 +25,7 @@ export const scanSite = async (address: string, pasted: string[], step: (done: n
   const site = scan.origin, found = scan.pages.length;
   step(2, found);
   const container = scan.gtm ? ask<string[]>({ tags: scan.gtm }) : null;      // starts early, it can be slow
+  const ways = ask<Host[]>({ site, hosts: true });
   scan.reads = (await Promise.all(inGroups(keyPaths(scan), 8).map(read => ask<Read[]>({ site, read })))).flatMap(x => x ?? []);
   step(3, found);
   const test = async (paths: string[]) => (await Promise.all(inGroups(paths, 20).map(group => ask<Test[]>({ site, test: group })))).flatMap(x => x ?? []);
@@ -34,6 +35,7 @@ export const scanSite = async (address: string, pasted: string[], step: (done: n
   if (pasted.length) scan.old = { known: gone.length, tests: old };
   step(4, found);
   scan.tags = await container ?? [];
+  scan.hosts = await ways ?? [];
   step(5, found);
   return scan;
 };

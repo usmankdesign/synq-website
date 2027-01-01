@@ -23,7 +23,7 @@ if (form && board && card) {
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
     mine.textContent = scan ? 'Your plan' : 'Example'; find.value = '';
     $$('[data-to]', board).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === target())));
-    $('[data-do="link"]', board)!.hidden = !scan || !!scan.list;
+    $$('[data-do="link"],[data-do="mail"]', board).forEach(b => { b.hidden = !scan || !!scan.list; });
     if (scan && !scan.list) history.replaceState(null, '', `?site=${encodeURIComponent(scan.site)}&to=${target()}`);
   };
   /* the address list: one decision, and some text */
@@ -86,7 +86,7 @@ if (form && board && card) {
     if (!b) return;
     const { go, fix, with: only } = b.dataset;
     byId(`tab-plan-${go}`)!.click();
-    if (fix) $$<HTMLDetailsElement>('.planner-fixes details', board).forEach((d, i) => { d.open = i === +fix; });
+    if (fix) $$<HTMLDetailsElement>('#plan-fixes details', board).forEach((d, i) => { d.open = i === +fix; });
     if (only) $(`[data-show="${only}"]`, board)?.click();
     byId(`tab-plan-${go}`)!.focus({ preventScroll: true });
     if (!board.contains(b)) board.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });

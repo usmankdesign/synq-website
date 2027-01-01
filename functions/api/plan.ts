@@ -5,6 +5,7 @@
  *   { site }                 robots.txt, the homepage, llms.txt and up to MAX_SITEMAPS sitemap files -> Scan
  *   { site, read: paths }    up to READS pages in full: title, description, indexing, headings, forms, links -> Read[]
  *   { site, test: paths }    up to TESTS addresses: does it open, how many redirects, where does it end -> Test[]
+ *   { site, hosts: true }    the four ways to write the address (http, https, with and without www): where does each end -> Host[]
  *   { tags: 'GTM-…' }        the tools inside a public Google Tag Manager container -> string[]
  * src/scripts/lib/migration-scan.ts makes the calls, src/scripts/lib/migration-plan.ts turns the answers into a plan. Nothing is stored or logged.
  *
@@ -12,11 +13,11 @@
  * website. Every redirect is checked again before it is followed. Every answer is cut at a size and a time limit, and one visitor can make
  * each call only so often a minute (LIMITS). The answers hold facts about the pages, never the pages themselves.
  */
-import type { Read, Scan, Test } from '../../src/scripts/lib/migration-plan';
+import type { Host, Read, Scan, Test } from '../../src/scripts/lib/migration-plan';
 
 const UA = 'Mozilla/5.0 (compatible; MigrationPlanner/1.0; +https://synq.design/tools/migration-planner)';
 const MAX_PAGES = 10_000, MAX_SITEMAPS = 36, READS = 8, TESTS = 20, REQUESTS = 44, TIME = 20_000;
-const LIMITS = { scan: 6, read: 24, test: 24, tags: 6 };      // calls of one visitor in one minute
+const LIMITS = { scan: 6, read: 24, test: 24, hosts: 6, tags: 6 };      // calls of one visitor in one minute
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -50,8 +51,19 @@ const TOOLS: [string, RegExp][] = [
   ['Google Tag Manager', /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{5,}/], ['Google Analytics', /gtag\/js\?id=G-|google-analytics\.com|["']G-[A-Z0-9]{8,12}["']/], ['Google Ads', /["']AW-\d{8,}/], ['TikTok Pixel', /analytics\.tiktok\.com/],
   ['HubSpot', /js\.hs-scripts\.com|hsforms\.net/], ['Segment', /cdn\.segment\.com/], ['PostHog', /posthog/i], ['Hotjar', /hotjar\.com/], ['Microsoft Clarity', /clarity\.ms/],
   ['Plausible', /plausible\.io/], ['LinkedIn Insight', /snap\.licdn\.com/], ['Meta Pixel', /connect\.facebook\.net/], ['Intercom', /intercom/i], ['Crisp', /client\.crisp\.chat/],
-  ['Calendly', /calendly\.com/], ['Cal.com', /app\.cal\.com/], ['Cookiebot', /cookiebot\.com/], ['OneTrust', /onetrust|cookielaw\.org/i], ['CookieYes', /cookieyes\.com/], ['Marketo', /marketo\.(net|com)/], ['Typeform', /typeform\.com/],
+  ['Calendly', /calendly\.com/], ['Cal.com', /app\.cal\.com/], ['Marketo', /marketo\.(net|com)/], ['Typeform', /typeform\.com/],
 ];
+/** Cookie banners, and the trackers that should wait for one. */
+const CONSENT: [string, RegExp][] = [
+  ['Cookiebot', /cookiebot\.com/], ['OneTrust', /onetrust|cookielaw\.org/i], ['CookieYes', /cookieyes\.com|cky-consent/], ['Complianz', /complianz|cmplz/], ['Usercentrics', /usercentrics/i], ['iubenda', /iubenda\.com/],
+  ['Termly', /termly\.io/], ['Osano', /osano\.com/], ['Borlabs Cookie', /borlabs-cookie/i], ['Cookie Notice', /cookie-notice/], ['Finsweet Cookie Consent', /fs-cc-|finsweet.*cookie/i],
+];
+const TRACKERS = ['Google Analytics', 'Google Ads', 'TikTok Pixel', 'Hotjar', 'Microsoft Clarity', 'LinkedIn Insight', 'Meta Pixel'];
+/** Trackers in scripts that run at once. A script held back until visitors agree has another type, such as text/plain. */
+const early = (html: string): string[] => {
+  const live = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/type=["']?(?!text\/javascript|module|application\/javascript)[\w/+-]+/i.test(m[1]!)).map(m => m[1]! + m[2]!).join('\n');
+  return TOOLS.filter(([name, re]) => TRACKERS.includes(name) && re.test(live)).map(([name]) => name);
+};
 const FORMS: [string, RegExp][] = [
   ['Webflow', /class="[^"]*\bw-form\b/], ['Contact Form 7', /wpcf7/], ['Gravity Forms', /gform_wrapper/], ['WPForms', /wpforms-form/], ['Elementor', /elementor-form/], ['Ninja Forms', /nf-form-cont/],
   ['HubSpot', /hsforms\.(net|com)|hbspt\.forms/], ['Typeform', /typeform\.com/], ['Marketo', /mktoForm/], ['Calendly', /calendly\.com/], ['Squarespace', /sqs-block-form/], ['Framer', /framer[^>]*<form/],
@@ -77,9 +89,13 @@ export const blockedBots = (robots: string): string[] => {
     return rules.some(([k, v]) => k === 'disallow' && (v === '/' || v === '/*')) && !rules.some(([k, v]) => k === 'allow' && (v === '/' || v === '/*'));
   });
 };
-const first = (html: string, re: RegExp) => (html.match(re)?.[1] ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
-const title = (html: string) => first(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
-const description = (html: string) => first(html, /<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)/i) || first(html, /<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["']/i);
+const SIGNS: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', middot: '·', bull: '•', reg: '®', trade: '™', copy: '©' };
+const plain = (text: string) => text.replace(/&(#x?[\da-f]{1,6}|[a-z]{2,6});/gi, (all, s: string) => {
+  const n = s[0] === '#' ? parseInt(s.slice(/x/i.test(s) ? 2 : 1), /x/i.test(s) ? 16 : 10) : 0;
+  return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : SIGNS[s.toLowerCase()] ?? all;
+}).replace(/\s+/g, ' ').trim().slice(0, 300);
+const title = (html: string) => plain(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+const description = (html: string) => plain(html.match(/<meta\b(?=[^>]*\bname=["']?description["'\s])[^>]*?\bcontent=(["'])([\s\S]*?)\1/i)?.[2] ?? '');
 
 /** One scan: a small browser with a budget. */
 const scanner = (signal: AbortSignal) => {
@@ -168,6 +184,7 @@ export const scan = async (start: URL): Promise<Scan | { error: string }> => {
     site: origin.hostname.replace(/^www\./, ''), origin: origin.origin, slashes, platform: PLATFORMS.find(([, re]) => re.test(html))?.[0] ?? null,
     pages: [...pages], capped: total >= MAX_PAGES || unread, sitemaps, robots: !!robots, llms: !!llms?.text && !/html/i.test(llms.type), blocked: blockedBots(robots),
     gtm: html.match(/\bGTM-[A-Z0-9]{5,9}\b/)?.[0] ?? '', tools: TOOLS.filter(([, re]) => re.test(html)).map(([name]) => name),
+    consent: CONSENT.find(([, re]) => re.test(html))?.[0] ?? '', early: /consent['"]\s*,\s*['"]default/.test(html) ? [] : early(html),
     languages: new Set([...html.matchAll(/hreflang=["']([a-z]{2})/gi)].map(m => m[1]!.toLowerCase())).size,
   };
 };
@@ -193,7 +210,8 @@ const read = async (site: URL, paths: unknown): Promise<Read[]> => {
       path: pathOf(u), status: r.status, title: title(html), description: description(html), h1: cut || /<h1\b/i.test(html), schema: cut || /application\/ld\+json/i.test(html),
       noindex: r.noindex || /<meta[^>]+name=["'](robots|googlebot)["'][^>]*noindex/i.test(html),
       canonical: URL.canParse(canonical, r.url) && new URL(canonical, r.url).hostname.replace(/^www\./, '') !== host ? new URL(canonical, r.url).hostname : '',
-      forms: by.length ? by : own ? ['own code'] : [], links: [...links],
+      forms: by.length ? by : own ? ['own code'] : [], links: [...links], tools: TOOLS.filter(([, re]) => re.test(html)).map(([name]) => name),
+      types: [...new Set([...html.matchAll(/"@type"\s*:\s*"(\w{2,40})"/g)].map(m => m[1]!))].slice(0, 8),
     };
   }));
   return facts.filter(f => !!f);
@@ -206,12 +224,21 @@ const test = async (site: URL, paths: unknown): Promise<Test[]> => {
   }));
   return found.filter(f => !!f);
 };
+/** Where the four ways to write an address end: http and https, with and without www. */
+const hosts = async (site: URL): Promise<Host[]> => {
+  const get = scanner(AbortSignal.timeout(TIME)), base = site.hostname.replace(/^www\./, '');
+  const found = await Promise.all(['http://', 'http://www.', 'https://', 'https://www.'].map(async (start): Promise<Host> => {
+    const r = await get(new URL(start + base + '/'), 0);
+    return { from: start + base, hops: r ? 4 - r.hops : 0, end: r && r.status < 400 ? r.url.origin : '' };
+  }));
+  return found;
+};
 /** What a public Tag Manager container loads. */
 const tags = async (id: string): Promise<string[]> => {
   try {
     const r = await fetch('https://www.googletagmanager.com/gtm.js?id=' + id, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(8000) });
     const code = r.ok ? (await r.text()).slice(0, 1_500_000) : '';
-    return TOOLS.slice(1).filter(([, re]) => re.test(code)).map(([name]) => name);
+    return [...TOOLS.slice(1), ...CONSENT].filter(([, re]) => re.test(code)).map(([name]) => name);
   } catch { return []; }
 };
 
@@ -228,8 +255,8 @@ const tooMany = async (request: Request, step: keyof typeof LIMITS): Promise<boo
 export const onRequestPost = async ({ request }: { request: Request }): Promise<Response> => {
   const origin = request.headers.get('Origin');
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host) return json(403, { error: 'origin' });
-  const body = (await request.json().catch(() => null) ?? {}) as { site?: unknown; read?: unknown; test?: unknown; tags?: unknown };
-  const step = body.read ? 'read' : body.test ? 'test' : body.tags ? 'tags' : 'scan';
+  const body = (await request.json().catch(() => null) ?? {}) as { site?: unknown; read?: unknown; test?: unknown; hosts?: unknown; tags?: unknown };
+  const step = body.read ? 'read' : body.test ? 'test' : body.hosts ? 'hosts' : body.tags ? 'tags' : 'scan';
   const site = typeof body.site === 'string' ? publicUrl(body.site) : null;
   const id = typeof body.tags === 'string' && /^GTM-[A-Z0-9]{5,9}$/.test(body.tags) ? body.tags : '';
   if (step === 'tags' ? !id : !site) return json(422, { error: 'address' });
@@ -237,6 +264,7 @@ export const onRequestPost = async ({ request }: { request: Request }): Promise<
   if (step === 'tags') return json(200, await tags(id));
   if (step === 'read') return json(200, await read(site!, body.read));
   if (step === 'test') return json(200, await test(site!, body.test));
+  if (step === 'hosts') return json(200, await hosts(site!));
   const result = await scan(site!);
   return json('error' in result ? 502 : 200, result);
 };

@@ -1,10 +1,10 @@
 /* Migration planner: the form with the result card beside it (.planner-hero, on the black page header), the workspace with the plan (.planner, white on a light gray section) and the address check (.planner--check).
    The card is one report with two states, reading and read: the name, one large number with a sentence, a gauge of thin lines filled in yellow, three numbers, a list of three (or the five steps), a white button to the workspace.
    The workspace is one window: a bar with the name, the platforms and the files, the parts of the plan on the left with their numbers, the open part on the right. Yellow stays, black is a redirect, a ring is checked by hand; the word stands beside each.
-   "Fix first" is a list with the chosen finding beside it. A short bar before a title carries the weight: rose for high, butter for medium, gray for low.
+   "Fix first" and "Key pages" are lists with the chosen one beside them. A short bar before a title carries the weight: rose for high, butter for medium, gray for low.
    The window keeps its height, a long part scrolls inside it; up to 760px the parts stand below each other, each with its own height, and table rows become blocks. */
 @layer components {
-.planner-hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--space-40-64)}
+.planner-hero{display:grid;grid-template-columns:auto minmax(0,var(--size-560));justify-content:space-between;align-items:start;gap:var(--space-40-64)}
 .planner-hero>*{min-width:0}
 /* the title sets the width of the first column, everything below it takes the same */
 @media (min-width:1001px){.planner-intro .page-header-title{white-space:nowrap}.planner-intro>:is(p:not(.eyebrow),form){width:0;min-width:100%}}
@@ -86,7 +86,7 @@
 .planner{display:grid;grid-template-columns:var(--size-240) minmax(0,1fr);border-radius:var(--radius-surface);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset);scroll-margin-top:var(--space-96);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);overflow:hidden}
 .planner :is(p,ul,ol,dl,dd,h3,h4){margin:0;padding:0;list-style:none}
 .planner strong{font-weight:var(--font-weight-semibold)}
-.planner-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-card)}
+.planner-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-card)}
 .planner-whose{display:flex;align-items:center;gap:var(--space-16);min-width:0}
 .planner-route{min-width:0;font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
 .planner-route :is(strong,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -97,6 +97,7 @@
 .planner :is(.planner-to,.planner-show) button{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-32);padding:0 var(--space-12);border:0;border-radius:var(--radius-chip);background:none;font-family:inherit;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary);cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast)}
 .planner :is(.planner-to,.planner-show) button:hover{color:var(--color-text-primary)}
 .planner :is(.planner-to,.planner-show) button[aria-pressed="true"]{background:var(--color-surface-raised);box-shadow:var(--ring-control);color:var(--color-text-primary)}
+.planner td button{padding:0;border:0;background-color:transparent;font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer}
 .planner .planner-show button[aria-pressed="true"]{background:var(--color-surface-muted)}
 .planner button:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:var(--focus-ring-offset-2)}
 .planner-to svg{flex:none;width:var(--size-16);height:var(--size-16)}
@@ -117,7 +118,7 @@
 .planner-panel{grid-area:1/1;box-sizing:border-box;min-width:0;height:var(--size-640);padding:var(--space-16) var(--space-24);overflow:auto;overscroll-behavior:auto}
 .planner-panel:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:calc(-1*var(--focus-ring-width))}
 .planner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12) var(--space-16);padding-bottom:var(--space-16)}
-.planner-bar>:last-child:not(:first-child){margin-left:auto}
+.planner-bar>:is(.planner-show,p)+.button{margin-left:auto}
 .planner-bar p{color:var(--color-text-secondary)}
 .planner-find{position:relative;flex:0 1 var(--size-240)}
 .planner-find svg{position:absolute;top:var(--space-12);left:var(--space-12);width:var(--size-16);height:var(--size-16);color:var(--color-text-tertiary);pointer-events:none}
@@ -126,6 +127,7 @@
 .planner-find input:focus{outline:var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:0}
 .planner i{display:block;flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-pill);background:var(--color-accent)}
 .planner i.is-redirect{background:var(--color-surface-inverse)}
+.planner i.is-again{background:var(--color-accent-rose)}
 .planner i.is-check{box-sizing:border-box;border:var(--border-width-thick) solid var(--color-border-strong);background:none}
 .planner-do{display:flex;align-items:center;gap:var(--space-8)}
 .planner table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -133,9 +135,12 @@
 .planner thead th{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .planner td:last-child{padding-right:0}
 #plan-rows :is(th,td):last-child{width:20%}
+#plan-tools :is(th,td):last-child{width:40%}
+#plan-tools :is(th,td):nth-child(3){width:18%}
+#plan-checks :is(th,td):nth-child(2){width:56%}
 #address-check :is(th,td):first-child{width:16%}
 #address-check :is(th,td):nth-child(3){width:18%}
-#address-check td:last-child,#plan-keys :is(td:nth-child(2),td:nth-child(3)),.planner-same{color:var(--color-text-secondary)}
+#address-check td:last-child,#plan-tools :is(td:nth-child(2),td:nth-child(3)),#plan-checks td:nth-child(2),.planner-same{color:var(--color-text-secondary)}
 .planner-path{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .planner td small{display:block;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .planner-how{grid-column:1/-1;padding:var(--space-12) var(--space-24)!important;border-top:var(--border-width-thin) solid var(--color-border-card);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary);text-wrap:pretty}
@@ -156,6 +161,7 @@
 .planner-tile i:is(.is-high,.is-medium,.is-low){width:var(--size-4);height:var(--size-20);background:var(--planner-edge)}
 .planner-tile i:not(.is-high,.is-medium,.is-low){margin:0 calc(-1*var(--space-2))}
 .planner-tile .planner-share i{margin:0}
+.planner .planner-sum{margin-bottom:var(--space-16);font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);text-wrap:pretty}
 #plan-overview table :is(th,td){vertical-align:middle}
 #plan-overview th small{margin-left:var(--space-8);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 #plan-overview :is(th,td):nth-child(2){width:12%}
@@ -169,7 +175,6 @@
 /* one URL on four platforms: the same window without the side */
 .planner--check{grid-template-columns:var(--grid-cols-1)}
 .planner--check .planner-bar{padding:var(--space-16) var(--space-24);border-bottom:var(--border-width-thin) solid var(--color-border-card)}
-.planner--check .planner-bar>:last-child:not(:first-child){margin-left:0}
 .planner--check>div{padding:0 var(--space-24)}
 .planner--check tbody tr:last-child>*{border-bottom:0}
 .planner-fixes{position:relative;min-height:var(--size-400)}
@@ -187,10 +192,21 @@
 .planner-fixes li{padding:var(--space-4) 0;font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .planner .planner-good{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-24);margin-top:var(--space-20);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .planner-good li{display:flex;align-items:center;gap:var(--space-8)}
-.planner-good li:before{content:"";flex:none;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent-mint)}
-/* the to-do list can be ticked off; nothing is stored */
-.planner-steps{display:grid;gap:var(--space-16)}
-.planner-steps h4{padding-bottom:var(--space-8);border-bottom:var(--border-width-thin) solid var(--color-border-card);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
+.planner-ok{display:flex;align-items:center;gap:var(--space-8)}
+.planner-good li:before,.planner-ok:before{content:"";flex:none;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-round);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent-mint)}
+/* a key page has no weight, and its name is a path */
+.planner-keys summary:before{display:none}
+.planner-keys summary span{flex:none}
+.planner-keys h5+p{overflow-wrap:anywhere}
+/* the weeks as a bar with the to-do list under it; it can be ticked off, nothing is stored */
+.planner-steps{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-16) var(--space-20)}
+.planner-steps li:before{content:"";display:block;height:var(--size-8);margin-bottom:var(--space-16);border-radius:var(--radius-pill);background:var(--color-accent)}
+.planner-steps h4{display:flex;justify-content:space-between}
+.planner-steps h4 span{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
+.planner-team{margin-top:var(--space-20);padding:var(--space-20);border-radius:var(--radius-control);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+.planner-team h4,.planner-steps h4{font-weight:var(--font-weight-semibold)}
+.planner-team ul{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-8) var(--space-20);margin-top:var(--space-title-gap);color:var(--color-text-secondary)}
+.planner-steps h4{padding-bottom:var(--space-8);border-bottom:var(--border-width-thin) solid var(--color-border-card)}
 .planner-steps label{display:flex;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:var(--border-width-thin) solid var(--color-border-card);cursor:pointer}
 .planner-steps input{flex:none;box-sizing:border-box;width:var(--size-20);height:var(--size-20);margin:var(--space-2) 0 0;border-radius:var(--radius-badge);background:var(--color-surface-raised);box-shadow:var(--ring-control);appearance:none;cursor:pointer}
 .planner-steps input:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.2 2 2 4-4.4'/%3E%3C/svg%3E") var(--color-accent)}
@@ -218,7 +234,7 @@
 .planner-files{grid-row:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .planner-files .button{justify-content:center}
 .planner-side{display:contents}
-.planner-tiles{grid-template-columns:var(--grid-cols-1)}
+.planner-tiles,.planner-steps,.planner-team ul{grid-template-columns:var(--grid-cols-1)}
 .planner-nav button:first-child{grid-column:1/-1}
 .planner-nav{grid-template-columns:var(--grid-cols-2);padding:var(--space-8);background:var(--color-surface-muted);border-bottom:var(--border-width-thin) solid var(--color-border-card)}
 .planner-offer{order:1;margin:var(--space-16);background:var(--color-surface-muted)}
@@ -227,7 +243,7 @@
 .planner-panel{padding:var(--space-16);overflow:visible}
 .planner [data-part="rows"]{max-height:var(--size-560);overflow:auto}
 .planner-find{flex-basis:100%}
-.planner-bar>:last-child:not(:first-child){margin-left:0}
+.planner-bar>:is(.planner-show,p)+.button{margin-left:0}
 .planner--check .planner-bar{padding:var(--space-16)}
 .planner--check>div{padding:0 var(--space-16)}
 .planner-fixes{min-height:0}
