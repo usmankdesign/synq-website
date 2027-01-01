@@ -30,8 +30,8 @@
 /* Label on the left, field on the right */
 .tool-props{display:grid;gap:var(--space-8);padding:var(--space-16)}
 .tool-props+.tool-props,.tool-line{border-top:var(--border-width-thin) solid var(--scene-line)}
-.tool-prop{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-12);color:var(--scene-soft);white-space:nowrap}
-.tool-prop.is-tall{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}
+.tool-prop{display:grid;grid-template-columns:var(--grid-split-2-3);align-items:center;gap:var(--space-4) var(--space-12);color:var(--scene-soft);white-space:nowrap}
+.tool-prop.is-tall{grid-template-columns:var(--grid-cols-1)}
 .tool-field{display:flex;align-items:center;gap:var(--space-4);min-height:var(--size-32);box-sizing:border-box;padding:var(--space-4) var(--space-8);border-radius:var(--radius-badge);background:var(--scene-fill);color:var(--scene-ink);min-width:0;overflow:hidden}
 .tool-field.is-on{box-shadow:inset 0 0 0 var(--size-2) var(--tool-color)}
 .tool-field.is-long{white-space:normal}
