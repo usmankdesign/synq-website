@@ -18,7 +18,6 @@
 .fact-table--text tr>:first-child{width:28%}
 .fact-table--text table{font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .fact-table--even tbody tr>:nth-child(2){background:none;color:inherit}
-.fact-table td a{color:var(--color-text-primary);text-decoration:underline;text-underline-offset:var(--space-4)}
 @media (max-width:1000px){.fact-table :is(th,td){padding:var(--space-16)}.fact-head{flex-wrap:wrap;gap:var(--space-8)}}
 @media (max-width:760px){
 .fact-switch{display:flex;gap:var(--space-4);margin:0 0 var(--space-12);padding:var(--space-4);border:0;border-radius:var(--radius-control);background:var(--color-surface-muted);box-shadow:var(--ring-control)}

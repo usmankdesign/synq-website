@@ -65,6 +65,7 @@ Places where the approved design does not follow the system's own rules perfectl
 | Pictures of the value tabs: screens inside them differ in padding, gaps and alignment | Each picture is another product screen; the texts beside it are still compared (`tools/consistency.py`) | None |
 | The iOS and the Android parts side by side are drawn at 62% on small screens (`--visual-zoom`) | Both platforms have to be seen together; the picture has a full text alternative | None |
 | The names on plan cards and the lane labels of the new pages are measured like those of the first two | Same components, same reasons as before (`tools/consistency.py`) | None |
+| The names on plan cards and the lane labels of the four growth pages are measured like the earlier ones | Same components, same reasons as before (`tools/consistency.py`) | Growth pages |
 
 ## 9.46.0 changes
 | Change | Reason | Screenshot diff |
