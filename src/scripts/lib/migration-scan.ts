@@ -27,14 +27,14 @@ export const scanSite = async (address: string, pasted: string[], tell: (done: n
   saw.push(scan.platform ? NAMES[scan.platform] : 'Done', `${found.toLocaleString('en-US')} URLs`);
   step(2, found);
   const container = scan.gtm ? ask<string[]>({ tags: scan.gtm }) : null;      // starts early, it can be slow
-  const past = ask<string[]>({ site, past: true });                         // the Internet Archive, slow too
+  const past = ask<string[]>({ site, past: true });                         // the Internet Archive, often slow: it gets the time the reading takes and two seconds more
   const ways = ask<Host[]>({ site, hosts: true });
   scan.reads = (await Promise.all(inGroups(keyPaths(scan), 8).map(read => ask<Read[]>({ site, read })))).flatMap(x => x ?? []);
   saw.push(`${scan.reads.length} pages`);
   step(3, found);
   const test = async (paths: string[]) => (await Promise.all(inGroups(paths, 20).map(group => ask<Test[]>({ site, test: group })))).flatMap(x => x ?? []);
   const stray = strayLinks(scan), listed = new Set([...scan.pages.map(([p]) => p), ...stray]), fresh = (p: string) => !listed.has(p), gone = pasted.filter(fresh);
-  const memory = (await past ?? []).filter(p => fresh(p) && !gone.includes(p));
+  const memory = (await Promise.race([past, new Promise<null>(done => setTimeout(done, 2000, null))]) ?? []).filter(p => fresh(p) && !gone.includes(p));
   // the links show which pages matter most: the ones not read yet are read now
   const missed = buildPlan(scan, 'astro').keys.filter(k => !scan.reads!.some(r => r.path === k.path)).map(k => k.path).slice(0, 8);
   const [tests, old, more] = await Promise.all([test(stray.slice(0, 40)), test([...spread(gone, 60), ...spread(memory, Math.max(0, 60 - gone.length))]), missed.length ? ask<Read[]>({ site, read: missed }) : null]);

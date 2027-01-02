@@ -310,7 +310,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
     see('Titles and descriptions', bare.length ? `Missing on ${bare.length} of ${open.length} pages` : `Complete on all ${open.length} pages`, /title or description/),
     see('Hidden from Google', unseen.length ? `${plural(unseen.length, 'page')} in the sitemap` : 'None of the pages we read', /hidden from Google/),
     see('Links on your pages', tests.length ? `${plural(tests.length, 'link')} outside the sitemap tested, ${broken.length} broken` : 'Every link we saw is in the sitemap', /broken$/),
-    scan.old ? see('Old URLs', `${old.length} from ${fromWhere} tested, ${gone.length} lead nowhere`, /already/) : fact('Old URLs', 'The Internet Archive gave none. Paste yours under Options'),
+    scan.old ? see('Old URLs', `${old.length} from ${fromWhere} tested, ${gone.length} lead nowhere`, /already/) : fact('Old URLs', 'No answer from the Internet Archive. Paste yours under Options'),
     see('Cookies', banner ? `${banner}${early.length ? '' : trackers.length ? ', and no tracker seen that starts before it' : ''}` : early.length ? 'No banner we know' : 'No banner, and no tracker that starts at once', /^Tracking/),
     see('Structured data', open.some(r => r.schema) ? listed([...new Set(open.flatMap(r => r.types ?? []))].slice(0, 4)) || 'On the pages we read' : 'None on the pages we read', /^No structured/),
     fact('llms.txt', scan.llms ? 'You have one' : 'Not there. It’s optional'),
