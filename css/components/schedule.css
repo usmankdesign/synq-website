@@ -5,6 +5,7 @@
 .schedule-lane--lavender{--schedule-tone-line:var(--color-accent-lavender);--schedule-tone-soft:var(--color-accent-lavender-soft);--schedule-tone-strong:var(--color-text-primary)}
 .schedule-lane--peach{--schedule-tone-line:var(--color-accent-peach);--schedule-tone-soft:var(--color-accent-peach-soft);--schedule-tone-strong:var(--color-text-primary)}
 .schedule-lane--sky{--schedule-tone-line:var(--color-accent-sky);--schedule-tone-soft:var(--color-accent-sky-soft);--schedule-tone-strong:var(--color-text-primary)}
+.schedule-lane--mint{--schedule-tone-line:var(--color-accent-mint);--schedule-tone-soft:var(--color-accent-mint-soft);--schedule-tone-strong:var(--color-text-primary)}
 .schedule{display:flex;flex-direction:column;align-items:center;gap:var(--space-24-32)}
 .schedule-switch{display:inline-flex;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-control);background:var(--schedule-bg);box-shadow:var(--ring-control)}
 .schedule-option{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-12);height:var(--size-48);padding:0 var(--space-8) 0 var(--space-16);border:0;border-radius:var(--radius-12);background:none;color:var(--color-text-secondary);font:var(--font-weight-regular) var(--text-body-size)/1 var(--font-family-sans);white-space:nowrap;cursor:pointer;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast)}

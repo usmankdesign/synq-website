@@ -1,0 +1,31 @@
+---
+// The pictures of the conversion optimization page: one plain idea each, with example numbers. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+---
+{pic === 'path' && <Picture {...common} icon="ui/funnel" title="From visit to sign-up" end={['pill/gray/Example']} note={['icon/form', 'Three in four leave at the form', 'So that is where we start']}>
+<div class="tool-stack">{[['Open the homepage', '10,000', 100], ['See the prices', '3,200', 32], ['Open the form', '900', 9], ['Sign up', '210', 2]].map(([n, v, w], i) => <div class="tool-field" style={`--i:${i}`}><p class="tool-between"><strong>{n}</strong>{v}</p><i class:list={['tool-bar is-tall', i === 2 && 'is-tool']} style={`--w:${w}%`}><i></i></i></div>)}</div></Picture>}
+
+{pic === 'message' && <Picture {...common} dark icon="ui/type" title="The first line of your page" note={['ok', 'Clear in three seconds', 'The job first, the product second']}>
+<div class="tool-card" style="--i:0"><p class="scene-quiet">Before</p><p class="tool-title"><del>The unified platform for modern teams</del></p></div>
+<div class="tool-page tool-on" style="--i:1"><p class="scene-quiet">After</p><p class="tool-title">Close your books in two days, not ten</p><p>For finance teams with more than one company.</p><p class="tool-row"><Bit v="btn/Start for free" /><Bit v="ghost/See the prices" /></p></div></Picture>}
+
+{pic === 'form' && <Picture {...common} icon="ui/form" title="Book a demo" end={['pill/mint/3 questions']} note={['icon/phone', 'Done in twenty seconds', 'Also with one thumb, on a train']}>
+<div class="tool-stack">{[['Work email', 'alex@company.com'], ['Your website', 'company.com'], ['What do you need help with?', 'Invoices from five countries']].map(([l, v], i) => <p class:list={['tool-field', i === 2 && 'is-on']} style={`--i:${i}`}>{l}<span>{v}</span></p>)}</div>
+<div class="tool-between"><p class="scene-quiet">Six questions can wait for the call</p><Bit v="btn/Pick a time" /></div></Picture>}
+
+{pic === 'prices' && <Picture {...common} dark icon="ui/wallet" title="What will it cost me?" end={['pill/gray/Example']} note={['ok', 'No riddle, no call needed', 'People see their own price']}>
+<div class="tool-card" style="--i:0"><p class="tool-between"><strong>How many people are you?</strong><span class="tool-title">12</span></p><i class="tool-bar is-tool" style="--w:40%"><i></i></i></div>
+<div class="tool-two">{[['Solo', '$19', '1 person', ''], ['Team', '$96', '12 people', 'tool-on']].map(([n, p, t, c], i) => <div class:list={['tool-page', c]} style={`--i:${i + 1}`}><p>{n}</p><p class="tool-number">{p}</p><p class="scene-quiet">a month</p><p><Bit v={c ? `pill/brand/${t}` : `pill/gray/${t}`} /></p></div>)}</div></Picture>}
+
+{pic === 'compare' && <Picture {...common} icon="ui/reports" title="After four weeks" end={['pill/gray/Example']} note={['ok', 'B is better, and it is no accident', 'So B stays']}>
+<div class="tool-two">{[['A', 'The old page', '2.0%', 56, ''], ['B', 'With a clear price', '2.6%', 73, 'tool-on']].map(([n, t, v, w, c], i) => <div class:list={['tool-card', c]} style={`--i:${i}`}><p class="tool-between"><strong>{`Page ${n}`}</strong></p><p class="scene-quiet">{t}</p><p class="tool-number">{v}</p><i class:list={['tool-bar', c && 'is-tool']} style={`--w:${w}%`}><i></i></i><p class="scene-quiet">sign up</p></div>)}</div>
+<div class="tool-box"><div class="scene-row"><p><strong>12,400 visitors saw each page</strong><span>The end date was set before the start</span></p><span class="scene-end"><Bit v="ok" /></span></div></div></Picture>}
+
+{pic === 'log' && <Picture {...common} dark icon="ui/book" title="What we learned" end={['pill/gray/Example']} note={['icon/people', 'Everybody can read it', 'Also the person who joins next year']}>
+<div class="tool-box">{[['Shorter form', 'More demos booked', 'mint', 'Kept'], ['New first line', 'More people see the prices', 'mint', 'Kept'], ['Video on top', 'Nobody pressed play', 'rose', 'Removed'], ['Price slider', 'Ends in nine days', 'gray', 'Running']].map(([a, b, t, l], i) => <div class="scene-row" style={`--i:${i}`}><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}

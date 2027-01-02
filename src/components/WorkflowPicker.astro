@@ -1,0 +1,17 @@
+---
+// WorkflowPicker: six jobs a team repeats, and for the one that is picked what starts it, what the agent does, where a person decides and what comes out. Radio buttons and CSS :has(), no script.
+// Every job is an example; the steps of the agent and of a person are marked apart. See design-system/components/workflow-picker.md.
+import Icon from './Icon.astro';
+import '../../css/components/workflow-picker.css';
+type IconName = Parameters<typeof Icon>[0]['name'];
+interface Job { name: string; line: string; icon: string; start: string; agent: string[]; person: string; result: string; rights: string; tools: string }
+interface Props { label: string; jobs: Job[] }
+const { label, jobs } = Astro.props;
+---
+<fieldset class="workflow"><legend class="sr-only">{label}</legend>{jobs.map((j, i) => <><label class="workflow-job"><input class="sr-only" type="radio" name="workflow-job" checked={!i}><Icon name={`service/${j.icon}` as IconName} /><span><strong>{j.name}</strong><span>{j.line}</span></span></label>
+<div class="workflow-flow"><ol>
+<li><span class="workflow-who">Starts with</span><p>{j.start}</p></li>
+<li class="is-agent"><span class="workflow-who">The agent</span><ul>{j.agent.map(a => <li>{a}</li>)}</ul></li>
+<li class="is-person"><span class="workflow-who">Your team</span><p>{j.person}</p></li>
+<li><span class="workflow-who">Done</span><p>{j.result}</p></li>
+</ol><dl><div><dt>May</dt><dd>{j.rights}</dd></div><div><dt>Works in</dt><dd>{j.tools}</dd></div></dl></div></>)}</fieldset>

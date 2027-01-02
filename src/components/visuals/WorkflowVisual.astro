@@ -1,0 +1,30 @@
+---
+// The pictures of the AI workflows page: one plain idea each. The agent is never a robot face; what a person decides is marked. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+---
+{pic === 'approve' && <Picture {...common} icon="ui/mail" title="A reply is ready" end={['pill/butter/Waits for you']} note={['face/plan', 'You read it, you send it', 'It takes ten seconds']}>
+<div class="tool-card is-quiet" style="--i:0"><p class="scene-quiet">A customer asks</p><p><strong>Can I change my plan in the middle of the month?</strong></p></div>
+<div class="tool-page tool-on" style="--i:1"><p class="scene-quiet">Draft</p><p>Yes, at any time. You only pay the difference for the days that are left.</p><p class="tool-row"><Bit v="btn/Send" /><Bit v="ghost/Change" /></p></div></Picture>}
+
+{pic === 'tools' && <Picture {...common} dark icon="ui/puzzle" title="Works where you work" note={['ok', 'No new login', 'Your team stays in the tools it knows']}>
+<div class="tool-two">{[['mail', 'Email', 'Reads the question'], ['chat', 'Team chat', 'Asks for your yes'], ['calendar', 'Calendar', 'Knows who is free'], ['people', 'Customer list', 'Adds a note']].map(([ic, a, b], i) => <div class:list={['tool-card', i === 1 && 'tool-on']} style={`--i:${i}`}><Bit v={`icon/${ic}`} /><p><strong>{a}</strong><br><span class="scene-quiet">{b}</span></p></div>)}</div></Picture>}
+
+{pic === 'rights' && <Picture {...common} icon="ui/key" title="What it may do" note={['icon/lock', 'What is off can not happen', 'You change it, nobody else does']}>
+<div class="tool-box">{[['Read support messages', 'Only this inbox', 'on'], ['Write drafts', 'For you to send', 'on'], ['Send on its own', 'Maybe later, for simple cases', 'off'], ['Delete anything', 'Never', 'off']].map(([a, b, s], i) => <div class="scene-row" style={`--i:${i}`}><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end"><Bit v={s} /></span></div>)}</div></Picture>}
+
+{pic === 'source' && <Picture {...common} dark icon="ui/book" title="Where does that come from?" end={['pill/gray/Example']} note={['icon/link', 'One click to the source', 'No source, no answer']}>
+<p class="tool-ask" style="--i:0">How long can people send things back?</p>
+<div class="tool-card" style="--i:1"><p class="tool-title">30 days, in the original box.</p><div class="tool-row"><Bit v="icon/file" /><p><strong>Help page: Returns</strong><br><span class="scene-quiet">Changed on 4 March by Sam</span></p></div></div></Picture>}
+
+{pic === 'tests' && <Picture {...common} icon="ui/done" title="20 cases from last month" end={['pill/gray/Example']} note={['ok', 'Ready for the trial week', 'The wrong one was repaired and tried again']}>
+<div class="tool-row tool-score"><p class="tool-ring" style="--v:85"><span class="tool-title">17</span></p><p><strong>17 of 20 right at once</strong><span>Your team would have sent them like this</span></p></div>
+<div class="tool-box">{[['Right', '17', 'mint'], ['Asked a person', '2', 'butter'], ['Wrong, now repaired', '1', 'rose']].map(([a, n, t], i) => <div class="scene-row" style={`--i:${i}`}><i class={`tool-dot is-${t}`}></i><p><strong>{a}</strong></p><span class="scene-end">{n}</span></div>)}</div></Picture>}
+
+{pic === 'hours' && <Picture {...common} dark icon="ui/clock" title="Hours a week for one job" end={['pill/gray/Example']} note={['icon/savings', 'Seven hours back, every week', 'And you know what it costs']}>
+<div class="tool-stack">{[['Before', '9 hours', 100, ''], ['After one month', '2 hours', 22, 'is-tool']].map(([a, v, w, c], i) => <div class="tool-card" style={`--i:${i}`}><p class="tool-between"><strong>{a}</strong><span class="tool-number">{v}</span></p><i class:list={['tool-bar is-tall', c]} style={`--w:${w}%`}><i></i></i></div>)}</div></Picture>}

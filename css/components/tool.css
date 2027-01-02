@@ -75,6 +75,9 @@
 /* A soft color stands at the left edge of a white or gray card, never behind it */
 .tool-tone{background:linear-gradient(90deg,var(--scene-tone) var(--size-4),transparent 0) var(--scene-bg)}
 .scene-row>.tool-tint.scene-icon{background:var(--scene-tone-soft)}
+/* Seven rows in one box */
+.scene-row.is-slim{padding-block:var(--space-8)}
+.tool-row.is-wrap{flex-wrap:wrap}
 .tool-locked{color:var(--scene-soft)}
 @media (max-width:480px){.scene .is-extra{display:none}.tool-card,.tool-page{padding:var(--space-12)}.tool-two,.tool-three{gap:var(--space-8)}.tool-between{flex-wrap:wrap}.tool-title{white-space:normal}.tool-number{white-space:nowrap}.tool-two .scene-row{gap:var(--space-8);padding-inline:var(--space-8)}}
 }
