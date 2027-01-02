@@ -129,23 +129,23 @@
 .planner-tabs button[aria-selected="true"]{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .planner-tabs span{display:grid;place-items:center;min-width:var(--size-24);height:var(--size-24);box-sizing:border-box;padding:0 var(--space-4);border-radius:var(--radius-badge);background:var(--color-surface-muted);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);line-height:1;font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
 .planner-tabs [aria-selected="true"] span{background:var(--color-surface-inverse-raised);color:var(--color-text-inverse)}
-.planner-intro-text{padding:var(--space-16) 0 var(--space-8)}
 .planner-intro-text h3{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing)}
 .planner-intro-text .planner-lede{margin-top:var(--space-title-gap)}
-.planner-panel{border-radius:var(--radius-surface-sm)}
-.planner-panel:not([hidden]),.planner-panel>div[data-part]:not(.planner-box):has(>.planner-box+.planner-box){display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-16)}
+/* each tab is one big white card; its blocks follow each other under a line, the small cards in it are light gray */
+.planner-panel{padding:var(--space-32);border-radius:var(--radius-surface);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+.planner-panel:not([hidden]),.planner-panel>div[data-part]:not(.planner-box):has(>.planner-box+.planner-box){display:grid;grid-template-columns:var(--grid-cols-1);gap:var(--space-32)}
 .planner-panel>[data-part]:empty{display:none}
-.planner-panel>.planner-lede{padding:var(--space-8) 0}
 .planner-lede{max-width:var(--measure-xl);color:var(--color-text-secondary);text-wrap:pretty}
-.planner-box{min-width:0;padding:var(--space-32);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+.planner-box{min-width:0;padding-top:var(--space-32);border-top:var(--border-width-thin) solid var(--color-border-card)}
+:is(.planner-panel,.planner-panel>[data-part]:first-child)>.planner-box:first-child{padding-top:0;border-top:0}
 .planner-box h3{font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);text-wrap:balance}
 .planner-box .planner-lede{margin-top:var(--space-title-gap)}
 .planner-box :is(h3,.planner-lede)+:is(div,ol,dl,ul){margin-top:var(--space-24)}
-/* fixes, key pages and tools: white cards, two in a row. The details of a card open behind the text link at its end */
+/* fixes, key pages and tools: light gray cards, two in a row. The details of a card open behind the text link at its end */
 :is(.planner-issues,.planner-keys,.planner-tools){display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16)}
-:is(.planner-issues,.planner-keys,.planner-tools)>li{min-width:0;padding:var(--space-24);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+:is(.planner-issues,.planner-keys,.planner-tools)>li{min-width:0;padding:var(--space-24);border-radius:var(--radius-surface-sm);background:var(--color-surface-muted);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
 .planner .planner-issues h4{margin-top:var(--space-12);font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);text-wrap:balance}
-.planner-issues h4 span{display:inline-flex;align-items:center;height:var(--size-24);padding:0 var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-muted);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);line-height:1;color:var(--color-text-secondary);white-space:nowrap;vertical-align:middle}
+.planner-issues h4 span{display:inline-flex;align-items:center;height:var(--size-24);padding:0 var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-raised);box-shadow:var(--ring-control);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);line-height:1;color:var(--color-text-secondary);white-space:nowrap;vertical-align:middle}
 .planner .planner-issues h4+p{margin-top:var(--space-title-gap);color:var(--color-text-secondary);text-wrap:pretty}
 .planner .planner-panel details{margin-top:var(--space-16)}
 .planner-issues details :is(p,ul){margin-top:var(--space-12);text-wrap:pretty}
@@ -155,10 +155,11 @@
 .planner-url{overflow-wrap:anywhere}
 .planner-panel .planner-sub{color:var(--color-text-secondary)}
 /* a card without a neighbour takes the whole row */
-:is(.planner-issues,.planner-keys,.planner-tools)>li:last-child:nth-child(odd){grid-column:1/-1}
+:is(.planner-issues,.planner-keys)>li:last-child:nth-child(odd){grid-column:1/-1}
 /* key pages: the number, the page and what it is for; how many pages link to it; title, description and structured data behind the link */
 .planner-page{display:flex;align-items:center;gap:var(--space-12)}
-.planner-page .planner-path{flex:1}
+.planner-page .planner-path{flex:1;overflow-wrap:anywhere;white-space:normal}
+:is(.planner-page,.planner-issues) .planner-pill:is(.is-low,:not([class*="is-"])){background:var(--color-surface-raised)}
 .planner-page b{flex:none;display:grid;place-items:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-round);background:var(--color-surface-inverse);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);line-height:1;font-weight:var(--font-weight-regular);color:var(--color-text-inverse)}
 .planner-keys i{display:block;height:var(--size-8);margin:var(--space-16) 0 var(--space-12);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--planner-tone) calc(var(--ring)*1%),var(--color-border-default) 0)}
 .planner-keys li>p{color:var(--color-text-secondary);text-wrap:pretty}
@@ -166,6 +167,7 @@
 .planner-keys dt{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .planner-keys dd{overflow-wrap:anywhere}
 /* tools: the logo, the name and what it is for, what happens to it, and how */
+.planner-tools{grid-template-columns:var(--grid-cols-3)}
 .planner-tools>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-content:start;gap:var(--space-8) var(--space-12)}
 .planner-tools>li>div{align-self:center}
 .planner-tools div>span{display:block}
@@ -231,7 +233,7 @@
 .planner .planner-list{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16) var(--space-32);margin-top:var(--space-16);padding-top:var(--space-16);border-top:var(--border-width-thin) solid var(--color-border-card)}
 .planner .planner-list p{margin-top:var(--space-4);color:var(--color-text-secondary);text-wrap:pretty}
 .planner-box h4{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
-.planner .planner-us{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-24);background:var(--effect-deep-ember);color:var(--color-text-inverse);outline:0}
+.planner .planner-us{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-24);padding:var(--space-32);border:0;border-radius:var(--radius-surface);background:var(--effect-deep-ember);color:var(--color-text-inverse)}
 .planner-us .planner-lede{color:var(--color-text-inverse)}
 .planner-team{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-32)}
 .planner-ticks{display:grid;gap:var(--space-12);align-content:start}
@@ -273,6 +275,7 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 .planner .planner-how{margin-top:var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 @media (max-width:1200px){.planner-targets{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:1000px){
+.planner-tools{grid-template-columns:var(--grid-cols-2)}
 .planner-hero{grid-template-columns:var(--grid-cols-1)}
 .planner-targets{grid-template-columns:var(--grid-cols-4)}
 }
@@ -286,7 +289,7 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 .planner-from .planner-place{padding-right:var(--space-12)}
 .planner-weeks b{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
 .planner-weeks span{padding-inline:var(--space-8)}
-.planner-sum,.planner-box,:is(.planner-issues,.planner-keys,.planner-tools)>li{padding:var(--space-20)}
+.planner-sum,.planner-panel,.planner .planner-us,:is(.planner-issues,.planner-keys,.planner-tools)>li{padding:var(--space-20)}
 .planner-team,.planner-checks{grid-template-columns:var(--grid-cols-1)}
 .planner-sum{gap:var(--space-24)}
 .planner-tabs button{flex:none}

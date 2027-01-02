@@ -580,7 +580,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--container-lg` | `var(--size-880)` |
 | `--container-sm` | `var(--size-560)` |
 | `--container-text` | `calc(var(--article-width)*1.125)` |
-| `--container-tool` | `calc(var(--size-960)*1.125)` |
+| `--container-tool` | `calc(var(--container-text) + var(--article-column-gap) + var(--article-aside-width))` |
 | `--grid-auto-gap` | `var(--space-12-16)` |
 | `--grid-auto-min` | `var(--size-320)` |
 | `--grid-cols-1` | `minmax(0,1fr)` |
