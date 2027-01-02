@@ -71,29 +71,29 @@ const ld = {
 <HeroGlow />
 </PageHeader>
 
-<Section tone="muted" id="plan" labelledby="plan-h" width="text" space="flush-bottom" hidden>
+<Section tone="muted" id="plan" labelledby="plan-h" width="tool" space="flush-bottom" hidden>
 <h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section tone="muted" id="checks" labelledby="checks-h" width="text">
+<Section tone="muted" id="checks" labelledby="checks-h" width="tool">
 <Straddle panel>
 <SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
-<MethodCards items={data.scanned.items} columns={2} numbered={false} />
+<MethodCards items={data.scanned.items} columns={4} numbered={false} />
 </Straddle>
 </Section>
 
-<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="text">
+<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="tool">
 <SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" />
-<MethodCards items={data.checklist.items} columns={2} raised />
+<MethodCards items={data.checklist.items} raised />
 </Section>
 
-<Section tone="muted" space="continue" id="rules" labelledby="rules-h" width="text">
+<Section tone="muted" space="continue" id="rules" labelledby="rules-h" width="tool">
 <SectionHead title={data.rules.title} titleGrey={data.rules.titleGrey} lede={data.rules.lede} id="rules-h" />
-<MethodCards items={data.rules.items.map(r => ({ icon: `platform/${r.id}`, name: r.name, text: r.urls, note: r.redirects }))} columns={2} numbered={false} raised />
+<MethodCards items={data.rules.items.map(r => ({ icon: `platform/${r.id}`, name: r.name, text: r.urls, note: r.redirects }))} columns={4} numbered={false} raised />
 </Section>
 
-<Section tone="muted" space="continue" id="guides" labelledby="guides-h" width="text">
+<Section tone="muted" space="continue" id="guides" labelledby="guides-h" width="tool">
 <SectionHead title={data.guides} id="guides-h" />
 <Stack gap="lg">
 <LinkCards items={data.learn} columns={2} />

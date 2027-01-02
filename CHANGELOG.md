@@ -2,6 +2,10 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.1.1 · 2027-01-02
+- Migration planner (Usman): the plan and the sections below it are as wide as a whole article, its text and the column beside it (1226px, was 810px). `--container-tool` is made of the article's own widths, so both stay the same. Tools stand three in a row, the checks and the platform rules four, the checklist three.
+- The test of the file upload no longer waits with code that the security policy blocks.
+
 ## 10.1.0 · 2027-01-01
 - New page `/tools/migration-planner` (Usman): a free website migration planner. A visitor enters an address and picks Webflow, Framer, Astro or Next.js, and gets every public address with its decision, the redirect file for that platform, findings (AI crawlers, missing pages, forms, tools, titles), a to-do list, the size, the price and the time. No sign-up, and an address list can be pasted instead. `<MigrationPlanner>`.
 - The scan runs in a new function, `/api/plan`: public web addresses only, checked at every redirect, with limits on size, time and requests. Nothing is stored.

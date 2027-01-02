@@ -4702,11 +4702,11 @@
    }
   },
   "tool": {
-   "$value": "calc(var(--size-960)*1.125)",
+   "$value": "calc(var(--container-text) + var(--article-column-gap) + var(--article-aside-width))",
    "$extensions": {
     "design.synq": {
      "layer": "semantic",
-     "css": "calc(var(--size-960)*1.125)",
+     "css": "calc(var(--container-text) + var(--article-column-gap) + var(--article-aside-width))",
      "name": "--container-tool"
     }
    }

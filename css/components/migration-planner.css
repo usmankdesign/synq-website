@@ -155,7 +155,7 @@
 .planner-url{overflow-wrap:anywhere}
 .planner-panel .planner-sub{color:var(--color-text-secondary)}
 /* a card without a neighbour takes the whole row */
-:is(.planner-issues,.planner-keys,.planner-tools)>li:last-child:nth-child(odd){grid-column:1/-1}
+:is(.planner-issues,.planner-keys)>li:last-child:nth-child(odd){grid-column:1/-1}
 /* key pages: the number, the page and what it is for; how many pages link to it; title, description and structured data behind the link */
 .planner-page{display:flex;align-items:center;gap:var(--space-12)}
 .planner-page .planner-path{flex:1}
@@ -166,6 +166,7 @@
 .planner-keys dt{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 .planner-keys dd{overflow-wrap:anywhere}
 /* tools: the logo, the name and what it is for, what happens to it, and how */
+.planner-tools{grid-template-columns:var(--grid-cols-3)}
 .planner-tools>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-content:start;gap:var(--space-8) var(--space-12)}
 .planner-tools>li>div{align-self:center}
 .planner-tools div>span{display:block}
@@ -273,6 +274,7 @@ h4+.planner-ticks{margin-top:var(--space-16)}
 .planner .planner-how{margin-top:var(--space-16);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing);color:var(--color-text-secondary)}
 @media (max-width:1200px){.planner-targets{grid-template-columns:var(--grid-cols-2)}}
 @media (max-width:1000px){
+.planner-tools{grid-template-columns:var(--grid-cols-2)}
 .planner-hero{grid-template-columns:var(--grid-cols-1)}
 .planner-targets{grid-template-columns:var(--grid-cols-4)}
 }
