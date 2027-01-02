@@ -1,1035 +1,1034 @@
 {
- "_note": "Copy, sources and the example of /tools/migration-planner. The rules of the platforms were read on the date in `updated`; the code that applies them is src/scripts/lib/migration-plan.ts. Recheck both together.",
- "updated": "2027-01-01",
- "hero": {
-  "eyebrow": "Free website migration planner",
-  "title": [
-   "Plan your website",
-   "migration for free."
-  ],
-  "lede": "Enter your website. You get one score, what to fix first, and the redirects your new platform needs."
- },
- "form": {
-  "site": "Your website",
-  "to": "Move it to",
-  "button": "Scan my site",
-  "promises": [
-   "Free, no sign-up",
-   "Public pages only",
-   "We store nothing"
-  ],
-  "more": "Options: platform and old URLs",
-  "from": "It runs on",
-  "list": "Old URLs, or a website that isn’t public: one on each line",
-  "example": "See an example plan"
- },
- "plan": {
-  "title": "Your migration plan",
-  "example": "Example for a made-up website",
-  "search": "Find a URL",
-  "keys": "These pages win customers or hold most of your links. Give each new one the same URL, title and description.",
-  "brief": {
-   "title": "Get the free brief",
-   "text": "One file with every fix, redirect and step of the move. Give it to your team, or to Claude or ChatGPT.",
-   "button": "Download the brief"
+  "_note": "Copy, sources and the example of /tools/migration-planner. The rules of the platforms were read on the date in `updated`; the code that applies them is src/scripts/lib/migration-plan.ts. Recheck both together.",
+  "updated": "2027-01-01",
+  "hero": {
+    "eyebrow": "Free website migration planner",
+    "title": [
+      "Plan your website",
+      "migration for free."
+    ],
+    "lede": "Enter your website. You get one score, what to fix first, and the redirects your new platform needs."
   },
-  "mail": {
-   "title": "Email yourself the plan",
-   "text": "It opens in your own email app, with the link to this plan. We don’t see or store the address.",
-   "label": "Your email",
-   "button": "Write the email"
+  "form": {
+    "site": "Your website",
+    "to": "Move it to",
+    "button": "Scan my site",
+    "promises": [
+      "Free, no sign-up",
+      "Public pages only",
+      "We store nothing"
+    ],
+    "more": "Options: platform and old URLs",
+    "from": "It runs on",
+    "list": "Old URLs, or a website that isn’t public: one on each line",
+    "example": "See an example plan"
   },
-  "dev": {
-   "title": "The redirect file, and every URL"
-  },
-  "checks": "What we checked",
-  "types": "URLs by type of page",
-  "tools": "Every form and tool we saw on your pages, and what happens to it when you move.",
-  "us": {
-   "title": "Want us to do it?",
-   "text": "From $4,500, in three to four weeks. After a 30-minute call you get the scope, timeline and fixed price within 48 hours.",
-   "button": "Book a call"
-  },
-  "compare": "Compare platforms",
-  "saved": "Tick off what is done and your score rises. Your progress stays in this browser.",
-  "launch": {
-   "title": "Check the new site",
-   "text": "Enter the staging URL, or your domain after launch. We open up to 80 URLs of this plan there and show which ones don’t land where they should.",
-   "label": "URL of the new website",
-   "button": "Test the new site",
-   "first": "Scan your own website first. Then you can test the new one here.",
-   "none": "We couldn’t open this site. Check the spelling, or if it asks for a password.",
-   "empty": "Enter a website, like new.yourcompany.com."
-  }
- },
- "checks": [
-  "Every public URL",
-  "What stays and what moves",
-  "Old URLs and dead links",
-  "Google and AI assistants",
-  "Titles and structured data to keep",
-  "Forms, tools and cookies",
-  "Timeline, size and price"
- ],
- "rules": {
-  "items": [
-   {
-    "id": "webflow",
-    "name": "Webflow",
-    "href": "services/webflow-development.html",
-    "redirects": "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan."
-   },
-   {
-    "id": "framer",
-    "name": "Framer",
-    "href": "services/framer-development.html",
-    "redirects": "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin."
-   },
-   {
-    "id": "astro",
-    "name": "Astro",
-    "href": "services/astro-development.html",
-    "redirects": "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern."
-   },
-   {
-    "id": "nextjs",
-    "name": "Next.js",
-    "href": "services/nextjs-development.html",
-    "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel."
-   }
-  ]
- },
- "faq": {
-  "eyebrow": "Good to know",
-  "title": "Common questions.",
-  "items": [
-   {
-    "id": "how-to-plan",
-    "q": "How do you plan a website migration?",
-    "a": "<p>List every URL on the site, mark the ones that bring visitors, and decide for each if it stays or gets a redirect. Then export the content, rebuild the page types, compare old and new pages, and launch with the redirects in place. The planner does the list, the decisions and the redirect file.</p>"
-   },
-   {
-    "id": "what-is-read",
-    "q": "What does the planner read?",
-    "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 40 key pages in full. It also tests links on those pages, the www and http versions of your domain, and the URLs you paste beside your own. It looks for forms, tools and a cookie banner, also in your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your URLs instead.</p>"
-   },
-   {
-    "id": "score",
-    "q": "What does the score mean?",
-    "a": "<p>It says how ready the site is to move, from 5 to 100. It starts at 100. Each issue takes points off: 8 for a high one, 4 for a medium one and 1 for a low one. URLs that have to change take off up to 10 more. It measures the work before the move, not the quality of your website.</p>"
-   },
-   {
-    "id": "limits",
-    "q": "What can’t the planner see?",
-    "a": "<p>Which pages earn their place: only Search Console and your analytics know that, so export both first. Pages behind a login, because they aren’t in a sitemap. And what your rankings will do: Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">expects</a> a small or medium site to take a few weeks to settle. If your team is happy and the site is quick, staying is cheaper. <a class=\"link\" href=\"migrations.html#which-stack\">Compare the platforms</a></p>"
-   },
-   {
-    "id": "privacy",
-    "q": "Do you store my website or my plan?",
-    "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it.</p>"
-   },
-   {
-    "id": "urls-change",
-    "q": "Will my URLs change when I switch platforms?",
-    "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
-   },
-   {
-    "id": "not-sitemap",
-    "q": "Is the redirect file ready to use?",
-    "a": "<p>It has the right form, but read it first. The planner knows the URL of a page, not what is on it. If you drop a page, lead its URL to the closest match rather than the homepage. Then test every line after the import. <a class=\"link\" href=\"glossary/301-redirect.html\">How a 301 redirect works</a></p>"
-   },
-   {
-    "id": "with-ai",
-    "q": "Can I use the plan with Claude or ChatGPT?",
-    "a": "<p>Yes. “Download the brief” gives you a text file with the rules for the move, every issue, the titles to keep, the redirects and the to-do list. Give it to your assistant at the start of the work. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> shows the next eight steps with Claude Code.</p>"
-   },
-   {
-    "id": "cost",
-    "q": "How much does the migration cost with Synq?",
-    "a": "<p>The planner is free. A migration by us starts at $4,500 and takes three to four weeks for most marketing sites. Large sites, shops and several languages take longer, and you get a fixed price within 48 hours of the first call. <a class=\"link\" href=\"migrations.html#pricing\">What’s included</a></p>"
-   }
-  ]
- },
- "learn": [
-  {
-   "tag": "Service",
-   "name": "Website migrations",
-   "text": "Every route we cover, how we move a site, and what it costs.",
-   "href": "migrations.html"
-  },
-  {
-   "tag": "Route",
-   "name": "Webflow to Astro",
-   "text": "What moves, what has to be rebuilt, and how the URLs stay.",
-   "href": "migrations/webflow-to-astro.html"
-  },
-  {
-   "tag": "Guide",
-   "name": "Migrate with Claude Code",
-   "text": "Eight steps to move a website with an AI assistant.",
-   "href": "insights/migrate-website-with-claude-code.html"
-  },
-  {
-   "tag": "Explained",
-   "name": "301 redirect",
-   "text": "How it works, and why it’s not the same as a 302.",
-   "href": "glossary/301-redirect.html"
-  }
- ],
- "example": {
-  "site": "acme.example",
-  "platform": "wordpress",
-  "pages": [
-   [
-    "/",
-    ""
-   ],
-   [
-    "/pricing",
-    ""
-   ],
-   [
-    "/about",
-    ""
-   ],
-   [
-    "/contact",
-    ""
-   ],
-   [
-    "/careers",
-    ""
-   ],
-   [
-    "/security",
-    ""
-   ],
-   [
-    "/integrations",
-    ""
-   ],
-   [
-    "/partners",
-    ""
-   ],
-   [
-    "/demo.html",
-    ""
-   ],
-   [
-    "/product_tour",
-    ""
-   ],
-   [
-    "/changelog",
-    ""
-   ],
-   [
-    "/compare",
-    ""
-   ],
-   [
-    "/press",
-    ""
-   ],
-   [
-    "/webinars",
-    ""
-   ],
-   [
-    "/startup-program",
-    ""
-   ],
-   [
-    "/roi-calculator",
-    ""
-   ],
-   [
-    "/status",
-    ""
-   ],
-   [
-    "/brand",
-    ""
-   ],
-   [
-    "/2024/01/why-we-built-it",
-    "post"
-   ],
-   [
-    "/2024/02/what-is-revenue-operations",
-    "post"
-   ],
-   [
-    "/2024/03/crm-data-clean-up",
-    "post"
-   ],
-   [
-    "/2024/04/sales-forecast-template",
-    "post"
-   ],
-   [
-    "/2024/05/five-reports-for-your-board",
-    "post"
-   ],
-   [
-    "/2024/06/how-to-price-a-saas-product",
-    "post"
-   ],
-   [
-    "/2024/07/pipeline-review-agenda",
-    "post"
-   ],
-   [
-    "/2024/08/series-a-metrics",
-    "post"
-   ],
-   [
-    "/2024/09/ai-in-sales-teams",
-    "post"
-   ],
-   [
-    "/2024/10/customer-health-score",
-    "post"
-   ],
-   [
-    "/2024/11/sales-and-marketing-handover",
-    "post"
-   ],
-   [
-    "/2024/12/onboarding-new-sales-reps",
-    "post"
-   ],
-   [
-    "/2025/01/churn-explained",
-    "post"
-   ],
-   [
-    "/2025/02/net-revenue-retention",
-    "post"
-   ],
-   [
-    "/2025/03/annual-planning-guide",
-    "post"
-   ],
-   [
-    "/2025/04/quota-setting",
-    "post"
-   ],
-   [
-    "/2025/05/lead-scoring-basics",
-    "post"
-   ],
-   [
-    "/2025/06/our-2025-roadmap",
-    "post"
-   ],
-   [
-    "/2025/07/q3-product-update",
-    "post"
-   ],
-   [
-    "/2025/08/soc-2-explained",
-    "post"
-   ],
-   [
-    "/2025/09/gdpr-for-sales-teams",
-    "post"
-   ],
-   [
-    "/2025/10/buying-committee-guide",
-    "post"
-   ],
-   [
-    "/features/forecasting",
-    ""
-   ],
-   [
-    "/features/pipeline",
-    ""
-   ],
-   [
-    "/features/reports",
-    ""
-   ],
-   [
-    "/features/alerts",
-    ""
-   ],
-   [
-    "/features/mobile-app",
-    ""
-   ],
-   [
-    "/features/permissions",
-    ""
-   ],
-   [
-    "/features/automations",
-    ""
-   ],
-   [
-    "/customers/orbit",
-    ""
-   ],
-   [
-    "/customers/fieldnote",
-    ""
-   ],
-   [
-    "/customers/lumen",
-    ""
-   ],
-   [
-    "/customers/parcelwise",
-    ""
-   ],
-   [
-    "/customers/harbor",
-    ""
-   ],
-   [
-    "/help/getting-started/import-contacts",
-    ""
-   ],
-   [
-    "/help/getting-started/invite-your-team",
-    ""
-   ],
-   [
-    "/help/getting-started/connect-your-inbox",
-    ""
-   ],
-   [
-    "/help/getting-started/set-up-stages",
-    ""
-   ],
-   [
-    "/help/getting-started/first-report",
-    ""
-   ],
-   [
-    "/category/sales",
-    "archive"
-   ],
-   [
-    "/category/product",
-    "archive"
-   ],
-   [
-    "/category/guides",
-    "archive"
-   ],
-   [
-    "/category/company",
-    "archive"
-   ],
-   [
-    "/privacy-policy",
-    ""
-   ],
-   [
-    "/terms",
-    ""
-   ],
-   [
-    "/cookies",
-    ""
-   ],
-   [
-    "/wp-content/uploads/2025/03/security-overview.pdf",
-    ""
-   ],
-   [
-    "/wp-content/uploads/2025/03/sales-kpi-guide.pdf",
-    ""
-   ]
-  ],
-  "capped": false,
-  "sitemaps": 4,
-  "robots": true,
-  "llms": false,
-  "blocked": [
-   "GPTBot",
-   "ClaudeBot"
-  ],
-  "tools": [
-   "Google Tag Manager",
-   "HubSpot"
-  ],
-  "languages": 0,
-  "origin": "https://acme.example",
-  "slashes": 0,
-  "gtm": "GTM-EXAMPLE",
-  "reads": [
-   {
-    "path": "/",
-    "status": 200,
-    "title": "Acme: the sales forecast your board believes",
-    "description": "Acme shows founders and sales leads which deals will close this quarter, and why.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare",
-     "/features/forecasting",
-     "/customers/orbit",
-     "/old-pricing"
-    ],
-    "tools": [
-     "Google Tag Manager",
-     "HubSpot"
-    ],
-    "types": []
-   },
-   {
-    "path": "/pricing",
-    "status": 200,
-    "title": "Pricing and plans | Acme",
-    "description": "Three plans, billed monthly or yearly. Every plan starts with a 14-day trial.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare",
-     "/old-pricing"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/contact",
-    "status": 200,
-    "title": "Talk to us | Acme",
-    "description": "Write to sales or support. We answer within one working day.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [
-     "Contact Form 7"
-    ],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/demo.html",
-    "status": 200,
-    "title": "Book a demo | Acme",
-    "description": "See Acme with your own pipeline in 30 minutes.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [
-     "HubSpot"
-    ],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager",
-     "HubSpot"
-    ],
-    "types": []
-   },
-   {
-    "path": "/about",
-    "status": 200,
-    "title": "About Acme",
-    "description": "",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/integrations",
-    "status": 200,
-    "title": "Integrations | Acme",
-    "description": "Acme works with your CRM, calendar and inbox.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/compare",
-    "status": 200,
-    "title": "How Acme compares | Acme",
-    "description": "How Acme differs from spreadsheets and larger CRMs.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/features/forecasting",
-    "status": 200,
-    "title": "Forecasting | Acme",
-    "description": "Forecast revenue from your own pipeline, and see what changed since last week.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare",
-     "/features/pipeline"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/features/pipeline",
-    "status": 200,
-    "title": "Pipeline | Acme",
-    "description": "See every deal by stage, owner and age, and which ones have gone quiet.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/customers/orbit",
-    "status": 200,
-    "title": "Orbit closes its quarter two weeks early | Acme",
-    "description": "How Acme helps sales teams plan the quarter.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/partners",
-    "status": 200,
-    "title": "Partners | Acme",
-    "description": "",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/webinars",
-    "status": 404,
-    "title": "",
-    "description": "",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [],
-    "tools": [],
-    "types": []
-   },
-   {
-    "path": "/2024/03/crm-data-clean-up",
-    "status": 200,
-    "title": "Clean up your CRM data | Acme",
-    "description": "How Acme helps sales teams plan the quarter.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare",
-     "/blog/forecast-guide"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/2024/09/ai-in-sales-teams",
-    "status": 200,
-    "title": "AI in sales teams | Acme",
-    "description": "",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/privacy-policy",
-    "status": 200,
-    "title": "Privacy policy | Acme",
-    "description": "How Acme helps sales teams plan the quarter.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   },
-   {
-    "path": "/careers",
-    "status": 200,
-    "title": "Careers | Acme",
-    "description": "How Acme helps sales teams plan the quarter.",
-    "h1": true,
-    "schema": false,
-    "noindex": false,
-    "canonical": "",
-    "forms": [],
-    "links": [
-     "/",
-     "/pricing",
-     "/contact",
-     "/demo.html",
-     "/about",
-     "/integrations",
-     "/compare"
-    ],
-    "tools": [
-     "Google Tag Manager"
-    ],
-    "types": []
-   }
-  ],
-  "tests": [
-   {
-    "path": "/old-pricing",
-    "status": 404,
-    "hops": 0,
-    "end": "/old-pricing"
-   },
-   {
-    "path": "/blog/forecast-guide",
-    "status": 200,
-    "hops": 2,
-    "end": "/2024/04/sales-forecast-template"
-   }
-  ],
-  "old": {
-   "known": 5,
-   "tests": [
-    {
-     "path": "/free-trial",
-     "status": 404,
-     "hops": 0,
-     "end": "/free-trial"
+  "plan": {
+    "title": "Your migration plan",
+    "example": "Example for a made-up website",
+    "search": "Find a URL",
+    "keys": "These pages win customers or hold most of your links. Give each new one the same URL, title and description.",
+    "brief": {
+      "title": "Get the free brief",
+      "text": "One file with every fix, redirect and step of the move. Give it to your team, or to Claude or ChatGPT.",
+      "button": "Download the brief"
     },
-    {
-     "path": "/blog/2023-in-review",
-     "status": 404,
-     "hops": 0,
-     "end": "/blog/2023-in-review"
+    "dev": {
+      "title": "The redirect file, and every URL"
     },
-    {
-     "path": "/teams",
-     "status": 200,
-     "hops": 1,
-     "end": "/"
+    "checks": "What we checked",
+    "types": "URLs by type of page",
+    "tools": "Everything we saw on your pages, and what happens to it when you move.",
+    "us": {
+      "title": "Want us to do it?",
+      "text": "From $4,500, in three to four weeks. After a 30-minute call you get the scope, timeline and fixed price within 48 hours.",
+      "button": "Book a call"
     },
-    {
-     "path": "/plans",
-     "status": 200,
-     "hops": 1,
-     "end": "/pricing"
+    "compare": "Moving to",
+    "saved": "Tick off what is done and your score rises. Your progress stays in this browser.",
+    "launch": {
+      "title": "After launch: does every URL land?",
+      "text": "Enter the staging URL, or your domain after launch. We open up to 80 URLs of this plan there and show which ones don’t land where they should.",
+      "label": "URL of the new website",
+      "button": "Test the new site",
+      "first": "Scan your own website first. Then you can test the new one here.",
+      "none": "We couldn’t open this site. Check the spelling, or if it asks for a password.",
+      "empty": "Enter a website, like new.yourcompany.com."
     },
-    {
-     "path": "/jobs",
-     "status": 200,
-     "hops": 1,
-     "end": "/careers"
+    "heads": {
+      "fixes": "What to fix, in this order",
+      "keys": "Pages to protect",
+      "tools": "Forms and tools"
     }
-   ]
   },
-  "tags": [
-   "Google Analytics",
-   "LinkedIn Insight",
-   "Cookiebot"
+  "checks": [
+    "Every public URL",
+    "What stays and what moves",
+    "Old URLs and dead links",
+    "Google and AI assistants",
+    "Titles and structured data to keep",
+    "Forms, tools and cookies",
+    "Timeline, size and price"
   ],
-  "consent": "",
-  "early": [],
-  "hosts": [
-   {
-    "from": "http://acme.example",
-    "hops": 1,
-    "end": "https://acme.example"
-   },
-   {
-    "from": "http://www.acme.example",
-    "hops": 2,
-    "end": "https://acme.example"
-   },
-   {
-    "from": "https://acme.example",
-    "hops": 0,
-    "end": "https://acme.example"
-   },
-   {
-    "from": "https://www.acme.example",
-    "hops": 1,
-    "end": "https://acme.example"
-   }
-  ]
- },
- "scanned": {
-  "title": "What the website",
-  "titleGrey": "migration planner checks.",
-  "lede": "One scan of your public pages. Then a plan for the platform you are moving to.",
-  "items": [
-   {
-    "icon": "sitemap",
-    "name": "Every URL you have",
-    "text": "We read robots.txt and all your sitemaps. Without a sitemap, we follow the links on your pages."
-   },
-   {
-    "icon": "magnifier",
-    "name": "Old and broken links",
-    "text": "We test links that no sitemap lists, and the old URLs you paste. You see which ones lead nowhere."
-   },
-   {
-    "icon": "repeat",
-    "name": "Redirects you have now",
-    "text": "We follow each one to its end, with http and www too, and show where it takes an extra stop."
-   },
-   {
-    "icon": "robot",
-    "name": "Google and AI access",
-    "text": "Pages that robots.txt, a noindex tag or a wrong canonical keep out of Google, ChatGPT and Claude."
-   },
-   {
-    "icon": "tag",
-    "name": "Titles and descriptions",
-    "text": "Missing and repeated ones on up to 40 key pages, along with main headings and structured data."
-   },
-   {
-    "icon": "article",
-    "name": "Forms that will break",
-    "text": "Forms that only work on your platform today have to be built again. We name each one we see."
-   },
-   {
-    "icon": "shield",
-    "name": "Tags and consent",
-    "text": "Tools hidden in Google Tag Manager, and tracking that starts before visitors say yes."
-   },
-   {
-    "icon": "signpost",
-    "name": "Your redirect map",
-    "text": "For each URL: keep it, send it on with a 301, or check it by hand. On Webflow, Framer, Astro or Next.js."
-   }
-  ]
- },
- "checklist": {
-  "title": "Website migration",
-  "titleGrey": "checklist.",
-  "lede": "Six steps, in this order.",
-  "items": [
-   {
-    "icon": "list",
-    "name": "List every URL",
-    "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to."
-   },
-   {
-    "icon": "folder",
-    "name": "Save your content",
-    "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out."
-   },
-   {
-    "icon": "shield",
-    "name": "Keep what Google reads",
-    "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time."
-   },
-   {
-    "icon": "signpost",
-    "name": "Approve the redirect map",
-    "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage."
-   },
-   {
-    "icon": "plugs",
-    "name": "Connect forms and tools",
-    "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form."
-   },
-   {
-    "icon": "chart-line",
-    "name": "Watch it after launch",
-    "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year."
-   }
-  ]
- },
- "to": [
-  {
-   "href": "services/webflow-development.html",
-   "label": "Webflow"
+  "rules": {
+    "items": [
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "href": "services/webflow-development.html",
+        "redirects": "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan."
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "href": "services/framer-development.html",
+        "redirects": "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin."
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "href": "services/astro-development.html",
+        "redirects": "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern."
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "href": "services/nextjs-development.html",
+        "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel."
+      }
+    ]
   },
-  {
-   "href": "services/framer-development.html",
-   "label": "Framer"
+  "faq": {
+    "eyebrow": "Good to know",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "how-to-plan",
+        "q": "How do you plan a website migration?",
+        "a": "<p>List every URL on the site, mark the ones that bring visitors, and decide for each if it stays or gets a redirect. Then export the content, rebuild the page types, compare old and new pages, and launch with the redirects in place. The planner does the list, the decisions and the redirect file.</p>"
+      },
+      {
+        "id": "what-is-read",
+        "q": "What does the planner read?",
+        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 40 key pages in full. It also tests links on those pages, the www and http versions of your domain, and the URLs you paste beside your own. It looks for forms, tools and a cookie banner, also in your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your URLs instead.</p>"
+      },
+      {
+        "id": "score",
+        "q": "What does the score mean?",
+        "a": "<p>It says how ready the site is to move, from 5 to 100. It starts at 100. Each issue takes points off: 8 for a high one, 4 for a medium one and 1 for a low one. URLs that have to change take off up to 10 more. It measures the work before the move, not the quality of your website.</p>"
+      },
+      {
+        "id": "limits",
+        "q": "What can’t the planner see?",
+        "a": "<p>Which pages earn their place: only Search Console and your analytics know that, so export both first. Pages behind a login, because they aren’t in a sitemap. And what your rankings will do: Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">expects</a> a small or medium site to take a few weeks to settle. If your team is happy and the site is quick, staying is cheaper. <a class=\"link\" href=\"migrations.html#which-stack\">Compare the platforms</a></p>"
+      },
+      {
+        "id": "privacy",
+        "q": "Do you store my website or my plan?",
+        "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it.</p>"
+      },
+      {
+        "id": "urls-change",
+        "q": "Will my URLs change when I switch platforms?",
+        "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
+      },
+      {
+        "id": "not-sitemap",
+        "q": "Is the redirect file ready to use?",
+        "a": "<p>It has the right form, but read it first. The planner knows the URL of a page, not what is on it. If you drop a page, lead its URL to the closest match rather than the homepage. Then test every line after the import. <a class=\"link\" href=\"glossary/301-redirect.html\">How a 301 redirect works</a></p>"
+      },
+      {
+        "id": "with-ai",
+        "q": "Can I use the plan with Claude or ChatGPT?",
+        "a": "<p>Yes. “Download the brief” gives you a text file with the rules for the move, every issue, the titles to keep, the redirects and the to-do list. Give it to your assistant at the start of the work. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> shows the next eight steps with Claude Code.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "How much does the migration cost with Synq?",
+        "a": "<p>The planner is free. A migration by us starts at $4,500 and takes three to four weeks for most marketing sites. Large sites, shops and several languages take longer, and you get a fixed price within 48 hours of the first call. <a class=\"link\" href=\"migrations.html#pricing\">What’s included</a></p>"
+      }
+    ]
   },
-  {
-   "href": "services/astro-development.html",
-   "label": "Astro"
+  "learn": [
+    {
+      "tag": "Service",
+      "name": "Website migrations",
+      "text": "Every route we cover, how we move a site, and what it costs.",
+      "href": "migrations.html"
+    },
+    {
+      "tag": "Route",
+      "name": "Webflow to Astro",
+      "text": "What moves, what has to be rebuilt, and how the URLs stay.",
+      "href": "migrations/webflow-to-astro.html"
+    },
+    {
+      "tag": "Guide",
+      "name": "Migrate with Claude Code",
+      "text": "Eight steps to move a website with an AI assistant.",
+      "href": "insights/migrate-website-with-claude-code.html"
+    },
+    {
+      "tag": "Explained",
+      "name": "301 redirect",
+      "text": "How it works, and why it’s not the same as a 302.",
+      "href": "glossary/301-redirect.html"
+    }
+  ],
+  "example": {
+    "site": "acme.example",
+    "platform": "wordpress",
+    "pages": [
+      [
+        "/",
+        ""
+      ],
+      [
+        "/pricing",
+        ""
+      ],
+      [
+        "/about",
+        ""
+      ],
+      [
+        "/contact",
+        ""
+      ],
+      [
+        "/careers",
+        ""
+      ],
+      [
+        "/security",
+        ""
+      ],
+      [
+        "/integrations",
+        ""
+      ],
+      [
+        "/partners",
+        ""
+      ],
+      [
+        "/demo.html",
+        ""
+      ],
+      [
+        "/product_tour",
+        ""
+      ],
+      [
+        "/changelog",
+        ""
+      ],
+      [
+        "/compare",
+        ""
+      ],
+      [
+        "/press",
+        ""
+      ],
+      [
+        "/webinars",
+        ""
+      ],
+      [
+        "/startup-program",
+        ""
+      ],
+      [
+        "/roi-calculator",
+        ""
+      ],
+      [
+        "/status",
+        ""
+      ],
+      [
+        "/brand",
+        ""
+      ],
+      [
+        "/2024/01/why-we-built-it",
+        "post"
+      ],
+      [
+        "/2024/02/what-is-revenue-operations",
+        "post"
+      ],
+      [
+        "/2024/03/crm-data-clean-up",
+        "post"
+      ],
+      [
+        "/2024/04/sales-forecast-template",
+        "post"
+      ],
+      [
+        "/2024/05/five-reports-for-your-board",
+        "post"
+      ],
+      [
+        "/2024/06/how-to-price-a-saas-product",
+        "post"
+      ],
+      [
+        "/2024/07/pipeline-review-agenda",
+        "post"
+      ],
+      [
+        "/2024/08/series-a-metrics",
+        "post"
+      ],
+      [
+        "/2024/09/ai-in-sales-teams",
+        "post"
+      ],
+      [
+        "/2024/10/customer-health-score",
+        "post"
+      ],
+      [
+        "/2024/11/sales-and-marketing-handover",
+        "post"
+      ],
+      [
+        "/2024/12/onboarding-new-sales-reps",
+        "post"
+      ],
+      [
+        "/2025/01/churn-explained",
+        "post"
+      ],
+      [
+        "/2025/02/net-revenue-retention",
+        "post"
+      ],
+      [
+        "/2025/03/annual-planning-guide",
+        "post"
+      ],
+      [
+        "/2025/04/quota-setting",
+        "post"
+      ],
+      [
+        "/2025/05/lead-scoring-basics",
+        "post"
+      ],
+      [
+        "/2025/06/our-2025-roadmap",
+        "post"
+      ],
+      [
+        "/2025/07/q3-product-update",
+        "post"
+      ],
+      [
+        "/2025/08/soc-2-explained",
+        "post"
+      ],
+      [
+        "/2025/09/gdpr-for-sales-teams",
+        "post"
+      ],
+      [
+        "/2025/10/buying-committee-guide",
+        "post"
+      ],
+      [
+        "/features/forecasting",
+        ""
+      ],
+      [
+        "/features/pipeline",
+        ""
+      ],
+      [
+        "/features/reports",
+        ""
+      ],
+      [
+        "/features/alerts",
+        ""
+      ],
+      [
+        "/features/mobile-app",
+        ""
+      ],
+      [
+        "/features/permissions",
+        ""
+      ],
+      [
+        "/features/automations",
+        ""
+      ],
+      [
+        "/customers/orbit",
+        ""
+      ],
+      [
+        "/customers/fieldnote",
+        ""
+      ],
+      [
+        "/customers/lumen",
+        ""
+      ],
+      [
+        "/customers/parcelwise",
+        ""
+      ],
+      [
+        "/customers/harbor",
+        ""
+      ],
+      [
+        "/help/getting-started/import-contacts",
+        ""
+      ],
+      [
+        "/help/getting-started/invite-your-team",
+        ""
+      ],
+      [
+        "/help/getting-started/connect-your-inbox",
+        ""
+      ],
+      [
+        "/help/getting-started/set-up-stages",
+        ""
+      ],
+      [
+        "/help/getting-started/first-report",
+        ""
+      ],
+      [
+        "/category/sales",
+        "archive"
+      ],
+      [
+        "/category/product",
+        "archive"
+      ],
+      [
+        "/category/guides",
+        "archive"
+      ],
+      [
+        "/category/company",
+        "archive"
+      ],
+      [
+        "/privacy-policy",
+        ""
+      ],
+      [
+        "/terms",
+        ""
+      ],
+      [
+        "/cookies",
+        ""
+      ],
+      [
+        "/wp-content/uploads/2025/03/security-overview.pdf",
+        ""
+      ],
+      [
+        "/wp-content/uploads/2025/03/sales-kpi-guide.pdf",
+        ""
+      ]
+    ],
+    "capped": false,
+    "sitemaps": 4,
+    "robots": true,
+    "llms": false,
+    "blocked": [
+      "GPTBot",
+      "ClaudeBot"
+    ],
+    "tools": [
+      "Google Tag Manager",
+      "HubSpot"
+    ],
+    "languages": 0,
+    "origin": "https://acme.example",
+    "slashes": 0,
+    "gtm": "GTM-EXAMPLE",
+    "reads": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Acme: the sales forecast your board believes",
+        "description": "Acme shows founders and sales leads which deals will close this quarter, and why.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare",
+          "/features/forecasting",
+          "/customers/orbit",
+          "/old-pricing"
+        ],
+        "tools": [
+          "Google Tag Manager",
+          "HubSpot"
+        ],
+        "types": []
+      },
+      {
+        "path": "/pricing",
+        "status": 200,
+        "title": "Pricing and plans | Acme",
+        "description": "Three plans, billed monthly or yearly. Every plan starts with a 14-day trial.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare",
+          "/old-pricing"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/contact",
+        "status": 200,
+        "title": "Talk to us | Acme",
+        "description": "Write to sales or support. We answer within one working day.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [
+          "Contact Form 7"
+        ],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/demo.html",
+        "status": 200,
+        "title": "Book a demo | Acme",
+        "description": "See Acme with your own pipeline in 30 minutes.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [
+          "HubSpot"
+        ],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager",
+          "HubSpot"
+        ],
+        "types": []
+      },
+      {
+        "path": "/about",
+        "status": 200,
+        "title": "About Acme",
+        "description": "",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/integrations",
+        "status": 200,
+        "title": "Integrations | Acme",
+        "description": "Acme works with your CRM, calendar and inbox.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/compare",
+        "status": 200,
+        "title": "How Acme compares | Acme",
+        "description": "How Acme differs from spreadsheets and larger CRMs.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/features/forecasting",
+        "status": 200,
+        "title": "Forecasting | Acme",
+        "description": "Forecast revenue from your own pipeline, and see what changed since last week.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare",
+          "/features/pipeline"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/features/pipeline",
+        "status": 200,
+        "title": "Pipeline | Acme",
+        "description": "See every deal by stage, owner and age, and which ones have gone quiet.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/customers/orbit",
+        "status": 200,
+        "title": "Orbit closes its quarter two weeks early | Acme",
+        "description": "How Acme helps sales teams plan the quarter.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/partners",
+        "status": 200,
+        "title": "Partners | Acme",
+        "description": "",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/webinars",
+        "status": 404,
+        "title": "",
+        "description": "",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [],
+        "tools": [],
+        "types": []
+      },
+      {
+        "path": "/2024/03/crm-data-clean-up",
+        "status": 200,
+        "title": "Clean up your CRM data | Acme",
+        "description": "How Acme helps sales teams plan the quarter.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare",
+          "/blog/forecast-guide"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/2024/09/ai-in-sales-teams",
+        "status": 200,
+        "title": "AI in sales teams | Acme",
+        "description": "",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/privacy-policy",
+        "status": 200,
+        "title": "Privacy policy | Acme",
+        "description": "How Acme helps sales teams plan the quarter.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      },
+      {
+        "path": "/careers",
+        "status": 200,
+        "title": "Careers | Acme",
+        "description": "How Acme helps sales teams plan the quarter.",
+        "h1": true,
+        "schema": false,
+        "noindex": false,
+        "canonical": "",
+        "forms": [],
+        "links": [
+          "/",
+          "/pricing",
+          "/contact",
+          "/demo.html",
+          "/about",
+          "/integrations",
+          "/compare"
+        ],
+        "tools": [
+          "Google Tag Manager"
+        ],
+        "types": []
+      }
+    ],
+    "tests": [
+      {
+        "path": "/old-pricing",
+        "status": 404,
+        "hops": 0,
+        "end": "/old-pricing"
+      },
+      {
+        "path": "/blog/forecast-guide",
+        "status": 200,
+        "hops": 2,
+        "end": "/2024/04/sales-forecast-template"
+      }
+    ],
+    "old": {
+      "known": 5,
+      "tests": [
+        {
+          "path": "/free-trial",
+          "status": 404,
+          "hops": 0,
+          "end": "/free-trial"
+        },
+        {
+          "path": "/blog/2023-in-review",
+          "status": 404,
+          "hops": 0,
+          "end": "/blog/2023-in-review"
+        },
+        {
+          "path": "/teams",
+          "status": 200,
+          "hops": 1,
+          "end": "/"
+        },
+        {
+          "path": "/plans",
+          "status": 200,
+          "hops": 1,
+          "end": "/pricing"
+        },
+        {
+          "path": "/jobs",
+          "status": 200,
+          "hops": 1,
+          "end": "/careers"
+        }
+      ]
+    },
+    "tags": [
+      "Google Analytics",
+      "LinkedIn Insight",
+      "Cookiebot"
+    ],
+    "consent": "",
+    "early": [],
+    "hosts": [
+      {
+        "from": "http://acme.example",
+        "hops": 1,
+        "end": "https://acme.example"
+      },
+      {
+        "from": "http://www.acme.example",
+        "hops": 2,
+        "end": "https://acme.example"
+      },
+      {
+        "from": "https://acme.example",
+        "hops": 0,
+        "end": "https://acme.example"
+      },
+      {
+        "from": "https://www.acme.example",
+        "hops": 1,
+        "end": "https://acme.example"
+      }
+    ]
   },
-  {
-   "href": "services/nextjs-development.html",
-   "label": "Next.js"
-  }
- ],
- "guides": "Related guides.",
- "toLabel": "Move to"
+  "scanned": {
+    "title": "What the website",
+    "titleGrey": "migration planner checks.",
+    "lede": "One scan of your public pages. Then a plan for the platform you are moving to.",
+    "items": [
+      {
+        "icon": "sitemap",
+        "name": "Every URL you have",
+        "text": "We read robots.txt and all your sitemaps. Without a sitemap, we follow the links on your pages."
+      },
+      {
+        "icon": "magnifier",
+        "name": "Old and broken links",
+        "text": "We test links that no sitemap lists, and the old URLs you paste. You see which ones lead nowhere."
+      },
+      {
+        "icon": "repeat",
+        "name": "Redirects you have now",
+        "text": "We follow each one to its end, with http and www too, and show where it takes an extra stop."
+      },
+      {
+        "icon": "robot",
+        "name": "Google and AI access",
+        "text": "Pages that robots.txt, a noindex tag or a wrong canonical keep out of Google, ChatGPT and Claude."
+      },
+      {
+        "icon": "tag",
+        "name": "Titles and descriptions",
+        "text": "Missing and repeated ones on up to 40 key pages, along with main headings and structured data."
+      },
+      {
+        "icon": "article",
+        "name": "Forms that will break",
+        "text": "Forms that only work on your platform today have to be built again. We name each one we see."
+      },
+      {
+        "icon": "shield",
+        "name": "Tags and consent",
+        "text": "Tools hidden in Google Tag Manager, and tracking that starts before visitors say yes."
+      },
+      {
+        "icon": "signpost",
+        "name": "Your redirect map",
+        "text": "For each URL: keep it, send it on with a 301, or check it by hand. On Webflow, Framer, Astro or Next.js."
+      }
+    ]
+  },
+  "checklist": {
+    "title": "Website migration",
+    "titleGrey": "checklist.",
+    "lede": "Six steps, in this order.",
+    "items": [
+      {
+        "icon": "list",
+        "name": "List every URL",
+        "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to."
+      },
+      {
+        "icon": "folder",
+        "name": "Save your content",
+        "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out."
+      },
+      {
+        "icon": "shield",
+        "name": "Keep what Google reads",
+        "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time."
+      },
+      {
+        "icon": "signpost",
+        "name": "Approve the redirect map",
+        "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage."
+      },
+      {
+        "icon": "plugs",
+        "name": "Connect forms and tools",
+        "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form."
+      },
+      {
+        "icon": "chart-line",
+        "name": "Watch it after launch",
+        "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year."
+      }
+    ]
+  },
+  "to": [
+    {
+      "href": "services/webflow-development.html",
+      "label": "Webflow"
+    },
+    {
+      "href": "services/framer-development.html",
+      "label": "Framer"
+    },
+    {
+      "href": "services/astro-development.html",
+      "label": "Astro"
+    },
+    {
+      "href": "services/nextjs-development.html",
+      "label": "Next.js"
+    }
+  ],
+  "guides": "Related guides.",
+  "toLabel": "Move to"
 }

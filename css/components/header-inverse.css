@@ -12,7 +12,6 @@ color:var(--color-text-inverse)}
 .site-header--inverse.is-scrolled{box-shadow:0 var(--border-width-thin) 0 var(--color-border-inverse-default)}
 .site-header--inverse .site-header-logo img{filter:invert(1)}
 .site-header--inverse .menu-button span{background:var(--color-border-inverse)}
-.site-header--inverse .nav-menu-help{--color-text-primary:var(--color-text-on-accent)}
 .site-header--inverse .button.button--primary,body:has(.site-header--inverse) .mobile-nav .button.button--primary{background:var(--color-border-inverse);border-color:var(--color-border-inverse);box-shadow:none;color:var(--color-text-on-accent)}
 body:has(.site-header--inverse) .mobile-nav{background:var(--color-surface-inverse)}
 body:has(.site-header--inverse) .mobile-nav-email.mobile-nav-email{color:var(--color-text-inverse)}

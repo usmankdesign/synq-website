@@ -87,7 +87,7 @@ if (form && board && card && part) {
   $$<HTMLButtonElement>('[data-do]', board).forEach(b => {
     const label = b.textContent;
     b.addEventListener('click', async () => {
-      const said = await (await rules()).deliver(await plan(), b.dataset.do ?? '', b.closest('.planner-mail') ? byId<HTMLInputElement>('planner-mail')!.value : '');
+      const said = await (await rules()).deliver(await plan(), b.dataset.do ?? '');
       b.textContent = said; byId('planner-done')!.textContent = said;
       setTimeout(() => { b.textContent = label; }, 2000);
     });

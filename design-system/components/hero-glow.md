@@ -5,7 +5,7 @@ One quiet light behind the card of a black page header. Used on `/tools/migratio
 
 **Color** `--hero-glow-light`: the accent, yellow, or flame on a page with `accent-flame.css`, at a quarter of its strength.
 
-**Look** the header stays black. The light stands behind the card on the right and shows at its edges only, so it lifts the card and never stands behind the title or the field (Usman, 2027-01-02: "don't overpower"). It moves a few percent and back. Only `transform` moves and the softness comes from the gradient, so it costs no script and no blur filter.
+**Look** the header stays black. The light stands behind the card on the right and shows at its edges only, so it lifts the card and never stands behind the title or the field (Usman, 2027-01-02: "don't overpower"). It moves a few percent and back. It fades out towards the bottom, so a `<Straddle>` below joins without a seam. Only `transform` moves and the softness comes from the gradient, so it costs no script and no blur filter.
 
 **Accessibility** the light is hidden from screen readers. A small round checkbox, "Pause the moving background", stops it without a script. With reduced motion it stands still.
 
