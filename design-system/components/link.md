@@ -3,7 +3,7 @@ The one text link, standalone or inside a sentence: `<TextLink href>` or class `
 
 **Underline** 1px, drawn with a background, always visible at rest; on hover it retracts to the right. It works across lines. Links inside written content (`.prose`, `.accordion-panel`, `.qa-answer`) get the same style without a class.
 
-**Hover** the text turns `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
+**Hover** the text turns `--color-link-hover` (Dark Ember): the same colour a black button turns. On black add `.link--inverse` (orange, `--color-link-inverse-hover`).
 
 **Do** keep the label short and literal. **Don't** append arrows, use the browser's underline, or give a link its own colour. Header, footer and "On this page" menus are navigation, not text links. `tools/consistency.py` checks every link on every page.
 

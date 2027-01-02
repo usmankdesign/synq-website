@@ -26,9 +26,9 @@ One component draws it: `<Picture>` (`src/components/Picture.astro`, `css/compon
 
 ## Color
 
-About 70% black, white, gray and yellow.
+About 70% black, white, gray and orange.
 
-- **Yellow** marks the one thing to look at. On a development page the platform's color (`--color-platform-*`) does that job.
+- **Orange** marks the one thing to look at. On a development page the platform's color (`--color-platform-*`) does that job.
 - **The soft colors** mark what belongs together or how it went (growth, passed and live mint; wrong and removed rose; AI butter; build sky; design peach; strategy lavender): as a colored edge of 4px on the left of a small card or row, never of a large one, a small tile or a pill. Never as the ground of a whole card, column or section.
 - A color always stands with a word or an icon.
 - Inside a dark window, a page, a slide or a card that is white in real life stays white.

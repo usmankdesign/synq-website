@@ -30,7 +30,7 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--elevation-hairline` | `0 1px 0 rgba(0,0,0,.129)` |
 | `--elevation-overlay` | `0 8px 24px -8px rgba(0,0,0,.3)` |
 | `--elevation-raised` | `0 1px 2px rgba(0,0,0,.05),0 4px 12px -4px rgba(0,0,0,.2)` |
-| `--ring-accent` | `inset 0 0 0 1px #FFF1A3` |
+| `--ring-accent` | `inset 0 0 0 1px #FFC3B1` |
 | `--ring-bevel-dark` | `inset 0 1px 0 rgba(255,255,255,.2)` |
 | `--ring-bevel-light` | `inset 0 1px 0 #fff` |
 | `--ring-control` | `inset 0 0 0 1px rgba(0,0,0,.098)` |
@@ -38,13 +38,13 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--ring-control-inverse` | `inset 0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-dot` | `0 0 0 1px #000` |
 | `--ring-halo` | `0 0 0 4px rgba(0,0,0,.05)` |
-| `--ring-halo-accent` | `0 0 0 4px rgba(255,235,105,.2)` |
+| `--ring-halo-accent` | `0 0 0 4px rgba(255,59,1,.224)` |
 | `--ring-media` | `0 0 0 1px rgba(0,0,0,.129)` |
 | `--ring-media-inverse` | `0 0 0 1px rgba(255,255,255,.15)` |
 | `--ring-none` | `inset 0 0 0 1px transparent` |
-| `--ring-note` | `0 0 0 2px #FFEB69` |
+| `--ring-note` | `0 0 0 2px #F55C35` |
 | `--ring-pulse-end` | `0 0 0 8px transparent` |
-| `--ring-pulse-start` | `0 0 0 0 rgba(255,233,113,.65)` |
+| `--ring-pulse-start` | `0 0 0 0 rgba(248,56,0,.608)` |
 | `--ring-selected` | `0 0 0 2px #000` |
 | `--ring-selected-inset` | `inset 0 0 0 2px #000` |
 
@@ -55,7 +55,7 @@ Outlined controls use inset rings (`--ring-*`), which never shift layout on hove
 | `--focus-ring-offset` | 2px |
 | `--focus-ring-width` | 2px |
 
-Every interactive element shows the focus ring on `:focus-visible`: black on light, yellow on black.
+Every interactive element shows the focus ring on `:focus-visible`: black on light, orange on black.
 
 ## Effects
 | Token | Use |

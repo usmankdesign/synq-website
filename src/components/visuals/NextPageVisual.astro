@@ -1,5 +1,5 @@
 ---
-// The pictures of the Next.js page: one plain idea each. Next.js is black, so what is selected is yellow on black and dark gold on white. See design-system/components/tool.md.
+// The pictures of the Next.js page: one plain idea each. Next.js is black, so what is selected is orange on black and dark ember on white. See design-system/components/tool.md.
 import Icon from '../Icon.astro';
 import Bit from '../SceneBit.astro';
 import Picture from '../Picture.astro';
@@ -45,7 +45,7 @@ const Same = ['Website', 'Product'] as const;
 <p class="tool-row tool-join"><Icon name="ui/component" />Same buttons, colors and sign-in</p></Picture>}
 
 {pic === 'why-fresh' && <Picture {...common} wide title="After one edit">
-<div class="tool-box">{[['Pricing', 'Updated just now'], ['Home', 'Ready'], ['Our work', 'Ready']].map(([a, b], i) => <div class:list={['scene-row', !i && 'is-on']}><p><strong>{a}</strong></p><span class="scene-end scene-quiet">{!i && <i class="tool-dot is-yellow"></i>}{b}</span></div>)}</div></Picture>}
+<div class="tool-box">{[['Pricing', 'Updated just now'], ['Home', 'Ready'], ['Our work', 'Ready']].map(([a, b], i) => <div class:list={['scene-row', !i && 'is-on']}><p><strong>{a}</strong></p><span class="scene-end scene-quiet">{!i && <i class="tool-dot is-brand"></i>}{b}</span></div>)}</div></Picture>}
 
 {pic === 'why-code' && <Picture {...common} wide dark title="Your website" end={['pill/gray/In your account']}>
 <div class="tool-box">{[['code', 'You', 'Own everything'], ['plan', 'Next developer', 'Can start today']].map(([f, a, b]) => <div class="scene-row"><Bit v={`face/${f}`} /><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end"><Bit v="ok" /></span></div>)}</div></Picture>}

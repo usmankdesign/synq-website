@@ -3,7 +3,7 @@ Selectable chips for a multi-choice question ("What do you need?").
 
 **Markup** `<div class="choice-group"><label><input type="checkbox" name="services" value="brand"><span>Brand</span></label>...</div>`. The input stays in the DOM for keyboard and screen readers; the span is the chip.
 
-**States** rest: white chip with a grey dot; hover: lighter; checked: black chip with a yellow dot; keyboard focus: black ring.
+**States** rest: white chip with a grey dot; hover: lighter; checked: black chip with a orange dot; keyboard focus: black ring.
 
 **Do** keep options to one or two words, eight at most. **Don't** use it for a single yes/no (use a checkbox field).
 

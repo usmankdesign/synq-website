@@ -43,7 +43,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 {x.kind === 'ab' && <>
 <ul class="visual-pair">{x.variants.map(([name, title, button, rate, width]: string[], i: number) => <li class="visual-card visual-stack" style={at(i * 3)}><p class="visual-row is-between"><strong>{name}</strong>{i === 1 && <b class="visual-pill is-on">{x.win}</b>}</p>
 <div class="visual-mini"><p><strong class="visual-mini-title">{title}</strong><b class:list={['visual-button', !i && 'is-light']}>{button}</b></p></div>
-<p class="visual-rate"><strong>{rate}</strong><span class="visual-quiet">{x.unit}</span></p><p class="visual-meter"><i class={i ? 'is-yellow' : ''} style={`width:${width}`}></i></p></li>)}</ul>
+<p class="visual-rate"><strong>{rate}</strong><span class="visual-quiet">{x.unit}</span></p><p class="visual-meter"><i class={i ? 'is-brand' : ''} style={`width:${width}`}></i></p></li>)}</ul>
 <p class="visual-row is-between visual-quiet"><span>{x.foot[0]}</span><span>{x.foot[1]}</span></p>
 </>}
 
@@ -68,7 +68,7 @@ const icon = (name: string) => `ui/${name}` as IconName;
 <p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
 {x.rows.map(([name, face, a, b, c]: string[], i: number) => <p style={at(i * 2)}><span class="visual-row"><img class="visual-face" src={face} alt="" loading="lazy">{name}</span>{[a, b, c].map(v => <span><i class:list={['visual-toggle', v && 'is-on']}></i></span>)}</p>)}
 </div>}
-{x.kind === 'people' && <div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="yellow" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-button">{x.note[3]}</b></div>}
+{x.kind === 'people' && <div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone="brand" /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p><b class="visual-button">{x.note[3]}</b></div>}
 
 {x.kind === 'crm' && <div class="visual-paper"><div class="visual-merge visual-lead">
 <div class="visual-card visual-stack"><p><strong>{x.form[0]}</strong></p>{x.fields.map(([name, value]: string[]) => <p class="visual-input"><span class="visual-quiet">{name}</span><span>{value}</span></p>)}<b class="visual-button">{x.form[1]}</b></div>

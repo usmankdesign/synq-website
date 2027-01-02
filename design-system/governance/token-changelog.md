@@ -2,6 +2,11 @@
 
 Every change to `css/tokens.css` is logged here, newest first.
 
+## 11.0.0
+**Changed, primitive:** the accent scale is orange: `--color-yellow-1` to `-12` and their alpha twins became `--color-orange-*` with new values (9 Signal Orange `#F55C35`, 12 Dark Ember `#4A1B0E`). All twelve steps now go from light to dark.
+**Added:** `--color-butter`, `--color-butter-light` (butter was yellow-6), `--color-accent-butter-soft`. **Renamed:** `--agent-yellow*` to `--agent-mark*`, the tone `is-yellow` to `is-brand`.
+**Removed:** `--color-flame`, `--color-flame-light`, `--color-accent-flame`, `--color-accent-flame-soft`, `--color-gold-black`, `--color-surface-gold-black`, and the stylesheet `accent-flame.css`: the trial became the rule.
+
 ## 10.0.0
 **Removed, primitive:** `--color-orange-*`, `--color-blue-*`, `--color-pink-*` and their alpha twins (72). **Removed, semantic:** `--color-accent-orange*`, `--color-accent-blue*`, `--color-accent-pink*` (15). Use instead: orange to peach, blue to sky (or mint for passed and added), pink to rose (or lavender for strategy), `-strong` to `--color-text-primary`, `-line` to the color itself, `-faint` to `-soft`.
 **Added, primitive:** `--color-peach`, `-rose`, `-lavender`, `-sky`, `-mint`, each with `-light`; `--color-deep-<name>-from`, `-to`, `-turn` for gold, violet, cobalt, ember, forest and midnight; `--color-gold-black`. **Added, semantic:** `--color-accent-<soft color>` and `-soft`, `--color-accent-butter`, `--effect-deep-<name>`, `--effect-soft-flow`, `--color-surface-subtle`, `--color-surface-gold-black`.

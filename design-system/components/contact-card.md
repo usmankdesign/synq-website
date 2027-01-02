@@ -5,7 +5,7 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 
 **Use** on a white section, beside or above a list of answers. One per page. The page sets the space above it.
 
-**States** the LinkedIn badge turns yellow on hover and shows the black focus ring; the email link turns Dark Gold on hover, like every text link.
+**States** the LinkedIn badge turns orange on hover and shows the black focus ring; the email link turns Dark Ember on hover, like every text link.
 
 **Tokens** `--contact-card-avatar-size`, `--contact-card-avatar-radius`, `--contact-card-social-*`, `--contact-card-title-*`, `--contact-card-text-*`, `--contact-card-actions-*`.
 

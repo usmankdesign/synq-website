@@ -42,7 +42,7 @@ The [GitHub Brand Toolkit](https://brand.github.com/) is a good public example. 
 ```pair
 + A rule people can use
 Logo: never smaller than 24 pixels high
-Black text on yellow, never white
+Black text on orange, never white
 Headlines in sentence case, no full stop
 Say "customers", not "users"
 - A rule that helps nobody
@@ -64,9 +64,9 @@ A useful test: give the document to someone outside marketing and ask for a soci
 
 ```file
 # Brand on a page (example)
-Logo       logo.svg, on white, black or yellow
+Logo       logo.svg, on white, black or orange
 Space      The height of the first letter on every side
-Colors     Ink #171717   Paper #FFFFFF   Yellow #FFEB69
+Colors     Ink #171717   Paper #FFFFFF   Orange #F55C35
 Type       Inter 600 for headlines, 400 for text
 Voice      Short sentences. Say what it does, then why.
 Files      brand.example.com

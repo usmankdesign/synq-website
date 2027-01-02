@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 11.0.0 · 2027-01-02
+- Signal Orange `#F55C35` takes the place of the yellow on the whole site, and Dark Ember `#4A1B0E` the place of the dark gold (Usman: "replace our yellow color with this orange"). The orange marks small things: dots, bars, checks, the chosen part of a picture. Labels use its light tint. Text on it is near-black. The favicon, the app icons and the share pictures of the articles follow. Butter stays a soft color for "medium" and AI.
+- Migration planner (Usman): WordPress and Sanity are no longer platforms to move to. A site that runs on them can still be planned.
+- The checklist in "The move" is three light gray cards, one for each part of the move, with the platform's logo on a tile and a check mark on every step.
+- "Get this plan by email" works without a key: the request reaches the studio, which sends the plan itself. With `RESEND_API_KEY` the visitor gets it at once.
+- Headings in two lines have a space between the lines, so search engines and screen readers no longer read two words as one.
+
 ## 10.3.0 · 2027-01-02
 - Four route pages under `/migrations`: WordPress to Webflow, WordPress to Framer, WordPress to Astro and Wix to Framer (Usman: everything both other agencies have). One layout (`src/pages/migrations/[route].astro`), one data file each in `src/data/routes/`: why teams move, the two platforms compared, what comes along, results, steps, when to stay, prices, sources and questions. The route planner on `/migrations` opens them.
 - `<MethodCards>`: a bold first word in a note stands out, for the state of each part.

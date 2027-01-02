@@ -3,7 +3,7 @@
 // Finished interface cards on the Mist stage, each kind built differently, after the references Usman sent on 2026-12-31:
 // a flow with colored heads, a settings window, a gauge with two cards, a list of soft rows, two stacked cards, a small dashboard.
 // The craft they share: large corners, much air, an outline icon and a title in the head with a status on the right, a gray label over a black value.
-// No phones, at most about 340px high. The content fits every kind of client. About 90% black, white, gray and yellow, 10% extended color.
+// No phones, at most about 340px high. The content fits every kind of client. About 90% black, white, gray and orange, 10% extended color.
 // Shared parts come from ResultVisual. See design-system/components/result-visual.md.
 import Icon from '../Icon.astro';
 import Tile from './Tile.astro';
@@ -32,7 +32,7 @@ const chart = 'M0 73C6 74 11 76 17 77S27 76 33 74S44 71 50 64S60 45 67 37S77 25 
 {x.kind === 'platforms' && <Fragment>
 <div class="app-side"><p class="visual-quiet">{x.side}</p><ul>{x.menu.map(([m, name, n]: string[], i: number) => <li class:list={[!i && 'is-on']}><Icon name={icon(m)} />{name}<b>{n}</b></li>)}</ul>
 <p class="visual-quiet">{x.follows}</p><ul>{x.checks.map((t: string) => <li><i class="app-check"><Icon name="check" /></i>{t}</li>)}</ul></div>
-<div class="app-parts">{x.parts.map(([m, name]: string[], i: number) => <div class="app-card" style={at(1 + i * 2)}><p class="app-head"><Icon name={icon(m)} /><span class="app-title">{name}</span><b class="visual-pill is-yellow">{x.sync}</b></p>
+<div class="app-parts">{x.parts.map(([m, name]: string[], i: number) => <div class="app-card" style={at(1 + i * 2)}><p class="app-head"><Icon name={icon(m)} /><span class="app-title">{name}</span><b class="visual-pill is-brand">{x.sync}</b></p>
 <div class="app-both">{['apple', 'android'].map((os, k) => <div><Icon name={icon(os)} />
 {!i ? <p class="app-nav"><Icon name={icon(k ? 'arrow-left' : 'back')} />{k ? <span>{x.nav[1]}</span> : <b>{x.nav[0]}</b>}</p>
 : k ? <p class="app-days">{x.days.map((d: string, n: number) => <span class:list={[n === 1 && 'is-on']}>{d}</span>)}</p>
@@ -61,7 +61,7 @@ const chart = 'M0 73C6 74 11 76 17 77S27 76 33 74S44 71 50 64S60 45 67 37S77 25 
 <p class="app-head"><span class="app-title">{x.name}</span><b class="app-date"><Icon name={icon('calendar')} />{x.date}</b></p>
 <ul>{x.stats.map(([m, tone, n, t]: string[], i: number) => <li class="app-card" style={at(1 + i)}><Tile icon={m} tone={tone} /><p class="visual-name"><span class="app-title">{n}</span><span class="visual-quiet">{t}</span></p></li>)}</ul>
 <div class="app-card app-plot"><p class="visual-quiet">{x.scale.map((t: string) => <span>{t}</span>)}</p><div class="app-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${chart}V100H0Z`} /><path d={chart} /></svg><i></i>
-<p class="app-tip" style={at(5)}><span class="visual-quiet">{x.tip[0]}</span><span class="visual-row"><b>{x.tip[1]}</b><b class="visual-pill is-yellow">{x.tip[2]}</b></span></p></div><p class="app-ends visual-quiet">{x.weeks.map((w: string) => <span>{w}</span>)}</p></div>
+<p class="app-tip" style={at(5)}><span class="visual-quiet">{x.tip[0]}</span><span class="visual-row"><b>{x.tip[1]}</b><b class="visual-pill is-brand">{x.tip[2]}</b></span></p></div><p class="app-ends visual-quiet">{x.weeks.map((w: string) => <span>{w}</span>)}</p></div>
 </Fragment>}
 </div>
 </ResultVisual>

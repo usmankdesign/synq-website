@@ -551,7 +551,7 @@
           "Works without sound",
           "One clear next step"
         ],
-        "example": {"kind": "player", "dark": true, "say": "People understand before they scroll on", "title": "Launch film", "alt": "A video player with an animated product film: a laptop order on a blue ground. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step", "time": ["0:14", "1:00"], "parts": [["Problem", "0:00", 18, "wait", "peach"], ["Product", "0:11", 46, "laptop", "sky"], ["Proof", "0:38", 20, "growth", "rose"], ["Next step", "0:50", 16, "cursor", "yellow"]], "done": "Clear in 60 seconds", "app": "film", "tool": ["60 s", "sky"], "still": ["laptop", "Laptop 14", "Ordered in two minutes"]}
+        "example": {"kind": "player", "dark": true, "say": "People understand before they scroll on", "title": "Launch film", "alt": "A video player with an animated product film: a laptop order on a blue ground. Below the picture are the controls, and four chapters with their times: problem, product, proof and next step", "time": ["0:14", "1:00"], "parts": [["Problem", "0:00", 18, "wait", "peach"], ["Product", "0:11", 46, "laptop", "sky"], ["Proof", "0:38", 20, "growth", "rose"], ["Next step", "0:50", 16, "cursor", "brand"]], "done": "Clear in 60 seconds", "app": "film", "tool": ["60 s", "sky"], "still": ["laptop", "Laptop 14", "Ordered in two minutes"]}
       },
       {
         "id": "approve",
@@ -563,7 +563,7 @@
           "Script first, then pictures",
           "Notes in one place"
         ],
-        "example": {"kind": "board", "say": "You approve every scene first", "title": "Storyboard", "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line", "scenes": [["Empty desk", "0:00", "wait", "peach"], ["Order", "0:08", "cart", "sky"], ["Packed", "0:18", "orders", "rose"], ["On the way", "0:28", "truck", "sky"], ["First day", "0:40", "laptop", "peach"], ["Your logo", "0:54", "sparkle", "yellow"]], "note": ["Scene 4", "Can this line be shorter?"], "done": "No surprises at the end", "app": "board", "tool": ["5 of 6 approved", "yellow"]}
+        "example": {"kind": "board", "say": "You approve every scene first", "title": "Storyboard", "alt": "A storyboard with six scenes in order, each with a picture and its time. Five are approved and one has a comment that asks for a shorter line", "scenes": [["Empty desk", "0:00", "wait", "peach"], ["Order", "0:08", "cart", "sky"], ["Packed", "0:18", "orders", "rose"], ["On the way", "0:28", "truck", "sky"], ["First day", "0:40", "laptop", "peach"], ["Your logo", "0:54", "sparkle", "brand"]], "note": ["Scene 4", "Can this line be shorter?"], "done": "No surprises at the end", "app": "board", "tool": ["5 of 6 approved", "brand"]}
       },
       {
         "id": "rhythm",
@@ -587,7 +587,7 @@
           "Shows cause and effect",
           "Never makes people wait"
         ],
-        "example": {"kind": "timeline", "say": "Short enough to never be in the way", "title": "Add to order", "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part, in its own color, starts a little after the one before, over 0.6 seconds in all", "card": ["headphones", "Headphones", "$180", "Add to order"], "layers": [["Card", "layout", 0, 46, "sky"], ["Picture", "image", 14, 60, "peach"], ["Price", "title", 34, 74, "rose"], ["Button", "cursor", 52, 92, "yellow"]], "marks": ["0 s", "0.2", "0.4", "0.6 s"], "done": "Over in 0.6 seconds", "app": "layers", "tool": ["0.6 s"]}
+        "example": {"kind": "timeline", "say": "Short enough to never be in the way", "title": "Add to order", "alt": "An animation tool. On top is the card it moves, with a picture, a price and a button. Below is a timeline where each part, in its own color, starts a little after the one before, over 0.6 seconds in all", "card": ["headphones", "Headphones", "$180", "Add to order"], "layers": [["Card", "layout", 0, 46, "sky"], ["Picture", "image", 14, 60, "peach"], ["Price", "title", 34, 74, "rose"], ["Button", "cursor", 52, 92, "brand"]], "marks": ["0 s", "0.2", "0.4", "0.6 s"], "done": "Over in 0.6 seconds", "app": "layers", "tool": ["0.6 s"]}
       },
       {
         "id": "sizes",
@@ -612,7 +612,7 @@
           "A still version for everyone",
           "Pause where it loops"
         ],
-        "example": {"kind": "export", "say": "It looks good and opens quickly", "title": "Files for the website", "alt": "A table with three animation files, where they play and their small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture", "rows": [["Hero film", "Homepage", "640 KB", "film", "sky"], ["Icon set", "Menu", "18 KB", "sparkle", "peach"], ["Button", "Every page", "1 KB", "cursor", "rose"]], "sum": ["659 KB of 1 MB", 66], "switch": ["Reduced motion", "Shows a still picture"], "done": "Fast on any phone", "app": "export", "tool": ["Ready", "yellow"], "cols": ["File", "Plays on", "Size"]}
+        "example": {"kind": "export", "say": "It looks good and opens quickly", "title": "Files for the website", "alt": "A table with three animation files, where they play and their small sizes, 659 KB together out of the 1 MB a page may use, and a switch for reduced motion that shows a still picture", "rows": [["Hero film", "Homepage", "640 KB", "film", "sky"], ["Icon set", "Menu", "18 KB", "sparkle", "peach"], ["Button", "Every page", "1 KB", "cursor", "rose"]], "sum": ["659 KB of 1 MB", 66], "switch": ["Reduced motion", "Shows a still picture"], "done": "Fast on any phone", "app": "export", "tool": ["Ready", "brand"], "cols": ["File", "Plays on", "Size"]}
       }
     ]
   },

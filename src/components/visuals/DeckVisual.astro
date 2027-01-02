@@ -20,7 +20,7 @@ const at = (i: number) => `--i:${i}`;
 </div>}
 {x.kind === 'slide' && <div class="visual-versions">
 <div><p class="visual-quiet">{x.labels[0]}</p><div class="visual-slide is-old"><strong>{x.old[0]}</strong><ul>{x.old.slice(1).map((t: string) => <li>{t}</li>)}</ul><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20V0A20 20 0 0 1 37.300 30Z" /><path d="M20 20L37.300 30A20 20 0 0 1 2.700 30Z" /><path d="M20 20L2.700 30A20 20 0 0 1 20 0Z" /></svg></div></div>
-<div style={at(4)}><b class="visual-pill is-on">{x.labels[1]}</b><div class="visual-slide is-sky"><div class="visual-card is-float visual-row"><Tile icon={x.still[0]} tone="yellow" /><p class="visual-name"><strong>{x.still[1]}</strong><span class="visual-quiet">{x.still[2]}</span></p><CheckMark /></div><p class="visual-line">{x.line}</p><span class="visual-page-number">{x.page}</span></div></div>
+<div style={at(4)}><b class="visual-pill is-on">{x.labels[1]}</b><div class="visual-slide is-sky"><div class="visual-card is-float visual-row"><Tile icon={x.still[0]} tone="brand" /><p class="visual-name"><strong>{x.still[1]}</strong><span class="visual-quiet">{x.still[2]}</span></p><CheckMark /></div><p class="visual-line">{x.line}</p><span class="visual-page-number">{x.page}</span></div></div>
 </div>}
 {x.kind === 'growth' && <>
 <p class="visual-line">{x.headline}</p><p class="visual-quiet">{x.label}</p>

@@ -46,33 +46,33 @@
   --color-gray-a11:rgba(0,0,0,.753);
   --color-gray-a12:rgba(0,0,0,.922);
 
-  /* Colour: yellow scale (9 Bright Yellow, 12 Dark Gold) */
-  --color-yellow-1:#fffef9;
-  --color-yellow-2:#fffdf0;
-  --color-yellow-3:#fffbe1;
-  --color-yellow-4:#FFF7C7;
-  --color-yellow-5:#fff6bc;
-  --color-yellow-6:#FFF1A3;
-  --color-yellow-7:#fff196;
-  --color-yellow-8:#ffee80;
-  --color-yellow-9:#FFEB69;
-  --color-yellow-10:#F5DA3D;
-  --color-yellow-11:#7A6200;
-  --color-yellow-12:#3A341C;
+  /* Colour: orange scale (9 Signal Orange, 12 Dark Ember) */
+  --color-orange-1:#FFFCFB;
+  --color-orange-2:#FFF6F3;
+  --color-orange-3:#FFEDE7;
+  --color-orange-4:#FFE1D8;
+  --color-orange-5:#FFD3C6;
+  --color-orange-6:#FFC3B1;
+  --color-orange-7:#FFAA91;
+  --color-orange-8:#FB8664;
+  --color-orange-9:#F55C35;
+  --color-orange-10:#E34A22;
+  --color-orange-11:#B23612;
+  --color-orange-12:#4A1B0E;
 
-  /* Colour: yellow alpha */
-  --color-yellow-a1:rgba(255,235,105,.04);
-  --color-yellow-a2:rgba(255,235,105,.1);
-  --color-yellow-a3:rgba(255,235,105,.2);
-  --color-yellow-a4:rgba(255,234,108,.38);
-  --color-yellow-a5:rgba(255,235,105,.45);
-  --color-yellow-a6:rgba(255,233,113,.65);
-  --color-yellow-a7:rgba(255,235,105,.7);
-  --color-yellow-a8:rgba(255,235,105,.85);
-  --color-yellow-a9:rgba(255,235,105,1);
-  --color-yellow-a10:rgba(242,206,0,.761);
-  --color-yellow-a11:rgba(122,98,0,1);
-  --color-yellow-a12:rgba(34,27,0,.89);
+  /* Colour: orange alpha */
+  --color-orange-a1:rgba(255,68,5,.016);
+  --color-orange-a2:rgba(255,68,5,.048);
+  --color-orange-a3:rgba(255,66,2,.095);
+  --color-orange-a4:rgba(255,59,0,.153);
+  --color-orange-a5:rgba(255,59,1,.224);
+  --color-orange-a6:rgba(255,59,0,.306);
+  --color-orange-a7:rgba(255,58,0,.432);
+  --color-orange-a8:rgba(248,56,0,.608);
+  --color-orange-a9:rgba(242,49,0,.793);
+  --color-orange-a10:rgba(223,46,0,.867);
+  --color-orange-a11:rgba(172,39,0,.93);
+  --color-orange-a12:rgba(64,14,0,.946);
 
   /* Colour: red scale (feedback; 11 error red) */
   --color-red-1:#fffcfc;
@@ -102,14 +102,9 @@
   --color-red-a11:rgba(188,23,0,.882);
   --color-red-a12:rgba(85,0,13,.91);
 
-  /* Colour: gold black */
-  --color-gold-black:#14120A;
-
-  /* Colour: flame, in place of the yellow on single tool pages (near-black text) */
-  --color-flame:#F55C35;
-  --color-flame-light:#FFC3B1;
-
   /* Colour: soft colors of the extended palette, each with a light tint (black text) */
+  --color-butter:#FFF1A3;
+  --color-butter-light:#FFF8D1;
   --color-lavender:#DCD0FF;
   --color-lavender-light:#EEE8FF;
   --color-mint:#C0F0DA;
@@ -329,9 +324,9 @@
   /* ======== 2. SEMANTIC ======== */
 
   /* Colour: text */
-  --color-text-accent-on-dark:var(--color-yellow-9);
-  --color-text-accent-strong:var(--color-yellow-12);
-  --color-text-code-string:var(--color-yellow-a7);
+  --color-text-accent-on-dark:var(--color-orange-9);
+  --color-text-accent-strong:var(--color-orange-12);
+  --color-text-code-string:var(--color-orange-7);
   --color-text-danger:var(--color-red-11);
   --color-text-disabled:var(--color-gray-a8);
   --color-text-inverse:var(--color-white);
@@ -351,8 +346,7 @@
   --color-bg-page:var(--color-gray-1);
   --color-surface-disabled:var(--color-gray-a3);
   --color-surface-glass:var(--color-white-a3);
-  --color-surface-glow:var(--color-yellow-a3);
-  --color-surface-gold-black:var(--color-gold-black);
+  --color-surface-glow:var(--color-orange-a5);
   --color-surface-hover-subtle:var(--color-gray-a3);
   --color-surface-inverse:var(--color-black);
   --color-surface-inverse-panel:color-mix(in srgb,var(--color-white) 12%,var(--color-black));
@@ -386,11 +380,10 @@
   --color-ornament-strong:var(--color-gray-a7);
 
   /* Colour: accent and focus */
-  --color-accent:var(--color-yellow-9);
-  --color-accent-butter:var(--color-yellow-6);
-  --color-accent-faint:var(--color-yellow-4);
-  --color-accent-flame:var(--color-flame);
-  --color-accent-flame-soft:var(--color-flame-light);
+  --color-accent:var(--color-orange-9);
+  --color-accent-butter:var(--color-butter);
+  --color-accent-butter-soft:var(--color-butter-light);
+  --color-accent-faint:var(--color-orange-4);
   --color-accent-lavender:var(--color-lavender);
   --color-accent-lavender-soft:var(--color-lavender-light);
   --color-accent-mint:var(--color-mint);
@@ -401,8 +394,8 @@
   --color-accent-rose-soft:var(--color-rose-light);
   --color-accent-sky:var(--color-sky);
   --color-accent-sky-soft:var(--color-sky-light);
-  --color-accent-soft:var(--color-yellow-6);
-  --color-accent-strong:var(--color-yellow-12);
+  --color-accent-soft:var(--color-orange-6);
+  --color-accent-strong:var(--color-orange-12);
   --color-focus-ring:var(--color-gray-12);
 
   /* Effects: masks, scrims, textures */
@@ -424,7 +417,7 @@
   --effect-scrim-bottom:linear-gradient(180deg,transparent 50%,var(--color-black-a8));
   --effect-scrim-bottom-lg:linear-gradient(180deg,transparent 45%,var(--color-black-a9));
   --effect-scrim-bottom-sm:linear-gradient(180deg,transparent 55%,var(--color-black-a8));
-  --effect-soft-flow:linear-gradient(100deg,var(--color-yellow-6),var(--color-peach) 20%,var(--color-rose) 40%,var(--color-lavender) 60%,var(--color-sky) 80%,var(--color-mint));
+  --effect-soft-flow:linear-gradient(100deg,var(--color-butter),var(--color-peach) 20%,var(--color-rose) 40%,var(--color-lavender) 60%,var(--color-sky) 80%,var(--color-mint));
 
   /* Typography roles: size, line height, tracking, weight */
   --text-body-letter-spacing:var(--letter-spacing-n0p01);
@@ -545,7 +538,7 @@
   --elevation-hairline:0 var(--border-width-thin) 0 var(--color-border-default);
   --elevation-overlay:var(--shadow-2);
   --elevation-raised:var(--shadow-1);
-  --ring-accent:inset 0 0 0 1px var(--color-yellow-6);
+  --ring-accent:inset 0 0 0 1px var(--color-orange-6);
   --ring-bevel-dark:inset 0 1px 0 var(--color-white-a4);
   --ring-bevel-light:inset 0 1px 0 var(--color-white);
   --ring-control:inset 0 0 0 1px var(--color-border-control);
@@ -553,13 +546,13 @@
   --ring-control-inverse:inset 0 0 0 1px var(--color-white-a3);
   --ring-dot:0 0 0 1px var(--color-black);
   --ring-halo:0 0 0 4px var(--color-black-a1);
-  --ring-halo-accent:0 0 0 4px var(--color-yellow-a3);
+  --ring-halo-accent:0 0 0 4px var(--color-orange-a5);
   --ring-media:0 0 0 1px var(--color-border-default);
   --ring-media-inverse:0 0 0 1px var(--color-white-a3);
   --ring-none:inset 0 0 0 1px transparent;
-  --ring-note:0 0 0 2px var(--color-yellow-9);
+  --ring-note:0 0 0 2px var(--color-orange-9);
   --ring-pulse-end:0 0 0 8px transparent;
-  --ring-pulse-start:0 0 0 0 var(--color-yellow-a6);
+  --ring-pulse-start:0 0 0 0 var(--color-orange-a8);
   --ring-selected:0 0 0 2px var(--color-black);
   --ring-selected-inset:inset 0 0 0 2px var(--color-black);
 
@@ -705,8 +698,8 @@
   --agent-demo-bg:var(--color-surface-raised);
   --agent-demo-height:var(--size-320);
   --agent-line:var(--color-border-default);
-  --agent-yellow:var(--color-accent-soft);
-  --agent-yellow-label:var(--color-accent-faint);
+  --agent-mark:var(--color-accent-soft);
+  --agent-mark-label:var(--color-accent-faint);
 
   /* Visual */
   --visual-bg:var(--color-surface-raised);

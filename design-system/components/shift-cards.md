@@ -3,7 +3,7 @@ Then, now and with us: three cards on a line that fills as time passes. Used for
 
 **Markup** `<ShiftCards cards={[{ when, title, text?, items?, points? }]} />`. `items` become check marks, `points` are pairs of a name and a text.
 
-**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined yellow, then full yellow.
+**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined orange, then full orange.
 
 **Layout** three in a row, one below the other up to 1000px.
 

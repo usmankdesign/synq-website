@@ -4,8 +4,8 @@
 
 | Pattern | Rule |
 |---|---|
-| Text link hover | Colour shifts to the button hover background (Dark Gold on light, Yellow on dark) and the 1px underline retracts to the right. One style for every text link |
-| Button hover | `.button` border goes black; `.button.button--primary` turns Dark Gold; the `.status-dot` scales 1.6× |
+| Text link hover | Colour shifts to the button hover background (Dark Ember on light, Orange on dark) and the 1px underline retracts to the right. One style for every text link |
+| Button hover | `.button` border goes black; `.button.button--primary` turns Dark Ember; the `.status-dot` scales 1.6× |
 | Plus/minus toggle | Outline only at rest, white fill on row hover, black fill with white icon when open |
 | Accordion (FAQ, services) | One row open at a time, height animates with `--ease-standard` |
 | Filter chips (Work) | Single select, selected chip black; grid filters without page reload |

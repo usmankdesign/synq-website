@@ -595,7 +595,7 @@
           "Mapped from start to result",
           "Checked with your engineers"
         ],
-        "example": {"kind": "flow", "say": "Nobody gets stuck on the way", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": ["100%"], "nodes": [["cart", "Cart", "1 item, $1,200", "sky"], ["card", "Payment", "Card or invoice", "peach"], ["done", "Order placed", "Receipt sent", "yellow"], ["retry", "Try another card", "Cart is saved", "rose"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
+        "example": {"kind": "flow", "say": "Nobody gets stuck on the way", "app": "flow", "title": "Checkout flow", "alt": "A flow editor. Cart leads to payment, and payment splits in two: approved ends with the order placed, declined offers another card and leads back to payment", "tool": ["100%"], "nodes": [["cart", "Cart", "1 item, $1,200", "sky"], ["card", "Payment", "Card or invoice", "peach"], ["done", "Order placed", "Receipt sent", "brand"], ["retry", "Try another card", "Cart is saved", "rose"]], "turns": ["Approved", "Declined"], "done": "Every path ends well"}
       },
       {
         "id": "data",
@@ -621,7 +621,7 @@
           "Approve, edit or undo",
           "Clear when it is not sure"
         ],
-        "example": {"kind": "agent", "say": "Nothing changes without a yes", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "tool": ["To review", "yellow"], "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
+        "example": {"kind": "agent", "say": "Nothing changes without a yes", "app": "receipt", "title": "Invoice 1042", "alt": "An invoice in a table with the same laptop on two lines, one of them marked. Below it an assistant suggests removing that line, names the two files it compared, shows the new total and waits for a person to approve", "tool": ["To review", "brand"], "cols": ["Item", "Qty", "Amount"], "lines": [["Laptop 14", "1", "$1,200"], ["Laptop 14", "1", "$1,200"], ["Keyboard", "2", "$180"]], "flag": "Duplicate", "ask": "Remove the second laptop?", "why": "One was ordered and one arrived.", "label": "Compared", "files": ["Order", "Delivery note"], "total": ["New total", "$2,580", "$1,380"], "buttons": ["Approve", "Edit", "Ignore"], "done": "A person decides"}
       },
       {
         "id": "states",

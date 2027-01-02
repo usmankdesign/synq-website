@@ -40,9 +40,9 @@ Pill-shaped action in four forms: outline (default), solid black, white on dark 
 
 **Surface** every form has a thin border darker than its fill, a soft fill from light at the top to dark at the bottom (`--effect-raised-dark`, `--effect-raised-light`) and a one pixel light line inside the top edge (`--ring-bevel-dark`, `--ring-bevel-light`). Hover changes `background-color` only, so the surface stays.
 
-**States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Gold (`--color-accent-strong`); every button shows the black focus ring.
+**States** outline: border turns `--color-border-strong` on hover; ink: background turns Dark Ember (`--color-accent-strong`); every button shows the black focus ring.
 
-**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** add a status dot, append arrows to the label, put two `.button--primary` buttons side by side, or use yellow as a button fill.
+**Do** write the action as a verb phrase ("See the work"), sentence case. **Don't** add a status dot, append arrows to the label, put two `.button--primary` buttons side by side, or use orange as a button fill.
 """, '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="button button--primary" href="#">Book a call</a><a class="button" href="#">See the work</a><a class="button button--primary button--sm" href="#">Compact</a></div>'
  '<div style="margin-top:16px;padding:20px;border-radius:var(--radius-24);background:var(--color-surface-inverse);display:flex;gap:12px;flex-wrap:wrap"><a class="button button--inverse" href="#">Book a call</a><a class="button" style="color:#fff;border-color:var(--color-border-inverse-default)" href="#">hello@synq.design</a></div>')
 
@@ -50,9 +50,9 @@ comp('Tag', 'Content', 150, """
 # Tag
 Short, non-interactive label for an industry, a stage or a feature. Every tag has a light one-pixel border inside its edge.
 
-**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (yellow: funding stage), `.tag--soft` (soft yellow with Dark Gold text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
+**Variants** base (32px, white: on Mist cards), `.tag--sm` (24px, project cards), `.tag--lg` (40px, case-study tools), tones `.tag--muted` (Mist: on white cards), `.tag--accent` (orange: funding stage), `.tag--soft` (soft orange with Dark Ember text: the lead category), shape `.tag--pill` (service sub-tags), `.tag--inverse` (on black: the team's labels), marker `.tag--dot` with `.tag--dot-accent` for the first, highlighted one.
 
-**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Homepage case cards use `<CaseTags stage="Series A" market={['B2B', 'SaaS']} />`: who the client is (stage in yellow, then business model and market), never the services. Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
+**Markup** `<div class="tag-list"><span class="tag tag--soft">Fintech</span><span class="tag">Brand</span></div>`. Lists use `.tag-list` (`--tag-list-gap`). Homepage case cards use `<CaseTags stage="Series A" market={['B2B', 'SaaS']} />`: who the client is (stage in orange, then business model and market), never the services. Service pills carry a 16px solid icon (`--tag-icon-size`, `--tag-icon-color`): `<ServiceTags items={['Website', 'Identity']} />`. The icon for each service is set once in `src/data/service-icons.ts`; a service without one stops the build.
 
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
@@ -65,7 +65,7 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 
 comp('Badge', 'Content', 72, """
 # Badge
-Tiny yellow marker that flags something new ("New" in the top bar).
+Tiny orange marker that flags something new ("New" in the top bar).
 
 **Markup** `<span class="badge">New</span>`; `.badge--inverse` for a black badge on light rows.
 
@@ -84,7 +84,7 @@ Outlined plus that opens a row and turns into a black close (x) while the row is
 
 **Tokens** `--toggle-size`, `--toggle-size-lg`, `--toggle-radius`, `--toggle-radius-lg`, `--toggle-icon`, `--toggle-bar`.
 
-**Don't** fill the toggle at rest or colour it yellow.
+**Don't** fill the toggle at rest or colour it orange.
 """, '<div style="display:flex;gap:24px;align-items:center">'
  '<div class="toggle-host demo-row" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:16px;background:var(--color-surface-muted)"><span>Click me</span><span class="toggle" aria-hidden="true"><i></i><i></i></span></div>'
  '<div class="toggle-host demo-row is-open" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:8px 12px;border-radius:16px;background:var(--color-surface-muted)"><span>Open</span><span class="toggle toggle--lg" aria-hidden="true"><i></i><i></i></span></div></div>',
@@ -113,7 +113,7 @@ The one text link, standalone or inside a sentence: `<TextLink href>` or class `
 
 **Underline** 1px, drawn with a background, always visible at rest; on hover it retracts to the right. It works across lines. Links inside written content (`.prose`, `.accordion-panel`, `.qa-answer`) get the same style without a class.
 
-**Hover** the text turns `--color-link-hover` (Dark Gold): the same colour a black button turns. On black add `.link--inverse` (yellow, `--color-link-inverse-hover`).
+**Hover** the text turns `--color-link-hover` (Dark Ember): the same colour a black button turns. On black add `.link--inverse` (orange, `--color-link-inverse-hover`).
 
 **Do** keep the label short and literal. **Don't** append arrows, use the browser's underline, or give a link its own colour. Header, footer and "On this page" menus are navigation, not text links. `tools/consistency.py` checks every link on every page.
 """, '<p class="text-body" style="margin-bottom:12px"><a class="link" href="#">Read the case study</a></p><p class="text-body text-secondary">We keep these details so we can reply. <a class="link" href="#">Privacy policy</a></p>')
@@ -197,7 +197,7 @@ comp('Article', 'Content', 760, """
 # Article
 The body of one long text beside its contents list: glossary terms and insight articles. Way back, a title in two lines, a lede, the author with the date, the direct answer, the text, related terms, sources and the author's card. The aside holds the contents list and one card with the next step.
 
-**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar above the first paragraph with one icon tile for each assistant (in the company's own color on hover), and "Share this article" above the contents (LinkedIn, X, email, copy link). `picked` and `changes`, for a list or a ranking, put a box with outlines under the summary bar: the date, "How we picked" (open) and "Changelog" (closed), as accordion items. The next step is then a light yellow box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
+**Markup** `<Article back name lines lede intro author updated contents next>` with the text in the default slot and related terms and sources in the slot `after`. `share={{ url, title }}` adds two things to insight articles: "Summarize with AI", a Mist bar above the first paragraph with one icon tile for each assistant (in the company's own color on hover), and "Share this article" above the contents (LinkedIn, X, email, copy link). `picked` and `changes`, for a list or a ranking, put a box with outlines under the summary bar: the date, "How we picked" (open) and "Changelog" (closed), as accordion items. The next step is then a light orange box under the share links: author, title, text, Clutch rating, two buttons. The contents list comes after it and is the part that stays in view. Authors live in `src/data/authors.ts`.
 
 **Layout** the text (`--article-width`) and a narrow aside (`--article-aside-width`, 320px) stand together in the center of the page (`--article-columns`). The aside stays in view while the text scrolls. Below 1000px it is one column: title and answer, contents, text; the next-step card is left out because the page ends with one.
 
@@ -219,12 +219,12 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
 - `prompt` a prompt or a text file with a Copy button; long lines wrap. `script` the same for code; long lines scroll sideways.
 - `file` a file as it is, columns included.
-- `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light yellow one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
-- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings yellow, language words semibold, punctuation gray.
+- `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light orange one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
+- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings orange, language words semibold, punctuation gray.
 
-Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes the accordion.
+Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small orange mark, or a orange number tile. "Common questions" becomes the accordion.
 
-**Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
+**Rules** black, white, gray and orange only; orange marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
 """, '<div class="prose prose--rich" style="padding:24px"><figure class="figure figure--chart"><p class="figure-title">Share of websites with a good score on phones</p><ul class="figure-chart"><li><span class="figure-chart-label">CLS, stability</span><span class="figure-chart-value">81%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:81%"></i></span></li><li class="is-on"><span class="figure-chart-label">LCP, loading</span><span class="figure-chart-value">62%</span><span class="figure-chart-bar" aria-hidden="true"><i style="width:62%"></i></span></li></ul><figcaption class="figure-note">Web Almanac 2025.</figcaption></figure><figure class="figure figure--flow"><p class="figure-title">From an idea to a decision</p><ol class="figure-flow" style="--flow-count:3"><li><span class="figure-number" aria-hidden="true">1</span><strong>Hypothesis</strong><span>What you will change and why.</span></li><li><span class="figure-number" aria-hidden="true">2</span><strong>Run</strong><span>Both versions at once.</span></li><li><span class="figure-number" aria-hidden="true">3</span><strong>Decide</strong><span>Keep the winner.</span></li></ol></figure></div>')
 
 comp('InsightCard', 'Content', 460, """
@@ -248,7 +248,7 @@ Every route from the platform a website is on, with help for who does not know w
 
 **Behaviour** a list of radio buttons and CSS `:has()`, no script. Every route is in the page, so readers, search and AI find them all; without `:has()` they all show. The panels lie on one another, so the section keeps its height. A route with a page of its own (`routes`) opens it, the others open the booking page.
 
-**Layout** the platforms with the number of routes on the left, the chosen one on black with its logo in color and a yellow number, the others with a black logo; in the middle a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. On the right: an example plan that fades out over "Not sure where to switch?"; up to 1200px it stands below, with the words beside it. One column up to 620px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its selector under "Only the chosen platform" in the stylesheet.
+**Layout** the platforms with the number of routes on the left, the chosen one on black with its logo in color and a orange number, the others with a black logo; in the middle a card for every route with an arrow tile; under a pointer the card turns white and lifts with a soft shadow. On the right: an example plan that fades out over "Not sure where to switch?"; up to 1200px it stands below, with the words beside it. One column up to 620px. The numbers in the example carry an "Example" tag. A new platform needs its mark, its data and its selector under "Only the chosen platform" in the stylesheet.
 
 **Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 """, grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
@@ -279,9 +279,11 @@ A free tool: an address and a new platform go in, a plan for the move comes out.
 
 **Score** 100, less 8 for a high issue, 4 for a medium one, 1 for a low one, and up to 10 for URLs that change. From 80 "Ready to move", from 50 "Almost ready". The question "What does the score mean?" explains it. A pasted list has no score; its ring shows how many URLs can stay.
 
-**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill.
 
 **Logos** only where a logo stands on its own tile: beside the platform in the redirect plan and on each tool (`logoIn()` in `src/scripts/lib/platform-names.ts`, `<PlatformSymbols>` once in the plan). Never in a sentence, a title or the hero (Usman, 2027-01-02).
+
+**The checklist** (`.planner-list`) in "The move": three light gray cards, out of the old platform, into the new one and after launch. Each has the logo on a white tile, the number of its steps, and a check mark (`.planner-ticks`) beside a name and one sentence. One under the other up to 760px. Nothing can be ticked off.
 
 **Words** say URL or page, never address: that reads as an email or a street.
 
@@ -307,7 +309,7 @@ One quiet light behind the card of a black page header. Used on `/tools/migratio
 
 **Markup** `<HeroGlow />`, last in `<PageHeader variant="inverse">`: the light is placed when the header has its full height, so it never jumps while the page loads.
 
-**Color** `--hero-glow-light`: the accent, yellow, or flame on a page with `accent-flame.css`, at a quarter of its strength.
+**Color** `--hero-glow-light`: the accent, orange, at a quarter of its strength.
 
 **Look** the header stays black. The light stands behind the card on the right and shows at its edges only, so it lifts the card and never stands behind the title or the field (Usman, 2027-01-02: "don't overpower"). It moves a few percent and back. It fades out towards the bottom, so a `<Straddle>` below joins without a seam. Only `transform` moves and the softness comes from the gradient, so it costs no script and no blur filter.
 
@@ -320,7 +322,7 @@ Then, now and with us: three cards on a line that fills as time passes. Used for
 
 **Markup** `<ShiftCards cards={[{ when, title, text?, items?, points? }]} />`. `items` become check marks, `points` are pairs of a name and a text.
 
-**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined yellow, then full yellow.
+**Look** on black only. The first two cards are dark, the last one is white. The dot of a card is gray, then outlined orange, then full orange.
 
 **Layout** three in a row, one below the other up to 1000px.
 
@@ -508,7 +510,7 @@ The founder's photo with a LinkedIn badge, a short question, Book a call and the
 
 **Use** on a white section, beside or above a list of answers. One per page. The page sets the space above it.
 
-**States** the LinkedIn badge turns yellow on hover and shows the black focus ring; the email link turns Dark Gold on hover, like every text link.
+**States** the LinkedIn badge turns orange on hover and shows the black focus ring; the email link turns Dark Ember on hover, like every text link.
 
 **Tokens** `--contact-card-avatar-size`, `--contact-card-avatar-radius`, `--contact-card-social-*`, `--contact-card-title-*`, `--contact-card-text-*`, `--contact-card-actions-*`.
 """, '<div style="max-width:440px">' + grab(I, r'<div class="card card--sm contact-card">.*?</p></div></div>') + '</div>')
@@ -533,7 +535,7 @@ comp('IconTile', 'Content', 160, """
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a orange icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 
@@ -623,7 +625,7 @@ Animated line illustrations in one shared viewpoint, for explaining how somethin
 
 **Drawings** `<ProcessBoard steps label />` (six platforms in two staggered rows on a faint grid, on a Mist panel under the hero text; the current one rises and shows its label, then the next takes over), `<StepArt step={1..6} label />` (one flat outline drawing per step, `loop="scroll"`: a script sets its clock from the scroll position, so it has no pause button) and `<SystemStack names />` inside `<Art tone="inverse">` (five layers on black; its canvas ends where the drawing ends, so the list beside it is centred on the drawing). A new one is an inline SVG inside `<Art label="...">`.
 
-**Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Bright Yellow fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
+**Style** outlines first. Thin grey lines carry the drawing, black lines the part that matters now, and Signal Orange fills only what is happening or was chosen. Real detail instead of decoration: a drawing of a page has a headline, a button and pictures. Labels are real text at the caption size, in sentence case.
 
 **Shapes** `.art-line` (`--dash`, `--faint`, `--ink`, `--lit`), `.art-paper` (`--ink`), `.art-fill` (`--ink`, `--lit`), `.art-text` (`--ink`, `--halo`, `--display`). `src/lib/iso.ts` turns 3D points into SVG paths at build time for the board and the stack.
 
@@ -656,7 +658,7 @@ A few short principles, one under the other. Three to six: the principle in blac
 
 comp('LayerList', 'Content', 460, """
 # Layer list
-The named layers of `<SystemStack>`, as a list on black. A Bright Yellow bar marks the layer that is lit in the drawing.
+The named layers of `<SystemStack>`, as a list on black. A Signal Orange bar marks the layer that is lit in the drawing.
 
 **Markup** `<Art tone="inverse" label="..."><SystemStack names /><LayerList slot="aside" items={[{ name, text }]} /></Art>`. Both read their start (`--at`) from the same loop, so they never drift apart.
 """, '<div class="art art--inverse" style="display:block;color:var(--color-text-inverse)">' + grab(PR, r'<ol class="layer-list">.*?</ol>') + '</div>', bg='var(--color-surface-inverse)')
@@ -753,7 +755,7 @@ One thing we sell: icon and name, what it is, the price and the time, what is in
 
 **Border** white offers have a light gray line (`--offer-ring`). On hover every offer gets a light shadow.
 
-**Featured** `featured: true` makes an offer black with a yellow price; one per row, never two next to each other. `badge` adds a yellow label on the top edge. The promise stands on Mist, beside a black tile with a yellow shield at the top left, 40px, and its text is 14px.
+**Featured** `featured: true` makes an offer black with a orange price; one per row, never two next to each other. `badge` adds a orange label on the top edge. The promise stands on Mist, beside a black tile with a orange shield at the top left, 40px, and its text is 14px.
 
 **Prices** the same as in the FAQ and on the service pages. "From" only when the price can go up.
 
@@ -785,7 +787,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** the window, rows and panels are white and gray. Light yellow is the one accent, on what changes: labels (`--agent-yellow-label`), the mention and the buttons (`--agent-yellow`). No extended palette. The names and pages in the windows are examples, never clients.
+**Color** the window, rows and panels are white and gray. Light orange is the one accent, on what changes: labels (`--agent-mark-label`), the mention and the buttons (`--agent-mark`). No extended palette. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 """, grab(PP, r'<ul class="agent-demos">.*?</ul>\s*(?=</div>\s*</section>|<script)'))
@@ -796,7 +798,7 @@ What a service includes: one short item per row, each with a check mark, between
 
 **Markup** `<CheckList items={['Logo and visual identity', 'Brand guidelines']} />`.
 
-**Mark** `<CheckMark />`, the one check of the site: a Dark Gold check in a round light yellow mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. On a gray (Mist) surface it takes `tone="raised"`: a black check in a white mark, so it stands out from the gray. On white and black it stays light yellow. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
+**Mark** `<CheckMark />`, the one check of the site: a Dark Ember check in a round light orange mark, 16px everywhere, centered on the first line of its text, so it never makes a row taller. Never give it another size. On a gray (Mist) surface it takes `tone="raised"`: a black check in a white mark, so it stands out from the gray. On white and black it stays light orange. Plan cards and the comparison on the homepage use it too; there the answer is the check itself, so it takes a name: `<CheckMark label="Yes" />`.
 
 **Writing** nouns, two to six words, no full stop. Four to eight items, an even number, so both columns end on the same line.
 
@@ -851,15 +853,15 @@ The picture on the right of the value tabs, written as data: one window on a pla
 
 **A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
 
-**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
+**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, orange marks one thing in each picture.
 
 **Pictures of an app** the mobile page shows finished interface cards (`.app`), without a phone, in the same window as the others. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
-**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
+**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and orange only.
 
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and orange, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-brand`, `is-sky`, `is-peach`, `is-rose` or `is-mint` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 
@@ -946,7 +948,7 @@ Eight pictures in one block under a page hero: client work beside the people who
 
 comp('SyncWave', 'Content', 560, """
 # Sync wave
-The name Synq as a picture: four lines, one per craft, start out of step and run into one line with a Bright Yellow glow that ends at the Synq mark. Used in Why the name on the About page.
+The name Synq as a picture: four lines, one per craft, start out of step and run into one line with a Signal Orange glow that ends at the Synq mark. Used in Why the name on the About page.
 
 **Markup** `<SyncWave crafts={['Design', 'Engineering', 'Growth', 'AI']} label="..." />`.
 
@@ -1002,7 +1004,7 @@ The team as a list, one person per row: portrait, name with the title under it, 
 
 **Markup** `<TeamList />`. People come from `src/data/team.json`, the same as the homepage's team row. A person with an `href` has a page of their own: the name is the link and the whole row opens it.
 
-**Hover** the row turns Bright Yellow and its labels black at once, and fades slowly when the pointer leaves, so the rows before still glow. Only for a pointer that can hover.
+**Hover** the row turns Signal Orange and its labels black at once, and fades slowly when the pointer leaves, so the rows before still glow. Only for a pointer that can hover.
 
 **Layout** up to 620px, and between 901 and 1080px where the heading stands beside it, the labels go under the title.
 
@@ -1055,7 +1057,7 @@ The rounded surface everything sits on: Mist by default, 24px corners.
 
 **Rule** one grey per panel: never a Mist card on a Mist section; use `.card--raised` there. A picture inside a card is inset by `--card-media-inset` (16px) on every side, with `--card-radius-inset` corners and no border. A title and the text under it share one width in every sibling card.
 
-**Outline** every card-like surface, small or large, has the same light outline (`--card-outline`): white on Mist and Mist on white. One solid gray (`--color-border-card`, gray-4), so the line looks the same around a white and a gray card; on black, yellow and the schedule tints it is see-through (`--color-border-control`). One rule in `card.css` lists them all; add a new surface there. Pictures never get one.
+**Outline** every card-like surface, small or large, has the same light outline (`--card-outline`): white on Mist and Mist on white. One solid gray (`--color-border-card`, gray-4), so the line looks the same around a white and a gray card; on black, orange and the schedule tints it is see-through (`--color-border-control`). One rule in `card.css` lists them all; add a new surface there. Pictures never get one.
 
 **Tokens** `--card-radius`, `--card-radius-inset`, `--card-media-inset`, `--card-surface`, `--card-outline`, `--card-outline-offset`, `--card-padding`, `--card-padding-sm`, `--card-padding-lg`.
 
@@ -1085,7 +1087,7 @@ Selectable chips for a multi-choice question ("What do you need?").
 
 **Markup** `<div class="choice-group"><label><input type="checkbox" name="services" value="brand"><span>Brand</span></label>...</div>`. The input stays in the DOM for keyboard and screen readers; the span is the chip.
 
-**States** rest: white chip with a grey dot; hover: lighter; checked: black chip with a yellow dot; keyboard focus: black ring.
+**States** rest: white chip with a grey dot; hover: lighter; checked: black chip with a orange dot; keyboard focus: black ring.
 
 **Do** keep options to one or two words, eight at most. **Don't** use it for a single yes/no (use a checkbox field).
 """, '<div class="card">' + CH + '</div>')
@@ -1187,7 +1189,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 **Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
-**Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover yellow on black.
+**Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover orange on black.
 """, grab(W, r'<footer.*?</footer>'), style='body{padding:0}', bg='var(--color-surface-inverse)')
 
 # ---------------------------------------------------------------- 5.0: accessibility notes and states, on every card
@@ -1203,14 +1205,14 @@ A11Y = {
  'AgentDemos': 'Each window is a group named as an example. The story loops and is not announced, a button pauses it, and it does not run with reduced motion; a result the visitor asks for is, in a polite status line. Focus moves to the next button when the pressed one goes away.',
  'Price': 'Plain text in reading order: From, the amount, what it covers, the time. The amount is `<b>` for its look only; the name of the card is the heading above it. Secondary text keeps 4.5:1 on white, Mist and black.',
  'PlanCards': 'Each plan is a list item with its name as the heading. The list of what is included is labelled by the line above it. Check marks are `aria-hidden`.',
- 'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Gold is above 10:1. No keyboard stops.',
+ 'CheckList': 'A `<ul>`, read as its labels. The mark is `aria-hidden`, because being in the list already says it is included. The check on Dark Ember is above 10:1. No keyboard stops.',
  'ValueTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop; arrows, Home and End move. It moves on by itself, so it has a pause button (WCAG 2.2.2) that shows when the keyboard reaches it; hover, focus or a choice also stops it. With reduced motion it never starts.',
  'DeckSlides': 'A list of three. Each slide is one picture with `role="img"` and a sentence that says what it shows; the name and the rule are real text below it. Nothing takes focus.',
  'ResultVisual': 'One picture for screen readers: `role="img"` with a sentence that says what it shows. Nothing inside takes focus.',
  'CompareTable': 'A real `table` with column and row headers. Its frame is a named region that can take focus, so it scrolls with the keyboard. Our column says its answer in words; the check is decorative.',
  'StepTabs': 'A `tablist` with `tab` and `tabpanel` roles and one tab stop. The buttons say "Previous step" and "Next step" and use `aria-disabled` at the ends, so focus is never lost. Focus ring on the whole tab.',
  'Schedule': 'Every bar is a `<button>` described by its card. The switch is a group of buttons with `aria-pressed`. The week numbers and the line at the bottom are `aria-hidden`; the cards carry the same words.',
- 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (yellow on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
+ 'Button': 'Use `<a>` for navigation and `<button>` for actions. The label is the accessible name; 48px high (40px small): above the 24px minimum target. Focus: the black ring (orange on black). Loading sets `aria-busy="true"` and keeps the label for screen readers; disabled uses the `disabled` attribute (or `aria-disabled="true"` on a link without `href`).',
  'Tag': 'Static text, not interactive: never put a link or button inside. Colour is never the only signal; the label says it ("Series A").',
  'Badge': 'Static text read in place ("New"). Keep it inside the element it labels so it reads in context.',
  'Toggle': 'Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.',
@@ -1234,7 +1236,7 @@ A11Y = {
  'Location': 'The maps are one picture with a description. The picture in the title is a real button with `aria-expanded` and `aria-controls`; the heading has an `aria-label` without it. The closed row is `inert`. Each picture in the row has its own `alt`.',
  'FaceWall': 'A labelled group. Each person is named once; a second portrait of the same person has an empty `alt`. Empty tiles say nothing. Only the grid that is shown is read.',
  'PointList': 'An `<ol>` with real headings; the numbers are `aria-hidden` because the list announces position.',
- 'TeamList': 'A `<ul>` with a real heading per person. The portrait has an empty `alt` because the name stands beside it, and the labels are a named list. The hover adds nothing that is not already there, so there is no keyboard twin. Black on yellow and white on black pass AA.',
+ 'TeamList': 'A `<ul>` with a real heading per person. The portrait has an empty `alt` because the name stands beside it, and the labels are a named list. The hover adds nothing that is not already there, so there is no keyboard twin. Black on orange and white on black pass AA.',
  'Avatar': 'Decorative (`aria-hidden`): the full name always stands beside it as text. Initials keep AA contrast on the tile.',
  'LineList': 'A plain `<ul>`, so screen readers announce how many points there are. Give it a heading.',
  'IconTile': 'Decorative: `aria-hidden`, always beside the text it stands for, so it carries no meaning of its own.',
@@ -1244,7 +1246,7 @@ A11Y = {
  'Art': 'The drawing is one image with a text description (`role="img"`, `aria-label` that says what happens in it); the SVG is `aria-hidden`. One 40px button on any drawing pauses or plays all of them on the page (WCAG 2.2.2). Reduced motion starts at rest. Nothing is told by the drawing alone: the text beside it says the same.',
  'ProcessStep': 'An `<ol>` of steps with real headings. What AI, people and the client do is a `<dl>`, read as label and value. The progress bar is `aria-hidden`. Drawings of other steps are hidden from everyone (`visibility`) while the picture stands still.',
  'StatementList': 'An `<ol>`; the numbers are `aria-hidden` because the list announces position. Both colors meet AA contrast.',
- 'LayerList': 'An `<ol>` with real headings. The yellow bar is `aria-hidden` and only repeats what the drawing shows.',
+ 'LayerList': 'An `<ol>` with real headings. The orange bar is `aria-hidden` and only repeats what the drawing shows.',
  'LinkRows': 'A `<ul>` of links, read as name and sentence. The icon and the arrow are `aria-hidden`. The row is the target, at least 72px tall.',
  'RowList': 'Each name is a real heading at the level the page passes; numbers are `aria-hidden` because a numbered list is an `<ol>`, which announces position itself.',
  'TeamReel': 'The row is a focusable region labelled "The Synq team" that holds a list, so arrow keys scroll it and each person is read once. Photos are decorative (empty `alt`) because the text names the person. Nothing moves by itself; dragging glides only without `prefers-reduced-motion`.',

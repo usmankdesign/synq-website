@@ -51,7 +51,7 @@ const kinds: Record<string, Draw> = {
   swap: rows => `<ul class="figure-swap">${rows.map(r => { const [weak, better] = cells(r); return `<li><p><span>Weak</span>${weak}</p><p><span>Better</span>${better}</p></li>`; }).join('')}</ul>`,
 };
 
-// Code on black in color, drawn while the site is built: strings in yellow, words of the language in semibold, comments and punctuation in gray.
+// Code on black in color, drawn while the site is built: strings in orange, words of the language in semibold, comments and punctuation in gray.
 const highlighter = createHighlighterCoreSync({ themes: [createCssVariablesTheme()], langs: [js, json, bash], engine: createJavaScriptRegexEngine() });
 const unescape = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

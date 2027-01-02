@@ -1,5 +1,5 @@
 # Badge
-Tiny yellow marker that flags something new ("New" in the top bar).
+Tiny orange marker that flags something new ("New" in the top bar).
 
 **Markup** `<span class="badge">New</span>`; `.badge--inverse` for a black badge on light rows.
 

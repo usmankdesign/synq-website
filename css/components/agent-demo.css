@@ -1,4 +1,4 @@
-/* Agent demos: three Mist cards, each with a white product window; light yellow marks the small things that change. It keeps playing while in view and answers the visitor.
+/* Agent demos: three Mist cards, each with a white product window; light orange marks the small things that change. It keeps playing while in view and answers the visitor.
    The link in the text covers the whole card; the buttons in the window sit above it.
    .is-waiting hides a line that has not appeared yet; it keeps its place, so nothing moves around it. On white. */
 @layer components {
@@ -20,8 +20,8 @@
 .agent-bar{display:flex;align-items:center;gap:var(--space-8);min-height:var(--size-48);box-sizing:border-box;padding:0 var(--space-16);border-bottom:var(--border-width-thin) solid var(--agent-line)}
 .agent-bar>svg,.agent-bar>img{flex:none;display:block;width:var(--size-20);height:var(--size-20)}
 .agent-bar-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-secondary)}
-.agent-badge{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--agent-yellow-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
-.agent-badge--live{background:var(--agent-yellow);animation:agent-pop var(--motion-moderate) var(--motion-ease)}
+.agent-badge{padding:var(--space-2) var(--space-8);border-radius:var(--radius-badge);background:var(--agent-mark-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
+.agent-badge--live{background:var(--agent-mark);animation:agent-pop var(--motion-moderate) var(--motion-ease)}
 .agent-demo .agent-pause{position:absolute;top:var(--space-8);right:var(--space-8);display:grid;place-items:center;width:var(--size-32);height:var(--size-32);padding:0;border:0;border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary);opacity:var(--opacity-0);pointer-events:none}
 .agent-demo .agent-pause:focus-visible,.agent-demo.is-paused .agent-pause{opacity:var(--opacity-1);pointer-events:auto}
 .agent-pause:hover{background:var(--color-surface-muted);color:var(--color-text-primary)}
@@ -36,12 +36,12 @@
 .agent-file{justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
 .agent-file svg{width:var(--size-16);height:var(--size-16)}
 .agent-file i{display:flex;gap:var(--space-2)}
-.agent-file u{width:var(--size-8);height:var(--size-8);background:var(--agent-yellow)}
+.agent-file u{width:var(--size-8);height:var(--size-8);background:var(--agent-mark)}
 .agent-file u:last-child{background:var(--color-surface-placeholder)}
 .agent-page{animation:agent-in var(--motion-moderate) var(--motion-ease)}
 .agent-page-title{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .agent-page-row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
-.agent-page-row span{padding:0 var(--space-8);border-radius:var(--radius-pill);background:var(--agent-yellow-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
+.agent-page-row span{padding:0 var(--space-8);border-radius:var(--radius-pill);background:var(--agent-mark-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
 .agent-page-row--old{color:var(--color-text-secondary)}
 .agent-foot{display:grid;grid-template-columns:var(--grid-cols-1);align-items:center;min-height:var(--size-56);box-sizing:border-box;padding:var(--space-8) var(--space-16);border-top:var(--border-width-thin) solid var(--agent-line)}
 .agent-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-8)}
@@ -56,7 +56,7 @@
 /* The sample button takes one rule at a time: it looks unfinished while that rule is waiting. */
 .agent-body--system{align-content:stretch;grid-template-rows:1fr auto}
 .agent-sample{display:grid;place-items:center;min-height:var(--size-96);border-radius:var(--radius-badge);background:var(--color-surface-muted)}
-.agent-sample span{display:grid;place-items:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-control);background:var(--agent-yellow);box-shadow:var(--ring-control);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);transition:border-radius var(--motion-slow) var(--motion-ease),background var(--motion-slow) var(--motion-ease),color var(--motion-slow)}
+.agent-sample span{display:grid;place-items:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-control);background:var(--color-accent);box-shadow:var(--ring-control);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);transition:border-radius var(--motion-slow) var(--motion-ease),background var(--motion-slow) var(--motion-ease),color var(--motion-slow)}
 .agent-sample :is(i,b){grid-area:1/1;font-style:normal;font-weight:var(--font-weight-regular);transition:opacity var(--motion-moderate) var(--motion-ease)}
 .agent-sample i{opacity:var(--opacity-0)}
 .agent-demo:has([data-rule="color"].is-waiting) .agent-sample span{background:var(--color-surface-placeholder)}
@@ -71,12 +71,12 @@
 .agent-demo:not([data-changed]) .agent-rule-changed,.agent-demo[data-changed] .agent-rule-first{display:none}
 .agent-message{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12)}
 .agent-message small{font-size:inherit;color:var(--color-text-secondary)}
-.agent-message mark{padding:0 var(--space-4);border-radius:var(--radius-4);background:var(--agent-yellow);color:inherit}
+.agent-message mark{padding:0 var(--space-4);border-radius:var(--radius-4);background:var(--agent-mark);color:inherit}
 .agent-face{display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-badge);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-weight:var(--font-weight-semibold)}
 .agent-face--app{background:var(--color-surface-muted)}
 .agent-face img{display:block}
 .agent-app{padding:0 var(--space-4);border-radius:var(--radius-4);background:var(--color-surface-muted);color:var(--color-text-secondary)}
-.agent-reaction{display:inline-flex;align-items:center;gap:var(--space-4);margin-top:var(--space-4);padding:0 var(--space-8);border-radius:var(--radius-pill);background:var(--agent-yellow-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
+.agent-reaction{display:inline-flex;align-items:center;gap:var(--space-4);margin-top:var(--space-4);padding:0 var(--space-8);border-radius:var(--radius-pill);background:var(--agent-mark-label);box-shadow:var(--ring-accent);color:var(--color-text-accent-strong)}
 .agent-reaction svg{width:var(--size-16);height:var(--size-16)}
 .agent-message .agent-steps{margin-top:var(--space-4);gap:var(--space-4)}
 .agent-request{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-12);margin-top:var(--space-12);padding:var(--space-8);border-radius:var(--radius-badge);background:var(--color-surface-muted);color:var(--color-text-secondary)}
@@ -84,7 +84,7 @@
 .agent-thumb i{height:var(--size-4);border-radius:var(--radius-4);background:var(--color-border-hover)}
 .agent-thumb i+i{width:60%}
 .agent-thumb em{width:var(--size-24);height:var(--size-8);border-radius:var(--radius-4);background:var(--color-surface-inverse);transition:background var(--motion-slow)}
-.agent-demo[data-changed] .agent-thumb em{background:var(--agent-yellow)}
+.agent-demo[data-changed] .agent-thumb em{background:var(--agent-mark)}
 .agent-request p{overflow-wrap:anywhere}
 .agent-request b{color:var(--color-text-primary)}
 @media (hover:hover){.agent-card:hover{background:var(--color-surface-muted-hover)}.agent-card:hover .link{color:var(--color-link-hover);background-size:0 var(--border-width-thin);background-position:100% 100%}}

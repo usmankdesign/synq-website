@@ -12,7 +12,7 @@ Checks every stylesheet in css/ except tokens.css:
                 component's tokens.
   6. tone     - every neutral (ink-, chalk-, gray-) renders the tone its name says, on the
      grid       tone grid: multiples of 5, or 2.5 above 90 and below 10 (CIE L*, the lightness
-                contrast follows). Glass and yellow tints sit on a 10% opacity grid.
+                contrast follows). Glass and orange tints sit on a 10% opacity grid.
   8. closed   - space, size, radius, shadow, duration, opacity, line height and tracking are closed scales:
                 only the listed steps may exist, and each renders the size its name says.
   7. type     - css/ sets font-size from a role (--text-<role>-size) or a component token that points at one,
@@ -24,7 +24,7 @@ import re, glob, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 
 TIERS = [1360, 1200, 1080, 1000, 900, 760, 620, 480, 360]
-PALETTE = re.compile(r'var\(--color-(black|white|gray|yellow|red|peach|rose|lavender|sky|mint|deep|gold|flame)(-[a-z0-9-]*)?\)')
+PALETTE = re.compile(r'var\(--color-(black|white|gray|orange|red|peach|rose|lavender|sky|mint|butter|deep)(-[a-z0-9-]*)?\)')
 LITERAL = re.compile(r'(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ms|s|vw|vh|svh|dvh|ch)\b|#[0-9a-fA-F]{3,8}\b|rgba?\(|cubic-bezier\(')
 
 tok = open('css/tokens.css').read()
@@ -96,7 +96,7 @@ def _rgb(name, bg=(255, 255, 255), seen=0):
     return tuple(c * a + k * (1 - a) for c, k in zip((r, g, b), bg))
 def _ratio(a, b):
     ya, yb = _Y(a), _Y(b); return (max(ya, yb) + .05) / (min(ya, yb) + .05)
-SCALES = ['gray', 'yellow', 'red']
+SCALES = ['gray', 'orange', 'red']
 for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
     steps = [f'--color-{sc}{"" if sc.endswith("-a") else "-"}{i}' for i in range(1, 13)]
     missing = [s for s in steps if s not in TOK]
@@ -112,7 +112,7 @@ for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
     for i in range(11):
         (l0, *_), (l1, *_) = labs[i], labs[i + 1]
         de = sum((x - y) ** 2 for x, y in zip(labs[i], labs[i + 1])) ** .5
-        if (l1 > l0 + .1 and not (sc.startswith('yellow') and i == 8)) or de < 1.0:   # 1.0 = Radix gray's closest pair; yellow-9 is the brightest solid by design
+        if (l1 > l0 + .1) or de < 1.0:   # 1.0 = Radix gray's closest pair
             problems.append(('css/tokens.css', 'scale', f'{steps[i + 1]} is not a clear step after {steps[i]} (L* {l0:.1f} to {l1:.1f}, dE {de:.1f})'))
     if not sc.endswith('-a'):
         for s in steps:
@@ -120,15 +120,14 @@ for sc in SCALES + [s + '-a' for s in SCALES] + ['black-a', 'white-a']:
             d = max(abs(x - y) for x, y in zip(_rgb(s), _rgb(a)))
             if d > 2.5: problems.append(('css/tokens.css', 'scale', f'{a} renders {d:.0f}/255 away from {s} on white'))
 ANCHOR = {'--color-gray-1': (255, 255, 255), '--color-gray-2': (0xFA, 0xFA, 0xFA), '--color-gray-3': (0xF4, 0xF4, 0xF4), '--color-gray-12': (0x14, 0x14, 0x14),
-          '--color-yellow-9': (0xFF, 0xEB, 0x69), '--color-yellow-12': (0x3A, 0x34, 0x1C), '--color-red-11': (0xC4, 0x32, 0x1E),
-          '--color-yellow-4': (0xFF, 0xF7, 0xC7), '--color-yellow-6': (0xFF, 0xF1, 0xA3), '--color-yellow-10': (0xF5, 0xDA, 0x3D), '--color-gold-black': (0x14, 0x12, 0x0A)}
+          '--color-orange-9': (0xF5, 0x5C, 0x35), '--color-orange-12': (0x4A, 0x1B, 0x0E), '--color-red-11': (0xC4, 0x32, 0x1E),
+          '--color-orange-4': (0xFF, 0xE1, 0xD8), '--color-orange-6': (0xFF, 0xC3, 0xB1), '--color-orange-10': (0xE3, 0x4A, 0x22)}
 ANCHOR.update({f'--color-gray-{s}': (v, v, v) for s, v in ((5, 0xE6), (7, 0xD2), (9, 0xA1), (10, 0x71), (11, 0x3F))})
-# the extended palette (Usman, 2027-01-01): five soft colors (butter is yellow-6) and six deep gradients of three stops
-SOFT = {'peach': 'FFD9BF', 'rose': 'FFC9DC', 'lavender': 'DCD0FF', 'sky': 'B5DCFF', 'mint': 'C0F0DA'}
-FLAME = {'flame': 'F55C35', 'flame-light': 'FFC3B1'}      # Usman, 2027-01-02: in place of the yellow on /tools/migration-planner
+# the extended palette (Usman, 2027-01-01): six soft colors and six deep gradients of three stops
+SOFT = {'butter': 'FFF1A3', 'peach': 'FFD9BF', 'rose': 'FFC9DC', 'lavender': 'DCD0FF', 'sky': 'B5DCFF', 'mint': 'C0F0DA'}
 DEEP = {'gold': '8A6508 2A1E04 A3520A', 'violet': '6A45DB 211152 9A35A8', 'cobalt': '2A5BE0 0E1D5C 5A45CF', 'ember': 'C4441C 5A1A0A B0285A', 'forest': '167A52 06301F 3F7414', 'midnight': '123A66 050E1C 3A2A70'}
 _hex = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-ANCHOR.update({f'--color-{n}': _hex(h) for n, h in (SOFT | FLAME).items()})
+ANCHOR.update({f'--color-{n}': _hex(h) for n, h in SOFT.items()})
 ANCHOR.update({f'--color-deep-{n}-{s}': _hex(h) for n, hs in DEEP.items() for s, h in zip(('from', 'to', 'turn'), hs.split())})
 EXTENDED = set(ANCHOR) | {f'--color-{n}-light' for n in SOFT}
 for n, want in ANCHOR.items():
@@ -143,9 +142,9 @@ for sc in SCALES:
             if r < 4.5: problems.append(('css/tokens.css', 'contrast', f'{sc}-{st} on {sc}-{bg} is {r:.2f}:1, under 4.5:1'))
 # only the scales above may hold colour primitives
 for n in TOK:
-    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|yellow|red|black|white)-a?\d+$', n):
-        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, yellow, red and overlay scales'))
-    if re.match(r'--color-(deep|gold|orange|blue|pink|peach|rose|lavender|sky|mint|flame)(-|$)', n) and n not in EXTENDED:
+    if n.startswith('--color-') and re.match(r'--color-[a-z]+(-a)?-?\d', n) and not re.match(r'--color-(gray|orange|red|black|white)-a?\d+$', n):
+        problems.append(('css/tokens.css', 'scale', f'{n}: colour primitives live only in the gray, orange, red and overlay scales'))
+    if re.match(r'--color-(deep|gold|yellow|flame|blue|pink|butter|peach|rose|lavender|sky|mint)(-|$)', n) and n not in EXTENDED:
         problems.append(('css/tokens.css', 'scale', f'{n}: not a color of the extended palette'))
 # extended palette: each light tint is halfway to white; black text passes on the soft colors, white text on every stop of a gradient
 for n in SOFT:

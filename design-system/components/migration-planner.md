@@ -23,9 +23,11 @@ A free tool: an address and a new platform go in, a plan for the move comes out.
 
 **Score** 100, less 8 for a high issue, 4 for a medium one, 1 for a low one, and up to 10 for URLs that change. From 80 "Ready to move", from 50 "Almost ready". The question "What does the score mean?" explains it. A pasted list has no score; its ring shows how many URLs can stay.
 
-**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill.
 
 **Logos** only where a logo stands on its own tile: beside the platform in the redirect plan and on each tool (`logoIn()` in `src/scripts/lib/platform-names.ts`, `<PlatformSymbols>` once in the plan). Never in a sentence, a title or the hero (Usman, 2027-01-02).
+
+**The checklist** (`.planner-list`) in "The move": three light gray cards, out of the old platform, into the new one and after launch. Each has the logo on a white tile, the number of its steps, and a check mark (`.planner-ticks`) beside a name and one sentence. One under the other up to 760px. Nothing can be ticked off.
 
 **Words** say URL or page, never address: that reads as an email or a street.
 

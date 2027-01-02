@@ -55,7 +55,7 @@ const line = points.map((n, i) => `${i * 20},${100 - n / 12 * 100}`).join(' ');
 <p class="visual-buttons">{x.buttons.map((t: string, i: number) => <b class:list={['visual-button', i && 'is-light']}>{t}</b>)}</p>
 </div>}
 
-{x.kind === 'states' && <ul class="visual-states">{x.names.map((name: string, i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><strong>{x.name}</strong><b class={`visual-pill is-${['sky', 'peach', 'rose', 'yellow'][i]}`}>{name}</b></p><div>
+{x.kind === 'states' && <ul class="visual-states">{x.names.map((name: string, i: number) => <li style={at(i * 2)}><p class="visual-row is-between"><strong>{x.name}</strong><b class={`visual-pill is-${['sky', 'peach', 'rose', 'brand'][i]}`}>{name}</b></p><div>
 {i === 0 && <><Tile icon="orders" tone="sky" /><span>{x.empty[0]}</span><b class="visual-button">{x.empty[1]}</b></>}
 {i === 1 && [72, 48, 60].map(w => <p class="visual-bones"><i style={`width:${w}%`}></i><i></i></p>)}
 {i === 2 && <><Tile icon="offline" tone="rose" /><span>{x.error[0]}</span><b class="visual-button is-light">{x.error[1]}</b></>}
