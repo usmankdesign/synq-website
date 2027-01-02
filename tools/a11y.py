@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 site = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/..'
 AXE = open(ROOT + '/node_modules/axe-core/axe.min.js').read()
-PAGES = ['index', 'intro', 'contact', 'projects', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'migrations', 'migrations/webflow-to-astro', 'services/website-design', 'services/brand-identity', 'services/product-design', 'services/mobile-app-design', 'services/motion-design', 'services/pitch-deck-design', 'services/framer-development', 'services/webflow-development', 'services/astro-development', 'services/nextjs-development', 'services/ai-mvp-cleanup', 'reviews', 'pricing', 'process', 'about', 'team/usman-qureshi', 'glossary', 'insights', 'insights/migrate-website-with-claude-code', 'insights/best-web-design-agencies-for-startups-usa', 'glossary/astro', 'glossary/conversion-rate-optimization', 'privacy', 'terms']
+PAGES = ['index', 'intro', 'contact', 'projects', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', 'faq', 'services', 'migrations', 'migrations/webflow-to-astro', 'tools/migration-planner', 'services/website-design', 'services/brand-identity', 'services/product-design', 'services/mobile-app-design', 'services/motion-design', 'services/pitch-deck-design', 'services/framer-development', 'services/webflow-development', 'services/astro-development', 'services/nextjs-development', 'services/ai-mvp-cleanup', 'reviews', 'pricing', 'process', 'about', 'team/usman-qureshi', 'glossary', 'insights', 'insights/migrate-website-with-claude-code', 'insights/best-web-design-agencies-for-startups-usa', 'glossary/astro', 'glossary/conversion-rate-optimization', 'privacy', 'terms']
 WIDTHS = [1440, 390]
 # rule id -> selector substrings that are accepted, with the reason (see governance/exceptions.md)
 ALLOW = {
@@ -42,6 +42,7 @@ with sync_playwright() as p:
             ctx = b.new_context(bypass_csp=True, viewport={'width': w, 'height': 900})
             ctx.route('**/*', local_only)
             pg = ctx.new_page(); pg.goto(url(site, f'{page}.html')); pg.wait_for_timeout(400)
+            pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
             pg.add_style_tag(content='*{transition:none!important;animation:none!important}')
             pg.evaluate("()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'))")
             pg.add_script_tag(content=AXE)

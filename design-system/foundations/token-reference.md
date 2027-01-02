@@ -128,6 +128,13 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--color-gold-black` | `#14120A` |
 
+### Colour: flame, in place of the yellow on single tool pages (near-black text)
+
+| Token | Value |
+|---|---|
+| `--color-flame` | `#F55C35` |
+| `--color-flame-light` | `#FFC3B1` |
+
 ### Colour: soft colors of the extended palette, each with a light tint (black text)
 
 | Token | Value |
@@ -438,6 +445,7 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-surface-gold-black` | `var(--color-gold-black)` |
 | `--color-surface-hover-subtle` | `var(--color-gray-a3)` |
 | `--color-surface-inverse` | `var(--color-black)` |
+| `--color-surface-inverse-panel` | `color-mix(in srgb,var(--color-white) 12%,var(--color-black))` |
 | `--color-surface-inverse-raised` | `var(--color-white-a2)` |
 | `--color-surface-media` | `var(--color-black-a12)` |
 | `--color-surface-muted` | `var(--color-gray-3)` |
@@ -480,6 +488,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--color-accent` | `var(--color-yellow-9)` |
 | `--color-accent-butter` | `var(--color-yellow-6)` |
 | `--color-accent-faint` | `var(--color-yellow-4)` |
+| `--color-accent-flame` | `var(--color-flame)` |
+| `--color-accent-flame-soft` | `var(--color-flame-light)` |
 | `--color-accent-lavender` | `var(--color-lavender)` |
 | `--color-accent-lavender-soft` | `var(--color-lavender-light)` |
 | `--color-accent-mint` | `var(--color-mint)` |
@@ -569,6 +579,8 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 |---|---|
 | `--container-lg` | `var(--size-880)` |
 | `--container-sm` | `var(--size-560)` |
+| `--container-text` | `calc(var(--article-width)*1.125)` |
+| `--container-tool` | `calc(var(--size-960)*1.125)` |
 | `--grid-auto-gap` | `var(--space-12-16)` |
 | `--grid-auto-min` | `var(--size-320)` |
 | `--grid-cols-1` | `minmax(0,1fr)` |
@@ -1555,6 +1567,15 @@ Generated from `css/tokens.css` by `tools/token_reference.py`. Do not edit by ha
 | `--footer-legal-size` | `var(--text-caption-size)` |
 | `--footer-location-columns` | `minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)` |
 | `--footer-text` | `var(--color-text-inverse)` |
+
+### Hero glow
+
+| Token | Value |
+|---|---|
+| `--hero-glow-beam` | `radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent)` |
+| `--hero-glow-duration` | `calc(2*var(--motion-loop-drift))` |
+| `--hero-glow-inset` | `-20%` |
+| `--hero-glow-light` | `var(--color-accent)` |
 
 ### Hero
 

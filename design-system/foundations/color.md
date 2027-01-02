@@ -112,6 +112,7 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-surface-gold-black` | `#14120A` |  |
 | `--color-surface-hover-subtle` | `rgba(0,0,0,.043)` | Row hover in tables |
 | `--color-surface-inverse` | `#000` | Black sections, top bar, footer |
+| `--color-surface-inverse-panel` | `color-mix(in srgb,#fff 12%,#000)` |  |
 | `--color-surface-inverse-raised` | `rgba(255,255,255,.1)` | Raised card on black |
 | `--color-surface-media` | `rgba(0,0,0,.95)` | Behind video, dark media and the code sample |
 | `--color-surface-muted` | `#F4F4F4` | Mist panels and cards |
@@ -151,6 +152,8 @@ On black, text uses the white overlays: secondary `white-a9` (70%), tertiary `wh
 | `--color-accent` | `#FFEB69` | Bright Yellow: status dots, highlights, the one accent per view |
 | `--color-accent-butter` | `#FFF1A3` |  |
 | `--color-accent-faint` | `#FFF7C7` |  |
+| `--color-accent-flame` | `#F55C35` |  |
+| `--color-accent-flame-soft` | `#FFC3B1` |  |
 | `--color-accent-lavender` | `#DCD0FF` |  |
 | `--color-accent-lavender-soft` | `#EEE8FF` |  |
 | `--color-accent-mint` | `#C0F0DA` |  |

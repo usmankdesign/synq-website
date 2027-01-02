@@ -16,7 +16,7 @@ export const tabSwitch = (root: HTMLElement): void => {
   tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
   root.addEventListener('keydown', e => {
     const open = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-    const to = { ArrowRight: open + 1, ArrowLeft: open - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    const to = { ArrowRight: open + 1, ArrowLeft: open - 1, ...(root.ariaOrientation === 'vertical' && { ArrowDown: open + 1, ArrowUp: open - 1 }), Home: 0, End: tabs.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
     show((to + tabs.length) % tabs.length, true);

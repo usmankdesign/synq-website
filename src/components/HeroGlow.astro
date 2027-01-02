@@ -1,0 +1,8 @@
+---
+// HeroGlow: one quiet light in the accent color behind the card of a black page header. It drifts slowly. Put it last in <PageHeader variant="inverse">: the light is placed when the header has its full height, so it never jumps while the page loads. See design-system/components/hero-glow.md.
+// The button that stops it is a checkbox, so it works without a script (WCAG 2.2.2). With reduced motion the light stands still and the button is gone.
+import Icon from './Icon.astro';
+import '../../css/components/hero-glow.css';
+---
+<div class="hero-glow" aria-hidden="true"><i></i></div>
+<label class="hero-glow-pause"><input type="checkbox" aria-label="Pause the moving background"><Icon name="pause" /><Icon name="play-solid" /></label>

@@ -21,7 +21,8 @@ import { $, $$, byId, reducedMotion } from './lib/dom';
     let ly = 0;
     addEventListener('scroll', () => {
       const y = scrollY;
-      hdr.classList.toggle('is-scrolled', y > 8);
+      // the smaller header moves the page by 16px: two limits, further apart than that, so it can't switch back and forth
+      if (y > 32) hdr.classList.add('is-scrolled'); else if (y < 8) hdr.classList.remove('is-scrolled');
       hdr.classList.toggle('is-hidden', y > ly && y > 400 && (!mn || mn.hidden === true));
       ly = y;
     }, { passive: true });

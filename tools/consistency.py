@@ -28,6 +28,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist')
 
 # (kind, text that the finding contains, reason)
 ON_PURPOSE = [
+    ('sections', '"section.section.section--flush-bottom.section--muted.section--text","section.section.section--muted.section--text"', 'Usman, 2027-01-02: the migration planner is as wide as the text of an article up to the questions (Section width="text")'),
     ('siblings', 'div.pricing-offers > div.pricing-row', 'the offers in pairs have the price at the right and no button; the three main offers have both under the name'),
     ('siblings', 'face-wall-column', 'the columns of the face wall start at different heights, like tiles in motion'),
     ('titles', '"Landing page"', 'the name on a plan card is followed by the price, a figure and not text; the figure has its own space above it'),
@@ -239,6 +240,7 @@ def measure(job):
         pg.route('**/*', local_only)
         for page in names:
             pg.goto(f'{base}/{page}', wait_until='load')
+            pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
             pg.add_style_tag(content='.reveal{transform:none!important}')
             r = pg.evaluate(JS); n += r['measured']
             rows += [(page, w, *x) for x in r['out']]

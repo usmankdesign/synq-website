@@ -1,0 +1,11 @@
+/* Migration planner: everything is components. Here: the four platform cards with their rules. */
+@layer pages {
+.rules{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
+.rules .card{box-sizing:border-box;height:100%}
+.rules dl{margin:0}
+.rules dl>div{display:grid;grid-template-columns:var(--grid-split-3-8);gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width-thin) solid var(--color-border-card);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
+.rules dl>div:last-child{padding-bottom:0}
+.rules dd{margin:0;color:var(--color-text-secondary)}
+@media (max-width:1000px){.rules{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:480px){.rules dl>div{grid-template-columns:var(--grid-cols-1);gap:var(--space-4)}}
+}

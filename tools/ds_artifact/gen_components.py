@@ -57,6 +57,8 @@ Short, non-interactive label for an industry, a stage or a feature. Every tag ha
 **Tokens** `--tag-height`, `--tag-height-sm`, `--tag-height-lg`, `--tag-padding-x`, `--tag-radius` (`--radius-chip`, 12px), `--tag-bg`, `--tag-ring` (the border), `--tag-icon-size`, `--tag-color`, `--tag-font-size` (`--text-caption-size`).
 
 **Do** keep labels to one or two words. **Don't** make tags clickable (use the choice group for selection) or put more than one accent tag on a card.
+
+**As a link** an `<a class="tag">` has no underline and turns black while you point at it.
 """, '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag">Brand</span><span class="tag tag--soft">Fintech</span><span class="tag tag--accent">Series A</span><span class="tag tag--muted">Muted</span></div>'
  '<div class="tag-list" style="gap:8px;margin-bottom:12px"><span class="tag tag--sm">Small</span><span class="tag tag--lg tag--muted">Strategy</span><span class="tag tag--pill tag--muted">Positioning</span></div>'
  '<div class="tag-list" style="padding:12px;border-radius:var(--radius-24);background:var(--color-surface-muted)"><span class="tag tag--dot tag--dot-accent">Brand system</span><span class="tag tag--dot">Webflow</span><span class="tag tag--dot">Design system</span></div>')
@@ -141,7 +143,7 @@ comp('Composition', 'Layout', 470, """
 Layout primitives that arrange components without styling them. A new page is composed from these plus components, so it rarely needs page CSS. Each primitive takes its spacing from a custom property, so a context tunes it without a new class.
 
 **Primitives**
-- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
+- `.section` (`<Section>`): one page band with the standard vertical rhythm and a centred `.container`. Modifiers `--rounded` (rounded top corners, for a Mist panel that starts under a white hero), `--compact`, `--continue` (after a section on the same background: 128px between the two at desktop instead of 192), `--flush-top`, `--flush-bottom`, `--text` (`width="text"`: the container is as wide as the text of an article), `--tool` (`width="tool"`: 1080px, for the result of a free tool), `--muted` (Mist), `--inverse` (black).\n- `.aside-split` (`<AsideSplit>`): the homepage FAQ layout on the 12-column grid. The aside (slot `aside`) takes columns 1 to 4 and sticks from 901px; the main content takes columns 6 to 12. `columns="wide-aside"` gives each six columns, for a longer title that should stay in two lines. One column below 900px, aside first.
 - `.stack` (`<Stack gap>`): children in a column with one even gap. `--sm` 8px, default 16px, `--lg` 24 to 32px, `--xl` 32 to 48px.
 - `.cluster` (`<Cluster gap justify>`): a wrapping row for tags, buttons and meta. `--lg`, `--between`, `--end`.
 - `.row`: one row, vertically centred, no wrap (an icon and its label).
@@ -251,6 +253,67 @@ Every route from the platform a website is on, with help for who does not know w
 **Accessibility** a named group of radio buttons: arrow keys change the platform, and each says how many routes it has. The routes are a named group. The example is one picture with a text alternative.
 """, grab(open(D + '/migrations.html').read(), r'<div class="route-planner">.*?(?=\s*</div>\s*</section>)'), bg='var(--color-surface-muted)')
 
+comp('MigrationPlanner', 'Content', 1100, """
+# Migration planner
+A free tool: an address and a new platform go in, a plan for the move comes out. Used on `/tools/migration-planner`.
+
+**Markup** `<MigrationPlanner part="form">eyebrow, title, lede</MigrationPlanner>` in `<PageHeader variant="inverse">`, and `<MigrationPlanner part="plan" />` in `<Section tone="muted" id="plan" hidden>`, once each on a page that loads `src/scripts/pages/migration-planner.ts`. The page sets `headerTone="inverse"` on `<Page>` and imports `css/components/header-inverse.css`, so the whole header is dark, scrolled and with a menu open too. Copy and example: `src/data/migration-planner.json`.
+
+**Gauge and bar** The score is a gauge (`.planner-ring`, `--ring` 0 to 100): lit lines run from rose to mint, the rest stay dim. One bar (`.planner-bars`) shows what happens to the URLs: mint stays, sky needs a redirect, lavender needs a decision, with the numbers under it. Never draw single URLs as squares. Gauge and bar are decoration for screen readers: the number, the verdict and the list carry the same facts as text. Both sweep in once; reduced motion turns that off.
+
+**Lists** `.planner-issues`, `.planner-keys` and `.planner-tools` are white cards on the Mist of the page, two in a row, one on a phone; a last card without a neighbour takes the row. What is more than a line opens with a text link at the end of the card ("How to fix it", "What to carry over"), never with a chevron (Usman, 2027-01-02).
+
+**Order** the field with one example card. The plan below is closed until a website is scanned or "See an example plan" is pressed; then the page goes to it. Platform, old platform and a list of old URLs are under "Options".
+
+**Card** a ring with the score, one sentence, the issues by weight, three numbers and what to fix first. While a website is read, it shows the steps and the ring fills.
+
+**Plan** as wide as the text of an article (`<Section width="text">`; Usman, 2027-01-02). The dark summary stands in `<Straddle>`: the website, what it runs on, copy, email and PDF; the gauge, one sentence and the issues by weight, with four numbers in tiles; "Fix these first" as three cards that lead to their issue; and one row with "Book a call" and the brief to download. An example says that it is one, and "Scan my site" leads back to the field. Under it five tabs, each for one question.
+
+**Tabs** "What to fix": a card for each issue, the most urgent first, with its weight, how many pages it touches and what it can cost; then what was checked. "Key pages": a number, the page, what it is for, a bar for the links that lead to it, and the title, description and structured data to carry over. "Redirect plan": from which platform to which, one sentence, four numbers, the bar, one warning and the platforms to switch between; then the URLs that need a decision with our suggestion, the redirects that exist today, and every URL with a search and filters. "Tools": each form and tool with what happens to it. "The move": four weeks, the size, what to save and build, and the checks after launch.
+
+**Leads to a call** the plan shows what there is to do and has nothing to tick off, fill in or keep: Synq does the work (Usman, 2027-01-02). Under every tab stands "We can do all of this for you" (`.planner-us`, deep ember) with "Book a call".
+
+**On a phone** the row of tabs scrolls sideways, cards stand below each other and the tables stack. Opening a tab never moves the page.
+
+**Behaviour** the same code draws the example while the page is built and a visitor's plan in the browser (`src/scripts/lib/migration-plan.ts`). The button reads the website in five steps (`src/scripts/lib/migration-scan.ts`, `/api/plan`); a CSV from Search Console or a sitemap can be chosen instead of typing (`src/scripts/lib/migration-work.ts`); a list pasted on its own stays in the browser, beside a website the URLs no sitemap lists are tested. The address bar then holds a link that makes the plan again. A step without an answer leaves its facts out, and "How we checked" says what the plan is based on.
+
+**Score** 100, less 8 for a high issue, 4 for a medium one, 1 for a low one, and up to 10 for URLs that change. From 80 "Ready to move", from 50 "Almost ready". The question "What does the score mean?" explains it. A pasted list has no score; its ring shows how many URLs can stay.
+
+**Color** the accent marks the score and the open tab, nothing else. Soft colors have one meaning each: rose high, butter medium, gray low; mint stays, sky is a redirect, lavender is decided by hand. The word always stands in the pill. The page shows flame (`css/components/accent-flame.css`, a trial) in place of the yellow.
+
+**Logos** only where a logo stands on its own tile: beside the platform in the redirect plan and on each tool (`logoIn()` in `src/scripts/lib/platform-names.ts`, `<PlatformSymbols>` once in the plan). Never in a sentence, a title or the hero (Usman, 2027-01-02).
+
+**Words** say URL or page, never address: that reads as an email or a street.
+
+**Accessibility** a labelled field, select and radio group; an error is linked to the field and the field takes the focus. Each step and "Copied" are announced. After a scan the plan takes the focus. Tabs work with the arrow keys. "How to fix it" and "What to carry over" are native `details`; a failed check opens its issue and takes the focus there. Filters and platforms are buttons with `aria-pressed`. Text from a scanned website is escaped before it is shown.
+""", '<div style="display:grid;gap:24px;padding:24px;background:var(--color-surface-raised)">' + '<div style="padding:24px;background:var(--color-surface-inverse);color:var(--color-text-inverse)">' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner-hero">.*?(?=</div></section>)') + '</div>' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="planner" id="planner"[^>]*>.*?(?=\s*</div>\s*</section>)') + '</div>')
+
+comp('Straddle', 'Content', 420, """
+# Straddle
+The first block under a black page header, with only its top edge on the black and the rest on the page (Usman, 2027-01-02). Used on `/tools/migration-planner`.
+
+**Markup** `<Straddle>` around a block with its own surface, or `<Straddle panel>` for a white card (`--space-24-32` inside). It is the first thing in a `<Section>`, and the section then has no space above: the header's own space is enough.
+
+**Behaviour** the black ends `--size-96` below the top of the block, however tall it is. Only the first one shown straddles: when a hidden section above it opens, the next one becomes a normal block with the usual space above. No script, and it can't make a page scroll sideways.
+
+**Color** the black is `--color-surface-inverse`, so it joins a `page-header--inverse` without a seam. A dark block on it takes `--color-surface-inverse-panel` with `--ring-control-inverse`, so its edge shows on both grounds.
+
+**Accessibility** decoration only; the order of the content doesn't change.
+""", '<div style="background:var(--color-surface-muted);padding:0 24px 24px;overflow:hidden"><div class="straddle straddle--panel"><div><h3>The top edge on black</h3><p>The black ends just below the top of this card.</p></div></div></div>')
+
+comp('HeroGlow', 'Content', 420, """
+# Hero glow
+One quiet light behind the card of a black page header. Used on `/tools/migration-planner`.
+
+**Markup** `<HeroGlow />`, last in `<PageHeader variant="inverse">`: the light is placed when the header has its full height, so it never jumps while the page loads.
+
+**Color** `--hero-glow-light`: the accent, yellow, or flame on a page with `accent-flame.css`, at a quarter of its strength.
+
+**Look** the header stays black. The light stands behind the card on the right and shows at its edges only, so it lifts the card and never stands behind the title or the field (Usman, 2027-01-02: "don't overpower"). It moves a few percent and back. It fades out towards the bottom, so a `<Straddle>` below joins without a seam. Only `transform` moves and the softness comes from the gradient, so it costs no script and no blur filter.
+
+**Accessibility** the light is hidden from screen readers. A small round checkbox, "Pause the moving background", stops it without a script. With reduced motion it stands still.
+""", '<section class="page-header page-header--inverse" style="min-height:320px"><div class="container">' + grab(open(D + '/tools/migration-planner.html').read(), r'<div class="hero-glow".*?</label>') + '<p class="page-header-lede">Text in front of the light</p></div></section>')
+
 comp('ShiftCards', 'Content', 560, """
 # Shift cards
 Then, now and with us: three cards on a line that fills as time passes. Used for "Why now" on `/migrations`.
@@ -281,9 +344,11 @@ comp('MethodCards', 'Content', 520, """
 # Method cards
 The steps of a method as Mist cards with an icon and a number: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
 
-**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `columns={2}` for a narrow section; `raised` for white cards on Mist. An icon name with a slash is used as it is (`platform/framer`), for a platform's own logo.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
+
+**Plain** `plain` leaves out the icon; in an ordered list the number stands in an accent disc in front of the name, and the text lines up with the name. For short cards in a narrow section.
 
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 """, grab(open(D + '/migrations.html').read(), r'<ol class="method-cards">.*?</ol>'))
@@ -305,7 +370,7 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 comp('LearnMore', 'Content', 120, """
 # Learn more
-The words "Learn more" and text links that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
+The words "Learn more" and small pills that go deeper: glossary terms, articles, migrations. A strip on white with a hairline below, between the gray related services and the questions on every service page.
 
 **Markup** `<LearnMore links={[{ href, label }]} />`; on a service page the links are `learn` in its data file. Only link pages that exist. Seven or eight links: four terms, one article and two or three pages.
 
@@ -618,6 +683,8 @@ Related pages as white cards on a Mist section, two in a row: an icon and an arr
 **Tokens** `--link-card-bg`, `--link-card-gap`, `--link-card-padding`, `--link-card-radius`. One column below 620px.
 
 **Link cards or link rows** cards when the reader chooses between services, rows for a short list of pages to read next.
+
+**With a tag** `columns={4}` and a `tag` on each item: a word in a pill says what kind of page it is ("Guide", "Route"), instead of the icon and the arrow.
 """, grab(BI, r'<ul class="link-cards">.*?</ul>'), bg='var(--color-surface-muted)')
 
 comp('ResultCards', 'Content', 660, """
@@ -1062,7 +1129,7 @@ Sticky translucent header: logo, navigation with a sliding indicator, availabili
 
 **Work menu** `<WorkMenu>`: the same panel under "Our work". Three columns: four pages about our work with an icon tile, the case studies with a 40px photo and their result in at most 30 characters (`line` in `src/data/projects.json`; a project without a case study stays out), and one featured case with a large photo. The first case in the order of `src/data/nav.ts` is the featured one. The photos are `display:none` until the panel opens, so a page never pays for them; they carry `data-width` and need no row in the image plan.
 
-**Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile (Framer, Webflow, Astro and Next.js carry the logo of the platform in black: `logos` in `src/data/nav.ts`; Usman, 2027-01-01) and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself; `badge` puts one short word such as "New" beside a name, on phones too), a yellow card in the shortest group, and a Mist row of links below, each with a plain icon and no tile (`serviceMore` in `src/data/nav.ts`). It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
+**Services menu** `<ServicesMenu>`: a white panel under the navigation, as wide as the page content. While it is open the header turns solid white and a soft veil (`--nav-menu-veil`, black at 20%) dims the page below; the veil never catches a click and fades without motion when someone prefers less. Three practices side by side with a hairline between them, each service with its icon tile (Framer, Webflow, Astro and Next.js carry the logo of the platform in black: `logos` in `src/data/nav.ts`; Usman, 2027-01-01) and one line of at most 30 characters (`line` in `src/data/services.json`, so a new service appears by itself; `badge` puts one short word such as "New" beside a name, on phones too), a card in the shortest group for people who don't know where to start (`.nav-menu-help`: a photo of the founder, a question with one line, and "Book a call" as a button; gray like the row below, never in the accent, and the whole card is one link; Usman, 2027-01-02), and a Mist row of links below, each with a plain icon and no tile (`serviceMore` in `src/data/nav.ts`). It opens when the pointer rests on Services or with the small button beside it, and closes on Escape, a click outside or when the focus leaves. The page someone is on is marked. The word Services itself still opens the services page.
 
 **Tokens** `--nav-menu-width`, `--header-height`, `--header-height-scrolled`, `--header-bg`, `--header-bg-scrolled`, `--header-blur`, `--nav-item-radius`.
 """, grab(W, r'<header.*?</header>'), style='body{padding:0}.hdr{position:relative}',

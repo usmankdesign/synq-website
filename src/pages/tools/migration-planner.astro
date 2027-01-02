@@ -1,0 +1,112 @@
+---
+// Migration planner: a free tool at /tools/migration-planner (Usman, 2027-01-01). Copy, sources and the example are in src/data/migration-planner.json; the scan is functions/api/plan.ts.
+// The example plan is in the page, closed until "See an example plan" or a scan; structure and kinds of content follow Goodspeed's planner, and everything up to the questions is as wide as the text of an article (Usman, 2027-01-02). Yellow is flame on this page only (Usman, 2027-01-02, a trial). JSON-LD: WebApplication, BreadcrumbList.
+import Page from '../../layouts/Page.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Section from '../../components/Section.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stack from '../../components/Stack.astro';
+import MigrationPlanner from '../../components/MigrationPlanner.astro';
+import Straddle from '../../components/Straddle.astro';
+import HeroGlow from '../../components/HeroGlow.astro';
+import MethodCards from '../../components/MethodCards.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import Cluster from '../../components/Cluster.astro';
+import AsideSplit from '../../components/AsideSplit.astro';
+import AccordionList from '../../components/AccordionList.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import Cta from '../../components/Cta.astro';
+import data from '../../data/migration-planner.json';
+import '../../../css/components/header-inverse.css';
+import '../../../css/components/accent-flame.css';
+
+const URL = 'https://synq.design/tools/migration-planner';
+const ORG = { '@id': 'https://synq.design/#org' };
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: 'Free website migration planner | Synq', description: data.hero.lede, inLanguage: 'en', dateModified: data.updated,
+      isPartOf: { '@id': 'https://synq.design/#site' }, publisher: ORG, mainEntity: { '@id': URL + '#app' } },
+    { '@type': 'WebApplication', '@id': URL + '#app', name: 'Website migration planner', url: URL, description: data.hero.lede, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true, inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: ORG, featureList: data.checks },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Website migrations', item: 'https://synq.design/migrations' },
+      { '@type': 'ListItem', position: 3, name: 'Migration planner', item: URL } ] },
+  ],
+};
+---
+<Page current="services" currentAria={false} headerTone="inverse">
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website migration planner | Synq</title>
+<meta name="description" content="Scan your site for free before you move it: a readiness score, what to fix first, every URL, the redirect map, the price and the time. No sign-up.">
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content="Plan your website migration before you move a page">
+<meta property="og:description" content="Enter your website and pick a new platform: you get every URL, the redirect map, a to-do list, the price and the time. Free, without signing up.">
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="inverse" labelledby="mp-h">
+<MigrationPlanner part="form">
+<Eyebrow marker={false}>{data.hero.eyebrow}</Eyebrow>
+<PageTitle id="mp-h" lines={data.hero.title} />
+<p class="page-header-lede">{data.hero.lede}</p>
+</MigrationPlanner>
+<HeroGlow />
+</PageHeader>
+
+<Section tone="muted" id="plan" labelledby="plan-h" width="text" space="flush-bottom" hidden>
+<h2 class="sr-only" id="plan-h">{data.plan.title}</h2>
+<MigrationPlanner part="plan" />
+</Section>
+
+<Section tone="muted" id="checks" labelledby="checks-h" width="text">
+<Straddle panel>
+<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
+<MethodCards items={data.scanned.items} columns={2} numbered={false} />
+</Straddle>
+</Section>
+
+<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="text">
+<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" />
+<MethodCards items={data.checklist.items} columns={2} raised />
+</Section>
+
+<Section tone="muted" space="continue" id="rules" labelledby="rules-h" width="text">
+<SectionHead title={data.rules.title} titleGrey={data.rules.titleGrey} lede={data.rules.lede} id="rules-h" />
+<MethodCards items={data.rules.items.map(r => ({ icon: `platform/${r.id}`, name: r.name, text: r.urls, note: r.redirects }))} columns={2} numbered={false} raised />
+</Section>
+
+<Section tone="muted" space="continue" id="guides" labelledby="guides-h" width="text">
+<SectionHead title={data.guides} id="guides-h" />
+<Stack gap="lg">
+<LinkCards items={data.learn} columns={2} />
+<Cluster><span class="text-secondary">{data.toLabel}</span>{data.to.map(l => <a class="tag" href={l.href}>{l.label}</a>)}</Cluster></Stack>
+</Section>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+<script>import '../../scripts/pages/migration-planner';</script>
+</Page>

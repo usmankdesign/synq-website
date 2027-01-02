@@ -1,6 +1,8 @@
 @layer components {
 .tag-list{display:flex;flex-wrap:wrap;gap:var(--tag-list-gap);margin:0;padding:0;list-style:none}
 .tag{display:inline-flex;align-items:center;gap:var(--tag-gap);height:var(--tag-height);padding:0 var(--tag-padding-x);border-radius:var(--tag-radius);background:var(--tag-bg);box-shadow:var(--tag-ring);color:var(--tag-color);font-size:var(--tag-font-size);line-height:1;white-space:nowrap}
+a.tag{text-decoration:none;transition:background var(--motion-fast),color var(--motion-fast)}
+a.tag:not(.tag--inverse):hover{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
 .tag svg{flex:none;color:var(--tag-icon-color);width:var(--tag-icon-size);height:var(--tag-icon-size)}
 .tag--sm{height:var(--tag-height-sm);padding:0 var(--tag-padding-x-sm);border-radius:var(--radius-badge)}
 .tag--lg{height:var(--tag-height-lg);padding:0 var(--tag-padding-x-lg);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-primary)}

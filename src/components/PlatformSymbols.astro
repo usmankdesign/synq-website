@@ -1,0 +1,7 @@
+---
+// PlatformSymbols: the marks of platforms and tools, once in the page, for the names that src/scripts/lib/platform-names.ts gives a logo. Black marks take the color of the text, so they show on black too.
+const files = import.meta.glob('../icons/platform/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const ids = ['wordpress', 'webflow', 'framer', 'wix', 'squarespace', 'shopify', 'hubspot', 'ghost', 'drupal', 'astro', 'nextjs', 'tag-manager', 'analytics', 'google-ads', 'linkedin', 'meta', 'tiktok', 'hotjar', 'intercom', 'calendly', 'typeform', 'posthog'];
+const symbol = (id: string) => files[`../icons/platform/${id}.svg`]!.trim().replace(/ (aria-hidden|xmlns)="[^"]*"/g, '').replace(/#(000000|15171A|262627)/g, 'currentColor').replace('<svg', `<symbol id="logo-${id}"`).replace('</svg>', '</symbol>');
+---
+<svg class="sr-only" aria-hidden="true" set:html={ids.map(symbol).join('')} />

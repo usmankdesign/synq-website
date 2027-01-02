@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 SITE = args[0] if args else os.path.join(ROOT, 'dist')
 STEP = int(args[1]) if len(args) > 1 else 10
-PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', '404', 'faq', 'services', 'migrations', 'migrations/webflow-to-astro', 'services/website-design', 'services/brand-identity', 'services/product-design', 'services/mobile-app-design', 'services/motion-design', 'services/pitch-deck-design', 'services/framer-development', 'services/webflow-development', 'services/astro-development', 'services/nextjs-development', 'services/ai-mvp-cleanup', 'reviews', 'pricing', 'process', 'about', 'team/usman-qureshi', 'glossary', 'insights', 'insights/migrate-website-with-claude-code', 'insights/best-web-design-agencies-for-startups-usa', 'glossary/astro', 'glossary/conversion-rate-optimization', 'privacy', 'terms']
+PAGES = ['index', 'projects', 'intro', 'contact', 'projects/compound', 'projects/workwize', 'projects/ai-penguin', 'projects/aliando', 'projects/nexigence', '404', 'faq', 'services', 'migrations', 'migrations/webflow-to-astro', 'tools/migration-planner', 'services/website-design', 'services/brand-identity', 'services/product-design', 'services/mobile-app-design', 'services/motion-design', 'services/pitch-deck-design', 'services/framer-development', 'services/webflow-development', 'services/astro-development', 'services/nextjs-development', 'services/ai-mvp-cleanup', 'reviews', 'pricing', 'process', 'about', 'team/usman-qureshi', 'glossary', 'insights', 'insights/migrate-website-with-claude-code', 'insights/best-web-design-agencies-for-startups-usa', 'glossary/astro', 'glossary/conversion-rate-optimization', 'privacy', 'terms']
 # --shard=1/3: only every third page, starting with the first; the shards together are every page
 _i, _n = map(int, next((a[8:] for a in sys.argv if a.startswith('--shard=')), '1/1').split('/'))
 PAGES = PAGES[_i - 1::_n]
@@ -33,6 +33,7 @@ with sync_playwright() as p:
     for page in PAGES:
         ctx = b.new_context(viewport={'width': 1920, 'height': 900}); ctx.route('**/*', local_only)
         pg = ctx.new_page(); pg.goto(url(SITE, f'{page}.html')); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('#plan[hidden]')?.removeAttribute('hidden')")      # the migration plan is closed until a scan: look at it open
         pg.evaluate("document.querySelectorAll('.reveal,.reveal-clip').forEach(e=>e.classList.add('is-visible'))")
         bad = 0
         for w in WIDTHS:

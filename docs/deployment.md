@@ -15,7 +15,7 @@ Project `synq-website` (account usmankdesign@gmail.com), live preview at https:/
 | Node version | 22 (`NODE_VERSION=22`, set in the project) |
 | Production branch | `main` |
 | Preview deployments | every other branch and pull request |
-| Functions | `functions/` (the contact endpoint) |
+| Functions | `functions/`: `/api/contact` (the form) and `/api/plan` (the scan of the migration planner: reads public pages only, stores nothing, 6 scans a minute for each visitor; one scan is about ten short calls, see the head of `functions/api/plan.ts`) |
 
 ## Environment variables (Pages > Settings > Variables and Secrets)
 

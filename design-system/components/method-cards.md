@@ -1,9 +1,11 @@
 # Method cards
 The steps of a method as Mist cards with an icon and a number: what we do, and the reason under a line. Used for "How we migrate websites" on `/migrations`.
 
-**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`).
+**Markup** `<MethodCards items={[{ icon, name, text, note }]} />`. `note` may hold a link (trusted HTML from `src/data`) and can be left out. `columns={4} numbered={false}` for short points without an order, such as what a tool checks; `columns={2}` for a narrow section; `raised` for white cards on Mist. An icon name with a slash is used as it is (`platform/framer`), for a platform's own logo.
 
 **Layout** three in a row, two up to 1080px, one up to 760px. For steps that need a picture, use step tabs.
+
+**Plain** `plain` leaves out the icon; in an ordered list the number stands in an accent disc in front of the name, and the text lines up with the name. For short cards in a narrow section.
 
 **Accessibility** an ordered list, which announces the position; the icon and the visible number are hidden from screen readers.
 

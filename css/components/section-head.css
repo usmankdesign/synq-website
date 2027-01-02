@@ -10,6 +10,7 @@
 .section-head{margin-bottom:var(--section-head-gap)}
 .section-head--gap-lg{--section-head-gap:var(--space-content-gap-lg)}
 .section-head>p,.section-head-text>p{margin:0;color:var(--color-text-secondary)}
+:is(.section--text,.section--tool) .section-head>p{margin-top:var(--space-heading-gap);max-width:var(--measure-md)}
 .section-head-text{display:flex;flex-direction:column;gap:var(--space-16)}
 .section-head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-grid-column-gap);align-items:end}
 .section-head--split>.section-title{grid-column:1/span 8;align-self:start}

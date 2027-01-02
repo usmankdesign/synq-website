@@ -1134,6 +1134,28 @@
     }
    }
   },
+  "flame": {
+   "$value": "#F55C35",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#F55C35",
+     "name": "--color-flame"
+    }
+   }
+  },
+  "flame-light": {
+   "$value": "#FFC3B1",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "primitive",
+     "css": "#FFC3B1",
+     "name": "--color-flame-light"
+    }
+   }
+  },
   "lavender": {
    "$value": "#DCD0FF",
    "$type": "color",
@@ -1713,6 +1735,16 @@
     }
    }
   },
+  "surface-inverse-panel": {
+   "$value": "color-mix(in srgb,var(--color-white) 12%,var(--color-black))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "color-mix(in srgb,var(--color-white) 12%,var(--color-black))",
+     "name": "--color-surface-inverse-panel"
+    }
+   }
+  },
   "surface-inverse-raised": {
    "$value": "{color.white.a2}",
    "$type": "color",
@@ -2006,6 +2038,28 @@
      "layer": "semantic",
      "css": "var(--color-yellow-4)",
      "name": "--color-accent-faint"
+    }
+   }
+  },
+  "accent-flame": {
+   "$value": "{color.flame}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-flame)",
+     "name": "--color-accent-flame"
+    }
+   }
+  },
+  "accent-flame-soft": {
+   "$value": "{color.flame-light}",
+   "$type": "color",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "var(--color-flame-light)",
+     "name": "--color-accent-flame-soft"
     }
    }
   },
@@ -4634,6 +4688,26 @@
      "layer": "semantic",
      "css": "var(--size-560)",
      "name": "--container-sm"
+    }
+   }
+  },
+  "text": {
+   "$value": "calc(var(--article-width)*1.125)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "calc(var(--article-width)*1.125)",
+     "name": "--container-text"
+    }
+   }
+  },
+  "tool": {
+   "$value": "calc(var(--size-960)*1.125)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "semantic",
+     "css": "calc(var(--size-960)*1.125)",
+     "name": "--container-tool"
     }
    }
   }
@@ -10994,6 +11068,46 @@
   }
  },
  "hero": {
+  "glow-beam": {
+   "$value": "radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent)",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "radial-gradient(36% 34% at 70% 74%,color-mix(in srgb,var(--hero-glow-light) 26%,transparent),color-mix(in srgb,var(--hero-glow-light) 9%,transparent) 48%,transparent)",
+     "name": "--hero-glow-beam"
+    }
+   }
+  },
+  "glow-duration": {
+   "$value": "calc(2*var(--motion-loop-drift))",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "calc(2*var(--motion-loop-drift))",
+     "name": "--hero-glow-duration"
+    }
+   }
+  },
+  "glow-inset": {
+   "$value": "-20%",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "-20%",
+     "name": "--hero-glow-inset"
+    }
+   }
+  },
+  "glow-light": {
+   "$value": "{color.accent}",
+   "$extensions": {
+    "design.synq": {
+     "layer": "component",
+     "css": "var(--color-accent)",
+     "name": "--hero-glow-light"
+    }
+   }
+  },
   "proof-overlap": {
    "$value": "clamp(64px,45.7141px + 5.7143vw,128px)",
    "$type": "dimension",

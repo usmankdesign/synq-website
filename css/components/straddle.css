@@ -1,0 +1,11 @@
+/* Straddle: the first block under a black page header begins on the black and stands on the page: only its top edge is in the header. The black behind it is as wide as the window;
+   it is a shadow that is clipped at the top and bottom only, so nothing can scroll sideways. Its section has no space above, the header's own space is enough. */
+@layer components {
+.straddle{position:relative;isolation:isolate;min-width:0}
+.straddle:before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--size-1)) 0 auto;height:var(--size-96);background:var(--color-surface-inverse);box-shadow:0 0 0 100vmax var(--color-surface-inverse);clip-path:inset(0 -100vmax)}
+.straddle--panel>div{padding:var(--space-24-32);border-radius:var(--radius-surface);background:var(--color-surface-raised);outline:var(--card-outline);outline-offset:var(--card-outline-offset)}
+.section:has(.straddle){padding-top:0}
+/* only the first one shown: when another stands above it, it is a block like any other */
+.section:has(.straddle):not([hidden])~.section:has(.straddle){padding-top:var(--section-space)}
+.section:has(.straddle):not([hidden])~.section .straddle:before{display:none}
+}

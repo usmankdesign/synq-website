@@ -1,0 +1,16 @@
+/* Hero glow: one quiet light behind the card on the right of a black page header. The header itself stays black, and no light reaches the title or the field.
+   Only transform moves, and the softness comes from the gradient, not from a blur filter, so it costs next to nothing. The checkbox stops it. */
+@layer components {
+.page-header:has(.hero-glow){position:relative;isolation:isolate}
+.hero-glow{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;mask:linear-gradient(var(--color-surface-inverse) 64%,transparent)}
+.hero-glow i{position:absolute;inset:var(--hero-glow-inset);background:var(--hero-glow-beam);animation:hero-glow var(--hero-glow-duration) ease-in-out infinite alternate}
+.page-header:has(.hero-glow-pause :checked) .hero-glow i{animation-play-state:paused}
+.hero-glow-pause{position:absolute;right:var(--layout-gutter);bottom:var(--space-16);display:grid;place-items:center;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-round);background:var(--color-surface-inverse-raised);box-shadow:var(--ring-control-inverse);color:var(--color-text-inverse-secondary)}
+.hero-glow-pause:hover{color:var(--color-text-inverse)}
+.hero-glow-pause input{position:absolute;inset:0;margin:0;border-radius:inherit;appearance:none;cursor:pointer}
+.hero-glow-pause input:focus-visible{outline:var(--focus-ring-width) solid var(--color-accent);outline-offset:var(--focus-ring-offset-2)}
+.hero-glow-pause svg{width:var(--size-12);height:var(--size-12)}
+.hero-glow-pause :checked+svg,.hero-glow-pause :not(:checked)+svg+svg{display:none}
+@keyframes hero-glow{from{transform:translate(-2%,2%)}to{transform:translate(3%,-3%)}}
+@media (prefers-reduced-motion:reduce){.hero-glow i{animation:none}.hero-glow-pause{display:none}}
+}

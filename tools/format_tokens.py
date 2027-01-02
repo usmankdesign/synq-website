@@ -7,7 +7,7 @@ D = {}
 for m in re.finditer(r'(--[a-z0-9-]+)\s*:\s*((?:[^;"]|"[^"]*")+);', src): D.setdefault(m.group(1), m.group(2).strip())
 
 COMPONENTS = ['audit', 'scene', 'tool', 'shift', 'choice-table', 'booking', 'insight-card', 'article', 'price', 'schedule', 'plan', 'offer', 'tab-switch', 'team-plan', 'agent', 'visual', 'deck-slide', 'auto-tabs', 'value-tabs', 'compare-table', 'step-tabs', 'check-mark', 'check-list', 'result-card', 'client-logo', 'clutch-stars', 'qa', 'prose', 'avatar', 'contact-card', 'service', 'icon-tile', 'motion-clip', 'review-strip', 'review-card', 'review-columns', 'quote-card', 'team-reel', 'team-list', 'team-card', 'collage', 'sync-wave', 'location', 'face-wall', 'point-list', 'art', 'process-step', 'statement', 'layer', 'row-list', 'stat-list', 'stat-card', 'line-list', 'button', 'tag', 'badge', 'toggle', 'status', 'card', 'field', 'choice', 'stat', 'quote', 'accordion', 'link', 'section-head',
-              'topbar', 'header', 'nav', 'footer', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
+              'topbar', 'header', 'nav', 'footer', 'hero-glow', 'hero', 'trust', 'cta', 'project-card', 'page-header', 'inline-media', 'comparison', 'dots']
 SEM_RX = r'--(stack|cluster|row|switcher|flow|section-space|center)(-|$)|--(color-(text|bg|surface|border|accent|focus|link|icon|ornament|mask)|effect-|measure-|grid-|text-|space-(section|grid|eyebrow|heading|title|content|card)|radius-(control|chip|badge|surface)|elevation-|ring-|focus-ring-(width|color|offset)$|motion-|layout-|container-|z-)'
 COMP_RX = r'--(' + '|'.join(re.escape(c) for c in COMPONENTS) + r')-'
 def layer(n):
@@ -17,7 +17,7 @@ def layer(n):
 GROUPS = {
  'primitive': [('Font family', '--font-family-'), ('Colour: base', '--color-(black|white)$'), ('Colour: gray scale (1 page, 3 Mist, 12 text)', '--color-gray-\\d'), ('Colour: gray alpha (renders the gray scale on white)', '--color-gray-a'),
    ('Colour: yellow scale (9 Bright Yellow, 12 Dark Gold)', '--color-yellow-\\d'), ('Colour: yellow alpha', '--color-yellow-a'), ('Colour: red scale (feedback; 11 error red)', '--color-red-\\d'), ('Colour: red alpha', '--color-red-a'),
-   ('Colour: gold black', '--color-gold-black'), ('Colour: soft colors of the extended palette, each with a light tint (black text)', '--color-(peach|rose|lavender|sky|mint)'), ('Colour: deep gradients of the extended palette, from, to and turn (white text)', '--color-deep-'),
+   ('Colour: gold black', '--color-gold-black'), ('Colour: flame, in place of the yellow on single tool pages (near-black text)', '--color-flame'), ('Colour: soft colors of the extended palette, each with a light tint (black text)', '--color-(peach|rose|lavender|sky|mint)'), ('Colour: deep gradients of the extended palette, from, to and turn (white text)', '--color-deep-'),
    ('Colour: platforms (the color of a logo, only in the pictures of that platform)', '--color-platform-'),
    ('Colour: black overlays (5 to 95%)', '--color-black-a'), ('Colour: white overlays (5 to 95%)', '--color-white-a'), ('Font size: text 1 to 3 in 2px steps, headings 4 to 10 on a 4px grid', '--font-size-'), ('Font weight', '--font-weight-'),
    ('Line height', '--line-height-'), ('Letter spacing (em)', '--letter-spacing-'), ('Space: 14 steps on a 4px grid, and 10 fluid pairs between two steps (320 -> 1440px)', '--space-'),

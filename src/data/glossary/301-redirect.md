@@ -93,7 +93,7 @@ Open the old address in a private window and look at where you end up. Then use 
 
 ## How does Synq handle redirects?
 
-Synq gives every old address a decision before launch: a new page, a merged page or a deliberate "gone". The list is tested automatically against the preview, so a broken one shows up before your visitors find it. This is part of every [website migration](/services#website-migrations).
+Synq gives every old address a decision before launch: a new page, a merged page or a deliberate "gone". The list is tested automatically against the preview, so a broken one shows up before your visitors find it. This is part of every [website migration](/services#website-migrations). The free [migration planner](/tools/migration-planner) writes a first redirect file for your site.
 
 ## Common questions about 301 redirects
 

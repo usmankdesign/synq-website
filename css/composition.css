@@ -4,6 +4,7 @@
      <div class="stack" style="--stack-gap:var(--space-24)">  (in markup)  or  .x{--stack-gap:...}  (in page CSS)
 
    .section     one page band: vertical rhythm. --compact, --flush-top, --flush-bottom, --muted (Mist), --inverse (black),
+                --text (the container is as wide as the text of an article),
                 --rounded (round top corners, where a Mist or black panel starts under a white section)
    .stack       children in a column with even gaps.  --sm, --lg, --xl
    .cluster     children in a wrapping row (tags, buttons, meta).  --lg, --between, --center, --end, --start (top-aligned)
@@ -24,6 +25,10 @@
 .section--muted{background:var(--color-surface-muted)}
 .section--rounded{border-radius:var(--radius-surface) var(--radius-surface) 0 0}
 .section--inverse{background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+
+/* as wide as the text of an article: heads stand in one column */
+.section--tool>.container{box-sizing:content-box;max-width:var(--container-tool)}
+.section--text>.container{box-sizing:content-box;max-width:var(--container-text)}
 
 .stack{--stack-gap:var(--stack-gap-md);display:flex;flex-direction:column;gap:var(--stack-gap)}
 .stack--sm{--stack-gap:var(--stack-gap-sm)}
