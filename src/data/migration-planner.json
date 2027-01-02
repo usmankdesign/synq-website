@@ -122,6 +122,11 @@
         "a": "<p>Which pages earn their place: only Search Console and your analytics know that, so export both first. Pages behind a login, because they aren’t in a sitemap. And what your rankings will do: Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">expects</a> a small or medium site to take a few weeks to settle. If your team is happy and the site is quick, staying is cheaper. <a class=\"link\" href=\"migrations.html#which-stack\">Compare the platforms</a></p>"
       },
       {
+        "id": "seo-audit",
+        "q": "Is this a full SEO audit?",
+        "a": "<p>No. It checks what usually breaks in a move: URLs, redirects, titles, indexing, forms, tools and consent. It doesn’t judge your content, speed or backlinks, and it reads up to 40 pages in full. Compare every important page by hand before you launch.</p>"
+      },
+      {
         "id": "privacy",
         "q": "Do you store my website or my plan?",
         "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it.</p>"
@@ -130,6 +135,16 @@
         "id": "urls-change",
         "q": "Will my URLs change when I switch platforms?",
         "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
+      },
+      {
+        "id": "why-301",
+        "q": "Why a 301 redirect and not a 302?",
+        "a": "<p>A 301 says the page has moved for good, so Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/301-redirects\" target=\"_blank\" rel=\"noopener\">shows the new URL</a> in its results. A 302 says the move is temporary, and the old URL stays there. Keep the redirects for at least a year, longer if people still use the old links.</p>"
+      },
+      {
+        "id": "files",
+        "q": "What happens to images and PDFs?",
+        "a": "<p>A new platform usually gives them a new URL. Google <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">advises</a> redirecting the ones you host, like any page. The planner marks the files in your sitemap as “check by hand”. Upload them first, then lead each old URL to the new one. Begin with the PDFs other websites link to.</p>"
       },
       {
         "id": "not-sitemap",
