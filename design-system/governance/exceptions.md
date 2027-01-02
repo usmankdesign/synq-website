@@ -5,7 +5,7 @@ Places where the approved design does not follow the system's own rules perfectl
 ## 10.1.0 changes
 | Change | Reason | Screenshot diff |
 |---|---|---|
-| On `/tools/migration-planner` the plan, the checks, the checklist and the guides are 1080px wide, so their left edge differs from the header's; the questions have the full width | Usman asked for the structure of Goodspeed's planner on 2027-01-02. `<Section width="tool">`; listed in `tools/consistency.py` | This page only |
+| On `/tools/migration-planner` the plan, the checks, the checklist and the guides are 810px wide like the text of an article, so their left edge differs from the header's; the questions have the full width | Usman, 2027-01-02. `<Section width="text">`; listed in `tools/consistency.py` |
 
 ## 9.58.0 changes
 

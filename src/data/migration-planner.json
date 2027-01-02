@@ -21,18 +21,15 @@
     "more": "Options: platform and old URLs",
     "from": "It runs on",
     "list": "Old URLs, or a website that isn’t public: one on each line",
-    "example": "See an example plan"
+    "example": "See an example plan",
+    "file": "Or a CSV from Search Console"
   },
   "plan": {
     "title": "Your migration plan",
     "example": "Example for a made-up website",
     "search": "Find a URL",
-    "keys": "These pages win customers or hold most of your links. Give each new one the same URL, title and description.",
-    "brief": {
-      "title": "Get the free brief",
-      "text": "One file with every fix, redirect and step of the move. Give it to your team, or to Claude or ChatGPT.",
-      "button": "Download the brief"
-    },
+    "keys": "These pages win customers or hold most of your links. Each new one should keep its URL, title and description.",
+    "brief": "Download the free brief",
     "dev": {
       "title": "The redirect file, and every URL"
     },
@@ -40,25 +37,20 @@
     "types": "URLs by type of page",
     "tools": "Everything we saw on your pages, and what happens to it when you move.",
     "us": {
-      "title": "Want us to do it?",
-      "text": "From $4,500, in three to four weeks. After a 30-minute call you get the scope, timeline and fixed price within 48 hours.",
+      "title": "Want us to fix and move it?",
+      "text": "From $4,500, in three to four weeks. Book a call and bring this plan.",
       "button": "Book a call"
     },
     "compare": "Moving to",
-    "saved": "Tick off what is done and your score rises. Your progress stays in this browser.",
-    "launch": {
-      "title": "After launch: does every URL land?",
-      "text": "Enter the staging URL, or your domain after launch. We open up to 80 URLs of this plan there and show which ones don’t land where they should.",
-      "label": "URL of the new website",
-      "button": "Test the new site",
-      "first": "Scan your own website first. Then you can test the new one here.",
-      "none": "We couldn’t open this site. Check the spelling, or if it asks for a password.",
-      "empty": "Enter a website, like new.yourcompany.com."
-    },
     "heads": {
       "fixes": "What to fix, in this order",
       "keys": "Pages to protect",
       "tools": "Forms and tools"
+    },
+    "fixes": "The most urgent first. Each card says what it can cost you, and how to fix it.",
+    "done": {
+      "title": "We can do all of this for you",
+      "text": "The fixes, the redirects, the forms and the launch. After a 30-minute call you get the scope, timeline and fixed price within 48 hours."
     }
   },
   "checks": [
@@ -71,30 +63,37 @@
     "Timeline, size and price"
   ],
   "rules": {
+    "title": "Where each platform",
+    "titleGrey": "lets your URLs stay.",
+    "lede": "The planner works with these rules. They come from each platform’s own help pages, read in January 2027.",
     "items": [
       {
         "id": "webflow",
         "name": "Webflow",
         "href": "services/webflow-development.html",
-        "redirects": "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan."
+        "redirects": "A CSV with the old and new path. Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">advises</a> up to 1,000 and needs a paid plan.",
+        "urls": "Pages can sit in folders. A CMS page has one folder in front, and takes small letters, numbers and hyphens only."
       },
       {
         "id": "framer",
         "name": "Framer",
         "href": "services/framer-development.html",
-        "redirects": "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin."
+        "redirects": "In the site settings, <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">with wildcards</a>, or as a CSV through the Redirect Sync plugin.",
+        "urls": "Pages can sit in folders. A CMS page has one folder in front of its name, such as /blog/name."
       },
       {
         "id": "astro",
         "name": "Astro",
         "href": "services/astro-development.html",
-        "redirects": "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern."
+        "redirects": "A _redirects file. Cloudflare Pages <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">takes</a> 2,000 fixed rules and 100 with a pattern.",
+        "urls": "Every URL can stay, because the folders in the project make the URLs."
       },
       {
         "id": "nextjs",
         "name": "Next.js",
         "href": "services/nextjs-development.html",
-        "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel."
+        "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel.",
+        "urls": "Every URL can stay, because the routes in the code make the URLs."
       }
     ]
   },
@@ -140,7 +139,7 @@
       {
         "id": "with-ai",
         "q": "Can I use the plan with Claude or ChatGPT?",
-        "a": "<p>Yes. “Download the brief” gives you a text file with the rules for the move, every issue, the titles to keep, the redirects and the to-do list. Give it to your assistant at the start of the work. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> shows the next eight steps with Claude Code.</p>"
+        "a": "<p>Yes. “Download the free brief” gives you a text file with the rules for the move, every issue, the titles to keep, the redirects and the checklist. Give it to your assistant at the start of the work. <a class=\"link\" href=\"insights/migrate-website-with-claude-code.html\">Our guide</a> shows the next eight steps with Claude Code.</p>"
       },
       {
         "id": "cost",

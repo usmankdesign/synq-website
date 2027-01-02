@@ -2,7 +2,7 @@
  * The rules and the markup of the plan (lib/migration-plan.ts) load when the form is first used. */
 import { $, $$, byId, reducedMotion } from '../lib/dom';
 import { tabSwitch } from '../lib/tab-switch';
-import type { Scan, Source, Target, Work } from '../lib/migration-plan';
+import type { Scan, Source, Target } from '../lib/migration-plan';
 
 const form = byId<HTMLFormElement>('planner-form'), board = byId('planner'), card = byId('planner-card'), part = byId('plan');
 if (form && board && card && part) {
@@ -11,11 +11,11 @@ if (form && board && card && part) {
   const site = byId<HTMLInputElement>('planner-site')!, list = byId<HTMLTextAreaElement>('planner-list')!, from = byId<HTMLSelectElement>('planner-from')!;
   const status = byId('planner-status')!, error = byId('planner-site-error')!, send = $<HTMLButtonElement>('[type="submit"]', form)!, result = $('[data-part]', card)!, tag = byId('planner-tag')!, mine = $('[data-tag]', board)!, find = byId<HTMLInputElement>('planner-find')!;
   const target = () => $<HTMLInputElement>('[name="to"]:checked', form)!.value as Target;
-  let scan: Scan | null = null, busy = false, work: Work = { done: [], routes: {} };
+  let scan: Scan | null = null, busy = false;
 
   const plan = async () => {
     const { buildPlan } = await rules(), facts = scan ?? await example();
-    return buildPlan(facts, target(), scan && from.value ? (from.value === 'other' ? null : from.value as Source) : facts.platform, work);
+    return buildPlan(facts, target(), scan && from.value ? (from.value === 'other' ? null : from.value as Source) : facts.platform);
   };
   /* new markup for a part; a ring or bar in it moves from its old value to the new one */
   const fill = (e: HTMLElement, html: string) => {
@@ -26,7 +26,7 @@ if (form && board && card && part) {
   };
   const draw = async () => {
     const parts = (await rules()).renderPlan(await plan());
-    $$('[data-part]').forEach(e => { if (!busy || e !== result) fill(e, scan && e.dataset.part === 'landed' ? '' : parts[e.dataset.part as keyof typeof parts]); });
+    $$('[data-part]').forEach(e => { if (!busy || e !== result) fill(e, parts[e.dataset.part as keyof typeof parts]); });
     if (!busy) { tag.textContent = scan ? 'Your result' : 'Example'; result.style.minHeight = ''; }
     $('[data-try]', board)!.hidden = !!scan;
     if (scan) mine.textContent = `Migration scan, ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
@@ -37,7 +37,6 @@ if (form && board && card && part) {
   };
   /* the address list: one decision, and some text */
   const filter = async () => { $('[data-part="rows"]', board)!.innerHTML = (await rules()).renderRows(await plan(), $('[data-show][aria-pressed="true"]', board)?.dataset.show, find.value); };
-  const keep = async () => { if (scan) (await desk()).keepWork(scan.site, work); };
   const press = (b: HTMLElement) => $$('button', b.parentElement!).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const say = (text: string, wrong = false) => {
     site.closest('.field')!.classList.toggle('is-invalid', wrong);
@@ -47,13 +46,11 @@ if (form && board && card && part) {
   };
   const see = (e: HTMLElement) => e.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   const show = () => { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight / 2) see(card); };
-  /* ticks, decisions and the launch check (lib/migration-work.ts) start when the plan opens for the first time */
   let works: Promise<void> | undefined;
   const open = () => {
-    works ??= desk().then(d => d.startWork(board, { plan, draw, filter, press, fill, keep, work: () => work, target, scanned: () => !!scan }));
+    works ??= desk().then(d => d.startTabs(board));
     part.hidden = false; board.focus({ preventScroll: true }); see(board);
   };
-  board.addEventListener('submit', e => e.preventDefault());
   const run = async () => {
     if (busy) return;
     const pasted = list.value.trim(), address = site.value.trim(), { problem, fromList, renderScan, STEPS } = await rules();
@@ -71,7 +68,7 @@ if (form && board && card && part) {
       }
     } catch { wrong = 'other'; }
     busy = false; send.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy'); board.removeAttribute('aria-busy');
-    if (next) { scan = next; work = (await desk()).loadWork(next.site); }
+    if (next) scan = next;
     await draw();
     if (wrong) { say(problem(wrong), true); if (wrong !== 'address') $('details', form)!.setAttribute('open', ''); site.focus(); return; }
     say('Your plan is ready.');
@@ -81,7 +78,7 @@ if (form && board && card && part) {
   $('[data-try]', board)!.addEventListener('click', () => { form.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' }); site.focus({ preventScroll: true }); });
   byId('planner-example')!.addEventListener('click', open);
   form.addEventListener('focusin', () => void rules(), { once: true });
-  form.addEventListener('change', e => { if ((e.target as HTMLElement).matches('[name="to"],select')) void draw(); });
+  form.addEventListener('change', e => { const t = e.target as HTMLInputElement; if (t.type === 'file') void desk().then(d => d.takeFile(t, list)); else if (t.matches('[name="to"],select')) void draw(); });
   site.addEventListener('input', () => { if (error.textContent) say(''); });
 
   $$<HTMLButtonElement>('[data-do]', board).forEach(b => {

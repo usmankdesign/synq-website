@@ -28,7 +28,8 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'keys', label: 'Key p
 <div class="planner-links"><details><summary><span class="link link--inverse">{f.more}</span></summary><div class="planner-options">
 <fieldset class="planner-targets"><legend>{f.to}</legend>{data.rules.items.map(p => <label class="planner-target"><input type="radio" name="to" value={p.id} checked={p.id === 'framer'}><span>{p.name}</span></label>)}</fieldset>
 <div class="field"><label for="planner-from">{f.from}</label><select id="planner-from" name="from"><option value="">Find out for me</option>{Object.entries(NAMES).map(([id, name]) => <option value={id}>{name}</option>)}<option value="other">Something else</option></select></div>
-<div class="field"><label for="planner-list">{f.list}</label><textarea id="planner-list" name="list" rows="4" spellcheck="false" placeholder={'/pricing\n/blog/our-first-article'}></textarea></div></div></details>
+<div class="field"><label for="planner-list">{f.list}</label><textarea id="planner-list" name="list" rows="4" spellcheck="false" placeholder={'/pricing\n/blog/our-first-article'}></textarea></div>
+<div class="field planner-file"><label for="planner-file">{f.file}</label><input id="planner-file" type="file" accept=".csv,.txt,.xml"></div></div></details>
 <button type="button" class="link link--inverse" id="planner-example">{f.example}</button></div>
 <p class="sr-only" role="status" id="planner-status"></p>
 </form></div>
@@ -42,14 +43,14 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'keys', label: 'Key p
 <div class="planner-acts"><button type="button" data-try>{f.button}</button><button type="button" data-do="link" hidden>Copy link</button><button type="button" data-do="mail" hidden>Email it</button><button type="button" data-do="print">Save as PDF</button></div></div>
 <div class="planner-main"><div data-part="sum" set:html={plan.sum} /><div data-part="facts" set:html={plan.facts} /></div>
 <div class="planner-first" data-part="first" set:html={plan.first} />
-<div class="planner-offer"><div><h4>{data.plan.brief.title}</h4><p>{data.plan.brief.text}</p></div><a class="link link--inverse" href="intro.html" data-part="size" set:html={plan.size} /><Button variant="inverse" data-do="text">{data.plan.brief.button}</Button></div>
+<div class="planner-offer"><div><h4>{data.plan.us.title}</h4><p>{data.plan.us.text}</p></div><button type="button" class="link link--inverse" data-do="text">{data.plan.brief}</button><Button variant="inverse" href="intro.html">{data.plan.us.button}</Button></div>
 </div>
 </Straddle>
-<div class="planner-nav"><div class="planner-tabs" role="tablist" aria-label="Parts of the plan">{tabs.map((t, i) => <button type="button" role="tab" id={`tab-plan-${t.id}`} aria-controls={`plan-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}>{t.label}<span data-part={`n${t.id}`} set:html={plan[`n${t.id}`]} /></button>)}</div><p class="planner-live" data-part="live" set:html={plan.live} /></div>
-<div class="planner-panel" role="tabpanel" tabindex="0" id="plan-fixes" aria-labelledby="tab-plan-fixes"><div class="planner-box"><h3>{data.plan.heads.fixes}</h3><p class="planner-lede">{data.plan.saved}</p><div data-part="fixes" set:html={plan.fixes} /></div>
+<div class="planner-tabs" role="tablist" aria-label="Parts of the plan">{tabs.map((t, i) => <button type="button" role="tab" id={`tab-plan-${t.id}`} aria-controls={`plan-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? undefined : -1}>{t.label}{t.id !== 'move' && <span data-part={`n${t.id}`} set:html={plan[`n${t.id}`]} />}</button>)}</div>
+<div class="planner-panel" role="tabpanel" id="plan-fixes" aria-labelledby="tab-plan-fixes"><div class="planner-intro-text"><h3>{data.plan.heads.fixes}</h3><p class="planner-lede">{data.plan.fixes}</p></div><div data-part="fixes" set:html={plan.fixes} />
 <div class="planner-box"><h3>{data.plan.checks}</h3><p class="planner-lede" data-part="how" set:html={plan.how} /><div data-part="checks" set:html={plan.checks} /></div></div>
-<div class="planner-panel" role="tabpanel" tabindex="0" id="plan-keys" aria-labelledby="tab-plan-keys" hidden><div class="planner-box"><h3>{data.plan.heads.keys}</h3><p class="planner-lede">{data.plan.keys}</p><div data-part="keys" set:html={plan.keys} /></div></div>
-<div class="planner-panel" role="tabpanel" tabindex="0" id="plan-rows" aria-labelledby="tab-plan-rows" hidden>
+<div class="planner-panel" role="tabpanel" id="plan-keys" aria-labelledby="tab-plan-keys" hidden><div class="planner-intro-text"><h3>{data.plan.heads.keys}</h3><p class="planner-lede">{data.plan.keys}</p></div><div data-part="keys" set:html={plan.keys} /></div>
+<div class="planner-panel" role="tabpanel" id="plan-rows" aria-labelledby="tab-plan-rows" hidden>
 <div class="planner-box"><div data-part="brief" set:html={plan.brief} />
 <div class="planner-to" role="group" aria-labelledby="planner-compare"><p id="planner-compare">{data.plan.compare}</p>{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><span class="planner-tile"><Icon name={`platform/${p.id}`} /></span><strong>{p.name}</strong><span data-part={`stays-${p.id}`} set:html={plan[`stays-${p.id as Target}`]} /></button>)}</div></div>
 <div data-part="decide" set:html={plan.decide} />
@@ -60,11 +61,8 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'keys', label: 'Key p
 <div data-part="repair" set:html={plan.repair} />
 <div class="planner-box"><h3>{data.plan.types}</h3><div class="planner-table" data-part="types" set:html={plan.types} /></div>
 </div>
-<div class="planner-panel" role="tabpanel" tabindex="0" id="plan-tools" aria-labelledby="tab-plan-tools" hidden><div class="planner-box"><h3>{data.plan.heads.tools}</h3><p class="planner-lede">{data.plan.tools}</p><div data-part="tools" set:html={plan.tools} /></div></div>
-<div class="planner-panel" role="tabpanel" tabindex="0" id="plan-move" aria-labelledby="tab-plan-move" hidden><div data-part="move" set:html={plan.move} />
-<div class="planner-box"><h3>{data.plan.launch.title}</h3><p class="planner-lede">{data.plan.launch.text}</p>
-<form class="planner-mail" id="planner-launch" novalidate data-first={data.plan.launch.first} data-none={data.plan.launch.none} data-empty={data.plan.launch.empty}><label class="sr-only" for="planner-new">{data.plan.launch.label}</label><input id="planner-new" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="new.yourcompany.com" aria-describedby="planner-launch-say"><Button type="submit" variant="primary">{data.plan.launch.button}</Button></form>
-<p class="planner-how" id="planner-launch-say" role="status"></p><div data-part="landed" set:html={plan.landed} /></div>
-<div class="planner-box planner-us"><div><h3>{data.plan.us.title}</h3><p class="planner-lede">{data.plan.us.text}</p></div><Button variant="inverse" href="intro.html">{data.plan.us.button}</Button></div></div>
+<div class="planner-panel" role="tabpanel" id="plan-tools" aria-labelledby="tab-plan-tools" tabindex="0" hidden><div class="planner-intro-text"><h3>{data.plan.heads.tools}</h3><p class="planner-lede">{data.plan.tools}</p></div><div data-part="tools" set:html={plan.tools} /></div>
+<div class="planner-panel" role="tabpanel" id="plan-move" aria-labelledby="tab-plan-move" hidden><div data-part="move" set:html={plan.move} /></div>
+<div class="planner-box planner-us"><div><h3>{data.plan.done.title}</h3><p class="planner-lede">{data.plan.done.text}</p></div><Button variant="inverse" href="intro.html">{data.plan.us.button}</Button></div>
 <p class="sr-only" role="status" id="planner-done"></p>
 </div>}
