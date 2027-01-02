@@ -15,7 +15,7 @@ Project `synq-website` (account usmankdesign@gmail.com), live preview at https:/
 | Node version | 22 (`NODE_VERSION=22`, set in the project) |
 | Production branch | `main` |
 | Preview deployments | every other branch and pull request |
-| Functions | `functions/`: `/api/contact` (the form) and `/api/plan` (the scan of the migration planner: reads public pages only, stores nothing, 6 scans a minute for each visitor; one scan is about ten short calls, see the head of `functions/api/plan.ts`) |
+| Functions | `functions/`: `/api/contact` (the form) and `/api/plan` (the scan of the migration planner: reads public pages only, stores nothing, 6 scans a minute for each visitor; one scan is about ten short calls, see the head of `functions/api/plan.ts`) and `/api/report` (the plan by email, 3 in ten minutes for each visitor) |
 
 ## Environment variables (Pages > Settings > Variables and Secrets)
 
@@ -26,6 +26,7 @@ Set as **secrets** in Production (and Preview if previews should deliver too). N
 | `FONTS_TOKEN` | **required for production.** A GitHub fine-grained token that can only read `usmankdesign/synq-fonts` (Contents: read). The build uses it to load Messina Sans; see below |
 | `CONTACT_MAIL` | **in use.** A service binding (Settings > Bindings), not a secret: hands each enquiry to the `contact-mail` Worker, which emails the studio inbox. See below |
 | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | email delivery of form leads through Resend (`CONTACT_TO` takes a comma-separated list) |
+| `RESEND_API_KEY` | also switches on "Get this plan by email" on the migration planner (`/api/report`), which writes to visitors. Without it the form stays hidden. The contact form keeps using `CONTACT_MAIL` |
 | `CF_EMAIL_TOKEN`, `CF_ACCOUNT_ID`, `CONTACT_TO` | email delivery through Cloudflare Email Service instead of Resend. The token needs only "Email Sending: Edit"; the address in `CONTACT_TO` must be verified in Email Routing; synq.design must be onboarded to Email Sending |
 | `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID` | a HubSpot form submission per lead |
 | `TURNSTILE_SECRET` | optional bot check with Cloudflare Turnstile |

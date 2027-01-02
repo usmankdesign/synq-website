@@ -110,6 +110,7 @@ if (form && board && card && part) {
 
   // a shared link, or the address from the field of another page
   const asked = new URLSearchParams(location.search), to = asked.get('to');
-  if (to) $$<HTMLInputElement>('[name="to"]', form).forEach(r => { r.checked = r.value === to || (r.checked && !['webflow', 'framer', 'astro', 'nextjs'].includes(to)); });
+  const choice = $$<HTMLInputElement>('[name="to"]', form).find(r => r.value === to);
+  if (choice) choice.checked = true;
   if (asked.get('site')) { site.value = asked.get('site')!; void run(); } else if (target() !== 'framer') void draw();
 }

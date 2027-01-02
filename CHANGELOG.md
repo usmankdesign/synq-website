@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.2.0 · 2027-01-02
+- Migration planner (Usman: "include all what they both have"): WordPress and Sanity as new platforms, with their URL rules, redirect files and checklists; the "Moving to" row has six platforms and says below where the plan comes from.
+- The move shows a realistic timeline: one bar with a part for each of five stages, then the stages with their time. It replaces the four weeks and the three cards.
+- The scan asks the Internet Archive for pages the site once had and tests up to 60 of them, together with pasted ones. The scan waits two seconds for it at most, then the plan goes on without it.
+- "Get this plan by email" with `/api/report`: sends the main numbers and a link to the plan. The form shows only when `RESEND_API_KEY` is set. The privacy page says what happens with the address.
+- Bars of the key pages have the main color of the page (Usman). Each step of the checklist names its source.
+
 ## 10.1.2 · 2027-01-02
 - Migration planner (Usman): "What the website migration planner checks" stands without a card behind it, and this section and all below it have the normal page width, with the text at the right of the heading. Only the opened plan keeps the width of an article.
 - A platform's logo on a method card keeps its colors under the pointer; the Astro logo disappeared on black. `icon-tile--logo`.

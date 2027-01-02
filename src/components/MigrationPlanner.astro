@@ -52,7 +52,7 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'keys', label: 'Key p
 <div class="planner-panel" role="tabpanel" id="plan-keys" aria-labelledby="tab-plan-keys" hidden><div class="planner-intro-text"><h3>{data.plan.heads.keys}</h3><p class="planner-lede">{data.plan.keys}</p></div><div data-part="keys" set:html={plan.keys} /></div>
 <div class="planner-panel" role="tabpanel" id="plan-rows" aria-labelledby="tab-plan-rows" hidden>
 <div class="planner-box"><div data-part="brief" set:html={plan.brief} />
-<div class="planner-to" role="group" aria-labelledby="planner-compare"><p id="planner-compare">{data.plan.compare}</p>{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><span class="planner-tile"><Icon name={`platform/${p.id}`} /></span><strong>{p.name}</strong><span data-part={`stays-${p.id}`} set:html={plan[`stays-${p.id as Target}`]} /></button>)}</div></div>
+<div class="planner-to" role="group" aria-labelledby="planner-compare"><p id="planner-compare">{data.plan.compare}</p>{data.rules.items.map(p => <button type="button" data-to={p.id} aria-pressed={String(p.id === 'framer')}><span class="planner-tile"><Icon name={`platform/${p.id}`} /></span><strong>{p.name}</strong><span data-part={`stays-${p.id}`} set:html={plan[`stays-${p.id as Target}`]} /></button>)}</div><p class="planner-how" data-part="source" set:html={plan.source} /></div>
 <div data-part="decide" set:html={plan.decide} />
 <div class="planner-box"><h3>{data.plan.dev.title}</h3><p class="planner-lede" data-part="rule" set:html={plan.rule} />
 <div class="planner-bar"><Button size="sm" variant="primary" data-do="redirects">Download redirects</Button><Button size="sm" data-do="addresses">Full URL list</Button><Button size="sm" data-do="cloudflare">Cloudflare bulk redirects</Button></div>
@@ -63,6 +63,9 @@ const tabs = [{ id: 'fixes', label: 'What to fix' }, { id: 'keys', label: 'Key p
 </div>
 <div class="planner-panel" role="tabpanel" id="plan-tools" aria-labelledby="tab-plan-tools" tabindex="0" hidden><div class="planner-intro-text"><h3>{data.plan.heads.tools}</h3><p class="planner-lede">{data.plan.tools}</p></div><div data-part="tools" set:html={plan.tools} /></div>
 <div class="planner-panel" role="tabpanel" id="plan-move" aria-labelledby="tab-plan-move" hidden><div data-part="move" set:html={plan.move} /></div>
+<form class="planner-mail" novalidate hidden><div><h3>{data.plan.mail.title}</h3><p class="planner-lede" set:html={data.plan.mail.text} /></div>
+<div><div class="field"><label class="sr-only" for="planner-email">{data.plan.mail.label}</label><input id="planner-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="planner-email-error"><span class="field-error" id="planner-email-error"></span></div><Button type="submit" variant="primary">{data.plan.mail.button}</Button><p role="status"></p></div>
+<div class="sr-only" aria-hidden="true"><label for="planner-fax">Leave this empty</label><input id="planner-fax" name="fax" tabindex="-1" autocomplete="off"></div></form>
 <div class="planner-box planner-us"><div><h3>{data.plan.done.title}</h3><p class="planner-lede">{data.plan.done.text}</p></div><Button variant="inverse" href="intro.html">{data.plan.us.button}</Button></div>
 <p class="sr-only" role="status" id="planner-done"></p>
 </div>}

@@ -30,6 +30,12 @@
     "search": "Find a URL",
     "keys": "These pages win customers or hold most of your links. Each new one should keep its URL, title and description.",
     "brief": "Download the free brief",
+    "mail": {
+      "title": "Get this plan by email",
+      "text": "The main numbers, and a link that opens the whole plan again. We use your email for this plan and your move, nothing else. <a class=\"link\" href=\"privacy.html\">Privacy</a>",
+      "label": "Your email",
+      "button": "Send the plan"
+    },
     "dev": {
       "title": "The redirect file, and every URL"
     },
@@ -94,6 +100,18 @@
         "href": "services/nextjs-development.html",
         "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel.",
         "urls": "Every URL can stay, because the routes in the code make the URLs."
+      },
+      {
+        "id": "wordpress",
+        "name": "WordPress",
+        "redirects": "A CSV with the old and new path, which the free Redirection plugin <a class=\"link\" href=\"https://redirection.me/support/import-export-redirects/\" target=\"_blank\" rel=\"noopener\">imports</a>.",
+        "urls": "Pages can sit in folders. All posts share <a class=\"link\" href=\"https://wordpress.org/documentation/article/customize-permalinks/\" target=\"_blank\" rel=\"noopener\">one pattern</a>, and it can hold the date."
+      },
+      {
+        "id": "sanity",
+        "name": "Sanity",
+        "redirects": "In the code of the website, as with Next.js, or as entries your editors manage in Sanity.",
+        "urls": "Every URL can stay. Sanity holds the content, and a website in Next.js gives each page its URL."
       }
     ]
   },
@@ -109,7 +127,7 @@
       {
         "id": "what-is-read",
         "q": "What does the planner read?",
-        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 40 key pages in full. It also tests links on those pages, the www and http versions of your domain, and the URLs you paste beside your own. It looks for forms, tools and a cookie banner, also in your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your URLs instead.</p>"
+        "a": "<p>Your robots.txt, sitemaps, homepage and llms.txt, and up to 40 key pages in full. It also tests links on those pages, the www and http versions of your domain, the URLs you paste, and old ones from the Internet Archive, when it answers. It looks for forms, tools and a cookie banner, also in your public Google Tag Manager container. It never logs in and never sends a form. If your site blocks automatic visitors, paste your URLs instead.</p>"
       },
       {
         "id": "score",
@@ -129,12 +147,12 @@
       {
         "id": "privacy",
         "q": "Do you store my website or my plan?",
-        "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it.</p>"
+        "a": "<p>No. The scan is used for your plan and then it’s gone, and a list you paste on its own never leaves your browser. If you paste one beside your website, we open up to 60 of its URLs to test them. To stop abuse, we count the scans of each visitor for one minute. The link you can share holds only the URL and the platform you picked, and it makes the plan again when somebody opens it. If you ask for the plan by email, we get your address and its main numbers.</p>"
       },
       {
         "id": "urls-change",
         "q": "Will my URLs change when I switch platforms?",
-        "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
+        "a": "<p>On Astro, Next.js and Sanity, none has to. On WordPress nearly all can stay, if your posts share one pattern. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
       },
       {
         "id": "why-301",
@@ -954,7 +972,7 @@
       {
         "icon": "magnifier",
         "name": "Old and broken links",
-        "text": "We test links that no sitemap lists, and the old URLs you paste. You see which ones lead nowhere."
+        "text": "We test links that no sitemap lists, the old URLs you paste and the ones the Internet Archive remembers."
       },
       {
         "icon": "repeat",
@@ -984,7 +1002,7 @@
       {
         "icon": "signpost",
         "name": "Your redirect map",
-        "text": "For each URL: keep it, send it on with a 301, or check it by hand. On Webflow, Framer, Astro or Next.js."
+        "text": "For each URL: keep it, send it on with a 301, or check it by hand. For Webflow, Framer, Astro, Next.js, WordPress or Sanity."
       }
     ]
   },
@@ -996,32 +1014,38 @@
       {
         "icon": "list",
         "name": "List every URL",
-        "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to."
+        "text": "Take the sitemaps, the Pages report in Search Console and the pages other websites link to.",
+        "note": "Source: <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google on listing old URLs</a>"
       },
       {
         "icon": "folder",
         "name": "Save your content",
-        "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out."
+        "text": "Export pages, articles and pictures. Save titles and descriptions too, since an export often leaves them out.",
+        "note": "Source: <a class=\"link\" href=\"https://wordpress.org/support/article/tools-export-screen/\" target=\"_blank\" rel=\"noopener\">WordPress on its export</a>"
       },
       {
         "icon": "shield",
         "name": "Keep what Google reads",
-        "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time."
+        "text": "Move titles, descriptions, main headings and canonicals as they are. Change them later, one at a time.",
+        "note": "Source: <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google on updating the new pages</a>"
       },
       {
         "icon": "signpost",
         "name": "Approve the redirect map",
-        "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage."
+        "text": "Give every URL that changes one 301 redirect to the closest page. Don’t send them all to the homepage.",
+        "note": "Source: <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/301-redirects\" target=\"_blank\" rel=\"noopener\">Google on redirects</a>"
       },
       {
         "icon": "plugs",
         "name": "Connect forms and tools",
-        "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form."
+        "text": "Rebuild the forms, add analytics and the cookie banner, and send yourself a test message from each form.",
+        "note": "Source: <a class=\"link\" href=\"https://developers.google.com/tag-platform/security/guides/consent\" target=\"_blank\" rel=\"noopener\">Google on tags and consent</a>"
       },
       {
         "icon": "chart-line",
         "name": "Watch it after launch",
-        "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year."
+        "text": "Look for missing pages and lost clicks in Search Console each week for a month. Keep the redirects for at least a year.",
+        "note": "Source: <a class=\"link\" href=\"https://support.google.com/webmasters/answer/7440203\" target=\"_blank\" rel=\"noopener\">Google on the Pages report</a>"
       }
     ]
   },
