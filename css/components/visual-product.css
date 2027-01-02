@@ -1,5 +1,5 @@
 /* Pictures of the product design page: six screens of one product, from one kit. The window, pills, buttons and tabs: visual.css.
-   Hairlines carry the structure, yellow marks one thing in each picture, and text is caption size except the one number a screen is about. */
+   Hairlines carry the structure, orange marks one thing in each picture, and text is caption size except the one number a screen is about. */
 @layer components {
 /* The kit: a side menu, a table with a header row, a meter */
 .visual .visual-shell{grid-template-columns:var(--size-120) minmax(0,1fr)}

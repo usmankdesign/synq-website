@@ -8,7 +8,7 @@ spacing sits on 4px with 2px steps below 16. A tint is named by the tone it rend
   gray-NNN   opaque grey at tone NNN/10                            (gray-925 = tone 92.5)
 Contrast follows from tone distance: 55 or more passes WCAG AA for text (4.5:1), 40 or more
 for large text and UI (3:1). Mist (#F4F4F4) is a brand colour and stays exact. Glass (the header)
-and yellow tints are translucency, on a 10% opacity grid.
+and orange tints are translucency, on a 10% opacity grid.
 Run once; then prune_tokens.py, format_tokens.py, foundation_docs.py, token_reference.py."""
 import re, glob, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
@@ -29,7 +29,7 @@ NEW = {  # new primitive -> value
     '--color-chalk-550': chalk(55), '--color-chalk-750': chalk(75),
     '--color-mist': '#F4F4F4', '--color-gray-925': gray(92.5), '--color-gray-050': gray(5),
     '--color-glass-80': 'rgba(255,255,255,.8)', '--color-glass-90': 'rgba(255,255,255,.9)',
-    '--color-yellow-a20': 'rgba(255,235,105,.2)', '--color-yellow-a60': 'rgba(255,235,105,.6)', '--color-yellow-a70': 'rgba(255,235,105,.7)',
+    '--color-orange-a20': 'rgba(255,235,105,.2)', '--color-orange-a60': 'rgba(255,235,105,.6)', '--color-orange-a70': 'rgba(255,235,105,.7)',
 }
 OLD = {  # old primitive -> new primitive
     'black-a030': 'ink-975', 'black-a060': 'ink-950', 'black-a120': 'ink-900', 'black-a200': 'ink-800', 'black-a300': 'ink-750',
@@ -37,7 +37,7 @@ OLD = {  # old primitive -> new primitive
     'white-a080': 'chalk-075', 'white-a150': 'chalk-150', 'white-a350': 'chalk-400', 'white-a500': 'chalk-550', 'white-a700': 'chalk-750',
     'white-a800': 'glass-80', 'white-a900': 'glass-90',
     'gray-50': 'mist', 'gray-100': 'gray-925', 'gray-950': 'gray-050',
-    'yellow-300-a200': 'yellow-a20', 'yellow-300-a550': 'yellow-a60', 'yellow-300-a700': 'yellow-a70',
+    'orange-300-a200': 'orange-a20', 'orange-300-a550': 'orange-a60', 'orange-300-a700': 'orange-a70',
 }
 def rewrite(s):
     for o, n in OLD.items():

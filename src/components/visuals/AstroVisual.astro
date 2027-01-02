@@ -33,7 +33,7 @@ const common = { ground, alt, tool: 'astro' } as const;
 <p class="tool-field is-wrong">Picture<span class="tool-drop"><Icon name="ui/image" />This one is needed</span></p>
 <p class="tool-row"><Bit v="face/growth" /><span class="scene-quiet">Saved as a draft</span><span class="scene-end"><span class="scene-btn is-off">Publish</span></span></p></div></Picture>}
 
-{pic === 'preview' && <Picture {...common} icon="ui/lock" title="Private preview" end={['pill/yellow/Not live yet']} note={['face/plan', '“Clear now. Put it live.”', 'If you change your mind, go back in a minute', ['btn/Publish']]}>
+{pic === 'preview' && <Picture {...common} icon="ui/lock" title="Private preview" end={['pill/brand/Not live yet']} note={['face/plan', '“Clear now. Put it live.”', 'If you change your mind, go back in a minute', ['btn/Publish']]}>
 <div class="tool-view"><img class="tool-shot" src="img/tool-site-pricing.webp" alt="" loading="lazy"><span class="tool-pin"><Bit v="face/design" /></span></div></Picture>}
 
 {pic === 'own' && <Picture {...common} dark icon="ui/folder-open" title="Your website" end={['pill/gray/In your account']} note={['icon/key', 'It all belongs to you', 'It runs at almost any host', ['logo/cloudflare', 'logo/vercel', 'logo/netlify']]}>

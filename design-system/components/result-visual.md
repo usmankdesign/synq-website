@@ -5,15 +5,15 @@ The picture on the right of the value tabs, written as data: one window on a pla
 
 **A product's own header** the title bar is the header of a product: the icon `app` (a name from `src/icons/ui/`) and the title on the left, a status on the right (`tool: [text, tone]`, or the slot `tools` for a search field or tabs). Inside a picture of an interface use the outline icons of `src/icons/ui/`; the site itself keeps the solid ones.
 
-**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, yellow marks one thing in each picture.
+**The product kit** in `visual-product.css`, after studying dashboards on Mobbin: a labelled side menu, a table with a gray header row (`.visual-records`), one large number with its change, a line chart with a light blue area and one marked end point, nodes on a canvas. Hairlines carry the structure, orange marks one thing in each picture.
 
 **Pictures of an app** the mobile page shows finished interface cards (`.app`), without a phone, in the same window as the others. The content is what every app has (start, save, share, offline, messages), never one product, one trade or one story, so any client sees their own app in it. About 10% extended color.
 
-**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and yellow only.
+**The redirect list** (`RedirectVisual`, `visual-redirects.css`) on `/migrations`, outside the tabs: counts that add up, their share as one bar, and old beside new addresses. Black, gray and orange only.
 
 **Shared parts** in `visual.css` and, for the parts of a product window, `visual-window.css` (not loaded by the mobile page): a row, a name over a quiet line, a card, a tile with an icon (`<Tile icon tone />`), a table, buttons, pills, switches, a side bar beside the screen (`.visual-shell`). A part that only one page uses stays in that page's stylesheet.
 
-**Color** about 70% black, white, gray and yellow, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-blue`, `is-orange`, `is-pink` or `is-yellow` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
+**Color** about 70% black, white, gray and orange, about 30% soft colors of the extended palette (sky, peach, rose, mint). On the mobile page it is 90% and 10% in every picture, with one lead color each (Usman, 2026-12-31). `is-brand`, `is-sky`, `is-peach`, `is-rose` or `is-mint` on a tile, a pill or a part sets its tone (`--visual-tone`, `--visual-tone-soft`): the full color on small things (icon tiles, bars), the light tint on pills and larger grounds. A tone always stands with an icon or a word, never as the only signal.
 
 **Pictures inside a picture** `<Still icon tone />` (`Still.astro`) stands for a frame of a film or a slide: a tinted ground with an icon. No stock photos. Client work appears only as that client's real pictures.
 

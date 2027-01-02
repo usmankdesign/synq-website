@@ -92,7 +92,7 @@ ON_PURPOSE = [
     ('siblings', '.visual-layouts', 'six small drawings of slide layouts, each with its own shapes'),
     ('siblings', '.deck-slide-', 'the vision slide is one large line over a photo, the other two have a small line above a drawing'),
     ('siblings', 'div.visual-frame > ', 'inside the picture of a tab: each shows a different screen, some fill their window from edge to edge; the texts beside it are still compared'),
-    ('siblings', 'div.visual-flow', 'the steps of one flow: the chosen step has a black outline, the good end a yellow icon'),
+    ('siblings', 'div.visual-flow', 'the steps of one flow: the chosen step has a black outline, the good end a orange icon'),
     ('siblings', 'div.visual-stack > div.visual-card', 'the store card has a search field, the card above it does not'),
     ('siblings', 'ul.visual-states', 'one card in four states: a message stands in the center, a list starts at the edge'),
     ('siblings', '.schedule-', 'lanes and steps of the schedule sit where their dates put them'),

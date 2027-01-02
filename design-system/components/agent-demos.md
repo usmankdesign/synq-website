@@ -9,7 +9,7 @@ Three Mist cards with small working product windows: a chat that edits the site,
 
 **Still** every line is in the page from the start and keeps its place, so nothing jumps; without scripts and with reduced motion the window shows the finished story.
 
-**Color** the window, rows and panels are white and gray. Light yellow is the one accent, on what changes: labels (`--agent-yellow-label`), the mention and the buttons (`--agent-yellow`). No extended palette. The names and pages in the windows are examples, never clients.
+**Color** the window, rows and panels are white and gray. Light orange is the one accent, on what changes: labels (`--agent-mark-label`), the mention and the buttons (`--agent-mark`). No extended palette. The names and pages in the windows are examples, never clients.
 
 **Tokens** `--agent-*`.
 

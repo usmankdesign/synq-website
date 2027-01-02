@@ -12,9 +12,10 @@
 :where(.scene) svg{display:block;flex:none;width:var(--size-16);height:var(--size-16)}
 .scene .is-sky{--scene-tone:var(--color-accent-sky);--scene-tone-soft:var(--color-accent-sky-soft)}
 .scene .is-peach{--scene-tone:var(--color-accent-peach);--scene-tone-soft:var(--color-accent-peach-soft)}
+.scene .is-butter{--scene-tone:var(--color-accent-butter);--scene-tone-soft:var(--color-accent-butter-soft)}
 .scene .is-rose{--scene-tone:var(--color-accent-rose);--scene-tone-soft:var(--color-accent-rose-soft)}
 .scene .is-mint{--scene-tone:var(--color-accent-mint);--scene-tone-soft:var(--color-accent-mint-soft)}
-.scene .is-yellow{--scene-tone:var(--color-accent);--scene-tone-soft:var(--color-accent-soft)}
+.scene .is-brand{--scene-tone:var(--color-accent);--scene-tone-soft:var(--color-accent-soft)}
 .scene .is-gray{--scene-tone:var(--color-surface-muted-strong);--scene-tone-soft:var(--scene-fill)}
 /* Windows */
 .scene-win{position:relative;display:flex;flex-direction:column;box-sizing:border-box;flex:none;width:100%;max-width:var(--size-560);margin:0 auto;border-radius:var(--radius-chip);background:var(--scene-bg);box-shadow:0 0 0 var(--size-1) var(--scene-line),var(--shadow-2),var(--shadow-3);color:var(--scene-ink);overflow:hidden}

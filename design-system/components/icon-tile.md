@@ -1,7 +1,7 @@
 # Icon tile
 A solid icon in a small rounded tile, before the text it stands for: 40px for a service row, 32px in lists. Used on the services page.
 
-**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a yellow icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
+**Markup** `<IconTile name="service/pen" />`, `size="sm"` in lists, `raised` for a white tile inside a Mist card, `solid` for a black tile with a orange icon, beside a promise. Icons are in `src/icons/service/` (Phosphor Icons, fill weight, MIT). Every service and deliverable names its icon in `src/data/services.json`; one meaning keeps one icon.
 
 **States** the tile of an open service row is black with a white icon. On Mist, set `--icon-tile-bg` to `--color-surface-raised`.
 

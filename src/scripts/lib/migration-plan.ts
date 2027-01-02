@@ -3,11 +3,13 @@
  * (src/scripts/pages/migration-planner.ts, which loads this file when the form is used). The facts come from functions/api/plan.ts.
  * The rules follow each platform's own help pages; their links are in src/data/migration-planner.json. Recheck both together. */
 
+import iFile from '../../icons/service/checklist.svg?raw';
 import iPlug from '../../icons/service/plugs.svg?raw';
+import iAfter from '../../icons/service/rocket-launch.svg?raw';
 import { logoIn } from './platform-names';
 
 export type Source = 'wordpress' | 'webflow' | 'framer' | 'wix' | 'squarespace' | 'shopify' | 'hubspot' | 'ghost' | 'drupal' | 'astro' | 'nextjs' | 'sanity';
-export type Target = 'webflow' | 'framer' | 'astro' | 'nextjs' | 'wordpress' | 'sanity';
+export type Target = 'webflow' | 'framer' | 'astro' | 'nextjs';
 export interface Read { path: string; status: number; title: string; description: string; h1: boolean; schema: boolean; noindex: boolean; canonical: string; forms: string[]; links: string[]; tools?: string[]; types?: string[] }
 export interface Test { path: string; status: number; hops: number; end: string }
 export interface Host { from: string; hops: number; end: string }
@@ -38,9 +40,9 @@ export interface Plan {
   size: 'Small' | 'Medium' | 'Large'; why: string; single: number; sets: number; entries: number; time: string; price: string; count: Record<Action, number>; reads: Read[];
 }
 export const NAMES: Record<Source, string> = { wordpress: 'WordPress', webflow: 'Webflow', framer: 'Framer', wix: 'Wix', squarespace: 'Squarespace', shopify: 'Shopify', hubspot: 'HubSpot', ghost: 'Ghost', drupal: 'Drupal', astro: 'Astro', nextjs: 'Next.js', sanity: 'Sanity' };
-const LIMITS: Record<Target, number> = { webflow: 1000, framer: 1000, astro: 2000, nextjs: 2048, wordpress: Infinity, sanity: 2048 };
-/** The code of these holds the routes. Sanity keeps the content, and a website in Next.js shows it. */
-const inCode = (to: Target) => to === 'astro' || to === 'nextjs' || to === 'sanity';
+const LIMITS: Record<Target, number> = { webflow: 1000, framer: 1000, astro: 2000, nextjs: 2048 };
+/** The code of these holds the routes. */
+const inCode = (to: Target) => to === 'astro' || to === 'nextjs';
 
 const FILE = /\.(pdf|jpe?g|png|webp|svg|gif|avif|zip|docx?|xlsx?|pptx?|mp4|webm|csv|txt|xml|json)$/i;
 const DATED = /^\/(?:[\w-]+\/)?\d{4}\/\d{2}(?:\/\d{2})?\/([^/]+)$/;
@@ -102,23 +104,23 @@ export const strayLinks = (scan: Scan): string[] => {
 
 /** Where one address goes on the new platform, and why. */
 const route = (path: string, kind: string, to: Target, blog: string): [to: string, action: Action, why: string] => {
-  const code = inCode(to), press = to === 'wordpress';
+  const code = inCode(to);
   const [clean = '/'] = path.split('?'), depth = (p: string) => p.replace(LANGUAGE, '').split('/').filter(Boolean).length, lang = clean.match(LANGUAGE)?.[0] ?? '';
   if (kind === 'query') return [clean, 'check', code ? 'Redirect files match the path, not what follows the question mark' : 'Test this one by hand after the import'];
   if (kind === 'file') return code ? [path, 'keep', 'Files keep their path in the public folder'] : [path, 'check', `${NAMES[to]} gives uploaded files a new URL`];
   const list = /\/page\/\d+$/.test(clean) ? clean.replace(/\/page\/\d+$/, '') || '/' : '';
   if (list && (code || !ARCHIVE.test(list))) return [list, 'redirect', 'Page 2 and up lead to the list'];
-  if (kind === 'archive' && !code && !press) return [`${lang}/${blog}`, 'redirect', 'Topic lists lead to the articles'];
+  if (kind === 'archive' && !code) return [`${lang}/${blog}`, 'redirect', 'Topic lists lead to the articles'];
   let next = clean, why = '';
   if (/\.(html?|php|aspx?)$/i.test(next)) { next = next.replace(/(\/index)?\.(html?|php|aspx?)$/i, '') || '/'; why = 'The file ending goes'; }
   const dated = next.match(DATED);
-  if (!code && !press && dated) { next = `${lang}/${blog}/${dated[1]}`; why = 'CMS articles have no date in the URL'; }
-  else if (!code && !press && kind === 'post' && depth(clean) === 1) { next = `${lang}/${blog}${next.slice(lang.length)}`; why = 'CMS articles sit in a folder'; }
-  if (to === 'webflow' || press) {
-    const plain = decode(next).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(press ? /\s+/g : /[_\s]+/g, '-').replace(/[^a-z0-9/_-]/g, '').replace(/-{2,}/g, '-');
+  if (!code && dated) { next = `${lang}/${blog}/${dated[1]}`; why = 'CMS articles have no date in the URL'; }
+  else if (!code && kind === 'post' && depth(clean) === 1) { next = `${lang}/${blog}${next.slice(lang.length)}`; why = 'CMS articles sit in a folder'; }
+  if (to === 'webflow') {
+    const plain = decode(next).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[_\s]+/g, '-').replace(/[^a-z0-9/-]/g, '').replace(/-{2,}/g, '-');
     if (plain !== next) { next = plain || '/'; why ||= `${NAMES[to]} uses small letters, numbers and hyphens`; }
   }
-  if (!code && !press && ['collection', 'post', 'shop'].includes(kind) && depth(next) > 2) return [next, 'check', 'Two folders deep: build it as a page, or shorten it'];
+  if (!code && ['collection', 'post', 'shop'].includes(kind) && depth(next) > 2) return [next, 'check', 'Two folders deep: build it as a page, or shorten it'];
   if (!code && kind === 'shop') return [next, 'check', 'A shop is often better left where it is'];
   return next === clean ? [next, 'keep', 'Same URL'] : [next, 'redirect', why];
 };
@@ -141,16 +143,12 @@ const IMPORT: Record<Target, string> = {
   framer: 'Add the redirects in the site settings, or import the file with the Redirect Sync plugin.',
   astro: 'Put the _redirects file in the public folder. Cloudflare Pages and Netlify read it on every build.',
   nextjs: 'Put the rules in vercel.json, or copy them into redirects() in next.config.js.',
-  wordpress: 'Import the file in the Redirection plugin, which is free.',
-  sanity: 'Put the rules in vercel.json of the website, or let editors keep them as entries in Sanity.',
 };
 const CONTENT: Record<Target, string> = {
   webflow: 'Make the CMS collections first, then import the content, starting with the collections others refer to.',
   framer: 'Make the CMS collections first, test the import with five articles, then bring in the rest.',
   astro: 'Turn the articles into content collections, and keep the folders equal to the old URLs.',
   nextjs: 'Connect the CMS or the content files, and keep the routes equal to the old URLs.',
-  wordpress: 'Set the permalinks first, then import posts and pages, starting with five of them as a test.',
-  sanity: 'Set up the content types first, then import the entries and keep the routes equal to the old URLs.',
 };
 
 /** What a tool is for. The second value: it follows visitors, so it waits for their yes. */
@@ -166,8 +164,6 @@ const TEAM: Record<Target, { items: string[]; who: string; large: string[]; href
   webflow: { items: ['Marketing changes text, pictures and CMS content in Webflow, without a developer.', 'The site, the content and the design files are yours.', 'Hosting and SSL are part of the plan. There is no server to look after.'], who: 'Webflow Enterprise', large: ['SOC 2 Type II, and hosting in the EU if you need it', 'SSO, SCIM and custom roles', 'Uptime agreement of 99.99%'], href: 'https://webflow.com/enterprise' },
   astro: { items: ['Writers work in the CMS you choose. New layouts go through code.', 'The code, the content and the design files are yours, in your own repository.', 'The pages are plain files, so they run on any host and have no plugins to update.'], who: 'Cloudflare', large: ['SOC 2 Type II and ISO 27001', 'PCI DSS 4.0', 'Protection against attacks that flood a site'], href: 'https://www.cloudflare.com/trust-hub/compliance-resources/' },
   nextjs: { items: ['Writers work in the CMS you choose. New layouts go through code.', 'The code, the content and the design files are yours, in your own repository.', 'Website and product can share one codebase and one set of components.'], who: 'Vercel', large: ['SOC 2, ISO 27001 and PCI DSS', 'Encrypted at rest and on the way', 'DDoS protection on every deployment'], href: 'https://vercel.com/security' },
-  wordpress: { items: ['Marketing writes and publishes in the WordPress editor, without a developer.', 'The site, the content and the design files are yours, on a host you choose.', 'WordPress, its theme and its plugins need updates, so someone has to look after them.'], who: 'WordPress VIP', large: ['SOC 2 Type 2, and FedRAMP Moderate for public authorities', 'Single sign-on, and a log of every access', 'Hourly backups, kept for 30 days'], href: 'https://wpvip.com/security/' },
-  sanity: { items: ['Writers work in Sanity, in fields made for your content. New layouts go through code.', 'The code, the content and the design files are yours, in your own repository.', 'The same content can feed your website, your product and your app.'], who: 'Sanity', large: ['SOC 2 Type 2 and GDPR', 'Two-factor login, with roles for reading and writing', 'Encrypted at rest and on the way'], href: 'https://www.sanity.io/security' },
 };
 const words = (path: string) => decode(path).toLowerCase().replace(/\.\w+$/, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2 && !/^(the|and|for|old|new|page|index|20\d\d)$/.test(w));
 /** The page that comes closest to an URL that leads nowhere: more than half of the words have to agree. */
@@ -200,17 +196,11 @@ const sortUrls = (scan: Scan, to: Target, from: Source | null) => {
   for (const r of rows) if (r.action === 'redirect' && r.group === 'Articles') {
     if (taken.has(r.to) || ends.has(r.to)) { r.action = 'check'; r.why = TAKEN; } else ends.set(r.to, r);
   }
-  // WordPress has one pattern for all its posts: the ones in another pattern can't keep their URL
-  if (to === 'wordpress') {
-    const posts = rows.filter(r => r.group === 'Articles'), shape = (r: Row) => DATED.test(r.to) ? 'date' : r.to.replace(LANGUAGE, '').split('/').slice(0, -1).join('/');
-    const most = posts.map(shape).sort((a, b) => posts.filter(r => shape(r) === b).length - posts.filter(r => shape(r) === a).length)[0];
-    for (const r of posts) if (shape(r) !== most) { r.action = 'check'; r.why = 'WordPress has one URL pattern for all posts'; }
-  }
   const count = { keep: 0, redirect: 0, check: 0 };
   for (const r of rows) count[r.action]++;
   return { rows, groups, count };
 };
-export const TARGETS: Target[] = ['webflow', 'framer', 'astro', 'nextjs', 'wordpress', 'sanity'];
+export const TARGETS: Target[] = ['webflow', 'framer', 'astro', 'nextjs'];
 const TAKEN = 'Another page already has this URL';
 export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.platform): Plan => {
   const { rows, groups, count } = sortUrls(scan, to, from);
@@ -249,7 +239,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   const bare = has(r => !r.noindex && (!r.title || !r.description));
   if (bare.length) find('medium', `${plural(bare.length, 'page')} without a title or description`, `We read ${open.length} pages. Google writes its own text where one is missing.`, 'Write them while the page is open anyway.', bare);
   if (hidden.length) find('medium', `${plural(hidden.length, 'tool')} hidden in Tag Manager`, `${listed(hidden)}: you don’t see them in the page, so they are easily forgotten.`, 'Move the container to the new site, then check each tool for one test visit.');
-  if (scan.slashes > rows.length / 4) find('medium', 'Your URLs end with a slash', `${n(scan.slashes)} of ${n(rows.length)} do. For Google, /page and /page/ are two URLs.`, to === 'astro' ? 'Set trailingSlash to “always” in astro.config, and nothing changes.' : to === 'nextjs' || to === 'sanity' ? 'Set trailingSlash to true in next.config.js, and nothing changes.' : to === 'wordpress' ? 'End the permalink pattern with a slash, and nothing changes.' : `Open one on your ${name} staging site. If it doesn’t lead to the version without a slash, add one rule for all of them.`);
+  if (scan.slashes > rows.length / 4) find('medium', 'Your URLs end with a slash', `${n(scan.slashes)} of ${n(rows.length)} do. For Google, /page and /page/ are two URLs.`, to === 'astro' ? 'Set trailingSlash to “always” in astro.config, and nothing changes.' : to === 'nextjs' ? 'Set trailingSlash to true in next.config.js, and nothing changes.' : `Open one on your ${name} staging site. If it doesn’t lead to the version without a slash, add one rule for all of them.`);
   if (scan.languages > 1) find('medium', `${scan.languages} languages`, 'Each has its own URLs and its own links between versions.', `Check what ${name} charges for languages, and test the links between them.`);
   if (shop) find('medium', 'You sell products here', 'A shop has a checkout, stock and customer accounts.', 'Often the website moves and the shop stays where it is.');
   const ways = scan.hosts ?? [], lost = ways.filter(h => h.end !== scan.origin), far = ways.filter(h => h.hops > 1 && h.end === scan.origin);
@@ -296,7 +286,7 @@ export const buildPlan = (scan: Scan, to: Target, from: Source | null = scan.pla
   ];
 
   const todo: Plan['todo'] = [
-    { when: from ? `Before you switch off ${NAMES[from]}` : 'Before you switch off the old site', items: [['Export the content', EXPORT[from ?? 'other']], ['Save titles and descriptions', 'Copy them for every page, with the share picture. An export often leaves them out.'], ['Collect the redirects you have', 'Take them from your settings, plugin or server, and add them to the new file, so no URL needs two steps.'], ['See which pages earn', 'Export all pages with clicks from Search Console. They come first in every check.']] },
+    { when: from ? `Out of ${NAMES[from]}` : 'Out of the old site', items: [['Export the content', EXPORT[from ?? 'other']], ['Save titles and descriptions', 'Copy them for every page, with the share picture. An export often leaves them out.'], ['Collect the redirects you have', 'Take them from your settings, plugin or server, and add them to the new file, so no URL needs two steps.'], ['See which pages earn', 'Export all pages with clicks from Search Console. They come first in every check.']] },
     { when: `Into ${name}`, items: [['Build the CMS, then import', CONTENT[to]], ['Connect every form', forms.length || scan.list ? 'Send a test message from each one, and see that it arrives in the right inbox.' : 'We saw none. If you have one behind a button, test it too.'], ['Add analytics and consent', 'Check that visits are counted, and that nothing starts before a visitor agrees.'], ...(redirects.length ? [['Import the redirects last', IMPORT[to]] as [string, string]] : [])] },
     { when: 'After launch', items: [['Send Google the new sitemap', 'Then look for missing pages in Search Console every week for the first month.'], ['Keep the redirects', 'For at least a year, which is what <a class="link" href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">Google advises</a>.'], ['Compare after 30, 60 and 90 days', 'Hold rankings, visits and leads against the weeks before the move.']] },
   ];
@@ -335,7 +325,6 @@ export const redirectFile = ({ to, redirects }: Plan): { name: string; type: str
   const csv = (s: string) => /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
   if (to === 'webflow') return { name: 'webflow-redirects.csv', type: 'text/csv', text: redirects.map(r => `${csv(r.from.replace(/[%\-&*()=_+?]/g, '%$&'))},${csv(r.to)}`).join('\n') + '\n' };
   if (to === 'framer') return { name: 'framer-redirects.csv', type: 'text/csv', text: 'from,to\n' + redirects.map(r => `${csv(r.from)},${csv(r.to)}`).join('\n') + '\n' };
-  if (to === 'wordpress') return { name: 'wordpress-redirects.csv', type: 'text/csv', text: redirects.map(r => `${csv(r.from)},${csv(r.to)},0,301`).join('\n') + '\n' };      // the columns of the Redirection plugin
   if (to === 'astro') return { name: '_redirects', type: 'text/plain', text: redirects.map(r => r.from.includes('?') ? `# by hand, this file matches paths only: ${r.from} to ${r.to}` : `${r.from} ${r.to} 301`).join('\n') + '\n' };
   return { name: 'vercel.json', type: 'application/json', text: JSON.stringify({ redirects: redirects.map(r => ({ source: r.from.split('?')[0]!.replace(/[()[\]{}:*+?\\]/g, '\\$&'), destination: r.to, permanent: true, ...(r.from.includes('?') && { has: [...new URLSearchParams(r.from.split('?')[1])].map(([key, value]) => ({ type: 'query', key, value })) }) })) }, null, 2) + '\n' };
 };
@@ -451,7 +440,7 @@ const move = (p: Plan): string => {
   const team = TEAM[p.to];
   return timeline(p)
     + `<div class="planner-box"><div class="planner-head"><h3>${p.size === 'Small' ? 'A small move' : p.size === 'Medium' ? 'A medium move' : 'A large move'}</h3><p class="planner-size" aria-hidden="true">${['Small', 'Medium', 'Large'].map(s => `<span${s === p.size ? ' class="is-now"' : ''}>${s}</span>`).join('')}</p></div><p class="planner-lede">A rough size from what we could see. You get the scope and a fixed price after a call.</p>${facts([['Single pages', num(p.single)], ['CMS collections', num(p.sets), p.entries ? `with ${num(p.entries)} items` : ''], ['Redirects', num(p.redirects.length)], ['Forms and tools', num(p.tools.length)]])}</div>`
-    + box('The checklist for your platforms', '', p.todo.map(t => `<h4>${t.when}</h4><ul class="planner-list">${t.items.map(([name, text]) => `<li><strong>${name}</strong><p>${text}</p></li>`).join('')}</ul>`).join(''))
+    + box('The checklist for your platforms', `${plural(p.todo.reduce((n, t) => n + t.items.length, 0), 'step')} in the order we work through them.`, `<ol class="planner-list">${p.todo.map((t, i) => `<li><div><span class="planner-tile" aria-hidden="true">${[p.from && logoIn(NAMES[p.from]) || iFile, logoIn(NAMES[p.to]), iAfter][i]}</span><div><h4>${t.when}</h4><span>${plural(t.items.length, 'step')}</span></div></div>${ticks(t.items.map(([name, text]) => `<strong>${name}</strong><p>${text}</p>`))}</li>`).join('')}</ol>`)
     + box('What changes for your team', '', `<div class="planner-team">${ticks(team.items)}<div><h4>If your security team asks</h4>${ticks(team.large)}<p class="planner-how">Stated by <a class="link" href="${team.href}" target="_blank" rel="noopener">${team.who}</a>, read in January 2027.</p></div></div>`);
 };
 
@@ -469,7 +458,7 @@ export const renderPlan = (p: Plan): Record<Part, string> => {
     sum: `<div class="planner-verdict">${score(p)}<div><p class="planner-says">${verdict(p)}</p><p class="planner-sub">${first(p)}</p>${levels(p)}</div></div>`, facts: facts([['URLs found', num(p.rows.length)], ['Pages read in full', num(p.reads.length)], ['Issues to fix', num(fixes.length)], p.dead ? [p.dead[2], num(p.dead[0]), `of ${p.dead[1]}`] : ['Need a redirect', num(p.redirects.length)]]),
     first: top.length ? `<h4>Fix these first</h4><ul>${top.map(f => `<li><button type="button" data-go="fixes" data-fix="${fixes.indexOf(f)}">${pill(f.level, LEVEL[f.level])}<strong>${esc(f.title)}</strong><small>${esc(f.text)}</small></button></li>`).join('')}</ul>` : '',
     types: inventory(p), brief: brief(p), repair: repair(p), tools: toolCards(p), move: move(p),
-    rule: p.redirects.length ? `${plural(p.redirects.length, 'redirect')} in the file. ${p.to === 'wordpress' ? 'The Redirection plugin for WordPress takes it as it is.' : p.to === 'framer' ? 'Framer advises against thousands at once.' : `${p.to === 'webflow' ? 'Webflow advises' : p.to === 'astro' ? 'Cloudflare Pages takes' : 'Vercel takes'} up to ${num(LIMITS[p.to])}.`}` : 'No URL has to change, so you need no redirect file.',
+    rule: p.redirects.length ? `${plural(p.redirects.length, 'redirect')} in the file. ${p.to === 'framer' ? 'Framer advises against thousands at once.' : `${p.to === 'webflow' ? 'Webflow advises' : p.to === 'astro' ? 'Cloudflare Pages takes' : 'Vercel takes'} up to ${num(LIMITS[p.to])}.`}` : 'No URL has to change, so you need no redirect file.',
     count: filters.map(([id, label, n], i) => `<button type="button" data-show="${id}" aria-pressed="${!i}">${label} <strong>${num(n)}</strong></button>`).join(''),
     fixes: fixes.length ? `<ol class="planner-issues">${fixes.map(note).join('')}</ol>` : '<p class="planner-more">Nothing stands in the way.</p>',
     rows: renderRows(p),

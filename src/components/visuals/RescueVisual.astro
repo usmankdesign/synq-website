@@ -1,5 +1,5 @@
 ---
-// The pictures of the AI MVP cleanup page: one plain idea each. What is selected is yellow on black and dark gold on white. See design-system/components/tool.md.
+// The pictures of the AI MVP cleanup page: one plain idea each. What is selected is orange on black and dark ember on white. See design-system/components/tool.md.
 import Icon from '../Icon.astro';
 import Bit from '../SceneBit.astro';
 import Picture from '../Picture.astro';
@@ -9,8 +9,8 @@ const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; 
 const common = { ground, alt } as const;
 ---
 {pic === 'triage' && <Picture {...common} icon="ui/search" title="Your app, part by part" end={['pill/gray/Example']} note={['ok', 'Most of it can stay', 'You see the price before any work starts']}>
-<div class="tool-three">{[['Keep', '15', 'mint'], ['Repair', '8', 'yellow'], ['Rebuild', '3', 'rose']].map(([n, v, t], i) => <div class={`tool-card tool-tone is-${t}`} style={`--i:${i}`}><p>{n}</p><p class="tool-number">{v}</p></div>)}</div>
-<div class="tool-box">{[['Calendar', 'Works as it should', 'mint', 'Keep'], ['Search', 'Slow with many customers', 'yellow', 'Repair'], ['Payments', 'Can be tricked', 'rose', 'Rebuild']].map(([n, s, t, l]) => <div class="scene-row"><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}
+<div class="tool-three">{[['Keep', '15', 'mint'], ['Repair', '8', 'butter'], ['Rebuild', '3', 'rose']].map(([n, v, t], i) => <div class={`tool-card tool-tone is-${t}`} style={`--i:${i}`}><p>{n}</p><p class="tool-number">{v}</p></div>)}</div>
+<div class="tool-box">{[['Calendar', 'Works as it should', 'mint', 'Keep'], ['Search', 'Slow with many customers', 'butter', 'Repair'], ['Payments', 'Can be tricked', 'rose', 'Rebuild']].map(([n, s, t, l]) => <div class="scene-row"><p><strong>{n}</strong><span>{s}</span></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}
 
 {pic === 'design' && <Picture {...common} dark icon="ui/component" title="The save button" note={['ok', 'One look on all 31 screens', 'People trust what looks planned']}>
 <div class="tool-card"><p class="scene-quiet">What we found</p><div class="scene-looks">{[['Save', '1'], ['SAVE', '2'], ['Save', '3'], ['Save it', '4'], ['save', '5']].map(([n, l]) => <span data-look={l}>{n}</span>)}</div></div>

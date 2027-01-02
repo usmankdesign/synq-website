@@ -100,18 +100,6 @@
         "href": "services/nextjs-development.html",
         "redirects": "In next.config.js or vercel.json, <a class=\"link\" href=\"https://vercel.com/docs/routing/redirects/configuration-redirects\" target=\"_blank\" rel=\"noopener\">up to 2,048</a> on Vercel.",
         "urls": "Every URL can stay, because the routes in the code make the URLs."
-      },
-      {
-        "id": "wordpress",
-        "name": "WordPress",
-        "redirects": "A CSV with the old and new path, which the free Redirection plugin <a class=\"link\" href=\"https://redirection.me/support/import-export-redirects/\" target=\"_blank\" rel=\"noopener\">imports</a>.",
-        "urls": "Pages can sit in folders. All posts share <a class=\"link\" href=\"https://wordpress.org/documentation/article/customize-permalinks/\" target=\"_blank\" rel=\"noopener\">one pattern</a>, and it can hold the date."
-      },
-      {
-        "id": "sanity",
-        "name": "Sanity",
-        "redirects": "In the code of the website, as with Next.js, or as entries your editors manage in Sanity.",
-        "urls": "Every URL can stay. Sanity holds the content, and a website in Next.js gives each page its URL."
       }
     ]
   },
@@ -152,7 +140,7 @@
       {
         "id": "urls-change",
         "q": "Will my URLs change when I switch platforms?",
-        "a": "<p>On Astro, Next.js and Sanity, none has to. On WordPress nearly all can stay, if your posts share one pattern. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
+        "a": "<p>On Astro and Next.js, none has to. On Webflow and Framer most can stay, but articles with a date in the URL, file endings such as .html, and CMS pages two folders deep usually have to change. Each of those needs one 301 redirect to its new place.</p>"
       },
       {
         "id": "why-301",
@@ -1002,7 +990,7 @@
       {
         "icon": "signpost",
         "name": "Your redirect map",
-        "text": "For each URL: keep it, send it on with a 301, or check it by hand. For Webflow, Framer, Astro, Next.js, WordPress or Sanity."
+        "text": "For each URL: keep it, send it on with a 301, or check it by hand. For Webflow, Framer, Astro or Next.js."
       }
     ]
   },

@@ -1,5 +1,5 @@
 /* Choice group: selectable chips for multi-choice questions. Markup: <div class="choice-group"><label>
-   <input type="checkbox" name=n value=v><span>Label</span></label>...</div>. Checked: black chip with a yellow dot. */
+   <input type="checkbox" name=n value=v><span>Label</span></label>...</div>. Checked: black chip with a orange dot. */
 @layer components {
 .choice-group{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .choice-group label{position:relative}

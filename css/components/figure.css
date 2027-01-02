@@ -1,5 +1,5 @@
 /* Figure: charts, steps, comparisons, tables and files inside an article (src/data/figures.ts writes the markup from the Markdown).
-   One Mist card with a title, the drawing and a note. Black, white, gray and light yellow only: yellow marks what the text is about.
+   One Mist card with a title, the drawing and a note. Black, white, gray and light orange only: orange marks what the text is about.
    .prose--rich: the lists of an article, as hairline rows with a small mark or a number. */
 @layer components {
 .figure{margin:0;padding:var(--space-16-24);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
@@ -91,7 +91,7 @@
   .figure-table td:first-child::before,.figure-table td:empty{display:none}
 }
 @media (max-width:360px){.figure-scale-line{grid-template-columns:var(--grid-cols-1)}}
-/* An invitation between two sections: light gray, or light yellow with the author and the rating (--offer). The button carries an arrow in a small tile and, with --photo, the author (asked for by Usman). */
+/* An invitation between two sections: light gray, or light orange with the author and the rating (--offer). The button carries an arrow in a small tile and, with --photo, the author (asked for by Usman). */
 .figure-cta{padding:var(--space-24-32);border:var(--border-width-thin) solid var(--color-border-default);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
 .figure-cta--offer{border-color:var(--color-accent-soft);background:var(--color-accent-faint)}
 .figure-cta p{margin:0}

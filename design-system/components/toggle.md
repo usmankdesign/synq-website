@@ -7,7 +7,7 @@ Outlined plus that opens a row and turns into a black close (x) while the row is
 
 **Tokens** `--toggle-size`, `--toggle-size-lg`, `--toggle-radius`, `--toggle-radius-lg`, `--toggle-icon`, `--toggle-bar`.
 
-**Don't** fill the toggle at rest or colour it yellow.
+**Don't** fill the toggle at rest or colour it orange.
 
 **Accessibility** Decorative: the host (an accordion trigger or a row button) carries `aria-expanded`. The icon has `aria-hidden="true"`.
 

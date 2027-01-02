@@ -10,12 +10,12 @@ Charts, steps, comparisons, tables and files inside an article. Someone writes a
 - `pair` two lists: `+ Title` with check marks, `- Title` with crosses. `swap` the same sentence, weak and better.
 - `prompt` a prompt or a text file with a Copy button; long lines wrap. `script` the same for code; long lines scroll sideways.
 - `file` a file as it is, columns included.
-- `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light yellow one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
-- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings yellow, language words semibold, punctuation gray.
+- `cta` an invitation between two sections: `# Title`, a line of text, `> Button | address`, `> Link | address`. Light gray, with the author's photo in the button. `offer` is the light orange one, with the author on top and the Clutch rating beside the button. One of each per article at most. Only these buttons end in an arrow tile (Usman, 2026-12-31).
+- Code is a black panel in the code font (`--font-family-mono`), colored while the site is built: strings orange, language words semibold, punctuation gray.
 
-Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small yellow mark, or a yellow number tile. "Common questions" becomes the accordion.
+Tables become a white rounded card with a gray outline and hairlines between the rows. On phones every row is a small block and each value carries the name of its column. Lists are hairline rows with a small orange mark, or a orange number tile. "Common questions" becomes the accordion.
 
-**Rules** black, white, gray and yellow only; yellow marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
+**Rules** black, white, gray and orange only; orange marks one thing in each chart. Every number has its source in the note. Made-up examples say so. The text around a figure still makes sense without it.
 
 **Accessibility** A `<figure>` with its source as `<figcaption>`. Bars are decoration: label and value are text. Tables keep their roles when they stack on phones. A file can be scrolled with the keyboard. Check marks and crosses only repeat what the title of the list says.
 

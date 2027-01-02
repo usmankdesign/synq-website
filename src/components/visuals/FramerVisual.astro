@@ -7,7 +7,7 @@ import '../../../css/components/tool.css';
 import '../../../css/components/tool-site.css';
 interface Props { example: any; wide?: boolean }
 const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
-const posts = [['What a website costs', 'team', 'mint', 'Live'], ['Our work with Workwize', 'workwize-team', 'mint', 'Live'], ['Webflow or Framer?', 'team-usman-desk', 'yellow', 'Changed today'], ['A launch in seven days', 'workwize-team-at-work', 'quiet', 'Draft']] as const;
+const posts = [['What a website costs', 'team', 'mint', 'Live'], ['Our work with Workwize', 'workwize-team', 'mint', 'Live'], ['Webflow or Framer?', 'team-usman-desk', 'brand', 'Changed today'], ['A launch in seven days', 'workwize-team-at-work', 'quiet', 'Draft']] as const;
 ---
 {pic === 'screens' && <Picture ground={ground} alt={alt} dark tool="framer" icon="platform/framer" title="Your homepage" note={['icon/devices', 'Right on every screen', 'Each size is a layout of its own']}>
 <Fragment slot="tools"><span class="scene-btn is-tool">Publish</span></Fragment>

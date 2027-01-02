@@ -34,8 +34,8 @@ NOTES = {
  'color-black': 'Pure black. Text, the footer, the top bar and primary buttons.',
  'color-white': 'Pure white. The page, raised cards on Mist, text on black.',
  'color-gray-3': 'Mist, gray step 3. The one grey panel colour: cards, accordions, section bands.',
- 'color-yellow-9': 'Bright Yellow, yellow step 9 (solid). The accent: status dots, highlights on black, the active marker. Never a large fill behind body text.',
- 'color-yellow-12': 'Dark Gold, yellow step 12 (high-contrast text). Hover of black buttons and of text links; text on yellow.',
+ 'color-orange-9': 'Signal Orange, orange step 9 (solid). The accent: status dots, highlights on black, the active marker. Never a large fill behind body text.',
+ 'color-orange-12': 'Dark Ember, orange step 12 (high-contrast text). Hover of black buttons and of text links; text on orange.',
  'color-red-11': 'Error red, red step 11 (low-contrast text). Form errors only.',
  'color-text-primary': 'Body copy and headings on color-bg-page, color-surface-muted and color-surface-raised (21:1 on white).',
  'color-text-secondary': 'Supporting copy and ledes on white and Mist (black at 70%, about 7:1 on white).',
@@ -44,13 +44,13 @@ NOTES = {
  'color-text-inverse': 'Text on color-surface-inverse (the footer, the top bar, dark cards).',
  'color-text-inverse-secondary': 'Supporting copy on black (white at 70%).',
  'color-text-inverse-tertiary': 'Meta and labels on black (white at 50%, 5.3:1).',
- 'color-text-accent-on-dark': 'Yellow highlight words inside dark-section headlines and stats.',
- 'color-text-on-accent': 'Text on a yellow fill (badges, accent tags): black.',
- 'color-text-accent-strong': 'Dark Gold text on a soft-yellow tag.',
+ 'color-text-accent-on-dark': 'Orange highlight words inside dark-section headlines and stats.',
+ 'color-text-on-accent': 'Text on a orange fill (badges, accent tags): black.',
+ 'color-text-accent-strong': 'Dark Ember text on a soft-orange tag.',
  'color-text-danger': 'Error messages and invalid field borders.',
  'color-link': 'Resting colour of .link, the one text link.',
- 'color-link-hover': 'Hover colour of text links on light surfaces: the same Dark Gold as the black button hover.',
- 'color-link-inverse-hover': 'Hover colour of text links on black: yellow.',
+ 'color-link-hover': 'Hover colour of text links on light surfaces: the same Dark Ember as the black button hover.',
+ 'color-link-inverse-hover': 'Hover colour of text links on black: orange.',
  'color-bg-page': 'The page background.',
  'color-surface-muted': 'Mist panels and cards on white sections.',
  'color-surface-muted-hover': 'Hover of a Mist panel (accordion items, the booking pill).',
@@ -64,9 +64,9 @@ NOTES = {
  'color-border-strong': 'Selected and focused borders: black.',
  'color-border-inverse': 'Borders on black: white.',
  'color-border-inverse-default': 'Hairlines, dividers and tile borders on black (white at 15%).',
- 'color-accent': 'The accent fill: status dots, the yellow chip, highlight marks.',
- 'color-accent-strong': 'The accent pressed or hovered: Dark Gold.',
- 'color-accent-soft': 'Soft yellow fill for highlighted tags (with color-text-accent-strong).',
+ 'color-accent': 'The accent fill: status dots, the orange chip, highlight marks.',
+ 'color-accent-strong': 'The accent pressed or hovered: Dark Ember.',
+ 'color-accent-soft': 'Soft orange fill for highlighted tags (with color-text-accent-strong).',
  'color-focus-ring': 'Keyboard focus outline: 2px solid black, 3px offset.',
 }
 def hexify(v):
@@ -87,7 +87,7 @@ for k, v in D.items():
         val = hexify(v)
         if not val: continue
     note = NOTES.get(k) or STEP_JOB.get('--' + k) or (USE.get('--' + k) + '.' if USE.get('--' + k) else None)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', k)
+    sm = re.match(r'color-(gray|orange|red|black|white)-(a?)(\d+)$', k)
     if sm:
         sc, al, n = sm.group(1), sm.group(2), int(sm.group(3))
         job = next(j for st, j, u in STEP if st == n)
@@ -98,15 +98,15 @@ for k, v in D.items():
     elif k.startswith('color-deep-'): note = f'Extended palette, the "{k.rsplit("-", 1)[1]}" stop of a deep gradient; white text on it.'
     elif not note: note = 'Primitive.'
     colors.append({'name': k, 'value': val, 'usage': note})
-BRAND = ['color-black', 'color-white']   # Mist, Bright Yellow, Dark Gold and error red stay in their scales (steps 3, 9, 12, 11)
+BRAND = ['color-black', 'color-white']   # Mist, Signal Orange, Dark Ember and error red stay in their scales (steps 3, 9, 12, 11)
 ROLE_ORDER = ['text', 'link', 'bg', 'surface', 'border', 'icon', 'ornament', 'mask', 'accent', 'focus']
 def order(c):
     n = c['name']
     if n in BRAND: return (0, BRAND.index(n), n)
     stem = n.split('-')[1]
     if '{' in c['value'] and stem in ROLE_ORDER: return (1, ROLE_ORDER.index(stem), n)
-    sm = re.match(r'color-(gray|yellow|red|black|white)-(a?)(\d+)$', n)
-    if sm: return (2, ['gray', 'yellow', 'red', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
+    sm = re.match(r'color-(gray|orange|red|black|white)-(a?)(\d+)$', n)
+    if sm: return (2, ['gray', 'orange', 'red', 'black', 'white'].index(sm.group(1)) * 2 + bool(sm.group(2)), '%02d' % int(sm.group(3)))
     return (3, 0, n)   # scales last, in step order
 colors.sort(key=order)
 

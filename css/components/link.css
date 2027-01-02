@@ -1,6 +1,6 @@
-/* Text links: one style everywhere. A 1px underline that retracts to the right on hover, and Dark Gold on hover (the
+/* Text links: one style everywhere. A 1px underline that retracts to the right on hover, and Dark Ember on hover (the
    button hover colour). It also works mid-sentence and across lines. Put .link on every text link; links inside written
-   content (.prose, .accordion-panel, .qa-answer) get it without a class. On dark surfaces add .link--inverse (yellow).
+   content (.prose, .accordion-panel, .qa-answer) get it without a class. On dark surfaces add .link--inverse (orange).
    Menus (header, footer, "On this page") are not text links and have no underline. */
 @layer components {
 .link,:where(.prose,.accordion-panel,.qa-answer) a:not([class]){color:var(--color-link);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% var(--border-width-thin) no-repeat;padding-bottom:var(--space-2);transition:color var(--motion-base) var(--motion-ease),background-size var(--motion-slow) var(--motion-ease)}

@@ -22,7 +22,7 @@ const line = points.map((n, i) => `${i / (points.length - 1) * 100},${100 - n}`)
 {x.tabs && <ul slot="tools" class="visual-tabs">{x.tabs.map((t: string, i: number) => <li class:list={[!i && 'is-on']}>{t}</li>)}</ul>}
 
 {x.kind === 'weight' && <>
-<ul class="visual-totals">{x.totals.map(([name, value, width]: string[], i: number) => <li style={at(i * 3)}><p class="visual-row is-between"><span class="visual-quiet">{name}</span><strong>{value}</strong></p><p class="visual-meter"><i class={i ? 'is-yellow' : ''} style={`width:${width}`}></i></p></li>)}</ul>
+<ul class="visual-totals">{x.totals.map(([name, value, width]: string[], i: number) => <li style={at(i * 3)}><p class="visual-row is-between"><span class="visual-quiet">{name}</span><strong>{value}</strong></p><p class="visual-meter"><i class={i ? 'is-brand' : ''} style={`width:${width}`}></i></p></li>)}</ul>
 <div class="visual-records">
 <p>{x.cols.map((t: string) => <span>{t}</span>)}</p>
 {x.rows.map(([name, a, b, i1, tone]: string[], i: number) => <p class:list={[i === 0 && 'is-on']} style={at(5 + i)}><span class="visual-row"><Tile icon={i1!} tone={tone} />{name}</span><span class="visual-quiet">{a}</span><span>{b}</span></p>)}
@@ -40,7 +40,7 @@ const line = points.map((n, i) => `${i / (points.length - 1) * 100},${100 - n}`)
 
 {x.kind === 'code' && <>
 <div class="visual-code">{x.lines.map(([sign, text]: string[], i: number) => <p class:list={[sign === '+' && 'is-new', sign === '-' && 'is-old']} style={at(i)}><span class="visual-quiet">{i + (x.from ?? 1)}</span><span class="visual-quiet">{sign}</span><span>{text}</span></p>)}</div>
-<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone={x.note[3] ?? 'yellow'} /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p></div>
+<div class="visual-card visual-row visual-note" style={at(9)}><Tile icon={x.note[0]} tone={x.note[3] ?? 'brand'} /><p class="visual-name"><strong>{x.note[1]}</strong><span class="visual-quiet">{x.note[2]}</span></p></div>
 </>}
 
 {x.kind === 'pull' && <>

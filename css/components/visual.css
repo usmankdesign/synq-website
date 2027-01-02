@@ -4,14 +4,14 @@
 @layer components {
 .visual{--visual-ink:var(--color-text-primary);--visual-ink-quiet:var(--color-text-secondary);--visual-black:var(--color-surface-inverse);--visual-paper:var(--color-surface-raised);--visual-ring:var(--ring-control)}
 .visual .is-dark>:is(.visual-body,.scene-bar){--visual-bg:var(--scene-bg);--visual-edge:var(--scene-line);--visual-tone:var(--scene-fill);--visual-tone-soft:var(--scene-fill);--visual-mark:color-mix(in srgb,var(--color-accent) 24%,var(--scene-bg));--color-text-primary:var(--scene-ink);--color-text-secondary:var(--scene-soft);--color-text-tertiary:var(--scene-soft);--color-surface-muted:var(--scene-fill);--color-surface-muted-strong:var(--scene-line);--color-surface-placeholder:var(--scene-line);--color-border-default:var(--scene-line);--color-border-hover:var(--scene-soft);--color-surface-inverse:var(--scene-ink);--color-text-inverse:var(--scene-bg);--ring-control:var(--ring-control-inverse);--ring-control-active:inset 0 0 0 var(--size-2) var(--scene-ink)}
-.visual .is-dark :is(.visual-pill,.visual-tile,.visual-still,.visual-slide,.visual-mini):is(.is-sky,.is-peach,.is-rose,.is-mint,.is-yellow){--color-text-secondary:var(--visual-ink-quiet);color:var(--visual-ink)}
+.visual .is-dark :is(.visual-pill,.visual-tile,.visual-still,.visual-slide,.visual-mini):is(.is-sky,.is-peach,.is-rose,.is-mint,.is-brand){--color-text-secondary:var(--visual-ink-quiet);color:var(--visual-ink)}
 /* A light piece in a black window: a film still, a slide, a message */
 .visual .is-dark :is(.visual-still,.visual-slide:is(.is-sky,.is-peach,.is-rose),.app-hello){--visual-bg:var(--visual-paper);--color-text-primary:var(--visual-ink);--color-text-secondary:var(--visual-ink-quiet);--color-surface-inverse:var(--visual-black);--color-text-inverse:var(--visual-paper);--visual-mark:var(--color-accent-soft);--ring-control:var(--visual-ring);color:var(--visual-ink)}
 .visual .is-dark :is(.visual-tile:has(img),.visual-scale b){background:var(--visual-paper)}
 .visual .is-dark .visual-legend img{border-radius:var(--radius-4)}
 .app-days .is-on{background:var(--color-accent-sky);color:var(--visual-ink)}
 .visual .is-dark .visual-versions .is-on{background:var(--color-accent-soft);color:var(--visual-ink)}
-.visual .is-dark .is-yellow{--visual-tone-soft:var(--color-accent-soft)}
+.visual .is-dark .is-brand{--visual-tone-soft:var(--color-accent-soft)}
 .visual .is-dark :is(svg,.app-chart){--color-accent-peach-soft:color-mix(in srgb,var(--color-accent-peach) 32%,var(--scene-bg));--color-accent-sky-soft:color-mix(in srgb,var(--color-accent-sky) 32%,var(--scene-bg))}
 .visual :is(b,u){font-weight:var(--font-weight-regular);text-decoration:none}
 .visual img{display:block;max-width:none}
@@ -20,7 +20,7 @@
 .visual .is-peach{--visual-tone:var(--color-accent-peach);--visual-tone-soft:var(--color-accent-peach-soft)}
 .visual .is-rose{--visual-tone:var(--color-accent-rose);--visual-tone-soft:var(--color-accent-rose-soft)}
 .visual .is-mint{--visual-tone:var(--color-accent-mint);--visual-tone-soft:var(--color-accent-mint-soft)}
-.visual .is-yellow{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
+.visual .is-brand{--visual-tone:var(--color-accent);--visual-tone-soft:var(--visual-mark)}
 .visual .visual-quiet{color:var(--color-text-secondary)}
 /* Parts every picture may use: a tile, a pill, a face, a row, a card. The parts of a product window: visual-window.css */
 .visual-tile{display:grid;place-items:center;flex:none;width:var(--size-40);height:var(--size-40);border-radius:var(--radius-badge);background:var(--visual-tone);box-shadow:var(--ring-control)}

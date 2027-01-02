@@ -3,7 +3,7 @@ Black footer: logo, positioning line, "Ask AI about SynqDesign" icons, three col
 
 **Behaviour** location cards show local time and Online or Offline from `data-tz`, `data-from` and `data-to` (`src/scripts/site.ts`); service links carry `data-svc` and open the matching service row on the homepage.
 
-**Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover yellow on black.
+**Rules** bottom-left: "© 2026 Synq Design. All rights reserved."; social icons bottom-right; text links hover orange on black.
 
 **Accessibility** Link columns are `<nav>` landmarks with `aria-label`s. The live clocks use `aria-live="off"` so they do not announce every minute. Social and AI links have names ("Synq on LinkedIn", "Ask Claude about Synq").
 

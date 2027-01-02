@@ -8,7 +8,7 @@ const [site, slug] = process.argv.slice(2);
   await page.goto(`${site}/insights.html`);
   await page.evaluate(name => {
     const card = [...document.querySelectorAll('.insight-card')].find(c => c.querySelector('h2 a').getAttribute('href').includes(name));
-    const cover = card.querySelector('.visual'), title = document.createElement('div');
+    const cover = card.querySelector('.visual,.cover'), title = document.createElement('div');
     title.innerHTML = '<img src="img/synq-black.svg" alt="" style="width:132px;height:auto"><p style="margin:0;font-size:56px;line-height:1.08;letter-spacing:-.03em"></p>';
     title.querySelector('p').textContent = card.querySelector('h2').textContent;
     title.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;padding:56px 40px 56px 56px;box-sizing:border-box';

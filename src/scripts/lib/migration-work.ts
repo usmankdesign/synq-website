@@ -30,8 +30,8 @@ const startMail = async (board: HTMLElement): Promise<void> => {
     if (send.ariaDisabled === 'true') return;
     wrong(''); send.ariaDisabled = 'true';
     const at = new URLSearchParams(location.search), number = (e?: Element | null) => Number(e?.textContent?.replace(/\D/g, ''));
-    const status = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: field.value, site: at.get('site'), to: at.get('to'), score: number($('.planner-sum .planner-ring strong', board)), counts: $$('[data-show] strong', board).map(number), fax: trap.value }) }).then(r => r.status, () => 0);
+    const [status, byHand] = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: field.value, site: at.get('site'), to: at.get('to'), score: number($('.planner-sum .planner-ring strong', board)), counts: $$('[data-show] strong', board).map(number), fax: trap.value }) }).then(async r => [r.status, r.ok && (await r.json() as { byHand?: boolean }).byHand] as const, () => [0, false] as const);
     send.ariaDisabled = 'false';
-    if (status === 200) { said.textContent = 'Sent. Look in your inbox.'; field.value = ''; } else wrong(status === 422 ? 'Check your email address.' : status === 429 ? 'That was a lot of emails. Try again in ten minutes.' : 'The email didn’t go out. Save the plan as a PDF instead.');
+    if (status === 200) { said.textContent = byHand ? 'Thank you. We’ll look at your plan and send it to you ourselves.' : 'Sent. Look in your inbox.'; field.value = ''; } else wrong(status === 422 ? 'Check your email address.' : status === 429 ? 'That was a lot of emails. Try again in ten minutes.' : 'The email didn’t go out. Save the plan as a PDF instead.');
   });
 };

@@ -52,7 +52,7 @@
 .tool-serp>strong{font-size:var(--text-lead-size);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);font-weight:var(--font-weight-regular);color:var(--color-platform-framer)}
 .scene .tool-ask{justify-self:end;align-self:end;max-width:85%;padding:var(--space-8) var(--space-16);border-radius:var(--radius-16) var(--radius-16) var(--radius-4);background:var(--scene-ink);color:var(--scene-bg)}
 .tool-mark{padding:var(--space-2) 0;background:color-mix(in srgb,var(--tool-color) 25%,transparent);color:var(--scene-ink)}
-.is-yellow>.tool-mark{background:var(--color-accent-soft)}
+.is-brand>.tool-mark{background:var(--color-accent-soft)}
 /* Steps with a line between them */
 .tool-steps{display:grid;gap:var(--space-16)}
 .tool-steps>*{position:relative}

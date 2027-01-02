@@ -98,7 +98,7 @@ Places where the approved design does not follow the system's own rules perfectl
 |---|---|---|
 | Two new pages, Website design and Brand identity | Usman approved both drafts, 2026-12-29 | New pages |
 | Prices, "Ongoing partnership", wording for any platform | Usman, 2026-12-29 | Homepage, FAQ, Process, Webflow to Astro |
-| Lighter yellow on full yellow pills | Usman, 2026-12-29 | Every page with a yellow tag or badge |
+| Lighter orange on full orange pills | Usman, 2026-12-29 (then yellow) | Every page with an orange tag or badge |
 | ASCA and Spintr out of the logo strip | They are not clients (Usman, 2026-12-29) | Every page with the strip |
 | Wemade's review with photo and logo | Usman's files, 2026-12-29 | Every review strip |
 | A link to the service page in two rows on Services | The pages need to be found from there | Services |
@@ -112,7 +112,7 @@ Places where the approved design does not follow the system's own rules perfectl
 |---|---|---|
 | Process page: header gaps of "Step by step" and "How we work inside", six-column step panels with smaller drawings, layers list centred on its drawing, "What we believe" in two lines | Usman's requests, 2026-12-28 | Process page |
 | Process page: 128px between white sections instead of 192 | Usman, 2026-12-28 | Process page |
-| Favicon in yellow with a dark gold "S" | Usman's file, 2026-12-28 | None on the pages |
+| Favicon in orange with a near-black "S" | Usman's file, 2026-12-28; orange since 2027-01-02 | None on the pages |
 
 ## 9.33.0 changes
 | Change | Reason | Screenshot diff |

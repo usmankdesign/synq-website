@@ -1,5 +1,5 @@
 # Sync wave
-The name Synq as a picture: four lines, one per craft, start out of step and run into one line with a Bright Yellow glow that ends at the Synq mark. Used in Why the name on the About page.
+The name Synq as a picture: four lines, one per craft, start out of step and run into one line with a Signal Orange glow that ends at the Synq mark. Used in Why the name on the About page.
 
 **Markup** `<SyncWave crafts={['Design', 'Engineering', 'Growth', 'AI']} label="..." />`.
 

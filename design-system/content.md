@@ -24,7 +24,7 @@ How Synq writes. Applies to every page, component label, error and email the sit
 ## Do and don't
 | Do | Don't |
 |---|---|
-| One accent per view: a yellow dot, a highlighted tag | Yellow buttons, yellow sections, yellow body text |
+| One accent per view: a orange dot, a highlighted tag | Orange buttons, orange sections, orange body text |
 | A grey second line in a headline for the consequence | Bold or coloured single words inside a headline |
 | White cards on a Mist section | Mist cards on a Mist section |
 | Roles in CSS (`--color-text-secondary`) | Scale steps or literals in CSS (`--color-gray-a11`, `#525252`) |

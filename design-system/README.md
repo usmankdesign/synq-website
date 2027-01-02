@@ -14,7 +14,7 @@ The Synq design system is the codified form of the **approved synq.design websit
 2. **Standardise, don't redesign.** Small inconsistencies (a near-duplicate font size, a 1px breakpoint gap) may be unified when there is a clear system reason. Layouts, copy, imagery and visual direction never change without Usman's approval.
 3. **No raw values in stylesheets.** Every colour, size, space, radius, shadow, duration, easing, line length and grid template in `css/` comes from a token, and pages use colour roles, never the palette. `tools/lint_tokens.py` enforces it. The only literals left are icon rotation angles.
 4. **Three token layers.** Primitives hold raw values, semantic tokens hold intent, component tokens hold one component's decisions.
-5. **Black and white first, yellow as signal.** Black on white with Mist grey panels; Bright Yellow `#FFEB69` and Dark Gold `#3A341C` mark action, focus or emphasis only.
+5. **Black and white first, orange as signal.** Black on white with Mist grey panels; Signal Orange `#F55C35` and Dark Ember `#4A1B0E` mark action, focus or emphasis only.
 6. **One family, fluid everywhere.** Messina Sans carries all text. Type, spacing and most sizes scale with `clamp()` between 320px and 1440px; the site holds down to 280px.
 7. **Sentence case, plain eyebrows.** No all-caps labels. Eyebrows are plain text with a small square marker.
 8. **Components are code.** Shared pieces are Astro components (`src/components/`) styled by their stylesheet in `css/components/`; a page composes them and never copies their markup.

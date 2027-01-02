@@ -1,5 +1,5 @@
 /* Pictures of the Astro, custom development and AI MVP cleanup pages: screens of the tools a site or product is built with.
-   The window, pills, buttons and tables: visual.css and visual-window.css. Yellow marks the one thing each picture is about, one or two tints stand beside it. */
+   The window, pills, buttons and tables: visual.css and visual-window.css. Orange marks the one thing each picture is about, one or two tints stand beside it. */
 @layer components {
 .visual .visual-shell{grid-template-columns:var(--size-160-200) minmax(0,1fr)}
 .visual-pane{gap:var(--space-12)}
@@ -13,7 +13,7 @@
 .visual-totals strong{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .visual-meter{height:var(--size-12);overflow:hidden;border-radius:var(--radius-pill);background:var(--color-surface-muted)}
 .visual-meter i{display:block;height:100%;border-radius:inherit;background:var(--color-border-strong)}
-.visual-meter .is-yellow{background:var(--color-accent)}
+.visual-meter .is-brand{background:var(--color-accent)}
 .visual.visual--weight .visual-records p{grid-template-columns:var(--grid-split-3-2-1);min-height:var(--size-40)}
 .visual--weight .visual-records span:last-child{text-align:right}
 /* A page in parts: only one of them runs code */

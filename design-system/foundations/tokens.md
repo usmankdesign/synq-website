@@ -31,7 +31,7 @@ References only point down a layer (component → semantic → primitive), and a
 
 `--{category}-{role or step}[-{variant}]`.
 - Scales use the value: `--space-24`, `--size-120`, `--radius-18`, `--duration-300`. Fluid pairs give both ends: `--space-24-32` is 24px at 390px and 32px from 1440px.
-- Colour primitives are 12-step scales: `--color-gray-6` (solid), `--color-gray-a6` (its alpha twin), `--color-yellow-9`, `--color-red-11`, and overlays `--color-black-a7` (black at a fixed 50%) and `--color-white-a9`. The step number is the job (see color.md), the same in every scale.
+- Colour primitives are 12-step scales: `--color-gray-6` (solid), `--color-gray-a6` (its alpha twin), `--color-orange-9`, `--color-red-11`, and overlays `--color-black-a7` (black at a fixed 50%) and `--color-white-a9`. The step number is the job (see color.md), the same in every scale.
 - In numbers `p` is a decimal point and a leading `n` a minus sign: `--letter-spacing-n0p05` is -0.05em.
 - Roles say what, not how: `--color-text-secondary`, `--color-surface-placeholder`, `--measure-sm`, `--grid-split-7-4`.
 - Component tokens are `--{component}-{part}-{property}`: `--page-header-title-weight`.
