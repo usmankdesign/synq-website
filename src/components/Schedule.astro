@@ -3,6 +3,7 @@
 // See design-system/components/schedule.md. Bars and milestones open a card on hover or focus.
 // optional: work the client can add; a white bar with a dashed edge and the word Optional.
 // Below 1000px: the same grid, wider than the screen, moves sideways under the row names, and the line at the bottom explains the step you tap.
+import TabScripts from './TabScripts.astro';
 import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import '../../css/components/schedule.css';
@@ -38,4 +39,4 @@ const side = (p: Plan, s: Step) => s.start > p.count * .55 && 'schedule-step--en
 </div>)}
 {note && <p class="schedule-note">{note}</p>}
 </div>
-<script>import { schedule } from '../scripts/lib/schedule'; document.querySelectorAll<HTMLElement>('.schedule').forEach(schedule);</script>
+<TabScripts />

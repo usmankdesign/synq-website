@@ -161,16 +161,18 @@ const synq = () => ({
       for (const [f, t] of [...text]) {
         if (!f.endsWith('.html')) continue;
         const links = [...t.matchAll(/<link\b[^>]*\bhref="[^"]*?assets\/([^"\/]+\.css)"[^>]*>/g)];
-        if (links.length < 3 || !links[0][1].startsWith('Page.')) continue;
-        const parts = links.slice(1), key = parts.map(m => m[1]).join();
+        const site = links.find(m => m[1].startsWith('Page.'));      // the bundler may put the sheet of a part that several pages use before it
+        if (links.length < 3 || !site) continue;
+        const parts = links.filter(m => m !== site), key = parts.map(m => m[1]).join();
         if (!joined.has(key)) {
           const file = join(out, 'assets', `${basename(f, '.html')}-parts.${joined.size}.css`);
           writeFileSync(file, '');
           text.set(file, parts.map(m => text.get(join(out, 'assets', m[1]))).join('\n'));
           joined.set(key, file);
         }
-        let page = t.replace(parts[0][0], parts[0][0].replace(parts[0][1], basename(joined.get(key))));
-        for (const m of parts.slice(1)) page = page.replace(m[0], '');
+        let page = t;
+        for (const m of links.slice(1)) page = page.replace(m[0], '');
+        page = page.replace(links[0][0], site[0] + parts[0][0].replace(parts[0][1], basename(joined.get(key))));
         text.set(f, page);
       }
       const linked = [...text].filter(([f]) => f.endsWith('.html')).map(([, t]) => t).join();

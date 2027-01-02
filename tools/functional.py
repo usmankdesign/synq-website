@@ -84,7 +84,7 @@ def run(site):
         if os.path.exists(site+'/services/seo-aeo.html'):
             # the calculator answers as the sliders move; a place on the board shows only its own questions; a job shows its own steps
             c,pg=page('services/conversion-optimization');V="document.querySelector('.test-calc-pill').dataset.kind+'|'+document.querySelector('[data-out=time]').textContent"
-            R['growth:calc']=pg.evaluate(V);pg.focus('#calc-v');pg.keyboard.press('End');R['growth:calc-many']=pg.evaluate(V);pg.keyboard.press('Home');R['growth:calc-few']=pg.evaluate(V+"+'|'+document.querySelector('#calc-v').getAttribute('aria-valuetext')");c.close()
+            R['growth:calc']=pg.evaluate(V);pg.focus('#calc-v');pg.wait_for_timeout(400);pg.keyboard.press('End');R['growth:calc-many']=pg.evaluate(V);pg.keyboard.press('Home');R['growth:calc-few']=pg.evaluate(V+"+'|'+document.querySelector('#calc-v').getAttribute('aria-valuetext')");c.close()
             c,pg=page('services/seo-aeo');pg.click('.audit-layers label >> nth=2');R['growth:board']=pg.evaluate("[...document.querySelectorAll('.audit-card')].filter(e=>e.offsetParent).map(e=>e.querySelector('.audit-meta span').textContent).join()+'|'+[...document.querySelectorAll('.audit-detail')].filter(e=>e.offsetParent).length");c.close()
             c,pg=page('services/ai-workflows');pg.click('.workflow-job >> nth=3');R['growth:job']=pg.evaluate("[...document.querySelectorAll('.workflow-flow')].findIndex(e=>e.offsetParent)+'|'+[...document.querySelectorAll('.workflow-flow')].filter(e=>e.offsetParent).length");c.close()
         if os.path.exists(site+'/insights'):

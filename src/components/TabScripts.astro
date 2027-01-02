@@ -1,11 +1,15 @@
 ---
-// The behaviour of StepTabs, ValueTabs and ResultCards in one file. Each block renders it; Astro adds it once a page, so together they cost one request.
+// The behaviour of Schedule, StepTabs, ValueTabs, ResultCards and TestCalculator in one file: what stands on a service page. Each block renders it; Astro adds it once a page, so together they cost one request.
 ---
 <script>
 import { autoTabs } from '../scripts/lib/auto-tabs';
+import { schedule } from '../scripts/lib/schedule';
+import { testCalculator } from '../scripts/lib/test-calculator';
 import { stepTabs } from '../scripts/lib/step-tabs';
 import { $$, countUp } from '../scripts/lib/dom';
 $$('.value-tabs').forEach(autoTabs);
+$$('.schedule').forEach(schedule);
+$$<HTMLFormElement>('.test-calc').forEach(testCalculator);
 $$('.step-tabs').forEach(stepTabs);
 $$('.result-card').forEach(c => countUp(c));
 </script>
