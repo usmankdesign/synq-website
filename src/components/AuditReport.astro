@@ -1,22 +1,23 @@
 ---
-// AuditReport: an example of what a code audit hands over. Twelve parts of a product in four columns, one for each decision; the part that is picked shows below what we found, what we do and how long it takes.
+// AuditReport: an example of what an audit hands over. Twelve parts in four columns, one for each decision; the part that is picked shows below what we found, what we do and how long it takes.
+// tone: the soft color of a column. meta: what a card without time says. labels: the words of the panel below.
 // The layers on top show one kind of part only. When the picked part is not among them, the first one that is (data-first, from the column that needs the most work) takes its place. Radio buttons and CSS :has(), no script. See design-system/components/audit-report.md.
 import '../../css/components/audit-report.css';
-interface Props { title: string; hint: string; start: string; total: string; layers: { id: string; name: string }[]; columns: { name: string; text: string; cards: { layer: string; name: string; text: string; fix: string; time?: string }[] }[] }
-const { title, hint, start, total, layers, columns } = Astro.props;
+interface Props { title: string; hint: string; start: string; total: string; none?: string; empty?: string; labels?: string[]; legend?: string; layers: { id: string; name: string }[]; columns: { name: string; tone: string; text: string; cards: { layer: string; name: string; text: string; fix: string; time?: string }[] }[] }
+const { title, hint, start, total, layers, columns, none = 'No work', empty = 'Nothing here in this layer.', legend = 'Show one layer', labels = ['What we found', 'What we do', 'Work'] } = Astro.props;
 const first = layers.map(l => columns.flatMap(c => c.cards).findLast(k => k.layer === l.id)!.name);
-const tones: Record<string, string> = { Keep: 'mint', Repair: 'butter', Redesign: 'lavender', Rebuild: 'rose' };
-const days = columns.map(c => ({ name: c.name, n: c.cards.reduce((t, k) => t + (parseInt(k.time ?? '0') || 0), 0) })).filter(c => c.n);
+const days = columns.map(c => ({ name: c.name, tone: c.tone, n: c.cards.reduce((t, k) => t + (parseInt(k.time ?? '0') || 0), 0) })).filter(c => c.n);
 const layer = (id: string) => layers.find(l => l.id === id)!.name;
+const nth = (id: string) => layers.findIndex(l => l.id === id) + 1;
 ---
 <div class="audit-report">
 <div class="audit-top"><div><h3 class="text-heading-6">{title}</h3><p>{hint}</p></div>
-<fieldset class="audit-layers"><legend class="sr-only">Show one layer</legend>{[{ id: 'all', name: 'All' }, ...layers].map((l, i) => <label><input class="sr-only" type="radio" name="audit-layer" value={l.id} checked={!i}>{l.name}</label>)}</fieldset></div>
-<fieldset class="audit-board"><legend class="sr-only">{hint}</legend>{columns.map(c => <div class={`audit-column is-${tones[c.name]}`}>
+<fieldset class="audit-layers"><legend class="sr-only">{legend}</legend>{[{ id: 'all', name: 'All' }, ...layers].map((l, i) => <label><input class="sr-only" type="radio" name="audit-layer" value={i} checked={!i}>{l.name}</label>)}</fieldset></div>
+<fieldset class="audit-board"><legend class="sr-only">{hint}</legend>{columns.map(c => <div class={`audit-column is-${c.tone}`}>
 <p class="audit-head"><strong>{c.name}</strong><span>{c.text}</span></p>
-{c.cards.map(k => <><label class="audit-card" data-layer={k.layer} data-first={first.includes(k.name) || undefined}><input class="sr-only" type="radio" name="audit-part" checked={k.name === start}><span>{k.name}</span><span class="audit-meta"><span>{layer(k.layer)}</span><span>{k.time ?? 'No work'}</span></span></label>
-<dl class="audit-detail"><div><dt>{c.name}</dt><dd>{k.name}</dd></div><div><dt>What we found</dt><dd>{k.text}</dd></div><div><dt>What we do</dt><dd>{k.fix}</dd></div><div><dt>Work</dt><dd>{k.time ?? 'None'}</dd></div></dl></>)}
-<p class="audit-none">Nothing here in this layer.</p>
+{c.cards.map(k => <><label class="audit-card" data-layer={nth(k.layer)} data-first={first.includes(k.name) || undefined}><input class="sr-only" type="radio" name="audit-part" checked={k.name === start}><span>{k.name}</span><span class="audit-meta"><span>{layer(k.layer)}</span><span>{k.time ?? none}</span></span></label>
+<dl class="audit-detail"><div><dt>{c.name}</dt><dd>{k.name}</dd></div><div><dt>{labels[0]}</dt><dd>{k.text}</dd></div><div><dt>{labels[1]}</dt><dd>{k.fix}</dd></div><div><dt>{labels[2]}</dt><dd>{k.time ?? 'None'}</dd></div></dl></>)}
+<p class="audit-none">{empty}</p>
 </div>)}</fieldset>
-<div class="audit-total"><p>{total}</p><p class="audit-days">{days.map(c => <span class={`is-${tones[c.name]}`} style={`flex-grow:${c.n}`}>{c.name}, {c.n} days</span>)}</p></div>
+<div class="audit-total"><p>{total}</p><p class="audit-days">{days.map(c => <span class={`is-${c.tone}`} style={`flex-grow:${c.n}`}>{c.name}, {c.n} {c.n === 1 ? 'day' : 'days'}</span>)}</p></div>
 </div>

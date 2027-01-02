@@ -1,0 +1,31 @@
+---
+// The pictures of the SEO and AEO page: one plain idea each, with example answers. No logos of the assistants: an answer looks the same in all of them. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+---
+{pic === 'visible' && <Picture {...common} icon="ui/eye" title="The same page, seen twice" end={['pill/gray/Example']} note={['ok', 'Now both see the same', 'The text is there from the start']}>
+<div class="tool-two">{[['user', 'A person sees'], ['globe', 'A search engine sees']].map(([i, n], k) => <div class="tool-stack" style={`--i:${k}`}><p class="tool-row"><Icon name={`ui/${i}` as 'ui/user'} /><strong>{n}</strong></p><div class:list={['tool-page', k === 1 && 'tool-on']}><p class="tool-title">Plan shifts in minutes</p><p>For clinics with up to 50 people.</p><p>From $49 a month</p></div></div>)}</div>
+<div class="tool-box" style="--i:2"><div class="scene-row"><p><strong>A month ago</strong><span>The search engine saw an empty page</span></p><span class="scene-end"><Bit v="pill/mint/Repaired" /></span></div></div></Picture>}
+
+{pic === 'topics' && <Picture {...common} dark icon="ui/search" title="What buyers ask" end={['pill/gray/Example']} note={['icon/trend-up', 'We start at the end', 'Few people ask these, and they buy']}>
+<div class="tool-box">{[['What is shift planning?', 'Just curious', 20], ['How do I choose a tool?', 'Comparing', 48], ['What does it cost?', 'Close to a decision', 78], ['Does it work with our payroll?', 'Almost there', 96]].map(([a, b, w], i) => <div class:list={['scene-row', i > 1 && 'is-on']} style={`--i:${i}`}><p><strong>{a}</strong><span>{b}</span></p><span class="scene-end is-extra"><i class:list={['tool-bar', i > 1 && 'is-tool']} style={`--w:${w}%;width:var(--size-80)`}><i></i></i></span></div>)}</div></Picture>}
+
+{pic === 'pages' && <Picture {...common} icon="ui/file" title="A page worth quoting" end={['pill/gray/Example']} note={['icon/quote', 'The first lines are the answer', 'Easy to find, easy to quote']}>
+<div class="tool-page" style="--i:0"><p class="tool-title">How long does a move take?</p><p><span class="tool-mark">Three to four weeks for most sites.</span> A shop with many products needs longer.</p></div>
+<div class="tool-box" style="--i:1">{[['12 moves, side by side', 'Our own numbers'], ['The rules of both platforms', 'Linked to the source']].map(([a, b], i) => <div class="scene-row"><i class="scene-icon">{i + 1}</i><p><strong>{a}</strong><span>{b}</span></p></div>)}</div></Picture>}
+
+{pic === 'facts' && <Picture {...common} dark icon="ui/link" title="Your facts, in four places" end={['pill/gray/Example']} note={['ok', 'The same answer everywhere', 'So nobody quotes an old price']}>
+<div class="tool-box">{[['globe', 'Your website', '$49 a month', 'mint', 'Right'], ['linkedin', 'Your profile', '$49 a month', 'mint', 'Right'], ['quote', 'A review page', '$49 a month', 'mint', 'Right'], ['book', 'A directory', '$29 a month', 'rose', 'Corrected']].map(([ic, a, b, t, l], i) => <div class:list={['scene-row', i === 3 && 'is-on']} style={`--i:${i}`}><i class="scene-icon"><Icon name={`ui/${ic}` as 'ui/globe'} /></i><p><strong>{a}</strong><span>{i === 3 ? <del>{b}</del> : b}</span></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}
+
+{pic === 'mentions' && <Picture {...common} icon="ui/chat" title="Asked again this month" end={['pill/gray/Example']} note={['icon/trend-up', 'Named second, last month not at all', 'And your guide is the source']}>
+<p class="tool-ask" style="--i:0">Which tool is good for small clinics?</p>
+<div class="tool-card" style="--i:1"><p>These three come up most often:</p>{[['1', 'Another tool', ''], ['2', 'Your company', 'on'], ['3', 'A third tool', '']].map(([n, a, c]) => <p class="tool-row"><i class="scene-icon">{n}</i>{c ? <strong><span class="tool-mark">{a}</span></strong> : a}</p>)}<p class="tool-row"><Icon name="ui/link" /><span class="scene-quiet">Source: your guide for clinics</span></p></div></Picture>}
+
+{pic === 'numbers' && <Picture {...common} dark icon="ui/reports" title="Your month on one page" end={['pill/gray/Example']} note={['icon/people', '38 people wrote to you', '12 of them came from an AI answer']}>
+<div class="tool-two">{[['From search', '38', '+9 since last month'], ['Of them from AI', '12', '+5 since last month']].map(([a, b, t], i) => <div class="tool-card" style={`--i:${i}`}><p>{a}</p><p class="tool-number">{b}</p><p class="scene-quiet">{t}</p></div>)}</div>
+<div class="scene-line"><div><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="is-grid" d="M0 99H300M0 50H300" /><path d="M0 88L60 84L120 70L180 62L240 38L300 14" /></svg></div><p class="scene-axis scene-quiet"><span>October</span><span>January</span><span>March</span></p></div></Picture>}

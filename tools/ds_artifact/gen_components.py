@@ -363,6 +363,8 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 **Content** two short lines in every cell, 60 to 85 characters, in caption size. Keep the cells of a row about equally long, so the rows stay even.
 
+**Without platforms** `text` compares plain things, with two or three columns of short sentences: "What to test", "What helps in AI search", "Product audit or website audit?", "Who does what?" on the growth pages. Heads have no `id`, so no logo; the first column is light gray, or none with two equal choices. A cell may hold a link, and `choose` names the switch.
+
 **Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
 
 **Small screens** up to 760px one platform at a time, chosen with a switch above the table (radio buttons and CSS, no script). Nothing scrolls sideways.
@@ -465,16 +467,46 @@ comp('AuditReport', 'Content', 620, """
 # Audit report
 What a code audit hands over, on one screen: twelve parts of an example product in four columns, Keep, Repair, Redesign and Rebuild. The part that is picked shows below what we found, what we do and how long it takes. Used for "What the audit hands you".
 
-**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
+**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards. `tone` is the soft color of a column; `labels`, `none`, `empty` and `legend` are the words around it, so the board also shows a UX audit (by part of the product) and a first search report (by place where buyers ask).
 
 **Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
-**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
+**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. On other boards the meaning stays: mint is fine, butter is next, rose is urgent, lavender is a bigger plan. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
 
 **Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 
 **Accessibility** two named groups of radio buttons; the details follow their part in the page. "Example" stands in the title.
 """, grab(open(D + '/services/ai-mvp-cleanup.html').read(), r'<div class="audit-report">.*?(?=\s*</div>\s*</section>)'))
+
+comp('TestCalculator', 'Content', 500, """
+# Test calculator
+Three sliders and an honest answer: does this page have enough visitors for a fair A/B test? Opens the conversion optimization page.
+
+**Markup** `<TestCalculator {...calc} />` from `report.calc` in the page's data: the labels, three verdicts (`test`, `big`, `fix`) with a name and a text, the line on the method and the button.
+
+**Behaviour** the sums are in `src/scripts/lib/test-math.ts` and run at build time too, so the first answer is in the page without a script. Two versions, 95% confidence, 80% power, never less than two weeks. Up to four weeks: test it. Up to ten: only bold changes. Longer: fix it first. Nothing is stored or sent.
+
+**Look** light gray card, the answer on white. The track of a slider fills in orange; the soft color of the verdict is only on its pill.
+
+**Layout** two columns; the answer stands below up to 900px.
+
+**Accessibility** native range inputs with labels; the arrow keys work, and each says its value in words (`aria-valuetext`). The answer is a status line that is read after a change. The verdict is a word, never only a color.
+""", grab(open(D + '/services/conversion-optimization.html').read(), r'<form class="test-calc.*?</form>'))
+
+comp('WorkflowPicker', 'Content', 560, """
+# Workflow picker
+Six jobs a team repeats. The one that is picked shows what starts it, what the agent does, what a person decides and what comes out. Opens the AI workflows page.
+
+**Markup** `<WorkflowPicker label jobs />` from `report.jobs` in the page's data: a job has a name, a line, an icon, `start`, two steps of the `agent`, `person`, `result`, `rights` and `tools`. There is always a step for a person.
+
+**Behaviour** radio buttons and CSS `:has()`, no script.
+
+**Look** small white cards on light gray; the picked one has a black line. The left edge of a step says who does it: the agent butter, a person orange, the rest gray.
+
+**Layout** jobs left, steps right; up to 900px the steps open under their job.
+
+**Accessibility** one named group of radio buttons; the arrow keys move through the jobs. The steps follow their job in the page, in order, and name who does them in words.
+""", grab(open(D + '/services/ai-workflows.html').read(), r'<fieldset class="workflow.*?</fieldset>'))
 
 comp('ChoiceTable', 'Content', 640, """
 # Choice table

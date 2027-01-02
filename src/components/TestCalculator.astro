@@ -1,0 +1,27 @@
+---
+// TestCalculator: three sliders (visitors a month, sign-ups per 100 visitors, the improvement you hope for) and the answer: how long a fair A/B test takes, whether to test or to fix, and what a win is worth.
+// The first answer is in the page, so it reads without a script; src/scripts/lib/test-calculator.ts keeps it current. Nothing is stored or sent. See design-system/components/test-calculator.md.
+import Button from './Button.astro';
+import '../../css/components/test-calculator.css';
+import { answer, visitorSteps } from '../scripts/lib/test-math';
+interface Props { title: string; hint: string; visitors: string; rate: string; lift: string; verdicts: Record<'test' | 'big' | 'fix', { name: string; text: string }>; method: string; cta: { href: string; label: string } }
+const { title, hint, visitors, rate, lift, verdicts, method, cta } = Astro.props;
+const start = { v: 8, r: 2, l: 20 };
+const a = answer(visitorSteps[start.v]!, start.r, start.l);
+---
+<form class="test-calc" aria-labelledby="test-calc-h" data-verdicts={JSON.stringify(verdicts)}>
+<div class="test-calc-ask"><div><h3 class="text-heading-5" id="test-calc-h">{title}</h3><p>{hint}</p></div>
+<p class="test-calc-field"><label for="calc-v">{visitors}</label><output for="calc-v" data-out="v">{visitorSteps[start.v]!.toLocaleString('en-US')}</output><input id="calc-v" name="v" type="range" min="0" max={visitorSteps.length - 1} value={start.v} aria-valuetext={visitorSteps[start.v]!.toLocaleString('en-US')}></p>
+<p class="test-calc-field"><label for="calc-r">{rate}</label><output for="calc-r" data-out="r">{start.r}%</output><input id="calc-r" name="r" type="range" min="0.5" max="10" step="0.5" value={start.r} aria-valuetext={`${start.r}%`}></p>
+<p class="test-calc-field"><label for="calc-l">{lift}</label><output for="calc-l" data-out="l">+{start.l}%</output><input id="calc-l" name="l" type="range" min="5" max="50" step="5" value={start.l} aria-valuetext={`+${start.l}%`}></p>
+</div>
+<div class="test-calc-answer" role="status">
+<p class="test-calc-pill" data-out="name" data-kind={a.kind}>{verdicts[a.kind].name}</p>
+<p class="test-calc-time"><span class="text-heading-3" data-out="time">{a.time}</span><span>for a fair test of two versions</span></p>
+<p data-out="text">{verdicts[a.kind].text}</p>
+<dl><div><dt>Visitors the test needs</dt><dd data-out="need">{a.need}</dd></div><div><dt>More sign-ups a month if it wins</dt><dd data-out="more">{a.more}</dd></div></dl>
+<Button href={cta.href} variant="primary">{cta.label}</Button>
+</div>
+<p class="test-calc-method">{method}</p>
+</form>
+<script>import { $$ } from '../scripts/lib/dom'; import { testCalculator } from '../scripts/lib/test-calculator'; $$<HTMLFormElement>('.test-calc').forEach(testCalculator);</script>

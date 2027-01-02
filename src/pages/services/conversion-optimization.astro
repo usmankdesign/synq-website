@@ -1,0 +1,16 @@
+---
+// Conversion optimization. All copy is in src/data/conversion-optimization.json; the page itself is ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import TestCalculator from '../../components/TestCalculator.astro';
+import FactTable from '../../components/FactTable.astro';
+import ResultCards from '../../components/ResultCards.astro';
+import Schedule from '../../components/Schedule.astro';
+import ConversionVisual from '../../components/visuals/ConversionVisual.astro';
+import data from '../../data/conversion-optimization.json';
+---
+<ServicePage data={data} visual={ConversionVisual}>
+<TestCalculator slot="report" {...data.report.calc} verdicts={data.report.calc.verdicts} />
+<Schedule slot="schedule" plans={data.schedule.plans} label="Choose a plan" hint={data.schedule.hint} keep={data.schedule.keep} note={data.schedule.note} />
+<FactTable slot="picks" {...data.picks.table} text />
+<ResultCards slot="results" items={data.proof.items} />
+</ServicePage>

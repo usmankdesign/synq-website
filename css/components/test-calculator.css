@@ -1,0 +1,29 @@
+/* Test calculator: a light gray card with three sliders on the left and the answer on a white card on the right: test or fix, how long, and what a win is worth.
+   The track fills in orange up to the handle (--at, set by the script). The color of the verdict (test mint, bold changes butter, fix first rose) is only on its pill. Up to 900px the answer stands below the sliders. */
+@layer components {
+.test-calc{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16) var(--space-24-40);margin:0;padding:var(--space-16);border-radius:var(--radius-surface);background:var(--color-surface-muted);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing);color:var(--color-text-secondary)}
+.test-calc :is(p,h3,dl,dd){margin:0;padding:0}
+.test-calc-ask{display:grid;align-content:space-between;gap:var(--space-32);padding:var(--space-16)}
+.test-calc h3{margin-bottom:var(--space-title-gap);color:var(--color-text-primary)}
+.test-calc-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-8) var(--space-16);color:var(--color-text-primary)}
+.test-calc output{font-size:var(--text-heading-6-size);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing);font-variant-numeric:tabular-nums}
+.test-calc input{--at:50%;grid-column:1/-1;width:100%;height:var(--size-24);margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.test-calc input::-webkit-slider-runnable-track{height:var(--size-8);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent) var(--at),var(--color-surface-muted-strong) 0)}
+.test-calc input::-moz-range-track{height:var(--size-8);border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--color-accent) var(--at),var(--color-surface-muted-strong) 0)}
+.test-calc input::-webkit-slider-thumb{width:var(--size-24);height:var(--size-24);margin-top:calc(-1*var(--space-8));border:var(--size-4) solid var(--color-surface-raised);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--shadow-2);-webkit-appearance:none}
+.test-calc input::-moz-range-thumb{box-sizing:border-box;width:var(--size-24);height:var(--size-24);border:var(--size-4) solid var(--color-surface-raised);border-radius:var(--radius-round);background:var(--color-surface-inverse);box-shadow:var(--shadow-2)}
+.test-calc input:focus-visible{outline:var(--focus-ring-width) solid var(--color-focus-ring);outline-offset:var(--focus-ring-offset-2);border-radius:var(--radius-pill)}
+.test-calc-answer{display:grid;justify-items:start;gap:var(--space-16);padding:var(--space-24-32);border-radius:var(--radius-surface-sm);background:var(--color-surface-raised)}
+.test-calc-pill{padding:var(--space-4) var(--space-12)!important;border-radius:var(--radius-badge);background:var(--color-accent-mint);color:var(--color-text-primary)}
+.test-calc-pill[data-kind=big]{background:var(--color-accent-butter)}
+.test-calc-pill[data-kind=fix]{background:var(--color-accent-rose)}
+.test-calc-time>*{display:block}
+.test-calc-time>:first-child{color:var(--color-text-primary)}
+.test-calc-answer>[data-out=text]{min-height:3lh}
+.test-calc dl{display:grid;grid-template-columns:var(--grid-cols-2);gap:var(--space-16);width:100%;padding-top:var(--space-16);border-top:var(--border-width-thin) solid var(--color-border-card)}
+.test-calc dt{font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+.test-calc dd{margin-top:var(--space-4);font-size:var(--text-heading-5-size);line-height:var(--text-heading-5-line-height);letter-spacing:var(--text-heading-5-letter-spacing);color:var(--color-text-primary)}
+.test-calc .test-calc-method{grid-column:1/-1;padding:0 var(--space-16) var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-line-height);letter-spacing:var(--text-caption-letter-spacing)}
+@media (max-width:900px){.test-calc{grid-template-columns:var(--grid-cols-1)}}
+@media (max-width:620px){.test-calc{padding:var(--space-8)}.test-calc-answer{padding:var(--space-20)}}
+}

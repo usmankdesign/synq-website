@@ -5,6 +5,8 @@ Website platforms side by side, seven short facts. Used for "Framer, Webflow or 
 
 **Content** two short lines in every cell, 60 to 85 characters, in caption size. Keep the cells of a row about equally long, so the rows stay even.
 
+**Without platforms** `text` compares plain things, with two or three columns of short sentences: "What to test", "What helps in AI search", "Product audit or website audit?", "Who does what?" on the growth pages. Heads have no `id`, so no logo; the first column is light gray, or none with two equal choices. A cell may hold a link, and `choose` names the switch.
+
 **Look** white with thin lines, the header and the platform of the page in light gray. Its column comes first, with a tag and dark text. The names of the other platforms open their pages.
 
 **Small screens** up to 760px one platform at a time, chosen with a switch above the table (radio buttons and CSS, no script). Nothing scrolls sideways.

@@ -116,7 +116,7 @@ const ld = {
 
 <div class="container"><TrustStrip /></div>
 
-{(data.platforms || data.picks) && <AstroFlame />}
+{data.platforms && <AstroFlame />}
 {data.signs && <Section tone="muted" id="signs" labelledby="signs-h">
 <SectionHead {...data.signs} id="signs-h" layout="split" />
 <slot name="signs" />
@@ -177,7 +177,7 @@ const ld = {
 <slot name="routes" />
 </Section>}
 
-{data.cards && <Section id={data.cards.id} labelledby="cards-h">
+{data.cards && <Section space={data.picks ? 'continue' : undefined} id={data.cards.id} labelledby="cards-h">
 <SectionHead eyebrow={data.cards.eyebrow} title={data.cards.title} titleGrey={data.cards.titleGrey} lede={data.cards.lede} link={data.cards.link} id="cards-h" layout="split" />
 <div class="service-page-cards">{data.cards.items.map(c => <Card><Stack gap="lg"><IconTile name={`service/${c.icon}`} raised /><Stack gap="sm"><h3 class="text-heading-6">{c.name}</h3><p class="text-body text-secondary">{c.text}</p></Stack></Stack></Card>)}</div>
 </Section>}

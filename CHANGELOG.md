@@ -2,6 +2,13 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 11.1.0 · 2027-01-02
+- Four growth pages (Usman): `/services/conversion-optimization`, `/services/seo-aeo`, `/services/ux-audit` and `/services/ai-workflows`, each with its plan, prices, comparison, questions and six pictures. The services menu, the footer, the services page and the related services open them.
+- `<TestCalculator>`: three sliders say if a page has enough visitors for a fair A/B test, how long it takes, and what to do if not.
+- `<WorkflowPicker>`: six jobs for an agent, with the step where a person decides.
+- `<AuditReport>` shows any board of findings (a UX audit, a first search report), with its own words and the soft color of each column. `<FactTable text>` compares plain things without platforms and may hold links.
+- A schedule lane can be mint, the color of growth.
+
 ## 11.0.0 · 2027-01-02
 - Signal Orange `#F55C35` takes the place of the yellow on the whole site, and Dark Ember `#4A1B0E` the place of the dark gold (Usman: "replace our yellow color with this orange"). The orange marks small things: dots, bars, checks, the chosen part of a picture. Labels use its light tint. Text on it is near-black. The favicon, the app icons and the share pictures of the articles follow. Butter stays a soft color for "medium" and AI.
 - Migration planner (Usman): WordPress and Sanity are no longer platforms to move to. A site that runs on them can still be planned.

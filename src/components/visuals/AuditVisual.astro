@@ -1,0 +1,28 @@
+---
+// The pictures of the UX audit page: one plain idea each, on example screens that could be any product. See design-system/components/tool.md.
+import Icon from '../Icon.astro';
+import Bit from '../SceneBit.astro';
+import Picture from '../Picture.astro';
+import '../../../css/components/tool.css';
+interface Props { example: any; wide?: boolean }
+const { pic, alt, ground } = Astro.props.example as { pic: string; alt: string; ground: 'black' | 'white' };
+const common = { ground, alt } as const;
+---
+{pic === 'finding' && <Picture {...common} icon="ui/phone" title="Finding 4 of 18" end={['pill/rose/Fix first']} note={['icon/edit', 'Say which field is wrong', 'One hour of work']}>
+<div class="tool-page" style="--i:0"><p class="tool-field">Your name<span>Alex</span></p><p class="tool-field is-wrong">Phone number<span>0170 12</span></p><p class="tool-row"><Icon name="ui/warning" /><strong>Invalid input</strong></p></div>
+<div class="tool-card tool-tone is-rose" style="--i:1"><p><strong>People do not know what to change</strong></p><p class="scene-quiet">Some try three times. Then they leave.</p></div></Picture>}
+
+{pic === 'order' && <Picture {...common} dark icon="ui/layers" title="What comes first?" end={['pill/gray/Example']} note={['icon/launch', 'Two fixes for the next two weeks', 'The rest waits, with a reason']}>
+<div class="tool-two">{[['Do these first', 'Hurts a lot, quick to fix', ['Error texts', 'Total price'], 'tool-on'], ['Plan these', 'Hurts a lot, takes longer', ['Settings'], ''], ['In between', 'Hurts little, quick to fix', ['Icons'], ''], ['Leave it', 'Hurts little, takes long', ['Colors'], '']].map(([a, b, l, c], i) => <div class:list={['tool-card', c]} style={`--i:${i}`}><p><strong>{a}</strong><span class="is-extra"><br>{b}</span></p>{(l as string[]).map(x => <p><Bit v={`pill/${i ? 'gray' : 'brand'}/${x}`} /></p>)}</div>)}</div></Picture>}
+
+{pic === 'tasks' && <Picture {...common} icon="ui/flow" title="Sending one invoice" end={['pill/gray/Example']} note={['ok', 'Seven steps become four', 'Three were never needed']}>
+<div class="tool-box">{[['Open the list', 1], ['Create an invoice', 1], ['Choose a template', 0], ['Choose the customer', 1], ['Save as draft', 0], ['Open the draft again', 0], ['Send', 1]].map(([n, k], i) => <div class:list={['scene-row is-slim', !k && 'tool-locked']} style={`--i:${i}`}><p>{k ? <strong>{n}</strong> : <del>{n}</del>}</p><span class="scene-end">{k ? <Bit v="ok" /> : <span class="scene-quiet">Can go</span>}</span></div>)}</div></Picture>}
+
+{pic === 'screen' && <Picture {...common} dark icon="ui/layout" title="The first screen after sign-up" note={['ok', 'People know what to do', 'In your own colors and type']}>
+<div class="tool-two">{[0, 1].map(i => <div class="tool-stack" style={`--i:${i}`}><p class="scene-quiet">{i ? 'After' : 'Before'}</p><div class:list={['tool-page', i === 1 && 'tool-on']}>{i ? <><p class="tool-title">Welcome, Alex</p><p>Your first invoice takes two minutes.</p><p><Bit v="btn/Create one" /></p></> : <><p class="tool-title">Invoices</p><p class="tool-between scene-quiet"><span>Number</span><span>Date</span></p><p class="tool-wait">No data</p></>}</div></div>)}</div></Picture>}
+
+{pic === 'everyone' && <Picture {...common} icon="ui/people" title="Can everybody use it?" end={['pill/gray/Example']} note={['icon/keyboard', 'One thing to repair', 'We say how, step by step']}>
+<div class="tool-box">{[['eye', 'Easy to read', 'mint', 'Passed'], ['keyboard', 'No mouse needed', 'butter', 'To fix'], ['headphones', 'Read out loud', 'mint', 'Passed'], ['tap', 'Big buttons', 'mint', 'Passed']].map(([ic, n, t, l], i) => <div class:list={['scene-row', i === 1 && 'is-on']} style={`--i:${i}`}><i class="scene-icon"><Icon name={`ui/${ic}` as 'ui/eye'} /></i><p><strong>{n}</strong></p><span class="scene-end"><Bit v={`pill/${t}/${l}`} /></span></div>)}</div></Picture>}
+
+{pic === 'call' && <Picture {...common} dark icon="ui/calendar" title="After the call" end={['face/plan', 'face/design', 'face/build']} note={['icon/done', 'Everybody knows what is next', 'You can start the next morning']}>
+<div class="tool-stack">{[['This week', ['Clear error texts', 'Total price on top', 'Button above the keyboard'], 'brand'], ['Next week', ['Send from the list', 'Bigger targets'], 'gray'], ['Next month', ['One settings page'], 'gray']].map(([a, l, t], i) => <div class:list={['tool-card', !i && 'tool-on']} style={`--i:${i}`}><p><strong>{a}</strong></p><p class="tool-row is-wrap">{(l as string[]).map(x => <Bit v={`pill/${t}/${x}`} />)}</p></div>)}</div></Picture>}

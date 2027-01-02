@@ -1,0 +1,938 @@
+{
+ "updated": "2027-01-02",
+ "note": "Built 2027-01-02 on the shared service page. Usman, 2027-01-02: study DesignMe, Goodspeed and at least five other agencies for the growth pages and build on top of them. Studied: DesignMe, Goodspeed, Agicent, NoGood, Veza Digital. The words and pictures are our own. The price from $4,500 and three to four weeks is Claude's proposal on /pricing, not confirmed by Usman. No client results are shown, because none of them come from AI workflows.",
+ "seo": {
+  "slug": "ai-workflows",
+  "name": "AI workflows",
+  "serviceType": "AI workflow automation",
+  "title": "AI workflows and agents for startups | Synq",
+  "description": "We build AI agents that do the repeated work in your own tools, and your team approves what matters. First workflow in three to four weeks, from $4,500.",
+  "ogTitle": "AI workflows and agents for startups | Synq",
+  "ogDescription": "Pick a job and see what the agent does, where a person decides and what it may touch. With a plan, prices and questions.",
+  "offers": [
+   {
+    "name": "AI workflow",
+    "minPrice": 4500
+   },
+   {
+    "name": "Design + Development",
+    "monthly": 5500
+   }
+  ]
+ },
+ "hero": {
+  "eyebrow": "AI workflows",
+  "title": [
+   "Give the repeated work to",
+   "an agent your team controls."
+  ],
+  "lede": "We build AI workflows in the tools you already use. The agent prepares, your team approves. The first one runs in three to four weeks, from $4,500."
+ },
+ "report": {
+  "eyebrow": "Pick a job",
+  "title": "What would you",
+  "titleGrey": "hand over first?",
+  "lede": "Choose a job your team repeats each week. You see what the agent does, and where a person decides.",
+  "jobs": [
+   {
+    "name": "Answer support",
+    "line": "The same questions, every day",
+    "icon": "chat",
+    "start": "A customer writes an email or a chat message.",
+    "agent": [
+     "Finds the answer in your help pages and past replies",
+     "Writes a draft and links the source"
+    ],
+    "person": "Reads the draft, changes it if needed and sends it.",
+    "result": "The customer has an answer, and new questions go on a list for your help pages.",
+    "rights": "Read tickets and help pages, write drafts",
+    "tools": "Your help desk and Slack"
+   },
+   {
+    "name": "Prepare sales calls",
+    "line": "An hour of research, each time",
+    "icon": "users",
+    "start": "A new meeting appears in the calendar.",
+    "agent": [
+     "Reads the company’s website and your past emails",
+     "Writes half a page: who they are, what they need, what to ask"
+    ],
+    "person": "Reads it before the call and says what was missing.",
+    "result": "A note in your CRM, and nobody goes into a call unprepared.",
+    "rights": "Read calendar, CRM and email threads you choose",
+    "tools": "Your calendar and CRM"
+   },
+   {
+    "name": "Sort new leads",
+    "line": "The good ones wait too long",
+    "icon": "magnifier",
+    "start": "Somebody fills in the form on your website.",
+    "agent": [
+     "Checks the company against your rules",
+     "Sorts it and suggests who should reply"
+    ],
+    "person": "Takes the lead over, or sorts it again with one click.",
+    "result": "Good leads get an answer on the same day.",
+    "rights": "Read form entries, set a label",
+    "tools": "Your form, CRM and Slack"
+   },
+   {
+    "name": "Turn calls into tasks",
+    "line": "Agreed on, then forgotten",
+    "icon": "list",
+    "start": "A call ends, and the transcript is ready.",
+    "agent": [
+     "Finds decisions, tasks and open questions",
+     "Writes one ticket for each task, with the quote behind it"
+    ],
+    "person": "Keeps, changes or deletes each ticket.",
+    "result": "Tasks are where the work happens, with a name next to them.",
+    "rights": "Read transcripts, create draft tickets",
+    "tools": "Your meeting notes and Linear or Jira"
+   },
+   {
+    "name": "Keep pages up to date",
+    "line": "Old prices, old pictures",
+    "icon": "article",
+    "start": "A price, a feature or a name changes.",
+    "agent": [
+     "Finds every page that still says the old thing",
+     "Prepares the change on each one"
+    ],
+    "person": "Looks at the preview and publishes it.",
+    "result": "The same facts on your site, in your help pages and your sales files.",
+    "rights": "Read all pages, suggest changes",
+    "tools": "Your CMS or GitHub"
+   },
+   {
+    "name": "Write the weekly report",
+    "line": "Every Friday, by hand",
+    "icon": "chart-bar",
+    "start": "Friday, nine o’clock.",
+    "agent": [
+     "Collects the numbers from your tools",
+     "Writes what changed and marks what looks odd"
+    ],
+    "person": "Checks the odd ones and adds the why.",
+    "result": "One page that everybody reads, in the same place each week.",
+    "rights": "Read analytics, CRM and billing",
+    "tools": "Your analytics, CRM and Slack"
+   }
+  ]
+ },
+ "schedule": {
+  "eyebrow": "Our process",
+  "title": "Your first workflow,",
+  "titleGrey": "week by week.",
+  "lede": "Most teams start with one job and add the next when it runs well. Colored rows are our work, the gray one is yours.",
+  "hint": "Choose any step to see what happens there.",
+  "keep": "What you keep",
+  "note": "A typical plan. The dates for your project are in your written scope.",
+  "plans": [
+   {
+    "id": "first",
+    "name": "First workflow",
+    "time": "3 to 4 weeks",
+    "summary": "One job, in daily use",
+    "unit": "Week",
+    "count": 4,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Examples and sign-offs",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.05,
+        "end": 0.6,
+        "row": 1,
+        "text": "One call with the people who do the job today.",
+        "keep": [
+         "Written plan"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Examples",
+        "icon": "folder",
+        "start": 0.35,
+        "end": 1.2,
+        "row": 2,
+        "text": "Twenty past cases, good and bad. They become the test.",
+        "keep": [
+         "Test set"
+        ]
+       },
+       {
+        "name": "Rules OK",
+        "icon": "checks",
+        "start": 1.05,
+        "end": 1.75,
+        "row": 1,
+        "text": "You approve what the agent may do, and what it may never do.",
+        "keep": [
+         "Rules, in writing"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Go live",
+        "icon": "rocket-launch",
+        "start": 3.35,
+        "end": 3.97,
+        "row": 1,
+        "text": "Your team takes over, and we stay close for two weeks.",
+        "keep": [
+         "Handover",
+         "Short guide"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Plan",
+      "text": "The job as it is today",
+      "icon": "path",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Map the job",
+        "icon": "path",
+        "start": 0.2,
+        "end": 1.05,
+        "row": 1,
+        "text": "Each step, each exception and who decides.",
+        "keep": [
+         "Map of the job"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Build",
+      "text": "Agent and connections",
+      "icon": "plugs",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Connect",
+        "icon": "plugs",
+        "start": 0.9,
+        "end": 1.9,
+        "row": 1,
+        "text": "We connect your tools, with as few rights as possible.",
+        "keep": [
+         "Working connections"
+        ]
+       },
+       {
+        "name": "Agent",
+        "icon": "robot",
+        "start": 1.5,
+        "end": 2.6,
+        "row": 2,
+        "text": "Instructions, knowledge and the place where people approve.",
+        "keep": [
+         "First version"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Test",
+      "text": "On real cases",
+      "icon": "test",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "Test on past cases",
+        "icon": "test",
+        "start": 2.2,
+        "end": 3,
+        "row": 1,
+        "text": "The agent works through your examples, and we count what is right.",
+        "keep": [
+         "Test results"
+        ]
+       },
+       {
+        "name": "Trial run",
+        "icon": "eye",
+        "start": 2.75,
+        "end": 3.6,
+        "row": 2,
+        "text": "It runs next to your team for a week. Nothing goes out without a yes.",
+        "keep": [
+         "Trial notes"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "map",
+    "name": "Find the right job",
+    "time": "1 week",
+    "summary": "If you do not know where to start",
+    "unit": "Day",
+    "count": 5,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Three short talks",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Talks",
+        "icon": "chat",
+        "start": 0.1,
+        "end": 1.9,
+        "row": 1,
+        "text": "Half an hour each with three people who do the work.",
+        "keep": [
+         "Notes"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Decision",
+        "icon": "rocket-launch",
+        "start": 4.1,
+        "end": 4.95,
+        "row": 1,
+        "text": "You choose the first job, with the numbers next to it.",
+        "keep": [
+         "Order of work"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Plan",
+      "text": "Where the time goes",
+      "icon": "path",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "List of jobs",
+        "icon": "list",
+        "start": 0.9,
+        "end": 2.8,
+        "row": 1,
+        "text": "What is repeated, how often and how long it takes.",
+        "keep": [
+         "List of jobs"
+        ]
+       },
+       {
+        "name": "Worth it?",
+        "icon": "ranking",
+        "start": 2.5,
+        "end": 4.1,
+        "row": 2,
+        "text": "Time saved, risk and cost for each one. Some need no AI at all.",
+        "keep": [
+         "Ranked list"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Test",
+      "text": "One quick try",
+      "icon": "test",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "Quick try",
+        "icon": "test",
+        "start": 2.9,
+        "end": 4.3,
+        "row": 1,
+        "text": "We try the best candidate on five real cases.",
+        "keep": [
+         "Short demo"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "steps": {
+  "eyebrow": "How it works",
+  "title": "Four steps from",
+  "titleGrey": "by hand to approved.",
+  "lede": "We begin with the people who do the job today. They know the exceptions no manual mentions.",
+  "label": "Steps of AI workflow work",
+  "keep": "What you keep",
+  "steps": [
+   {
+    "id": "choose",
+    "when": "Week 1",
+    "name": "Choose the job",
+    "icon": "path",
+    "text": "A good first job happens every week, follows rules and is easy to check. We write it down as it really is, with the exceptions.",
+    "keep": [
+     "Map of the job",
+     "Time per week",
+     "What can go wrong",
+     "Written plan"
+    ],
+    "image": {
+     "src": "img/ai-penguin-sitemap.webp",
+     "alt": "The sitemap of the AI Penguin website",
+     "caption": "Sitemap, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   },
+   {
+    "id": "rules",
+    "when": "Week 1 to 2",
+    "name": "Set the rules",
+    "icon": "shield",
+    "text": "What may the agent read? What may it change? When must it ask? You decide, and we build it so that it can not do more.",
+    "keep": [
+     "List of rights",
+     "When to ask",
+     "Who approves",
+     "Stop button"
+    ],
+    "image": {
+     "src": "img/ai-penguin-guidelines.webp",
+     "alt": "Pages of the AI Penguin guidelines",
+     "caption": "Guidelines, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   },
+   {
+    "id": "build",
+    "when": "Week 2 to 3",
+    "name": "Build and test",
+    "icon": "plugs",
+    "text": "We connect your tools and let the agent work through past cases. You see how many it got right before it touches a real one.",
+    "keep": [
+     "Connected tools",
+     "Test on past cases",
+     "First version",
+     "Test results"
+    ],
+    "image": {
+     "src": "img/ai-penguin-app.webp",
+     "alt": "The AI Penguin app icon and screen",
+     "caption": "App, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   },
+   {
+    "id": "run",
+    "when": "Week 3 to 4",
+    "name": "Run it",
+    "icon": "repeat",
+    "text": "For one week it runs next to your team. Then it takes over the preparation, and a person still says yes. The code and the accounts are yours.",
+    "keep": [
+     "Trial week",
+     "Short guide",
+     "Log of each step",
+     "Handover"
+    ],
+    "image": {
+     "src": "img/ai-penguin-homepage.webp",
+     "alt": "The homepage of AI Penguin",
+     "caption": "Homepage, AI Penguin"
+    },
+    "link": {
+     "href": "projects/ai-penguin.html",
+     "label": "See the AI Penguin case study"
+    }
+   }
+  ]
+ },
+ "value": {
+  "eyebrow": "What you get",
+  "title": "Less repeated work,",
+  "titleGrey": "and no surprises.",
+  "lede": "Six things that make the difference between a demo and a tool your team trusts.",
+  "label": "What you get from AI workflow work",
+  "usual": "What usually happens",
+  "ours": "What you get with us",
+  "items": [
+   {
+    "id": "approve",
+    "name": "A person says yes",
+    "topic": "Approval",
+    "usual": "The agent sends emails on its own. It goes well for a month, and then a customer gets an answer that nobody in the team would have written.",
+    "ours": "The agent prepares, and a person approves with one click. Later you can let simple cases through, one kind at a time. Nothing leaves your company without a name next to it.",
+    "points": [
+     "One click to approve",
+     "You decide what runs alone"
+    ],
+    "example": {
+     "pic": "approve",
+     "ground": "white",
+     "alt": "Example of a draft reply that waits for approval, with two buttons: send and change"
+    }
+   },
+   {
+    "id": "tools",
+    "name": "In the tools you have",
+    "topic": "Connections",
+    "usual": "A new platform with its own login. After two weeks nobody opens it, because the work happens somewhere else. You still pay for it, for every person in the team.",
+    "ours": "The agent lives in Slack, your CRM, your help desk or your CMS. Your team approves where it already works. The agent comes to the work, not the other way round.",
+    "points": [
+     "No new login",
+     "Connected to what you use"
+    ],
+    "example": {
+     "pic": "tools",
+     "ground": "black",
+     "alt": "Example of an agent in the middle, connected to email, chat, calendar and customer list"
+    }
+   },
+   {
+    "id": "rights",
+    "name": "Only the keys it needs",
+    "topic": "Permissions",
+    "usual": "For the demo it got the admin account, and that is how it stayed. Nobody knows what it could delete. Everybody hopes that it will never come up.",
+    "ours": "Each agent has its own account and as few rights as possible. Whatever is not on the list can not happen. Need to stop it? One switch, and it is off for everybody.",
+    "points": [
+     "Its own account",
+     "You can switch it off"
+    ],
+    "example": {
+     "pic": "rights",
+     "ground": "white",
+     "alt": "Example of a list of rights: read tickets yes, write drafts yes, send on its own no, delete no"
+    }
+   },
+   {
+    "id": "source",
+    "name": "Answers with a source",
+    "topic": "Knowledge",
+    "usual": "The answer sounds right and is made up. The team checks everything twice, and that takes longer than before. So they stop using it.",
+    "ours": "The agent only uses the sources you give it, and it shows where each answer comes from. If it finds nothing, it says so. You can open that page with one click and check.",
+    "points": [
+     "Your own sources only",
+     "It may say, I do not know"
+    ],
+    "example": {
+     "pic": "source",
+     "ground": "black",
+     "alt": "Example of an answer about a refund, with its source: help page, returns, and the date it was last changed"
+    }
+   },
+   {
+    "id": "tests",
+    "name": "Tested before it starts",
+    "topic": "Tests",
+    "usual": "It worked with three examples in the demo. The exceptions turn up when real customers are on the other side. Then the team loses trust in it, often for good.",
+    "ours": "We collect past cases first, the hard ones too. The agent has to pass them before the start, and again after each change. You see the results yourself, case by case.",
+    "points": [
+     "Your own past cases",
+     "Again after each change"
+    ],
+    "example": {
+     "pic": "tests",
+     "ground": "white",
+     "alt": "Example of a test with 20 past cases: 17 right, 2 sent to a person, 1 wrong and repaired"
+    }
+   },
+   {
+    "id": "hours",
+    "name": "A number, not a feeling",
+    "topic": "Result",
+    "usual": "Everybody thinks that it saves time. Nobody has measured it, so nobody can say if it is worth the money. At the next budget round it is the first thing to go.",
+    "ours": "We measure the job before the start and after a month: hours, mistakes and cost. If it is not worth it, we tell you. You also see what the AI itself costs each month.",
+    "points": [
+     "Measured before and after",
+     "Running cost included"
+    ],
+    "example": {
+     "pic": "hours",
+     "ground": "black",
+     "alt": "Example of hours per week for one job: 9 hours before, 2 hours after a month"
+    }
+   }
+  ]
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to hand over",
+  "titleGrey": "repeated work.",
+  "lede": "Sometimes a simple rule is enough. This is how the options compare for a small team.",
+  "label": "Synq, doing it yourself, a ready-made AI tool and a new hire, compared",
+  "heads": [
+   "Build it yourself",
+   "A ready-made tool",
+   "One more person"
+  ],
+  "rows": [
+   [
+    "Best for",
+    "Jobs across several tools",
+    "Simple chains of steps",
+    "One job in one tool",
+    "Work that needs judgment"
+   ],
+   [
+    "Fits your rules",
+    "Yes, built around them",
+    "As far as you can build",
+    "As far as the settings go",
+    "Yes, after some weeks"
+   ],
+   [
+    "Exceptions",
+    "Go to a person",
+    "Often break it",
+    "Often break it",
+    "Solved by talking"
+   ],
+   [
+    "Tested on your cases",
+    "Yes, before the start",
+    "If you have time",
+    "No",
+    "On the job"
+   ],
+   [
+    "Ready in",
+    "Three to four weeks",
+    "A weekend to months",
+    "A day",
+    "Two to three months"
+   ],
+   [
+    "Price",
+    "From $4,500, once",
+    "Your time and tools",
+    "Per person, each month",
+    "A salary"
+   ],
+   [
+    "Who owns it",
+    "You",
+    "You",
+    "The provider",
+    "You"
+   ]
+  ]
+ },
+ "picks": {
+  "eyebrow": "Who does what?",
+  "title": "The agent prepares.",
+  "titleGrey": "Your team decides.",
+  "lede": "This line is the most important part of each plan. We draw it with you before we build anything.",
+  "table": {
+   "label": "What the agent does and what your team does",
+   "choose": "Choose a column",
+   "even": true,
+   "heads": [
+    {
+     "name": "The agent"
+    },
+    {
+     "name": "Your team"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Messages to customers",
+     "cells": [
+      "Writes the draft and shows the source",
+      "Reads it and sends it"
+     ]
+    },
+    {
+     "name": "Money and contracts",
+     "cells": [
+      "Collects the facts",
+      "Decides, always"
+     ]
+    },
+    {
+     "name": "Data about people",
+     "cells": [
+      "Sees only the fields it needs",
+      "Says which fields those are"
+     ]
+    },
+    {
+     "name": "Something unusual",
+     "cells": [
+      "Stops and asks",
+      "Decides, and it becomes a new rule"
+     ]
+    },
+    {
+     "name": "When the rules change",
+     "cells": [
+      "Is tested again on past cases",
+      "Approves the new version"
+     ]
+    }
+   ]
+  }
+ },
+ "cards": {
+  "eyebrow": "Our rules",
+  "title": "Six rules that every",
+  "titleGrey": "agent follows.",
+  "lede": "They are part of each project, whatever the job is.",
+  "id": "rules",
+  "items": [
+   {
+    "icon": "shield",
+    "name": "No action without a right",
+    "text": "What is not on the list of rights can not happen."
+   },
+   {
+    "icon": "eye",
+    "name": "Every step is written down",
+    "text": "You can see what it read, what it wrote and who approved it."
+   },
+   {
+    "icon": "question",
+    "name": "It may not know",
+    "text": "No source means no answer. Then it asks a person."
+   },
+   {
+    "icon": "shield",
+    "name": "Your data stays yours",
+    "text": "We use business accounts where your data is not used for training."
+   },
+   {
+    "icon": "users",
+    "name": "One person is responsible",
+    "text": "Each workflow has a name next to it, on your side."
+   },
+   {
+    "icon": "wrench",
+    "name": "You can switch it off",
+    "text": "One switch, and your team does the job by hand again."
+   }
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Testimonials",
+  "title": "What clients say.",
+  "titleGrey": "In their own words.",
+  "lede": "Reviews from our brand and website projects, with the same team that builds your workflow."
+ },
+ "pricing": {
+  "eyebrow": "Pricing",
+  "title": "Start with",
+  "titleGrey": "one job.",
+  "lede": "A fixed price for the first workflow. What the AI itself costs each month is in your scope too, before you say yes.",
+  "listLabel": "What's included",
+  "plans": [
+   {
+    "id": "workflow",
+    "name": "AI workflow",
+    "from": "From",
+    "price": "$4,500",
+    "per": "per project",
+    "time": "three to four weeks",
+    "text": "One job, from the plan to daily use.",
+    "cta": "Plan a workflow",
+    "featured": true,
+    "items": [
+     "Map of the job and its rules",
+     "Connected to your tools",
+     "Tested on your past cases",
+     "A place to approve",
+     "Handover and two weeks of care"
+    ]
+   },
+   {
+    "id": "team",
+    "name": "Design + Development",
+    "price": "$5,500",
+    "per": "per month",
+    "time": "billed monthly",
+    "text": "New workflows, and the product around them.",
+    "cta": "Talk about monthly work",
+    "items": [
+     "One request in design, one in build",
+     "Add a workflow when one runs well",
+     "Changes when your rules change",
+     "Updates every 24 to 48 hours",
+     "Pause or cancel anytime"
+    ]
+   },
+   {
+    "id": "website",
+    "name": "Website design and build",
+    "from": "From",
+    "price": "$4,500",
+    "per": "per project",
+    "time": "three to four weeks",
+    "text": "A site your team and its agents can edit.",
+    "cta": "Plan a website",
+    "items": [
+     "Content an agent can read",
+     "Changes with a preview first",
+     "Design system included",
+     "Ready for search",
+     "Live in your own accounts"
+    ]
+   }
+  ]
+ },
+ "explore": {
+  "eyebrow": "Related services",
+  "title": "Need more than one workflow?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
+  "items": [
+   {
+    "icon": "wrench",
+    "name": "AI MVP cleanup",
+    "text": "An AI-built app, made safe for customers.",
+    "href": "services/ai-mvp-cleanup.html"
+   },
+   {
+    "icon": "code",
+    "name": "Astro development",
+    "text": "Fast sites your team and its AI tools can edit.",
+    "href": "services/astro-development.html"
+   },
+   {
+    "icon": "magnifier",
+    "name": "SEO and AEO",
+    "text": "Found on Google and quoted in AI answers.",
+    "href": "services/seo-aeo.html"
+   },
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "Flows, screens and components for complex products.",
+    "href": "services/product-design.html"
+   },
+   {
+    "icon": "trend-up",
+    "name": "Conversion optimization",
+    "text": "More sign-ups from the visitors you already have.",
+    "href": "services/conversion-optimization.html"
+   },
+   {
+    "icon": "layout-page",
+    "name": "Website design",
+    "text": "A site that explains the product and wins trust.",
+    "href": "services/website-design.html"
+   }
+  ]
+ },
+ "learn": [
+  {
+   "href": "glossary/ai-agent.html",
+   "label": "AI agent"
+  },
+  {
+   "href": "glossary/model-context-protocol.html",
+   "label": "Model Context Protocol"
+  },
+  {
+   "href": "glossary/retrieval-augmented-generation.html",
+   "label": "Retrieval-augmented generation"
+  },
+  {
+   "href": "glossary/vibe-coding.html",
+   "label": "Vibe coding"
+  },
+  {
+   "href": "insights/migrate-website-with-claude-code.html",
+   "label": "A migration with Claude Code"
+  },
+  {
+   "href": "services/ai-mvp-cleanup.html",
+   "label": "AI MVP cleanup"
+  },
+  {
+   "href": "process.html",
+   "label": "How we use AI"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  }
+ ],
+ "faq": {
+  "eyebrow": "Before you start",
+  "title": "Questions about AI workflows.",
+  "items": [
+   {
+    "id": "what",
+    "q": "What is an AI workflow?",
+    "a": "<p>A job that used to be done by hand, where an AI does the preparing steps and a person checks the result. For example, it drafts a reply to a customer and somebody in your team sends it. If it chooses its own next steps, people call it an <a href='/glossary/ai-agent'>AI agent</a>.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does it cost?",
+    "a": "<p>A first workflow starts at $4,500, once. On top comes what the AI provider charges for use, which depends on how often it runs. We work out that number with you before the start.</p>"
+   },
+   {
+    "id": "long",
+    "q": "How long does it take?",
+    "a": "<p>Three to four weeks for the first one, with a trial week next to your team. If you do not know where to start, we first spend one week on finding the right job.</p>"
+   },
+   {
+    "id": "first",
+    "q": "Which job should we start with?",
+    "a": "<p>One that happens each week, follows clear rules and is easy to check. Support drafts, call notes and weekly reports are good first jobs. Anything with money or contracts comes later, if at all.</p>"
+   },
+   {
+    "id": "replace",
+    "q": "Will it replace people in our team?",
+    "a": "<p>That is not what we build it for. It takes over the preparing and searching, so your team has time for customers and decisions. A person stays responsible for each workflow.</p>"
+   },
+   {
+    "id": "wrong",
+    "q": "What if the AI gets something wrong?",
+    "a": "<p>It will, now and then. That is why a person approves, why it shows its sources and why we test it on your past cases. When it is not sure, it stops and asks.</p>"
+   },
+   {
+    "id": "data",
+    "q": "Is our data safe?",
+    "a": "<p>The agent gets its own account and sees only what it needs. We use business accounts where your data is not used to train models. Everything it does is written down.</p>"
+   },
+   {
+    "id": "tools",
+    "q": "Which tools and models do you use?",
+    "a": "<p>The ones that fit your job. We often work with Claude, connect tools through the <a href='/glossary/model-context-protocol'>Model Context Protocol</a> and use n8n or plain code for the steps in between. You can change the model later.</p>"
+   },
+   {
+    "id": "own",
+    "q": "Who owns the workflow?",
+    "a": "<p>You do: the code, the instructions, the accounts and the test cases. Another team could take it over, and we write the guide for it.</p>"
+   },
+   {
+    "id": "noai",
+    "q": "What if we do not need AI for it?",
+    "a": "<p>Then we tell you. Many jobs need only a simple rule between two tools, which is cheaper and never makes things up.</p>"
+   }
+  ]
+ }
+}

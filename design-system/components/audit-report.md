@@ -1,11 +1,11 @@
 # Audit report
 What a code audit hands over, on one screen: twelve parts of an example product in four columns, Keep, Repair, Redesign and Rebuild. The part that is picked shows below what we found, what we do and how long it takes. Used for "What the audit hands you".
 
-**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards.
+**Markup** `<AuditReport {...board} />` from `report.board` in the page's data: each card has a layer, a name of at most four words, a sentence, the fix and its time. `start` is the part that is open at first. The total must match the cards. `tone` is the soft color of a column; `labels`, `none`, `empty` and `legend` are the words around it, so the board also shows a UX audit (by part of the product) and a first search report (by place where buyers ask).
 
 **Behaviour** radio buttons and CSS `:has()`, no script. A layer on top is a filter: only its parts stay, and a column without any says so. When the picked part belongs to another layer, the last part of the chosen one takes its place, with its details; back on All, the first pick returns. The page does not scroll.
 
-**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
+**Look** a white board with light gray columns and white cards. The color of a decision is the left edge of its cards: keep mint, repair butter, redesign lavender, rebuild rose. On other boards the meaning stays: mint is fine, butter is next, rose is urgent, lavender is a bigger plan. The picked card has a black outline, and its details the same colored edge. The bar at the end shows how many days go to each decision, added up from the cards.
 
 **Layout** four columns and the details below them; two columns up to 1080px; one up to 620px, where the details open under their card.
 

@@ -1,0 +1,1076 @@
+{
+ "updated": "2027-01-02",
+ "note": "Built 2027-01-02 on the shared service page. Usman, 2027-01-02: study DesignMe, Goodspeed and at least five other agencies for the growth pages and build on top of them. Studied: DesignMe, Goodspeed, Baymard, Eleken, Veza Digital. The words and pictures are our own. The price is the one on /pricing ($1,500, credited, Usman 2026-12-30). The findings in the report are an example.",
+ "seo": {
+  "slug": "ux-audit",
+  "name": "UX audit",
+  "serviceType": "UX audit",
+  "title": "UX audit for SaaS products and websites | Synq",
+  "description": "A UX audit for $1,500 in five to seven days: every finding ranked by harm and effort, one key screen redesigned and a call to plan the fixes.",
+  "ogTitle": "UX audit for SaaS products and websites | Synq",
+  "ogDescription": "See a sample report, what we check day by day, the price and what happens after. The audit is credited if you continue.",
+  "offers": [
+   {
+    "name": "UX audit",
+    "minPrice": 1500
+   }
+  ]
+ },
+ "hero": {
+  "eyebrow": "UX audit",
+  "title": [
+   "Find out why people get",
+   "stuck, and what to fix."
+  ],
+  "lede": "A senior designer goes through your product or website and hands you a ranked list in five to seven days. It costs $1,500, credited if you continue."
+ },
+ "report": {
+  "eyebrow": "A sample report",
+  "title": "Every finding on one board,",
+  "titleGrey": "ranked by harm.",
+  "lede": "This is what you get, filled in for an example product: what we saw, how much it hurts and how long the fix takes.",
+  "board": {
+   "title": "Example: a tool for invoices and payments",
+   "hint": "Pick a finding to see the details.",
+   "legend": "Show one part",
+   "empty": "Nothing here.",
+   "none": "Keep it",
+   "labels": [
+    "What we saw",
+    "What to do",
+    "Work"
+   ],
+   "layers": [
+    {
+     "id": "signup",
+     "name": "Sign-up"
+    },
+    {
+     "id": "daily",
+     "name": "Daily work"
+    },
+    {
+     "id": "paying",
+     "name": "Paying"
+    },
+    {
+     "id": "phone",
+     "name": "Phone"
+    }
+   ],
+   "start": "Empty first screen",
+   "columns": [
+    {
+     "name": "Fix first",
+     "tone": "rose",
+     "text": "People give up here",
+     "cards": [
+      {
+       "layer": "signup",
+       "name": "Empty first screen",
+       "text": "After sign-up people see an empty table and no hint what to do.",
+       "fix": "Show an example invoice and one button.",
+       "time": "2 days"
+      },
+      {
+       "layer": "paying",
+       "name": "Hidden total",
+       "text": "The full price appears only on the last step.",
+       "fix": "Show the total from the first step on.",
+       "time": "1 day"
+      },
+      {
+       "layer": "phone",
+       "name": "Button under the keyboard",
+       "text": "On small phones “Send” disappears while typing.",
+       "fix": "Keep the button above the keyboard.",
+       "time": "1 day"
+      }
+     ]
+    },
+    {
+     "name": "Fix next",
+     "tone": "butter",
+     "text": "It costs people time",
+     "cards": [
+      {
+       "layer": "daily",
+       "name": "Five clicks to send",
+       "text": "The most common job takes five clicks and two pages.",
+       "fix": "Put sending right into the list.",
+       "time": "3 days"
+      },
+      {
+       "layer": "signup",
+       "name": "Unclear errors",
+       "text": "“Invalid input” does not say which field is wrong.",
+       "fix": "Name the field and show a right example.",
+       "time": "1 day"
+      },
+      {
+       "layer": "phone",
+       "name": "Small targets",
+       "text": "Edit and delete stand eight pixels apart.",
+       "fix": "Bigger targets, and ask before deleting.",
+       "time": "1 day"
+      }
+     ]
+    },
+    {
+     "name": "Plan for later",
+     "tone": "lavender",
+     "text": "Worth a bigger change",
+     "cards": [
+      {
+       "layer": "daily",
+       "name": "Two kinds of settings",
+       "text": "People search in both places and then ask support.",
+       "fix": "One settings page, sorted by job.",
+       "time": "5 days"
+      },
+      {
+       "layer": "paying",
+       "name": "Four plans, no advice",
+       "text": "Nobody can tell which plan is the right one.",
+       "fix": "Two plans, and who each one is for.",
+       "time": "2 days"
+      }
+     ]
+    },
+    {
+     "name": "Keep as it is",
+     "tone": "mint",
+     "text": "It works well",
+     "cards": [
+      {
+       "layer": "daily",
+       "name": "Search",
+       "text": "Finds everything, even with a typing mistake.",
+       "fix": "Nothing. Use it in more places."
+      },
+      {
+       "layer": "paying",
+       "name": "Receipts",
+       "text": "Clear, quick, and they look like you.",
+       "fix": "Nothing."
+      }
+     ]
+    }
+   ],
+   "total": "8 of 10 findings need work, 16 days in total."
+  }
+ },
+ "work": {
+  "eyebrow": "Recent product work",
+  "title": "A few of our",
+  "titleGrey": "recent interfaces.",
+  "lede": "Product screens and page systems from recent projects, with the results each company reported.",
+  "projects": [
+   {
+    "name": "Workwize",
+    "image": "img/workwize-ui-scenes.webp"
+   },
+   {
+    "name": "Compound Real Estate Bonds",
+    "image": "img/compound-app.webp"
+   },
+   {
+    "name": "Nexigence AI",
+    "image": "img/nexigence-homepage.webp"
+   }
+  ],
+  "link": {
+   "href": "projects.html",
+   "label": "See all projects"
+  }
+ },
+ "schedule": {
+  "eyebrow": "Our process",
+  "title": "Your audit,",
+  "titleGrey": "day by day.",
+  "lede": "Two kinds of audit, each five to seven working days. Colored rows are our work, the gray one is yours.",
+  "hint": "Choose any step to see what happens there.",
+  "keep": "What you keep",
+  "note": "A typical plan. The dates for your project are in your written scope.",
+  "plans": [
+   {
+    "id": "product",
+    "name": "Product audit",
+    "time": "5 to 7 days",
+    "summary": "For the screens behind the login",
+    "unit": "Day",
+    "count": 7,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "A test account and two calls",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 0.95,
+        "row": 1,
+        "text": "One short call: who uses the product, and what should they get done?",
+        "keep": [
+         "Written scope"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Test account",
+        "icon": "shield",
+        "start": 0.5,
+        "end": 1.9,
+        "row": 2,
+        "text": "An account with example data. We never need real customer data.",
+        "keep": [
+         "List of key tasks"
+        ]
+       },
+       {
+        "name": "Results call",
+        "icon": "rocket-launch",
+        "start": 6,
+        "end": 6.95,
+        "row": 1,
+        "text": "We walk you through each finding, and your team can ask anything.",
+        "keep": [
+         "Report",
+         "Recording"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Look",
+      "text": "Where people get stuck",
+      "icon": "eye",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Key tasks",
+        "icon": "path",
+        "start": 0.95,
+        "end": 3,
+        "row": 1,
+        "text": "We do the three jobs your users come for, step by step, and note each doubt.",
+        "keep": [
+         "Task maps"
+        ]
+       },
+       {
+        "name": "Numbers and tickets",
+        "icon": "chart-bar",
+        "start": 1.6,
+        "end": 3.4,
+        "row": 2,
+        "text": "What your analytics and support tickets say about the same places.",
+        "keep": [
+         "Notes"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rank",
+      "text": "What matters most",
+      "icon": "ranking",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Findings",
+        "icon": "note",
+        "start": 2.9,
+        "end": 4.6,
+        "row": 1,
+        "text": "Each finding gets a picture, the harm it does and the work it takes.",
+        "keep": [
+         "Findings board"
+        ]
+       },
+       {
+        "name": "Second look",
+        "icon": "users",
+        "start": 4.5,
+        "end": 5.3,
+        "row": 2,
+        "text": "A second person in our team checks the list, so it is not one opinion.",
+        "keep": [
+         "Checked list"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Show",
+      "text": "One screen, redesigned",
+      "icon": "palette",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "New design",
+        "icon": "pencil",
+        "start": 3.6,
+        "end": 5.95,
+        "row": 1,
+        "text": "The screen that hurts most, designed again so you see the difference.",
+        "keep": [
+         "Figma file"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "website",
+    "name": "Website audit",
+    "time": "5 to 7 days",
+    "summary": "For the pages that should sell",
+    "unit": "Day",
+    "count": 7,
+    "lanes": [
+     {
+      "name": "You",
+      "text": "Access and two calls",
+      "icon": "users",
+      "hue": "neutral",
+      "steps": [
+       {
+        "name": "Kickoff",
+        "icon": "chat",
+        "start": 0.08,
+        "end": 0.95,
+        "row": 1,
+        "text": "One short call: who should buy, and what do they ask first?",
+        "keep": [
+         "Written scope"
+        ],
+        "milestone": true
+       },
+       {
+        "name": "Access",
+        "icon": "folder",
+        "start": 0.5,
+        "end": 1.9,
+        "row": 2,
+        "text": "Read access to your analytics, if you have any.",
+        "keep": [
+         "List of key pages"
+        ]
+       },
+       {
+        "name": "Results call",
+        "icon": "rocket-launch",
+        "start": 6,
+        "end": 6.95,
+        "row": 1,
+        "text": "We go through the pages one by one and agree on what comes first.",
+        "keep": [
+         "Report",
+         "Recording"
+        ],
+        "milestone": true,
+        "ink": true
+       }
+      ]
+     },
+     {
+      "name": "Look",
+      "text": "As a first-time visitor",
+      "icon": "eye",
+      "hue": "lavender",
+      "steps": [
+       {
+        "name": "Key pages",
+        "icon": "window",
+        "start": 0.95,
+        "end": 3,
+        "row": 1,
+        "text": "Homepage, pricing and sign-up, on a computer and a phone.",
+        "keep": [
+         "Marked-up pages"
+        ]
+       },
+       {
+        "name": "Speed and access",
+        "icon": "gauge",
+        "start": 1.8,
+        "end": 3.4,
+        "row": 2,
+        "text": "How fast pages open, and if everybody can use them, also without a mouse.",
+        "keep": [
+         "Test results"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rank",
+      "text": "What matters most",
+      "icon": "ranking",
+      "hue": "sky",
+      "steps": [
+       {
+        "name": "Findings",
+        "icon": "note",
+        "start": 2.9,
+        "end": 4.6,
+        "row": 1,
+        "text": "Message, order, proof and forms, each with the harm and the work.",
+        "keep": [
+         "Findings board"
+        ]
+       },
+       {
+        "name": "Second look",
+        "icon": "users",
+        "start": 4.5,
+        "end": 5.3,
+        "row": 2,
+        "text": "A second person in our team checks the list.",
+        "keep": [
+         "Checked list"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Show",
+      "text": "One page, redesigned",
+      "icon": "palette",
+      "hue": "peach",
+      "steps": [
+       {
+        "name": "New design",
+        "icon": "pencil",
+        "start": 3.6,
+        "end": 5.95,
+        "row": 1,
+        "text": "Usually the first screen of your homepage, with new text.",
+        "keep": [
+         "Figma file"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "steps": {
+  "eyebrow": "How it works",
+  "title": "Four steps from",
+  "titleGrey": "doubt to a plan.",
+  "lede": "Seven days from “something is off” to a list your team can start on the next morning.",
+  "label": "Steps of a UX audit",
+  "keep": "What you keep",
+  "steps": [
+   {
+    "id": "goal",
+    "when": "Day 1",
+    "name": "Set the goal",
+    "icon": "signpost",
+    "text": "We agree on one question, for example why trials do not become customers. An audit without a question finds everything and changes nothing.",
+    "keep": [
+     "Written scope",
+     "Key tasks",
+     "Who it is for",
+     "Test account"
+    ],
+    "image": {
+     "src": "img/workwize-navigation.webp",
+     "alt": "The navigation of the Workwize website",
+     "caption": "Navigation, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "look",
+    "when": "Days 2 to 3",
+    "name": "Use it",
+    "icon": "cursor",
+    "text": "We do what your customers do, on a computer and a phone. We write down where we stop, guess or go back.",
+    "keep": [
+     "Task maps",
+     "Screens with notes",
+     "Phone check",
+     "Access check"
+    ],
+    "image": {
+     "src": "img/workwize-laptop.webp",
+     "alt": "A Workwize screen on a laptop",
+     "caption": "Product on a laptop, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "rank",
+    "when": "Days 3 to 5",
+    "name": "Rank it",
+    "icon": "ranking",
+    "text": "Each finding gets two numbers: how much it hurts and how long the fix takes. That turns a pile of opinions into an order of work.",
+    "keep": [
+     "Findings board",
+     "Harm and effort",
+     "Quick wins",
+     "What to keep"
+    ],
+    "image": {
+     "src": "img/workwize-ui.webp",
+     "alt": "Interface parts of Workwize: cards, lists and buttons",
+     "caption": "Interface parts, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   },
+   {
+    "id": "show",
+    "when": "Days 5 to 7",
+    "name": "Show it",
+    "icon": "pencil",
+    "text": "We redesign the screen that hurts most and walk you through everything on a call. Your team gets the files and can start without us.",
+    "keep": [
+     "One new design",
+     "Results call",
+     "Recording",
+     "Plan for the fixes"
+    ],
+    "image": {
+     "src": "img/workwize-ui-scenes.webp",
+     "alt": "Product scenes of Workwize",
+     "caption": "Product scenes, Workwize"
+    },
+    "link": {
+     "href": "projects/workwize.html",
+     "label": "See the Workwize case study"
+    }
+   }
+  ]
+ },
+ "value": {
+  "eyebrow": "What you get",
+  "title": "A list you can act on,",
+  "titleGrey": "not a slide deck.",
+  "lede": "Six things you hold in your hands after a week. Choose one to see what usually happens and what you get with us.",
+  "label": "What you get from a UX audit",
+  "usual": "What usually happens",
+  "ours": "What you get with us",
+  "items": [
+   {
+    "id": "finding",
+    "name": "Findings with a picture",
+    "topic": "Findings",
+    "usual": "The report says that the navigation should be more intuitive. Nobody in the team knows which menu is meant or what to do about it. So nothing changes.",
+    "ours": "Each finding shows the screen, marks the place and says in one sentence what goes wrong for the person in front of it. Anybody in your team understands it without us.",
+    "points": [
+     "The place is marked",
+     "One sentence each"
+    ],
+    "example": {
+     "pic": "finding",
+     "ground": "white",
+     "alt": "A form on a phone with one marked place: the error says only, invalid input. The note says, people do not know which field is wrong"
+    }
+   },
+   {
+    "id": "order",
+    "name": "An order of work",
+    "topic": "Priorities",
+    "usual": "Eighty findings in one long list, all equally important. The team picks the easy ones, and the one that costs customers stays. After a month it feels like work, not progress.",
+    "ours": "We place each finding by the harm it does and the time it takes. The first three fit into your next two weeks. Everything else waits its turn, with a reason.",
+    "points": [
+     "Harm and work side by side",
+     "First three chosen"
+    ],
+    "example": {
+     "pic": "order",
+     "ground": "black",
+     "alt": "Example of four findings placed by harm and work. The ones with much harm and little work are marked, do these first"
+    }
+   },
+   {
+    "id": "tasks",
+    "name": "The path, step by step",
+    "topic": "Key tasks",
+    "usual": "Each screen gets a comment, but nobody looks at the way from one to the next. People get lost between screens, not on them. That never shows up in a list of screens.",
+    "ours": "We follow the three jobs your users come for, from the first click to the last, and count each step that is not needed. Then we draw the shorter way next to the old one.",
+    "points": [
+     "Three key tasks",
+     "Steps we can take out"
+    ],
+    "example": {
+     "pic": "tasks",
+     "ground": "white",
+     "alt": "Example: sending an invoice takes seven steps today. Three of them can go, four remain"
+    }
+   },
+   {
+    "id": "screen",
+    "name": "One screen, done right",
+    "topic": "New design",
+    "usual": "You get a list of problems and are alone with the solution. It takes weeks until somebody draws the first idea. By then everybody has moved on.",
+    "ours": "We redesign the screen that hurts most, in your own style. You see what better means, and your developers can build it. The other findings follow the same idea.",
+    "points": [
+     "In your own style",
+     "Ready to build"
+    ],
+    "example": {
+     "pic": "screen",
+     "ground": "black",
+     "alt": "The same start screen before and after. Before, an empty table. After, one sentence and one button that says, create one"
+    }
+   },
+   {
+    "id": "everyone",
+    "name": "For everybody",
+    "topic": "Access",
+    "usual": "Gray text on gray, no way to use the page with a keyboard. Nobody has complained, because those people simply went away. In some countries it is also a legal risk.",
+    "ours": "We check contrast, text size, keyboard and screen readers against the WCAG 2.2 AA rules, and say how to repair what fails. Most repairs take minutes, and everybody profits.",
+    "points": [
+     "Checked against WCAG 2.2 AA",
+     "With the repair"
+    ],
+    "example": {
+     "pic": "everyone",
+     "ground": "white",
+     "alt": "Example of an access check with four results: readable text passed, works with the keyboard to fix, clear labels passed, large buttons passed"
+    }
+   },
+   {
+    "id": "call",
+    "name": "A call, not only a file",
+    "topic": "Results call",
+    "usual": "A PDF arrives by mail. Two people open it, one reads it to the end, and it ends up in a folder. Three months later the same problems are still there.",
+    "ours": "We go through the findings with the people who will fix them. You get the recording and a list that fits into your own tool. Questions are answered right there, not in comments.",
+    "points": [
+     "Your whole team can join",
+     "Fits into Linear or Jira"
+    ],
+    "example": {
+     "pic": "call",
+     "ground": "black",
+     "alt": "Example of a plan after the call: three fixes this week, two next week and one bigger change next month"
+    }
+   }
+  ]
+ },
+ "compare": {
+  "eyebrow": "Compare",
+  "title": "Four ways to learn",
+  "titleGrey": "what is wrong.",
+  "lede": "You do not always need us. This is how the options compare for a growing product.",
+  "label": "Synq, user tests, a big report and a free AI check, compared",
+  "heads": [
+   "Tests with users",
+   "A big research firm",
+   "A free AI check"
+  ],
+  "rows": [
+   [
+    "Best for",
+    "A clear order of work, fast",
+    "Questions only users can answer",
+    "Large shops with large budgets",
+    "A first look in a minute"
+   ],
+   [
+    "Who looks",
+    "A senior designer",
+    "Five to eight of your users",
+    "A research team",
+    "Software"
+   ],
+   [
+    "You need",
+    "A test account",
+    "Users with time",
+    "A long contract",
+    "A link"
+   ],
+   [
+    "Shows a solution",
+    "Yes, one new design",
+    "No",
+    "Sometimes",
+    "General tips"
+   ],
+   [
+    "Takes",
+    "Five to seven days",
+    "Two to four weeks",
+    "Four weeks and more",
+    "A minute"
+   ],
+   [
+    "Price",
+    "$1,500, credited",
+    "Time and rewards for users",
+    "Often five figures",
+    "Nothing"
+   ],
+   [
+    "You also get",
+    "A call and the files",
+    "Their own words",
+    "A long report",
+    "A score"
+   ]
+  ]
+ },
+ "picks": {
+  "eyebrow": "Which one fits?",
+  "title": "Product audit",
+  "titleGrey": "or website audit?",
+  "lede": "Both cost the same and take the same time. Choose the place where you lose people today.",
+  "table": {
+   "label": "Product audit and website audit compared",
+   "choose": "Choose a column",
+   "even": true,
+   "heads": [
+    {
+     "name": "Product audit"
+    },
+    {
+     "name": "Website audit"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Choose it if",
+     "cells": [
+      "People sign up and do not come back",
+      "People visit and do not sign up"
+     ]
+    },
+    {
+     "name": "We look at",
+     "cells": [
+      "First steps, daily work, settings, paying",
+      "Homepage, pricing, sign-up, two more pages"
+     ]
+    },
+    {
+     "name": "We need",
+     "cells": [
+      "A test account with example data",
+      "Your link, and analytics if you have them"
+     ]
+    },
+    {
+     "name": "The new design",
+     "cells": [
+      "One key screen",
+      "The top of one key page"
+     ]
+    },
+    {
+     "name": "Often comes next",
+     "cells": [
+      "<a href=\"/services/product-design\">Product design</a>",
+      "<a href=\"/services/website-design\">Website design</a> or <a href=\"/services/conversion-optimization\">conversion work</a>"
+     ]
+    }
+   ]
+  }
+ },
+ "cards": {
+  "eyebrow": "What we check",
+  "title": "Six questions for",
+  "titleGrey": "every screen.",
+  "lede": "They are based on well-known usability rules and on what we see in our own projects.",
+  "id": "what-we-check",
+  "items": [
+   {
+    "icon": "question",
+    "name": "Is it clear?",
+    "text": "Does a new person know in five seconds what this is and what to do?"
+   },
+   {
+    "icon": "path",
+    "name": "Is it short?",
+    "text": "Which steps, fields and pages could simply go?"
+   },
+   {
+    "icon": "repeat",
+    "name": "Is it the same everywhere?",
+    "text": "Same words, same buttons, same place, on each screen."
+   },
+   {
+    "icon": "chat",
+    "name": "Does it answer?",
+    "text": "After each click, do people see that something has happened?"
+   },
+   {
+    "icon": "wrench",
+    "name": "Can mistakes be undone?",
+    "text": "Do errors say what to do, and is there a way back?"
+   },
+   {
+    "icon": "users",
+    "name": "Does it work for everybody?",
+    "text": "On a phone, with a keyboard, with a screen reader, with a slow connection."
+   }
+  ]
+ },
+ "proof": {
+  "eyebrow": "Results",
+  "title": "What happened after",
+  "titleGrey": "we redesigned.",
+  "lede": "The audit is the first week of how we work on each redesign. These numbers came after the whole project, as the companies reported them.",
+  "items": [
+   {
+    "company": "Compound",
+    "logo": {
+     "src": "img/logos/compound.svg",
+     "width": 393,
+     "height": 97
+    },
+    "href": "projects/compound.html",
+    "value": "+58%",
+    "text": "More investors in the months after the new site launched.",
+    "to": 58,
+    "pre": "+",
+    "suf": "%",
+    "label": "Read the case study"
+   },
+   {
+    "company": "AI Penguin",
+    "logo": {
+     "src": "img/logos/aipenguin.svg",
+     "width": 883,
+     "height": 180
+    },
+    "href": "projects/ai-penguin.html",
+    "value": "+50%",
+    "text": "Deeper website engagement after the new brand launched.",
+    "to": 50,
+    "pre": "+",
+    "suf": "%",
+    "label": "Read the case study"
+   },
+   {
+    "value": "5.0",
+    "text": "Client rating on Clutch, from their own reviews.",
+    "rating": true,
+    "href": "#reviews",
+    "label": "Read the reviews"
+   }
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Testimonials",
+  "title": "What clients say.",
+  "titleGrey": "In their own words.",
+  "lede": "Reviews from the teams behind our brand and website projects."
+ },
+ "pricing": {
+  "eyebrow": "Pricing",
+  "title": "A small first step.",
+  "titleGrey": "Then you decide.",
+  "lede": "The audit has a fixed price, and you can use it with any team. If you continue with us, its price is taken off.",
+  "listLabel": "What's included",
+  "plans": [
+   {
+    "id": "audit",
+    "name": "UX audit",
+    "price": "$1,500",
+    "per": "per audit",
+    "time": "five to seven days",
+    "text": "Product or website, with a clear order of work.",
+    "cta": "Book an audit",
+    "featured": true,
+    "items": [
+     "A senior designer",
+     "Findings ranked by harm and work",
+     "One key screen redesigned",
+     "Results call with a recording",
+     "Credited if you continue"
+    ]
+   },
+   {
+    "id": "product",
+    "name": "Product design",
+    "from": "From",
+    "price": "$4,500",
+    "per": "per project",
+    "time": "scope agreed in writing",
+    "text": "We design the fixes, ready to build.",
+    "cta": "Plan product design",
+    "items": [
+     "Flows and screens in Figma",
+     "Every state, also the empty ones",
+     "Parts your team can use again",
+     "Handover to your developers",
+     "The audit is taken off the price"
+    ]
+   },
+   {
+    "id": "team",
+    "name": "Design + Development",
+    "price": "$5,500",
+    "per": "per month",
+    "time": "billed monthly",
+    "text": "We design and build the fixes, month by month.",
+    "cta": "Fix it with us",
+    "items": [
+     "Design and build in one team",
+     "Start at the top of the list",
+     "New results each week",
+     "Updates every 24 to 48 hours",
+     "Pause or cancel anytime"
+    ]
+   }
+  ]
+ },
+ "explore": {
+  "eyebrow": "Related services",
+  "title": "Need more than an audit?",
+  "lede": "Tell us what you're building and we'll suggest the right scope.",
+  "link": {
+   "href": "intro.html",
+   "label": "Discuss the full scope"
+  },
+  "items": [
+   {
+    "icon": "layout-dashboard",
+    "name": "Product design",
+    "text": "Flows, screens and components for complex products.",
+    "href": "services/product-design.html"
+   },
+   {
+    "icon": "layout-page",
+    "name": "Website design",
+    "text": "A site that explains the product and wins trust.",
+    "href": "services/website-design.html"
+   },
+   {
+    "icon": "trend-up",
+    "name": "Conversion optimization",
+    "text": "More sign-ups from the visitors you already have.",
+    "href": "services/conversion-optimization.html"
+   },
+   {
+    "icon": "wrench",
+    "name": "AI MVP cleanup",
+    "text": "An AI-built app, made safe for customers.",
+    "href": "services/ai-mvp-cleanup.html"
+   },
+   {
+    "icon": "magnifier",
+    "name": "SEO and AEO",
+    "text": "Found on Google and quoted in AI answers.",
+    "href": "services/seo-aeo.html"
+   },
+   {
+    "icon": "robot",
+    "name": "AI workflows",
+    "text": "Repeated work done by an agent, approved by you.",
+    "href": "services/ai-workflows.html"
+   }
+  ]
+ },
+ "learn": [
+  {
+   "href": "glossary/ux-audit.html",
+   "label": "UX audit"
+  },
+  {
+   "href": "glossary/wireframe.html",
+   "label": "Wireframe"
+  },
+  {
+   "href": "glossary/design-system.html",
+   "label": "Design system"
+  },
+  {
+   "href": "glossary/conversion-rate-optimization.html",
+   "label": "Conversion rate optimization"
+  },
+  {
+   "href": "services/product-design.html",
+   "label": "Product design"
+  },
+  {
+   "href": "pricing.html",
+   "label": "All prices"
+  },
+  {
+   "href": "process.html",
+   "label": "Our process"
+  },
+  {
+   "href": "projects.html",
+   "label": "Our work"
+  }
+ ],
+ "faq": {
+  "eyebrow": "Before you start",
+  "title": "Questions about the audit.",
+  "items": [
+   {
+    "id": "what",
+    "q": "What is a UX audit?",
+    "a": "<p>Experienced designers use your product or website the way your customers do, and write down where it is hard, unclear or slow. You get a ranked list of what to fix. Read the <a href='/glossary/ux-audit'>short definition</a> in our glossary.</p>"
+   },
+   {
+    "id": "cost",
+    "q": "How much does it cost?",
+    "a": "<p>$1,500 for a product or a website, with a redesign of one key screen. If you continue with us within the next project, the amount is credited.</p>"
+   },
+   {
+    "id": "long",
+    "q": "How long does it take?",
+    "a": "<p>Five to seven working days from the kickoff call. You need about an hour and a half in total: two calls and a few minutes to create a test account.</p>"
+   },
+   {
+    "id": "need",
+    "q": "What do you need from us?",
+    "a": "<p>A test account with example data, or the link to your site. Read access to your analytics helps, and a few support tickets too. We do not need real customer data.</p>"
+   },
+   {
+    "id": "users",
+    "q": "Do you test with real users?",
+    "a": "<p>Not in this audit. It is a review by experts, which finds most clear problems fast. If a question can only be answered by your users, we say so and suggest a small test.</p>"
+   },
+   {
+    "id": "ai",
+    "q": "Can AI do a UX audit?",
+    "a": "<p>It is good at finding missing labels, weak contrast and slow pages, and we use it for that. It does not know your customers or your business, so people decide what matters and in which order.</p>"
+   },
+   {
+    "id": "after",
+    "q": "What happens after the audit?",
+    "a": "<p>That is up to you. Your team can work through the list, we can design and build the fixes, or both. The files are yours and clear enough for any team.</p>"
+   },
+   {
+    "id": "nda",
+    "q": "Do you sign an NDA?",
+    "a": "<p>Yes. Send us yours, and we sign it before we look at anything. We only look at what you show us, and we never publish findings.</p>"
+   },
+   {
+    "id": "early",
+    "q": "Is our product too young for an audit?",
+    "a": "<p>If you have ten people who use it, it is not too young. Before that, a clickable design and five conversations teach you more.</p>"
+   },
+   {
+    "id": "mvp",
+    "q": "Our app was built with AI. Is this the right audit?",
+    "a": "<p>For the screens, yes. If you also worry about the code, security or data, have a look at our <a href='/services/ai-mvp-cleanup'>AI MVP cleanup</a>.</p>"
+   }
+  ]
+ }
+}
