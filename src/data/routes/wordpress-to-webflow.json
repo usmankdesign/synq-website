@@ -1,0 +1,570 @@
+{
+  "updated": "2027-01-02",
+  "note": "Platform facts were read from the pages under \"sources\" on 2027-01-02. Numbers in the pictures are examples. Never claim client moves here.",
+  "slug": "wordpress-to-webflow",
+  "name": "WordPress to Webflow",
+  "facts": [
+    {
+      "value": "$4,500",
+      "label": "Starting price, fixed after a free call"
+    },
+    {
+      "value": "3 to 4",
+      "label": "Weeks for most marketing sites"
+    },
+    {
+      "value": "48 hours",
+      "label": "To a written scope, price and timeline"
+    },
+    {
+      "value": "Every URL",
+      "label": "Kept, or redirected to its new page"
+    }
+  ],
+  "seo": {
+    "title": "WordPress to Webflow migration for startups | Synq",
+    "description": "What moves from WordPress to Webflow, what is built again, how your URLs and posts come along, the price, the time, and when to stay on WordPress.",
+    "ogDescription": "Posts, fields and URLs come along, plugins stay behind. From $4,500, in three to four weeks."
+  },
+  "hero": {
+    "title": [
+      "Move from WordPress",
+      "to Webflow, intact."
+    ],
+    "lede": "We rebuild your site in Webflow, bring every post and field along, and keep or redirect every URL. From $4,500, live in three to four weeks."
+  },
+  "why": {
+    "eyebrow": "Why teams move",
+    "title": "Less upkeep,",
+    "titleGrey": "more publishing.",
+    "define": [
+      "How does the move work?",
+      "WordPress gives you your content as one file. We turn it into collections, bring them into the Webflow CMS and build the design again, because themes and plugins can’t come along."
+    ],
+    "items": [
+      {
+        "name": "Updates take up your week",
+        "text": "WordPress, the theme and each plugin have their own updates. In Webflow, hosting and security are part of the plan."
+      },
+      {
+        "name": "Page builders tie you down",
+        "text": "A page made in a builder is hard to change outside it. Webflow pages use shared styles, so one change reaches every page."
+      },
+      {
+        "name": "Content sits in separate places",
+        "text": "Case studies in one plugin, team members in another. A Webflow collection links them, so an entry fills every page it belongs on."
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "WordPress or Webflow",
+    "title": "What changes",
+    "titleGrey": "for your team.",
+    "lede": "The same website, run in two ways. These are the points that matter in daily work.",
+    "link": {
+      "href": "services/webflow-development.html",
+      "label": "How we build in Webflow"
+    },
+    "label": "WordPress and Webflow, compared",
+    "heads": [
+      {
+        "id": "wordpress",
+        "name": "WordPress"
+      },
+      {
+        "id": "webflow",
+        "name": "Webflow",
+        "href": "services/webflow-development.html",
+        "label": "Webflow development"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Editing",
+        "cells": [
+          "In the block editor, or in a page builder such as Elementor.",
+          "On the page itself, or in the CMS with a field for each piece of content."
+        ]
+      },
+      {
+        "name": "Upkeep",
+        "cells": [
+          "You or your host update WordPress, the theme and the plugins.",
+          "Webflow looks after hosting, security and its own updates."
+        ]
+      },
+      {
+        "name": "Content",
+        "cells": [
+          "Posts, pages and your own post types, as many as your host can take.",
+          "Up to 20,000 entries in 40 collections on the Premium plan."
+        ]
+      },
+      {
+        "name": "URLs",
+        "cells": [
+          "One pattern for all posts, which may hold the date.",
+          "One folder for each collection, such as /blog/name."
+        ]
+      },
+      {
+        "name": "Redirects",
+        "cells": [
+          "With a plugin, or in the settings of your server.",
+          "Built in, one by one or from a file."
+        ]
+      },
+      {
+        "name": "Extra features",
+        "cells": [
+          "A plugin for almost everything, including shops and members.",
+          "Built-in forms, apps and your own code. Fewer choices, less to maintain."
+        ]
+      }
+    ]
+  },
+  "moves": {
+    "eyebrow": "What comes along",
+    "title": "Your content moves.",
+    "titleGrey": "Your plugins don’t.",
+    "lede": "Six parts of a WordPress site and what happens to each. We agree the list with you before the build.",
+    "link": {
+      "href": "tools/migration-planner.html",
+      "label": "See what your site uses"
+    },
+    "items": [
+      {
+        "icon": "article",
+        "name": "Posts and pages",
+        "text": "Every post becomes an entry with its date, author, category and text. Pages are built as Webflow pages.",
+        "note": "<b>Moves over.</b> <a class=\"link\" href=\"https://wordpress.org/support/article/tools-export-screen/\" target=\"_blank\" rel=\"noopener\">The export file</a> holds posts, pages and custom types."
+      },
+      {
+        "icon": "database",
+        "name": "Custom fields",
+        "text": "Each field gets its own place: a date stays a date, a link stays a link, and related entries stay related.",
+        "note": "<b>Moves over.</b> Webflow reads <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961290794771-How-do-I-import-content-into-the-Webflow-CMS\" target=\"_blank\" rel=\"noopener\">a CSV of up to 4 MB</a> at a time."
+      },
+      {
+        "icon": "image",
+        "name": "Pictures and files",
+        "text": "We take the originals from your media library, size them for the web and put them back with their descriptions.",
+        "note": "<b>Moves over, by hand in part.</b> File fields can’t be filled by an import."
+      },
+      {
+        "icon": "palette",
+        "name": "Theme and layouts",
+        "text": "We build the design again from shared styles and sections, close to what you have, or better where you want it.",
+        "note": "<b>Built again.</b> A theme only works in WordPress."
+      },
+      {
+        "icon": "plugs",
+        "name": "Plugins",
+        "text": "Each one gets an answer: Webflow does it, an app does it, a few lines of code do it, or you no longer need it.",
+        "note": "<b>Replaced.</b> The list is part of your written scope."
+      },
+      {
+        "icon": "magnifier",
+        "name": "SEO titles and redirects",
+        "text": "Titles and descriptions come out of Yoast or Rank Math and go into fields of their own. Old redirects come too.",
+        "note": "<b>Moves over.</b> Webflow <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow\" target=\"_blank\" rel=\"noopener\">takes redirects</a> in the site settings."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "A new home,",
+    "titleGrey": "with the lights left on.",
+    "lede": "Four results of the move, and how they usually go without a plan.",
+    "items": [
+      {
+        "id": "urls",
+        "name": "Every URL has a place",
+        "topic": "Redirects",
+        "usual": "Posts with a date in their URL land on a new path, and nobody tells Google. The old links end on an error page.",
+        "ours": "Posts can’t keep a date in their URL in Webflow, so we plan for it: one rule covers them all, and every other URL is checked on its own.",
+        "points": [
+          "Dates handled by one rule",
+          "Categories and archives too",
+          "Signed off by you"
+        ],
+        "example": {
+          "kind": "redirects",
+          "say": "Old links and bookmarks still work",
+          "app": "link",
+          "title": "Old and new URLs",
+          "tool": [
+            "Signed off",
+            "yellow"
+          ],
+          "alt": "Example of a redirect list from WordPress to Webflow: 184 URLs, of which 61 are kept, 119 are redirected and 4 are removed.",
+          "counts": [
+            [
+              "61",
+              "kept"
+            ],
+            [
+              "119",
+              "redirected"
+            ],
+            [
+              "4",
+              "removed"
+            ]
+          ],
+          "rows": [
+            [
+              "/pricing/",
+              "/pricing",
+              "Kept",
+              ""
+            ],
+            [
+              "/2024/05/first-post/",
+              "/blog/first-post",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/category/guides/",
+              "/blog/guides",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/case-study/acme/",
+              "/customers/acme",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/author/admin/",
+              "No longer needed",
+              "Gone",
+              ""
+            ]
+          ],
+          "done": "No URL left open"
+        }
+      },
+      {
+        "id": "content",
+        "name": "Posts with their details",
+        "topic": "Content",
+        "usual": "The import brings the text. Authors, categories and alt texts get left behind, and old shortcodes show up in the middle of a page.",
+        "ours": "We clean the export first. Shortcodes become real content, authors and categories become linked entries, and we count both sides.",
+        "points": [
+          "Shortcodes cleaned up",
+          "Authors and categories linked",
+          "Alt texts kept"
+        ],
+        "example": {
+          "kind": "transfer",
+          "dark": true,
+          "say": "Nothing is lost on the way",
+          "app": "folder",
+          "title": "Content transfer",
+          "tool": [
+            "Running",
+            "peach"
+          ],
+          "alt": "Example of a content transfer from WordPress: posts, custom types and authors are complete, and 268 of 312 images have arrived.",
+          "rows": [
+            [
+              "file",
+              "Posts",
+              "146",
+              "146",
+              "sky"
+            ],
+            [
+              "layout",
+              "Case studies",
+              "18",
+              "18",
+              "peach"
+            ],
+            [
+              "people",
+              "Authors",
+              "7",
+              "7",
+              "rose"
+            ],
+            [
+              "image",
+              "Images",
+              "268",
+              "312",
+              "yellow"
+            ]
+          ],
+          "done": "Counted on both sides"
+        }
+      },
+      {
+        "id": "search",
+        "name": "Google knows the page",
+        "topic": "Search",
+        "usual": "The SEO plugin goes, and its titles go with it. Every page shows a default title until someone notices.",
+        "ours": "We read the titles, descriptions and structured data from the old page and compare them with the new one before launch.",
+        "points": [
+          "Yoast and Rank Math read out",
+          "Structured data included",
+          "Clean sitemap"
+        ],
+        "example": {
+          "kind": "parity",
+          "say": "Google finds the page it knew",
+          "app": "search",
+          "title": "Old and new, compared",
+          "tool": [
+            "Every page",
+            "sky"
+          ],
+          "alt": "Example of a comparison between the old and the new version of /blog/first-post: every detail matches, and the page is ready.",
+          "page": "/blog/first-post",
+          "heads": [
+            "Old site",
+            "New site"
+          ],
+          "rows": [
+            [
+              "Title",
+              "58 characters",
+              "58 characters"
+            ],
+            [
+              "Description",
+              "151 characters",
+              "151 characters"
+            ],
+            [
+              "Main heading",
+              "1",
+              "1"
+            ],
+            [
+              "Author and date",
+              "Shown",
+              "Shown"
+            ],
+            [
+              "Page type",
+              "Article",
+              "Article"
+            ]
+          ],
+          "done": "Both versions match"
+        }
+      },
+      {
+        "id": "edit",
+        "name": "Your team runs it",
+        "topic": "Editing",
+        "usual": "A developer leaves a site full of custom code. Nobody dares to touch it, and small changes pile up again.",
+        "ours": "Your team gets sections with clear names and fields, and a session to practice. Editors change content without being able to break the layout.",
+        "points": [
+          "Sections with clear names",
+          "Roles for editors",
+          "A session with your team"
+        ],
+        "example": {
+          "kind": "change",
+          "dark": true,
+          "say": "You ask in your own words",
+          "app": "sparkle",
+          "title": "Website changes",
+          "tool": [
+            "Preview ready",
+            "yellow"
+          ],
+          "alt": "Example of a website change: someone asks for a small change, sees the old and the new line, and publishes it.",
+          "ask": "Change the button on the homepage to “Start free”.",
+          "file": [
+            "homepage",
+            "1 line changed"
+          ],
+          "from": "Request a demo",
+          "to": "Start free",
+          "checks": [
+            "Links work",
+            "Fits on phones"
+          ],
+          "buttons": [
+            "Publish",
+            "Open preview"
+          ],
+          "done": "Live in minutes"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Six steps,",
+    "titleGrey": "one switch.",
+    "lede": "Visitors see your old site the whole time. You review the new one on a private link.",
+    "items": [
+      {
+        "name": "List it all",
+        "text": "Every URL, post type, field, form and plugin goes on one list, with the pages that bring visitors and leads marked."
+      },
+      {
+        "name": "Plan the collections",
+        "text": "We decide which content becomes a collection, which fields it has, and where each URL goes. You sign off both lists."
+      },
+      {
+        "name": "Build in Webflow",
+        "text": "Styles first, then sections, then pages. You see real pages from the second week."
+      },
+      {
+        "name": "Bring the content in",
+        "text": "We clean the export, turn it into CSV files and import it. <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961236268435-Migrate-from-WordPress-to-Webflow-CMS\" target=\"_blank\" rel=\"noopener\">Webflow describes</a> the same path in its own guide."
+      },
+      {
+        "name": "Compare and launch",
+        "text": "Old and new are compared page by page. Then we point the domain to Webflow and test every redirect."
+      },
+      {
+        "name": "Watch and hand over",
+        "text": "We follow Search Console and fix what turns up. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects for at least a year."
+      }
+    ]
+  },
+  "fit": {
+    "eyebrow": "Is it worth it?",
+    "title": "Moving suits some teams.",
+    "titleGrey": "Staying suits others.",
+    "lede": "WordPress runs large shops, magazines and member sites well. If yours is one of them, we will tell you.",
+    "cards": [
+      {
+        "name": "Move to Webflow if",
+        "items": [
+          "Marketing waits for a developer to change a page",
+          "Plugin updates break things, or nobody does them",
+          "Your content is linked, such as stories, people and topics",
+          "You want the design to stay consistent while many people edit"
+        ]
+      },
+      {
+        "name": "Stay on WordPress if",
+        "items": [
+          "A shop or members area runs on WooCommerce or a similar plugin",
+          "You publish far more than 20,000 entries",
+          "A plugin you can’t replace does the real work",
+          "Only the design is old, and your team likes the editor"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Other routes",
+    "title": "Not sure it’s Webflow?",
+    "lede": "The same site can go to other places. Each page says who it suits.",
+    "items": [
+      {
+        "icon": "transfer",
+        "name": "WordPress to Framer",
+        "text": "Marketing changes the site itself, right on the page.",
+        "href": "migrations/wordpress-to-framer.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "WordPress to Astro",
+        "text": "Light, quick pages in code that belongs to you.",
+        "href": "migrations/wordpress-to-astro.html"
+      },
+      {
+        "icon": "layout-page",
+        "name": "Webflow development",
+        "text": "Sites your team edits, with a CMS built around your content.",
+        "href": "services/webflow-development.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "What the move involves, and when to stay on Webflow.",
+        "href": "migrations/webflow-to-astro.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "Wix to Framer",
+        "text": "What Wix lets you take along, and how we move the rest.",
+        "href": "migrations/wix-to-framer.html"
+      },
+      {
+        "icon": "path",
+        "name": "Migration planner",
+        "text": "A free scan with your redirect file and the work ahead.",
+        "href": "tools/migration-planner.html"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "href": "https://help.webflow.com/hc/en-us/articles/33961236268435-Migrate-from-WordPress-to-Webflow-CMS",
+      "label": "Webflow: moving from WordPress"
+    },
+    {
+      "href": "https://help.webflow.com/hc/en-us/articles/33961290794771-How-do-I-import-content-into-the-Webflow-CMS",
+      "label": "Webflow: importing content"
+    },
+    {
+      "href": "https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow",
+      "label": "Webflow: redirects"
+    },
+    {
+      "href": "https://webflow.com/pricing",
+      "label": "Webflow: plans"
+    },
+    {
+      "href": "https://wordpress.org/support/article/tools-export-screen/",
+      "label": "WordPress: the export file"
+    },
+    {
+      "href": "https://wordpress.org/documentation/article/customize-permalinks/",
+      "label": "WordPress: permalinks"
+    },
+    {
+      "href": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "label": "Google: moving a site"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "automatic",
+        "q": "Can Webflow import a WordPress site automatically?",
+        "a": "<p>Not the whole site. Content can be imported: WordPress exports it as an XML file, which is <a class=\"link\" href=\"https://help.webflow.com/hc/en-us/articles/33961236268435-Migrate-from-WordPress-to-Webflow-CMS\" target=\"_blank\" rel=\"noopener\">turned into CSV</a> for the Webflow CMS. Pages, the theme and plugin features have to be built again.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "What does a WordPress to Webflow migration cost?",
+        "a": "<p>It starts at $4,500 with us, as a fixed price. The number of page types, custom fields and integrations decides the rest. Webflow itself is a separate monthly plan, paid by you from your own account.</p>"
+      },
+      {
+        "id": "rankings",
+        "q": "Will we lose our Google rankings?",
+        "a": "<p>Nobody can promise that rankings won’t move. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google says</a> to expect some change while it processes a move. The best protection is to keep URLs where you can, redirect the others one to one, and carry titles and content over unchanged.</p>"
+      },
+      {
+        "id": "posts",
+        "q": "How many blog posts can Webflow hold?",
+        "a": "<p><a class=\"link\" href=\"https://webflow.com/pricing\" target=\"_blank\" rel=\"noopener\">The Premium plan</a> holds 20,000 entries in 40 collections, as of January 2027. Every author, category and case study counts as an entry too, not just the posts.</p>"
+      },
+      {
+        "id": "woocommerce",
+        "q": "Can you move our WooCommerce shop?",
+        "a": "<p>We would usually advise against moving a shop to Webflow. One good option is to keep the shop where it is and move only the marketing site. We say which one fits on the first call.</p>"
+      },
+      {
+        "id": "writing",
+        "q": "Can we keep publishing during the move?",
+        "a": "<p>Yes. You keep writing in WordPress until the last days. We bring over what is new just before launch, and agree on a short pause so that no post is missed.</p>"
+      }
+    ]
+  }
+}

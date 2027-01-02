@@ -1,0 +1,562 @@
+{
+  "updated": "2027-01-02",
+  "note": "Platform facts were read from the pages under \"sources\" on 2027-01-02. Numbers in the pictures are examples. Never claim client moves here.",
+  "slug": "wordpress-to-astro",
+  "name": "WordPress to Astro",
+  "facts": [
+    {
+      "value": "$4,500",
+      "label": "Starting price, fixed after a free call"
+    },
+    {
+      "value": "3 to 4",
+      "label": "Weeks for most marketing sites"
+    },
+    {
+      "value": "48 hours",
+      "label": "To a written scope, price and timeline"
+    },
+    {
+      "value": "Every URL",
+      "label": "Kept, or redirected to its new page"
+    }
+  ],
+  "seo": {
+    "title": "WordPress to Astro migration for startups | Synq",
+    "description": "Move a WordPress site to Astro and keep every URL. What happens to posts, editing and plugins, what it costs, and when to keep WordPress as the CMS.",
+    "ogDescription": "Quick pages in your own code, with every WordPress URL kept. From $4,500, in three to four weeks."
+  },
+  "hero": {
+    "title": [
+      "WordPress to Astro, with",
+      "every URL where it was."
+    ],
+    "lede": "We turn your WordPress site into light, quick pages in a repository you own. Posts keep their URLs, and your team keeps a way to edit. From $4,500."
+  },
+  "why": {
+    "eyebrow": "Why teams move",
+    "title": "Your pages,",
+    "titleGrey": "without the machinery.",
+    "define": [
+      "What is the difference?",
+      "WordPress puts a page together from a database when someone visits. Astro builds the pages beforehand, so visitors get finished files. There is no database or login page to protect."
+    ],
+    "items": [
+      {
+        "name": "Speed plugins on top of plugins",
+        "text": "Caching, image and script plugins all repair the same thing. An Astro page is light from the start and needs none of them."
+      },
+      {
+        "name": "The login page is under attack",
+        "text": "A public WordPress login gets tried by robots all day. An Astro site has no admin page for anyone to find."
+      },
+      {
+        "name": "AI tools can’t help you",
+        "text": "An AI assistant can’t read a page builder well. It can read a repository, change a page and show you a preview."
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "WordPress or Astro",
+    "title": "A system to log in to,",
+    "titleGrey": "or code you own.",
+    "lede": "The largest change is how your team edits. Decide that first, the rest follows.",
+    "link": {
+      "href": "services/astro-development.html",
+      "label": "How we build in Astro"
+    },
+    "label": "WordPress and Astro, compared",
+    "heads": [
+      {
+        "id": "wordpress",
+        "name": "WordPress"
+      },
+      {
+        "id": "astro",
+        "name": "Astro",
+        "href": "services/astro-development.html",
+        "label": "Astro development"
+      }
+    ],
+    "rows": [
+      {
+        "name": "How a page is made",
+        "cells": [
+          "On each visit, from a database, unless a cache has it ready.",
+          "Once, before anyone visits. Visitors get a finished page."
+        ]
+      },
+      {
+        "name": "Editing",
+        "cells": [
+          "In the WordPress dashboard, which most writers know.",
+          "In a CMS of your choice, in text files, or by asking an AI agent."
+        ]
+      },
+      {
+        "name": "URLs",
+        "cells": [
+          "One pattern for all posts, which may hold the date.",
+          "Any URL you like, so the old ones can stay as they are."
+        ]
+      },
+      {
+        "name": "Upkeep",
+        "cells": [
+          "Updates for WordPress, the theme and every plugin.",
+          "Updates to the code now and then, tested on a preview."
+        ]
+      },
+      {
+        "name": "Ready-made features",
+        "cells": [
+          "A plugin for almost everything.",
+          "Fewer. Some features have to be built."
+        ]
+      },
+      {
+        "name": "Where it runs",
+        "cells": [
+          "On a server with PHP and a database.",
+          "On almost any host. For many sites the free plan is enough."
+        ]
+      }
+    ]
+  },
+  "moves": {
+    "eyebrow": "What comes along",
+    "title": "Everything you wrote,",
+    "titleGrey": "nothing you patched.",
+    "lede": "This is the one route from WordPress on which each URL can stay exactly as it is.",
+    "link": {
+      "href": "tools/migration-planner.html",
+      "label": "Check your URLs for free"
+    },
+    "items": [
+      {
+        "icon": "path",
+        "name": "URLs",
+        "text": "Dates, folders and categories can all stay, because the files in the project decide the URLs.",
+        "note": "<b>Stays the same.</b> What you drop on purpose <a class=\"link\" href=\"https://developers.cloudflare.com/pages/configuration/redirects/\" target=\"_blank\" rel=\"noopener\">gets a redirect</a>."
+      },
+      {
+        "icon": "article",
+        "name": "Posts",
+        "text": "Each post becomes a text file with its title, date, author and picture, next to the code.",
+        "note": "<b>Moves over.</b> <a class=\"link\" href=\"https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/\" target=\"_blank\" rel=\"noopener\">Astro names a tool</a> that turns the export into Markdown."
+      },
+      {
+        "icon": "pencil",
+        "name": "The editor",
+        "text": "Writers get a CMS with clear fields. Or you keep writing in WordPress, and Astro shows it.",
+        "note": "<b>Your choice.</b> WordPress <a class=\"link\" href=\"https://docs.astro.build/en/guides/cms/wordpress/\" target=\"_blank\" rel=\"noopener\">can stay as the CMS</a> behind the site."
+      },
+      {
+        "icon": "palette",
+        "name": "Theme and blocks",
+        "text": "The design is built as components, so a button or a card exists once and is used everywhere.",
+        "note": "<b>Built again.</b> Often a good time to remove what nobody uses."
+      },
+      {
+        "icon": "plugs",
+        "name": "Forms, search and comments",
+        "text": "Forms get their own small service with spam protection. Search runs in the browser. Comments need a tool.",
+        "note": "<b>Built again.</b> Each form is tested before launch."
+      },
+      {
+        "icon": "magnifier",
+        "name": "Structured data",
+        "text": "What Yoast or Rank Math wrote into each page is read out and written by the site itself.",
+        "note": "<b>Moves over.</b> Compared with the old page before launch."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "A lighter site,",
+    "titleGrey": "and the same front door.",
+    "lede": "Four results, each with something you can check yourself.",
+    "items": [
+      {
+        "id": "speed",
+        "name": "Pages that load at once",
+        "topic": "Speed",
+        "usual": "The theme is copied to a faster host. Its scripts and oversized pictures come along, and the phone test stays red.",
+        "ours": "Each page loads only what it needs. Pictures are sized for the screen, and we measure on a phone before and after the move.",
+        "points": [
+          "Measured on phones",
+          "No unused scripts",
+          "Pictures in the right size"
+        ],
+        "example": {
+          "kind": "speed",
+          "say": "The page opens before people leave",
+          "app": "gauge",
+          "title": "Article on a phone",
+          "tool": [
+            "Measured",
+            "sky"
+          ],
+          "alt": "Example of a speed comparison before and after a move: load time from 4.1 to 1.1 seconds, page weight from 2.8 to 0.4 megabytes, requests from 94 to 17.",
+          "labels": [
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Largest content shown",
+              "4.1 s",
+              "1.1 s",
+              27
+            ],
+            [
+              "Page weight",
+              "2.8 MB",
+              "0.4 MB",
+              14
+            ],
+            [
+              "Requests",
+              "94",
+              "17",
+              18
+            ]
+          ],
+          "done": "Within Google’s limits"
+        }
+      },
+      {
+        "id": "urls",
+        "name": "The same URLs",
+        "topic": "Redirects",
+        "usual": "The new site gets tidy new URLs, because someone liked them better. Hundreds of redirects later, old links still break.",
+        "ours": "We keep the URLs as they are, down to the slash at the end. A redirect is the exception, and each one has a reason.",
+        "points": [
+          "Dates and folders can stay",
+          "The slash at the end too",
+          "Redirects only where needed"
+        ],
+        "example": {
+          "kind": "redirects",
+          "say": "Old links and bookmarks still work",
+          "app": "link",
+          "title": "Old and new URLs",
+          "tool": [
+            "Signed off",
+            "yellow"
+          ],
+          "alt": "Example of a URL list from WordPress to Astro: 412 URLs, of which 398 are kept, 11 are redirected and 3 are removed.",
+          "counts": [
+            [
+              "398",
+              "kept"
+            ],
+            [
+              "11",
+              "redirected"
+            ],
+            [
+              "3",
+              "removed"
+            ]
+          ],
+          "rows": [
+            [
+              "/2022/03/guide/",
+              "/2022/03/guide/",
+              "Kept",
+              ""
+            ],
+            [
+              "/category/guides/",
+              "/category/guides/",
+              "Kept",
+              ""
+            ],
+            [
+              "/pricing/",
+              "/pricing/",
+              "Kept",
+              ""
+            ],
+            [
+              "/?p=1204",
+              "/2022/03/guide/",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/wp-login.php",
+              "No longer needed",
+              "Gone",
+              ""
+            ]
+          ],
+          "done": "No URL left open"
+        }
+      },
+      {
+        "id": "content",
+        "name": "A blog in plain files",
+        "topic": "Content",
+        "usual": "Posts are converted in one go and never read again. Galleries, tables and captions come out broken.",
+        "ours": "We convert the posts, then check each type of content: tables, galleries, embeds and captions. What doesn’t fit gets its own component.",
+        "points": [
+          "Tables and galleries checked",
+          "Every post has its fields",
+          "Readable without any tool"
+        ],
+        "example": {
+          "kind": "transfer",
+          "dark": true,
+          "say": "Nothing is lost on the way",
+          "app": "folder",
+          "title": "Content transfer",
+          "tool": [
+            "Running",
+            "peach"
+          ],
+          "alt": "Example of a content transfer to Astro: posts, pages and authors are complete, and 1,020 of 1,148 images have arrived.",
+          "rows": [
+            [
+              "file",
+              "Posts",
+              "386",
+              "386",
+              "sky"
+            ],
+            [
+              "layout",
+              "Pages",
+              "22",
+              "22",
+              "peach"
+            ],
+            [
+              "people",
+              "Authors",
+              "12",
+              "12",
+              "rose"
+            ],
+            [
+              "image",
+              "Images",
+              "1020",
+              "1148",
+              "yellow"
+            ]
+          ],
+          "done": "Counted on both sides"
+        }
+      },
+      {
+        "id": "edit",
+        "name": "Your team runs it",
+        "topic": "Editing",
+        "usual": "The site is quick, but only developers can change it. Marketing goes back to waiting, just for another reason.",
+        "ours": "We agree on the way of editing before the build. Writers get a CMS, or ask an AI agent and approve the preview. Nothing goes live unseen.",
+        "points": [
+          "A CMS, if you want one",
+          "Preview of every change",
+          "Written notes for your team"
+        ],
+        "example": {
+          "kind": "change",
+          "dark": true,
+          "say": "You ask in your own words",
+          "app": "sparkle",
+          "title": "Website changes",
+          "tool": [
+            "Preview ready",
+            "yellow"
+          ],
+          "alt": "Example of a website change: someone asks for a small change, sees the old and the new line, and publishes it.",
+          "ask": "Add our new office in Austin to the contact page.",
+          "file": [
+            "contact",
+            "1 line changed"
+          ],
+          "from": "Offices: Boston, London",
+          "to": "Offices: Austin, Boston, London",
+          "checks": [
+            "Links work",
+            "Fits on phones"
+          ],
+          "buttons": [
+            "Approve",
+            "Open preview"
+          ],
+          "done": "Live in minutes"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Built beside",
+    "titleGrey": "your old site.",
+    "lede": "We build next to the old site. You review on a preview link and decide when to switch.",
+    "items": [
+      {
+        "name": "Export and count",
+        "text": "Posts, pages, types and pictures are exported and counted. Every URL goes on one list."
+      },
+      {
+        "name": "Choose how you edit",
+        "text": "A new CMS, text files, or <a class=\"link\" href=\"https://docs.astro.build/en/guides/cms/wordpress/\" target=\"_blank\" rel=\"noopener\">WordPress behind the site</a>. This shapes the build, so it comes first."
+      },
+      {
+        "name": "Build the parts",
+        "text": "Colors, type and components first, then the page types. Your preview link works from the second week."
+      },
+      {
+        "name": "Convert the content",
+        "text": "Posts become files or CMS entries. We check every kind of content, not just the first ten posts."
+      },
+      {
+        "name": "Compare page by page",
+        "text": "A script opens the old and the new page and compares titles, headings, links and data. Differences get fixed."
+      },
+      {
+        "name": "Switch the domain",
+        "text": "The old server stays ready in case we need to go back. <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google advises</a> keeping redirects for at least a year."
+      }
+    ]
+  },
+  "fit": {
+    "eyebrow": "Is it worth it?",
+    "title": "Moving suits some teams.",
+    "titleGrey": "Staying suits others.",
+    "lede": "Astro is what this website runs on, so we know both sides: what gets easier, and what you have to organize.",
+    "cards": [
+      {
+        "name": "Move to Astro if",
+        "items": [
+          "Most visitors come to read articles and guides",
+          "You have years of URLs you don’t want to touch",
+          "You want to change pages with an AI agent",
+          "Your website should live next to your other code"
+        ]
+      },
+      {
+        "name": "Stay on WordPress if",
+        "items": [
+          "Writers publish many times a day and love the editor",
+          "A shop, courses or members run on plugins",
+          "Nobody can look after a repository, and you don’t want us to",
+          "Your site is quick and safe already"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Other routes",
+    "title": "Rather have an editor?",
+    "lede": "If code sounds like too much, these routes keep a visual editor.",
+    "items": [
+      {
+        "icon": "transfer",
+        "name": "WordPress to Framer",
+        "text": "Marketing changes the site itself, right on the page.",
+        "href": "migrations/wordpress-to-framer.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "WordPress to Webflow",
+        "text": "A visual editor with a CMS that links content together.",
+        "href": "migrations/wordpress-to-webflow.html"
+      },
+      {
+        "icon": "code",
+        "name": "Astro development",
+        "text": "Quick content sites in code, with or without a CMS.",
+        "href": "services/astro-development.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "What the move involves, and when to stay on Webflow.",
+        "href": "migrations/webflow-to-astro.html"
+      },
+      {
+        "icon": "robot",
+        "name": "Migrate with Claude Code",
+        "text": "Eight steps with prompts and a script that compares pages.",
+        "href": "insights/migrate-website-with-claude-code.html"
+      },
+      {
+        "icon": "path",
+        "name": "Migration planner",
+        "text": "A free scan with your redirect file and the work ahead.",
+        "href": "tools/migration-planner.html"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "href": "https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/",
+      "label": "Astro: moving from WordPress"
+    },
+    {
+      "href": "https://docs.astro.build/en/guides/cms/wordpress/",
+      "label": "Astro: WordPress as the CMS"
+    },
+    {
+      "href": "https://docs.astro.build/en/concepts/why-astro/",
+      "label": "Astro: why Astro"
+    },
+    {
+      "href": "https://developers.cloudflare.com/pages/configuration/redirects/",
+      "label": "Cloudflare: redirects"
+    },
+    {
+      "href": "https://wordpress.org/support/article/tools-export-screen/",
+      "label": "WordPress: the export file"
+    },
+    {
+      "href": "https://wordpress.org/documentation/article/customize-permalinks/",
+      "label": "WordPress: permalinks"
+    },
+    {
+      "href": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "label": "Google: moving a site"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "urls",
+        "q": "Can we keep our WordPress URLs, with the date in them?",
+        "a": "<p>Yes. In Astro the files decide the URLs, so /2022/03/guide/ can stay exactly as it is. That makes Astro the safest route for a blog with many links from other websites.</p>"
+      },
+      {
+        "id": "cms",
+        "q": "Can we keep writing in WordPress?",
+        "a": "<p>Yes. <a class=\"link\" href=\"https://docs.astro.build/en/guides/cms/wordpress/\" target=\"_blank\" rel=\"noopener\">WordPress can work as the CMS</a> while Astro shows the pages. Writers notice no change, but you still have to keep WordPress up to date. If that was your reason to leave, a hosted CMS is the better choice.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "What does a WordPress to Astro migration cost?",
+        "a": "<p>From $4,500 as a fixed price. Hosting often costs little or nothing afterward, because finished pages need no server of their own. The number of page types and content types sets the price.</p>"
+      },
+      {
+        "id": "comments",
+        "q": "What happens to comments and search?",
+        "a": "<p>Old comments can be kept as part of the page. New ones need a separate tool, and many teams drop them. Search for a marketing site can run in the browser, without a service.</p>"
+      },
+      {
+        "id": "developer",
+        "q": "Do we need a developer after the move?",
+        "a": "<p>Not for words, pictures and new posts. New layouts and features are code, so you need a developer, an AI agent with someone who checks the result, or us.</p>"
+      },
+      {
+        "id": "rankings",
+        "q": "Will the move help our Google rankings?",
+        "a": "<p>Nobody can promise that. Speed is one of many signals, and <a class=\"link\" href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" target=\"_blank\" rel=\"noopener\">Google expects</a> some movement after any site move. With the same URLs, titles and text, there is less for Google to work out again.</p>"
+      }
+    ]
+  }
+}
