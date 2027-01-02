@@ -4,6 +4,7 @@ All notable changes to the Synq website and design system. Versions follow `desi
 
 ## 10.1.1 · 2027-01-02
 - Migration planner (Usman): the plan and the sections below it are as wide as a whole article, its text and the column beside it (1226px, was 810px). `--container-tool` is made of the article's own widths, so both stay the same. Tools stand three in a row, the checks and the platform rules four, the checklist three.
+- Each tab of the plan is one big white card (Usman), with light gray cards inside and a line between its blocks. Long page names wrap instead of being cut off.
 - The test of the file upload no longer waits with code that the security policy blocks.
 
 ## 10.1.0 · 2027-01-01
