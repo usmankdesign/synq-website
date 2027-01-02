@@ -11,6 +11,6 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
 <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-services" aria-label="Show all services"></button>
 <div class="nav-menu" id="nav-services"><div class="nav-menu-panel">
 <div class="nav-menu-groups">{serviceGroups.map(g => <div class="nav-menu-group"><p id={`nav-${g.id}`}>{g.name}</p><ul aria-labelledby={`nav-${g.id}`}>{g.items.map(s => <li><a class="nav-menu-item" href={s.href} aria-current={here.endsWith(`/${s.href.replace('.html', '')}`) ? 'page' : undefined}><IconTile name={s.icon} /><span>{s.name}{s.badge && <> <span class="badge">{s.badge}</span></>}<small>{s.line}</small></span></a></li>)}</ul>
-{g.id === 'growth' && <a class="nav-menu-help" href={bookHref}><img src="img/usman.webp" alt="" width="480" height="480" loading="lazy"><span>Not sure where to start?<small>We look at your product and name the first step.</small></span><span class="button button--primary button--sm">Book a call</span></a>}</div>)}</div>
+{g.id === 'growth' && <a class="nav-menu-help" href={bookHref}><img src="img/usman.webp" alt="" width="480" height="480" loading="lazy" data-width="48"><span>Not sure where to start?<small>We look at your product and name the first step.</small></span><span class="button button--primary button--sm">Book a call</span></a>}</div>)}</div>
 <div class="nav-menu-more">{serviceMore.map(m => <a href={m.href} aria-current={here.endsWith(`/${m.href.replace('.html', '')}`) ? 'page' : undefined}><Icon name={m.icon} />{m.label}</a>)}</div>
 </div></div>
