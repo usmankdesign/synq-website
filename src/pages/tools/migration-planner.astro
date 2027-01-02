@@ -9,7 +9,6 @@ import Section from '../../components/Section.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Stack from '../../components/Stack.astro';
 import MigrationPlanner from '../../components/MigrationPlanner.astro';
-import Straddle from '../../components/Straddle.astro';
 import HeroGlow from '../../components/HeroGlow.astro';
 import MethodCards from '../../components/MethodCards.astro';
 import LinkCards from '../../components/LinkCards.astro';
@@ -76,27 +75,25 @@ const ld = {
 <MigrationPlanner part="plan" />
 </Section>
 
-<Section tone="muted" id="checks" labelledby="checks-h" width="tool">
-<Straddle panel>
-<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" />
-<MethodCards items={data.scanned.items} columns={4} numbered={false} />
-</Straddle>
+<Section tone="muted" id="checks" labelledby="checks-h">
+<SectionHead title={data.scanned.title} titleGrey={data.scanned.titleGrey} lede={data.scanned.lede} id="checks-h" layout="split" />
+<MethodCards items={data.scanned.items} columns={4} numbered={false} raised />
 </Section>
 
-<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h" width="tool">
-<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" />
+<Section tone="muted" space="continue" id="checklist" labelledby="checklist-h">
+<SectionHead title={data.checklist.title} titleGrey={data.checklist.titleGrey} lede={data.checklist.lede} id="checklist-h" layout="split" />
 <MethodCards items={data.checklist.items} raised />
 </Section>
 
-<Section tone="muted" space="continue" id="rules" labelledby="rules-h" width="tool">
-<SectionHead title={data.rules.title} titleGrey={data.rules.titleGrey} lede={data.rules.lede} id="rules-h" />
+<Section tone="muted" space="continue" id="rules" labelledby="rules-h">
+<SectionHead title={data.rules.title} titleGrey={data.rules.titleGrey} lede={data.rules.lede} id="rules-h" layout="split" />
 <MethodCards items={data.rules.items.map(r => ({ icon: `platform/${r.id}`, name: r.name, text: r.urls, note: r.redirects }))} columns={4} numbered={false} raised />
 </Section>
 
-<Section tone="muted" space="continue" id="guides" labelledby="guides-h" width="tool">
+<Section tone="muted" space="continue" id="guides" labelledby="guides-h">
 <SectionHead title={data.guides} id="guides-h" />
 <Stack gap="lg">
-<LinkCards items={data.learn} columns={2} />
+<LinkCards items={data.learn} columns={4} />
 <Cluster><span class="text-secondary">{data.toLabel}</span>{data.to.map(l => <a class="tag" href={l.href}>{l.label}</a>)}</Cluster></Stack>
 </Section>
 

@@ -1,5 +1,5 @@
 /* Method cards: numbered steps as Mist cards, three in a row on a white section. A head with the icon, the name and the number, what we do, and the reason under a line.
-   The three parts of all cards in a row line up. Two in a row up to 1080px, one up to 760px. The icon turns black while you point at its card. */
+   The three parts of all cards in a row line up. Two in a row up to 1080px, one up to 760px. The icon turns black while you point at its card, a platform's logo stays as it is. */
 @layer components {
 .method-cards{display:grid;grid-template-columns:var(--grid-cols-3);gap:var(--space-card-gap);margin:0;padding:0;list-style:none}
 .method-cards>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:var(--card-padding);border-radius:var(--card-radius);background:var(--card-surface);font-size:var(--text-body-size);line-height:var(--text-body-line-height);letter-spacing:var(--text-body-letter-spacing)}
@@ -9,6 +9,8 @@
 .method-cards h3{font-size:var(--text-heading-6-size);font-weight:var(--text-heading-6-weight);line-height:var(--text-heading-6-line-height);letter-spacing:var(--text-heading-6-letter-spacing)}
 .method-cards .method-note{margin-top:var(--space-24);padding-top:var(--space-16);border-top:var(--border-width-thin) solid var(--color-border-default);color:var(--color-text-secondary)}
 @media (hover:hover){.method-cards>li:hover{--icon-tile-bg:var(--icon-tile-active-bg);--icon-tile-raised-bg:var(--icon-tile-active-bg);--icon-tile-color:var(--icon-tile-active-color)}}
+/* a platform's own logo keeps its colors on white */
+.method-cards .icon-tile--logo{background:var(--color-surface-raised);color:var(--color-text-primary)}
 .method-cards--raised>li{background:var(--color-surface-raised)}
 .method-cards--four{grid-template-columns:var(--grid-cols-4)}
 .method-cards--four .method-head{flex-direction:column;align-items:flex-start;gap:var(--space-24);margin-bottom:var(--space-title-gap)}

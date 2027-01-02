@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.1.2 · 2027-01-02
+- Migration planner (Usman): "What the website migration planner checks" stands without a card behind it, and this section and all below it have the normal page width, with the text at the right of the heading. Only the opened plan keeps the width of an article.
+- A platform's logo on a method card keeps its colors under the pointer; the Astro logo disappeared on black. `icon-tile--logo`.
+- Three more questions: 301 or 302, images and PDFs, and if this is a full SEO audit.
+
 ## 10.1.1 · 2027-01-02
 - Migration planner (Usman): the plan and the sections below it are as wide as a whole article, its text and the column beside it (1226px, was 810px). `--container-tool` is made of the article's own widths, so both stay the same. Tools stand three in a row, the checks and the platform rules four, the checklist three.
 - Each tab of the plan is one big white card (Usman), with light gray cards inside and a line between its blocks. Long page names wrap instead of being cut off.
