@@ -44,7 +44,7 @@ const ld = {
     { '@type': 'Service', '@id': URL + '#service', name: 'Website migration', serviceType: 'Website migration', description: data.hero.lede,
       url: URL, provider: ORG, areaServed: 'Worldwide', audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
       offers: { '@type': 'Offer', name: 'Website migration', priceSpecification: { '@type': 'PriceSpecification', minPrice: 4500, priceCurrency: 'USD' } },
-      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Migration routes', itemListElement: data.planner.routes.map(r => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `https://synq.design/${r.href.replace('.html', '')}#service`, name: 'Webflow to Astro migration', url: `https://synq.design/${r.href.replace('.html', '')}` } })) } },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Migration routes', itemListElement: data.planner.routes.map(r => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `https://synq.design/${r.href.replace('.html', '')}#service`, name: r.label.replace('in detail', 'migration'), url: `https://synq.design/${r.href.replace('.html', '')}` } })) } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
       { '@type': 'ListItem', position: 2, name: 'Migrations', item: URL } ] },

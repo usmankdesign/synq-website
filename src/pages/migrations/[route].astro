@@ -1,0 +1,159 @@
+---
+// One page for each move: /migrations/<from>-to-<to>. The sections and their order are the same on all of them; copy, facts and sources come from src/data/routes/<route>.json,
+// the prices from src/data/migrations.json. JSON-LD (Service with its price, BreadcrumbList) is generated from the same data. Webflow to Astro has its own page beside this one.
+import type { ComponentProps } from 'astro/types';
+import Page from '../../layouts/Page.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Section from '../../components/Section.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stack from '../../components/Stack.astro';
+import Cluster from '../../components/Cluster.astro';
+import AsideSplit from '../../components/AsideSplit.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import LineList from '../../components/LineList.astro';
+import RowList from '../../components/RowList.astro';
+import StatList from '../../components/StatList.astro';
+import FactTable from '../../components/FactTable.astro';
+import MethodCards from '../../components/MethodCards.astro';
+import ValueTabs from '../../components/ValueTabs.astro';
+import MigrationVisual from '../../components/visuals/MigrationVisual.astro';
+import PlanCards from '../../components/PlanCards.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import LearnMore from '../../components/LearnMore.astro';
+import AccordionList from '../../components/AccordionList.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import Cta from '../../components/Cta.astro';
+import { pricing } from '../../data/migrations.json';
+import '../../../css/pages/migrations.css';
+
+interface Head { eyebrow: string; title: string; titleGrey: string; lede: string; link?: { href: string; label: string } }
+interface Named { name: string; text: string }
+interface Route {
+  updated: string; slug: string; name: string;      // name: "WordPress to Webflow"
+  seo: { title: string; description: string; ogDescription: string };
+  hero: { title: string[]; lede: string };
+  facts: ComponentProps<typeof StatList>['items'];
+  why: { eyebrow: string; title: string; titleGrey: string; define: string[]; items: Named[] };
+  compare: Head & { label: string; heads: ComponentProps<typeof FactTable>['heads']; rows: ComponentProps<typeof FactTable>['rows'] };
+  fit: Head & { cards: { name: string; items: string[] }[] };
+  moves: Head & { items: ComponentProps<typeof MethodCards>['items'] };
+  value: Head & { items: ComponentProps<typeof ValueTabs>['items'] };
+  steps: { eyebrow: string; title: string; titleGrey: string; lede: string; items: Named[] };
+  explore: { eyebrow: string; title: string; lede: string; items: ComponentProps<typeof LinkCards>['items'] };
+  sources: { href: string; label: string }[];
+  faq: { eyebrow: string; title: string; items: ComponentProps<typeof AccordionList>['items'] };
+}
+export const getStaticPaths = () => Object.values(import.meta.glob<Route>('../../data/routes/*.json', { eager: true, import: 'default' })).map(data => ({ params: { route: data.slug }, props: { data } }));
+const { data } = Astro.props as { data: Route };
+const URL = `https://synq.design/migrations/${data.slug}`, service = `${data.name} migration`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': URL + '#page', url: URL, name: `${service} | Synq`, description: data.hero.lede, inLanguage: 'en',
+      dateModified: data.updated, isPartOf: { '@id': 'https://synq.design/#site' }, about: { '@id': 'https://synq.design/#org' }, mainEntity: { '@id': URL + '#service' } },
+    { '@type': 'Service', '@id': URL + '#service', name: service, serviceType: 'Website migration', description: data.hero.lede,
+      url: URL, provider: { '@id': 'https://synq.design/#org' }, areaServed: 'Worldwide', audience: { '@type': 'BusinessAudience', audienceType: 'AI and tech startups' },
+      offers: { '@type': 'Offer', name: service, priceSpecification: { '@type': 'PriceSpecification', minPrice: 4500, priceCurrency: 'USD' } } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://synq.design/' },
+      { '@type': 'ListItem', position: 2, name: 'Migrations', item: 'https://synq.design/migrations' },
+      { '@type': 'ListItem', position: 3, name: service, item: URL } ] },
+  ],
+};
+---
+<Page current="services" currentAria={false}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{data.seo.title}</title>
+<meta name="description" content={data.seo.description}>
+<link rel="canonical" href={URL}>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synq">
+<meta property="og:title" content={`${service} | Synq`}>
+<meta property="og:description" content={data.seo.ogDescription}>
+<meta property="og:url" content={URL}>
+<meta property="og:image" content="https://synq.design/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synq: design, build and growth, all in sync">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</Fragment>
+
+<PageHeader variant="center" labelledby="route-h">
+<Eyebrow marker={false}>{data.name}</Eyebrow>
+<PageTitle id="route-h" lines={data.hero.title} />
+<p class="page-header-lede migration-lede">{data.hero.lede}</p>
+<Cluster class="page-header-actions"><Button href="intro.html" variant="primary">Plan your migration</Button><Button href="tools/migration-planner.html">Scan your site for free</Button></Cluster>
+</PageHeader>
+
+<Section space="flush-top" labelledby="facts-h">
+<h2 class="sr-only" id="facts-h">Price and timeline</h2>
+<StatList items={data.facts} />
+</Section>
+
+<Section tone="muted" id="why-move" labelledby="why-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.why.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="why-h">{data.why.title}<span>{data.why.titleGrey}</span></h2><Stack gap="sm"><h3 class="text-heading-6">{data.why.define[0]}</h3><p class="text-body text-secondary">{data.why.define[1]}</p></Stack></Stack></Fragment>
+<RowList items={data.why.items} numbered stacked />
+</AsideSplit>
+</Section>
+
+<Section id="compare" labelledby="compare-h">
+<SectionHead eyebrow={data.compare.eyebrow} title={data.compare.title} titleGrey={data.compare.titleGrey} lede={data.compare.lede} link={data.compare.link} id="compare-h" layout="split" />
+<FactTable label={data.compare.label} own="Your site today" heads={data.compare.heads} rows={data.compare.rows} />
+</Section>
+
+<Section tone="muted" id="what-moves" labelledby="moves-h">
+<SectionHead eyebrow={data.moves.eyebrow} title={data.moves.title} titleGrey={data.moves.titleGrey} lede={data.moves.lede} link={data.moves.link} id="moves-h" layout="split" />
+<MethodCards items={data.moves.items} numbered={false} raised />
+</Section>
+
+<Section id="what-you-get" labelledby="value-h">
+<SectionHead eyebrow={data.value.eyebrow} title={data.value.title} titleGrey={data.value.titleGrey} lede={data.value.lede} id="value-h" layout="split" />
+<ValueTabs visual={MigrationVisual} items={data.value.items} label={`What you get from a ${service}`} usualLabel="What usually happens" oursLabel="What you get with us" />
+</Section>
+
+<Section tone="muted" id="how-it-works" labelledby="steps-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.steps.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="steps-h">{data.steps.title}<span>{data.steps.titleGrey}</span></h2><p class="text-body text-secondary">{data.steps.lede}</p></Stack></Fragment>
+<RowList items={data.steps.items} numbered html />
+</AsideSplit>
+</Section>
+
+<Section id="fit" labelledby="fit-h">
+<SectionHead eyebrow={data.fit.eyebrow} title={data.fit.title} titleGrey={data.fit.titleGrey} lede={data.fit.lede} id="fit-h" layout="split" />
+<div class="migration-fit">
+{data.fit.cards.map((c, i) => <Card size="lg" tone={i === 0 ? 'inverse' : undefined}><Stack gap="md"><h3 class="text-heading-5">{c.name}</h3><LineList items={c.items} /></Stack></Card>)}
+</div>
+</Section>
+
+<Section tone="inverse" id="pricing" labelledby="pricing-h">
+<SectionHead eyebrow={pricing.eyebrow} title={pricing.title} titleGrey={pricing.titleGrey} lede={pricing.lede} id="pricing-h" layout="split" inverse />
+<PlanCards plans={pricing.plans} listLabel={pricing.listLabel} />
+</Section>
+
+<Section tone="muted" id="keep-reading" labelledby="explore-h">
+<SectionHead eyebrow={data.explore.eyebrow} title={data.explore.title} lede={data.explore.lede} link={{ href: 'migrations.html', label: 'All migration services' }} id="explore-h" layout="split" />
+<LinkCards items={data.explore.items} columns={3} />
+</Section>
+
+<div class="container"><LearnMore label="Sources" links={data.sources} /></div>
+
+<Section id="questions" labelledby="questions-h">
+<AsideSplit>
+<Fragment slot="aside"><Eyebrow marker={false}>{data.faq.eyebrow}</Eyebrow><Stack gap="lg"><h2 class="section-title" id="questions-h">{data.faq.title}</h2><ContactCard /></Stack></Fragment>
+<AccordionList items={data.faq.items} />
+</AsideSplit>
+</Section>
+
+<Cta />
+</Page>

@@ -22,6 +22,30 @@
         "to": "astro",
         "href": "migrations/webflow-to-astro.html",
         "label": "Webflow to Astro in detail"
+      },
+      {
+        "from": "wordpress",
+        "to": "webflow",
+        "href": "migrations/wordpress-to-webflow.html",
+        "label": "WordPress to Webflow in detail"
+      },
+      {
+        "from": "wordpress",
+        "to": "framer",
+        "href": "migrations/wordpress-to-framer.html",
+        "label": "WordPress to Framer in detail"
+      },
+      {
+        "from": "wordpress",
+        "to": "astro",
+        "href": "migrations/wordpress-to-astro.html",
+        "label": "WordPress to Astro in detail"
+      },
+      {
+        "from": "wix",
+        "to": "framer",
+        "href": "migrations/wix-to-framer.html",
+        "label": "Wix to Framer in detail"
       }
     ],
     "sources": [
@@ -843,7 +867,10 @@
     "title": "The same six rules",
     "titleGrey": "on every move.",
     "lede": "Whichever platforms you pick, the order stays the same. Design starts once every URL has a plan.",
-    "link": { "href": "tools/migration-planner.html", "label": "Try the free migration planner" },
+    "link": {
+      "href": "tools/migration-planner.html",
+      "label": "Try the free migration planner"
+    },
     "items": [
       {
         "icon": "list",

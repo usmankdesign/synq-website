@@ -1,0 +1,562 @@
+{
+  "updated": "2027-01-02",
+  "note": "Platform facts were read from the pages under \"sources\" on 2027-01-02. Numbers in the pictures are examples. Never claim client moves here.",
+  "slug": "wordpress-to-framer",
+  "name": "WordPress to Framer",
+  "facts": [
+    {
+      "value": "$4,500",
+      "label": "Starting price, fixed after a free call"
+    },
+    {
+      "value": "3 to 4",
+      "label": "Weeks for most marketing sites"
+    },
+    {
+      "value": "48 hours",
+      "label": "To a written scope, price and timeline"
+    },
+    {
+      "value": "Every URL",
+      "label": "Kept, or redirected to its new page"
+    }
+  ],
+  "seo": {
+    "title": "WordPress to Framer migration for startups | Synq",
+    "description": "How a WordPress site moves to Framer: posts, URLs, forms and plugins, the limits to know first, the price, the time, and when to stay on WordPress.",
+    "ogDescription": "A marketing site your team changes itself, with your posts and URLs. From $4,500, in three to four weeks."
+  },
+  "hero": {
+    "title": [
+      "From WordPress to Framer,",
+      "with your URLs in place."
+    ],
+    "lede": "We design and build your site in Framer, so marketing can change it without a developer. Posts come along, and every URL is kept or redirected. From $4,500."
+  },
+  "why": {
+    "eyebrow": "Why teams move",
+    "title": "Your website,",
+    "titleGrey": "run by marketing.",
+    "define": [
+      "What is the short answer?",
+      "Framer suits a marketing site with a blog. Posts are imported, pages are designed again on a canvas, and hosting is included. Shops and logins don’t fit in Framer."
+    ],
+    "items": [
+      {
+        "name": "A small change takes a week",
+        "text": "In WordPress a new layout often needs a theme change and a developer. In Framer you move things on the page and publish."
+      },
+      {
+        "name": "The site looks like its theme",
+        "text": "A theme decides how far a design can go. Framer starts from an empty canvas, with motion built in."
+      },
+      {
+        "name": "Nobody owns the updates",
+        "text": "Plugins get old, and old plugins are a risk. A Framer site has no server or plugins for you to look after."
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow": "WordPress or Framer",
+    "title": "Two ways to run",
+    "titleGrey": "a marketing site.",
+    "lede": "Framer does less than WordPress on purpose. Check that what it leaves out is something you can do without.",
+    "link": {
+      "href": "services/framer-development.html",
+      "label": "How we build in Framer"
+    },
+    "label": "WordPress and Framer, compared",
+    "heads": [
+      {
+        "id": "wordpress",
+        "name": "WordPress"
+      },
+      {
+        "id": "framer",
+        "name": "Framer",
+        "href": "services/framer-development.html",
+        "label": "Framer development"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Editing",
+        "cells": [
+          "In the block editor, separate from how the page looks live.",
+          "On a canvas, or right on the live page for text and pictures."
+        ]
+      },
+      {
+        "name": "Design and motion",
+        "cells": [
+          "Set by the theme. Motion needs a plugin or code.",
+          "Free, with scroll effects and transitions built in."
+        ]
+      },
+      {
+        "name": "Content",
+        "cells": [
+          "As many posts and types as your host can take.",
+          "2,500 entries in 10 collections on Pro. More can be added."
+        ]
+      },
+      {
+        "name": "Shop and logins",
+        "cells": [
+          "Yes, with plugins such as WooCommerce.",
+          "No shop or member logins of its own."
+        ]
+      },
+      {
+        "name": "Forms",
+        "cells": [
+          "With a plugin, which also stores the entries.",
+          "Built in. Entries go to email, a sheet or another tool."
+        ]
+      },
+      {
+        "name": "Hosting",
+        "cells": [
+          "On a host you choose, and you can change it.",
+          "Included, and the site stays in Framer."
+        ]
+      }
+    ]
+  },
+  "moves": {
+    "eyebrow": "What comes along",
+    "title": "Some of it moves,",
+    "titleGrey": "some of it is drawn again.",
+    "lede": "Here is each part of your site, what we do with it, and the limit to know about.",
+    "link": {
+      "href": "tools/migration-planner.html",
+      "label": "Scan your own site"
+    },
+    "items": [
+      {
+        "icon": "article",
+        "name": "Blog posts",
+        "text": "Title, date, text and cover picture go into a Framer collection, and each post keeps its slug.",
+        "note": "<b>Moves over.</b> <a class=\"link\" href=\"https://www.framer.com/guides/wordpress-to-framer-step-by-step/\" target=\"_blank\" rel=\"noopener\">Framer reads a CSV</a> made from the WordPress export."
+      },
+      {
+        "icon": "layout-page",
+        "name": "Pages",
+        "text": "The homepage, product and landing pages are designed again as sections your team can reuse.",
+        "note": "<b>Built again.</b> <a class=\"link\" href=\"https://www.framer.com/guides/wordpress-to-framer-step-by-step/\" target=\"_blank\" rel=\"noopener\">Framer advises</a> the same for the main pages."
+      },
+      {
+        "icon": "database",
+        "name": "Custom post types",
+        "text": "Each type becomes a collection. If you have many, we join the ones that belong together.",
+        "note": "<b>Moves over, with a limit.</b> Pro has <a class=\"link\" href=\"https://www.framer.com/pricing\" target=\"_blank\" rel=\"noopener\">10 collections</a> before extras."
+      },
+      {
+        "icon": "note",
+        "name": "Forms",
+        "text": "Contact Form 7, Gravity Forms and others become Framer forms, connected to your inbox or CRM and tested.",
+        "note": "<b>Built again.</b> Old entries are exported for your records."
+      },
+      {
+        "icon": "path",
+        "name": "URLs",
+        "text": "Pages keep their path. Posts go into one folder, and patterns with a date are caught by one rule.",
+        "note": "<b>Kept or redirected.</b> Framer <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">takes wildcards</a> such as /blog/*."
+      },
+      {
+        "icon": "accessibility",
+        "name": "Alt texts and SEO fields",
+        "text": "Picture descriptions often drop out during an import, so we check them one by one. Titles get their own fields.",
+        "note": "<b>Moves over, checked by hand.</b> Cookie consent needs its own tool."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you get",
+    "title": "A site that moves fast,",
+    "titleGrey": "and a move that doesn’t.",
+    "lede": "Launch day is quick. The checks before it are what you pay for.",
+    "items": [
+      {
+        "id": "edit",
+        "name": "Your team runs it",
+        "topic": "Editing",
+        "usual": "The new site is handed over as one long canvas. Marketing is afraid to touch it and asks the agency for every word.",
+        "ours": "We build sections with clear settings, name them in plain words, and practice with your team until a new landing page takes an afternoon.",
+        "points": [
+          "Sections ready to reuse",
+          "Changes right on the page",
+          "A session with your team"
+        ],
+        "example": {
+          "kind": "change",
+          "dark": true,
+          "say": "You ask in your own words",
+          "app": "sparkle",
+          "title": "Website changes",
+          "tool": [
+            "Preview ready",
+            "yellow"
+          ],
+          "alt": "Example of a website change: someone asks for a small change, sees the old and the new line, and publishes it.",
+          "ask": "Add “No card needed” under the sign-up button.",
+          "file": [
+            "pricing",
+            "1 line changed"
+          ],
+          "from": "Start your trial",
+          "to": "Start your trial. No card needed.",
+          "checks": [
+            "Links work",
+            "Fits on phones"
+          ],
+          "buttons": [
+            "Publish",
+            "Open preview"
+          ],
+          "done": "Live in minutes"
+        }
+      },
+      {
+        "id": "urls",
+        "name": "Every URL has a place",
+        "topic": "Redirects",
+        "usual": "Redirects are added after launch, when the first broken links come in. By then Google has already found them.",
+        "ours": "The full list is ready and signed off before the domain moves. We open every old URL on launch day and see where it ends.",
+        "points": [
+          "Written before launch",
+          "Every old URL opened",
+          "Kept for a year or more"
+        ],
+        "example": {
+          "kind": "redirects",
+          "say": "Old links and bookmarks still work",
+          "app": "link",
+          "title": "Old and new URLs",
+          "tool": [
+            "Signed off",
+            "yellow"
+          ],
+          "alt": "Example of a redirect list from WordPress to Framer: 96 URLs, of which 38 are kept, 55 are redirected and 3 are removed.",
+          "counts": [
+            [
+              "38",
+              "kept"
+            ],
+            [
+              "55",
+              "redirected"
+            ],
+            [
+              "3",
+              "removed"
+            ]
+          ],
+          "rows": [
+            [
+              "/about/",
+              "/about",
+              "Kept",
+              ""
+            ],
+            [
+              "/2023/11/launch/",
+              "/blog/launch",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/features/reports/",
+              "/features/reports",
+              "Kept",
+              ""
+            ],
+            [
+              "/tag/news/",
+              "/blog",
+              "Moved",
+              "is-on"
+            ],
+            [
+              "/feed/",
+              "No longer needed",
+              "Gone",
+              ""
+            ]
+          ],
+          "done": "No URL left open"
+        }
+      },
+      {
+        "id": "content",
+        "name": "The blog comes along",
+        "topic": "Content",
+        "usual": "Only the newest posts are moved, by copy and paste. The older ones, which bring most search visits, disappear.",
+        "ours": "We import the whole blog, then decide with you which posts to join, update or retire. Each retired one gets a redirect.",
+        "points": [
+          "The whole archive",
+          "Dates and authors kept",
+          "Pictures stored in Framer"
+        ],
+        "example": {
+          "kind": "transfer",
+          "dark": true,
+          "say": "Nothing is lost on the way",
+          "app": "folder",
+          "title": "Content transfer",
+          "tool": [
+            "Running",
+            "peach"
+          ],
+          "alt": "Example of a content transfer to Framer: posts, customer stories and authors are complete, and 141 of 160 images have arrived.",
+          "rows": [
+            [
+              "file",
+              "Posts",
+              "72",
+              "72",
+              "sky"
+            ],
+            [
+              "layout",
+              "Customer stories",
+              "11",
+              "11",
+              "peach"
+            ],
+            [
+              "people",
+              "Authors",
+              "4",
+              "4",
+              "rose"
+            ],
+            [
+              "image",
+              "Images",
+              "141",
+              "160",
+              "yellow"
+            ]
+          ],
+          "done": "Counted on both sides"
+        }
+      },
+      {
+        "id": "search",
+        "name": "Google knows the page",
+        "topic": "Search",
+        "usual": "A beautiful new page goes live without the text that made the old one rank. The visits fall a month later.",
+        "ours": "We mark what each page is found for and keep those headings and answers in the new design, along with its title and description.",
+        "points": [
+          "Search terms kept in the copy",
+          "Titles and descriptions",
+          "Share pictures"
+        ],
+        "example": {
+          "kind": "parity",
+          "say": "Google finds the page it knew",
+          "app": "search",
+          "title": "Old and new, compared",
+          "tool": [
+            "Every page",
+            "sky"
+          ],
+          "alt": "Example of a comparison between the old and the new version of /features/reports: every detail matches, and the page is ready.",
+          "page": "/features/reports",
+          "heads": [
+            "Old site",
+            "New site"
+          ],
+          "rows": [
+            [
+              "Title",
+              "49 characters",
+              "49 characters"
+            ],
+            [
+              "Description",
+              "144 characters",
+              "144 characters"
+            ],
+            [
+              "Main heading",
+              "1",
+              "1"
+            ],
+            [
+              "Questions answered",
+              "6",
+              "6"
+            ],
+            [
+              "Share picture",
+              "Its own",
+              "Its own"
+            ]
+          ],
+          "done": "Both versions match"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Old site up,",
+    "titleGrey": "new one built.",
+    "lede": "You follow the work on a Framer link that only you can open.",
+    "items": [
+      {
+        "name": "Check the fit",
+        "text": "We count your pages, post types and plugins against what Framer can hold. If it doesn’t fit, you hear it now."
+      },
+      {
+        "name": "Map the URLs",
+        "text": "Each old URL gets its new one. You sign the list off before we design."
+      },
+      {
+        "name": "Design on the canvas",
+        "text": "The homepage first, then the sections every other page is made of. You comment right on the page."
+      },
+      {
+        "name": "Import and connect",
+        "text": "Posts go in, forms are linked to your CRM, analytics and consent are set up and tested."
+      },
+      {
+        "name": "Launch",
+        "text": "Redirects <a class=\"link\" href=\"https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/\" target=\"_blank\" rel=\"noopener\">go into the site settings</a> first, then the domain moves. We open every old URL."
+      },
+      {
+        "name": "Hand over",
+        "text": "Your team practices on real pages. We watch Search Console for the first weeks."
+      }
+    ]
+  },
+  "fit": {
+    "eyebrow": "Is it worth it?",
+    "title": "Moving suits some teams.",
+    "titleGrey": "Staying suits others.",
+    "lede": "Framer is our usual advice for startup marketing sites. It is the wrong tool for a few things, and they are easy to spot.",
+    "cards": [
+      {
+        "name": "Move to Framer if",
+        "items": [
+          "Your site is marketing pages, a blog and a few collections",
+          "Marketing or design wants to publish on its own",
+          "Motion and design are part of how you sell",
+          "You want one bill for editing and hosting"
+        ]
+      },
+      {
+        "name": "Stay on WordPress if",
+        "items": [
+          "You sell products or memberships on the site",
+          "You have more content types than Framer’s plan allows",
+          "Editors need several steps of approval",
+          "You have to host the site yourself"
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "eyebrow": "Other routes",
+    "title": "Framer isn’t the only way.",
+    "lede": "If the limits above worry you, look at these first.",
+    "items": [
+      {
+        "icon": "transfer",
+        "name": "WordPress to Webflow",
+        "text": "A visual editor with a CMS that links content together.",
+        "href": "migrations/wordpress-to-webflow.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "WordPress to Astro",
+        "text": "Light, quick pages in code that belongs to you.",
+        "href": "migrations/wordpress-to-astro.html"
+      },
+      {
+        "icon": "framer",
+        "name": "Framer development",
+        "text": "Design-led sites that marketing can change on its own.",
+        "href": "services/framer-development.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "Wix to Framer",
+        "text": "What Wix lets you take along, and how we move the rest.",
+        "href": "migrations/wix-to-framer.html"
+      },
+      {
+        "icon": "transfer",
+        "name": "Webflow to Astro",
+        "text": "What the move involves, and when to stay on Webflow.",
+        "href": "migrations/webflow-to-astro.html"
+      },
+      {
+        "icon": "path",
+        "name": "Migration planner",
+        "text": "A free scan with your redirect file and the work ahead.",
+        "href": "tools/migration-planner.html"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "href": "https://www.framer.com/guides/wordpress-to-framer-step-by-step/",
+      "label": "Framer: moving from WordPress"
+    },
+    {
+      "href": "https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/",
+      "label": "Framer: redirects"
+    },
+    {
+      "href": "https://www.framer.com/pricing",
+      "label": "Framer: plans"
+    },
+    {
+      "href": "https://wordpress.org/support/article/tools-export-screen/",
+      "label": "WordPress: the export file"
+    },
+    {
+      "href": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "label": "Google: moving a site"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Before you decide",
+    "title": "Common questions.",
+    "items": [
+      {
+        "id": "import",
+        "q": "Can I import my WordPress blog into Framer?",
+        "a": "<p>Yes. WordPress exports your posts as an XML file. It is turned into a CSV, which <a class=\"link\" href=\"https://www.framer.com/guides/wordpress-to-framer-step-by-step/\" target=\"_blank\" rel=\"noopener\">Framer imports</a> into a collection. Plugins in the Framer marketplace do it too. Check the alt texts afterward, because they often get lost.</p>"
+      },
+      {
+        "id": "cost",
+        "q": "What does a WordPress to Framer migration cost?",
+        "a": "<p>From $4,500 with us, design and build included, as a fixed price. Framer’s own plan comes on top: <a class=\"link\" href=\"https://www.framer.com/pricing\" target=\"_blank\" rel=\"noopener\">Basic is $10 and Pro $30</a> a month as of January 2027.</p>"
+      },
+      {
+        "id": "time",
+        "q": "How long does it take?",
+        "a": "<p>Three to four weeks for most marketing sites. A site with a handful of pages can be quicker. Many custom post types or several languages take longer, and you get the dates in writing.</p>"
+      },
+      {
+        "id": "seo",
+        "q": "Is Framer good enough for SEO?",
+        "a": "<p>Yes, for a marketing site. Framer has fields for titles, descriptions and share pictures, and writes the sitemap itself. What you lose in a move is usually lost through missing redirects or missing text, not because of Framer.</p>"
+      },
+      {
+        "id": "plugins",
+        "q": "What replaces our WordPress plugins?",
+        "a": "<p>SEO, caching, security and redirect plugins are no longer needed, because Framer does that work. Forms are built in. For cookie consent, search or bookings we connect a separate tool. Shops and logins stay outside Framer.</p>"
+      },
+      {
+        "id": "leave",
+        "q": "Can we leave Framer again later?",
+        "a": "<p>Your text and entries can be taken out as files. The design can’t be hosted elsewhere, so a later move means building the pages again. If that is a worry, WordPress to Astro is the better route.</p>"
+      }
+    ]
+  }
+}

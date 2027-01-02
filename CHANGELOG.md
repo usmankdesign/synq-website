@@ -2,6 +2,11 @@
 
 All notable changes to the Synq website and design system. Versions follow `design-system/governance/contributing.md`.
 
+## 10.3.0 · 2027-01-02
+- Four route pages under `/migrations`: WordPress to Webflow, WordPress to Framer, WordPress to Astro and Wix to Framer (Usman: everything both other agencies have). One layout (`src/pages/migrations/[route].astro`), one data file each in `src/data/routes/`: why teams move, the two platforms compared, what comes along, results, steps, when to stay, prices, sources and questions. The route planner on `/migrations` opens them.
+- `<MethodCards>`: a bold first word in a note stands out, for the state of each part.
+- Webflow to Astro: the time is three to four weeks everywhere, and the script limit is 10 KB, as the checks measure it.
+
 ## 10.2.0 · 2027-01-02
 - Migration planner (Usman: "include all what they both have"): WordPress and Sanity as new platforms, with their URL rules, redirect files and checklists; the "Moving to" row has six platforms and says below where the plan comes from.
 - The move shows a realistic timeline: one bar with a part for each of five stages, then the stages with their time. It replaces the four weeks and the three cards.
