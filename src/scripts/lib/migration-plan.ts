@@ -414,7 +414,7 @@ const ASKS = 6;      // shown at once; the brief and the file have them all
 /** The URLs that need a decision: failing ones first, each with the reason and our suggestion. */
 const queue = (p: Plan): string => {
   const n = p.asks.length;
-  return n ? box(`${n === 1 ? '1 URL needs' : `${num(n)} URLs need`} a decision`, 'They fail today, or the new platform can’t take them as they are. On a project we settle each one with you before launch.', `<div class="planner-table">${table(['URL', 'Why', 'We suggest'], p.asks.slice(0, ASKS).map(a => [url(a.path), esc(a.why), a.to ? url(a.to) : '<span class="planner-same">Look at it together</span>']), 'URLs that need a decision')}</div>${n > ASKS ? `<p class="planner-how">${num(n - ASKS)} more are in the brief.</p>` : ''}`) : '';
+  return n ? box(`${n === 1 ? '1 URL' : `${num(n)} URLs`} to settle before launch`, 'They fail today, or the new platform can’t take them as they are. On a project we settle each one with you before launch.', `<div class="planner-table">${table(['URL', 'Why', 'We suggest'], p.asks.slice(0, ASKS).map(a => [url(a.path), esc(a.why), a.to ? url(a.to) : '<span class="planner-same">Look at it together</span>']), 'URLs to settle before launch')}</div>${n > ASKS ? `<p class="planner-how">${num(n - ASKS)} more are in the brief.</p>` : ''}`) : '';
 };
 const box = (title: string, text: string, body: string) => `<div class="planner-box"><h3>${title}</h3>${text && `<p class="planner-lede">${text}</p>`}${body}</div>`;
 const ticks = (items: string[]) => `<ul class="planner-ticks">${items.map(t => `<li>${t}</li>`).join('')}</ul>`;
