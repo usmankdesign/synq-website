@@ -140,7 +140,7 @@
 :is(.planner-keys,.planner-tools)>li>.planner-pill{justify-self:end}
 :is(.planner-keys,.planner-tools) .planner-path+.planner-sub{margin-top:var(--space-2)}
 .planner-state>.planner-pill{justify-self:start}
-.planner-issues>li:has(>.planner-state :checked) :is(h3,.planner-do){text-decoration:line-through;text-decoration-color:var(--color-border-strong);color:var(--color-text-secondary)}
+.planner-issues>li:has(>.planner-state :checked) :is(h3,.planner-do){color:var(--color-text-secondary)}
 .planner-state{display:contents}
 .planner-state .planner-tick{grid-column:4;grid-row:1;justify-self:end}
 /* something to tick off: the box, the word, and mint once it is done */
